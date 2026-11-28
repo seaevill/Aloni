@@ -7,11 +7,11 @@ import { athensDateTime, DAY_MS } from '../helpers/clock';
 // UX bar on the screens ux-bar.spec.ts never opens (ev-13): detail screens, sheets, forms and the worker tabs, with the full-season Demo.
 // Same bar as ux-bar.spec.ts (targets >= 56 x 44, text >= 14 px, no serious axe issue, no sideways scroll); the worker app uses 72 px (kurallar 7).
 // Anything still failing is listed in KNOWN with its ticket and goes away when that ticket lands; a listed entry that no longer fails fails the test.
-// key = start of the failure text, value = ticket and reason.
-const KNOWN: Record<string, string> = {
-  'weather-sheet: axe scrollable-region-focusable': 'ev-39 (UI-06): the sheet body scrolls but cannot take focus',
-  'parcel-detail: font strong:': 'no ticket yet (reported by ev-13): a <strong> inside the planting button keeps the browser button size 13.33 px (ParcelDetail.tsx planting-open)',
-  'parcel-weather-sheet: font strong:': 'same as parcel-detail: the parcel page stays visible behind the weather sheet',
+// key = start of the failure text; browsers = where it is expected to fail (an entry is only active in those browsers); why = ticket and reason.
+const KNOWN: Record<string, { browsers: string[]; why: string }> = {
+  'weather-sheet: axe scrollable-region-focusable': { browsers: ['chromium', 'webkit'], why: 'ev-39 (UI-06): the sheet body scrolls but cannot take focus' },
+  'parcel-detail: font strong:': { browsers: ['chromium'], why: 'no ticket yet (reported by ev-13): a <strong> inside the planting button keeps the browser button size; only Chromium makes it 13.33 px, WebKit (the iPhone) does not (ParcelDetail.tsx planting-open)' },
+  'parcel-weather-sheet: font strong:': { browsers: ['chromium'], why: 'same as parcel-detail: the parcel page stays visible behind the weather sheet' },
 };
 
 const TARGETS = 'button, a, input, select, summary, [role=button], [role=tab], [role=switch]';
@@ -44,7 +44,7 @@ async function audit(page: Page, at: string): Promise<string[]> {
 const leave = async (page: Page) => { await page.getByRole('button', { name: /Πίσω|Επιστροφή|Back|Geri/ }).first().click(); };
 const closeSheet = async (page: Page) => { await page.getByTestId('sheet-close').first().click(); };
 
-test('UX bar on detail screens, sheets, forms and worker tabs with the season Demo', async ({ page }) => {
+test('UX bar on detail screens, sheets, forms and worker tabs with the season Demo', async ({ page, browserName }) => {
   test.setTimeout(150_000);
   page.setDefaultTimeout(15_000);
   const errors = await iphone(page);
@@ -79,8 +79,9 @@ test('UX bar on detail screens, sheets, forms and worker tabs with the season De
 
   // every screen in the tour was reached; an unreachable one fails here instead of passing silently
   expect(visited).toEqual(['today', 'weather-sheet', 'tomorrow-sheet', 'spray-form', 'harvest-form', 'quick-add', 'observe-form', 'crop-detail', 'crop-guide', 'parcel-detail', 'parcel-weather-sheet', 'product-sheet', 'worker-jobs', 'worker-harvest', 'worker-observe']);
-  const unlisted = seen.filter((f) => !Object.keys(KNOWN).some((k) => f.startsWith(k)));
-  const stale = Object.keys(KNOWN).filter((k) => !seen.some((f) => f.startsWith(k)));
+  const active = Object.keys(KNOWN).filter((k) => KNOWN[k]!.browsers.includes(browserName));   // the exceptions of THIS browser: in the other one the list is empty for them and they must not fail
+  const unlisted = seen.filter((f) => !active.some((k) => f.startsWith(k)));
+  const stale = active.filter((k) => !seen.some((f) => f.startsWith(k)));
   expect(unlisted).toEqual([]);
   expect(stale, 'listed exceptions that no longer fail: delete them').toEqual([]);
   expect(errors.filter((e) => !/icon-192|net::ERR/.test(e))).toEqual([]);
