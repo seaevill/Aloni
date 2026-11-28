@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-28",
   "son_denetim": {
-    "pr": "690",
-    "sha": "9cabbc421cfb8c197da1be5565332616248ac76f",
-    "takim": "aloni-gelistirme (ev-10 kural başına kontrast)",
+    "pr": "698",
+    "sha": "4c16eac1566afdf9b8cce59d6a07dd0cc7eae70a",
+    "takim": "aloni-gelistirme (bakim-1129 today-canharvest kaynak testi)",
     "karar": "ONAY"
   },
   "denetim_sayaci": {
-    "onay": 36,
+    "onay": 39,
     "red": 5
   }
 }
