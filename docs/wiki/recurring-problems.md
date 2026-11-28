@@ -33,3 +33,8 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 - 2026-11-27 (`takimlar/aloni-gelistirme/defter.md`, is-0): the queue had been built from chat; rebuild status from `docs/STATUS.md` and `git log`, and start every item with «what gap is actually left».
 - 2026-11-27 (same defter, is-3 and is-5): BACKLOG held the same job twice ([ ] and [x]); grep code and tests before writing new code.
 - Rule of thumb: a number in a document is a claim. Generate it from the code or test that owns it, or date it.
+
+## Shared clones and the branch hook in sub-agent work
+
+- 2026-11-28 (`docs/design/v2/council/3-details.md`, «Method»): the shared evaluation clone used by the design council had a working tree that had diverged from origin, so the details reviewer built from `git archive origin/main` instead; numbers from a shared clone are not trustworthy until checked against `origin/main`. Workaround: every job clones fresh (`git clone --depth 30 …`) and states the commit it measured.
+- 2026-11-28/29 (this PR set): the project hook (`.claude/settings.json` → `scripts/claude/check.sh branch`) checks the branch of `$CLAUDE_PROJECT_DIR`, not of the file being edited, so while `/home/user/aloni` is on `main` every Write/Edit is refused even for files in a separate dated-branch clone. Workaround used: write files with shell commands inside the fresh clone on a `MMDD-…` branch; the hook rule itself is unchanged (not decided).

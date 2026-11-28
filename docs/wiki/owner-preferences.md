@@ -21,3 +21,4 @@ Dated; newest last. Each line cites where it is written down.
 - 2026-11-27 (DECISIONS row «Intensive mode», PR #603): Ταμείο crate prices and credit stay phone-only (Dexie), no SQL.
 - 2026-11-28 (DECISIONS row «Bora approved four items»): no preference on the duplicated add buttons on Σήμερα, so they stay.
 - 2026-11-17 (DECISIONS rows «Parcels», «Plantings», «Label uses»): an ambiguous number such as «1.000» is refused, never guessed.
+- 2026-11-28 night (DECISIONS row «Design and interface period»; [design-v2.md](design-v2.md)): Bora wants design and interface work now, modern and more realistic, inspired by good apps, done gradually; features and ease of use count too; «even the smallest detail is big for me»; Tuesday's remaining quota should not be wasted. Decisions are the team's except the hard stops; the design review runs daily after 09:00 Athens.
