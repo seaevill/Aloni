@@ -12,6 +12,24 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 00:33 Atina — yönetici koşusu 20261128-2218
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Yalnızca bir test düzeltildi: «Σήμερα» ekranındaki «Χωράφια χωρίς αναμονή» kutusunun sayısını, açılan «Κοπή σήμερα» sayfasıyla karşılaştıran test.
+2. **Senin için faydası:** Gece yarısından (29 Kasım) beri bu test her PR'ı haksız yere kırmızı yapıyordu; artık doğru ölçüyor ve tarihe göre kendiliğinden bozulmuyor. Uygulamanın kendisi doğruydu: kutudaki sayı (bugün 2 tarla) sayfadaki «Χωρίς αναμονή» listesiyle tutarlı.
+3. **Ne denendi, ne başarısız oldu:** Eski test, sayfadaki tarihlerde rastlantıyla «2» rakamı olduğu sürece geçiyordu; 29 Kasım'da tarihler değişince düştü (bu yerelde de gösterildi). Yeni test tarlaları sayfa satırlarından sayıyor; 20 Kasım, 27 Kasım, 29 Kasım ve 5 Aralık tarihlerinde yeşil; sayı bilerek yanlış yapıldığında kırmızı. Bekçi ilk denemede onayladı, GitHub'daki tüm kontroller ve Cloudflare derlemesi başarılı; birleşti (#698). ev-13 (#696, UX çıtası testi) hâlâ birleşmedi: Cloudflare derlemesi o commit'te log vermeden düşmüştü.
+4. **Önerim:** #696 için Cloudflare panelinden o derlemeyi bir kez yeniden başlat; yeşil olursa sonraki koşu birleştirir. Sonra sıradaki onaylı iş ev-14 (hasat penceresi sınır testleri).
+5. **Senden gereken karar:** #696'nın Cloudflare derlemesini yeniden başlatman (ya da «#696'yı kapat» demen). Önceki kayıt PR'ı #697 bu kayıtla yerine geçti.
+
+PR: https://github.com/seaevill/Aloni/pull/698 (birleşti) · https://github.com/seaevill/Aloni/pull/696 (açık). Birleşti ≠ canlıda.
+
+## 2026-11-29 00:01 Atina — yönetici koşusu 20261128-2118
+1. **Uygulamada ne değişti:** Ekranda değişiklik yok. Yeni bir test eklendi: Demo tam sezonla 15 ekranı tek tek geziyor (Σήμερα, hava sayfası, yarın sayfası, ilaçlama/hasat/gözlem formları, hızlı ekleme, ürün ve tarla detayı, ürün rehberi, ürün kartı, işçi sekmeleri) ve her ekranda düğme büyüklüğü, yazı boyutu ve erişilebilirlik kurallarını ölçüyor; işçi ekranlarında 72 px.
+2. **Senin için faydası:** Bundan sonra bu ekranlardan birine küçük düğme ya da çok küçük yazı girerse test hemen kırmızı olur. Test şimdiden iki bulgu buldu: hava sayfası klavyeyle kaydırılamıyor (zaten sırada, ev-39) ve tarla detayındaki ekim düğmesinde ürün adı bilgisayar tarayıcısında 13,3 px (iPhone'da sorun yok).
+3. **Ne denendi, ne başarısız oldu:** İlk sürüm GitHub'daki iPhone tarayıcısı (WebKit) testinde kırmızıydı: 13,3 px bulgusu iPhone'da çıkmadığı için «artık düşmüyor» sayıldı. Takım bu istisnayı yalnızca bilgisayar tarayıcısına bağladı; bekçi iki sürümü de kendi kopyasında denetleyip onayladı. Son sürümde GitHub testlerinin hepsi yeşil. **Başarısız:** Cloudflare derlemesi («Workers Builds: aloni») aynı saniyede düştü, kayıt yok; yalnızca bir test dosyası değiştiği için büyük ihtimalle altyapı arızası, ama kanıtlanamadı. Kural gereği PR **birleştirilmedi**.
+4. **Önerim:** Cloudflare panelinde bu PR'ın derlemesini bir kez yeniden başlat; yeşil olunca sonraki koşu birleştirir. Sonra sıradaki onaylı iş ev-14.
+5. **Senden gereken karar:** (a) #696 için Cloudflare derlemesini yeniden başlatır mısın (panel bağlantısı PR'daki «Workers Builds» satırında)? (b) Tarla detayındaki 13,3 px ürün adı için ayrı küçük iş açılsın mı? Önceki açıklar duruyor («Δεν έχει σπαρθεί ακόμα» sözlüğü, Hintçe kelime, «Σήμερα» için iki soru).
+
+PR: https://github.com/seaevill/Aloni/pull/696 (açık, birleşmedi). Bugünkü kod işi: 19/24 (gece vardiyası). Zincir başlatılmadı (Cloudflare derlemesi beklemede). Birleşti ≠ canlıda.
+
 ## 2026-11-28 22:48 Atina — yönetici koşusu 20261128-2028
 1. **Uygulamada ne değişti:** İşçi ekranında («Δουλειές», «Συγκομιδή», «Σημείωση» sekmeleri) her düğme, seçim çipi ve yazı kutusu artık en az 72 px yüksekliğinde. Gözle görülen tek fark: üst köşedeki zil düğmesi biraz büyüdü (56 → 72 px). Sahip ekranları değişmedi.
 2. **Senin için faydası:** İşçiler eldivenle ya da güneşte daha kolay basar; yanlış düğmeye basma azalır. Bundan sonra işçi ekranına 72 px'ten küçük bir düğme eklenirse test hemen kırmızı olur.
