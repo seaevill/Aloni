@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 00:01 Atina — yönetici koşusu 20261128-2118
+1. **Uygulamada ne değişti:** Ekranda değişiklik yok. Yeni bir test eklendi: Demo tam sezonla 15 ekranı tek tek geziyor (Σήμερα, hava sayfası, yarın sayfası, ilaçlama/hasat/gözlem formları, hızlı ekleme, ürün ve tarla detayı, ürün rehberi, ürün kartı, işçi sekmeleri) ve her ekranda düğme büyüklüğü, yazı boyutu ve erişilebilirlik kurallarını ölçüyor; işçi ekranlarında 72 px.
+2. **Senin için faydası:** Bundan sonra bu ekranlardan birine küçük düğme ya da çok küçük yazı girerse test hemen kırmızı olur. Test şimdiden iki bulgu buldu: hava sayfası klavyeyle kaydırılamıyor (zaten sırada, ev-39) ve tarla detayındaki ekim düğmesinde ürün adı bilgisayar tarayıcısında 13,3 px (iPhone'da sorun yok).
+3. **Ne denendi, ne başarısız oldu:** İlk sürüm GitHub'daki iPhone tarayıcısı (WebKit) testinde kırmızıydı: 13,3 px bulgusu iPhone'da çıkmadığı için «artık düşmüyor» sayıldı. Takım bu istisnayı yalnızca bilgisayar tarayıcısına bağladı; bekçi iki sürümü de kendi kopyasında denetleyip onayladı. Son sürümde GitHub testlerinin hepsi yeşil. **Başarısız:** Cloudflare derlemesi («Workers Builds: aloni») aynı saniyede düştü, kayıt yok; yalnızca bir test dosyası değiştiği için büyük ihtimalle altyapı arızası, ama kanıtlanamadı. Kural gereği PR **birleştirilmedi**.
+4. **Önerim:** Cloudflare panelinde bu PR'ın derlemesini bir kez yeniden başlat; yeşil olunca sonraki koşu birleştirir. Sonra sıradaki onaylı iş ev-14.
+5. **Senden gereken karar:** (a) #696 için Cloudflare derlemesini yeniden başlatır mısın (panel bağlantısı PR'daki «Workers Builds» satırında)? (b) Tarla detayındaki 13,3 px ürün adı için ayrı küçük iş açılsın mı? Önceki açıklar duruyor («Δεν έχει σπαρθεί ακόμα» sözlüğü, Hintçe kelime, «Σήμερα» için iki soru).
+
+PR: https://github.com/seaevill/Aloni/pull/696 (açık, birleşmedi). Bugünkü kod işi: 19/24 (gece vardiyası). Zincir başlatılmadı (Cloudflare derlemesi beklemede). Birleşti ≠ canlıda.
+
 ## 2026-11-28 22:48 Atina — yönetici koşusu 20261128-2028
 1. **Uygulamada ne değişti:** İşçi ekranında («Δουλειές», «Συγκομιδή», «Σημείωση» sekmeleri) her düğme, seçim çipi ve yazı kutusu artık en az 72 px yüksekliğinde. Gözle görülen tek fark: üst köşedeki zil düğmesi biraz büyüdü (56 → 72 px). Sahip ekranları değişmedi.
 2. **Senin için faydası:** İşçiler eldivenle ya da güneşte daha kolay basar; yanlış düğmeye basma azalır. Bundan sonra işçi ekranına 72 px'ten küçük bir düğme eklenirse test hemen kırmızı olur.

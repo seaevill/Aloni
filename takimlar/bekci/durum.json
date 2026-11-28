@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-28",
   "son_denetim": {
-    "pr": "690",
-    "sha": "9cabbc421cfb8c197da1be5565332616248ac76f",
-    "takim": "aloni-gelistirme (ev-10 kural başına kontrast)",
+    "pr": "696",
+    "sha": "bfccab709001ee859758fb049b7e36bd273ae380",
+    "takim": "aloni-gelistirme (ev-13 UX çıtası turu, WebKit düzeltmesi)",
     "karar": "ONAY"
   },
   "denetim_sayaci": {
-    "onay": 36,
+    "onay": 38,
     "red": 5
   }
 }
