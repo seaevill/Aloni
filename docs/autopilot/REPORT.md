@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 00:55 Atina — yönetici koşusu 20261128-2242
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi; yeni iş alınmadı.
+2. **Senin için faydası:** Yok; yalnızca durum kaydı. Ana dal (main) yeşil: son birleşen kaydın tüm kontrolleri ve Cloudflare derlemesi başarılı.
+3. **Ne denendi, ne başarısız oldu:** Kural gereği önce açık iş bitirilir. Açık iş ev-13 (#696, UX çıtası testi): bekçi onayı var, GitHub'daki tüm testler yeşil, ama Cloudflare derlemesi («Workers Builds: aloni») o commit'te hâlâ başarısız (aynı saniyede düşmüş, kayıt yok). Bu yüzden birleştirilmedi. Boş commit ile yeniden tetiklemek yasak, bu yüzden takım çalıştırılmadı.
+4. **Önerim:** Cloudflare panelinden #696'nın derlemesini bir kez yeniden başlat; yeşil olunca sonraki koşu birleştirir. Sonra sıradaki onaylı iş ev-14 (hasat penceresi sınır testleri).
+5. **Senden gereken karar:** #696 için Cloudflare derlemesini yeniden başlatman ya da «#696'yı kapat» demen. Bu karar gelene kadar her koşu boşa geçer.
+
+PR: https://github.com/seaevill/Aloni/pull/696 (açık, birleşmedi). Bugünkü kod işi: 1. Zincir başlatılmadı. Birleşti ≠ canlıda.
+
 ## 2026-11-29 00:33 Atina — yönetici koşusu 20261128-2218
 1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Yalnızca bir test düzeltildi: «Σήμερα» ekranındaki «Χωράφια χωρίς αναμονή» kutusunun sayısını, açılan «Κοπή σήμερα» sayfasıyla karşılaştıran test.
 2. **Senin için faydası:** Gece yarısından (29 Kasım) beri bu test her PR'ı haksız yere kırmızı yapıyordu; artık doğru ölçüyor ve tarihe göre kendiliğinden bozulmuyor. Uygulamanın kendisi doğruydu: kutudaki sayı (bugün 2 tarla) sayfadaki «Χωρίς αναμονή» listesiyle tutarlı.
