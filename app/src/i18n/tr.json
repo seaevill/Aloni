@@ -7,6 +7,7 @@
   "farm.demo": "Demo çiftlik",
   "today.title": "Bugün",
   "today.counts": "Ekim: {plantings}",
+  "today.register": "{screen}: {count}",
   "crops.title": "Ürünler",
   "parcels.title": "Parseller",
   "stock.title": "Depo",

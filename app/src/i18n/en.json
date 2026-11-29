@@ -7,6 +7,7 @@
   "farm.demo": "Demo farm",
   "today.title": "Today",
   "today.counts": "Plantings: {plantings}",
+  "today.register": "{screen}: {count}",
   "crops.title": "Crops",
   "parcels.title": "Parcels",
   "stock.title": "Stock",

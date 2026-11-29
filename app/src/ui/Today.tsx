@@ -25,6 +25,7 @@ import { useRows, type Rows } from './useRows';
 import { dayOf, farmDay, parseDays, provenance, type Day } from '../weather/strip';
 import { cratesLogged, cratesPerDay, doneRecords } from '../summary/today';
 import { TodayDone, usePhoneDestinations } from './TodayDone';
+import { TodayRegister } from './TodayRegister';
 import './TomorrowSheet';
 import { BigNum, Sparkline } from './ds';
 import { Icon } from './icons/Icon';
@@ -314,6 +315,7 @@ export function Today() {
         </section>
       )}
       {loaded && has && <TodayNumbers ct={ct} harvests={harvestRows.rows ?? []} />}
+      {loaded && has && <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />}
       {loaded && has && (
         <div class="pair">
           <button class="btn big" data-testid="spray-open" onClick={() => setSpraying(true)}>{t('spray.add')}</button>

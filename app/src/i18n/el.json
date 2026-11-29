@@ -7,6 +7,7 @@
   "farm.demo": "Κτήμα επίδειξης",
   "today.title": "Σήμερα",
   "today.counts": "Φυτεύσεις: {plantings}",
+  "today.register": "{screen}: {count}",
   "crops.title": "Καλλιέργειες",
   "parcels.title": "Χωράφια",
   "stock.title": "Αποθήκη",

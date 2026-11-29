@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { useBack } from './backstack';
 import { activeFarm } from '../db';
 import { APP_NAME_EL, DEMO_FARM_ID } from '../config';
@@ -8,7 +8,7 @@ import { LANGS, LANG_META, lang, setLang, t } from '../i18n';
 import { Photos } from './Photos';
 import { MoreSettings } from './MoreSettings';
 import { lazyScreen } from './lazyScreen';
-import { tab, workerView } from './nav';
+import { openRegister, tab, workerView } from './nav';
 import { weeklyCopy } from '../content/weekly-report';
 import './more-v2.css';
 
@@ -39,7 +39,8 @@ function MenuIcon({ name }: { name: keyof typeof MENU_ICONS }) {
 }
 
 export function More() {
-  const [view, setView] = useState<'main' | 'info' | 'photos' | 'workers' | 'register' | 'orders' | 'weekly' | 'customers' | 'money' | 'settings'>('main');
+  const [view, setView] = useState<'main' | 'info' | 'photos' | 'workers' | 'register' | 'orders' | 'weekly' | 'customers' | 'money' | 'settings'>(openRegister.value ? 'register' : 'main');
+  useEffect(() => { openRegister.value = false; }, []);
   useBack(view !== 'main', () => setView('main'));
   if (view === 'settings') return <MoreSettings onBack={() => setView('main')} />;
   if (view === 'info') return <Info onBack={() => setView('main')} />;
