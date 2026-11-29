@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 07:47 Atina — yönetici koşusu 20261129-0523
+1. **Uygulamada ne değişti:** «Σήμερα» ekranının üstünde, bugün ilaçlanan ya da yeniden giriş süresi hâlâ süren her tarla için kırmızı bir kilit satırı çıkıyor: «Tarla · Επανείσοδος έως 30 Νοε 07:30». Etiket imzalı değilse ya da süre okunamıyorsa satır «Επανείσοδος: άγνωστο» der; hiçbir durumda «girilebilir» demez. Bu satır yalnızca senin (sahip) ekranında; işçi ekranı değişmedi.
+2. **Senin için faydası:** Sabah ekranı açınca hangi tarlaya ne zamana kadar kimseyi sokmaman gerektiğini tek bakışta görürsün. Süre yalnızca imzalı etiketten gelir; elle daha kısa yazılmış bir süre etiketteki süreyi kısaltamaz.
+3. **Ne denendi, ne başarısız oldu:** Yeni testler: kısa yazılmış süre, imzasız etiket, okunamayan saat ve Atina gece yarısı sınırı (hepsi geçti). Uygulamanın tüm testleri geçti (986 geçti; 18 test zaten önceden atlanıyordu). GitHub kontrollerinin hepsi (iPhone tarayıcısı dahil) ve Cloudflare derlemesi yeşil; bekçi ONAY verdi, birleşti. Eksik: önce/sonra ekran resmi eklenmedi. Bekçi notu: bir tarlada hem süresi bilinen hem bilinmeyen ilaçlama varsa yalnızca bilinen süre gösteriliyor; dünden kalan bilinmeyen süreler bu satırda çıkmıyor.
+4. **Önerim:** Sıradaki ev-26 (işçi «Δουλειές» ekranında boş iş kartının sırası ve dil seçici). Tasarım planı gelince (dv-7) bu kilit satırı koşullar kartına taşınacak.
+5. **Senden gereken karar:** Yok. Telefonda dene: bir tarlaya bugün ilaçlama kaydet → «Σήμερα» üstünde kırmızı satırı gör.
+
+PR: https://github.com/seaevill/Aloni/pull/722 (birleşti). Bugünkü kod işi: 6. Zincir: bir sonraki koşu hemen başlatıldı. Birleşti ≠ canlıda.
+
 ## 2026-11-29 07:15 Atina — yönetici koşusu 20261129-0506
 1. **Uygulamada ne değişti:** Ekranlarda hiçbir şey değişmedi. Karar motoruna (ilaçlama penceresi, doz, stok, yeniden giriş süresi) 14 sınır durumu için yeni otomatik testler eklendi: ondalık doz toplamı (1,5 + 0,25), aynı ürün için iki etiket satırı, sakin hava sınırı, rüzgâr/hamle/yağmur/sıcaklık sınırları, stok eşiğine tam eşitlik, gece yarısı başlayan 24 saatlik yeniden giriş süresi.
 2. **Senin için faydası:** «Tam sınırda» değerlerde uygulamanın güvenli tarafta kalması artık testle kilitli; ileride biri kodu değiştirip sınırı kaydırırsa testler hemen düşer. Ziraat mühendisinin onaylamadığı eşik sayıları testlere kopyalanmadı.
