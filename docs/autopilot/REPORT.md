@@ -12,6 +12,16 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 09:58 Atina — yönetici koşusu 20261129-0730
+1. **Uygulamada ne değişti:** İlaçlama kaydında başlangıç saati için dört hızlı düğme geldi: «πριν από 30 λεπτά», «πριν από 1 ώρα», «πριν από 2 ώρες», «πριν από 3 ώρες». İşçide «✓ Έγινε» sayfasında, sende ilaçlama formunda. Düğme, bitiş saatinden o kadar geri sayıp başlangıç kutusunu doldurur. Hiçbiri önceden seçili değil; bitiş saati yoksa düğmeler kapalı. Başka saat için kutu yerinde duruyor.
+2. **Senin için faydası:** Başlangıç saatini çoğu zaman tek dokunuşla yazarsın; uygulama yine de saati kendisi uydurmaz.
+3. **Ne denendi, ne başarısız oldu:** Takım önce testleri yazdı: düğmeler boş başlıyor, bitiş boşken saat üretilmiyor, bozuk tarih ve yaz saati geçişi doğru, işçi düğmeleri 72 px. Bekçi testleri kendisi koşturdu ve onayladı. GitHub'daki tüm kontroller (iPhone tarayıcısı dahil) ve Cloudflare derlemesi ilk seferde yeşil; birleşti. Eksik: işçi sayfasında alttaki sabit «Επιβεβαίωση» düğmesi ilk açılışta alt sıradaki iki düğmeyi örtüyor; aşağı kaydırınca dokunulabiliyor (bekçi denedi). Sahip formu için resim alınmadı.
+4. **Önerim:** Sıradaki ev-28. Sabit düğmenin örtmesi tasarım planındaki işçi ekranı işinde (dv-22) ele alınabilir.
+5. **Senden gereken karar:** Küçük: bu dört Yunanca yazı terim sözlüğünde yok (kısaltmasız düz sözcükler). Uygun mu, yoksa başka biçim mi istersin? Telefonda dene: Άλλα → işçi görünümü → bir işte «✓ Έγινε» → başlangıç düğmeleri.
+
+Resimler: önce https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-27-worker-before.png · sonra https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-27-worker-after.png
+PR: https://github.com/seaevill/Aloni/pull/727 (birleşti). Bugünkü kod işi: 8. Birleşti ≠ canlıda.
+
 ## 2026-11-29 09:21 Atina — yönetici koşusu 20261129-0718
 1. **Uygulamada ne değişti:** Bu koşuda uygulamada hiçbir şey değişmedi. Bugünün ilk tasarım incelemesi yapıldı (09:00'dan sonraki ilk koşu; yeni kod işi alınmadı).
 2. **Senin için faydası:** Son 24 saatte birleşen ekran değişiklikleri tasarım planıyla karşılaştırıldı; hangi farkın hangi sıradaki işle kapanacağı aşağıda.
