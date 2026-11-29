@@ -10,7 +10,8 @@ import { formatDateTimeYear, formatLocalIso, t, type I18nKey } from '../i18n';
 import { formatQty } from '../i18n/format';
 import { FLAG_KEYS } from './SprayForm';
 import { UNIT_KEYS } from './LabelUseForm';
-import { nameOf } from './screens';
+import { nameOf, retry } from './screens';
+import { ErrorState } from './states';
 import { useRows } from './useRows';
 import type { Flag } from '../spray/spray';
 import type { DoseUnit } from '@aloni/rules-core';
@@ -42,6 +43,9 @@ const SCREEN: Fmt = { ...FMT, when: formatDateTimeYear };
 export function Register({ onBack }: { onBack: () => void }) {
   const [sprays, links, plantings, parcels, crops, products, workers] = [useRows('job_spray'), useRows('job_plantings'), useRows('plantings'), useRows('parcels'), useRows('crops'), useRows('products'), useRows('workers')]; const lots = useRows('stock_lots');
   const demo = activeFarm.value === DEMO_FARM_ID;
+  // the tables load one after the other: a register drawn (or downloaded) before the last one has arrived would miss a product name or a field; nothing is shown or offered until all eight are in
+  const all = [sprays, links, plantings, parcels, crops, products, workers, lots];
+  const ready = all.every((q) => q.rows !== null);
   const lines = registerLines({ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }, { ...SCREEN, missing: t('register.missing') });
   const [editParcel, setEditParcel] = useState<Row | undefined>(undefined);
   const [controller, setController] = useState<Awaited<ReturnType<typeof loadController>>>();
@@ -65,7 +69,8 @@ export function Register({ onBack }: { onBack: () => void }) {
         <h1 tabIndex={-1}>{t('register.title')}{demo && <span class="badge">{t('badge.demo')}</span>}</h1>
       </header>
       <p class="badge blocked" data-testid="register-draft">{t('register.draft')}</p>
-      <RegisterFillIn data={data} readOnly={demo} onParcel={setEditParcel} />
+      {all.some((q) => q.failed) && <ErrorState onRetry={retry} />}
+      {ready && <RegisterFillIn data={data} readOnly={demo} onParcel={setEditParcel} />}
       <p class="muted">{t('register.generated', { d: formatDateTimeYear(new Date().toISOString()) })}</p>
       <p class="muted" data-testid="register-holder">{holderLine}</p>
       {!demo && (
@@ -76,14 +81,14 @@ export function Register({ onBack }: { onBack: () => void }) {
         </label>
       )}
       <div class="noprint register-actions">
-        <button class="btn" data-testid="register-csv" onClick={csv}>{t('register.csv')}</button>
-        <button class="btn" data-testid="register-json" onClick={json}>{t('register.json')}</button>
-        <button class="btn secondary" data-testid="register-csv-machine" onClick={machine}>{t('register.csv.machine')}</button>
-        <button class="btn secondary" data-testid="register-print" onClick={() => window.print()}>{t('register.print')}</button>
-        <button class="btn secondary" data-testid="register-csv-warnings" onClick={warnings}>{t('register.csv.warnings')}</button>
+        <button class="btn" data-testid="register-csv" disabled={!ready} onClick={csv}>{t('register.csv')}</button>
+        <button class="btn" data-testid="register-json" disabled={!ready} onClick={json}>{t('register.json')}</button>
+        <button class="btn secondary" data-testid="register-csv-machine" disabled={!ready} onClick={machine}>{t('register.csv.machine')}</button>
+        <button class="btn secondary" data-testid="register-print" disabled={!ready} onClick={() => window.print()}>{t('register.print')}</button>
+        <button class="btn secondary" data-testid="register-csv-warnings" disabled={!ready} onClick={warnings}>{t('register.csv.warnings')}</button>
       </div>
-      {sprays.rows && lines.length === 0 && <p class="muted" data-testid="register-empty">{t('register.empty')}</p>}
-      {lines.map((l, i) => (
+      {ready && lines.length === 0 && <p class="muted" data-testid="register-empty">{t('register.empty')}</p>}
+      {ready && lines.map((l, i) => (
         <div class="card register-record" key={`${l.record}-${i}`} data-testid="register-line">
           {(l.product || l.when) && <div class="register-record-head">
             {l.product && <h2 data-testid="register-record-product">{t('labeluse.line', { name: t('register.col.product'), value: l.product })}</h2>}

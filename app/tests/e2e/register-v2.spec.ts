@@ -103,3 +103,32 @@ test('the register counts the records that need completing and lists what each l
   const evidence = process.env.AR2A_SHOT;
   if (evidence) await page.screenshot({ path: evidence, animations: 'disabled' });
 });
+
+// hata-3 root cause: the register read its tables one after the other and drew a half-loaded list (a spraying whose product had not arrived yet), and the first test read that list too early.
+test('the register shows nothing and offers no download until every table has loaded (a slow products table), then the full list (375 px)', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript(() => {
+    const orig = IDBIndex.prototype.getAll;
+    IDBIndex.prototype.getAll = function (this: IDBIndex, ...a: Parameters<IDBIndex['getAll']>) {
+      const req = orig.apply(this, a);
+      if (this.objectStore.name !== 'products' || !(window as unknown as { __slow?: boolean }).__slow) return req;
+      let handler: ((e: Event) => void) | null = null;
+      Object.defineProperty(req, 'onsuccess', { configurable: true, get: () => handler, set: (fn) => { handler = fn; req.addEventListener('success', (e) => { setTimeout(() => (fn as (e: Event) => void).call(req, e), 2500); }); } });
+      return req;
+    } as typeof IDBIndex.prototype.getAll;
+  });
+  await page.goto('/');
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.evaluate(() => { (window as unknown as { __slow?: boolean }).__slow = true; });
+  await page.getByTestId('open-register').click();
+  await expect(page.getByTestId('register')).toBeVisible();
+  await page.waitForTimeout(800);   // the other tables have arrived by now; products have not
+  await expect(page.getByTestId('register-fillin')).toHaveCount(0);   // no half-loaded list
+  await expect(page.getByTestId('register-line')).toHaveCount(0);
+  for (const tid of ['register-csv', 'register-json', 'register-csv-machine', 'register-csv-warnings', 'register-print']) await expect(page.getByTestId(tid)).toBeDisabled();   // a download now would miss the products
+  await expect(page.getByTestId('register-fillin')).toBeVisible({ timeout: 8_000 });   // then the full list at once
+  for (const tid of ['register-csv', 'register-json', 'register-csv-machine', 'register-csv-warnings', 'register-print']) await expect(page.getByTestId(tid)).toBeEnabled();
+  await expect(page.getByTestId('register-fillin-rec').first().locator('strong')).not.toHaveText(/^( · .*)?$/);   // every record already carries its product name
+});
