@@ -13,9 +13,10 @@
       "onay": "Bora, 27 Kasım 2026 (çiftçi ve gerçek kullanıcı geri bildirimi) — is-6 metninden (bölünen parça)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "bora-bekliyor",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-6 (Σήμερα özet kutuları): (a) ev-22 kararıyla ekim sayısı kalır, (c) Bora 28 Kasım «tercih yok» dediği için ekleme düğmeleri kalır; sorulacak bir şey kalmadı. Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "q-2",
@@ -103,48 +104,16 @@
       "son_deneme": null
     },
     {
-      "id": "ev-16",
-      "baslik": "[P2] Altın testler: QA P0-3 dersini koruyan NEG-P0-3-sow-not-on-flagged-parcels vakası LANDED listesine girsin (SOW kodu var); R07'nin ROT'un bugün desteklediği karar parçaları koşsun; STATUS'taki sayı gerçek değerle yazılsın (21/27 → 22–23/27). ~250 satır.",
-      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 4-accuracy 1b/1c, iş 4 (docs/proto/QA-REPORT.md P0-3)",
-      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "ev-17",
-      "baslik": "[P2] Eski uygulama altın test düzeneği (app/tests/unit/golden.test.ts, 18 eskimiş atlama) kaldırılsın ya da şekil kontrolüne insin; docs/STATUS.md:176 ve fixtures/golden/README.md sayıları düzeltilsin ve sayı LANDED.length'ten üretilsin (eskiyen sayı bir daha olmasın). ~−90 satır. Test SİLİNMEZ; yalnızca şekil kontrolüne indirilir (kurallar: silerek geçirme yasak).",
-      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 4-accuracy 1e, iş 5, «tek kaynak» ortam önerisi",
-      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "ev-18",
-      "baslik": "[P2] rules-core kapsama kapısı: @vitest/coverage-v8 5.1.1, eşik bugünkü değer (ifade 95, dal 91; yalnızca yükselir), check işinde; 73 mutantlık betik scripts/mutants.mjs olarak elle çalıştırılan araç. Ücretli servis yok. ~120 satır (kilit dosyası hariç).",
-      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 4-accuracy ortam önerisi (kapsama + mutasyon kapısı)",
-      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "ev-19",
       "baslik": "[P2] Yunanca hitap birliği: Ταμείο, Παραγγελίες ve Ημερολόγιο σεζόν'daki 6 senli emir («Γράψε», «Διάλεξε», «Φόρτωσε»…) kibar çoğula («Γράψτε»…); i18n lint testi senli emir kipini yakalasın (kaçma denemesi testiyle). ~80 satır.",
       "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 1-usability U16",
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dt-2 (Yunanca metin turu): senli emir düzeltmesi ve lint testi dt-2'nin içinde. Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-20",
@@ -153,20 +122,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "ev-21",
-      "baslik": "[P3] İlk yükleme bütçesi mandal olsun: ölçülen bayt commit'li JSON'da, %2'den fazla büyüme kırmızı, sınır yalnızca DECISIONS satırıyla yükselir (bir haftada 4 kez yükseltilmişti); ilk ziyaretteki toplam aktarım not olarak yazılır. ~80 satır.",
-      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 2-interface UI-19, ENV-5",
-      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dt-1 (bozuk görünen şeyler, bulgu 86): açılış logosu ve aynı e2e kontrolü dt-1'in içinde. Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-22",
@@ -175,9 +134,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-6 (KPI kutuları çıkar) + dv-8 (Κοπή bloğu); «σύνολο 7 ημερών» altyazısı dv-11'de (Παραγγελίες sekmesi). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-23",
@@ -186,9 +146,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-7 (koşullar kartı): hava özeti kartın içinde; Σήμερα'da olup weather sayfasında olmayan Υγρασία önce weather sayfasına eklenir (e2e), ancak ondan sonra tam hava şeridi gövdeden çıkar (tekrar olmasın diye ev-23'ün «yerinde kalır» sözü değişti; değer kaybı yok). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-24",
@@ -199,7 +160,8 @@
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı): ev-24 şimdilik Σήμερα'nın en üstüne tek satır ekler; dv-7 koşullar kartı gelince satır o karta taşınır (ar-2b'nin Μητρώο satırı da)."
     },
     {
       "id": "ev-25",
@@ -208,9 +170,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-10 (Σήμερα'da tek yükleme satırı) + dv-11 (pano Παραγγελίες sekmesinde); Σήμερα'ya tam pano gelmez (27 Kasım çiftçi geri bildirimi). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-26",
@@ -885,6 +848,53 @@
       "son_deneme": null
     },
     {
+      "id": "dv-26",
+      "baslik": "[Tasarım] Αρχείο ψεκασμών ekranı yeni bileşenlere: uygulama çubuğu, gruplu liste, durum çipleri; büyük harf vurgusu yerine cümle düzeni; yazdırma çıktısı değişmez. Bitti sayılır: ekran dv-1 bütçesinin altında (yeni değer yazılır), yazdırma testleri değişmeden yeşil, önce/sonra resmi. ≤ 450 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-26-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 36; council/1-visual.md §4 dilim 16",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-27",
+      "baslik": "[Tasarım] Ταμείο ve Πελάτες ekranları yeni bileşenlere: tek birincil düğme, bilgi notu hata gibi görünmez, müşteri telefonu tıklanınca arar (tel:), tutarlar dt-3 biçiminde. Bitti sayılır: görünüm başına bir birincil düğme (test), kuruş testleri değişmeden yeşil, önce/sonra resmi. ≤ 450 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-27-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 37; council/1-visual.md §4 dilim 16",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-28",
+      "baslik": "[Tasarım] Kalan ekranlar: Ρυθμίσεις, Εργάτες, Πληροφορίες, Ημερολόγιο σεζόν yeni bileşenlere; boşalan *-v2.css dosyaları ve kullanılmayan eski değişkenler silinir. Bitti sayılır: eski değişken adlarına başvuru 0 (dv-2 testi), tüm ekranlar dv-1 bütçesinde, önce/sonra resmi. ≤ 450 satır; aşarsa ekran başına böl. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-28-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 38; council/1-visual.md §4 dilim 16",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dt-11",
+      "baslik": "[Detay] Sözlük ve sahip seçimleri (bulgular 3, 5, 12, 13, 22, 90, 75, 77, 82 ve yeni tasarım başlıkları): sekme «Φυτά» mı «Καλλιέργειες» mi; «μπλοκαρισμένες» yerine hangi fiil; «Εμβαδόν» mı «Έκταση» mı; iPhone'daki «Ana ekrana ekle» etiketinin tam Yunancası; «Πληροφορίες» grup başlığı; «Συνθήκες σήμερα» ve «Μην μπείτε» başlıkları; gübre de listelendiği hâlde ürünler satırı «Σκευάσματα» olsun mu; koyu tema olsun mu; hasatta yarım kasa; başlangıç saati önceden dolsun mu; ana ekran adı «Αλώνι» olsun mu. Önce sözlük (docs/i18n/glossary-el.md), sonra metinler. ~60 satır.",
+      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra – (Bora'yı bekler); council/3-details.md toplu iş 11 ve docs/design/v2/PLAN.md §9",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "ev-29",
       "baslik": "[P1] Karar motoru rotasyon (ROT): etiketin en fazla uygulama sayısı ve en kısa aralığı aşılınca engellesin (imzalı maxApps). Sezon tanımı ve grup sınırları [SET]: ziraat mühendisi onayı ister.",
       "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 3-engine BUG-4",
@@ -962,6 +972,50 @@
       "son_deneme": null
     },
     {
+      "id": "ev-16",
+      "baslik": "[P2] Altın testler: QA P0-3 dersini koruyan NEG-P0-3-sow-not-on-flagged-parcels vakası LANDED listesine girsin (SOW kodu var); R07'nin ROT'un bugün desteklediği karar parçaları koşsun; STATUS'taki sayı gerçek değerle yazılsın (21/27 → 22–23/27). ~250 satır.",
+      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 4-accuracy 1b/1c, iş 4 (docs/proto/QA-REPORT.md P0-3)",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "ev-17",
+      "baslik": "[P2] Eski uygulama altın test düzeneği (app/tests/unit/golden.test.ts, 18 eskimiş atlama) kaldırılsın ya da şekil kontrolüne insin; docs/STATUS.md:176 ve fixtures/golden/README.md sayıları düzeltilsin ve sayı LANDED.length'ten üretilsin (eskiyen sayı bir daha olmasın). ~−90 satır. Test SİLİNMEZ; yalnızca şekil kontrolüne indirilir (kurallar: silerek geçirme yasak).",
+      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 4-accuracy 1e, iş 5, «tek kaynak» ortam önerisi",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "ev-18",
+      "baslik": "[P2] rules-core kapsama kapısı: @vitest/coverage-v8 5.1.1, eşik bugünkü değer (ifade 95, dal 91; yalnızca yükselir), check işinde; 73 mutantlık betik scripts/mutants.mjs olarak elle çalıştırılan araç. Ücretli servis yok. ~120 satır (kilit dosyası hariç).",
+      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 4-accuracy ortam önerisi (kapsama + mutasyon kapısı)",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "ev-21",
+      "baslik": "[P3] İlk yükleme bütçesi mandal olsun: ölçülen bayt commit'li JSON'da, %2'den fazla büyüme kırmızı, sınır yalnızca DECISIONS satırıyla yükselir (bir haftada 4 kez yükseltilmişti); ilk ziyaretteki toplam aktarım not olarak yazılır. ~80 satır.",
+      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 2-interface UI-19, ENV-5",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "ev-36",
       "baslik": "[P2] Karar motoru PHI-GUARD ileri tetik: imzalı PHI bitişi hasat başlangıcı eksi tampondan sonraysa «hızlı hasat ve gözlem» yolu (bilgi olarak). Tampon [SET]: ziraat mühendisi onayı ister.",
       "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 3-engine BUG-13",
@@ -1001,9 +1055,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-5 (temel öğeler: odak, başlık sırası, bağlantı/düğme rengi) + dv-7 (Σήμερα'daki «Καιρός ›» düğmesi). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-40",
@@ -1034,9 +1089,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-20 (tarla sayfası sırası, ilaçlama satırında ürün adı) + dv-21 (liste: «1 από 2 ελεύθερες», «Χωρίς αναμονή»). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-43",
@@ -1056,9 +1112,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-3 (tasarım sistemi v2 değişkenleri; 22 yinelenen değişken orada silinir, yinelenme testi dv-2'de). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-45",
@@ -1093,9 +1150,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dt-2 (Yunanca metin turu: «φύτευση», menü etiketi, tek bekleme ifadesi). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-48",
@@ -1126,9 +1184,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "birlesti-dv",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-11 (7 günlük çubuklar Παραγγελίες sekmesinde) + dv-13 (768 px'te çubuk ve kart hizası). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-51",
@@ -1346,8 +1405,12 @@
     "Ταμείο veresiye (PR #604): Yunanca «Απλήρωτο / Πληρώθηκε / Δεν πληρώθηκε ακόμα / Απλήρωτα από πελάτες» terimleri docs/i18n/glossary-el.md içinde yok; Bora sözlük onayı versin ya da başka terim söylesin.",
     "Ταμείο kasa fiyatı (is-2c): «Κλούβες», «Προηγούμενη τιμή: … ανά κλούβα», «Χρήση» Yunanca terimleri docs/i18n/glossary-el.md içinde yok (yalnızca «κλούβα» var); Bora sözlük onayı versin ya da başka terim söylesin.",
     "q-2 restore-drill.spec.ts:25: takım, hesap silme penceresinde yazının kutuda kaldığını doğrulayan bir iddia (toHaveValue) eklemeyi öneriyor; testi sıkılaştırır, bir sonraki düşmede hangi adımın bozulduğunu gösterir. Bora «evet» derse ayrı iş olarak sıraya girer.",
-    "is-6b-2 (a): Σήμερα'da «Για κοπή σήμερα» sayısı ekim (φυτεύσεις) sayıyor, «Χωράφια χωρίς αναμονή» kutusu tarla sayıyor. Tek satıra inecekse hangisi kalsın: ekim sayısı mı, tarla sayısı mı, ikisi bir satırda mı?",
-    "is-6b-3 (c): Σήμερα'da ilaçlama/hasat/iş ekleme düğmeleri hem hızlı ekleme (QuickAdd) bölümünde hem sayfanın başka yerinde var. Tekrar kalkacaksa hangisi kalsın: hızlı ekleme bölümü mü, sayfadaki düğmeler mi? (Düğme işlevi silinmez, yalnızca tekrar kalkar.)",
+    "is-6b-2 (a): Σήμερα'da «Για κοπή σήμερα» sayısı ekim (φυτεύσεις) sayıyor, «Χωράφια χωρίς αναμονή» kutusu tarla sayıyor. Tek satıra inecekse hangisi kalsın: ekim sayısı mı, tarla sayısı mı, ikisi bir satırda mı? — 2026-11-28 gece: is-6b-4 tasarım planıyla dv-6'ya katıldı; bu soru cevaplanmış sayılır (a: ev-22 kararı, c: Bora 28 Kasım «tercih yok»).",
+    "is-6b-3 (c): Σήμερα'da ilaçlama/hasat/iş ekleme düğmeleri hem hızlı ekleme (QuickAdd) bölümünde hem sayfanın başka yerinde var. Tekrar kalkacaksa hangisi kalsın: hızlı ekleme bölümü mü, sayfadaki düğmeler mi? (Düğme işlevi silinmez, yalnızca tekrar kalkar.) — 2026-11-28 gece: is-6b-4 tasarım planıyla dv-6'ya katıldı; bu soru cevaplanmış sayılır (a: ev-22 kararı, c: Bora 28 Kasım «tercih yok»).",
+    "dt-11 (tasarım planı 2026-11-28, docs/design/v2/PLAN.md §9): sekme adı «Φυτά» mı «Καλλιέργειες» mi; «μπλοκαρισμένες» yerine fiil; «Εμβαδόν» mı «Έκταση» mı; iPhone'daki «Ana ekrana ekle» etiketinin tam Yunancası; «Πληροφορίες» grup başlığı; «Συνθήκες σήμερα» ve «Μην μπείτε» başlıkları; ürünler satırı «Σκευάσματα» olsun mu (gübreler de orada); koyu tema olsun mu.",
+    "dt-9 (bulgu 82): telefonun ana ekranındaki ad «Aloni» yerine Yunanca «Αλώνι» olsun mu? Ad hâlâ geçici; cevap gelene kadar değişmez.",
+    "Tasarım planındaki yeni Yunanca ifadeler docs/i18n/glossary-el.md içinde yok: «Ιστορικό καλλιέργειας», «Όλο το ιστορικό», «Φεύγουν σήμερα/αύριο: λείπουν N», «Οι δουλειές μου», «Στοιχεία χωραφιού». Bora (ya da Yunanca editör) onaylayana kadar dilimler mevcut anahtarları kullanır.",
+    "dt-10 (bulgu 75 ve 77): hasatta yarım kasa yazılabilsin mi; ilaçlama ve «Έγινε» formunda başlangıç saati önceden dolsun mu, yoksa süre mi sorulsun? Cevap gelene kadar bugünkü davranış kalır.",
     "Σήμερα'daki iki yerde duran ekleme düğmeleri: Bora 28 Kasım 2026'da tercih belirtmedi; dokunulmaz.",
     "is-9 sonrası: RUNBOOK.md ve docs/milestones/DEMO-SEASON-TEST.md hâlâ eski yolu («Άλλα → Σύνδεση», «Άλλα → Επίδειξη…») yazıyor; artık arada «Ρυθμίσεις και σύνδεση» adımı var. Bora onaylarsa belge güncellemesi ayrı iş olarak sıraya girer.",
     "is-10 sonrası: docs/design/feature-inventory-2026-11-24.md hâlâ kaldırılan parcel-sketch-open / parcel-sketch-overview satırlarını listeliyor; Bora onaylarsa belge güncellemesi ayrı iş olarak sıraya girer.",
