@@ -1485,8 +1485,8 @@
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "yönetici koşusu 20261129-1008 (zincir) — yalnızca rapor",
-    "sonuc": "Kod işi yok: 29 Kasım günlük sınırı (12) dolu. Main 59d73c7 yeşil. Açık iş PR'ı ve önizleme yok."
+    "is": "yönetici koşusu 20261129-1019 — yalnızca rapor",
+    "sonuc": "Kod işi yok: 29 Kasım günlük sınırı (12) dolu. Main cc61d78 kırmızı değil (bitmiş kontroller yeşil). Açık iş PR'ı ve önizleme yok; günün tasarım incelemesi bugün yapıldı."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }

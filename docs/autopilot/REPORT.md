@@ -12,6 +12,13 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 12:19 Atina — yönetici koşusu 20261129-1019
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
+3. **Ne denendi, ne başarısız oldu:** Kod işi alınmadı, çünkü bugünün 12 kod işi sınırı dolu (son iş dv-1, #735). Ana dal kırmızı değil (son kayıt PR'ının bitmiş kontrolleri ve Cloudflare derlemesi yeşil; iPhone tarayıcısı testleri koşu sırasında sürüyordu). Açık iş PR'ı ya da önizleme yok. Günün tasarım incelemesi bu sabah yapıldı. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) sıradaki dv-2 (stil bekçileri, önizlemeli). Akşam 19:00'dan sonraki ilk koşu «Günün arayüz değişiklikleri» listesini yazacak.
+5. **Senden gereken karar:** Yok.
+
 ## 2026-11-29 12:08 Atina — yönetici koşusu 20261129-1008
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
 2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
