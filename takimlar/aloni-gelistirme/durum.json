@@ -1461,8 +1461,8 @@
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "ev-26 (#724) — yönetici koşusu 20261129-0554 (zincir)",
-    "sonuc": "Main d14e429 yeşil. ev-26 alındı, PR #724; CI axe hatası takımca düzeltildi, bekçi yeniden ONAY 42c2dbb; labeluse.spec.ts:119 aralıklı hatası bir kez yeniden koşuldu (düzeltme değil); birleşti (bc03903). simdi boş. Kod işi 29 Kasım: 7."
+    "is": "tasarım incelemesi — yönetici koşusu 20261129-0718 (09:00 sonrası ilk koşu, YONETICI §4 tasarım incelemesi)",
+    "sonuc": "Main 0bf4847 yeşil, simdi boş, açık önizleme yok. Yeni kod işi alınmadı (tasarım incelemesi kod işi sayılmaz). Son 24 saatte birleşen ekran değişiklikleri (ev-24 #722, ev-26 #724, ev-12 #694, ev-9 #688, ev-1 #669, ev-2 #671) 375 px tam sezon Demo ile ölçüldü; tutanak REPORT.md. Sıra değişmedi. Kod işi 29 Kasım: 7."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
