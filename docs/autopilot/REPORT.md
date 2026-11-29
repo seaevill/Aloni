@@ -22,6 +22,8 @@ Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygu
 Resimler: önce https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2b-simera-before.png · sonra https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2b-simera-after.png
 PR: https://github.com/seaevill/Aloni/pull/733 (birleşti). Bugünkü kod işi: 11. Birleşti ≠ canlıda.
 
+**Aralıklı test notu:** Bu kayıt PR'ında (#734, yalnızca belge) ar-2a'nın yeni kayıt defteri testi iPhone tarayıcısında iki denemede de düştü: deneme kaydının eksik listesi boş okundu. Aynı kod ana dalda geçti. Neden kesin değil; büyük olasılıkla test, liste ekrana çizilmeden okuyor. Uygulamanın kendisinde hata görülmedi. Testi sağlamlaştırmak bakım maddesi q-2'ye not edildi; test gevşetilmeyecek.
+
 ## 2026-11-29 10:29 Atina — yönetici koşusu 20261129-0810
 1. **Uygulamada ne değişti:** İlaçlama kayıt defteri ekranında («Αρχείο ψεκασμών») artık kaç kaydın tamamlanması gerektiği yazıyor («N εγγραφές χρειάζονται συμπλήρωση») ve altında her kayıt için eksik alanlar tek tek listeleniyor. Her satırdan eksik değerin yazıldığı yere gidiliyor: ürünün ruhsat numarası kaydın içindeki kutudan, tarlanın ΟΣΔΕ'si tarla düzenleme formundan, ilaçlamanın başlangıç saati, BBCH ve dozu ilaçlama düzeltme satırından («Διόρθωση»). Düzeltme eski kaydı silmez, yeni satır ekler. Hiçbir değer kendiliğinden dolmuyor, kutular boş başlıyor. Ürün adı, alan ve EPPO kodu gibi yazılacak yeri olmayan eksikler yalnızca listede görünüyor. Demo çiftliğinde liste görünür ama yazma düğmesi yok.
 2. **Senin için faydası:** Denetimden önce kayıt defterinde neyin eksik olduğunu bir bakışta görür, her eksiği tek dokunuşla doğru yerden tamamlarsın.

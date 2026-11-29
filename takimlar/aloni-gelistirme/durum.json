@@ -31,7 +31,8 @@
         "tarih": "2026-11-27",
         "sonuc": "kök neden kanıtlanamadı, kod değişmedi, PR yok: restore-drill.spec.ts:25 (CI run 45935919215) iki denemede de hesap silme sayfasında takıldı, yazı kutusu boş kalmış; yerelde CPU yüküyle 10/10 geçti",
         "pr": null
-      }
+      },
+      "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690."
     },
     {
       "id": "q-2b",
