@@ -22,7 +22,7 @@
       "id": "hata-3",
       "baslik": "[Hata] Ara sıra düşen test: app/tests/e2e/register-v2.spec.ts:78 (Μητρώο eksik alan kodları listesi; beklenen 4 kod, gelen farklı) — PR #748 CI run 46302500839, shard 2/3, 2026-11-29 19:47 UTC düştü, yeniden koşunca geçti; main 18:28'de yeşildi. Kök nedeni bul (saat/tarih bağımlılığı, Demo sezonunun bugüne kayması ya da sıra), gevşetmeden düzelt; yeşil tekrar düzeltme sayılmaz.",
       "kaynak": "CI run 46302500839 (PR #748)",
-      "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (bu testi kök nedeniyle, gevşetmeden düzeltin; bundan sonra bulunan hata düzeltmeleri sormadan sıraya girer)",
+      "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (bu testi kök nedeniyle, gevşetmeden düzeltin; bundan sonra testlerde ya da çok kırılgan durumlarda çıkan bu tür hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
