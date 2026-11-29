@@ -19,6 +19,17 @@
       "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-6 (Σήμερα özet kutuları): (a) ev-22 kararıyla ekim sayısı kalır, (c) Bora 28 Kasım «tercih yok» dediği için ekleme düğmeleri kalır; sorulacak bir şey kalmadı. Kayıt silinmedi; işi o madde yapar."
     },
     {
+      "id": "hata-3",
+      "baslik": "[Hata] Ara sıra düşen test: app/tests/e2e/register-v2.spec.ts:78 (Μητρώο eksik alan kodları listesi; beklenen 4 kod, gelen farklı) — PR #748 CI run 46302500839, shard 2/3, 2026-11-29 19:47 UTC düştü, yeniden koşunca geçti; main 18:28'de yeşildi. Kök nedeni bul (saat/tarih bağımlılığı, Demo sezonunun bugüne kayması ya da sıra), gevşetmeden düzelt; yeşil tekrar düzeltme sayılmaz.",
+      "kaynak": "CI run 46302500839 (PR #748)",
+      "onay": "Bora, 27 Kasım 2026 (bakım: ana dal ve testler sağlam tutulur; YONETICI §4 adım 1)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "hata-1",
       "baslik": "[Hata] Σήμερα'daki kırmızı yeniden giriş satırında kilit simgesi iki kez görünüyor (ev-24, #722 sonrası); tek simge kalsın. Önce bunu yakalayan kırmızı test, 375 px önce/sonra resmi.",
       "kaynak": "docs/wiki: sağ kolun 29 Kasım önce/sonra karşılaştırması (scratchpad ba-1-today.png; ev-24 #722 ve ev-26 sonrası)",
