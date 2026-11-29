@@ -32,7 +32,7 @@
         "sonuc": "kök neden kanıtlanamadı, kod değişmedi, PR yok: restore-drill.spec.ts:25 (CI run 45935919215) iki denemede de hesap silme sayfasında takıldı, yazı kutusu boş kalmış; yerelde CPU yüküyle 10/10 geçti",
         "pr": null
       },
-      "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690. 2026-11-29 ikinci kanıt (yine PR'da, main'de değil): PR #735 SHA 84156cd, CI run 46249061477, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (eksik kod listesi boş); main e344c12'de geçti. Tek yeniden koşuda yeşil."
+      "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690. 2026-11-29 ikinci kanıt (yine PR'da, main'de değil): PR #735 SHA 84156cd, CI run 46249061477, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (eksik kod listesi boş); main e344c12'de geçti. Tek yeniden koşuda yeşil. 2026-11-29 üçüncü kanıt, bu kez MAIN'de: main b20770d (#739, yalnız belge), CI run 46257286833, job 141328747211, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste; ekranda «8 εγγραφές χρειάζονται συμπλήρωση» çizilmişti). Önceki main 24c4f05'te geçti. Main kırmızı; günlük sınır (12) dolu olduğu için 20261129-1218 koşusu düzeltme almadı. Yarın §4 adım 1 (main kırmızı) ya da adım 4 (main'de yeni kanıt) ile alınmalı."
     },
     {
       "id": "q-2b",
@@ -1485,8 +1485,8 @@
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "yönetici koşusu 20261129-1119 — yalnızca rapor",
-    "sonuc": "Kod işi yok: 29 Kasım günlük sınırı (12) dolu. Main 24c4f05 yeşil (tüm kontroller ve Workers Builds). Açık iş PR'ı ve önizleme yok; günün tasarım incelemesi bugün yapıldı."
+    "is": "yönetici koşusu 20261129-1218 — yalnızca rapor",
+    "sonuc": "Kod işi yok: 29 Kasım günlük sınırı (12) dolu. Main b20770d KIRMIZI: e2e 2/3 register-v2.spec.ts:78 iki denemede düştü (q-2'ye kanıt yazıldı), check bu yüzden kırmızı; Workers Builds yeşil. Açık iş PR'ı ve önizleme yok."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
