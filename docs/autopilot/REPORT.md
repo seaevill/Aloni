@@ -12,6 +12,25 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 19:20 Atina — yönetici koşusu 20261129-1719
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Akşam özeti: bugün uygulamada neyin değiştiği aşağıda tek listede.
+3. **Ne denendi, ne başarısız oldu:** Ana dal **yeşil** (son kayıt birleşmesi #744: GitHub kontrollerinin hepsi ve Cloudflare derlemesi başarılı). Bugünün 12 kod işi sınırı dolu olduğu için iş alınmadı. Açık iş PR'ı yok. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) ilk iş q-2: ilaçlama kayıt defteri testini sağlamlaştırmak (liste çizilene kadar beklemek; test gevşetilmeden). Sonra dv-2.
+5. **Senden gereken karar:** Yok. Bakman için bekleyen önizleme yok.
+
+### Günün arayüz değişiklikleri (29 Kasım)
+**Bakmanı bekleyen önizlemeler:** yok (açık «[Önizleme]» PR'ı yok).
+**Bugün birleşenler (birleşti ≠ canlıda):**
+- Σήμερα: kayıt defterinde tamamlanması gereken kayıtlar için tek satır; dokununca kayıt defteri açılır (#733). Resim: [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2b-simera-before.png) · [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2b-simera-after.png)
+- Μητρώο (ilaçlama kayıt defteri): kaç kaydın eksik olduğu ve her kayıtta hangi alanın eksik olduğu listesi (#731). Resim: [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2a-mitroo-before.png) · [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2a-mitroo-after.png)
+- İlaçlama «bitti» penceresi ve ilaçlama formu: başlama saati için hızlı seçim düğmeleri (#727). Resim: [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-27-worker-before.png) · [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-27-worker-after.png)
+- İşçi ekranı Δουλειές: boş iş kartı önce ne/nerede/ne zaman gösterir; sayfa sırası benim işlerim → açık işler → notlar; dil seçimi tek düğme; alt çubuk tek satır (#724). Resim yok.
+- Σήμερα: bugün ilaçlanan tarlalar için kırmızı «Επανείσοδος έως …» satırı; süre bilinmiyorsa «Επανείσοδος: άγνωστο» (#722). Resim yok.
+- Ekim önerisi kuralı (#729), ekran yüksekliği bekçisi (#735) ve test işleri (#720, #718, #714, #696, #698): ekranda görünen değişiklik yok.
+
+PR: https://github.com/seaevill/Aloni/pull/733 · https://github.com/seaevill/Aloni/pull/731 · https://github.com/seaevill/Aloni/pull/727 · https://github.com/seaevill/Aloni/pull/724 · https://github.com/seaevill/Aloni/pull/722 . Birleşti ≠ canlıda.
+
 ## 2026-11-29 18:18 Atina — yönetici koşusu 20261129-1618
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
 2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
