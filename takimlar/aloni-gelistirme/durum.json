@@ -254,9 +254,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-29",
+        "sonuc": "PR #733 birleşti (2555a70): Σήμερα'da tek satır «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» (ar-2a sayımı fillInRecords ile aynı; 0 iken yok; dokununca Αρχείο ψεκασμών açılır; yalnız sahip). Bekçi ONAY 64fbc03, tüm kontroller ilk seferde yeşil.",
+        "pr": 733
+      }
     },
     {
       "id": "dv-1",
@@ -1467,16 +1471,17 @@
     "ev-13 bulgusu (2026-11-29): tarla detayında ekim düğmesindeki ürün adı (<strong>, ParcelDetail.tsx .planting-open) Chromium'da 13,33 px; WebKit'te (iPhone) ihlal yok. Ayrı bir ev maddesi açılsın mı? (bekçi notu, onaysız iş alınmaz)",
     "«Γλώσσα» docs/i18n/glossary-el.md sözlüğünde yok (işçi dil düğmesi ve more.language zaten kullanıyor). Sözlüğe eklensin mi? (bekçi notu, ev-26 #724)",
     "ev-27 (PR #727): başlangıç saati çiplerinin Yunanca yazıları «πριν από 30 λεπτά / πριν από 1 ώρα / πριν από 2 ώρες / πριν από 3 ώρες» docs/i18n/glossary-el.md içinde yok (düz zaman sözcükleri, kısaltmasız); Bora sözlüğe eklensin mi ya da başka biçim mi söylesin.",
-    "ar-2a (PR #731): «εγγραφή / εγγραφές χρειάζονται συμπλήρωση» — «εγγραφή» docs/i18n/glossary-el.md içinde yok (register.col.record zaten kullanıyor); sözlüğe eklensin mi? Ayrıca düzeltme satırındaki BBCH kutusunun mevcut «(προαιρετικό)» etiketi Μητρώο'dan açılınca tam uymuyor; sözlükte karşılığı yok, başka söz ister misin?"
+    "ar-2a (PR #731): «εγγραφή / εγγραφές χρειάζονται συμπλήρωση» — «εγγραφή» docs/i18n/glossary-el.md içinde yok (register.col.record zaten kullanıyor); sözlüğe eklensin mi? Ayrıca düzeltme satırındaki BBCH kutusunun mevcut «(προαιρετικό)» etiketi Μητρώο'dan açılınca tam uymuyor; sözlükte karşılığı yok, başka söz ister misin?",
+    "ar-2b (PR #733): madde metni «Μητρώο:» diyordu; «Μητρώο» docs/i18n/glossary-el.md içinde yok, bu yüzden Σήμερα satırı ekranın mevcut adını kullanıyor: «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση». «Μητρώο» mu istersin (sözlüğe eklenir), yoksa böyle kalsın mı?"
   ],
   "gunluk": {
     "tarih": "2026-11-29",
-    "kod_isi": 10
+    "kod_isi": 11
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "ar-2a — yönetici koşusu 20261129-0810",
-    "sonuc": "PR #731 birleşti (d3448ca). Main 11b20fa yeşildi. Kod işi 29 Kasım: 10."
+    "is": "ar-2b — yönetici koşusu 20261129-0837",
+    "sonuc": "PR #733 birleşti (2555a70). Main 356d394 yeşildi. Kod işi 29 Kasım: 11."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
