@@ -239,9 +239,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-29",
+        "sonuc": "PR #731 birleşti (d3448ca): Μητρώο'da «N εγγραφές χρειάζονται συμπλήρωση» sayacı ve kayıt × eksik alan listesi; ruhsat no, ΟΣΔΕ ve ilaçlama düzeltme satırı (başlangıç/BBCH) giriş yerleri; Demo salt okunur. Bekçi ONAY 4dd568b, tüm kontroller ilk seferde yeşil.",
+        "pr": 731
+      }
     },
     {
       "id": "ar-2b",
@@ -1462,16 +1466,17 @@
     "Araştırma §8: soğuk oda var mı; işçi gün notu (kişisel veri) istenir mi; muhasebeciye ΕΡΓΑΝΗ kartı ve alıcıların myDATA faturaları; eko-program Π1-31.6 pilot için incelensin mi.",
     "ev-13 bulgusu (2026-11-29): tarla detayında ekim düğmesindeki ürün adı (<strong>, ParcelDetail.tsx .planting-open) Chromium'da 13,33 px; WebKit'te (iPhone) ihlal yok. Ayrı bir ev maddesi açılsın mı? (bekçi notu, onaysız iş alınmaz)",
     "«Γλώσσα» docs/i18n/glossary-el.md sözlüğünde yok (işçi dil düğmesi ve more.language zaten kullanıyor). Sözlüğe eklensin mi? (bekçi notu, ev-26 #724)",
-    "ev-27 (PR #727): başlangıç saati çiplerinin Yunanca yazıları «πριν από 30 λεπτά / πριν από 1 ώρα / πριν από 2 ώρες / πριν από 3 ώρες» docs/i18n/glossary-el.md içinde yok (düz zaman sözcükleri, kısaltmasız); Bora sözlüğe eklensin mi ya da başka biçim mi söylesin."
+    "ev-27 (PR #727): başlangıç saati çiplerinin Yunanca yazıları «πριν από 30 λεπτά / πριν από 1 ώρα / πριν από 2 ώρες / πριν από 3 ώρες» docs/i18n/glossary-el.md içinde yok (düz zaman sözcükleri, kısaltmasız); Bora sözlüğe eklensin mi ya da başka biçim mi söylesin.",
+    "ar-2a (PR #731): «εγγραφή / εγγραφές χρειάζονται συμπλήρωση» — «εγγραφή» docs/i18n/glossary-el.md içinde yok (register.col.record zaten kullanıyor); sözlüğe eklensin mi? Ayrıca düzeltme satırındaki BBCH kutusunun mevcut «(προαιρετικό)» etiketi Μητρώο'dan açılınca tam uymuyor; sözlükte karşılığı yok, başka söz ister misin?"
   ],
   "gunluk": {
     "tarih": "2026-11-29",
-    "kod_isi": 9
+    "kod_isi": 10
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "ev-28 — yönetici koşusu 20261129-0752",
-    "sonuc": "PR #729 birleşti (11b20fa). Main 1edb695 yeşildi. Kod işi 29 Kasım: 9."
+    "is": "ar-2a — yönetici koşusu 20261129-0810",
+    "sonuc": "PR #731 birleşti (d3448ca). Main 11b20fa yeşildi. Kod işi 29 Kasım: 10."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }

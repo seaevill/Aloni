@@ -12,6 +12,16 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 10:29 Atina — yönetici koşusu 20261129-0810
+1. **Uygulamada ne değişti:** İlaçlama kayıt defteri ekranında («Αρχείο ψεκασμών») artık kaç kaydın tamamlanması gerektiği yazıyor («N εγγραφές χρειάζονται συμπλήρωση») ve altında her kayıt için eksik alanlar tek tek listeleniyor. Her satırdan eksik değerin yazıldığı yere gidiliyor: ürünün ruhsat numarası kaydın içindeki kutudan, tarlanın ΟΣΔΕ'si tarla düzenleme formundan, ilaçlamanın başlangıç saati, BBCH ve dozu ilaçlama düzeltme satırından («Διόρθωση»). Düzeltme eski kaydı silmez, yeni satır ekler. Hiçbir değer kendiliğinden dolmuyor, kutular boş başlıyor. Ürün adı, alan ve EPPO kodu gibi yazılacak yeri olmayan eksikler yalnızca listede görünüyor. Demo çiftliğinde liste görünür ama yazma düğmesi yok.
+2. **Senin için faydası:** Denetimden önce kayıt defterinde neyin eksik olduğunu bir bakışta görür, her eksiği tek dokunuşla doğru yerden tamamlarsın.
+3. **Ne denendi, ne başarısız oldu:** Takım önce testleri yazdı (eski kodla kırmızıydı): yalnızca boşluk yazılmış ruhsat numarası hâlâ eksik sayılıyor, yanlış BBCH ve bitişten sonraki başlangıç reddediliyor, boş bırakılan alan hiç yazılmıyor, Demo'da yazma düğmesi sıfır. Bekçi testleri kendisi koşturdu ve onayladı. GitHub'daki tüm kontroller (iPhone tarayıcısı dahil) ve Cloudflare derlemesi ilk seferde yeşil; birleşti. Takımın bilgisayarında bir ilaçlama testi bir kez çevrimdışı simge hatasıyla düştü; bekçide ve GitHub'da geçti (ortamdan).
+4. **Önerim:** Sıradaki ar-2b («Σήμερα»da tek satır «Μητρώο: N εγγραφές χρειάζονται συμπλήρωση», eksik yoksa görünmez).
+5. **Senden gereken karar:** Küçük: «εγγραφή» sözcüğü Yunanca terim sözlüğünde yok (uygulamada zaten kullanılıyor); sözlüğe eklensin mi? Ayrıca bu listeden açılan düzeltme satırında BBCH kutusunun «(προαιρετικό)» yazısı burada tam uymuyor; başka söz ister misin? Telefonda dene: Άλλα → «Αρχείο ψεκασμών» → eksik listesi → bir satıra dokun.
+
+Resimler: önce https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2a-mitroo-before.png · sonra https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2a-mitroo-after.png
+PR: https://github.com/seaevill/Aloni/pull/731 (birleşti). Bugünkü kod işi: 10. Birleşti ≠ canlıda.
+
 ## 2026-11-29 10:20 Atina — yönetici koşusu 20261129-0752
 1. **Uygulamada ne değişti:** Ekranda görünen bir şey yok; ekim önerisini hesaplayan iç kural düzeldi. Daha önce hiç kaydı olmayan bir tarla artık ekim için önerilmiyor (yalnızca «geçmiş yok» diye bilgi). Geçmiş günlerin yağmuru yalnızca ölçülen kayıttan sayılıyor; eski bir tahmin ölçümü ezemiyor. Aynı gün için iki farklı yağmur kaydı varsa o gün «bilinmiyor» sayılıyor.
 2. **Senin için faydası:** Uygulama, hakkında bilgi olmayan bir tarlayı ya da çelişkili yağmur kaydını kesin bilgi gibi kullanıp öneri yapmıyor.
