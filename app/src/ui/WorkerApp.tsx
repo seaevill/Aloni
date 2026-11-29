@@ -61,6 +61,7 @@ export function WorkerApp() {
   useEffect(() => { const w = workerLang(); if (w) void ensureLang(w).then(() => { lang.value = w; }).catch(() => undefined); return restoreOwnerLang; }, []);      // the worker's language lives only while this view is open
   useEffect(() => { void db.settings.get(`notice_seen_at:${text(me?.id)}`).then((r) => setNoticeSeen(r !== undefined)); }, [text(me?.id)]);
   const ackNotice = async () => { await putLocal(db, `notice_seen_at:${text(me?.id)}`, new Date().toISOString()); setNoticeSeen(true); };
+  const [langOpen, setLangOpen] = useState(false);   // the four languages hide behind ONE button
   const [tabId, setTabId] = useState<'jobs' | 'harvest' | 'observe'>('jobs');
   const [lateReason, setLateReason] = useState(''); // «λόγος καθυστέρησης» for a time more than 7 days back
   const [harvestSaved, setHarvestSaved] = useState(false); // the «saved on the phone» line after a harvest record
@@ -96,6 +97,8 @@ export function WorkerApp() {
   const plantingsOf = (job: Row) => (links.rows ?? []).filter((l) => l.job_id === job.id).map((l) => plantings.rows?.find((p) => p.id === l.planting_id)).filter((p): p is Row => !!p);
   const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) });
   const lockOf = (job: Row): Lock => reiLockJob([...new Set(plantingsOf(job).map((p) => text(p.parcel_id)))], instantOf(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []); // ANY field of the job locks it
+  /** «Ψεκασμός · Μαϊντανός · Λάκκα · Πέμ 26 Νοε»: what, where and when come BEFORE the product; a part that is not known is left out, never invented. */
+  const freeLine = (j: Row): string => [t('worker.kind.spray'), ...plantingsOf(j).map(plantingName), typeof j.planned_for === 'string' ? formatDate(j.planned_for) : ''].filter(Boolean).join(' · ');
   const finishedLine = (j: Row): string => [j.status === 'done' ? t('worker.status.done') : t('worker.status.skipped'), j.done_at ? formatDateTime(text(j.done_at)) : ''].filter(Boolean).join(' · ');
   const lockText = (l: Lock): string => (l.state === 'running' ? ts('worker.lock.running', { d: formatDateTime(l.until) }) : ts('worker.lock.unknown'));
   const doseText = (j: Row) => t('labeluse.dosevalue', { v: formatDose(known(text(j.dose_str) as Decimal)), unit: t(UNIT_KEYS[j.dose_unit as keyof typeof UNIT_KEYS]) });
@@ -145,7 +148,10 @@ export function WorkerApp() {
   return (
     <main data-testid="worker-app">
       {lang.value === 'hi' && <p class="badge warn bi" data-testid="hi-review">{ts('lang.review')}</p>}
-      <div class="seg big" data-testid="worker-lang">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => setWorkerLang(l)}>{LANG_META[l].label}</button>)}</div>
+      <div class="worker-lang" data-testid="worker-lang">
+        <button class="btn secondary big" data-testid="worker-lang-toggle" aria-expanded={langOpen} aria-label={t('worker.lang.change', { lang: LANG_META[lang.value].label })} onClick={() => setLangOpen(!langOpen)}>{LANG_META[lang.value].label}</button>
+        {langOpen && <div class="seg big">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => { setWorkerLang(l); setLangOpen(false); }}>{LANG_META[l].label}</button>)}</div>}
+      </div>
       <div class="worker-head"><h1>{t('worker.title')}</h1><Bell id={`worker-${text(me.id)}`} /></div>
       <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>
         <summary data-testid="worker-data-summary">{t('worker.data.title')}</summary>
@@ -159,15 +165,6 @@ export function WorkerApp() {
       {tabId === 'harvest' && harvestSaved && <p class="msg" role="status" data-testid="worker-status-harvest">{t('harvest.saved')} {t(queuedKey(SYNC_CONNECTED))}</p>}
       {tabId === 'jobs' && (
         <>
-          {free.length > 0 && <section data-testid="worker-board"><h2>{t('ui.board.title')}</h2>
-            {free.map((j) => <div class="card job" key={j.id} data-testid="worker-free-job"><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
-              <button class="btn big" data-testid="worker-take" disabled={claiming.includes(String(j.id))} onClick={() => void take(j)}>{t('ui.board.take')}</button>
-              {claiming.includes(String(j.id)) && <p class="msg" role="status" data-testid="worker-take-pending">{t('ui.board.pending')}</p>}
-              {(takenMsg === j.id || lostClaims.has(String(j.id))) && <p class="msg error" role="alert">{t('ui.board.taken')}</p>}
-            </div>)}
-          </section>}
-          <RecurringToday />
-          <TomorrowNotes byWorker workerOnRealFarm={real} />
           <h2>{t('worker.jobs')}</h2>
           {open_.length === 0 && <p class="muted" data-testid="worker-nojobs">{t('worker.noJobs')}</p>}
           {JOB_GROUPS.map(([gk, glabel]) => groups[gk].length > 0 && (<section key={gk}><h3 class={gk === 'overdue' ? 'late' : undefined} data-testid={`worker-group-${gk}`}>{t(glabel)} <span class="count">{groups[gk].length}</span></h3>
@@ -219,6 +216,15 @@ export function WorkerApp() {
               {j.status === 'done' && <small class="status-line" data-testid="worker-status">{t(queuedKey(SYNC_CONNECTED))}</small>}
             </div>
           ))}
+          {free.length > 0 && <section data-testid="worker-board"><h2>{t('ui.board.title')}</h2>
+            {free.map((j) => <div class="card job" key={j.id} data-testid="worker-free-job"><small class="job-what" data-testid="worker-free-what">{freeLine(j)}</small><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
+              <button class="btn big" data-testid="worker-take" disabled={claiming.includes(String(j.id))} onClick={() => void take(j)}>{t('ui.board.take')}</button>
+              {claiming.includes(String(j.id)) && <p class="msg" role="status" data-testid="worker-take-pending">{t('ui.board.pending')}</p>}
+              {(takenMsg === j.id || lostClaims.has(String(j.id))) && <p class="msg error" role="alert">{t('ui.board.taken')}</p>}
+            </div>)}
+          </section>}
+          <RecurringToday />
+          <TomorrowNotes byWorker workerOnRealFarm={real} />
         </>
       )}
       {tabId === 'harvest' && <HarvestForm farmId={farm} actorId={me.id} big onDone={(saved) => { setHarvestSaved(saved); if (!saved) setTabId('jobs'); }} />}
@@ -236,8 +242,8 @@ export function WorkerApp() {
           <button class="btn big" data-testid="observe-save" onClick={() => void submit(() => saveObservation())} disabled={busy}>{t('worker.observe.save')}</button>
         </>
       )}
-      <div class="seg big worker-tray" data-testid="worker-tray">{TABS.map(([id, k]) => <button key={id} aria-pressed={tabId === id} data-testid={`worker-tab-${id}`} onClick={() => { setHarvestSaved(false); setTabId(id); }}><Icon name={TAB_ICON[id]} /><span>{t(k)}</span></button>)}</div>
       <button class="btn secondary big" data-testid="worker-exit" onClick={() => { workerView.value = undefined; }}>{t('worker.exit')}</button>
+      <div class="seg big worker-tray" data-testid="worker-tray">{TABS.map(([id, k]) => <button key={id} aria-pressed={tabId === id} data-testid={`worker-tab-${id}`} onClick={() => { setHarvestSaved(false); setTabId(id); }}><Icon name={TAB_ICON[id]} /><span>{t(k)}</span></button>)}</div>
     </main>
   );
 }

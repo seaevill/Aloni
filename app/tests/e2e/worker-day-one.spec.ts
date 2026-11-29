@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { pickWorkerLang } from './helpers/worker-lang';
 
 // T11: a phone in Hindi starts in Hindi; a worker's language choice does not change the owner's language; the «your data» notice is shown once.
 test.describe('Hindi phone', () => {
@@ -18,7 +19,7 @@ test('worker view: own language, owner stays Greek, the data notice is shown onc
   await expect(page.getByTestId('worker-data')).toHaveAttribute('open', '');
   await page.getByTestId('worker-data-ack').click();
   await expect(page.getByTestId('worker-data-ack')).toHaveCount(0);
-  await page.getByTestId('worker-lang').getByRole('button', { name: 'हिन्दी' }).click();
+  await pickWorkerLang(page, 'हिन्दी');
   await expect(page.getByTestId('worker-data').locator('summary')).toHaveText('आपका डेटा');
   await page.getByTestId('worker-exit').click();
   await expect(page.locator('nav.tabs .lbl').first()).toHaveText('Σήμερα');      // the owner's screens are still Greek

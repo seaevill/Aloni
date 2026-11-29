@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { iphone } from './helpers/iphone';
+import { pickWorkerLang } from './helpers/worker-lang';
 
 // E8: the Hindi font (121 kB) is for worker phones only. It is not in the first install (the offline copy every phone downloads), it is cached the first time Hindi is shown, and it IS used then.
 const SW = join(process.cwd(), 'dist', 'sw.js');
@@ -20,6 +21,6 @@ test('Hindi on the worker screen really uses the Hindi font', async ({ page }) =
   await page.getByTestId('empty-state').locator('button').nth(1).click();            // the Demo farm
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
-  await page.getByTestId('worker-lang').getByRole('button', { name: /hi|हिन्दी/i }).click();
+  await pickWorkerLang(page, /hi|हिन्दी/i);
   await expect.poll(() => page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Devanagari') && f.status === 'loaded')), { timeout: 20_000 }).toBe(true);
 });

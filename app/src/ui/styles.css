@@ -266,3 +266,9 @@ html[data-sun] .card, html[data-sun] .row { border-color:var(--fg); }
 .demo-photo figcaption { display: grid; gap: var(--sp-2); padding-top: var(--sp-6); }
 .demo-photo figcaption small { color: var(--muted); font-size: var(--fs-14); }
 .demo-photo figcaption a { min-height: var(--tap); display: inline-flex; align-items: center; }
+
+/* ev-26: the language choice is ONE 72 px row (folded); free jobs say what and where first; the tray never hyphenates its labels and the page ends above it */
+.worker-lang { margin-block:var(--sp-8); }
+.job-what { font-weight:700; color:var(--green); }
+.worker-tray button span { white-space:nowrap; hyphens:none; overflow-wrap:normal; font-size:var(--fs-16); }
+.worker-tray button { padding-inline:var(--sp-4); }
