@@ -12,6 +12,16 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 11:59 Atina — yönetici koşusu 20261129-0915
+1. **Uygulamada ne değişti:** Ekranda görünen bir şey yok. Tasarım planının ilk adımı geldi: ekran yüksekliği bekçisi. Otomatik bir test, tam sezon Demo ile telefon boyunda (375 px) altı ekranın uzunluğunu ölçüyor: «Σήμερα», Σπανάκι ürün sayfası, Πευκάκια tarla sayfası, «Άλλα», «Αποθήκη» ve işçi Νίκος'un ana ekranı. Bir ekran kayıtlı sınırından %2'den fazla uzarsa test kırmızı olur. Sınır yalnızca aşağı iner; yükseltmek için yazılı karar satırı gerekir.
+2. **Senin için faydası:** Sonraki tasarım işleri ekranları kısaltacak; bu bekçi her kısalmayı kilitler ve bir değişikliğin ekranı fark edilmeden yeniden uzatmasını engeller.
+3. **Ne denendi, ne başarısız oldu:** Takım testi yazdı; sayfaya 100 px boşluk eklenince testin kırmızı olduğunu gösterdi. Bekçi ilk seferde RED verdi: «Σήμερα» için plandaki sayıdan farkın nedeni yanlış yazılmıştı (saat farkı denmişti; bekçi eski sürümde ölçtü, fark sonradan eklenen iki satırdan geliyor). Takım yalnızca o cümleyi düzeltti, bekçi onayladı. GitHub'da iPhone tarayıcısı testlerinden biri, kayıt defterinin eski bir testi (bu işle ilgisiz), iki denemede de düştü; tek yeniden koşuda geçti. Yeniden koşunun geçmesi düzeltme değildir; bu test aynı şekilde bugün ikinci kez düştü, bakım maddesi q-2'ye not edildi. Sonra tüm kontroller ve Cloudflare derlemesi yeşil; birleşti.
+4. **Önerim:** Sıradaki dv-2 (stil bekçileri, önizlemeli). Ayrıca kayıt defteri testinin ara sıra düşmesi artık iki kez görüldü; ana dalda da düşerse q-2 ile sağlamlaştırılmalı (test gevşetilmeden).
+5. **Senden gereken karar:** Yok. Bugünkü 12 kod işi sınırı doldu; bugün başka kod işi başlamayacak (akşam 19:00 listesi ve raporlar sürer).
+
+Ölçülen başlangıç sayıları (Chromium): Σήμερα 4.276 px (planda 4.112), Σπανάκι 4.079, Πευκάκια 4.876, işçi ana ekranı 3.282 (planda 3.204), Άλλα 1.417, Αποθήκη 7.491. Görsel değişiklik yok, resim yok.
+PR: https://github.com/seaevill/Aloni/pull/735 (birleşti). Bugünkü kod işi: 12. Birleşti ≠ canlıda.
+
 ## 2026-11-29 10:55 Atina — yönetici koşusu 20261129-0837
 1. **Uygulamada ne değişti:** «Σήμερα» ekranında, eksik kayıt varsa tek bir satır çıkıyor: «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση». Dokununca ilaçlama kayıt defteri («Αρχείο ψεκασμών») eksik listesiyle açılıyor. Sayı, kayıt defterindeki sayıyla aynı. Eksik kayıt yoksa satır hiç görünmüyor. Yeni kart yok. Satır yalnızca senin ekranında, işçi ekranı değişmedi. Satır hiçbir şey yazmıyor, yalnızca yolu açıyor.
 2. **Senin için faydası:** Sabah «Σήμερα»ya bakınca kayıt defterinde tamamlanacak bir şey olup olmadığını görürsün; tek dokunuşla eksiklerin listesine gidersin.
