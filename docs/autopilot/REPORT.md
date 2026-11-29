@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 16:19 Atina — yönetici koşusu 20261129-1419
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeniden **yeşil** (son kayıt birleşmesi #741: GitHub kontrollerinin hepsi ve Cloudflare derlemesi başarılı). Bugün dört kez düşen ilaçlama kayıt defteri testi bu sefer geçti; bu bir düzeltme değil, test hâlâ arada bir düşebilir. Bugünün 12 kod işi sınırı dolu olduğu için iş alınmadı. Açık iş PR'ı ya da önizleme yok. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) ilk iş q-2: bu testi sağlamlaştırmak (liste çizilene kadar beklemek; test gevşetilmeden). Sonra dv-2. Akşam 19:00'dan sonraki ilk koşu «Günün arayüz değişiklikleri» listesini yazacak.
+5. **Senden gereken karar:** Yok.
+
+Birleşti ≠ canlıda.
+
 ## 2026-11-29 15:18 Atina — yönetici koşusu 20261129-1318
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
 2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
