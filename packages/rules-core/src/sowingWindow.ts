@@ -45,7 +45,10 @@ function recentPeriod(date: string | undefined, earliest: string) {
 }
 
 function rainWindow(p: SowingParcel, today: string, days: number, limit: number) {
-  const measured = new Map(p.rain.filter((r) => isCalendarDate(r.date) && nonnegative(r.mm)).map((r) => [r.date, r.mm]));
+  // A past day counts only from MEASURED rows (a stale forecast row never stands in for it); two usable rows for one day are unknown, never "last one wins".
+  const usable = p.rain.filter((r) => isCalendarDate(r.date) && nonnegative(r.mm) && (r.date >= today || !r.forecast));
+  const measured = new Map<string, number>();
+  for (const r of usable) if (usable.filter((o) => o.date === r.date).length === 1) measured.set(r.date, r.mm);
   const forecasts = p.rain.filter((r) => r.forecast && isCalendarDate(r.date) && r.date >= today).sort((a, b) => a.date.localeCompare(b.date));
   const window = [];
   let next = today;
@@ -90,6 +93,8 @@ export function sowingWindow(s: Snapshot): SowingOutput[] {
   const candidates: Array<{ id: string; window: { start: string; end: string } }> = [];
   for (const parcel of facts.parcels) {
     const reasons: string[] = [];
+    // No recorded history at all = nothing to judge rotation by: info only, never a recommendation.
+    if (parcel.history.length === 0) reasons.push('no_history');
     for (const flag of parcel.flags.filter((r) => r.family === facts.cropFamily)) {
       if (!reasons.includes('disease_flag')) reasons.push('disease_flag');
       vetoes.push({ by: flag.source, vetoed: 'sow', parcel_id: parcel.id, reason: 'disease_flag_family' });
