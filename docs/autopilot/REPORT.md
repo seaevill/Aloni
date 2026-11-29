@@ -12,6 +12,22 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 09:21 Atina — yönetici koşusu 20261129-0718
+1. **Uygulamada ne değişti:** Bu koşuda uygulamada hiçbir şey değişmedi. Bugünün ilk tasarım incelemesi yapıldı (09:00'dan sonraki ilk koşu; yeni kod işi alınmadı).
+2. **Senin için faydası:** Son 24 saatte birleşen ekran değişiklikleri tasarım planıyla karşılaştırıldı; hangi farkın hangi sıradaki işle kapanacağı aşağıda.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (tüm GitHub kontrolleri ve Cloudflare derlemesi). Ekranlar 375 px genişlikte, tam sezon Demo ile açılıp ölçüldü; hata yok.
+4. **Önerim:** Sıradaki işler aynen kalsın: önce ev-27 («✓ Έγινε» ve ilaçlama formunda başlangıç saati), tasarım tarafında dv-1 (ekran yüksekliği bekçisi).
+5. **Senden gereken karar:** Yok.
+
+**Tasarım tutanağı (29 Kasım):**
+- «Σήμερα»: yeni kırmızı «Επανείσοδος» satırı (ev-24, #722) planla uyumlu, sayfanın üstünde (368 px; plan koşullar kartının 520 px içinde bitmesini istiyor). Sayfa uzunluğu 4.215 px (28 Kasım: 4.112; hedef ≤ 1.800), ilk iş kartı 2.290 px'te (hedef ≤ 1.000) → dv-6 … dv-10 kapatacak; satır dv-7 ile koşullar kartına taşınacak.
+- «Σήμερα»: sağ alttaki yuvarlak «+» düğmesi ilk ekranda «Καταγραφή συγκομιδής» düğmesinin köşesini örtüyor → dt-5 («artı düğmesi içeriği örtmez»).
+- İşçi ekranı (ev-26, #724): boş iş kartında önce iş, ürün, tarla, gün — plana uygun. Sayfa 3.187 px (önce 3.204); kendi ilk işi 1.170 px'te, «Κατάλαβα» sonrası 685 px (hedef ≤ 450) → dv-22. Dil düğmesi hâlâ tam genişlik büyük blok; plan başlıkta küçük «EL ▾» istiyor → dv-22.
+- «Χωράφια», «Φυτά» («Προγραμματισμένη» etiketi, ev-1) ve «Παραγγελίες» (2.751 px, dv-11'de ele alınacak): plandan sapma görülmedi.
+- Açık önizleme («[Önizleme]» PR) yok. Sıra değiştirilmedi. Ölçümler bu koşuda alındı; kurala göre bu kayıt resim içermez.
+
+Bugünkü kod işi: 7 (değişmedi). Birleşti ≠ canlıda.
+
 ## 2026-11-29 08:43 Atina — yönetici koşusu 20261129-0554
 1. **Uygulamada ne değişti:** İşçi ekranı «Δουλειές»: boş iş kartı artık önce iş türünü, ürünü, tarlayı ve günü yazıyor («Ψεκασμός · … · … · …»), ilaç adı ikinci satırda. Sayfa sırası: bugünkü işlerim → «Έχουν γίνει» → boş işler → notlar. Dört dil düğmesi yerine tek büyük dil düğmesi var (dokununca diller açılıyor). Alt çubuktaki yazılar tek satır; «Έξοδος» düğmesi çubuğun üstüne alındı, sayfanın sonu çubuğun altında kalmıyor.
 2. **Senin için faydası:** İşçi bir boş işe bakınca ilk satırda neyin, nerede, ne zaman yapılacağını görüyor; ekran daha sade ve son satırlar artık çubuğun altında saklanmıyor.
