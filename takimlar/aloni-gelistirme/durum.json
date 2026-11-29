@@ -145,7 +145,7 @@
       "durum": "birlesti-dv",
       "deneme": 0,
       "son_deneme": null,
-      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-7 (koşullar kartı): hava özeti kartın içinde; tam hava şeridi gövdeden çıkar, kutular weather sayfasında kalır (tekrar olmasın diye ev-23'ün «yerinde kalır» sözü değişti). Kayıt silinmedi; işi o madde yapar."
+      "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-7 (koşullar kartı): hava özeti kartın içinde; Σήμερα'da olup weather sayfasında olmayan Υγρασία önce weather sayfasına eklenir (e2e), ancak ondan sonra tam hava şeridi gövdeden çıkar (tekrar olmasın diye ev-23'ün «yerinde kalır» sözü değişti; değer kaybı yok). Kayıt silinmedi; işi o madde yapar."
     },
     {
       "id": "ev-24",
@@ -417,6 +417,53 @@
       "id": "ar-1d",
       "baslik": "[SQL] Planlanmış hasat işi için hedef kasa sütunu, gerçek sahip/işçi rolleriyle kırmızı test; işçi yalnızca kendine atanmış kesimi görür; bağımsız inceleme, Bora yükler.",
       "kaynak": "docs/research/2026-11-28-product-research.md §7 F1",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "dv-26",
+      "baslik": "[Tasarım] Αρχείο ψεκασμών ekranı yeni bileşenlere: uygulama çubuğu, gruplu liste, durum çipleri; büyük harf vurgusu yerine cümle düzeni; yazdırma çıktısı değişmez. Bitti sayılır: ekran dv-1 bütçesinin altında (yeni değer yazılır), yazdırma testleri değişmeden yeşil, önce/sonra resmi. ≤ 450 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-26-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 36; council/1-visual.md §4 dilim 16",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-27",
+      "baslik": "[Tasarım] Ταμείο ve Πελάτες ekranları yeni bileşenlere: tek birincil düğme, bilgi notu hata gibi görünmez, müşteri telefonu tıklanınca arar (tel:), tutarlar dt-3 biçiminde. Bitti sayılır: görünüm başına bir birincil düğme (test), kuruş testleri değişmeden yeşil, önce/sonra resmi. ≤ 450 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-27-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 37; council/1-visual.md §4 dilim 16",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-28",
+      "baslik": "[Tasarım] Kalan ekranlar: Ρυθμίσεις, Εργάτες, Πληροφορίες, Ημερολόγιο σεζόν yeni bileşenlere; boşalan *-v2.css dosyaları ve kullanılmayan eski değişkenler silinir. Bitti sayılır: eski değişken adlarına başvuru 0 (dv-2 testi), tüm ekranlar dv-1 bütçesinde, önce/sonra resmi. ≤ 450 satır; aşarsa ekran başına böl. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-28-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 38; council/1-visual.md §4 dilim 16",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dt-11",
+      "baslik": "[Detay] Sözlük ve sahip seçimleri (bulgular 3, 5, 12, 13, 22, 90, 75, 77, 82 ve yeni tasarım başlıkları): sekme «Φυτά» mı «Καλλιέργειες» mi; «μπλοκαρισμένες» yerine hangi fiil; «Εμβαδόν» mı «Έκταση» mı; iPhone'daki «Ana ekrana ekle» etiketinin tam Yunancası; «Πληροφορίες» grup başlığı; «Συνθήκες σήμερα» ve «Μην μπείτε» başlıkları; gübre de listelendiği hâlde ürünler satırı «Σκευάσματα» olsun mu; koyu tema olsun mu; hasatta yarım kasa; başlangıç saati önceden dolsun mu; ana ekran adı «Αλώνι» olsun mu. Önce sözlük (docs/i18n/glossary-el.md), sonra metinler. ~60 satır.",
+      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra – (Bora'yı bekler); council/3-details.md toplu iş 11 ve docs/design/v2/PLAN.md §9",
       "onay": null,
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
@@ -925,6 +972,7 @@
     "is-6b-3 (c): Σήμερα'da ilaçlama/hasat/iş ekleme düğmeleri hem hızlı ekleme (QuickAdd) bölümünde hem sayfanın başka yerinde var. Tekrar kalkacaksa hangisi kalsın: hızlı ekleme bölümü mü, sayfadaki düğmeler mi? (Düğme işlevi silinmez, yalnızca tekrar kalkar.) — 2026-11-28 gece: is-6b-4 tasarım planıyla dv-6'ya katıldı; bu soru cevaplanmış sayılır (a: ev-22 kararı, c: Bora 28 Kasım «tercih yok»).",
     "dt-11 (tasarım planı 2026-11-28, docs/design/v2/PLAN.md §9): sekme adı «Φυτά» mı «Καλλιέργειες» mi; «μπλοκαρισμένες» yerine fiil; «Εμβαδόν» mı «Έκταση» mı; iPhone'daki «Ana ekrana ekle» etiketinin tam Yunancası; «Πληροφορίες» grup başlığı; «Συνθήκες σήμερα» ve «Μην μπείτε» başlıkları; ürünler satırı «Σκευάσματα» olsun mu (gübreler de orada); koyu tema olsun mu.",
     "dt-9 (bulgu 82): telefonun ana ekranındaki ad «Aloni» yerine Yunanca «Αλώνι» olsun mu? Ad hâlâ geçici; cevap gelene kadar değişmez.",
+    "Tasarım planındaki yeni Yunanca ifadeler docs/i18n/glossary-el.md içinde yok: «Ιστορικό καλλιέργειας», «Όλο το ιστορικό», «Φεύγουν σήμερα/αύριο: λείπουν N», «Οι δουλειές μου», «Στοιχεία χωραφιού». Bora (ya da Yunanca editör) onaylayana kadar dilimler mevcut anahtarları kullanır.",
     "dt-10 (bulgu 75 ve 77): hasatta yarım kasa yazılabilsin mi; ilaçlama ve «Έγινε» formunda başlangıç saati önceden dolsun mu, yoksa süre mi sorulsun? Cevap gelene kadar bugünkü davranış kalır.",
     "Σήμερα'daki iki yerde duran ekleme düğmeleri: Bora 28 Kasım 2026'da tercih belirtmedi; dokunulmaz.",
     "is-9 sonrası: RUNBOOK.md ve docs/milestones/DEMO-SEASON-TEST.md hâlâ eski yolu («Άλλα → Σύνδεση», «Άλλα → Επίδειξη…») yazıyor; artık arada «Ρυθμίσεις και σύνδεση» adımı var. Bora onaylarsa belge güncellemesi ayrı iş olarak sıraya girer.",
