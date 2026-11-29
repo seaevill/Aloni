@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 20:19 Atina — yönetici koşusu 20261129-1819
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Yok; yalnızca durum kontrolü. Akşam listesi bir alttaki bölümde.
+3. **Ne denendi, ne başarısız oldu:** Ana dal **yeşil** (son birleşme #744: GitHub kontrollerinin hepsi ve Cloudflare derlemesi başarılı). Bir önceki koşunun kayıt PR'ı #745 birleşmedi: yalnızca rapor değiştiren o PR'da ilaçlama kayıt defteri testi yine iki denemede düştü (bugün altıncı kez; ana dalda aynı kod geçiyor). Bu kayıt PR'ı #745'in içeriğini (akşam listesi dahil) taşıyor, #745 kapatıldı. Bugünün 12 kod işi sınırı dolu olduğu için düzeltme alınmadı; kanıt q-2'ye eklendi. Açık iş PR'ı ya da önizleme yok. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) ilk iş q-2: bu testi sağlamlaştırmak (liste çizilene kadar beklemek; test gevşetilmeden). Sonra dv-2.
+5. **Senden gereken karar:** Yok. Bu test düşmeye devam ederse kayıt PR'ları da birleşemeyebilir; rapor yine de PR'da okunur.
+
+PR: https://github.com/seaevill/Aloni/pull/745 (kapatıldı, içeriği bu PR'da). Birleşti ≠ canlıda.
+
 ## 2026-11-29 19:20 Atina — yönetici koşusu 20261129-1719
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
 2. **Senin için faydası:** Akşam özeti: bugün uygulamada neyin değiştiği aşağıda tek listede.
