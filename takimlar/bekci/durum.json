@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-11-28",
+  "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "698",
-    "sha": "4c16eac1566afdf9b8cce59d6a07dd0cc7eae70a",
-    "takim": "aloni-gelistirme (bakim-1129 today-canharvest kaynak testi)",
-    "karar": "ONAY"
+    "pr": "714",
+    "sha": "feeb4e3a909c76408d41072a3ac5256185a56562",
+    "takim": "aloni-gelistirme (ev-45 restore-drill WebKit)",
+    "karar": "ONAY (e2e CI henüz bitmemişti; birleştirme CI yeşili beklemeli)"
   },
   "denetim_sayaci": {
-    "onay": 39,
+    "onay": 40,
     "red": 5
   }
 }

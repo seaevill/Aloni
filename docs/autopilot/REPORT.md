@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 05:31 Atina — yönetici koşusu 20261129-0318
+1. **Uygulamada ne değişti:** Ekranlarda hiçbir şey değişmedi. Yalnızca «yedekle → telefonu sil → geri yükle» tatbikat testi sağlamlaştırıldı («Πληροφορίες» sayfasındaki «Διαγραφή λογαριασμού» penceresinde çiftlik adını yazma adımı).
+2. **Senin için faydası:** Ana dal gece bu test yüzünden kırmızıya dönmüştü (yalnızca belge değişmişken). Test artık adın kutuda gerçekten durduğunu ve silme düğmesinin açıldığını kontrol ediyor; ad kaybolursa yeniden yazıp bunu not ediyor. Böylece ara sıra düşen bu test ana dalı boş yere kırmızı yapmamalı.
+3. **Ne denendi, ne başarısız oldu:** Gece hatası: iPhone tarayıcısı (WebKit) testinde ad yazıldıktan sonra kutu boşalmış, düğme 3 dakika kapalı kalmış. Gerçek sebep kanıtlanamadı (yalnızca o tarayıcıda oluyor, burada tekrarlanmadı). Yeni test GitHub'da tüm kontrollerde yeşil, Cloudflare derlemesi de başarılı; bekçi ONAY verdi, birleşti. #696'da (ev-13) durum değişmedi: Cloudflare derlemesi hâlâ başarısız, birleştirilmedi.
+4. **Önerim:** «Διαγραφή λογαριασμού» penceresinde yazılan adın kaybolması gerçek kullanıcıda da olabilir; bunu ayrı bir iş olarak incelemeyi öneriyorum. Sonra ev-14.
+5. **Senden gereken karar:** #696 için Cloudflare derlemesini yeniden başlatman ya da «#696'yı kapat» demen; o bitmeden yeni iş alınmıyor. Yukarıdaki pencere sorunu için ayrı iş açılsın mı? #704–#707 hâlâ açık.
+
+PR: https://github.com/seaevill/Aloni/pull/714 (birleşti), https://github.com/seaevill/Aloni/pull/696 (açık). Bugünkü kod işi: 2. Zincir başlatılmadı (sıradaki koşu yine #696 bekleyişinde kalırdı). Birleşti ≠ canlıda.
+
 ## 2026-11-29 04:19 Atina — yönetici koşusu 20261129-0218
 1. **Uygulamada ne değişti:** Hiçbir şey; yeni iş alınmadı (zamanlanmış koşu).
 2. **Senin için faydası:** Yok; yalnızca durum kaydı. Ana dal yeşil (son kaydın tüm kontrolleri ve Cloudflare derlemesi başarılı).
