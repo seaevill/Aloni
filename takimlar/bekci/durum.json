@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "696",
-    "sha": "6f6f265811ced446863a309c84dff7ddbe52e81a",
-    "takim": "aloni-gelistirme (ev-13 UX turu, main birlesmesi sonrasi)",
-    "karar": "ONAY (CI kapilari yesil)"
+    "pr": "704, 705, 707 (düzeltme 1/2)",
+    "sha": "946e9aaf465d3b2f99e02ba0f2b29b05ccd4b92a / 652a2baa095c0b828e38df4155cf38d83855e128 / cb5b9e80583c2f29a8416e58aa064d6fba23b749",
+    "takim": "sağ kol (tasarım kuyruğu, önizleme akışı)",
+    "karar": "ONAY x3 (notlarla)"
   },
   "denetim_sayaci": {
-    "onay": 41,
+    "onay": 44,
     "red": 5
   }
 }

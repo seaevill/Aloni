@@ -52,7 +52,7 @@ Repo agents do not load as agent types in a fresh clone: start a `general-purpos
 Same way with `.claude/agents/bekci.md` (read-only; it leaves its own `durum.json`/`defter.md` uncommitted). Give it the team name, branch and head SHA. Then post its decision block VERBATIM as a PR comment that starts with `**Bekçi kararı**` and contains the line `SHA: <head sha>`. That comment is the only valid ONAY record; a new commit on the PR invalidates it.
 
 ## 7. Merge (ANAYASA 1)
-Wait for CI at most 30 minutes. Merge (squash, `-f sha=<head>`) ONLY if: the PR head SHA equals the SHA in the latest bekçi ONAY comment; every check-run conclusion (check, sql, static, e2e 1–3, pr-size, Workers Builds) is success or skipped; no `supabase/**` file; not #508, not «DO NOT MERGE»; QUALITY.md holds. Otherwise leave it open and say why.
+Wait for CI at most 30 minutes. Merge (squash, `-f sha=<head>`) ONLY if: (for an item with `gosterim: true`, also `gorsel_onay` from Bora recorded in durum.json — see «Preview»); the PR head SHA equals the SHA in the latest bekçi ONAY comment; every check-run conclusion (check, sql, static, e2e 1–3, pr-size, Workers Builds) is success or skipped; no `supabase/**` file; not #508, not «DO NOT MERGE»; QUALITY.md holds. Otherwise leave it open and say why.
 
 ## 8. Record + report (every run, also when nothing was done)
 A docs-only PR from the record branch that changes ONLY `docs/autopilot/REPORT.md`, `takimlar/*/durum.json`, `takimlar/*/defter.md` (plus `docs/wiki/**` in the weekly audit run) (check `git diff --name-only`). It goes through bekçi like every PR (a short mechanical check: only these files, no secrets, records match GitHub), its verdict is posted with `SHA:` (step 6), and it is merged under step 7.
@@ -72,3 +72,5 @@ Production deploy or Cloudflare/Supabase writes · applying SQL or running «Sup
 
 ## Final reply (becomes the push notification)
 Turkish, at most 5 lines: what changed in the app, PR links, what failed, the decision needed.
+
+**Preview scope and dependencies (Bora 2026-11-29, answer «Yalnızca tasarım planı»):** only design-plan items (`dv-*`, `dt-*` with `gosterim: true`) wait for Bora's look; other visible changes (ev-*, ar-*) follow the normal merge rule. An item whose listed dependency is an unmerged preview waits; take the next independent item instead of building on an unmerged branch.
