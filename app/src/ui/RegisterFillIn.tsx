@@ -1,0 +1,63 @@
+import { useState } from 'preact/hooks';
+import { dataVersion, db } from '../db';
+import { FILL_IN } from '../export/machine';
+import { fillInRecords } from '../export/fillin';
+import type { RegisterData } from '../export/register';
+import { formatDateTimeYear, t, tn, type I18nKey } from '../i18n';
+import { put } from '../repo';
+import type { Row } from '../db/schema';
+import { nameOf } from './screens';
+import { SprayCorrection } from './SprayCorrection';
+
+const FILL_KEYS: Record<(typeof FILL_IN)[number], I18nKey> = { missing_product_name: 'register.fill.name', missing_treated_area: 'register.fill.area', missing_authorisation_number: 'register.fill.auth', missing_start_time: 'register.fill.start', missing_iacs_parcel_id: 'register.fill.iacs', missing_eppo_code: 'register.fill.eppo', missing_bbch_stage: 'register.fill.bbch', dose_not_per_area: 'register.fill.dose' };
+const joinDot = (parts: readonly string[]): string => parts.filter((x) => x !== '').join(' · ');
+const itemId = (spray: string, code: string, parcel: string | undefined): string => `${spray}|${code}|${parcel ?? ''}`;
+const text = (v: unknown): string => (typeof v === 'string' ? v : '');
+
+/** «N records need completing»: each record with what it lacks, and a button that opens the place where the value is typed (product → number, field → ΟΣΔΕ code, spraying → correction row). Nothing is filled in by the app. */
+export function RegisterFillIn({ data, readOnly, onParcel }: { data: RegisterData; readOnly: boolean; onParcel: (parcel: Row) => void }) {
+  const [open, setOpen] = useState('');
+  const [reg, setReg] = useState('');
+  const recs = fillInRecords(data);
+  if (recs.length === 0) return null;
+  const saveReg = async (product: Row) => {
+    if (reg.trim() === '') return;
+    await put(db, 'products', { ...product, reg_no: reg.trim() });
+    dataVersion.value++; setOpen(''); setReg('');
+  };
+  return (
+    <section class="card register-fillin" data-testid="register-fillin">
+      <h2 data-testid="register-fillin-count">{tn('register.fillcount', recs.length)}</h2>
+      {recs.map((r) => {
+        const spray = data.sprays.find((s) => s.id === r.sprayId);
+        const product = data.products.find((p) => p.id === r.productId);
+        const head = joinDot([product ? nameOf(product) : '', spray ? formatDateTimeYear(text(spray.sprayed_at)) : '']);
+        return (
+          <div class="register-fill-rec" key={r.sprayId} data-testid="register-fillin-rec">
+            <strong>{head}</strong>
+            {r.items.map((i) => {
+              const parcel = data.parcels.find((p) => p.id === i.parcelId);
+              const id = itemId(r.sprayId, i.code, i.parcelId);
+              const label = joinDot([t(FILL_KEYS[i.code]), parcel ? nameOf(parcel) : '']);
+              return (
+                <div class="register-fill-item" key={id} data-testid="register-fillin-item" data-code={i.code}>
+                  <span>{label}</span>
+                  {!readOnly && i.target === 'parcel' && parcel && <button class="btn secondary" data-testid="register-fill-go" onClick={() => onParcel(parcel)}>{t('spray.correct.open')}</button>}
+                  {!readOnly && i.target === 'spray' && spray && open !== id && <button class="btn secondary" data-testid="register-fill-go" onClick={() => setOpen(id)}>{t('spray.correct.open')}</button>}
+                  {!readOnly && i.target === 'product-reg' && product && open !== id && <button class="btn secondary" data-testid="register-fill-go" onClick={() => { setOpen(id); setReg(''); }}>{t('spray.correct.open')}</button>}
+                  {open === id && i.target === 'spray' && spray && <SprayCorrection spray={spray} onDone={() => setOpen('')} />}
+                  {open === id && i.target === 'product-reg' && product && (
+                    <div class="register-fill-edit">
+                      <input class="input" value={reg} autoComplete="off" aria-label={t('register.fill.auth')} data-testid="register-fill-reg" onInput={(e) => setReg((e.target as HTMLInputElement).value)} />
+                      <button class="btn" data-testid="register-fill-reg-save" disabled={reg.trim() === ''} onClick={() => void saveReg(product)}>{t('product.save')}</button>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
+        );
+      })}
+    </section>
+  );
+}

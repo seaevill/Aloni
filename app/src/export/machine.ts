@@ -65,13 +65,13 @@ export const FILL_IN = ['missing_product_name', 'missing_treated_area', 'missing
 export type FillIn = (typeof FILL_IN)[number];
 export function fillInOf(line: MachineLine): FillIn[] {
   const out: FillIn[] = [];
-  if (!line.product_trade_name) out.push('missing_product_name');
+  if (!line.product_trade_name.trim()) out.push('missing_product_name');
   if (!line.treated_area_ha) out.push('missing_treated_area');
-  if (!line.authorisation_number) out.push('missing_authorisation_number');
+  if (!line.authorisation_number.trim()) out.push('missing_authorisation_number');
   if (!line.application_start) out.push('missing_start_time');
   if (!line.iacs_parcel_id) out.push('missing_iacs_parcel_id');
   if (!line.eppo_code) out.push('missing_eppo_code');
-  if (!line.bbch_stage) out.push('missing_bbch_stage');
+  if (!line.bbch_stage.trim()) out.push('missing_bbch_stage');
   if (!line.dose_per_ha) out.push('dose_not_per_area');
   return out;
 }

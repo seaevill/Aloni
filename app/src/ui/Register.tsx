@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, db, realFarmId } from '../db';
 import { loadController } from '../legal/controller';
 import { putSetting } from '../repo';
-import { FILL_IN, MACHINE_COLUMNS, machineLines, toMachineCsv, toMachineJson, warningLines } from '../export/machine';
+import { MACHINE_COLUMNS, machineLines, toMachineCsv, toMachineJson, warningLines } from '../export/machine';
 import { DEMO_FARM_ID } from '../config';
 import { downloadText } from '../backup/download';
 import { COLUMNS, registerLines, toCsv, type Column, type Fmt } from '../export/register';
@@ -14,6 +14,9 @@ import { nameOf } from './screens';
 import { useRows } from './useRows';
 import type { Flag } from '../spray/spray';
 import type { DoseUnit } from '@aloni/rules-core';
+import { RegisterFillIn } from './RegisterFillIn';
+import { ParcelForm } from './ParcelForm';
+import type { Row } from '../db/schema';
 import { RegisterPrint } from './RegisterPrint';
 import { BackBar } from './BackBar';
 import './register-v2.css';
@@ -35,20 +38,19 @@ const CARD_ID = new Set<Column>(['record', 'amends']);
 const SCREEN: Fmt = { ...FMT, when: formatDateTimeYear };
 
 /** The spray register for an inspection: a DRAFT, printable and downloadable as CSV. The app prepares it; a person checks and signs it. */
-const FILL_KEYS: Record<(typeof FILL_IN)[number], I18nKey> = { missing_product_name: 'register.fill.name', missing_treated_area: 'register.fill.area', missing_authorisation_number: 'register.fill.auth', missing_start_time: 'register.fill.start', missing_iacs_parcel_id: 'register.fill.iacs', missing_eppo_code: 'register.fill.eppo', missing_bbch_stage: 'register.fill.bbch', dose_not_per_area: 'register.fill.dose' };
 
 export function Register({ onBack }: { onBack: () => void }) {
   const [sprays, links, plantings, parcels, crops, products, workers] = [useRows('job_spray'), useRows('job_plantings'), useRows('plantings'), useRows('parcels'), useRows('crops'), useRows('products'), useRows('workers')]; const lots = useRows('stock_lots');
   const demo = activeFarm.value === DEMO_FARM_ID;
   const lines = registerLines({ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }, { ...SCREEN, missing: t('register.missing') });
+  const [editParcel, setEditParcel] = useState<Row | undefined>(undefined);
   const [controller, setController] = useState<Awaited<ReturnType<typeof loadController>>>();
   const holder = controller?.name ?? '';
   const [storedVat, setStoredVat] = useState(''); const [vat, setVat] = useState(''); const [vatSaved, setVatSaved] = useState(false);
   useEffect(() => { void loadController(db).then((c) => setController(c)); void db.settings.get('business').then((r) => { const saved = String((r?.value as { vat_id?: string } | undefined)?.vat_id ?? ''); setVat(saved); setStoredVat(saved); }); }, []);
   const data = { sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] };
   const csvLines = registerLines(data, { ...FMT, missing: t('register.missing') });
-  const fillIn = FILL_IN.filter((c) => warningLines(data).some((w) => w.warning_code === c));
-  const fillText = t('register.fillin', { list: fillIn.map((c) => t(FILL_KEYS[c])).join(', ') });
+  if (editParcel) return <ParcelForm existing={editParcel} onDone={() => setEditParcel(undefined)} />;
   const stamp = formatLocalIso(new Date().toISOString());
   const day = stamp.split(' ')[0];
   const holderLine = t('register.holder', { name: holder || t('register.holder.none'), vat: vat || t('register.holder.none') });
@@ -63,7 +65,7 @@ export function Register({ onBack }: { onBack: () => void }) {
         <h1 tabIndex={-1}>{t('register.title')}{demo && <span class="badge">{t('badge.demo')}</span>}</h1>
       </header>
       <p class="badge blocked" data-testid="register-draft">{t('register.draft')}</p>
-      {fillIn.length > 0 && <p class="card" data-testid="register-fillin">{fillText}</p>}
+      <RegisterFillIn data={data} readOnly={demo} onParcel={setEditParcel} />
       <p class="muted">{t('register.generated', { d: formatDateTimeYear(new Date().toISOString()) })}</p>
       <p class="muted" data-testid="register-holder">{holderLine}</p>
       {!demo && (
