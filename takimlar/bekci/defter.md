@@ -68,3 +68,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - Kayıt PR'ında REPORT.md'deki PR numaralarını `gh api pulls/N` ile tek döngüde doğrula (state, merged_at); UTC birleşme saatini Atina'ya (+2) çevirerek «bugün» kontrolünü yap.
 
 - Kayıt PR'ı başka bir kayıt PR'ını «kapatıldı» diye anlatıyorsa, o PR'ın denetim anında hâlâ açık olabileceğini not et; kapanış birleşmeden sonra yapılır, RED sebebi değildir.
+
+- Kayıt PR'ında «günlük sınır 12/12» iddiasını GitHub birleşme sayısıyla birebir doğrulamak mümkün olmayabilir (yoğun mod pencereleri, sağ kol işleri); kaynağı durum.json `gunluk.kod_isi` olarak not et, RED sebebi yapma.
