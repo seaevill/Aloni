@@ -267,7 +267,7 @@
       "id": "dv-1",
       "baslik": "[Tasarım] Ekran yüksekliği bekçisi (ilk dilim): bir e2e testi tam sezon Demo ile 375×812'de Σήμερα, ürün sayfası (Σπανάκι), tarla sayfası (Πευκάκια), işçi ana ekranı (Νίκος), Άλλα ve Αποθήκη için sayfa yüksekliğini ve adlı bölümlerin konumunu ölçer, commit'li JSON ile karşılaştırır; %2'den fazla büyüme kırmızı; sınır yalnızca iner, yükseltmek DECISIONS satırı ister. Bitti sayılır: test CI'da koşar; başlangıç değerleri 4.112 / 4.079 / 4.876 / 3.204 / 1.417 / 7.491 px; kaçma denemesi: sayfaya 100 px eklenince test kırmızı. ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-1-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 1; council/2-flows.md S0",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
@@ -278,419 +278,409 @@
       "id": "dv-2",
       "baslik": "[Tasarım] Stil bekçileri: tokens.test.ts ve css-sizes.test.ts tüm src/ui/**/*.css dosyalarını tarar (yazdırma dosyaları izinli listede); aynı özel değişkenin iki kez tanımlanmasını yakalayan test; hem renk hem arka plan veren her kural en az 7:1 kontrast; bugünkü 55 sabit değer yalnızca küçülebilen commit'li listede. İlk kırmızı→yeşil kanıt UI-01, UI-02, UI-05 düzeltmesi. Bitti sayılır: üç test check'te yeşil, liste ≤ 55 satır, kaçma denemesi (6:1 kontrastlı kural, yeni sabit renk) kırmızı. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-2-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 2; council/1-visual.md §4 dilim 1",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-3",
       "baslik": "[Tasarım] Tasarım sistemi v2 değişkenleri (ekleyerek): --c-*, --t-*, --s-*, --r-*, --d-* değerleri PLAN §3'teki gibi eskilerin yanına; koyu tema değerleri kapalı bayrak arkasında (dt-11 cevabına kadar açılmaz); rolü aynı olan eski adlar yeni değere bağlanır; iki kez tanımlı 22 değişken silinir (ev-44 bu işe katıldı). Bitti sayılır: dv-2 testleri yeşil, yinelenen değişken 0, 5 ana ekranın 375 px resminde yalnızca PLAN'daki renk farkları. ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-3-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 3; council/1-visual.md §4 dilim 2; ev-44 bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-4",
       "baslik": "[Tasarım] Yazı: sistem yazı ailesi (Hintçe için Noto Sans Devanagari önce), Commissioner @font-face kalkar (logo SVG'si kalır), ölçek 34 · 28 · 20 · 17 · 16 · 14 px (rem), kalınlık en çok 700, listedeki ve kutudaki her sayıda tabular-nums. Bitti sayılır: 14 px altı ve 700 üstü yazı yok (test), ilk yükleme küçülür (ölçülen bayt PR'da, ev-21 ile çelişmez), 4 sekmenin önce/sonra resmi. ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-4-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 4; council/1-visual.md §4 dilim 3",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-5",
-      "baslik": "[Tasarım] Temel öğeler: a/button rengi miras, small 14 px, ortak :focus-visible halkası, simge çizgisi 1,75 px, metinlerdeki «✓ ✗ ＋» işaretleri simge bileşenine (el/tr/en/hi birlikte), kayan sayfa gövdesi klavyeyle odaklanabilir, başlık sırası h4 → h3 (ev-39'un temel kısmı bu işe katıldı). Bitti sayılır: axe 'serious' 0 (hava sayfası dahil), i18n dosyalarında bu işaretler 0 (test), UI-14 ve UI-16 kapalı. ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-5-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "baslik": "[Tasarım] Temel öğeler: a/button rengi miras, small 14 px, ortak :focus-visible halkası, simge çizgisi 1,75 px, metinlerdeki «✓ ✗ ＋» işaretleri simge bileşenine (el/tr/en/hi birlikte), kayan sayfa gövdesi klavyeyle odaklanabilir, başlık sırası h4 → h3 (ev-39'un temel kısmı bu işe katıldı). Bitti sayılır: axe 'serious' 0 (hava sayfası dahil), i18n dosyalarında bu işaretler 0 (tek test; dt-6 aynı teste 🔒 ekler, ikinci test yazılmaz), UI-14 ve UI-16 kapalı. ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-5-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 5; council/1-visual.md §4 dilim 4; ev-39 (temel kısım) bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-6",
       "baslik": "[Tasarım] Σήμερα 1/5, özet kutuları çıkar: 4 KPI kutusu (Χωράφια, Καλλιέργειες, Κλούβες 28 ημερών, Χωράφια χωρίς αναμονή) ve «Φυτεύσεις: N» Σήμερα gövdesinden kalkar; sayılar Φυτά ve Χωράφια listelerinin başlık satırına gider (aynı crops/parcels sayfalarını açar); crates/28 sayfası 7 günlük sayıdan açılır. ev-22'nin 1. kısmı ve is-6b-4 bu işe katıldı (ekim sayısı kalır; ekleme düğmeleri Bora'nın 28 Kasım kararıyla kalır). Bitti sayılır: Σήμερα ≤ 3.800 px (dv-1 bütçesi iner), «Χωράφια χωρίς αναμονή» metni Σήμερα'da yok, parcels/crops/crates-28 sayfaları alt çubuktan ≤ 2 dokunuşta açılır (e2e). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-6-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 6; council/2-flows.md S1; ev-22 (1. kısım) ve is-6b-4 bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-7",
-      "baslik": "[Tasarım] Σήμερα 2/5, koşullar kartı en üstte: başlık tek satır (Σήμερα · tarih, çiftlik altında); bugünün en düşük–en yüksek sıcaklığı, hamleli rüzgâr, yağmur; 5 günlük tek satır; kaynak ve yaş satırı; «Το πιο σημαντικό» kartı bilinmeyen bekleme satırına döner (wait sayfasını açar); ev-24'ün Επανείσοδος satırı ve ar-2b'nin Μητρώο satırı bu karta taşınır; tam hava şeridi gövdeden çıkar, kutular weather sayfasında kalır; gerçek «Καιρός ›» düğmesi; artı düğmesi için alt boşluk. Kart başlığı, sözlükte olmayan «Συνθήκες σήμερα» yerine mevcut bir anahtarla (dt-11 cevabına kadar). Bitti sayılır: hava satırının üstü ≤ 200 px, kartın altı ≤ 520 px, Σήμερα ≤ 3.400 px, kaynak/yaş satırı var, wait sayfası bilinmeyen satırından açılır, bilinmeyen REI asla serbest görünmez (mevcut test). ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-7-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "baslik": "[Tasarım] Σήμερα 2/5, koşullar kartı en üstte: başlık tek satır (Σήμερα · tarih, çiftlik altında); bugünün en düşük–en yüksek sıcaklığı, hamleli rüzgâr, yağmur; 5 günlük tek satır; kaynak ve yaş satırı; «Το πιο σημαντικό» kartı bilinmeyen bekleme satırına döner (wait sayfasını açar); ev-24'ün Επανείσοδος satırı ve ar-2b'nin Μητρώο satırı bu karta taşınır; Σήμερα'da olup weather sayfasında olmayan Υγρασία önce weather sayfasına eklenir (e2e sayfayı açıp Υγρασία değerini bulur), ancak ondan sonra tam hava şeridi gövdeden çıkar; gerçek «Καιρός ›» düğmesi; artı düğmesi için alt boşluk. Kart başlığı, sözlükte olmayan «Συνθήκες σήμερα» yerine mevcut bir anahtarla (dt-11 cevabına kadar). Bitti sayılır: weather sayfasında Υγρασία var (e2e, Σήμερα'dan kalkmadan önce kırmızı→yeşil), hava satırının üstü ≤ 200 px, kartın altı ≤ 520 px, Σήμερα ≤ 3.400 px, kaynak/yaş satırı var, wait sayfası bilinmeyen satırından açılır, bilinmeyen REI asla serbest görünmez (mevcut test). ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-7-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 7; council/2-flows.md S2; ev-23 ve ev-39 (Σήμερα kısmı) bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-8",
       "baslik": "[Tasarım] Σήμερα 3/5, Κοπή bloğu: üstteki büyük sayı bloğun başlığına katılır; serbest ekimler önce ve açık (ürün · tarla · son kesim · kasa); beklemedeki ve bilinmeyenler sayısıyla tek satır, cut sayfasını açar; boş tarlalar tek soluk satır; «(πατήστε)» kalkar. Bitti sayılır: blok ≤ 750 px, «για κοπή» sayısı Σήμερα'da tam bir kez, beklemede + bilinmeyen sayısı görünür, PHI testleri değişmeden yeşil, Σήμερα ≤ 2.700 px. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-8-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 8; council/2-flows.md S4; ev-22 (2. kısım) bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-9",
       "baslik": "[Tasarım] Σήμερα 4/5, Δουλειές bloğu: geciken ve bugünkü işler kart; yarın ve sonrası tek satır «Αύριο N · Αργότερα N ›» (jobs sayfası); «Έγιναν σήμερα» ile «Σήμερα έγιναν» tek liste; «+ Ανάθεση» blok başlığında; «Όλο το ιστορικό ›» en sonda. Bitti sayılır: Σήμερα ≤ 1.900 px, job-open üstü ≤ 1.000 px, tek «Έγιναν σήμερα» başlığı, her iş jobs sayfasından ≤ 1 dokunuşta açılır (e2e). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-9-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 9; council/2-flows.md S5",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-10",
       "baslik": "[Tasarım] Σήμερα 5/5, yükleme satırı: Κοπή bloğunda tek satır «Φεύγουν σήμερα/αύριο: λείπουν N ›» (12:00 geçişi, mevcut eksik/karşılandı hesabı); «Αύριο φεύγουν» panosu Σήμερα gövdesinden çıkar, tomorrow sayfasından açılır, dv-11'de Παραγγελίες sekmesine yerleşir. Bitti sayılır: satır ≤ 72 px, Σήμερα ≤ 1.800 px (hedef), pano 1 dokunuşta, beklemedeki ekim arz sayılmaz (mevcut test). ~150 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-10-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 10; council/2-flows.md S6; ev-25 (Σήμερα kısmı) bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-11",
-      "baslik": "[Tasarım] Παραγγελίες sekmesi (sahip, 5. sekme): nav.ts'e 'orders' (Tab, TABS_IN_ORDER, parseHash, savedState); sekmede Φεύγουν σήμερα/αύριο panosu → Αποστολή ανά πελάτη → Στην αποθήκη (StoreStock) → Κλούβες 7/28 ημερών («σύνολο 7 ημερών» altyazısı, 7 günlük çubuklar) → Πελάτες ›; Άλλα'dan Παραγγελίες ve Πελάτες satırları kalkar; eski adresler (#/own/more, #/own/stock) çalışır. Bitti sayılır: bugünkü siparişler 1 dokunuşta (önce 2), Άλλα 10 → 8 satır, işçi ekranında sekme, müşteri adı ve fiyat yok (test), eski adresler açılır (e2e). ~380 satır; aşarsa dv-11a/dv-11b. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-11-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "baslik": "[Tasarım] Παραγγελίες sekmesi (sahip, 5. sekme): nav.ts'e 'orders' (Tab, TABS_IN_ORDER, parseHash, savedState); sekmede Φεύγουν σήμερα/αύριο panosu → Αποστολή ανά πελάτη → Στην αποθήκη (StoreStock) → Κλούβες 7/28 ημερών («σύνολο 7 ημερών» altyazısı, 7 günlük çubuklar) → Πελάτες ›; Άλλα'dan Παραγγελίες ve Πελάτες satırları kalkar; Demo'ya özel «Προβολή εργάτη» satırı Ρυθμίσεις'e taşınır (orada açılır, e2e); işçide Παραγγελίες sekmesi yok; eski adresler (#/own/more, #/own/stock) çalışır. Bitti sayılır: bugünkü siparişler 1 dokunuşta (önce 2), Άλλα 10 → 8 satır, işçi ekranında sekme, müşteri adı ve fiyat yok (test), eski adresler açılır (e2e). ~380 satır; aşarsa dv-11a/dv-11b. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-11-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 11; council/2-flows.md S7; ev-25 (pano), ev-50 (çubuk kısmı) ve ev-22 (altyazı) bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-1",
       "baslik": "[Detay] Bozuk görünen şeyler (bulgular 30, 36, 39, 41, 42, 55, 60, 61, 72, 86): hava sayfasında saat ile derece yapışık («06:003°»), adlarda heceleme («Αζοξυ-στροβίνη»), Demo şeridi üstünde 16 px boşluk, Φυτά kartları bitişik, son satırın altında çizgi, Μητρώο rozetinde siyah kare, işçi zil sayısı köşede, etkin sekmede iki işaret, işçi alt çubuğu dar, açılış logosu her ekranın altında (ev-20 bu işe katıldı: e2e ilk çizimden sonra #app içinde tek kök ve 0 açılış logosu). Bitti sayılır: her bulgu için bir test ya da 375 px resim kanıtı. ~60 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-1-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 12; council/3-details.md toplu iş 1; ev-20 bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-12",
       "baslik": "[Tasarım] Kart, gruplu liste ve satır bileşenleri (ds/Surfaces.tsx, ds.css): kart kenarlıklı ve gölgesiz, köşe 16 px, iç içe kart yok; satır ≥ 56 px (işçide 72), baş ve son yuvası, içe girintili ayırıcı, basılı hali; ilk taşınan ekran Άλλα. Bitti sayılır: Άλλα'da iç içe kart 0 (test), tüm satırlar ≥ 56 px, son satırın altında çizgi yok, önce/sonra resmi. ~350 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-12-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 13; council/1-visual.md §4 dilim 5",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-2",
       "baslik": "[Detay] Yunanca metin turu (bulgular 1, 2, 4, 6, 7, 8, 9, 10, 11, 14, 16, 17, 18, 19, 20, 21, 33): her yerde «εσείς» hitabı ve senli emir yerine kibar çoğul (ev-19: i18n lint testi + kaçma denemesi), «φυτεία» → «φύτευση» (yasaklı listeye φυτει), aynı bekleme durumu için tek ifade «σε αναμονή ή άγνωστη αναμονή», menü ve ekran başlığı aynı ad (ev-47), her Yunanca metinde «Αλώνι», büyük harf vurgusu ve kısaltma yok. Sözlük isteyen 5 bulgu dt-11'i bekler. Bitti sayılır: sözlük ve i18n testleri yeşil, yeni yasaklı satırların kaçma denemesi testi, el/tr/en/hi anahtarları eşit. ~350 satır; aşarsa dt-2a/dt-2b. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-2-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 14; council/3-details.md toplu iş 2; ev-19 ve ev-47 bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-13",
       "baslik": "[Tasarım] Uygulama çubuğu ve büyük başlık (sekme ekranları): yapışkan 52 px çubuk, en çok 2 simge düğmesi, kaydırınca küçülen başlık, geri = ok + üst ekranın adı; koyu yeşil bant kalkar; Demo şeridi çubuğun altında, kaydırınca çubukta küçük çip olur (her zaman görünür); 768 px'te çubuk ve kart kenarı aynı hizada (ev-50'nin bu kısmı). Bitti sayılır: 5 sekmede tek başlık bileşeni (test), Demo göstergesi her ekranda görünür (mevcut sızıntı testi yeşil), 375 ve 768 px önce/sonra. ~400 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-13-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 15; council/1-visual.md §4 dilim 6; ev-50 (768 px kısmı) bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-4",
       "baslik": "[Detay] Her alt ekranda aynı başlık (bulgular 37, 38, 50, 88): dv-13'teki çubuk sekme dışı tüm ekranlarda (hasat formu, iş formu, paylaşma, Αποθήκη dahil geri düğmesi), yapışkan çubuk Demo şeridinin altına kaymaz, alt sayfa başlığında simge yuvası tek kural, işçi ekranında Demo şeridi en üstte. Bitti sayılır: sekme dışı her ekranda geri düğmesi (e2e), kaydırınca çakışma yok (resim), önce/sonra. ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-4-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 16; council/3-details.md toplu iş 4",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-14",
       "baslik": "[Tasarım] Alt sekme çubuğu: tek seçim işareti (yeşil hap; üstteki 3 px çizgi kalkar), 24 px simge + tek satır 14 px etiket, heceleme yok, sütun genişliği etikete göre, 64 px + güvenli alan. Bitti sayılır: 320 ve 375 px'te hiçbir etiket kırılmaz ya da kesilmez (test); kırılırsa iş durur ve kısa etiket sorusu bekleyen_kararlar'a yazılır; her sekmenin dokunma alanı ≥ 56 px. ~150 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-14-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 17; council/1-visual.md §4 dilim 7",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-3",
-      "baslik": "[Detay] Sayılar ve tarihler tek biçim (bulgular 15, 23, 24, 25, 26, 27, 28, 29, 34, 35): para binlik noktalı («1.025,35 €», metin işlemiyle, kayan nokta yok), kasa tek formatCrates(), Hintçede de ondalık virgül, tek fmtDay()/fmtDayTime() («Δευ 23 Νοε»), bugünse yalnız saat, tarih içinde bölünmez boşluk, «°C» ve gösterimde tam derece, formülasyon kodu sayısından ayrılmaz. Bitti sayılır: format.ts birim testleri (100000 → «1.000,00 €», −120000 → «−1.200,00 €»), hiçbir doz yuvarlanmaz (mevcut test). ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-3-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "baslik": "[Detay] Sayılar ve tarihler tek biçim (bulgular 15, 23, 24, 25, 26, 27, 28, 29, 34, 35): para binlik noktalı («1.025,35 €», metin işlemiyle, kayan nokta yok), kasa tek formatCrates(), Hintçede de ondalık virgül, tek fmtDay()/fmtDayTime() («Δευ 23 Νοε»), bugünse yalnız saat, tarih içinde bölünmez boşluk, «°C» ve gösterimde tam derece, ama 0 °C yakınında (−1…+1 °C) yuvarlanmaz ve eksi işareti kaybolmaz (don sınırı; −0,4 °C asla «0 °C» görünmez), formülasyon kodu sayısından ayrılmaz. Bitti sayılır: format.ts birim testleri (100000 → «1.000,00 €», −120000 → «−1.200,00 €»), hiçbir doz yuvarlanmaz (mevcut test). ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-3-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 18; council/3-details.md toplu iş 3",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-15",
       "baslik": "[Tasarım] Düğmeler, çipler, form alanı: birincil, ikincil, üçüncül ve silme düğmeleri; seçim çipi (seçili = yeşil + onay simgesi); birimi içinde form alanı; «Δεν ξέρω» 56 px anahtar satırı; ilk taşınan form hasat formu. Bitti sayılır: görünüm başına en çok bir birincil düğme (test), hasat formunda tüm hedefler ≥ 56 px, renk tek başına anlam taşımaz, önce/sonra resmi. ~420 satır; aşarsa böl. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-15-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 19; council/1-visual.md §4 dilim 8",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-5",
       "baslik": "[Detay] Telefona yakışan formlar (bulgular 68, 69, 70, 71, 73, 74, 76, 78, 79): yeni ekran en üstten açılır (geri dönüşte yer korunur), iOS dokunma parlaması kalkar, yapışkan düğme ve artı düğmesi içeriği örtmez, formlarda alt sekmeler gizli, ad alanlarında büyük harfle başlama, kodlarda otomatik düzeltme kapalı, 39 alanda klavye «ileri/bitti» ipucu, doz birimi dozun altında çip, müşteri telefonu tel:, sayfa kaydırması alt sayfadan taşmaz. Bitti sayılır: her bulgu için e2e ya da birim testi, mevcut form testleri değişmeden yeşil. ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-5-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 20; council/3-details.md toplu iş 5",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-16",
-      "baslik": "[Tasarım] Sayı kutusu (StatTile): etiket üstte, büyük değer, birim ve «σύνολο 7 ημερών» gibi zaman penceresi; tek grafik 7 günlük çubuk; bilinmeyen «άγνωστο»; Παραγγελίες'teki Κλούβες 7/28 ve hava sayfasındaki 4 kutu bu bileşene geçer. Bitti sayılır: çizgi grafik kalmaz, bilinmeyen değer 0 ya da «—» görünmez (test), önce/sonra resmi. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-16-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "baslik": "[Tasarım] Sayı kutusu (StatTile): etiket üstte, büyük değer, birim ve «σύνολο 7 ημερών» gibi zaman penceresi; tek grafik 7 günlük çubuk; bilinmeyen «άγνωστο»; Παραγγελίες'teki Κλούβες 7/28 ve weather sayfasındaki değerler (bugün 3 değer; dv-7'den sonra Υγρασία ile 4) bu bileşene geçer. Bitti sayılır: çizgi grafik kalmaz, bilinmeyen değer 0 ya da «—» görünmez (test), önce/sonra resmi. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-16-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 21; council/1-visual.md §4 dilim 9",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-6",
-      "baslik": "[Detay] Simge tek anlam (bulgular 56, 57, 58, 59, 65, 67): kilit yalnızca PHI/REI beklemesi, saat süreler için, emoji yok; eksik kasa ve yapılacaklar kırmızı kilit değil sarı uyarı; Άλλα'da yinelenen simgeler ayrılır; metin işaretleri simge bileşenine; aynı cümle her öğenin altında değil bir kez; Ταμείο notu hata gibi görünmez. Bitti sayılır: «🔒» ve metin işaretleri i18n'de 0 (test), kırmızı kilit rozeti yalnızca güvenlik durumlarında (test). ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-6-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "baslik": "[Detay] Simge tek anlam (bulgular 56, 57, 58, 59, 65, 67): kilit yalnızca PHI/REI beklemesi, saat süreler için, emoji yok; eksik kasa ve yapılacaklar kırmızı kilit değil sarı uyarı; Άλλα'da yinelenen simgeler ayrılır; metin işaretleri simge bileşenine; aynı cümle her öğenin altında değil bir kez; Ταμείο notu hata gibi görünmez. Bitti sayılır: dv-5'in işaret testine «🔒» eklenir (ayrı test yazılmaz), kırmızı kilit rozeti yalnızca güvenlik durumlarında (test). ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-6-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 22; council/3-details.md toplu iş 6",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-17",
       "baslik": "[Tasarım] Αποθήκη ekranı (ürünler): StoreStock dv-11 ile çıktıktan sonra sade ürün kartı (ad, ruhsat no, etiket durumu çipi, stok), ayrıntı product sayfasında (sayfa kimliği değişmez), filtreler üstte; satır etiketi «Αποθήκη» kalır («Σκευάσματα» dt-11 cevabına bağlı). Bitti sayılır: sayfa ≤ 3.500 px (önce 7.491), product sayfa kimliği aynı, etiket imzası akışının testleri değişmeden yeşil. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-17-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 23; council/2-flows.md S8",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-18",
       "baslik": "[Tasarım] Ürün sayfası 1: küçük başlık (44 px çizim adın yanında, Latince ad 14 px italik), durum satırı, CropDetail ve Crops.tsx'teki iki ekim listesi tek «Φυτεύσεις» listesi; satır ekim sayfasını açar (çizim, gübre planı, kapalı 14 günlük hava, düzenle, arşivle, iz); «Φυτείες N» yinelemesi kalkar; son ilaçlama listenin altında. Bitti sayılır: Σπανάκι ≤ 2.300 px, ekim başlığı bir kez, son ilaçlama üstü ≤ 1.000 px, düzenle ve arşivle ≤ 2 dokunuş (e2e). ~350 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-18-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 24; council/2-flows.md S9; council/1-visual.md §4 dilim 11",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-19",
       "baslik": "[Tasarım] Ürün sayfası 2: «Ιστορικό καλλιέργειας» bölümü (hasat hızı, yıl karşılaştırması, tohum); Συμβουλές ve Οδηγός satır olarak en altta. Bitti sayılır: Σπανάκι ≤ 2.000 px, üç kartın içeriği yeni bölümden açılır (e2e). ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-19-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 25; council/2-flows.md S10",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-7",
       "baslik": "[Detay] Yerleşim düzeni (bulgular 40, 43, 44, 45, 46, 47, 48, 52, 53, 54): iç içe kart yok, aynı rol aynı kalınlık, çip metni başa hizalı, Κοπή kartında tarla adı yerinde, iki düğme tam genişlik alt alta ya da form başlığıyla aynı kısa etiket, düğmede tek kalan son sözcük yok, ölü boşluklar kırpılır, bağlantı düğmeleri başa hizalı, dil seçici 2×2 ve yerel adlarla. Bitti sayılır: iç içe kart 0 (test), 375 px önce/sonra. ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-7-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 26; council/3-details.md toplu iş 7",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-20",
       "baslik": "[Tasarım] Tarla sayfası sırası: çizim sayfa başlığı (ekim etiketleriyle) → ana bilgiler (alan, «1 από 2 ελεύθερες», etkin REI satırı, son ilaçlama, bugünün hava satırı) → Φυτεύσεις satırları (ürün sayfasını açar) → son ilaçlamalarla birleşik Χρονολόγιο (her ilaçlama satırında ürün adı, 10 satır + «Όλο ›») → Καταγραφές → Απόδοση, Νερό → Στοιχεία χωραφιού (ΚΑΕΚ/ΟΣΔΕ en son, bilinmeyen «άγνωστο», «—» değil). Bitti sayılır: Πευκάκια ≤ 2.800 px, Φυτεύσεις üstü ≤ 450 px, Χρονολόγιο üstü ≤ 1.200 px, ΚΑΕΚ Αναλύσεις'ten önceki son kart, her ilaçlama satırında ürün adı (test). ~400 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-20-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 27; council/2-flows.md S11; council/1-visual.md §4 dilim 12; ev-42 (sayfa kısmı) bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-21",
       "baslik": "[Tasarım] Φυτά ve Χωράφια listeleri: satırda ürün karesi, durum çipi, 7 günlük kasa, tarla adları; karışık tarlada «1 από 2 ελεύθερες»; «Έτοιμο για κοπή» → «Χωρίς αναμονή» (el/tr/en/hi); liste başlığında sayı satırı (dv-6). Bitti sayılır: Demo Μεγάλος Κάμπος «1 από 2» gösterir, «Έτοιμο για κοπή» metni kalmaz, beklemedeki ekim asla serbest sayılmaz (mevcut test). ~350 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-21-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 28; council/2-flows.md S12; council/1-visual.md §4 dilim 14; ev-42 (liste kısmı) bu işe katıldı",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-8",
-      "baslik": "[Detay] Boş, yükleniyor, çevrimdışı (bulgular 31, 32, 62, 63, 64, 66, 80, 89): verisi olmayan gün satırı yok, sıfır ve tire gürültüsü yok, tek boş durum bileşeni, Demo yüklenirken düğmede «Φόρτωση…» ve bildirim, çevrimdışı çipi simgeli, işçi «Έχουν γίνει» yeniden eskiye, tüm silmelerde geri al bildirimi, geliştirici bölümü yalnızca ?dev=1 ile. Bitti sayılır: her bulgu için test ya da resim; silinen kayıtlar yine yalnızca işaretlenir (ekleme-yalnız kuralı bozulmaz). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-8-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "baslik": "[Detay] Boş, yükleniyor, çevrimdışı (bulgular 31, 32, 62, 63, 64, 66, 80, 89): verisi olmayan gün satırı yok, sıfır ve tire gürültüsü yok, tek boş durum bileşeni, Demo yüklenirken düğmede «Φόρτωση…» ve bildirim, çevrimdışı çipi simgeli, işçi «Έχουν γίνει» yeniden eskiye, tüm silmelerde geri al bildirimi, «Για προγραμματιστές» bölümü gizlenmez: içindekiler aynen kalır (readiness-dev: göç onayı düğmesi ready-migration-confirm, danışman onayı ready-advisor-confirm, ready-summary), yalnızca kapalı ve en altta durur; «έκδοση 0.0.0 · local» yerine derleme tarihi. Bitti sayılır: her bulgu için test ya da resim; silinen kayıtlar yine yalnızca işaretlenir (ekleme-yalnız kuralı bozulmaz). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-8-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 29; council/3-details.md toplu iş 8",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-22",
       "baslik": "[Tasarım] İşçi tek ekran: sekme çubuğu kalkar; sıra başlık (ad, zil, «EL ▾») → veri notu (yalnızca «Κατάλαβα»ya kadar) → Επανείσοδος bloğu (yalnızca imzalı etiket, bilinmeyen «άγνωστο») → Οι δουλειές μου → Ελεύθερες δουλειές → Σημειώσεις → Έχουν γίνει (kapalı, yeni önce); altta iki 72 px düğme «Συγκομιδή» ve «Παρατήρηση» mevcut formları açar, «Επιστροφή» ile döner. ev-26 önce gelir. Bitti sayılır: ilk kendi işinin üstü ≤ 450 px, işçi ekranı ≤ 2.000 px, işçi ekranında sekme çubuğu 0, hasat ve gözlem ≤ 1 dokunuş, tüm denetimler ≥ 72 px (ev-12 testi yeşil), müşteri adı ve fiyat yok (test). ~400 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-22-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 30; council/2-flows.md S13b ve §2; council/1-visual.md §4 dilim 13",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-10",
       "baslik": "[Detay] İşçi cilası (bulgular 49, 87): giriş etiketi = form başlığı, işçi düğmesi «Παρατήρηση» (sözlük), Hintçe başlık satır aralığı 1,3, işçi kartında doz satırı büyük ve kalın. Bulgu 75 (yarım kasa) ve 77 (başlangıç saati önceden dolsun mu) dt-11'de Bora'yı bekler, bu işe girmez. dv-22'den sonra. Bitti sayılır: işçi ekranında 72 px testi yeşil, Hintçe önce/sonra resmi. ~120 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-10-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 31; council/3-details.md toplu iş 10 (bulgu 75 ve 77 hariç)",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-23",
       "baslik": "[Tasarım] Alt sayfa, bildirim ve şeritler: sayfa tutamacı, odaklanabilir gövde (UI-06), yapışkan eylem çubuğu, overscroll-behavior: contain; tek bildirim (toast) bileşeni, isteğe bağlı «Αναίρεση»; çevrimdışı satırı nötr (kırmızı yok); eşitleme durumu çubuğun alt yazısında. Bitti sayılır: kayıtlı 23 sayfa aynı kabukla açılır (test), axe 'serious' 0, önce/sonra resmi. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-23-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 32; council/1-visual.md §4 dilim 15",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dt-9",
       "baslik": "[Detay] PWA kimliği (bulgular 81, 83, 84, 85): her ekranda ayrı belge başlığı («Χωράφια · Αλώνι»), durum çubuğu rengi değişkenden ve güvenli alan dolgusu, manifest arka planı sayfa rengiyle aynı, yatay ekranda çentik kenarları. Bulgu 82 (ana ekran adı) ad geçici olduğu için dt-11'de Bora'yı bekler, bu işe girmez. Bitti sayılır: belge başlığı her sekmede farklı (e2e), manifest testi. ~150 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-9-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 33; council/3-details.md toplu iş 9 (bulgu 82 hariç)",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-24",
       "baslik": "[Tasarım] Kesim satırından hasat: Κοπή bloğundaki her serbest satırda «Κοπή» düğmesi hasat formunu o ekim seçili açar; beklemedeki, bilinmeyen ve planlanmış satırlarda bu düğme yok; işçi ve varış yeri yine elle seçilir (varsayılan yok). Bitti sayılır: sahip hasadı 6 dokunuş (e2e tıklama sayımı; önce 7), beklemedeki, bilinmeyen ya da planlanmış ekimde hasat girişi yok (kaçma denemesi testi). ~150 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-24-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 34; council/2-flows.md S15",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "dv-25",
       "baslik": "[Tasarım] İş tarihi çipleri: iş formunda «Σήμερα · Αύριο · Μεθαύριο · Άλλη…»; tarih seçici yalnızca «Άλλη…» arkasında; doz yine elle ya da mevcut «ίδια με ετικέτα» ile (yalnızca imzalı tek değer). Bitti sayılır: Σήμερα'dan iş atama 6 dokunuş, 0 seçici (e2e sayım); doz kısayolu testi değişmeden yeşil. ~120 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-25-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 35; council/2-flows.md S16",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "dv-26",
-      "baslik": "[Tasarım] Αρχείο ψεκασμών ekranı yeni bileşenlere: uygulama çubuğu, gruplu liste, durum çipleri; büyük harf vurgusu yerine cümle düzeni; yazdırma çıktısı değişmez. Bitti sayılır: ekran dv-1 bütçesinin altında (yeni değer yazılır), yazdırma testleri değişmeden yeşil, önce/sonra resmi. ≤ 450 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-26-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
-      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 36; council/1-visual.md §4 dilim 16",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "dv-27",
-      "baslik": "[Tasarım] Ταμείο ve Πελάτες ekranları yeni bileşenlere: tek birincil düğme, bilgi notu hata gibi görünmez, müşteri telefonu tıklanınca arar (tel:), tutarlar dt-3 biçiminde. Bitti sayılır: görünüm başına bir birincil düğme (test), kuruş testleri değişmeden yeşil, önce/sonra resmi. ≤ 450 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-27-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
-      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 37; council/1-visual.md §4 dilim 16",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "dv-28",
-      "baslik": "[Tasarım] Kalan ekranlar: Ρυθμίσεις, Εργάτες, Πληροφορίες, Ημερολόγιο σεζόν yeni bileşenlere; boşalan *-v2.css dosyaları ve kullanılmayan eski değişkenler silinir. Bitti sayılır: eski değişken adlarına başvuru 0 (dv-2 testi), tüm ekranlar dv-1 bütçesinde, önce/sonra resmi. ≤ 450 satır; aşarsa ekran başına böl. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-28-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
-      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 38; council/1-visual.md §4 dilim 16",
-      "onay": "Bora, 28 Kasım 2026 gece: tasarım ve arayüz dönemi; kararları ekibe bıraktı",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "dt-11",
-      "baslik": "[Detay] Sözlük ve sahip seçimleri (bulgular 3, 5, 12, 13, 22, 90, 75, 77, 82 ve yeni tasarım başlıkları): sekme «Φυτά» mı «Καλλιέργειες» mi; «μπλοκαρισμένες» yerine hangi fiil; «Εμβαδόν» mı «Έκταση» mı; iPhone'daki «Ana ekrana ekle» etiketinin tam Yunancası; «Πληροφορίες» grup başlığı; «Συνθήκες σήμερα» ve «Μην μπείτε» başlıkları; gübre de listelendiği hâlde ürünler satırı «Σκευάσματα» olsun mu; koyu tema olsun mu; hasatta yarım kasa; başlangıç saati önceden dolsun mu; ana ekran adı «Αλώνι» olsun mu. Önce sözlük (docs/i18n/glossary-el.md), sonra metinler. ~60 satır.",
-      "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra – (Bora'yı bekler); council/3-details.md toplu iş 11 ve docs/design/v2/PLAN.md §9",
-      "onay": null,
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "bora-bekliyor",
-      "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
     },
     {
       "id": "ar-1a",
