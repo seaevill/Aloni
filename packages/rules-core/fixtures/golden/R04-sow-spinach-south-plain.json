@@ -269,6 +269,7 @@
           "same_family_recent"
         ],
         "P4": [
+          "no_history",
           "insufficient_free_area"
         ]
       }
