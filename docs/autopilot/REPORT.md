@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 03:18 Atina — yönetici koşusu 20261129-0118
+1. **Uygulamada ne değişti:** Hiçbir şey; yeni iş alınmadı (zamanlanmış koşu).
+2. **Senin için faydası:** Yok; yalnızca durum kaydı. Ana dal yeşil (son kaydın tüm kontrolleri ve Cloudflare derlemesi başarılı).
+3. **Ne denendi, ne başarısız oldu:** #696'da (ev-13) durum değişmedi: GitHub testleri yeşil, bekçi onayı var, Cloudflare derlemesi hâlâ başarısız. Kural gereği birleştirilmedi; açık iş bitmeden yeni iş alınmıyor.
+4. **Önerim:** #696'nın Cloudflare derlemesini yeniden başlat; sonra ev-14.
+5. **Senden gereken karar:** #696 için Cloudflare derlemesini yeniden başlatman ya da «#696'yı kapat» demen. Ayrıca #704–#707 (sıra/tasarım planı) açık bekliyor.
+
+PR: https://github.com/seaevill/Aloni/pull/696 (açık). Bugünkü kod işi: 1. Zincir başlatılmadı. Birleşti ≠ canlıda.
+
 ## 2026-11-29 02:19 Atina — yönetici koşusu 20261129-0019
 1. **Uygulamada ne değişti:** Hiçbir şey; yeni iş alınmadı (zamanlanmış koşu).
 2. **Senin için faydası:** Yok; yalnızca durum kaydı. Ana dal yeşil (son kaydın tüm kontrolleri ve Cloudflare derlemesi başarılı).
