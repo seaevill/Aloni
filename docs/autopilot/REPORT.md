@@ -12,6 +12,24 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 00:19 Atina — yönetici koşusu 20261130-0019
+1. **Uygulamada ne değişti:** Μητρώο (ilaçlama kayıt defteri) ekranı artık bütün kayıtlar yüklenmeden «eksik alan» listesini ve kayıt kartlarını göstermiyor; yükleme bitene kadar indirme (CSV/JSON) ve yazdırma düğmeleri kapalı kalıyor. Yükleme saniyenin altında sürdüğü için normalde fark etmezsin.
+2. **Senin için faydası:** Kısa bir an yarım liste görünüyordu; o anda indirilen ya da yazdırılan kayıt dosyası ürün adı eksik bir ilaçlama içerebilirdi. Bu artık olamaz. Ana dalı kırmızıya düşüren aralıklı test de bu yüzden düşüyordu.
+3. **Ne denendi, ne başarısız oldu:** Ana dal kırmızı olduğu için önce bu iş alındı (hata-3). Test gevşetilmedi: eski test aynen duruyor; yeni bir test yüklemeyi bilerek yavaşlatıp yarım listeyi yakalıyor. Bekçi düzeltmeyi geri alıp yeni testin kırmızı olduğunu kendisi gördü, sonra ONAY verdi. Tüm otomatik kontroller (iPhone tarayıcısı WebKit dahil) yeşil; birleşti. Önceki kayıt PR'ı #751 bu kayda taşındı ve kapatıldı.
+4. **Önerim:** Sıradaki iş hata-1 (Σήμερα'da kilit simgesinin iki kez görünmesi), sonra hata-2 ve dv-2. Hasat sayacı testi (bir kez düştü) için soru bekleyen kararlarda duruyor.
+5. **Senden gereken karar:** Yok. Telefonda istersen: Άλλα → Επίδειξη: πλήρης σεζόν → Μητρώο ekranını aç, liste ve «eksik alan» satırları eskisi gibi gelmeli.
+
+PR'lar: #752. Birleşti ≠ canlıda.
+
+## 2026-11-29 23:19 Atina — yönetici koşusu 20261129-2119
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Yok; yalnızca durum kontrolü. Günün arayüz listesi 19:20 bölümünde.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yine **kırmızı**. Son birleşme #749 yalnızca iş listesine aralıklı test maddesini (hata-3) ekledi, kod değişmedi; ama tam o testin kendisi (ilaçlama kayıt defterinde «eksik alan» listesi, Μητρώο) bu kez yeniden denemede de düştü. Yani hata-3 gerçek ve öncelikli. Bugünün 12 kod işi sınırı dolu olduğu için düzeltme alınmadı; yeni kanıt hata-3 maddesine eklendi. Açık iş PR'ı ya da önizleme yok. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) ilk koşu ana dal kırmızı olduğu için önce bu testin kök nedenini bulur (test gevşetilmeden), sonra hata-1, hata-2 ve dv-2.
+5. **Senden gereken karar:** Yok (hasat sayacı testi sorusu bekleyen kararlarda duruyor).
+
+PR'lar: #749. Birleşti ≠ canlıda.
+
 ## 2026-11-29 22:19 Atina — yönetici koşusu 20261129-2219
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
 2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
