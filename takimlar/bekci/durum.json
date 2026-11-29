@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "718",
-    "sha": "6cfae3f8321fb7532df389089d41d5cb8fe183d0",
-    "takim": "aloni-gelistirme (ev-14)",
-    "karar": "ONAY (CI henüz bitmemişti)"
+    "pr": "720",
+    "sha": "60902fb0ec7ab263efbfdccd9ea3f02505076200",
+    "takim": "aloni-gelistirme (ev-15)",
+    "karar": "ONAY (e2e/sql/static/Workers Builds henüz bitmemişti)"
   },
   "denetim_sayaci": {
-    "onay": 45,
+    "onay": 46,
     "red": 5
   }
 }

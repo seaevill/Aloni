@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 07:15 Atina — yönetici koşusu 20261129-0506
+1. **Uygulamada ne değişti:** Ekranlarda hiçbir şey değişmedi. Karar motoruna (ilaçlama penceresi, doz, stok, yeniden giriş süresi) 14 sınır durumu için yeni otomatik testler eklendi: ondalık doz toplamı (1,5 + 0,25), aynı ürün için iki etiket satırı, sakin hava sınırı, rüzgâr/hamle/yağmur/sıcaklık sınırları, stok eşiğine tam eşitlik, gece yarısı başlayan 24 saatlik yeniden giriş süresi.
+2. **Senin için faydası:** «Tam sınırda» değerlerde uygulamanın güvenli tarafta kalması artık testle kilitli; ileride biri kodu değiştirip sınırı kaydırırsa testler hemen düşer. Ziraat mühendisinin onaylamadığı eşik sayıları testlere kopyalanmadı.
+3. **Ne denendi, ne başarısız oldu:** Yeni ve eski testlerin hepsi geçti (202 geçti; 6 test zaten önceden atlanıyordu). Takım her hedef hatayı bilerek koda koyup testlerin yakaladığını gördü; bekçi de bir tanesini ayrıca denedi. GitHub kontrollerinin hepsi (iPhone tarayıcısı dahil) ve Cloudflare derlemesi yeşil; bekçi ONAY verdi, birleşti. Farklı birimli stok lotu (K06) bugün gerçekten hatalı olduğu için ayrı iş (ev-34) olarak bekliyor.
+4. **Önerim:** Sıradaki ev-24 (Σήμερα'da bugün ilaçlanan tarlalar için yeniden giriş satırı).
+5. **Senden gereken karar:** Yok.
+
+PR: https://github.com/seaevill/Aloni/pull/720 (birleşti). Bugünkü kod işi: 5. Zincir: bir sonraki koşu hemen başlatıldı. Birleşti ≠ canlıda.
+
 ## 2026-11-29 06:59 Atina — yönetici koşusu 20261129-0448
 1. **Uygulamada ne değişti:** Ekranlarda hiçbir şey değişmedi. Hasat engelinin (ilaçlamadan sonra bekleme süresi bitmeden hasat yok) sınır durumları için 18 yeni otomatik test eklendi: bekleme süresinin tam bittiği saniye, hasat penceresinin ilk ve son günü (Atina gece yarısı), aynı ürün için iki etiket satırı, kalan 0 kasa.
 2. **Senin için faydası:** Bekleme süresi dolmadan hasada izin veren bir hata ileride kod değişirse testler bunu hemen yakalar. Bugünkü doğru davranış kilitlendi.
