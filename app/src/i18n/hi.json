@@ -67,7 +67,7 @@
   "worker.fixed": "दवा और उसकी मात्रा मैनेजर तय करते हैं। आप इन्हें यहाँ बदल नहीं सकते।",
   "worker.jobs": "आज के काम",
   "worker.kind.spray": "छिड़काव",
-  "worker.lang.change": "भाषा",
+  "worker.lang.change": "{lang} – भाषा",
   "worker.kind.dew": "ओस या नमी",
   "worker.kind.disease": "बीमारी",
   "worker.kind.frost_damage": "पाले से नुकसान",

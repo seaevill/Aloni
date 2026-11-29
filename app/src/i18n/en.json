@@ -381,7 +381,7 @@
   "worker.tab.observe": "Observation",
   "worker.jobs": "Today's jobs",
   "worker.kind.spray": "Spraying",
-  "worker.lang.change": "Language",
+  "worker.lang.change": "{lang} – Language",
   "worker.noJobs": "No jobs today.",
   "worker.doneList": "Already done",
   "worker.done": "Done",

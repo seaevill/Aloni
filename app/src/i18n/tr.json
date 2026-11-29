@@ -381,7 +381,7 @@
   "worker.tab.observe": "Gözlem",
   "worker.jobs": "Bugünkü işler",
   "worker.kind.spray": "Püskürtme",
-  "worker.lang.change": "Dil",
+  "worker.lang.change": "{lang} – Dil",
   "worker.noJobs": "Bugün iş yok.",
   "worker.doneList": "Yapılanlar",
   "worker.done": "Yapıldı",
