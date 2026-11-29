@@ -28,6 +28,7 @@ import { TodayDone, usePhoneDestinations } from './TodayDone';
 import './TomorrowSheet';
 import { BigNum, Sparkline } from './ds';
 import { Icon } from './icons/Icon';
+import { reiToday, type ReiLine } from '../summary/rei';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { loadOrders } from '../orders/store';
 import { supplyByCrop } from '../orders/available';
@@ -134,6 +135,7 @@ const lineText = (l: CutLine): string => (l.state === 'from' ? t(LINE.from.key, 
 const FOLD_FREE_FROM = 4;   // from this many «free to cut» rows on, they fold into one line (fewer stay as they are)
 
 type Rings = ReadonlyMap<string, { daysLeft: number; percent: number } | undefined>;
+const reiText = (l: ReiLine): string => [l.parcel, l.state === 'running' ? t('rei.today.running', { d: formatDateTime(l.until) }) : t('rei.today.unknown')].filter((x) => x !== '').join(' · ');
 function CutRow({ l, rings }: { l: CutToday['lines'][number]; rings: Rings }) {
   const ring = rings.get(l.id);
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
@@ -272,6 +274,7 @@ export function Today() {
   const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
   const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const today = athensToday(new Date()) ?? '';
+  const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
   const showInstall = isIos(navigator.userAgent, navigator.maxTouchPoints) && !(matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true);      // iPhone Safari that is not on the Home Screen yet
   return (
     <section class="today">
@@ -303,6 +306,11 @@ export function Today() {
           <span class="kicker"><span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>{SP}{t('today.urgent')}</span>
           <h2>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(urgent.at.slice(0, 10)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</h2>
           <button class="btn lime" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
+        </section>
+      )}
+      {loaded && has && rei.length > 0 && (
+        <section class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
+          {rei.map((l) => <div class="card" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked"><span aria-hidden="true"><Icon name="lock" /></span>{SP}{reiText(l)}</span></div>)}
         </section>
       )}
       {loaded && has && <TodayNumbers ct={ct} harvests={harvestRows.rows ?? []} />}

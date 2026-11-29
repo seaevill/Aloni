@@ -1,0 +1,28 @@
+import type { Row } from '../db/schema';
+import { reiLockParcel } from '../spray/harvest';
+import { effectiveSprays } from '../spray/spray';
+
+// Σήμερα → re-entry line: one line per field that was sprayed today (Athens day) or whose re-entry period is still running. Read-only: it only shows what reiLockParcel
+// (the signed label's REI, never a typed or default value) already says. A missing or unsigned REI shows «unknown»; this screen never says «free».
+export interface ReiLine { parcelId: string; parcel: string; state: 'running' | 'unknown'; /** UTC second the re-entry period ends (running only) */ until: string }
+
+const ATHENS_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' });
+const athensDayOf = (iso: unknown): string | undefined => {
+  if (typeof iso !== 'string') return undefined;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? undefined : ATHENS_DAY.format(d);
+};
+
+export function reiToday(parcels: readonly Row[], now: string, today: string, plantings: readonly Row[], links: readonly Row[], sprayRows: readonly Row[], labels: readonly Row[]): ReiLine[] {
+  const out: ReiLine[] = [];
+  const sprays = effectiveSprays(sprayRows);
+  for (const p of parcels.filter((x) => !x.deleted_at)) {
+    const pid = String(p.id);
+    const lock = reiLockParcel(pid, now, plantings, links, sprayRows, labels);
+    if (lock.state === 'running') { out.push({ parcelId: pid, parcel: typeof p.name === 'string' ? p.name : '', state: 'running', until: lock.until }); continue; }
+    if (lock.state !== 'unknown') continue;
+    const jobs = new Set(links.filter((l) => plantings.some((x) => x.id === l.planting_id && x.parcel_id === pid)).map((l) => l.job_id));
+    if (sprays.some((s) => jobs.has(s.job_id) && athensDayOf(s.sprayed_at) === today)) out.push({ parcelId: pid, parcel: typeof p.name === 'string' ? p.name : '', state: 'unknown', until: '' });
+  }
+  return out.sort((a, b) => (a.state === b.state ? a.until.localeCompare(b.until) : a.state === 'unknown' ? -1 : 1));
+}
