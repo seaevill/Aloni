@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 06:27 Atina — yönetici koşusu 20261129-0419
+1. **Uygulamada ne değişti:** Ekranlarda hiçbir şey değişmedi. Görünüm kontrolü testi artık daha çok ekranı geziyor: tarla ve ürün detayı, ürün rehberi, hava sayfası, hızlı ekleme, ilaçlama/hasat/gözlem formları ve işçi sekmeleri (tam sezon Demo ile).
+2. **Senin için faydası:** Küçük yazı, dar düğme gibi telefonda okumayı zorlaştıran hatalar bu ekranlarda da otomatik yakalanacak. Gece boyunca bekleyen #696 birleşti; sıra yeniden açıldı, yeni işler alınabilir.
+3. **Ne denendi, ne başarısız oldu:** #696'daki Cloudflare derlemesi dün gece log bırakmadan düşmüştü. Bu koşuda PR'ı ana dalın son haliyle güncelledim (test dosyası aynen kaldı); yeni derleme başarılı oldu. GitHub testlerinin hepsi (iPhone tarayıcısı dahil) yeşil, bekçi yeni hali yeniden onayladı, birleşti.
+4. **Önerim:** Sıradaki ev-14 (hasat engeli sınır testleri). Ayrıca «Διαγραφή λογαριασμού» penceresinde yazılan adın kaybolması ayrı iş olarak incelenebilir.
+5. **Senden gereken karar:** #696 için artık bir şey gerekmiyor. Pencere sorunu için ayrı iş açılsın mı? #704–#707 hâlâ açık.
+
+PR: https://github.com/seaevill/Aloni/pull/696 (birleşti). Bugünkü kod işi: 3. Birleşti ≠ canlıda.
+
 ## 2026-11-29 05:31 Atina — yönetici koşusu 20261129-0318
 1. **Uygulamada ne değişti:** Ekranlarda hiçbir şey değişmedi. Yalnızca «yedekle → telefonu sil → geri yükle» tatbikat testi sağlamlaştırıldı («Πληροφορίες» sayfasındaki «Διαγραφή λογαριασμού» penceresinde çiftlik adını yazma adımı).
 2. **Senin için faydası:** Ana dal gece bu test yüzünden kırmızıya dönmüştü (yalnızca belge değişmişken). Test artık adın kutuda gerçekten durduğunu ve silme düğmesinin açıldığını kontrol ediyor; ad kaybolursa yeniden yazıp bunu not ediyor. Böylece ara sıra düşen bu test ana dalı boş yere kırmızı yapmamalı.
