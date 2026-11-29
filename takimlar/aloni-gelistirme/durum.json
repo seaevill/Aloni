@@ -194,9 +194,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-29",
+        "sonuc": "PR #724 birleşti (bc03903): işçi Δουλειές sırası, boş iş kartı, tek dil düğmesi, alt çubuk; 1 CI düzeltmesi (axe label-content-name-mismatch), bekçi ONAY 42c2dbb, tüm kontroller yeşil (labeluse.spec.ts:119 bir kez düştü, ilgisiz, tek yeniden koşuda geçti)",
+        "pr": 724
+      }
     },
     {
       "id": "ev-27",
@@ -1448,16 +1452,17 @@
     "ar-1d: «Κοπή σήμερα» hedef kasa sütunu SQL ister (supabase/**); Bora onaylar ve yükler.",
     "ar-6a: günlük siparişleri Κλούβες'te mi Πελάτες'te mi yazıyorsun? (taslak siparişin ve kesim listesinin nereden okuyacağını belirler; cevap gelene kadar Πελάτες varsayılır, Κλούβες bozulmaz)",
     "Araştırma §8: soğuk oda var mı; işçi gün notu (kişisel veri) istenir mi; muhasebeciye ΕΡΓΑΝΗ kartı ve alıcıların myDATA faturaları; eko-program Π1-31.6 pilot için incelensin mi.",
-    "ev-13 bulgusu (2026-11-29): tarla detayında ekim düğmesindeki ürün adı (<strong>, ParcelDetail.tsx .planting-open) Chromium'da 13,33 px; WebKit'te (iPhone) ihlal yok. Ayrı bir ev maddesi açılsın mı? (bekçi notu, onaysız iş alınmaz)"
+    "ev-13 bulgusu (2026-11-29): tarla detayında ekim düğmesindeki ürün adı (<strong>, ParcelDetail.tsx .planting-open) Chromium'da 13,33 px; WebKit'te (iPhone) ihlal yok. Ayrı bir ev maddesi açılsın mı? (bekçi notu, onaysız iş alınmaz)",
+    "«Γλώσσα» docs/i18n/glossary-el.md sözlüğünde yok (işçi dil düğmesi ve more.language zaten kullanıyor). Sözlüğe eklensin mi? (bekçi notu, ev-26 #724)"
   ],
   "gunluk": {
     "tarih": "2026-11-29",
-    "kod_isi": 6
+    "kod_isi": 7
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "ev-24 (#722) — yönetici koşusu 20261129-0523 (zincir)",
-    "sonuc": "Main 058df36 yeşil. ev-24 alındı, takım PR #722 açtı, bekçi ONAY eece660, tüm kontroller yeşil, birleşti (c631da9). simdi boş. Kod işi 29 Kasım: 6."
+    "is": "ev-26 (#724) — yönetici koşusu 20261129-0554 (zincir)",
+    "sonuc": "Main d14e429 yeşil. ev-26 alındı, PR #724; CI axe hatası takımca düzeltildi, bekçi yeniden ONAY 42c2dbb; labeluse.spec.ts:119 aralıklı hatası bir kez yeniden koşuldu (düzeltme değil); birleşti (bc03903). simdi boş. Kod işi 29 Kasım: 7."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
