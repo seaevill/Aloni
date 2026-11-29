@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 01:19 Atina — yönetici koşusu 20261129-2319
+1. **Uygulamada ne değişti:** Σήμερα ekranında, ilaçlamadan sonra tarlaya girişin henüz yasak olduğunu gösteren kırmızı satırda kilit simgesi iki kez görünüyordu; artık tek kilit var. Satırın yazısı ve rengi aynı.
+2. **Senin için faydası:** Satır daha temiz okunuyor; çift simge bir hata gibi duruyordu.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşildi, bekleyen iş ya da önizleme yoktu; sıradaki onaylı iş hata-1 alındı. Önce hatayı yakalayan iki yeni test yazıldı (onaylı ve onaysız etiketle); düzeltmeden önce kırmızı, sonra yeşil. Testler ayrıca kilidin tamamen kaybolmadığını da kontrol ediyor. Bekçi düzeltmeyi geri alıp kırmızıyı kendisi gördü, ONAY verdi. Tüm otomatik kontroller (iPhone tarayıcısı WebKit dahil) yeşil; birleşti. Önce/sonra resimleri: docs/design/hata-1/before-375.png ve after-375.png.
+4. **Önerim:** Sıradaki iş hata-2 (Σήμερα'da yüzen «+» düğmesinin «Καταγραφή συγκομιδής» düğmesini örtmesi), sonra q-2 ve dv-2.
+5. **Senden gereken karar:** Yok. Telefonda istersen: Άλλα → Επίδειξη: πλήρης σεζόν → Σήμερα; kırmızı giriş satırında tek kilit görmelisin.
+
+PR'lar: #754. Birleşti ≠ canlıda.
+
 ## 2026-11-30 00:19 Atina — yönetici koşusu 20261130-0019
 1. **Uygulamada ne değişti:** Μητρώο (ilaçlama kayıt defteri) ekranı artık bütün kayıtlar yüklenmeden «eksik alan» listesini ve kayıt kartlarını göstermiyor; yükleme bitene kadar indirme (CSV/JSON) ve yazdırma düğmeleri kapalı kalıyor. Yükleme saniyenin altında sürdüğü için normalde fark etmezsin.
 2. **Senin için faydası:** Kısa bir an yarım liste görünüyordu; o anda indirilen ya da yazdırılan kayıt dosyası ürün adı eksik bir ilaçlama içerebilirdi. Bu artık olamaz. Ana dalı kırmızıya düşüren aralıklı test de bu yüzden düşüyordu.
