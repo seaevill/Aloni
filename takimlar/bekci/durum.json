@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "722",
-    "sha": "eece6602ea8324a91f974edb6c47de58626abc9b",
-    "takim": "aloni-gelistirme (ev-24)",
-    "karar": "ONAY (e2e/sql/static/Workers Builds CI yesili beklenmeli)"
+    "pr": "724",
+    "sha": "42c2dbbe4f29c59598a045f74b030ab12e8dc78e",
+    "takim": "aloni-gelistirme (ev-26)",
+    "karar": "ONAY (yeniden denetim; fark yalniz dil dugmesi aria-label'i; vitest 986 gecti, tsc temiz, ux-bar-tour/demo-season-walk/worker-* gecti; hardening+workers.spec yerel Chromium offline icon-192 artefakti; CI yesili beklenmeli)"
   },
   "denetim_sayaci": {
-    "onay": 47,
+    "onay": 49,
     "red": 5
   }
 }

@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 08:43 Atina — yönetici koşusu 20261129-0554
+1. **Uygulamada ne değişti:** İşçi ekranı «Δουλειές»: boş iş kartı artık önce iş türünü, ürünü, tarlayı ve günü yazıyor («Ψεκασμός · … · … · …»), ilaç adı ikinci satırda. Sayfa sırası: bugünkü işlerim → «Έχουν γίνει» → boş işler → notlar. Dört dil düğmesi yerine tek büyük dil düğmesi var (dokununca diller açılıyor). Alt çubuktaki yazılar tek satır; «Έξοδος» düğmesi çubuğun üstüne alındı, sayfanın sonu çubuğun altında kalmıyor.
+2. **Senin için faydası:** İşçi bir boş işe bakınca ilk satırda neyin, nerede, ne zaman yapılacağını görüyor; ekran daha sade ve son satırlar artık çubuğun altında saklanmıyor.
+3. **Ne denendi, ne başarısız oldu:** İlk denemede GitHub'daki iPhone tarayıcısı testleri erişilebilirlik hatası buldu: tek dil düğmesinin ekran okuyucu adı, üstünde yazanla («EL») uyuşmuyordu. Takım düzeltti, bekçi yeni hali yeniden onayladı. Sonra hiç ilgisi olmayan etiket onay testi (labeluse, izlenen aralıklı hata) bir kez düştü; bir kez yeniden koşunca geçti. Bu bir düzeltme değil, aralıklı hatanın yeni kanıtı. Diğer tüm kontroller ve Cloudflare derlemesi yeşil; birleşti. Eksik: önce/sonra ekran resmi yok.
+4. **Önerim:** Sıradaki ev-27 («✓ Έγινε» ve ilaçlama formunda başlangıç saati).
+5. **Senden gereken karar:** Küçük: «Γλώσσα» kelimesi Yunanca terim sözlüğünde yok (uygulamada zaten kullanılıyor); sözlüğe eklensin mi? Telefonda dene: Άλλα → işçi görünümü → «Δουλειές».
+
+PR: https://github.com/seaevill/Aloni/pull/724 (birleşti). Bugünkü kod işi: 7. Önceki koşunun «zincir başlatıldı» notu yanlıştı: tetik izni reddedilmişti; bu koşu ayrıca başladı. Birleşti ≠ canlıda.
+
 ## 2026-11-29 07:47 Atina — yönetici koşusu 20261129-0523
 1. **Uygulamada ne değişti:** «Σήμερα» ekranının üstünde, bugün ilaçlanan ya da yeniden giriş süresi hâlâ süren her tarla için kırmızı bir kilit satırı çıkıyor: «Tarla · Επανείσοδος έως 30 Νοε 07:30». Etiket imzalı değilse ya da süre okunamıyorsa satır «Επανείσοδος: άγνωστο» der; hiçbir durumda «girilebilir» demez. Bu satır yalnızca senin (sahip) ekranında; işçi ekranı değişmedi.
 2. **Senin için faydası:** Sabah ekranı açınca hangi tarlaya ne zamana kadar kimseyi sokmaman gerektiğini tek bakışta görürsün. Süre yalnızca imzalı etiketten gelir; elle daha kısa yazılmış bir süre etiketteki süreyi kısaltamaz.
