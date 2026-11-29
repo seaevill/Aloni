@@ -4,13 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "ev-13",
-    "pr": 696,
-    "head": "bfccab709001ee859758fb049b7e36bd273ae380",
-    "bekci": "ONAY bfccab7",
-    "bekleyen": "Workers Builds: aloni yeniden derleme (Cloudflare panelinden Bora) ya da Bora kararı"
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "is-6b-4",
@@ -78,11 +72,11 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-11-29",
-        "sonuc": "PR #696 açık, birleşmedi: bekçi ONAY bfccab7 (ikinci SHA; ilk SHA 0793248 WebKit e2e'de kırmızıydı, Chromium'a özgü 13,33 px istisnası bayat sayıldı, takım istisnayı yalnızca Chromium'a bağladı). bfccab7'de check, sql, static, e2e 1–3, pr-size yeşil; «Workers Builds: aloni» aynı saniyede başarısız (başlangıç = bitiş 21:52:57Z, log yok, yalnızca test dosyası değişti). YONETICI §7 gereği birleştirilmedi; boş commit/yeniden açma yasak.",
+        "sonuc": "PR #696 birleşti (squash 0d3d883). Dal main ile güncellendi (GitHub update-branch, yeni head 6f6f265; spec bfccab7 ile birebir aynı); bu SHA'da Workers Builds dahil tüm kontroller yeşil, bekçi ONAY 6f6f265.",
         "pr": 696
       }
     },
@@ -920,6 +914,11 @@
       "id": "bakim-1129",
       "baslik": "Bakım: main kırmızı (29 Kasım) — demo-season-today.spec.ts «today-canharvest» testi kutudaki sayıyı kaynak sayfasında alt dize olarak arıyordu; sayı sayfada yazmıyor, tarihlerde rastlantıyla «2» vardı. Test artık serbest/bekleyen parselleri sayfa satırlarından sayıp kutuyla karşılaştırıyor; uygulama kodu aynı",
       "pr": 698
+    },
+    {
+      "id": "ev-13",
+      "baslik": "UX çıtası testi gerçek ekranları geziyor (detay ekranları, formlar, işçi sekmeleri)",
+      "pr": 696
     }
   ],
   "bekleyen_kararlar": [
@@ -949,12 +948,12 @@
   ],
   "gunluk": {
     "tarih": "2026-11-29",
-    "kod_isi": 2
+    "kod_isi": 3
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "ev-45 (main kırmızı bakımı) — yönetici koşusu 20261129-0318 (zamanlanmış)",
-    "sonuc": "Main 76e246c kırmızıydı (restore-drill.spec.ts:26 WebKit e2e shard 2/3 zaman aşımı). ev-45 ile test sağlamlaştırıldı, PR #714 bekçi ONAY + tüm kontroller yeşil, birleşti (db26169). simdi = ev-13 (#696) değişmedi: Workers Builds hâlâ başarısız, birleştirilmedi. Kod işi 29 Kasım: 2."
+    "is": "ev-13 (#696) tamamlama — yönetici koşusu 20261129-0419 (zamanlanmış)",
+    "sonuc": "Main 9f3af13 yeşil. simdi = ev-13 (#696): dal main ile güncellendi (6f6f265), Cloudflare derlemesi bu kez başarılı, tüm kontroller yeşil, bekçi ONAY, birleşti (0d3d883). simdi boşaldı. Kod işi 29 Kasım: 3."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
