@@ -70,3 +70,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - Kayıt PR'ı başka bir kayıt PR'ını «kapatıldı» diye anlatıyorsa, o PR'ın denetim anında hâlâ açık olabileceğini not et; kapanış birleşmeden sonra yapılır, RED sebebi değildir.
 
 - Kayıt PR'ında «günlük sınır 12/12» iddiasını GitHub birleşme sayısıyla birebir doğrulamak mümkün olmayabilir (yoğun mod pencereleri, sağ kol işleri); kaynağı durum.json `gunluk.kod_isi` olarak not et, RED sebebi yapma.
+
+- Kayıt PR'ı kırmızı main iddia ediyorsa job log'unda test adı ve satırı grep ile doğrula; önceki yeşil SHA check-run listesiyle karşılaştır.

@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "747",
-    "sha": "c60bef8bcf9817636793162a08b67a08f4d20b5b",
+    "pr": "750",
+    "sha": "bcef7d4de7959b088d6066c9237fea3e9d83bdcb",
     "takim": "aloni-gelistirme (yonetici kayit PR)",
-    "karar": "ONAY (mekanik: 2 dosya, yalniz REPORT.md ve aloni-gelistirme durum.json; sir yok; main 1071193 check-run hepsi yesil, pr-size atlandi; #746 18:28Z birlesmis, #745 kapali birlesmemis; acik PR yalniz #508; gunluk kod_isi 12 durum.json'da)"
+    "karar": "ONAY (mekanik: 4 dosya, yalniz izinli; sir yok; main 6f0585a check+e2e 1/3 kirmizi, harvest.spec.ts:10 stock-open 60sn zaman asimi job 141474129248 dogrulandi; #747 kapali, #749/#508 acik)"
   },
   "denetim_sayaci": {
-    "onay": 57,
+    "onay": 58,
     "red": 6
   }
 }
