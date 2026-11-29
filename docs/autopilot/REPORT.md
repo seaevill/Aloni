@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 10:20 Atina — yönetici koşusu 20261129-0752
+1. **Uygulamada ne değişti:** Ekranda görünen bir şey yok; ekim önerisini hesaplayan iç kural düzeldi. Daha önce hiç kaydı olmayan bir tarla artık ekim için önerilmiyor (yalnızca «geçmiş yok» diye bilgi). Geçmiş günlerin yağmuru yalnızca ölçülen kayıttan sayılıyor; eski bir tahmin ölçümü ezemiyor. Aynı gün için iki farklı yağmur kaydı varsa o gün «bilinmiyor» sayılıyor.
+2. **Senin için faydası:** Uygulama, hakkında bilgi olmayan bir tarlayı ya da çelişkili yağmur kaydını kesin bilgi gibi kullanıp öneri yapmıyor.
+3. **Ne denendi, ne başarısız oldu:** Takım önce 9 yeni test yazdı (7'si eski kodla kırmızıydı), sonra düzeltti. Bekçi testleri kendisi koşturdu ve onayladı. Örnek senaryo testlerinden birinde (ıspanak, güney ova) yalnızca bir tarlanın red nedenlerine «geçmiş yok» eklendi; önerilen tarla, tarih ve kasa sayısı aynı kaldı. GitHub'daki tüm kontroller ve Cloudflare derlemesi ilk seferde yeşil; birleşti.
+4. **Önerim:** Sıradaki ar-2a.
+5. **Senden gereken karar:** Yok.
+
+PR: https://github.com/seaevill/Aloni/pull/729 (birleşti). Görsel değişiklik yok, resim yok. Bugünkü kod işi: 9. Birleşti ≠ canlıda.
+
 ## 2026-11-29 09:58 Atina — yönetici koşusu 20261129-0730
 1. **Uygulamada ne değişti:** İlaçlama kaydında başlangıç saati için dört hızlı düğme geldi: «πριν από 30 λεπτά», «πριν από 1 ώρα», «πριν από 2 ώρες», «πριν από 3 ώρες». İşçide «✓ Έγινε» sayfasında, sende ilaçlama formunda. Düğme, bitiş saatinden o kadar geri sayıp başlangıç kutusunu doldurur. Hiçbiri önceden seçili değil; bitiş saati yoksa düğmeler kapalı. Başka saat için kutu yerinde duruyor.
 2. **Senin için faydası:** Başlangıç saatini çoğu zaman tek dokunuşla yazarsın; uygulama yine de saati kendisi uydurmaz.
