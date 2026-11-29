@@ -20,3 +20,7 @@ Long-lived memory of how this repo is run. English. Started 2026-11-28.
 ## Research
 
 - [research-2026-11-28.md](research-2026-11-28.md): product research of 2026-11-28 (what to improve and add for the farmer), top five features, where the `ar-*` queue items came from.
+
+## Design
+
+- [design-v2.md](design-v2.md): the 2026-11-28 design council, the agreed plan `docs/design/v2/PLAN.md`, height and tap targets, the `dv-*`/`dt-*` queue items, superseded items, and the runner's daily design review (as of 2026-11-29).
