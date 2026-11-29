@@ -13,6 +13,7 @@ import { parseDecimal } from '@aloni/rules-core';
 import { buildSpray, isLate, type Flag, type SprayInput } from '../spray/spray';
 import { athensInstant, athensLocalNow, instantOf } from '../spray/time';
 import { useSubmit } from './useSubmit';
+import { StartChips } from './StartChips';
 import type { Row } from '../db/schema';
 import { Lines, badgeText } from './LabelUses';
 import { UNIT_KEYS } from './LabelUseForm';
@@ -124,9 +125,10 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       <label class="field">{t('spray.start')}
         <input class="input" type="datetime-local" value={startWhen} data-testid="spray-start" onInput={(e) => setStartWhen((e.target as HTMLInputElement).value)} />
       </label>
+      <StartChips end={when} value={startWhen} labelKey="spray.start" onPick={setStartWhen} />
       {failed && !r.ok && r.errors.start && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-start-error">{t('spray.start.error')}</p>}
       <label class="field">{t('spray.time')}
-        <input class="input" type="datetime-local" value={when} onInput={(e) => setWhen((e.target as HTMLInputElement).value)} />
+        <input class="input" type="datetime-local" value={when} data-testid="spray-time" onInput={(e) => setWhen((e.target as HTMLInputElement).value)} />
       </label>
       {late && (
         <label class="field">{t('spray.late.reason')}

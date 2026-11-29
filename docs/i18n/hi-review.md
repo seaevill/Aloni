@@ -31,6 +31,10 @@
 | spray.late.reason | देरी का कारण | Λόγος καθυστέρησης | Gecikme nedeni | |
 | state.error | कुछ गड़बड़ हुई। फिर कोशिश करें। | Κάτι πήγε στραβά. Δοκιμάστε ξανά. | Bir şeyler ters gitti. Tekrar deneyin. | |
 | state.retry | फिर कोशिश करें | Δοκιμή ξανά | Tekrar dene | |
+| startchip.h1 | 1 घंटा पहले | πριν από 1 ώρα | 1 saat önce | |
+| startchip.h2 | 2 घंटे पहले | πριν από 2 ώρες | 2 saat önce | |
+| startchip.h3 | 3 घंटे पहले | πριν από 3 ώρες | 3 saat önce | |
+| startchip.m30 | 30 मिनट पहले | πριν από 30 λεπτά | 30 dakika önce | |
 | sync.error | भेजा नहीं गया। हम फिर कोशिश करेंगे। | Δεν στάλθηκε. Θα ξαναδοκιμάσουμε. | Gönderilemedi. Yeniden denenecek. | |
 | sync.local | फ़ोन में सेव हो गया। खाता जुड़ने पर भेजा जाएगा। | Αποθηκεύτηκε στο τηλέφωνο. Θα σταλεί όταν συνδεθεί λογαριασμός. | Telefona kaydedildi. Hesap bağlanınca gönderilecek. | |
 | sync.offline | इंटरनेट नहीं है | Εκτός σύνδεσης | Çevrimdışı | |

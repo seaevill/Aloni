@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from 'vitest';
-import { athensInstant, athensLocalNow } from '../../src/spray/time';
+import { athensInstant, athensLocalNow, START_CHIPS, startBefore } from '../../src/spray/time';
 
 // Spray and harvest times are read as EUROPE/ATHENS wall-clock time, whatever the phone's own time zone (Bora's workers may carry a phone set to Istanbul).
 const ZONE = process.env.TZ;
@@ -34,5 +34,23 @@ describe.each(['UTC', 'Europe/Istanbul', 'America/New_York', 'Europe/Athens'])('
     process.env.TZ = zone;
     for (const bad of ['', 'Invalid Date', 'NaN', '2026-02-31T10:00', '2026-11-20T25:00', '2026-11-20', '2026-11-20T10:00:00', '20/11/2026 10:00']) expect(athensInstant(bad), bad).toBeUndefined();
     expect(athensLocalNow(new Date('Invalid Date'))).toBeUndefined();
+  });
+});
+
+describe('start chips', () => {
+  it('count back from the end time on the Athens clock, across midnight and the summer-time change', () => {
+    expect(startBefore('2026-11-20T10:00', 30)).toBe('2026-11-20T09:30');
+    expect(startBefore('2026-11-20T10:00', 180)).toBe('2026-11-20T07:00');
+    expect(startBefore('2026-11-20T01:00', 120)).toBe('2026-11-19T23:00');
+    expect(startBefore('2026-03-29T05:00', 120)).toBe('2026-03-29T02:00'); // 05:00 EEST = 02:00Z, two hours earlier is 00:00Z = 02:00 EET
+  });
+  it('every chip is a fixed, named amount (30, 60, 120, 180 minutes)', () => {
+    expect(START_CHIPS.map((c) => c.minutes)).toEqual([30, 60, 120, 180]);
+  });
+  it('escape attempts: no end time, a non-existent or malformed end time gives no start (nothing is invented)', () => {
+    expect(startBefore('', 60)).toBeUndefined();
+    expect(startBefore('2026-03-29T03:30', 60)).toBeUndefined(); // the hour skipped in spring
+    expect(startBefore('yesterday', 60)).toBeUndefined();
+    expect(startBefore('2026-02-31T10:00', 60)).toBeUndefined();
   });
 });

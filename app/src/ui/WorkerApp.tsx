@@ -18,6 +18,7 @@ import { isLate } from '../spray/spray';
 import { storePhoto } from '../media/photo';
 import { MediaThumb } from './Photos';
 import { Chip } from './ds/Chip';
+import { StartChips } from './StartChips';
 import { CheckDraw } from './ds/CheckDraw';
 import { Icon } from './icons/Icon';
 import { TomorrowNotes } from './TomorrowNotes';
@@ -185,6 +186,7 @@ export function WorkerApp() {
               {open?.job === j.id && open.mode === 'done' && (
                 <>
                   <label class="field">{t('worker.start')}<input class="input" type="datetime-local" value={startWhen} data-testid="worker-start" onInput={(e) => setStartWhen((e.target as HTMLInputElement).value)} /></label>
+                  <StartChips end={when} value={startWhen} labelKey="worker.start" onPick={setStartWhen} />
                   {startError && <p class="msg error" role="alert" data-testid="worker-start-error">{t('worker.start.error')}</p>}
                   <label class="field">{t('worker.time')}<input class="input" type="datetime-local" value={when} onInput={(e) => setWhen((e.target as HTMLInputElement).value)} /></label>
                   {isLate(athensInstant(when) ?? '', new Date().toISOString()) && athensInstant(when) !== undefined && (
