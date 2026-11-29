@@ -62,3 +62,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-29 · PR #733 ar-2b · Takım yerelde bir testin düştüğünü söylediğinde aynı testi origin/main'de çalıştırmak PR'ın sebep olup olmadığını tek adımda ayırır; PR dosyalarıyla ilgisiz bir ortam hatasını (icon-192 çevrimdışı) RED sebebi yapma, not et.
 - 2026-11-29 · PR #735 dv-1 · Takım bir ölçüm sapmasının nedenini («tarihe bağlı») belgeye yazmışsa nedeni eski commit'i aynı sabit saatle ölçtürerek doğrula: eski commit planın sayısını veriyorsa sapma saatten değil aradan geçen kod değişikliklerindendir; `git log <eski>..main -- app/src` hangi PR'ların ekranı değiştirdiğini gösterir.
 - 2026-11-29 · PR #735 dv-1 (ikinci çağrı) · RED sonrası düzeltme farkı yalnız bir belge satırıysa kodu yeniden koşturmak yerine farkı `git diff <eski> <yeni> --stat` ile doğrula ve yeni cümledeki her sayıyı kendi ölçümünle karşılaştır.
+
+- 2026-11-29 (PR #744): Kayit PR'larinda raporun yazdigi CI iddialarini (main durumu, kapanan PR, kirmizi job numarasi) gh api ile tek tek dogrula; rapor metnine degil GitHub kaydina guven.

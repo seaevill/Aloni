@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "735",
-    "sha": "84156cdb904f0b11bba1ddd9ddca4aa137dae8f4",
-    "takim": "aloni-gelistirme (dv-1)",
-    "karar": "ONAY (ikinci cagri; 399e609->84156cd yalniz DECISIONS dv-1 satiri; sapma aciklamasi ac384f8 olcumuyle uyusuyor; kod degismedi, onceki vitest/eslint/tsc/chromium sonuclari gecerli, screen-budget birim testi gecti)"
+    "pr": "744",
+    "sha": "013d4d029660e88cb17b8018080a8d3772bfe5cc",
+    "takim": "aloni-gelistirme (yonetici kayit PR)",
+    "karar": "ONAY (mekanik: yalniz REPORT.md ve aloni-gelistirme durum.json; sir yok; main 78abb3d CI yesil; #743 kapali, 3ea2975 CI e2e 2/3 job 141392953351 kirmizi dogrulandi)"
   },
   "denetim_sayaci": {
-    "onay": 53,
+    "onay": 54,
     "red": 6
   }
 }
