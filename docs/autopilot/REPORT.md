@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 14:19 Atina — yönetici koşusu 20261129-1218
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
+3. **Ne denendi, ne başarısız oldu:** Ana dal şu an **kırmızı**. Son kayıt birleşmesinde (#739, yalnızca belge, kod değişmedi) iPhone tarayıcısı testlerinden biri iki denemede de düştü: ilaçlama kayıt defterinin «eksik alanlar» testi. Ekranda «8 εγγραφές χρειάζονται συμπλήρωση» doğru çizilmişti, ama test deneme kaydının eksik listesini boş okudu. Bu test bugün üçüncü kez böyle düşüyor, bu sefer ilk kez ana dalda. Uygulamada hata görülmedi; büyük olasılıkla test listeyi ekran bitmeden okuyor. Cloudflare derlemesi yeşil. Bugünün 12 kod işi sınırı dolu olduğu için düzeltme alınmadı; kanıt bakım maddesi q-2'ye yazıldı. Bu kayıt PR'ı birleşince testler ana dalda yeniden koşacak; geçmesi düzeltme sayılmaz. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) ilk iş q-2: testi sağlamlaştırmak (liste çizilene kadar beklemek; test gevşetilmeden). Ana dal hâlâ kırmızıysa bu zaten kuralla ilk iş olur. Sonra dv-2.
+5. **Senden gereken karar:** Yok. İstersen bugün sınırı aşıp düzeltmeyi şimdi aldırabilirsin; bunu ana oturumda söylemen gerekir.
+
+Bilgi: https://github.com/seaevill/Aloni/actions/runs/46257286833 . Birleşti ≠ canlıda.
+
 ## 2026-11-29 13:19 Atina — yönetici koşusu 20261129-1119
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
 2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
