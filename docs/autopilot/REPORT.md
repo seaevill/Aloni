@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 23:19 Atina — yönetici koşusu 20261129-2119
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Yok; yalnızca durum kontrolü. Günün arayüz listesi 19:20 bölümünde.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yine **kırmızı**. Son birleşme #749 yalnızca iş listesine aralıklı test maddesini (hata-3) ekledi, kod değişmedi; ama tam o testin kendisi (ilaçlama kayıt defterinde «eksik alan» listesi, Μητρώο) bu kez yeniden denemede de düştü. Yani hata-3 gerçek ve öncelikli. Bugünün 12 kod işi sınırı dolu olduğu için düzeltme alınmadı; yeni kanıt hata-3 maddesine eklendi. Açık iş PR'ı ya da önizleme yok. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) ilk koşu ana dal kırmızı olduğu için önce bu testin kök nedenini bulur (test gevşetilmeden), sonra hata-1, hata-2 ve dv-2.
+5. **Senden gereken karar:** Yok (hasat sayacı testi sorusu bekleyen kararlarda duruyor).
+
+PR'lar: #749. Birleşti ≠ canlıda.
+
 ## 2026-11-29 22:19 Atina — yönetici koşusu 20261129-2219
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
 2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
