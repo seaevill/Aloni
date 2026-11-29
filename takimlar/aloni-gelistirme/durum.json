@@ -19,6 +19,28 @@
       "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-6 (Σήμερα özet kutuları): (a) ev-22 kararıyla ekim sayısı kalır, (c) Bora 28 Kasım «tercih yok» dediği için ekleme düğmeleri kalır; sorulacak bir şey kalmadı. Kayıt silinmedi; işi o madde yapar."
     },
     {
+      "id": "hata-1",
+      "baslik": "[Hata] Σήμερα'daki kırmızı yeniden giriş satırında kilit simgesi iki kez görünüyor (ev-24, #722 sonrası); tek simge kalsın. Önce bunu yakalayan kırmızı test, 375 px önce/sonra resmi.",
+      "kaynak": "docs/wiki: sağ kolun 29 Kasım önce/sonra karşılaştırması (scratchpad ba-1-today.png; ev-24 #722 ve ev-26 sonrası)",
+      "onay": "Bora, 29 Kasım 2026: «devam» (önce/sonra resimlerinde görülen iki kusurun düzeltilmesi)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-2",
+      "baslik": "[Hata] Σήμερα'da yüzen «+» düğmesi «Καταγραφή συγκομιδής» düğmesinin yazısını kapatıyor (375 px); sayfa sonu boşluğu ya da düğme konumu düzeltilir, hiçbir düğme kalkmaz. Önce örtüşmeyi yakalayan kırmızı test (iki dikdörtgen kesişmez), 320/375/390 px.",
+      "kaynak": "docs/wiki: sağ kolun 29 Kasım önce/sonra karşılaştırması (scratchpad ba-1-today.png; ev-24 #722 ve ev-26 sonrası)",
+      "onay": "Bora, 29 Kasım 2026: «devam» (önce/sonra resimlerinde görülen iki kusurun düzeltilmesi)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "q-2",
       "baslik": "Ara sıra düşen testleri izle (labeluse.spec.ts:118, register-v2 yazdırma); yalnızca main'de yeni düşme kanıtı varsa kök nedeni ara",
       "kaynak": "docs/autopilot/QUEUE.md madde 2",
