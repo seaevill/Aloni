@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "745",
-    "sha": "dc2899bd44b989dc9d0858466f067cae12c16456",
+    "pr": "746",
+    "sha": "2095a387c0459b83b254e125680b4d43a9755706",
     "takim": "aloni-gelistirme (yonetici kayit PR)",
-    "karar": "ONAY (mekanik: yalniz REPORT.md ve aloni-gelistirme durum.json; sir yok; main a9ccfb9 CI yesil; REPORT listesindeki 12 PR 29 Kasim Atina'da birlesmis, 6 resim docs/design/v2/shots altinda var; acik PR yalniz #745 ve #508)"
+    "karar": "ONAY (mekanik: 4 dosya, yalniz REPORT.md, durum.json, bekci durum/defter; sir yok; main a9ccfb9 CI yesil; #745 c8fa7b4 e2e 2/3 kirmizi job 141428789322 dogrulandi; gunluk sinir 12 dolu)"
   },
   "denetim_sayaci": {
-    "onay": 55,
+    "onay": 56,
     "red": 6
   }
 }
