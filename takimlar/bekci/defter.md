@@ -64,3 +64,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-29 · PR #735 dv-1 (ikinci çağrı) · RED sonrası düzeltme farkı yalnız bir belge satırıysa kodu yeniden koşturmak yerine farkı `git diff <eski> <yeni> --stat` ile doğrula ve yeni cümledeki her sayıyı kendi ölçümünle karşılaştır.
 
 - 2026-11-29 (PR #744): Kayit PR'larinda raporun yazdigi CI iddialarini (main durumu, kapanan PR, kirmizi job numarasi) gh api ile tek tek dogrula; rapor metnine degil GitHub kaydina guven.
+
+- Kayıt PR'ında REPORT.md'deki PR numaralarını `gh api pulls/N` ile tek döngüde doğrula (state, merged_at); UTC birleşme saatini Atina'ya (+2) çevirerek «bugün» kontrolünü yap.
+
+- Kayıt PR'ı başka bir kayıt PR'ını «kapatıldı» diye anlatıyorsa, o PR'ın denetim anında hâlâ açık olabileceğini not et; kapanış birleşmeden sonra yapılır, RED sebebi değildir.
