@@ -22,3 +22,21 @@ export function athensInstant(local: string): string | undefined {
   const hit = [2, 3].map((h) => new Date(wall - h * 3600000)).filter((d) => athensLocalNow(d) === local); // [0] = the later instant
   return hit.length === 0 ? undefined : instantOf(hit[0]);
 }
+
+/** The quick choices for «when did the spraying begin»: how many minutes before the end time. Nothing is pre-selected; the person taps one. */
+export const START_CHIPS = [
+  { minutes: 30, key: 'startchip.m30' },
+  { minutes: 60, key: 'startchip.h1' },
+  { minutes: 120, key: 'startchip.h2' },
+  { minutes: 180, key: 'startchip.h3' },
+] as const;
+
+/**
+ * The start a chip stands for: the end time (Athens wall clock «YYYY-MM-DDTHH:mm») minus the chip's minutes, as the same kind of Athens wall clock.
+ * An end time that is empty or not a real moment gives undefined: a start is never invented without an end to count back from.
+ */
+export function startBefore(end: string, minutes: number): string | undefined {
+  const at = athensInstant(end);
+  if (at === undefined) return undefined;
+  return athensLocalNow(new Date(Date.parse(at) - minutes * 60000));
+}
