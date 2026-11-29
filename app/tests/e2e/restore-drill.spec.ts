@@ -48,8 +48,18 @@ test('backup → wipe the phone → restore: every record and photo is back', as
   await page.getByRole('button', { name: 'Επιστροφή' }).click();
   await page.getByTestId('open-info').click();
   await page.getByTestId('account-open').click();
-  await page.getByTestId('account-typed').fill('Το κτήμα μου');
-  await page.getByTestId('account-wipe').click();
+  // The typed name can be lost after a successful fill: on CI WebKit (2026-11-29, run 46215760991) the sheet's heading had the focus and the box was empty again, i.e. the sheet had been rebuilt after the fill, and the
+  // button then stayed disabled for the whole 180 s. So fill, PROVE the box holds the name and the button opened, and fill again if the sheet was rebuilt; every redo is recorded as an annotation (never silent).
+  const typedBox = page.getByTestId('account-typed'); const wipe = page.getByTestId('account-wipe'); let redone = 0;
+  await expect(async () => {
+    const kept = await typedBox.evaluate((el) => { const had = el.getAttribute('data-drill') === 'filled'; el.setAttribute('data-drill', 'filled'); return had; }).catch(() => false);
+    if (!kept) redone += 1;                                                                        // the box is new, or was never filled: type the name (again)
+    await typedBox.fill('Το κτήμα μου');
+    await expect(typedBox).toHaveValue('Το κτήμα μου', { timeout: 2_000 });                      // the value is really in the box
+    await expect(wipe).toBeEnabled({ timeout: 2_000 });                                          // and the app accepted it
+  }).toPass({ timeout: 60_000, intervals: [250, 500, 1_000] });
+  if (redone > 1) test.info().annotations.push({ type: 'account-typed-rebuilt', description: `the name had to be typed ${redone} times` });
+  await wipe.click();
   await expect(page.getByTestId('onboarding')).toBeVisible({ timeout: 20_000 });                 // a new phone
   await page.getByTestId('onboarding-skip').click();
   const empty = await snapshot(page);

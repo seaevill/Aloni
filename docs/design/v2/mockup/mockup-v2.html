@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aloni design v2</title>
+<link rel="stylesheet" href="mockup-v2.css">
+</head>
+<body>
+<svg class="sprite" width="0" height="0" aria-hidden="true">
+  <defs>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-leaf" viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14 0 9-5 14-13 14"/><path d="M5 19 13 11"/></symbol>
+    <symbol id="i-map" viewBox="0 0 24 24"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15z"/><path d="M10 21h4"/></symbol>
+    <symbol id="i-share" viewBox="0 0 24 24"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 13v6h14v-6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-hour" viewBox="0 0 24 24"><path d="M7 3h10M7 21h10M8 3c0 5 8 6 8 9s-8 4-8 9M16 3c0 5-8 6-8 9s8 4 8 9"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></symbol>
+    <symbol id="i-q" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .8-1 1.5v.7"/><circle cx="12" cy="17" r=".6"/></symbol>
+    <symbol id="i-sickle" viewBox="0 0 24 24"><path d="M14 4a7 7 0 0 1 0 14c3-2 4-5 3-8"/><path d="M14 18l-8 3"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.5" r=".6"/></symbol>
+    <symbol id="i-wind" viewBox="0 0 24 24"><path d="M3 8h11a3 3 0 1 0-3-3M3 12h16a3 3 0 1 1-3 3M3 16h8"/></symbol>
+    <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></symbol>
+    <symbol id="i-therm" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 0 1 4 0v9a4 4 0 1 1-4 0z"/></symbol>
+    <symbol id="i-rain" viewBox="0 0 24 24"><path d="M7 15a4 4 0 0 1 .5-8 5 5 0 0 1 9.5 1.5A3.5 3.5 0 0 1 17 15z"/><path d="M9 18l-1 2M13 18l-1 2M17 18l-1 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></symbol>
+    <symbol id="i-crate" viewBox="0 0 24 24"><path d="M3 8h18v12H3z"/><path d="M3 8l2-4h14l2 4M8 12h8"/></symbol>
+    <symbol id="i-note" viewBox="0 0 24 24"><path d="M5 4h14v12l-4 4H5z"/><path d="M15 20v-4h4M8 9h8M8 13h5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <!-- crop drawings: one stroke + one fill, decorative -->
+    <symbol id="c-dill" viewBox="0 0 48 48"><path class="f" d="M10 15c8-5 20-5 28 0-8 3-20 3-28 0z"/><path d="M24 13v31M24 13l-12 3M24 13l12 3M24 13l-6 4M24 13l6 4M24 28l-7-4M24 28l7-4M24 36l-6-3M24 36l6-3"/></symbol>
+    <symbol id="c-parsley" viewBox="0 0 48 48"><circle class="f" cx="24" cy="10" r="5"/><circle class="f" cx="12" cy="20" r="5"/><circle class="f" cx="36" cy="20" r="5"/><path d="M24 15v29M24 30l-10-7M24 30l10-7"/></symbol>
+    <symbol id="c-spinach" viewBox="0 0 48 48"><path class="f" d="M24 6c8 6 9 16 0 24-9-8-8-18 0-24z"/><path class="f" d="M8 24c6-4 12-2 15 4-6 3-12 2-15-4zM40 24c-6-4-12-2-15 4 6 3 12 2 15-4z"/><path d="M24 10v34"/></symbol>
+    <symbol id="c-rocket" viewBox="0 0 48 48"><path class="f" d="M24 6c5 2 6 6 2 8 6 1 6 6 1 7 5 2 3 7-3 7-6 0-8-5-3-7-5-1-5-6 1-7-4-2-3-6 2-8z"/><path d="M24 12v32"/></symbol>
+    <symbol id="c-leek" viewBox="0 0 48 48"><path class="f" d="M20 30h8v12h-8z"/><path d="M22 30C18 20 12 14 8 10M26 30c4-10 10-16 14-20M24 30V6"/></symbol>
+    <symbol id="c-endive" viewBox="0 0 48 48"><path class="f" d="M24 8c4 4 10 4 12 10-2 6-8 8-12 14-4-6-10-8-12-14 2-6 8-6 12-10z"/><path d="M24 12v32M18 18l6 6 6-6"/></symbol>
+  </defs>
+</svg>
+
+<header class="board-head">
+  <div>
+    <h1>Αλώνι – Design system v2 (mockup)</h1>
+    <p>375 px · Demo «πλήρης σεζόν», φανταστικά στοιχεία · Κυρ 29 Νοε</p>
+  </div>
+  <div class="seg" role="group" aria-label="Θέμα">
+    <button type="button" data-t="light" aria-pressed="true">Ανοιχτό</button>
+    <button type="button" data-t="dark" aria-pressed="false">Σκούρο</button>
+    <button type="button" data-t="sun" aria-pressed="false">Φως ημέρας</button>
+  </div>
+</header>
+
+<main class="board">
+
+<!-- ================= 1. ΣΗΜΕΡΑ ================= -->
+<figure>
+<div class="phone" aria-label="Σήμερα">
+  <div class="scroll">
+    <div class="appbar">
+      <span></span>
+      <div class="actions">
+        <button class="icon-btn" aria-label="Ειδοποιήσεις: 1"><svg class="i"><use href="#i-bell"/></svg><span class="badge">1</span></button>
+        <button class="icon-btn" aria-label="Κοινοποίηση"><svg class="i"><use href="#i-share"/></svg></button>
+      </div>
+    </div>
+    <div class="largetitle"><h2>Σήμερα</h2><p class="sub">Κυρ 29 Νοε · Κτήμα επίδειξης</p></div>
+    <div class="demo"><svg class="i s"><use href="#i-info"/></svg>Επίδειξη – φανταστικά στοιχεία</div>
+
+    <section class="sec">
+      <div class="list">
+        <div class="wx">
+          <div><div class="lbl"><svg class="i s"><use href="#i-therm"/></svg></div><div class="v">3–17°</div><div class="q">σήμερα</div></div>
+          <div><div class="lbl"><svg class="i s"><use href="#i-wind"/></svg></div><div class="v">6 <small>km/h</small></div><div class="q">ριπές 14</div></div>
+          <div><div class="lbl"><svg class="i s"><use href="#i-drop"/></svg></div><div class="v">74%</div><div class="q">υγρασία</div></div>
+          <div><div class="lbl"><svg class="i s"><use href="#i-rain"/></svg></div><div class="v">0 <small>mm</small></div><div class="q">βροχή</div></div>
+        </div>
+        <div class="days">
+          <div><b>Δευ 30</b>2–16,5°<span>0 mm</span></div>
+          <div><b>Τρί 1</b>1,5–16°<span>0 mm</span></div>
+          <div><b>Τετ 2</b>0,5–15,5°<span>0 mm</span></div>
+          <div><b>Πέμ 3</b>5–15°<span>6,5 mm</span></div>
+          <div><b>Παρ 4</b>9–14°<span>17,8 mm</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="hero">
+        <span class="chip unknown"><svg class="i"><use href="#i-q"/></svg>Το πιο σημαντικό σήμερα</span>
+        <div class="row-t">Άγνωστη αναμονή · Ρόκα, Ράχη</div>
+        <button class="btn btn-accent mt">Δείτε γιατί</button>
+      </div>
+    </section>
+
+    <section class="sec grid2">
+      <div class="stat"><div class="lbl">Για κοπή σήμερα</div><div class="val">6 <small>φυτεύσεις</small></div><div class="q">+5 σε αναμονή ή άγνωστη</div></div>
+      <div class="stat"><div class="lbl">Κλούβες</div><div class="val">77</div><div class="q">σύνολο 7 ημερών</div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Κοπή σήμερα</h3><a href="#">5 από 11 μπλοκαρισμένες</a></div>
+      <div class="list">
+        <div class="row lead"><span class="tile"><svg class="crop"><use href="#c-spinach"/></svg></span><div class="row-main row-stack"><div><div class="row-t">Σπανάκι</div><div class="row-s">Πευκάκια · υπογεγραμμένη ετικέτα</div></div><span class="chip hold"><svg class="i"><use href="#i-hour"/></svg>Αναμονή έως 13 Δεκ, 09:00</span></div></div>
+        <div class="row lead"><span class="tile"><svg class="crop"><use href="#c-rocket"/></svg></span><div class="row-main row-stack"><div><div class="row-t">Ρόκα</div><div class="row-s">Πευκάκια · υπογεγραμμένη ετικέτα</div></div><span class="chip hold"><svg class="i"><use href="#i-hour"/></svg>Αναμονή έως 1 Δεκ, 09:00</span></div></div>
+        <div class="row lead"><span class="tile"><svg class="crop"><use href="#c-rocket"/></svg></span><div class="row-main row-stack"><div><div class="row-t">Ρόκα</div><div class="row-s">Ράχη</div></div><span class="chip unknown"><svg class="i"><use href="#i-q"/></svg>Άγνωστη αναμονή</span></div></div>
+        <div class="row lead"><span class="tile"><svg class="crop"><use href="#c-endive"/></svg></span><div class="row-main row-stack"><div><div class="row-t">Αντίδια</div><div class="row-s">Κοντά στο Ρέμα · υπογεγραμμένη ετικέτα</div></div><span class="chip hold"><svg class="i"><use href="#i-hour"/></svg>Αναμονή έως 7 Ιαν, 09:00</span></div></div>
+        <div class="row lead"><span class="tile"><svg class="crop"><use href="#c-leek"/></svg></span><div class="row-main row-stack"><div><div class="row-t">Πράσο</div><div class="row-s">Ανατολικό</div></div><span class="chip unknown"><svg class="i"><use href="#i-q"/></svg>Άγνωστη αναμονή</span></div></div>
+        <a class="row more" href="#"><span class="row-main"><span class="chip free"><svg class="i"><use href="#i-sickle"/></svg>6 χωρίς αναμονή</span></span><svg class="i s chev"><use href="#i-chev"/></svg></a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Μην μπείτε σήμερα</h3></div>
+      <div class="list">
+        <div class="row"><div class="row-main row-stack"><div><div class="row-t">Πευκάκια</div><div class="row-s">Αζοξυστροβίνη 25% SC · ψεκάστηκε 09:00 · ετικέτα</div></div><span class="chip blocked"><svg class="i"><use href="#i-lock"/></svg>Είσοδος μετά Δευ 30 Νοε, 09:00</span></div></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Εργασίες</h3><a href="#">Όλες ›</a></div>
+      <div class="list">
+        <div class="row"><div class="row-main"><div class="row-t">Πράσο · Ανατολικό</div><div class="row-s">Ελένη · Τρί 24 Νοε</div></div><span class="chip warn"><svg class="i"><use href="#i-clock"/></svg>+5 ημ.</span></div>
+        <div class="row"><div class="row-main"><div class="row-t">Μαϊντανός · Λάκκα</div><div class="row-s">Νίκος · Παρ 27 Νοε</div></div><span class="chip warn"><svg class="i"><use href="#i-clock"/></svg>+2 ημ.</span></div>
+        <div class="row"><div class="row-main"><div class="row-t">Ρόκα · Ράχη</div><div class="row-s">Αύριο · Δευ 30 Νοε</div></div><svg class="i s chev"><use href="#i-chev"/></svg></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Αύριο φεύγουν</h3><a href="#">Όλα (5) ›</a></div>
+      <div class="list">
+        <div class="row"><div class="row-main"><div class="row-t">Σπανάκι</div><div class="row-s">Παραγγελία 20 · κομμένες 0</div></div><span class="chip warn">Λείπουν 20</span></div>
+        <div class="row"><div class="row-main"><div class="row-t">Μαϊντανός</div><div class="row-s">Παραγγελία 14 · κομμένες 0</div></div><span class="chip warn">Λείπουν 14</span></div>
+        <div class="row"><div class="row-main"><div class="row-t">Ρόκα</div><div class="row-s">Παραγγελία 10½ · κομμένες 0</div></div><span class="chip warn">Λείπουν 10½</span></div>
+      </div>
+      <p class="note">Όσες είναι σε αναμονή ή άγνωστες δεν μετρούν.</p>
+    </section>
+  </div>
+  <nav class="tabbar">
+    <a class="tab" aria-current="page" href="#"><span class="pill"><svg class="i"><use href="#i-sun"/></svg></span>Σήμερα</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-leaf"/></svg></span>Φυτά</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-map"/></svg></span>Χωράφια</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-more"/></svg></span>Άλλα</a>
+  </nav>
+</div>
+<figcaption>Σήμερα: weather first, one accent CTA, grouped lists</figcaption>
+</figure>
+
+<!-- ================= 2. ΚΑΛΛΙΕΡΓΕΙΑ ================= -->
+<figure>
+<div class="phone" aria-label="Άνηθος">
+  <div class="scroll">
+    <div class="appbar"><a class="back" href="#"><svg class="i"><use href="#i-back"/></svg>Φυτά</a></div>
+    <div class="largetitle crophead">
+      <span class="tile"><svg class="crop"><use href="#c-dill"/></svg></span>
+      <div><h2>Άνηθος</h2><p class="sub latin">Anethum graveolens</p></div>
+    </div>
+    <div class="demo"><svg class="i s"><use href="#i-info"/></svg>Επίδειξη – φανταστικά στοιχεία</div>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Φυτείες</h3><a href="#">1</a></div>
+      <div class="list">
+        <a class="row" href="#"><div class="row-main row-stack"><div><div class="row-t">Λάκκα</div><div class="row-s">5,3 στρ. · σπορά Παρ 30 Οκτ</div></div><span class="chip neutral"><svg class="i"><use href="#i-leaf"/></svg>Σε ανάπτυξη</span><div class="row-s">Κοπή: δεν υπάρχει καταγεγραμμένη αναμονή</div></div><svg class="i s chev"><use href="#i-chev"/></svg></a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Αύριο φεύγουν</h3></div>
+      <div class="list">
+        <div class="row"><div class="row-main"><div class="row-t">Παραγγελία 1½ κλούβα</div><div class="row-s">Κομμένες σήμερα 0 · έτοιμες φυτεύσεις 1</div></div><span class="chip warn">Λείπουν 1½</span></div>
+      </div>
+    </section>
+
+    <section class="sec grid2">
+      <div class="stat"><div class="lbl">Ρυθμός συγκομιδής</div><div class="val unk">άγνωστο</div><div class="q">βάλτε εκτίμηση</div></div>
+      <div class="stat"><div class="lbl">Φέτος – πέρυσι</div><div class="val unk">άγνωστο</div><div class="q">καμία καταγραφή πέρυσι</div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Σπόρος</h3></div>
+      <div class="list">
+        <div class="row"><div class="row-main"><div class="row-t">Δόση σποράς</div><div class="row-s">Λάκκα · 5,3 στρ.</div></div><span class="row-v unk">άγνωστο</span></div>
+        <div class="row"><div class="row-main"><button class="btn btn-secondary">Γράψτε τη δόση (kg/στρ.)</button></div></div>
+      </div>
+      <p class="note">Η εφαρμογή δεν προτείνει δόση σποράς· μόνο πολλαπλασιάζει τον αριθμό που γράψατε επί την έκταση.</p>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Καιρός</h3><a href="#">14 ημέρες ›</a></div>
+      <div class="list">
+        <div class="days flush">
+          <div><b>Κυρ 29</b>3–17°<span>0 mm</span></div>
+          <div><b>Δευ 30</b>2–16,5°<span>0 mm</span></div>
+          <div><b>Τρί 1</b>1,5–16°<span>0 mm</span></div>
+          <div><b>Τετ 2</b>0,5–15,5°<span>0 mm</span></div>
+          <div><b>Πέμ 3</b>5–15°<span>6,5 mm</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Πρόγραμμα λίπανσης</h3></div>
+      <div class="card">
+        <div class="row-s">Δεν έχει καταχωριστεί πρόγραμμα.</div>
+        <button class="btn btn-tertiary"><svg class="i s"><use href="#i-plus"/></svg>Προσθήκη γραμμής του γεωπόνου</button>
+        <div class="row-s">Η εφαρμογή δεν προτείνει λίπασμα ούτε ποσότητα.</div>
+      </div>
+    </section>
+  </div>
+  <nav class="tabbar">
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-sun"/></svg></span>Σήμερα</a>
+    <a class="tab" aria-current="page" href="#"><span class="pill"><svg class="i"><use href="#i-leaf"/></svg></span>Φυτά</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-map"/></svg></span>Χωράφια</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-more"/></svg></span>Άλλα</a>
+  </nav>
+</div>
+<figcaption>Crop page: compact header, plantings first, «άγνωστο» never «—»</figcaption>
+</figure>
+
+<!-- ================= 3. ΧΩΡΑΦΙ ================= -->
+<figure>
+<div class="phone" aria-label="Λάκκα">
+  <div class="scroll">
+    <div class="appbar"><a class="back" href="#"><svg class="i"><use href="#i-back"/></svg>Χωράφια</a></div>
+    <div class="largetitle"><h2>Λάκκα</h2><p class="sub">12 στρ. · 2 φυτείες</p></div>
+    <div class="demo"><svg class="i s"><use href="#i-info"/></svg>Επίδειξη – φανταστικά στοιχεία</div>
+
+    <section class="sec">
+      <div class="card sketch">
+        <svg viewBox="0 0 343 180" role="img" aria-label="Σκαρίφημα: Μαϊντανός και Άνηθος">
+          <path class="sk-a" d="M70 30 L170 33 L170 150 L30 148 Z"/>
+          <path class="sk-b" d="M170 33 L280 36 L285 151 L170 150 Z"/>
+          <path class="sk-e" d="M280 36 L290 52 L318 152 L285 151 Z"/>
+          <rect class="sk-pill" x="56" y="78" width="96" height="26" rx="13"/><text class="sk-l" x="104" y="96" text-anchor="middle">Μαϊντανός</text>
+          <rect class="sk-pill" x="186" y="78" width="80" height="26" rx="13"/><text class="sk-l" x="226" y="96" text-anchor="middle">Άνηθος</text>
+        </svg>
+        <div class="cap">Ενδεικτικό σχέδιο – δεν δείχνει την ακριβή θέση</div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="list"><div class="row"><svg class="i s"><use href="#i-sun"/></svg><div class="row-main"><div class="row-t">Καιρός σήμερα</div><div class="row-s">0 mm · ριπές 14 km/h</div></div><span class="row-v">3–17°</span></div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Φυτείες</h3></div>
+      <div class="list">
+        <a class="row lead" href="#"><span class="tile"><svg class="crop"><use href="#c-parsley"/></svg></span><div class="row-main"><div class="row-t">Μαϊντανός</div><div class="row-s">5,5 στρ. · σπορά Σάβ 5 Σεπ</div></div><span class="chip neutral">Σε συγκομιδή</span></a>
+        <a class="row lead" href="#"><span class="tile"><svg class="crop"><use href="#c-dill"/></svg></span><div class="row-main"><div class="row-t">Άνηθος</div><div class="row-s">5,3 στρ. · σπορά Παρ 30 Οκτ</div></div><span class="chip neutral">Σε ανάπτυξη</span></a>
+      </div>
+      <p class="note">Κοπή: δεν υπάρχει καταγεγραμμένη αναμονή.</p>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Τελευταίοι ψεκασμοί</h3><a href="#">Χρονολόγιο ›</a></div>
+      <div class="list">
+        <div class="row"><div class="row-main"><div class="row-t">Σπινοσάντ 48% SC</div></div><span class="row-v"><small>19 Νοε, 09:00</small></span></div>
+        <div class="row"><div class="row-main"><div class="row-t">Αζοξυστροβίνη 25% SC</div></div><span class="row-v"><small>30 Οκτ, 09:00</small></span></div>
+      </div>
+    </section>
+
+    <section class="sec grid2">
+      <div class="stat"><div class="lbl">Απόδοση (καταγραφές)</div><div class="val sm">8,6 <small>κλούβες/στρ.</small></div><div class="q">104 κλούβες σε 12 στρ.</div></div>
+      <div class="stat"><div class="lbl">Βροχή 7 ημερών</div><div class="val sm">24,2 <small>mm</small></div><div class="q">παροχή άρδευσης: άγνωστο</div></div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Λίπανση / Άρδευση</h3></div>
+      <div class="list">
+        <div class="row"><svg class="i s"><use href="#i-drop"/></svg><div class="row-main"><div class="row-t">Άρδευση · 120 λεπτά</div><div class="row-s">Τετ 25 Νοε</div></div></div>
+        <div class="row"><svg class="i s"><use href="#i-leaf"/></svg><div class="row-main"><div class="row-t">Λίπανση · νιτρικό κάλιο 13-0-46</div><div class="row-s">Κυρ 1 Νοε · 2,5 kg N/στρ.</div></div></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Στοιχεία</h3></div>
+      <div class="list">
+        <div class="row"><div class="row-main row-t">Τοπογραφία</div><span class="row-v unk">άγνωστο</span></div>
+        <div class="row"><div class="row-main row-t">Υψόμετρο</div><span class="row-v unk">άγνωστο</span></div>
+        <div class="row"><div class="row-main row-t">Κωδικός ΟΣΔΕ</div><span class="row-v unk">άγνωστο</span></div>
+        <div class="row"><div class="row-main"><div class="row-t">ΚΑΕΚ</div><div class="row-s">Επίδειξη – φανταστικός αριθμός</div></div><span class="row-v">990200002004</span></div>
+      </div>
+    </section>
+  </div>
+  <nav class="tabbar">
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-sun"/></svg></span>Σήμερα</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-leaf"/></svg></span>Φυτά</a>
+    <a class="tab" aria-current="page" href="#"><span class="pill"><svg class="i"><use href="#i-map"/></svg></span>Χωράφια</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-more"/></svg></span>Άλλα</a>
+  </nav>
+</div>
+<figcaption>Parcel page: sketch as header, crops before admin data</figcaption>
+</figure>
+
+<!-- ================= 4. ΕΡΓΑΤΗΣ ================= -->
+<figure>
+<div class="phone" aria-label="Προβολή εργάτη">
+  <div class="scroll">
+    <div class="appbar wtop">
+      <span class="lang" role="button" aria-label="Γλώσσα"><svg class="i s"><use href="#i-globe"/></svg>EL</span>
+      <div class="actions"><button class="icon-btn" aria-label="Ειδοποιήσεις: 3"><svg class="i"><use href="#i-bell"/></svg><span class="badge">3</span></button></div>
+    </div>
+    <div class="largetitle"><h2>Νίκος</h2><p class="sub">Κυρ 29 Νοε · 1 δουλειά για εσάς</p></div>
+    <div class="demo"><svg class="i s"><use href="#i-info"/></svg>Επίδειξη – φανταστικά στοιχεία</div>
+
+    <section class="sec">
+      <div class="job">
+        <span class="chip warn"><svg class="i"><use href="#i-clock"/></svg>Καθυστερημένη · Παρ 27 Νοε</span>
+        <p class="where">Λάκκα</p>
+        <div class="what">Ψεκασμός · Μαϊντανός</div>
+        <dl class="kv">
+          <dt>Προϊόν</dt><dd>Bacillus thuringiensis υποείδος kurstaki WG</dd>
+          <dt>Δόση</dt><dd>0,1 kg/στρ.</dd>
+        </dl>
+        <p class="note flush">Το προϊόν και η δόση ορίζονται από τον υπεύθυνο. Δεν αλλάζουν εδώ.</p>
+        <div class="pair">
+          <button class="btn btn-primary btn-w"><svg class="i"><use href="#i-check"/></svg>Έγινε</button>
+          <button class="btn btn-secondary btn-w"><svg class="i"><use href="#i-x"/></svg>Δεν έγινε</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="list">
+        <a class="row wrow" href="#"><div class="row-main"><div class="row-t">Ελεύθερες δουλειές</div><div class="row-s">2 χωρίς εργάτη</div></div><svg class="i s chev"><use href="#i-chev"/></svg></a>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="sec-h"><h3>Σημειώσεις</h3></div>
+      <div class="list">
+        <div class="row wrow"><svg class="i s"><use href="#i-note"/></svg><div class="row-main"><div class="row-t">Έλεγχος της άρδευσης στο Λάκκα</div><div class="row-s">Δευ 30 Νοε</div></div></div>
+        <div class="row wrow"><svg class="i s"><use href="#i-note"/></svg><div class="row-main"><div class="row-t">Να φέρουμε κλούβες για τη φόρτωση</div><div class="row-s">Δευ 30 Νοε · από εργάτη</div></div></div>
+        <div class="row wrow"><svg class="i s"><use href="#i-note"/></svg><div class="row-main"><div class="row-t">Παραλαβή υλικών από την αποθήκη</div><div class="row-s">Τρί 1 Δεκ</div></div></div>
+      </div>
+      <button class="btn btn-secondary btn-w mt"><svg class="i"><use href="#i-plus"/></svg>Σημείωση για αύριο</button>
+    </section>
+  </div>
+  <nav class="tabbar wbar">
+    <a class="tab" aria-current="page" href="#"><span class="pill"><svg class="i"><use href="#i-cal"/></svg></span>Δουλειές</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-crate"/></svg></span>Συγκομιδή</a>
+    <a class="tab" href="#"><span class="pill"><svg class="i"><use href="#i-note"/></svg></span>Σημείωση</a>
+  </nav>
+</div>
+<figcaption>Worker: where and what first, 72 px actions, no logo or language grid</figcaption>
+</figure>
+
+</main>
+<script>
+document.querySelectorAll('.seg button').forEach(function(b){
+  b.addEventListener('click',function(){
+    document.querySelectorAll('.seg button').forEach(function(x){x.setAttribute('aria-pressed', String(x===b));});
+    if(b.dataset.t==='light'){document.documentElement.removeAttribute('data-theme');}
+    else{document.documentElement.setAttribute('data-theme', b.dataset.t);}
+  });
+});
+</script>
+</body>
+</html>

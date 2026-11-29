@@ -1,10 +1,16 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-11-28",
+  "guncelleme": "2026-11-29",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "ev-13",
+    "pr": 696,
+    "head": "bfccab709001ee859758fb049b7e36bd273ae380",
+    "bekci": "ONAY bfccab7",
+    "bekleyen": "Workers Builds: aloni yeniden derleme (Cloudflare panelinden Bora) ya da Bora kararı"
+  },
   "sirada": [
     {
       "id": "is-6b-4",
@@ -72,9 +78,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-29",
+        "sonuc": "PR #696 açık, birleşmedi: bekçi ONAY bfccab7 (ikinci SHA; ilk SHA 0793248 WebKit e2e'de kırmızıydı, Chromium'a özgü 13,33 px istisnası bayat sayıldı, takım istisnayı yalnızca Chromium'a bağladı). bfccab7'de check, sql, static, e2e 1–3, pr-size yeşil; «Workers Builds: aloni» aynı saniyede başarısız (başlangıç = bitiş 21:52:57Z, log yok, yalnızca test dosyası değişti). YONETICI §7 gereği birleştirilmedi; boş commit/yeniden açma yasak.",
+        "pr": 696
+      }
     },
     {
       "id": "ev-14",
@@ -644,9 +654,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-29",
+        "sonuc": "PR #714 birleşti (squash db26169): bekçi ONAY feeb4e3; check, sql, static, e2e 1–3, pr-size, Workers Builds yeşil; restore-drill WebKit CI'da 6,2 s'de geçti, yeniden yazma notu çıkmadı. Kök neden kanıtlanamadı (yalnızca WebKit; kutu doldurulduktan sonra sayfa yeniden kuruluyor, odak başlıkta).",
+        "pr": 714
+      }
     },
     {
       "id": "ev-46",
@@ -901,6 +915,11 @@
       "id": "ev-12",
       "baslik": "İşçi ekranında (worker-app) her düğme, açılır satır ve giriş kutusu en az 72 px (tek CSS kuralı, yalnızca --tap-big token'ı; gizli/checkbox/radio hariç); zil 56 → 72 px; worker-layout.spec.ts 56 px izinli listesi kalktı, 72 px altındakilerin tam listesi boş olmalı (istisna gerekçesiz yazılamaz), kaçma denemesi 60 px düğme. Sahip ekranları etkilenmiyor. Kalan (bekçi notu): ölçüm yalnızca üç sekmenin varsayılan durumunda; iş detay, hasat adımları, gözlem formu açıkken ölçülmüyor",
       "pr": 694
+    },
+    {
+      "id": "bakim-1129",
+      "baslik": "Bakım: main kırmızı (29 Kasım) — demo-season-today.spec.ts «today-canharvest» testi kutudaki sayıyı kaynak sayfasında alt dize olarak arıyordu; sayı sayfada yazmıyor, tarihlerde rastlantıyla «2» vardı. Test artık serbest/bekleyen parselleri sayfa satırlarından sayıp kutuyla karşılaştırıyor; uygulama kodu aynı",
+      "pr": 698
     }
   ],
   "bekleyen_kararlar": [
@@ -925,16 +944,17 @@
     "ev-1 (PR #669): «Δεν έχει σπαρθεί ακόμα» ifadesi docs/i18n/glossary-el.md içinde yok, kullanılmadı; kartlar ve hasat seçicisi mevcut «Προγραμματισμένη» anahtarını kullanıyor. Bora sözlük onayı verirse hasat seçicisine açıklayıcı cümle eklenir. Ayrıca Hintçe «योजनाबद्ध» (planting.status.planned) geçici, ana dili Hintçe olan biri kontrol etmeli.",
     "ar-1d: «Κοπή σήμερα» hedef kasa sütunu SQL ister (supabase/**); Bora onaylar ve yükler.",
     "ar-6a: günlük siparişleri Κλούβες'te mi Πελάτες'te mi yazıyorsun? (taslak siparişin ve kesim listesinin nereden okuyacağını belirler; cevap gelene kadar Πελάτες varsayılır, Κλούβες bozulmaz)",
-    "Araştırma §8: soğuk oda var mı; işçi gün notu (kişisel veri) istenir mi; muhasebeciye ΕΡΓΑΝΗ kartı ve alıcıların myDATA faturaları; eko-program Π1-31.6 pilot için incelensin mi."
+    "Araştırma §8: soğuk oda var mı; işçi gün notu (kişisel veri) istenir mi; muhasebeciye ΕΡΓΑΝΗ kartı ve alıcıların myDATA faturaları; eko-program Π1-31.6 pilot için incelensin mi.",
+    "ev-13 bulgusu (2026-11-29): tarla detayında ekim düğmesindeki ürün adı (<strong>, ParcelDetail.tsx .planting-open) Chromium'da 13,33 px; WebKit'te (iPhone) ihlal yok. Ayrı bir ev maddesi açılsın mı? (bekçi notu, onaysız iş alınmaz)"
   ],
   "gunluk": {
-    "tarih": "2026-11-28",
-    "kod_isi": 18
+    "tarih": "2026-11-29",
+    "kod_isi": 2
   },
   "son_kosu": {
-    "tarih": "2026-11-28",
-    "is": "ev-12 — yönetici koşusu 20261128-2028 (zincir)",
-    "sonuc": "ev-12 birleşti (#694, squash a9f3013): bekçi ONAY c3af0cd (ilk deneme), tüm CI kapıları yeşil. Kod işi 18/24 (gece vardiyası tavanı). Sıradaki onaylı iş ev-13."
+    "tarih": "2026-11-29",
+    "is": "ev-45 (main kırmızı bakımı) — yönetici koşusu 20261129-0318 (zamanlanmış)",
+    "sonuc": "Main 76e246c kırmızıydı (restore-drill.spec.ts:26 WebKit e2e shard 2/3 zaman aşımı). ev-45 ile test sağlamlaştırıldı, PR #714 bekçi ONAY + tüm kontroller yeşil, birleşti (db26169). simdi = ev-13 (#696) değişmedi: Workers Builds hâlâ başarısız, birleştirilmedi. Kod işi 29 Kasım: 2."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
