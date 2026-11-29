@@ -654,9 +654,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-29",
+        "sonuc": "PR #714 birleşti (squash db26169): bekçi ONAY feeb4e3; check, sql, static, e2e 1–3, pr-size, Workers Builds yeşil; restore-drill WebKit CI'da 6,2 s'de geçti, yeniden yazma notu çıkmadı. Kök neden kanıtlanamadı (yalnızca WebKit; kutu doldurulduktan sonra sayfa yeniden kuruluyor, odak başlıkta).",
+        "pr": 714
+      }
     },
     {
       "id": "ev-46",
@@ -945,12 +949,12 @@
   ],
   "gunluk": {
     "tarih": "2026-11-29",
-    "kod_isi": 1
+    "kod_isi": 2
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "ev-13 bekleme — yönetici koşusu 20261129-0218 (zamanlanmış)",
-    "sonuc": "Kod işi yok. Main: 2ac8204 (kayıt #712) tüm kontroller başarılı. simdi = ev-13 (#696): durum değişmedi (head bfccab7, son güncelleme 28 Kasım 22:10Z, Workers Builds: aloni hâlâ başarısız); birleştirilmedi, yeni iş alınmadı. Kod işi 29 Kasım: 1."
+    "is": "ev-45 (main kırmızı bakımı) — yönetici koşusu 20261129-0318 (zamanlanmış)",
+    "sonuc": "Main 76e246c kırmızıydı (restore-drill.spec.ts:26 WebKit e2e shard 2/3 zaman aşımı). ev-45 ile test sağlamlaştırıldı, PR #714 bekçi ONAY + tüm kontroller yeşil, birleşti (db26169). simdi = ev-13 (#696) değişmedi: Workers Builds hâlâ başarısız, birleştirilmedi. Kod işi 29 Kasım: 2."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
