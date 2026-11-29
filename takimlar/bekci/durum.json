@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "733",
-    "sha": "64fbc035013ef9a92984d3e64997590205ac317d",
-    "takim": "aloni-gelistirme (ar-2b)",
-    "karar": "ONAY (tsc temiz; vitest 995 gecti/18 skip onceden; chromium e2e today-register+register-v2+spray-steps 13 gecti; spray.spec SIGNED ve hardening OFFLINE 2 test main'de de dusuyor (icon-192, ortam); sir yok; yasak dosya yok; sayim fillInRecords ile ayni; N=0'da null; isci ayri WorkerApp; openRegister mount'ta sifirlaniyor; ds.css yalniz yeni secici; ~89 satir)"
+    "pr": "735",
+    "sha": "84156cdb904f0b11bba1ddd9ddca4aa137dae8f4",
+    "takim": "aloni-gelistirme (dv-1)",
+    "karar": "ONAY (ikinci cagri; 399e609->84156cd yalniz DECISIONS dv-1 satiri; sapma aciklamasi ac384f8 olcumuyle uyusuyor; kod degismedi, onceki vitest/eslint/tsc/chromium sonuclari gecerli, screen-budget birim testi gecti)"
   },
   "denetim_sayaci": {
-    "onay": 52,
-    "red": 5
+    "onay": 53,
+    "red": 6
   }
 }

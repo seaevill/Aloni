@@ -32,7 +32,7 @@
         "sonuc": "kök neden kanıtlanamadı, kod değişmedi, PR yok: restore-drill.spec.ts:25 (CI run 45935919215) iki denemede de hesap silme sayfasında takıldı, yazı kutusu boş kalmış; yerelde CPU yüküyle 10/10 geçti",
         "pr": null
       },
-      "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690."
+      "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690. 2026-11-29 ikinci kanıt (yine PR'da, main'de değil): PR #735 SHA 84156cd, CI run 46249061477, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (eksik kod listesi boş); main e344c12'de geçti. Tek yeniden koşuda yeşil."
     },
     {
       "id": "q-2b",
@@ -270,9 +270,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-29",
+        "sonuc": "PR #735 birleşti (59d73c7) bir bekçi RED'inden sonra (DECISIONS cümlesi ölçülen nedenle düzeltildi) 84156cd'de ONAY; e2e 2/3 bir kez register-v2.spec.ts:78 ile düştü (bu PR dokunmuyor), tek yeniden koşuda yeşil — düzeltme değil",
+        "pr": 735
+      }
     },
     {
       "id": "dv-2",
@@ -1477,12 +1481,12 @@
   ],
   "gunluk": {
     "tarih": "2026-11-29",
-    "kod_isi": 11
+    "kod_isi": 12
   },
   "son_kosu": {
     "tarih": "2026-11-29",
-    "is": "ar-2b — yönetici koşusu 20261129-0837",
-    "sonuc": "PR #733 birleşti (2555a70). Main 356d394 yeşildi. Kod işi 29 Kasım: 11."
+    "is": "dv-1 — yönetici koşusu 20261129-0915",
+    "sonuc": "PR #735 birleşti (59d73c7). Main e344c12 yeşildi. Kod işi 29 Kasım: 12 (günlük sınır doldu)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
