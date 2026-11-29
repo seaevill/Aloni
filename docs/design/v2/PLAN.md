@@ -1,6 +1,6 @@
 # Aloni design v2: the agreed plan (2026-11-28)
 
-Status: agreed by the team under Bora's delegation (chat, 2026-11-28 night: «time for design and interface changes; modern and more realistic, inspired by good apps; gradually; features and ease of use too; even the smallest detail is big for me»). He left the decisions to the team except the hard stops (SQL/production, money, customer contact, label/dose/[SET] values). Farmer feedback of 2026-11-27 (Σήμερα too long and repetitive, `docs/wiki/owner-preferences.md`) is the first target.
+Status: team proposal, shown to Bora screen by screen. Bora's words, recorded verbatim: 2026-11-28 night (chat): «time for design and interface changes; modern and more realistic, inspired by good apps; gradually; features and ease of use too; even the smallest detail is big for me». 2026-11-29 (chat), asked whether the team may apply the plan's decisions without asking him: **«Her ekranı önce bana gösterin»** (show me every screen first). Asked to approve a 09:00 (Athens) design review every morning and a before/after list every evening at 19:00: **«Onaylıyorum»**. So every slice with a visible change is built and reviewed, then shown to Bora as a preview PR and merged only after his answer (§7 rule 8, `docs/autopilot/YONETICI.md` «Preview»). The «decisions» in §2 are the team's proposals, not settled choices. Hard stops are unchanged (SQL/production, money, customer contact, label/dose/[SET] values). Farmer feedback of 2026-11-27 (Σήμερα too long and repetitive, `docs/wiki/owner-preferences.md`) is the first target.
 
 Inputs, measured on main ac384f8 (2026-11-28), kept verbatim in this folder:
 - `council/1-visual.md`: visual review and «Design system v2» (tokens, components, 16-step migration).
@@ -16,16 +16,16 @@ Paths inside the reports point at the council's scratchpad (`current/…`, `m/�
 
 Calm surface, loud facts. About 90 % of every screen is paper, white and ink; colour appears only for status and for one brand green. Records are inset grouped lists, numbers are tiles, places start from the sketch. Σήμερα answers only «what do I do now?»; one fact has one home; daily things first, yearly and administrative things last. Sun and gloves first: text ≥ 7:1, targets ≥ 56 px (owner) and ≥ 72 px (worker), borders and fills instead of shadows. Nothing is deleted: «remove» always means «moved, and reachable from its new place» (an e2e test proves it). The safety rules do not change.
 
-## 2. Where the reports disagree, and what we chose
+## 2. Where the reports disagree, and what the team proposes (each shown to Bora as a preview before it is merged)
 
 | # | Question | Visual (1) | Flows (2) | Details (3) | Decision and why |
 |---|---|---|---|---|---|
-| 1 | Owner tabs | 4 (Σήμερα, Φυτά, Χωράφια, Άλλα) | 5, adds Παραγγελίες | – | **5 tabs.** Orders are daily work (Bora tells the workers every morning how many crates to cut), they are not on Bora's Σήμερα keep-list, and a tab lets Σήμερα keep one line. «Παραγγελίες» is a glossary term. |
+| 1 | Owner tabs | 4 (Σήμερα, Φυτά, Χωράφια, Άλλα) | 5, adds Παραγγελίες | – | **Proposal: 5 tabs** (not decided: Bora sees it as a preview in dv-11 and answers). Orders are daily work (Bora tells the workers every morning how many crates to cut), they are not on Bora's Σήμερα keep-list, and a tab lets Σήμερα keep one line. «Παραγγελίες» is a glossary term. |
 | 2 | Σήμερα order | weather → hero CTA → cuts → «Μην μπείτε» → jobs → tomorrow | Συνθήκες card (weather + re-entry + unknown waits + Μητρώο) → button pair → Κοπή (+ loads line) → Δουλειές | – | **Flows' order.** Re-entry and unknown waits are conditions; the 5 a.m. question is «may anyone enter or spray today?». The visual report's tile style is used inside the card and in the weather sheet. |
-| 3 | Weather on Σήμερα | 4 tiles + 5-day strip at the top | one line + 5 day chips + source in the card; tiles in the sheet | – | **Flows.** The height budget (≤ 1,800 px) does not fit tiles; the tiles stay one tap away in the `weather` sheet (dv-16). |
+| 3 | Weather on Σήμερα | 4 tiles + 5-day strip at the top | one line + 5 day chips + source in the card; tiles in the sheet | – | **Flows.** The height budget (≤ 1,800 px) does not fit tiles. Today the `weather` sheet shows only 3 of Σήμερα's 4 values: Υγρασία (humidity) exists only on Σήμερα (`Today.tsx:84`). dv-7 first adds Υγρασία to the sheet (an e2e test opens the sheet and finds it), and only then takes the strip off Σήμερα; dv-16 turns the sheet's 4 values into tiles. No value is lost. |
 | 4 | Hero / lime | one lime CTA on Σήμερα | hero becomes an unknown-wait line | – | **No hero CTA.** The button pair stays (Bora, 2026-11-28) as two equal secondary buttons whose labels equal the form titles (details #47, #49). Two primaries would break «one primary per view», and picking one would override Bora's «no preference». Lime is kept for count badges and the selected part of a sketch. |
 | 5 | Page header | one sticky app bar, forest band retired | – | band + «Επιστροφή» on every non-tab screen | **App bar (visual)**, one component on every screen; details' goal (same header everywhere, #37) is met by it. Back = chevron icon + the parent's on-screen name, «Επιστροφή» where the parent has none. |
-| 6 | Font | system stack; Commissioner only in the wordmark | – | – | **System stack** (native Greek, −83 kB). Team decision, delegated. |
+| 6 | Font | system stack; Commissioner only in the wordmark | – | – | **System stack** (native Greek, −83 kB). Team proposal, shown in dv-4's preview. |
 | 7 | Dark mode | optional, phase 2 | – | needs Bora (#90) | Tokens carry the dark values but the theme stays **off** until Bora answers (dt-11). «Φως ημέρας» stays the outdoor answer. |
 | 8 | Worker screen | reordered, language as one row | one screen, no tab bar, two 72 px action buttons | tray width, bell count, order fixes | **Flows' one screen**, with the visual order and the details fixes (dv-22, dt-10). |
 | 9 | «Μην μπείτε» | used as a block title | used for the worker block | – | Not in the glossary: slices use «Επανείσοδος» (glossary) until Bora answers (dt-11). |
@@ -48,9 +48,9 @@ Calm surface, loud facts. About 90 % of every screen is paper, white and ink; co
 
 ## 4. Target navigation
 
-**Owner, 5 tabs:** Σήμερα · Φυτά · Χωράφια · Παραγγελίες · Άλλα. Columns are sized by their label (`flex: 1 1 auto`, hit area ≥ 56 px); dv-14 measures 320 px and 375 px: if any label wraps or is cut, the slice stops and asks for a short label (rule 5). Old addresses keep working (`#/own/more`, `#/own/stock`, every sheet URL).
+**Owner, 5 tabs (proposal, preview in dv-11):** Σήμερα · Φυτά · Χωράφια · Παραγγελίες · Άλλα. Columns are sized by their label (`flex: 1 1 auto`, hit area ≥ 56 px); dv-14 measures 320 px and 375 px: if any label wraps or is cut, the slice stops and asks for a short label (rule 5). Old addresses keep working (`#/own/more`, `#/own/stock`, every sheet URL).
 - **Παραγγελίες** (dv-11): Φεύγουν σήμερα/αύριο board (12:00 switch) → Αποστολή ανά πελάτη → Στην αποθήκη (StoreStock, oldest first) → Κλούβες 7/28 ημερών (same sheets) → Πελάτες ›, Αντιστοίχιση ›. Later order features land here (ar-1a/1b detail, ar-5b, ar-6a, ar-4b).
-- **Άλλα** goes from 10 rows to 8: Αρχείο ψεκασμών (with a «N προς συμπλήρωση» chip once ar-2a lands) · Αποθήκη (products, label rows, sign-off, lots; the label «Σκευάσματα» waits for dt-11) · Ταμείο · Εργάτες · Εβδομαδιαία αναφορά · Φωτογραφίες · Πληροφορίες · Ρυθμίσεις και σύνδεση (+ Demo-only Προβολή εργάτη, language, version).
+- **Άλλα** goes from 10 rows to 8: Αρχείο ψεκασμών (with a «N προς συμπλήρωση» chip once ar-2a lands) · Αποθήκη (products, label rows, sign-off, lots; the label «Σκευάσματα» waits for dt-11) · Ταμείο · Εργάτες · Εβδομαδιαία αναφορά · Φωτογραφίες · Πληροφορίες · Ρυθμίσεις και σύνδεση (+ language, version; the Demo-only «Προβολή εργάτη» row moves into Ρυθμίσεις). Workers never get the Παραγγελίες tab.
 - **Worker: one screen**, no tab bar, never the owner nav, no customer names or prices (test). Order: header (name, bell, language «EL ▾») → data notice (blocking only until «Κατάλαβα», then a row at the bottom) → Επανείσοδος (fields under REI now, signed labels only; unknown = «άγνωστο») → Οι δουλειές μου (overdue and today, 72 px cards, dose read-only) → Κοπή σήμερα cards (ar-1c, when targets exist) → Ελεύθερες δουλειές → Σημειώσεις για αύριο → Έχουν γίνει (folded, newest first) → fixed bottom: two 72 px buttons «Συγκομιδή» and «Παρατήρηση» that open the existing forms.
 
 ## 5. Screen content orders
@@ -90,6 +90,7 @@ A budget may only go down; raising one needs a dated line in `docs/DECISIONS.md`
 5. No test is loosened, skipped or deleted; moved content keeps its old test and gains a reachability test from its new home. Zero feature loss.
 6. Visual only unless the item says otherwise: no data, rule, label, dose or SQL change; Demo data stays fictional and in the Demo farm.
 7. The height budget (dv-1) and the style guards (dv-2) must stay green; each `*-v2.css` file is deleted when it empties.
+8. **Preview first (Bora, 2026-11-29: «Her ekranı önce bana gösterin»).** Every item with `"gosterim": true` (all but dv-1 and dt-11) is built, bekçi-reviewed and CI-green, then opened as an «[Önizleme]» PR with the before/after images, and merged only after `gorsel_onay` carries Bora's answer (`docs/autopilot/YONETICI.md` «Preview»). If he asks for changes, his words go into the item's `not` and it returns to the queue.
 
 ## 8. Ordered slice list (queue ids in `takimlar/aloni-gelistirme/durum.json`)
 
@@ -137,7 +138,7 @@ Before these: the open P1 safety/data items (ev-14, ev-15, ev-24, ev-26, ev-27, 
 | 38 | dv-28 | Ρυθμίσεις, Εργάτες, Πληροφορίες, Ημερολόγιο σεζόν; empty `*-v2.css` deleted | visual 16 | ≤ 450 |
 | – | dt-11 | Glossary and owner choices (waits for Bora) | details 11 | 60 |
 
-Flows S3 is ev-24, S13a is ev-26 and S14 is ev-27, as already queued. The daily design review (`docs/autopilot/YONETICI.md`) may change the order of dv-*/dt-* items, never their scope.
+Flows S3 is ev-24, S13a is ev-26 and S14 is ev-27, as already queued. The daily design review (`docs/autopilot/YONETICI.md`) may change the order of dv-*/dt-* items, never their scope, and keeps these dependencies: dv-1 first; dv-2 before any visual slice; dv-3 → dv-4 → dv-5 before the components; dv-6 → dv-10 in order; dv-10 → dv-11 → dv-17; dv-12 before dv-13; dv-13 → dt-4; ev-26 → dv-22 → dt-10; ev-27 before dv-22's harvest buttons; dv-8 → dv-24; dt-2 after dv-5.
 
 ## 9. Questions for Bora (one item, dt-11; nothing else waits on him)
 
