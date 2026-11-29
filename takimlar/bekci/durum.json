@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-29",
   "son_denetim": {
-    "pr": "704, 705, 707 (düzeltme 1/2)",
-    "sha": "946e9aaf465d3b2f99e02ba0f2b29b05ccd4b92a / 652a2baa095c0b828e38df4155cf38d83855e128 / cb5b9e80583c2f29a8416e58aa064d6fba23b749",
-    "takim": "sağ kol (tasarım kuyruğu, önizleme akışı)",
-    "karar": "ONAY x3 (notlarla)"
+    "pr": "718",
+    "sha": "6cfae3f8321fb7532df389089d41d5cb8fe183d0",
+    "takim": "aloni-gelistirme (ev-14)",
+    "karar": "ONAY (CI henüz bitmemişti)"
   },
   "denetim_sayaci": {
-    "onay": 44,
+    "onay": 45,
     "red": 5
   }
 }

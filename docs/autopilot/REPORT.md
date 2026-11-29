@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 06:59 Atina — yönetici koşusu 20261129-0448
+1. **Uygulamada ne değişti:** Ekranlarda hiçbir şey değişmedi. Hasat engelinin (ilaçlamadan sonra bekleme süresi bitmeden hasat yok) sınır durumları için 18 yeni otomatik test eklendi: bekleme süresinin tam bittiği saniye, hasat penceresinin ilk ve son günü (Atina gece yarısı), aynı ürün için iki etiket satırı, kalan 0 kasa.
+2. **Senin için faydası:** Bekleme süresi dolmadan hasada izin veren bir hata ileride kod değişirse testler bunu hemen yakalar. Bugünkü doğru davranış kilitlendi.
+3. **Ne denendi, ne başarısız oldu:** Yeni testler ve mevcut testlerin hepsi geçti (174 geçti; 6 test zaten önceden atlanıyordu). Takım testleri bilerek bozulmuş kodla da denedi, her bozulmayı en az bir test yakaladı. GitHub kontrollerinin hepsi (iPhone tarayıcısı dahil) ve Cloudflare derlemesi yeşil; bekçi ONAY verdi, birleşti. Aralıklı test izleme maddesi (q-2) için main'de yeni düşme yok, dokunulmadı.
+4. **Önerim:** Sıradaki ev-15 (karar motorunun kalan sınır testleri: ondalık dozlar, rüzgâr/yağmur sınırları, yeniden giriş süresi).
+5. **Senden gereken karar:** Yok. Önceki sorular `bekleyen_kararlar` listesinde duruyor.
+
+PR: https://github.com/seaevill/Aloni/pull/718 (birleşti). Bugünkü kod işi: 4. Zincir: bir sonraki koşu hemen başlatıldı. Birleşti ≠ canlıda.
+
 ## 2026-11-29 06:27 Atina — yönetici koşusu 20261129-0419
 1. **Uygulamada ne değişti:** Ekranlarda hiçbir şey değişmedi. Görünüm kontrolü testi artık daha çok ekranı geziyor: tarla ve ürün detayı, ürün rehberi, hava sayfası, hızlı ekleme, ilaçlama/hasat/gözlem formları ve işçi sekmeleri (tam sezon Demo ile).
 2. **Senin için faydası:** Küçük yazı, dar düğme gibi telefonda okumayı zorlaştıran hatalar bu ekranlarda da otomatik yakalanacak. Gece boyunca bekleyen #696 birleşti; sıra yeniden açıldı, yeni işler alınabilir.
