@@ -1,6 +1,7 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { pickWorkerLang } from './helpers/worker-lang';
 
 test('worker jobs, observations and harvest meet the axe gate in Hindi at 375 px', async ({ page }) => {
   await iphone(page);
@@ -8,7 +9,7 @@ test('worker jobs, observations and harvest meet the axe gate in Hindi at 375 px
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
-  await page.getByTestId('worker-lang').getByRole('button', { name: 'हिन्दी' }).click();
+  await pickWorkerLang(page, 'हिन्दी');
   await expect(page.getByTestId('hi-review')).toBeVisible();
 
   const failures: string[] = [];

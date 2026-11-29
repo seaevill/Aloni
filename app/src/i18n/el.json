@@ -380,6 +380,8 @@
   "worker.tab.harvest": "Συγκομιδή",
   "worker.tab.observe": "Σημείωση",
   "worker.jobs": "Σημερινές δουλειές",
+  "worker.kind.spray": "Ψεκασμός",
+  "worker.lang.change": "Γλώσσα",
   "worker.noJobs": "Δεν υπάρχουν δουλειές για σήμερα.",
   "worker.doneList": "Έχουν γίνει",
   "worker.done": "Έγινε",

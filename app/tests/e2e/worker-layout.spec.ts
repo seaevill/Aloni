@@ -42,8 +42,9 @@ test('worker layout check catches a target under 72 px', async ({ page }) => {
 for (const width of [320, 375, 390]) {
   test(`worker screens at ${width} px: 72 px worker buttons, every target at least 72 px, no sideways scroll`, async ({ page }) => {
     await openWorker(page, width);
-    const langs = page.getByTestId('worker-lang').locator('button');
-    for (const lang of [0, (await langs.count()) - 1]) {   // Greek first, Hindi last
+    const langs = page.getByTestId('worker-lang').locator('.seg button');
+    for (const lang of [0, 3]) {   // Greek first, Hindi last (four languages)
+      if ((await langs.count()) === 0) await page.getByTestId('worker-lang-toggle').click();
       await langs.nth(lang).click();
       for (const tab of ['jobs', 'harvest', 'observe']) {
         await page.getByTestId(`worker-tab-${tab}`).click();
