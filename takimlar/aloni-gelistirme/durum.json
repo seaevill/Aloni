@@ -25,9 +25,14 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (bu testi kök nedeniyle, gevşetmeden düzeltin; bundan sonra testlerde ya da çok kırılgan durumlarda çıkan bu tür hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-30",
+        "sonuc": "birleşti (#752, squash ac5d07b): Μητρώο sekiz tablo yüklenene kadar liste/indirme göstermiyor; kök neden yarım yüklü liste yarışı; yeni test eski kodla kırmızı, düzeltmeyle yeşil; bekçi ONAY ecec4a8; tüm CI kapıları yeşil. Birleşti ≠ canlıda.",
+        "pr": "https://github.com/seaevill/Aloni/pull/752"
+      },
+      "kanit_ek": "2026-11-29 20:39 UTC: main e90d3f8 (#749) üzerinde register-v2.spec.ts:78 yeniden denemeyle birlikte iki kez düştü (CI run 46307413705, job 141485862546, shard 2/3)."
     },
     {
       "id": "hata-1",
@@ -1514,13 +1519,13 @@
     "harvest.spec.ts:10 («harvest counter: +1 buttons…») main 6f0585a'da (yalnız belge değişikliği) bir kez düştü: 60 sn içinde «stock-open» düğmesi bulunamadı. Aralıklı test listesine (hata-3 gibi) bakım maddesi olarak eklensin mi? Bora/sağ kol onayı gerekir."
   ],
   "gunluk": {
-    "tarih": "2026-11-29",
-    "kod_isi": 12
+    "tarih": "2026-11-30",
+    "kod_isi": 1
   },
   "son_kosu": {
-    "tarih": "2026-11-29",
-    "is": "yönetici koşusu 20261129-2219 — yalnızca rapor",
-    "sonuc": "Kod işi yok: 29 Kasım günlük sınırı (12) dolu. Main 6f0585a (#748, yalnız belge) KIRMIZI: check + e2e (shard 1/3) başarısız — harvest.spec.ts:10 «harvest counter» 60 sn zaman aşımı, getByTestId('stock-open') bulunamadı (sayfa Kocide 2000 etiket ekranında kaldı; CI run 46303679762, job 141474129248); aynı kod 1071193'te yeşildi. Sınır dolu olduğu için bakım alınmadı. Önceki kayıt PR'ı #747 (bekçi ONAY 278bbe4) register-v2 yüzünden kırmızı kaldı; bu kayıt PR'ı onun içeriğini taşır, #747 kapatılır. Açık #749 (sağ kol, hata-3) ve #508; simdi boş, açık önizleme yok; zincir yok."
+    "tarih": "2026-11-30",
+    "is": "yönetici koşusu 20261130-0019 — bakım (main kırmızı): hata-3",
+    "sonuc": "Main e90d3f8 kırmızıydı (register-v2.spec.ts:78). hata-3 kök nedeniyle düzeltildi: #752 bekçi ONAY (ecec4a8), check/sql/static/e2e 1–3/pr-size/Workers Builds yeşil, squash ac5d07b. Kod işi 1/12. Kayıt PR'ı #751'in içeriğini taşır, #751 kapatılır. Zincir: evet (sırada hata-1)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
