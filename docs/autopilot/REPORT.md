@@ -12,6 +12,18 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 10:55 Atina — yönetici koşusu 20261129-0837
+1. **Uygulamada ne değişti:** «Σήμερα» ekranında, eksik kayıt varsa tek bir satır çıkıyor: «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση». Dokununca ilaçlama kayıt defteri («Αρχείο ψεκασμών») eksik listesiyle açılıyor. Sayı, kayıt defterindeki sayıyla aynı. Eksik kayıt yoksa satır hiç görünmüyor. Yeni kart yok. Satır yalnızca senin ekranında, işçi ekranı değişmedi. Satır hiçbir şey yazmıyor, yalnızca yolu açıyor.
+2. **Senin için faydası:** Sabah «Σήμερα»ya bakınca kayıt defterinde tamamlanacak bir şey olup olmadığını görürsün; tek dokunuşla eksiklerin listesine gidersin.
+3. **Ne denendi, ne başarısız oldu:** Takım önce testi yazdı (satır yokken kırmızıydı). Testler: sayı iki ekranda aynı, satır tek satır ve yatay kayma yok, gerçek çiftlikte eksik yokken satır yok, 1 eksik kayıtta doğru tekil yazı. Bekçi testleri kendisi koşturdu ve onayladı. Bilgisayarda çevrimdışı simgeyle ilgili üç test düştü; bunlar değişmemiş ana dalda da aynı şekilde düşüyor (ortamdan). GitHub'daki tüm kontroller (iPhone tarayıcısı dahil) ve Cloudflare derlemesi ilk seferde yeşil; birleşti. Demo'da satır 7 kayıt gösteriyor (Demo verisi baştan eksikli).
+4. **Önerim:** Sıradaki dv-1 (ekran yüksekliği bekçisi), tasarım planının ilk adımı.
+5. **Senden gereken karar:** Küçük: madde metninde «Μητρώο:» yazıyordu, ama bu sözcük Yunanca terim sözlüğünde yok; satır ekranın bugünkü adını kullanıyor («Αρχείο ψεκασμών»). Böyle kalsın mı, yoksa «Μητρώο» mu istersin? Telefonda dene: «Σήμερα» → «Αρχείο ψεκασμών: …» satırına dokun.
+
+Resimler: önce https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2b-simera-before.png · sonra https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ar-2b-simera-after.png
+PR: https://github.com/seaevill/Aloni/pull/733 (birleşti). Bugünkü kod işi: 11. Birleşti ≠ canlıda.
+
+**Aralıklı test notu:** Bu kayıt PR'ında (#734, yalnızca belge) ar-2a'nın yeni kayıt defteri testi iPhone tarayıcısında iki denemede de düştü: deneme kaydının eksik listesi boş okundu. Aynı kod ana dalda geçti. Neden kesin değil; büyük olasılıkla test, liste ekrana çizilmeden okuyor. Uygulamanın kendisinde hata görülmedi. Testi sağlamlaştırmak bakım maddesi q-2'ye not edildi; test gevşetilmeyecek.
+
 ## 2026-11-29 10:29 Atina — yönetici koşusu 20261129-0810
 1. **Uygulamada ne değişti:** İlaçlama kayıt defteri ekranında («Αρχείο ψεκασμών») artık kaç kaydın tamamlanması gerektiği yazıyor («N εγγραφές χρειάζονται συμπλήρωση») ve altında her kayıt için eksik alanlar tek tek listeleniyor. Her satırdan eksik değerin yazıldığı yere gidiliyor: ürünün ruhsat numarası kaydın içindeki kutudan, tarlanın ΟΣΔΕ'si tarla düzenleme formundan, ilaçlamanın başlangıç saati, BBCH ve dozu ilaçlama düzeltme satırından («Διόρθωση»). Düzeltme eski kaydı silmez, yeni satır ekler. Hiçbir değer kendiliğinden dolmuyor, kutular boş başlıyor. Ürün adı, alan ve EPPO kodu gibi yazılacak yeri olmayan eksikler yalnızca listede görünüyor. Demo çiftliğinde liste görünür ama yazma düğmesi yok.
 2. **Senin için faydası:** Denetimden önce kayıt defterinde neyin eksik olduğunu bir bakışta görür, her eksiği tek dokunuşla doğru yerden tamamlarsın.
