@@ -23,9 +23,11 @@ export function SprayCorrection({ spray, onDone }: { spray: Row; onDone: () => v
   const [when, setWhen] = useState(athensLocalNow(new Date(text(spray.sprayed_at))) ?? ''); const [who, setWho] = useState(text(spray.applicator_id));
   const [qty, setQty] = useState(comma(spray.qty_str)); const [water, setWater] = useState(comma(spray.water_l)); const [note, setNote] = useState(text(spray.note));
   const [why, setWhy] = useState(''); const [failed, setFailed] = useState(false);
+  const needStart = text(spray.started_at) === ''; const needBbch = text(spray.bbch).trim() === '';   // only a value the record does not hold yet can be added here; it starts EMPTY (never a guess)
+  const [startWhen, setStartWhen] = useState(''); const [bbch, setBbch] = useState('');
   const hasLot = typeof spray.lot_key === 'string' && typeof spray.qty_str === 'string';
   const lotMoves = (moves.rows ?? []).filter((m) => m.lot_key === spray.lot_key);
-  const r = buildCorrection(spray, { dose, doseUnit: unit, sprayedAt: athensInstant(when) ?? '', applicatorId: who, qty, water, note, reason: why },
+  const r = buildCorrection(spray, { dose, doseUnit: unit, sprayedAt: athensInstant(when) ?? '', applicatorId: who, qty, water, note, reason: why, ...(needStart && startWhen !== '' ? { startedAt: athensInstant(startWhen) ?? '' } : {}), ...(needBbch && bbch.trim() !== '' ? { bbch } : {}) },
     { movements: moves.rows ?? [], lotBalance: hasLot ? balanceOf(lotMoves) : undefined }, realFarmId.value, new Date().toISOString(),
     { spray: crypto.randomUUID(), moveIn: crypto.randomUUID(), moveOut: crypto.randomUUID() });
   const save = async () => {
@@ -51,6 +53,10 @@ export function SprayCorrection({ spray, onDone }: { spray: Row; onDone: () => v
       {e?.qty && <p class="msg error" role="alert">{t('spray.error.qty')}</p>}
       <label class="field">{t('spray.water')}<input class="input" value={water} inputMode="decimal" autoComplete="off" onInput={(ev) => setWater((ev.target as HTMLInputElement).value)} /></label>
       {e?.water && <p class="msg error" role="alert">{t('spray.error.water')}</p>}
+      {needStart && <label class="field">{t('spray.start')}<input class="input" type="datetime-local" value={startWhen} data-testid="corr-start" onInput={(ev) => setStartWhen((ev.target as HTMLInputElement).value)} /></label>}
+      {e?.start && <p class="msg error" role="alert">{t('spray.start.error')}</p>}
+      {needBbch && <label class="field">{t('spray.bbch')}<input class="input" value={bbch} inputMode="numeric" autoComplete="off" data-testid="corr-bbch" onInput={(ev) => setBbch((ev.target as HTMLInputElement).value)} /></label>}
+      {e?.bbch && <p class="msg error" role="alert">{t('spray.bbch.error')}</p>}
       <label class="field">{t('spray.note')}<input class="input" value={note} autoComplete="off" onInput={(ev) => setNote((ev.target as HTMLInputElement).value)} /></label>
       <label class="field">{t('spray.correct.reason')}<input class="input" value={why} autoComplete="off" data-testid="corr-reason" onInput={(ev) => setWhy((ev.target as HTMLInputElement).value)} /></label>
       {e?.reason && <p class="msg error" role="alert" data-testid="corr-reason-error">{t('spray.correct.reason.error')}</p>}

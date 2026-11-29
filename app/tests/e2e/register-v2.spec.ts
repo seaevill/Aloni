@@ -73,3 +73,33 @@ test('the register card keeps the record id in a closed section and the download
   }
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+const DEMO = '2843e10d-bdc6-5886-a109-84501d373de2';
+test('the register counts the records that need completing and lists what each lacks; the Demo farm has no write buttons (375 px)', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  await page.evaluate((farm) => new Promise<void>((ok, bad) => {
+    const open = indexedDB.open('aloni');
+    open.onerror = () => bad(open.error);
+    open.onsuccess = () => {
+      const put = (tx: IDBTransaction, store: string, row: object) => tx.objectStore(store).put({ farm_id: farm, ...row });
+      const tx = open.result.transaction(['job_spray', 'job_plantings', 'plantings', 'parcels', 'products', 'crops'], 'readwrite');
+      put(tx, 'products', { id: 'ar2a-p', name: 'Test product' }); put(tx, 'crops', { id: 'ar2a-c', slug: 'spinach' });
+      put(tx, 'parcels', { id: 'ar2a-pa', name: 'Test field' }); put(tx, 'plantings', { id: 'ar2a-pl', parcel_id: 'ar2a-pa', crop_id: 'ar2a-c' });
+      put(tx, 'job_plantings', { id: 'ar2a-l', job_id: 'ar2a-j', planting_id: 'ar2a-pl', area_str_treated: '0.25' });
+      put(tx, 'job_spray', { id: 'ar2a-s', job_id: 'ar2a-j', product_id: 'ar2a-p', sprayed_at: '2026-11-20T08:00:00Z', dose_str: '0.025', dose_unit: 'ml/str' });
+      tx.oncomplete = () => ok();
+    };
+  }), DEMO);
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-register').click();
+  await expect(page.getByTestId('register-fillin-count')).toContainText(/^\d+ εγγραφ/);   // the Demo season's own records are counted too
+  const codes = await page.getByTestId('register-fillin-rec').filter({ hasText: 'Test product' }).getByTestId('register-fillin-item').evaluateAll((els) => els.map((e) => e.getAttribute('data-code')));
+  expect(codes).toEqual(['missing_authorisation_number', 'missing_start_time', 'missing_iacs_parcel_id', 'missing_bbch_stage']);
+  await expect(page.getByTestId('register-fill-go')).toHaveCount(0);   // Demo is read-only: no button writes into it
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  const evidence = process.env.AR2A_SHOT;
+  if (evidence) await page.screenshot({ path: evidence, animations: 'disabled' });
+});
