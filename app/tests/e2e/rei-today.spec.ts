@@ -20,3 +20,19 @@ test('with an UNSIGNED label the line says «Επανείσοδος: άγνωσ�
   await expect(page.getByTestId('rei-line').first()).toContainText('Επανείσοδος: άγνωστο');
   await expect(page.getByTestId('rei-line').first()).toHaveAttribute('data-state', 'unknown');
 });
+
+// hata-1: the badge system already draws ONE lock (the ::before mask icon); the line must not add a second drawn lock. Exactly one icon per line, signed and unsigned.
+for (const signed of [true, false]) {
+  test(`the re-entry line shows exactly ONE lock icon (${signed ? 'signed' : 'unsigned'} label)`, async ({ page }) => {
+    await iphone(page);
+    await setup(page, signed);
+    await spray(page);
+    await page.getByTestId('spray-save').click();
+    const line = page.getByTestId('rei-line').first();
+    await expect(line).toBeVisible();
+    if (process.env.SHOT) await line.screenshot({ path: process.env.SHOT });
+    await expect(line.locator('svg')).toHaveCount(0);   // no inline icon next to the badge's own
+    const mask = await line.locator('.badge').evaluate((el) => { const s = getComputedStyle(el, '::before'); return `${s.content}|${s.getPropertyValue('mask-image') || s.getPropertyValue('-webkit-mask-image')}`; });
+    expect(mask).toContain('url(');   // the one drawn lock is still there
+  });
+}

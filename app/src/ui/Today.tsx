@@ -311,7 +311,7 @@ export function Today() {
       )}
       {loaded && has && rei.length > 0 && (
         <section class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-          {rei.map((l) => <div class="card" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked"><span aria-hidden="true"><Icon name="lock" /></span>{SP}{reiText(l)}</span></div>)}
+          {rei.map((l) => <div class="card" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiText(l)}</span></div>)}
         </section>
       )}
       {loaded && has && <TodayNumbers ct={ct} harvests={harvestRows.rows ?? []} />}
