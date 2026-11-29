@@ -12,6 +12,24 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-29 22:19 Atina — yönetici koşusu 20261129-2219
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Yok; yalnızca durum kontrolü.
+3. **Ne denendi, ne başarısız oldu:** Ana dal şu an **kırmızı**. Son birleşme #748 yalnızca iş listesine iki madde ekledi (kod değişmedi), ama hasat sayacı testi bir kez düştü: test 60 saniye boyunca stok düğmesini bekledi, ekran bir ilaç etiketi sayfasında kalmıştı. Aynı kod bir önceki birleşmede yeşildi; bu yüzden aralıklı (bazen düşen) bir test gibi görünüyor, ama kesin neden bilinmiyor. Bugünün 12 kod işi sınırı dolu olduğu için bakım alınmadı. Önceki kayıt PR'ı #747 de ilaçlama kayıt defteri testi yüzünden kırmızı kaldı; bu kayıt PR'ı onun içeriğini taşıyor, #747 kapatıldı. Açık önizleme yok. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) ilk koşu ana dal kırmızıysa önce onu inceler (kural bu). Sonra sağ kolun açtığı #749'daki aralıklı test maddesi (hata-3) ve q-2.
+5. **Senden gereken karar:** Hasat sayacı testi için de aralıklı test bakım maddesi açılsın mı? (Soru iş listesindeki bekleyen kararlara yazıldı.)
+
+PR'lar: #747 (kapatıldı, içeriği burada), #748, #749. Birleşti ≠ canlıda.
+
+## 2026-11-29 21:19 Atina — yönetici koşusu 20261129-1919
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
+2. **Senin için faydası:** Yok; yalnızca durum kontrolü. Günün arayüz listesi 19:20 bölümünde.
+3. **Ne denendi, ne başarısız oldu:** Ana dal **yeşil** (son birleşme #746: GitHub kontrollerinin hepsi ve Cloudflare derlemesi başarılı). Bugünün 12 kod işi sınırı dolu olduğu için iş alınmadı. Açık iş PR'ı ya da önizleme yok. Zincir yok.
+4. **Önerim:** Yarın (30 Kasım) ilk iş q-2: ilaçlama kayıt defteri testini sağlamlaştırmak (liste çizilene kadar beklemek; test gevşetilmeden). Sonra dv-2.
+5. **Senden gereken karar:** Yok.
+
+Birleşti ≠ canlıda.
+
 ## 2026-11-29 20:19 Atina — yönetici koşusu 20261129-1819
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey değişmedi.
 2. **Senin için faydası:** Yok; yalnızca durum kontrolü. Akşam listesi bir alttaki bölümde.
