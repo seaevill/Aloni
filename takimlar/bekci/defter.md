@@ -72,3 +72,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - Kayıt PR'ında «günlük sınır 12/12» iddiasını GitHub birleşme sayısıyla birebir doğrulamak mümkün olmayabilir (yoğun mod pencereleri, sağ kol işleri); kaynağı durum.json `gunluk.kod_isi` olarak not et, RED sebebi yapma.
 
 - Kayıt PR'ı kırmızı main iddia ediyorsa job log'unda test adı ve satırı grep ile doğrula; önceki yeşil SHA check-run listesiyle karşılaştır.
+
+- 2026-11-29 (#751): Kayit PR'inda 'main kirmizi' iddiasini check-runs ve job logu ile dogrulamak yeterli; iddia ile log birebir tuttu.
