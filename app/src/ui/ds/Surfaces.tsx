@@ -2,9 +2,9 @@ import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { Icon, type IconName } from '../icons/Icon';
 
-// Surfaces (design sprint §1.1–1.2, D3). Two elevations only: the sage page and the white Card. Rows inside a card are FLAT (a hairline divider, 56 px minimum height). Cards never nest.
+// Surfaces (design sprint §1.1–1.2, D3; design system v2, dv-12). Two elevations only: the page and the white Card. Rows inside a card are FLAT (56 px minimum height). Cards never nest.
 
-/** The white card: 22 px corners, one shadow, 16 px padding. Never put a Card inside a Card (the gallery e2e looks for `.ds-card .ds-card`). */
+/** The card: a 1 px line border, 16 px corners, no shadow, 16 px padding. Never put a Card or a List inside a Card (e2e looks for `.ds-card .ds-card`). */
 export function Card({ children, testid }: { children: ComponentChildren; testid?: string }) {
   return <div class="ds-card" data-testid={testid}>{children}</div>;
 }
@@ -20,7 +20,28 @@ export function HeroCard({ pill, heading, children }: { pill?: string; heading: 
   );
 }
 
-/** A flat row: icon slot · title · meta · trailing (a Chip, a number or the chevron). A row that goes somewhere is a button and says so with the chevron. */
+/** A grouped list: a card with no padding that holds Rows (never another card). Its rows are divided by an inset hairline, and the last row has no line under it. */
+export function List({ children, testid }: { children: ComponentChildren; testid?: string }) {
+  return <div class="ds-list" data-testid={testid}>{children}</div>;
+}
+
+/** A row of a List (dv-12): leading slot · title and subtitle · trailing slot (a value, a Chip) · a chevron when it goes somewhere. 56 px at least (72 px on the worker screens), the whole row is one target. */
+export function Row({ leading, heading, meta, trailing, onClick, testid }: { leading?: ComponentChildren; heading: string; meta?: string; trailing?: ComponentChildren; onClick?: () => void; testid?: string }) {
+  const body = (
+    <>
+      {leading !== undefined && <span class="ds-lrow-lead">{leading}</span>}
+      <span class="ds-lrow-text"><span class="ds-lrow-title">{heading}</span>{meta !== undefined && <span class="ds-lrow-meta">{meta}</span>}</span>
+      {trailing !== undefined && <span class="ds-lrow-trailing">{trailing}</span>}
+      {onClick !== undefined && <span class="ds-lrow-chevron" aria-hidden="true"><Icon name="chevron" /></span>}
+    </>
+  );
+  const lead = leading !== undefined ? 'yes' : 'no';
+  return onClick === undefined
+    ? <div class="ds-lrow" data-lead={lead} data-testid={testid}>{body}</div>
+    : <button type="button" class="ds-lrow" data-lead={lead} data-testid={testid} onClick={onClick}>{body}</button>;
+}
+
+/** A flat row (older screens, inside a Card): icon slot · title · meta · trailing (a Chip, a number or the chevron). A row that goes somewhere is a button and says so with the chevron. */
 export function ListRow({ icon, heading, meta, trailing, onClick, testid }: { icon?: ComponentChildren; heading: string; meta?: string; trailing?: ComponentChildren; onClick?: () => void; testid?: string }) {
   const body = (
     <>
