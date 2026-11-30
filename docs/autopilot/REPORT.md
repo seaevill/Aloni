@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 03:35 Atina — yönetici koşusu 20261130-0113
+1. **Uygulamada ne değişti:** Sunucunun kabul etmediği bir ilaçlama kaydı artık kayıt defteri dosyalarına (Μητρώο, makine ve doldurma dışa aktarımları) girmiyor. Bekleme süreleri (hasat ve tarlaya giriş yasağı) eskisi gibi o ilaçlamayı da sayıyor, çünkü ilaç tarlaya sıkıldı. Kabul edilmeyen bir düzeltme eski kaydın yerini almıyor. Bekleme hesabında ikisi birden sayılıyor ve uzun olan kazanıyor. «Αρχείο ψεκασμών» listesinde böyle bir kayıtta «δεν έγινε δεκτό» işareti görünüyor.
+2. **Senin için faydası:** Resmî kayıt dosyasında yalnızca sunucunun kabul ettiği ilaçlamalar bulunuyor. Bekleme süresi hiçbir durumda kısalmıyor.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşildi. ev-31'in 2. parçası alındı. Bekçi ilk sürümü **reddetti**: kabul edilmeyen bir düzeltme bekleme hesabından düşünce bekleme süresi kısalabiliyordu. Takım bunu düzeltti. Yeni test gerçek hasat kapısıyla üç durumu deniyor (kabul edilen, kabul edilmeyen uzun, kabul edilmeyen kısa düzeltme). Bekçi eski sürümde bu testlerin kırmızı olduğunu kendisi gördü ve ONAY verdi. Tüm otomatik kontroller (iPhone tarayıcısı WebKit dahil) yeşil, iş birleşti. Kalan: Μητρώο dosyasının içinde «N kayıt kabul edilmedi» notu yok, çıkarılan kaydın izi şimdilik yalnızca ekranda. Reddedilen hasat satırları da henüz toplamdan çıkmıyor.
+4. **Önerim:** ev-31'in kalanı için yeni bir madde açılsın. Bu madde reddedilen hasat satırlarını, dosyadaki notu, çatal işaretini ve bırakma düğmesini kapsar. Yunanca metinleri sen onaylarsan yapılır.
+5. **Senden gereken karar:** (a) [Önizleme] #758 (dv-2) birleşsin mi? Tüm tasarım işleri bunu bekliyor. (b) «μόνο στο τηλέφωνο» etiketi uygun mu? (c) ev-31 kalanı için yeni madde açılsın mı? «Telefondaki sürümü bırak» düğmesi ve dosyadaki «kabul edilmedi» notu için Yunanca metin önerir misin?
+
+PR'lar: #762 (birleşti), #758 (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 03:05 Atina — yönetici koşusu 20261130-0052
 1. **Uygulamada ne değişti:** Sunucunun kabul etmediği bir kayıtta «Το είδα»ya basınca kayıt artık telefondan silinmiyor. Kayıt telefonda kalıyor ve yanında «μόνο στο τηλέφωνο» (yalnızca telefonda) yazıyor; «gönderildi» görünmüyor. Sunucudan yeni veri çekilince bu kayıt ezilmiyor. Hesap silme koruması da bu kayıtları gönderilmemiş sayıyor, yani bunlar dururken silmeye izin vermiyor.
 2. **Senin için faydası:** Kabul edilmeyen bir ilaçlama ya da hasat kaydı tek dokunuşla sessizce kaybolamaz; neyin sunucuya gitmediğini görürsün.
