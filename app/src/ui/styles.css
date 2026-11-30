@@ -131,6 +131,8 @@ h3 { font-size:var(--fs-18); font-weight:800; margin:var(--sp-12) 0 var(--sp-6);
 .btn[data-testid$="-save"], .btn[data-testid="job-confirm"] { position:sticky; bottom:calc(var(--nav-h) + var(--sp-8)); z-index:3; box-shadow:var(--shadow-card); }
 body { font-variant-numeric:tabular-nums; }
 input[type="date"], input[type="datetime-local"], input[type="time"] { min-height:var(--tap); font-size:var(--fs-18); }
+/* Ρυθμίσεις rule list (hata-23): the status sentence sits on its own line under the rule name */
+.rule-note { display:block; }
 .checklist { list-style:none; margin:var(--sp-8) 0; padding:0; display:grid; gap:var(--sp-8); }
 
 .mapbox { width:100%; height:var(--map-h); border-radius:var(--r-card); overflow:hidden; background:var(--card); margin:0 0 var(--sp-8); }
