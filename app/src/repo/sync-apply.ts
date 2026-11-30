@@ -2,7 +2,8 @@
 import type { AppDB, FarmTable, OutboxRow, Row } from '../db/schema';
 import { isDeviceOnlyKey } from './backup';
 import { fromServer } from './from-server';
-import { isAppendOnly, refreshPending } from './index';
+import { heldDismissed } from '../sync/marks';
+import { RPC_PREFIX, isAppendOnly, refreshPending } from './index';
 
 export interface ServerAnswer { status: 'applied' | 'duplicate' | 'rejected'; code?: string; reason?: string }
 
@@ -18,18 +19,31 @@ export async function markRejected(db: AppDB, answers: ReadonlyMap<string, Serve
   await refreshPending(db);
 }
 
-/** The owner has seen a refused record: it leaves the list (the record itself stays on the phone). */
+/**
+ * The owner has seen a refused record: it leaves the list, but the op is KEPT as «dismissed» (F6). The record is still only on this phone: it keeps the «phone only» mark, a pull does not replace it,
+ * and the «delete the data on this phone» guard still counts it. A refused queued server call (rpc:…) has no record on the phone, so it is simply removed.
+ */
 export async function dismissRejected(db: AppDB, opId: string): Promise<void> {
-  await db.outbox.delete(opId);
+  const o = await db.outbox.get(opId);
+  if (o !== undefined && o.status === 'rejected' && !o.table.startsWith(RPC_PREFIX)) await db.outbox.update(opId, { status: 'dismissed' });
+  else await db.outbox.delete(opId);
+  await refreshPending(db);
+}
+
+/** The owner explicitly gives up the phone-only version of a record: the dismissed ops of it go, and the next pull may bring the server's version back. */
+export async function discardPhoneOnly(db: AppDB, rowId: string): Promise<void> {
+  await db.outbox.where('status').equals('dismissed').filter((o) => o.row_id === rowId).delete();
   await refreshPending(db);
 }
 
 /**
- * Pulled rows into the local tables. A record this phone still has changes for (pending or refused) is NOT overwritten: the phone's own version wins
+ * Pulled rows into the local tables. A record this phone still has changes for (pending, refused, or refused and seen) is NOT overwritten: the phone's own version wins
  * until the server has answered it. Append-only records are only ever ADDED (they never change). Returns how many rows were written.
  */
 export async function applyPulled(db: AppDB, farmId: string, rows: ReadonlyArray<{ table: string; row: Record<string, unknown> }>): Promise<number> {
-  const open = new Set((await db.outbox.where('farm_id').equals(farmId).filter((o: OutboxRow) => o.status !== 'acked').toArray()).map((o) => `${o.table}:${o.row_id}`));
+  const mine = await db.outbox.where('farm_id').equals(farmId).toArray();
+  const held = new Set(heldDismissed(mine));   // refused-then-seen records stay as they are until re-saved (and accepted) or discarded
+  const open = new Set(mine.filter((o: OutboxRow) => o.status === 'pending' || o.status === 'rejected' || held.has(o)).map((o) => `${o.table}:${o.row_id}`));
   let n = 0;
   await db.transaction('rw', db.tables, async () => {
     for (const p of rows) {

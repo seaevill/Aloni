@@ -3,7 +3,7 @@ import { activeFarm, db, lastBackupAt, realFarmId } from '../db';
 import { exportBackupNow } from '../backup/export';
 import { wipeAllowed } from '../account/wipe';
 import { wipeThisPhone } from '../repo/wipe-local';
-import { pendingOps } from '../repo';
+import { unsentOps } from '../repo';
 import { syncEnabled } from '../sync/golive';
 import { t } from '../i18n';
 import { DetailSheet } from './ds/DetailSheet';
@@ -16,7 +16,7 @@ function AccountSheet({ close }: SheetProps) {
   const [phrase, setPhrase] = useState(t('farm.real')); const [typed, setTyped] = useState(''); const [saved, setSaved] = useState(false);
   const demo = activeFarm.value !== realFarmId.value;
   useEffect(() => { void db.settings.get('business').then((r) => { const n = (r?.value as { farm_name?: unknown } | undefined)?.farm_name; if (typeof n === 'string' && n.trim() !== '') setPhrase(n); }); }, []);   // the farm name the owner wrote in the go-live wizard, else the name the app shows
-  const unsent = syncEnabled.value ? pendingOps.value : 0;
+  const unsent = syncEnabled.value ? unsentOps.value : 0;
   const verdict = wipeAllowed({ typed, phrase, lastBackup: lastBackupAt.value, nowMs: Date.now(), unsent });
   const why = verdict.ok ? undefined : verdict.why;
   const backup = async () => { await exportBackupNow(); setSaved(true); };

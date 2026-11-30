@@ -1,4 +1,4 @@
-import { recordMarks, type Mark } from '../sync/marks';
+import { heldDismissed, recordMarks, type Mark } from '../sync/marks';
 // THE write path. Every record the user creates or changes goes through put(): the row and its outbox entry are written in ONE
 // transaction (both or neither). The Demo farm never gets an outbox entry. Append-only tables accept inserts only: a correction
 // is a NEW row that points at the old one (`amends_id`). Nothing outside src/repo and src/db may write to Dexie (ESLint W01).
@@ -98,12 +98,16 @@ export const unsyncedIds = signal<ReadonlySet<string>>(new Set());
 export const syncMarks = signal<ReadonlyMap<string, Mark>>(new Map());
 /** Records the server REFUSED: they stay on the phone and on the screen until the owner has seen them (never silently dropped). */
 export const rejectedOps = signal<readonly OutboxRow[]>([]);
+/** Everything this phone holds that the server has NOT accepted: waiting, refused, and refused-then-seen («phone only»). The «delete the data on this phone» guard uses it (F6). */
+export const unsentOps = signal(0);
 export async function refreshPending(db: AppDB): Promise<void> {
   const rows = await db.outbox.where('status').equals('pending').toArray();
   pendingOps.value = rows.length;
   unsyncedIds.value = new Set(rows.map((r) => r.row_id));
-  syncMarks.value = recordMarks(await db.outbox.toArray());
-  rejectedOps.value = await db.outbox.where('status').equals('rejected').toArray();
+  const all = await db.outbox.toArray();
+  syncMarks.value = recordMarks(all);
+  rejectedOps.value = all.filter((o) => o.status === 'rejected');
+  unsentOps.value = rows.length + rejectedOps.value.length + heldDismissed(all).length;
 }
 
 /** A server call the phone queues like a record (the worker's «Έγινε» → complete_spray_job): sent by the sync engine, acked or refused like any op, visible in the same counters. */
