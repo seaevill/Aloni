@@ -665,5 +665,7 @@
   "ui.money.crates": "Κλούβες",
   "ui.money.err.crates": "Γράψε ακέραιο αριθμό κλουβών.",
   "ui.money.lastprice": "Προηγούμενη τιμή: {v} ανά κλούβα ({day})",
-  "ui.money.lastprice.use": "Χρήση"
+  "ui.money.lastprice.use": "Χρήση",
+  "ui.agsheet.title": "Φύλλο για τον γεωπόνο",
+  "ui.agsheet.open": "Φύλλο για τον γεωπόνο"
 }

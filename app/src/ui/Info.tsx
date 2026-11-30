@@ -1,6 +1,7 @@
 import { ErrorReport } from './ErrorReport';
 import { openSheet } from './nav';
 import './AccountSheet';
+import './AgronomistSheet';
 import { useEffect, useState } from 'preact/hooks';
 import { db, realFarmId } from '../db';
 import { t } from '../i18n';
@@ -43,6 +44,7 @@ export function Info({ onBack }: { onBack: () => void }) {
 
       <p class="card" data-testid="info-photos">{t('ui.info.privacy.photos')}</p>
       <p class="card" data-testid="info-contacts">{t('ui.info.privacy.contacts')}</p>
+      <button type="button" class="btn secondary" data-testid="agsheet-open" onClick={() => openSheet('agsheet', 'all')}>{t('ui.agsheet.open')}</button>
       <button type="button" class="btn secondary" data-testid="account-open" onClick={() => openSheet('account', 'all')}>{t('ui.account.open')}</button>
 
       <ErrorReport />
