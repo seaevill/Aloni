@@ -79,7 +79,7 @@
   "ui.wait.source.manual": "τιμή που έγραψε ο ιδιοκτήτης",
   "ui.wait.note": "Από τα καταγεγραμμένα στοιχεία. Η ετικέτα του προϊόντος είναι ο νόμος· η εφαρμογή δεν κονταίνει ποτέ μια αναμονή.",
   "ui.wait.open.crop": "Σελίδα καλλιέργειας",
-  "ui.weather.deg": "{v}°",
+  "ui.weather.deg": "{v}\u00A0°C",
   "ui.weather.kmh": "km/h",
   "ui.weather.mm": "mm",
   "ui.weather.gust": "Ριπές",
@@ -384,7 +384,7 @@
   "ui.guide.v.cuts": "{low}–{high} κοπές",
   "ui.water.title": "Νερό αυτή την εβδομάδα",
   "ui.water.rain": "Βροχή (7 ημέρες)",
-  "ui.water.need": "Ανάγκη (ET0 × Kc)",
+  "ui.water.need": "Ανάγκη (ET₀ × Kc)",
   "ui.water.gap": "Διαφορά",
   "ui.water.mm": "{n} mm",
   "ui.water.rec.unknown": "Καταγεγραμμένη άρδευση: άγνωστο – {why}",
@@ -665,5 +665,7 @@
   "ui.money.crates": "Κλούβες",
   "ui.money.err.crates": "Γράψε ακέραιο αριθμό κλουβών.",
   "ui.money.lastprice": "Προηγούμενη τιμή: {v} ανά κλούβα ({day})",
-  "ui.money.lastprice.use": "Χρήση"
+  "ui.money.lastprice.use": "Χρήση",
+  "ui.agsheet.title": "Φύλλο για τον γεωπόνο",
+  "ui.agsheet.open": "Φύλλο για τον γεωπόνο"
 }

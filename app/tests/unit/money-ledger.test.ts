@@ -29,7 +29,7 @@ describe('formatMoney: cents → text, nothing rounded', () => {
     expect(formatMoney(4550)).toBe('45,50 €');
     expect(formatMoney(5)).toBe('0,05 €');
     expect(formatMoney(0)).toBe('0,00 €');
-    expect(formatMoney(-120000)).toBe('−1200,00 €');
+    expect(formatMoney(-120000)).toBe('−1.200,00\u00A0€');   // dt-3: thousands dots
     lang.value = 'en';
     expect(formatMoney(4550)).toBe('45.50 €');
     lang.value = 'el';

@@ -11,6 +11,7 @@ import { buildHarvest, harvestGate, isPlanned } from '../spray/harvest';
 import { athensInstant, athensLocalNow, instantOf } from '../spray/time';
 import { useSubmit } from './useSubmit';
 import { CropIcon } from './ds';
+import { Icon } from './icons/Icon';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
@@ -22,7 +23,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
  * impossible. There is no override and no «unblock» button: only a known waiting period that has run out opens the harvest.
  */
 /** Language-free symbols (see WorkerApp). */
-const MARK = { lock: '🔒', ok: '✓' } as const;
+const MARK = { ok: '✓' } as const;
 const MAIN = new Set(['growing', 'harvesting']);
 const MAX_CRATES = 9999;
 
@@ -63,7 +64,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     if (g.ok) return '';
     return g.reason === 'running' && g.until ? t('harvest.chip.until', { d: formatDateTime(g.until) }) : t('harvest.chip.unknown');
   };
-  const chipText = (p: Row): string => [planting === p.id ? MARK.ok : '', markOf(p) ? MARK.lock : '', labelOf(p), markOf(p)].filter(Boolean).join(' ');
+  const chipText = (p: Row): string => [planting === p.id ? MARK.ok : '', labelOf(p), markOf(p)].filter(Boolean).join(' ');
   const mainFirst = (a: Row, b: Row): number => Number(text(b.status) === 'harvesting') - Number(text(a.status) === 'harvesting');
   const main = live.filter((p) => MAIN.has(text(p.status))).sort(mainFirst);
   const others = live.filter((p) => !MAIN.has(text(p.status)));
@@ -71,7 +72,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const picker = (list: Row[]) => [...new Set(list.map((p) => text(p.parcel_id)))].map((pid) => (
     <div key={pid}>
       <h3>{text(parcels.rows?.find((x) => x.id === pid)?.name)}</h3>
-      <div class="seg two">{list.filter((p) => text(p.parcel_id) === pid).map((p) => <button class="pick" key={p.id} data-testid="harvest-chip" disabled={isPlanned(p)} aria-pressed={planting === p.id} onClick={() => setPlanting(String(p.id))}><CropIcon slug={slugOf(p)} size="var(--icon-sm)" /><span>{chipText(p)}</span></button>)}</div>
+      <div class="seg two">{list.filter((p) => text(p.parcel_id) === pid).map((p) => <button class="pick" key={p.id} data-testid="harvest-chip" disabled={isPlanned(p)} aria-pressed={planting === p.id} onClick={() => setPlanting(String(p.id))}><CropIcon slug={slugOf(p)} size="var(--icon-sm)" />{markOf(p) ? <Icon name="lock" size="var(--icon-sm)" /> : null}<span>{chipText(p)}</span></button>)}</div>
     </div>
   ));
   const cratesError = failed > 0 ? (!cratesN.known ? t('harvest.error.crates') : cratesN.value < 1 ? t('harvest.error.zero') : cratesN.value > MAX_CRATES ? t('harvest.error.max', { max: MAX_CRATES }) : '') : '';
@@ -98,7 +99,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       {others.length > 0 && <h2>{t('harvest.others')}</h2>}
       {picker(others)}
       {failed > 0 && !planting && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="harvest-planting-error">{t('harvest.error.planting')}</p>}
-      {blocked && <p class="badge blocked bi" role="alert" data-testid="harvest-blocked"><span aria-hidden="true">{MARK.lock}</span> {reason}</p>}
+      {blocked && <p class="badge blocked bi" role="alert" data-testid="harvest-blocked"><Icon name="lock" size="var(--icon-sm)" /> {reason}</p>}
       {chosen && <p class="caption" data-testid="harvest-chosen"><strong>{labelOf(chosen)}</strong><small>{parcelOf(chosen)}</small></p>}
       {big ? (
         <>

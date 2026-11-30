@@ -8,7 +8,7 @@ const TAP_WORKER = 72;
 
 async function measure(page: Page) {
   return page.getByTestId('harvest-chip').evaluateAll((els) => els.map((e) => {
-    const b = e as HTMLElement; const s = b.querySelector('span') as HTMLElement;
+    const b = e as HTMLElement; const s = b.querySelector('span') as HTMLElement; const locked = b.querySelector('svg[data-icon="lock"]') !== null;
     const r = b.getBoundingClientRect(); const sr = s.getBoundingClientRect();
     // a word that is split across two lines (hyphenation «Μαϊντα-νός», or a break inside a word) reads as clipped: count the lines each word of the chip text sits on
     const split: string[] = [];
@@ -21,7 +21,7 @@ async function measure(page: Page) {
         if (lines.size > 1) split.push(m[0]);
       }
     }
-    return { split, text: b.innerText.replace(/\s+/g, ' '), cw: b.clientWidth, sw: b.scrollWidth, ch: b.clientHeight, sh: b.scrollHeight, h: Math.round(r.height), textRight: Math.round(sr.right), textBottom: Math.round(sr.bottom), chipRight: Math.round(r.right), chipBottom: Math.round(r.bottom), overflowX: getComputedStyle(b).overflowX };
+    return { locked, split, text: b.innerText.replace(/\s+/g, ' '), cw: b.clientWidth, sw: b.scrollWidth, ch: b.clientHeight, sh: b.scrollHeight, h: Math.round(r.height), textRight: Math.round(sr.right), textBottom: Math.round(sr.bottom), chipRight: Math.round(r.right), chipBottom: Math.round(r.bottom), overflowX: getComputedStyle(b).overflowX };
   }));
 }
 
@@ -35,7 +35,7 @@ for (const width of [320, 375]) {
       if (view === 'worker') { await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByTestId('worker-tab-harvest').click(); } else { await page.getByTestId('harvest-open').click(); }
       await expect(page.getByTestId('harvest-chip').first()).toBeVisible();
       const all = await measure(page);
-      expect(all.filter((c) => c.text.includes('🔒')).length, 'the Demo farm has locked chips').toBeGreaterThan(0);
+      expect(all.filter((c) => c.locked).length, 'the Demo farm has locked chips (the drawn lock, dt-6: no colour emoji)').toBeGreaterThan(0);
       for (const c of all) {
         expect(c.split, `${c.text}: a word is split over two lines`).toEqual([]);
         expect(c.sw, `${c.text}: wider than its chip`).toBeLessThanOrEqual(c.cw);

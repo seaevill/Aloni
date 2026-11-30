@@ -45,7 +45,7 @@ export function GoLive() {
       <strong>{t('golive.title')}</strong>
       <p class="muted">{t('golive.note')}</p>
       <ul class="checklist">
-        {items.map((i) => { const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge blocked', word: t('ready.missing') }; return <li key={i.key} data-testid={`golive-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>; })}
+        {items.map((i) => { const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge todo', word: t('ready.missing') }; return <li key={i.key} data-testid={`golive-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>; })}
       </ul>
       {items.some((i) => i.key === 'backup' && !i.ok) && <button class="btn secondary" data-testid="golive-backup-now" onClick={() => void exportBackupNow()}>{t('golive.backup.now')}</button>}
       <button class="btn" data-testid="golive-start" disabled={!ready || busy} onClick={() => void run()}>{t('golive.start')}</button>

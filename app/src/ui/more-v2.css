@@ -14,6 +14,7 @@
 }
 
 .fw-grid { display:grid; gap:var(--sp-8); }
+.fw-row strong { display:flex; flex-direction:column; min-width:0; font-size:var(--fs-14); }
 .fw-row { display:grid; grid-template-columns:minmax(0,2fr) repeat(4, minmax(0,1fr)); gap:var(--sp-8); align-items:center; min-height:var(--tap); }
 
 /* Άλλα: the menu is three grouped lists (dv-12); 24 px between groups, 8 px between a heading and its list. The worker-view row is the only tinted one. */
