@@ -9,7 +9,7 @@ import { actorId, deviceId, isAppendOnly, isDemoKey, put, putLocal, putSetting, 
 
 export const BACKUP_FORMAT = 'aloni-backup';
 export const BACKUP_VERSION = 1;
-const DEVICE_ONLY = new Set(['device_id', 'actor_id', 'last_backup_at', 'auth_session', 'worker_view', 'sync_enabled', 'push_subscription', 'persist_standalone', 'ui_state', 'ui_sun']); // never part of a backup (the sign-in session holds tokens: it must NEVER leave the phone in a file)
+const DEVICE_ONLY = new Set(['device_id', 'actor_id', 'last_backup_at', 'auth_session', 'worker_view', 'sync_enabled', 'push_subscription', 'persist_standalone', 'ui_state', 'ui_sun', 'op_seq']); // never part of a backup (the sign-in session holds tokens: it must NEVER leave the phone in a file)
 /** The Ταμείο ledger lives on the phone only (no server table yet): it is backed up and restored, but NEVER queued for the server, and the Demo farm's fictional ledger never travels in a real backup. */
 const isLedgerKey = (key: string): boolean => key.startsWith('money:');
 export const isDeviceOnlyKey = (key: string): boolean => DEVICE_ONLY.has(key) || key.startsWith('sync_cursor:') || key.startsWith(PULL_DONE_PREFIX) || key.startsWith('held_action:') || key.startsWith('media_up:') || key.startsWith('notice_seen_at:');

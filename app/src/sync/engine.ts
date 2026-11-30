@@ -30,9 +30,17 @@ export const toWire = (o: OutboxRow): Record<string, unknown> => ({
 const RANK = ['media', 'parcels', 'crops', 'products', 'workers', 'label_uses', 'stock_lots', 'plantings', 'jobs', 'job_plantings', 'job_spray', 'stock_movements', 'job_harvest', 'soil_tests', 'water_tests', 'observations', 'farm_settings', 'worker_cards', 'customers', 'customer_orders', 'crop_targets', 'day_notes', 'field_cuts', 'field_work'];
 const rankOf = (table: string): number => RANK.indexOf(table);   // a table not listed (none exists) sorts first
 
+/** The order ops are sent in: the phone's counter (`seq`), never its clock. An entry from before the counter has none and goes first, by its time. On the same counter value (one phone transaction) a parent goes before its children. */
+export function sendOrder(a: OutboxRow, b: OutboxRow): number {
+  const x = orderKey(a); const y = orderKey(b);
+  return x < y ? -1 : x > y ? 1 : rankOf(a.table) - rankOf(b.table);
+}
+/** Text that sorts in send order: an entry from before the counter («0» + its time) before any counted one («1» + the counter, padded). */
+const orderKey = (o: OutboxRow): string => (o.seq === undefined ? `0${o.at}` : `1${String(o.seq).padStart(16, '0')}`);
+
 /** Pending ops in the order they were written, cut into batches that NEVER split a group (a group is sent whole or not at all). */
 export function batches(pending: readonly OutboxRow[]): OutboxRow[][] {
-  const ordered = [...pending].sort((a, b) => (a.at < b.at ? -1 : a.at > b.at ? 1 : rankOf(a.table) - rankOf(b.table)));
+  const ordered = [...pending].sort(sendOrder);
   const units: OutboxRow[][] = [];
   for (const o of ordered) { const last = units[units.length - 1]; if (o.group_id && last?.[0]?.group_id === o.group_id) last.push(o); else units.push([o]); }
   const out: OutboxRow[][] = [];
@@ -43,23 +51,32 @@ export function batches(pending: readonly OutboxRow[]): OutboxRow[][] {
 /** Sends everything pending for one farm. Accepted (or already known) ops leave the queue; refused ones stay, with the server's reason. A network error stops quietly: the ops stay pending. */
 export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ sent: number; rejected: number }> {
   const all = await db.outbox.where('farm_id').equals(farmId).and((o) => o.status === 'pending').toArray();
-  const pending = all.filter((o) => !o.table.startsWith(RPC_PREFIX));
   let sent = 0; let rejected = 0;
-  for (const o of [...all.filter((x) => x.table.startsWith(RPC_PREFIX))].sort((a, b) => (a.at < b.at ? -1 : 1))) { // queued server calls, one by one, in the order they were made
-    const r = await tr.rpc(o.table.slice(RPC_PREFIX.length), o.row as Record<string, unknown>);
-    if (r.ok) { await markAcked(db, [o.op_id]); sent++; } else { await markRejected(db, new Map([[o.op_id, { status: 'rejected', code: r.code, reason: r.reason }]])); rejected++; }
-  }
-  for (const b of batches(pending)) {
-    const answers = new Map((await tr.applyOps(b.map(toWire))).map((a) => [a.op_id, a] as const));
-    const ok: string[] = []; const bad = new Map<string, ServerAnswer>();
-    for (const o of b) {
-      const a = answers.get(o.op_id);
-      if (a?.status === 'applied' || a?.status === 'duplicate') ok.push(o.op_id);
-      else bad.set(o.op_id, a ?? { status: 'rejected', code: 'no_answer', reason: 'the server gave no answer for this op' });
+  // ONE order for records and queued server calls: a call made between two writes is sent between them (a table op may depend on it and the other way round).
+  const ordered = [...all].sort(sendOrder);
+  for (let i = 0; i < ordered.length;) {
+    const o = ordered[i]!;
+    if (o.table.startsWith(RPC_PREFIX)) {
+      const r = await tr.rpc(o.table.slice(RPC_PREFIX.length), o.row as Record<string, unknown>);
+      if (r.ok) { await markAcked(db, [o.op_id]); sent++; } else { await markRejected(db, new Map([[o.op_id, { status: 'rejected', code: r.code, reason: r.reason }]])); rejected++; }
+      i++;
+      continue;
     }
-    if (ok.length) await markAcked(db, ok);
-    if (bad.size) await markRejected(db, bad);
-    sent += ok.length; rejected += bad.size;
+    let j = i;
+    while (j < ordered.length && !ordered[j]!.table.startsWith(RPC_PREFIX)) j++;   // the run of table ops up to the next queued call
+    for (const b of batches(ordered.slice(i, j))) {
+      const answers = new Map((await tr.applyOps(b.map(toWire))).map((a) => [a.op_id, a] as const));
+      const ok: string[] = []; const bad = new Map<string, ServerAnswer>();
+      for (const x of b) {
+        const a = answers.get(x.op_id);
+        if (a?.status === 'applied' || a?.status === 'duplicate') ok.push(x.op_id);
+        else bad.set(x.op_id, a ?? { status: 'rejected', code: 'no_answer', reason: 'the server gave no answer for this op' });
+      }
+      if (ok.length) await markAcked(db, ok);
+      if (bad.size) await markRejected(db, bad);
+      sent += ok.length; rejected += bad.size;
+    }
+    i = j;
   }
   return { sent, rejected };
 }

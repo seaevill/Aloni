@@ -36,13 +36,22 @@ export const actorId = (db: AppDB) => localId(db, 'actor_id');
 
 export type Op = 'insert' | 'update';
 
+/** The next value of the send-order counter (F11). Call it inside a transaction that holds `settings`: a restart of the app or a wrong clock never makes it go back. */
+async function nextSeq(db: AppDB): Promise<number> {
+  const last = (await db.settings.get('op_seq'))?.value;
+  let seq = 1;   // a phone that never wrote starts here
+  if (typeof last === 'number' && Number.isSafeInteger(last) && last >= 1) seq = last + 1;
+  await db.settings.put({ key: 'op_seq', value: seq });
+  return seq;
+}
+
 /** The time of an outbox entry, STRICTLY increasing within this app: two writes in the same millisecond would otherwise tie, and the order the server sees them in (queued calls, ops) would be random. */
 let lastAt = 0;
 const stamp = (): string => { let t = Date.now(); if (t <= lastAt) t = lastAt + 1; lastAt = t; return new Date(t).toISOString(); };
 
 interface Ids { device_id: string; actor_id: string }
-async function enqueue(db: AppDB, farmId: string, table: string, rowId: string, op: Op, row: unknown, ids: Ids, group?: { id: string; size: number }): Promise<void> {
-  await db.outbox.add({ op_id: crypto.randomUUID(), farm_id: farmId, table, row_id: rowId, op, row, ...ids, at: stamp(), status: 'pending', ...(group ? { group_id: group.id, group_size: group.size } : {}) });
+async function enqueue(db: AppDB, farmId: string, table: string, rowId: string, op: Op, row: unknown, ids: Ids, seq: number, group?: { id: string; size: number }): Promise<void> {
+  await db.outbox.add({ op_id: crypto.randomUUID(), farm_id: farmId, table, row_id: rowId, op, row, ...ids, at: stamp(), status: 'pending', ...(group ? { group_id: group.id, group_size: group.size } : {}), seq });
 }
 
 /** Where a restored record came from: its own device_id/actor_id are kept; only a record that never had one gets the backup's phone (never the restoring phone). */
@@ -64,6 +73,7 @@ export async function putMany(db: AppDB, writes: readonly Write[]): Promise<void
   await db.transaction('rw', [...new Set(writes.map((w) => db.table(w.table))), db.outbox, db.settings], async () => {
     const mine: Ids = { device_id: await deviceId(db), actor_id: await actorId(db) };
     const queued = writes.filter((w) => w.row.farm_id !== DEMO_FARM_ID).length;
+    const seq = await nextSeq(db);   // one value for the whole phone transaction: inside it the parents go before their children (RANK)
     const group = queued > 1 ? { id: crypto.randomUUID(), size: queued } : undefined; // one phone transaction = one group: all or none on the server
     for (const { table, row, op = 'update', origin } of writes) {
       const ids: Ids = origin
@@ -71,7 +81,7 @@ export async function putMany(db: AppDB, writes: readonly Write[]): Promise<void
         : { device_id: typeof row.device_id === 'string' ? row.device_id : mine.device_id, actor_id: typeof row.actor_id === 'string' ? row.actor_id : mine.actor_id };
       const stamped: Row = { ...row, device_id: ids.device_id, ...(origin && typeof row.actor_id !== 'string' ? {} : { actor_id: ids.actor_id }) };
       await (op === 'insert' ? db.table(table).add(stamped) : db.table(table).put(stamped));
-      if (row.farm_id !== DEMO_FARM_ID) await enqueue(db, row.farm_id, table, row.id, op, table === 'media' ? { ...stamped, data: undefined } : stamped, origin ? ids : mine, group); // photo bytes stay in `media`; the upload reads them there
+      if (row.farm_id !== DEMO_FARM_ID) await enqueue(db, row.farm_id, table, row.id, op, table === 'media' ? { ...stamped, data: undefined } : stamped, origin ? ids : mine, seq, group); // photo bytes stay in `media`; the upload reads them there
     }
   });
   await refreshPending(db);
@@ -85,7 +95,7 @@ export async function putSetting(db: AppDB, farmId: string, key: string, value: 
   if (farmId === DEMO_FARM_ID || isDemoKey(key)) { await db.settings.put({ key, value }); return; }   // the Demo farm never reaches the server queue (safety rule 4)
   await db.transaction('rw', [db.settings, db.outbox], async () => {
     await db.settings.put({ key, value });
-    await enqueue(db, farmId, 'settings', key, 'update', { key, value }, { device_id: await deviceId(db), actor_id: await actorId(db) });
+    await enqueue(db, farmId, 'settings', key, 'update', { key, value }, { device_id: await deviceId(db), actor_id: await actorId(db) }, await nextSeq(db));
   });
   await refreshPending(db);
 }
@@ -115,7 +125,7 @@ export async function refreshPending(db: AppDB): Promise<void> {
 /** A server call the phone queues like a record (the worker's «Έγινε» → complete_spray_job): sent by the sync engine, acked or refused like any op, visible in the same counters. */
 export const RPC_PREFIX = 'rpc:';
 export async function putRpc(db: AppDB, farmId: string, name: string, rowId: string, args: Record<string, unknown>): Promise<void> {
-  await db.transaction('rw', [db.outbox, db.settings], async () => { await enqueue(db, farmId, `${RPC_PREFIX}${name}`, rowId, 'insert', args, { device_id: await deviceId(db), actor_id: await actorId(db) }); });
+  await db.transaction('rw', [db.outbox, db.settings], async () => { await enqueue(db, farmId, `${RPC_PREFIX}${name}`, rowId, 'insert', args, { device_id: await deviceId(db), actor_id: await actorId(db) }, await nextSeq(db)); });
   await refreshPending(db);
 }
 
