@@ -7,6 +7,7 @@ import { delLocal, put, putLocal } from '../repo';
 import { buildDayNote } from '../owner-records/records';
 import { serverNotesOn } from '../owner-records/mode';
 import { useRows } from './useRows';
+import { Icon } from './icons/Icon';
 
 // Εργασίες → notes for the next days («＋ Σημείωση για αύριο»). The owner and the worker write and read them; a note a worker wrote is tagged «από εργάτη».
 // On the SERVER (SQL 0039; the owner's confirmation, or a signed-in worker's phone) the notes are shared between phones and «from a worker» is set by the SERVER from the writer's role; before that they stay on this phone per farm, exactly as before.
@@ -49,7 +50,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
       {shown.map((n) => <div class="card" key={n.id} data-testid="note"><span>{n.text}</span><small>{formatDate(n.day)}</small>{n.byWorker && <small><b data-testid="note-by-worker">{t('ui.notes.fromworker')}</b></small>}</div>)}
       <label class="field"><span class="ds-muted">{t('ui.notes.placeholder')}</span><input class="input" value={text} maxLength={280} autoComplete="off" data-testid="note-text" onInput={(e) => setText((e.target as HTMLInputElement).value)} /></label>
       {bad && <p class="msg error" role="alert" data-testid="note-error">{t('ui.notes.err')}</p>}
-      <button class="btn" data-testid="note-add" onClick={() => void add()}>{t('ui.notes.add')}</button>
+      <button class="btn" data-testid="note-add" onClick={() => void add()}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.notes.add')}</button>
     </section>
   );
 }

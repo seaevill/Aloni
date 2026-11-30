@@ -61,7 +61,7 @@ export function ProductSheet({ product, onClose }: { product: Row; onClose: () =
       <SheetFact name={t('ui.product.purpose')} value={[...new Set(uses.map((u) => text(u.target)).filter((x): x is string => x !== undefined))].join(', ') || undefined} unknown={t('ui.product.purpose.none')} />
     </Card>
     <Card testid="product-general">
-      <h4>{t('ui.product.general')}</h4>
+      <h3>{t('ui.product.general')}</h3>
       {kind === undefined ? <p>{t('ui.product.general.none')}</p> : <p>{t(kind)}</p>}
       {knowledge && <p data-testid="product-knowledge">{knowledge}</p>}
       <p class="ds-muted">{t('ui.product.general.note')}</p>
@@ -77,7 +77,7 @@ export function ProductSheet({ product, onClose }: { product: Row; onClose: () =
       const crop = ownRows(crops.rows).find((row) => row.id === use.crop_id);
       const signed = signedUseOf(use).known;
       return <Card key={use.id}>
-        <h4>{crop ? nameOf(crop) : words.missingCrop}</h4>
+        <h3>{crop ? nameOf(crop) : words.missingCrop}</h3>
         <Chip tone={signed ? 'info' : 'unsigned'}>{signed ? words.signed : t('labeluse.status.unsigned')}</Chip>
         <SheetFact name={t('labeluse.target')} value={text(use.target)} unknown={words.missingLabel} />
         <SheetFact name={t('labeluse.phi')} value={labelNumber(use.phi_days)} unknown={words.missingLabel} />
@@ -85,7 +85,7 @@ export function ProductSheet({ product, onClose }: { product: Row; onClose: () =
         <SheetFact name={t('labeluse.maxApps')} value={labelNumber(use.max_apps)} unknown={words.missingLabel} />
       </Card>;
     })}
-    <div data-testid="product-link"><h4>{t('ui.product.link')}</h4><p>{words.missingRegistry}</p></div>
+    <div data-testid="product-link"><h3>{t('ui.product.link')}</h3><p>{words.missingRegistry}</p></div>
     <ListRow testid="product-calc" heading={t('ui.scalc.open')} onClick={() => openSheet('spraycalc', String(product.id))} />
     <h3>{t('spray.title')}</h3>
     {last.length ? last.map((row) => {
