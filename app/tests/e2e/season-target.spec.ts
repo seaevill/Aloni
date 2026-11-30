@@ -8,7 +8,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 test('set, refuse, show, keep and remove a season target', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();                      // the Demo farm
-  await expect(page.getByTestId('kpi-crops')).toBeVisible();
+  await expect(page.getByTestId('cut-today')).toBeVisible();                                   // the Demo is loaded and Σήμερα is drawn
   // the sample farm has no readable harvest: write one (30 crates today) for the first planting's crop, then open that crop's sheet by its address
   const cropId = await page.evaluate(() => new Promise<string>((ok, bad) => {
     const o = indexedDB.open('aloni'); o.onerror = () => bad(new Error('open'));

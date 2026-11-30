@@ -12,7 +12,7 @@ export function Mark({ size = 'var(--tile)' }: { size?: string }) {
   );
 }
 
-/** The app name in Commissioner 800 (the name comes from config.ts only). The Latin name sits below ONLY in store contexts (`latin`). */
+/** The app name in the system font, weight 700 (the name comes from config.ts only). The Latin name sits below ONLY in store contexts (`latin`). */
 export function Wordmark({ latin = false }: { latin?: boolean }) {
   return (
     <span class="ds-wordmark">

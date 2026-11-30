@@ -38,6 +38,7 @@ function CratesSheet({ id, close }: SheetProps) {
       {tbl.rows.map(line)}
       {tbl.unreadable.length > 0 && <p class="ds-muted" data-testid="sheet-unreadable">{t('ui.sheet.crates.unreadable', { n: formatQty(tbl.unreadable.length) })}</p>}
       {tbl.unreadable.map(line)}
+      {days === 7 && <ListRow heading={t('ui.sheet.crates28')} onClick={() => openSheet('crates', '28')} testid="crates-28-open" />}
     </DetailSheet>
   );
 }

@@ -19,9 +19,7 @@ test('demo: the 7-day number opens the table that adds up to it; the same number
   expect(total).toBe(kpi);                                                                  // the sheet's total IS the screen's number
   const rows = await sheet.locator('.ds-row-trailing strong').allInnerTexts();
   expect(rows.map((r) => Number(r.replace(/\D/g, ''))).reduce((a, b) => a + b, 0)).toBe(total);   // and the rows add up to it
-  await page.getByTestId('sheet-close').click();
-  await expect(sheet).toHaveCount(0);
-  await page.getByTestId('today-cut28').click();
+  await page.getByTestId('crates-28-open').click();                                          // dv-6: the 28-day sheet opens from the 7-day sheet
   await expect(page.getByTestId('sheet-crates')).toContainText('28');
   await page.getByTestId('sheet-close').click();
   expect(errors).toEqual([]);
@@ -30,9 +28,11 @@ test('demo: the 7-day number opens the table that adds up to it; the same number
 test('Χωράφια / Καλλιέργειες / the two big numbers each open their list; a crop row opens the crop sheet with plantings, today and logged crates, and the target reason', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await page.locator('nav.tabs [data-tab="parcels"]').click();                               // dv-6: the counts sit in the list headers
   await page.getByTestId('kpi-parcels').click();
   await expect(page.getByTestId('sheet-parcels').locator('.ds-row')).toHaveCount(5);          // the Demo farm has five parcels
   await page.getByTestId('sheet-close').click();
+  await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('kpi-crops').click();
   const crops = page.getByTestId('sheet-crops');
   await expect(crops).toBeVisible();
@@ -43,6 +43,7 @@ test('Χωράφια / Καλλιέργειες / the two big numbers each open 
   await expect(crop).toContainText('Στόχος σεζόν');
   await expect(crop).toContainText('δεν έχει οριστεί στόχος');                               // the target is unknown, WITH its reason
   await page.getByTestId('sheet-close').click();
+  await page.locator('nav.tabs [data-tab="today"]').click();
   await page.getByTestId('num-cut').click();
   await expect(page.getByTestId('sheet-cut')).toBeVisible();
   await expect(page.getByTestId('sheet-cut').locator('h3').first()).toBeVisible();
@@ -69,6 +70,7 @@ test('real farm with nothing logged: the sheet says WHY the total is unknown (no
 test('a sheet address survives a reload: the same sheet comes back', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await page.locator('nav.tabs [data-tab="parcels"]').click();
   await page.getByTestId('kpi-parcels').click();
   await expect(page.getByTestId('sheet-parcels')).toBeVisible();
   await expect.poll(() => page.evaluate(() => location.hash)).toContain('/sheet/parcels/all');

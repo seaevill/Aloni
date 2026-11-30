@@ -27,7 +27,7 @@ test('signed label: the cut card has a small ring; its sheet shows the big ring,
   await expect(big).toHaveAttribute('data-size', 'lg');
   expect(Number(await big.getAttribute('data-days'))).toBe(days);                       // the card and the sheet say the same
   expect(await big.locator('svg').evaluate((e) => e.getBoundingClientRect().width)).toBe(160);
-  expect(await big.locator('.ds-ring-days').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(44);   // BigNum size
+  expect(await big.locator('.ds-ring-days').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(34);   // BigNum size (display step 34, dv-4; was 44)
   await expect(big.locator('.ds-ring-pct')).toContainText('%');
   if (process.env.SHOTS) await page.screenshot({ path: '../docs/design/compare/sprint/cc-wait-sheet.png' });
   expect(await big.locator('.ds-ring-fill').evaluate((e) => getComputedStyle(e).stroke)).toBe('rgb(11, 53, 37)');    // forest

@@ -1,10 +1,10 @@
 import { ParcelSketch } from './ParcelSketch';
 import { useEffect, useState } from 'preact/hooks';
-import { openParcelForm } from './nav';
+import { openParcelForm, openSheet } from './nav';
 import { useBack } from './backstack';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { t } from '../i18n';
-import { formatArea } from '../i18n/format';
+import { formatArea, formatQty } from '../i18n/format';
 import { archived, restored } from '../parcels/parcel';
 import { put } from '../repo';
 import { Analyses } from './Analyses';
@@ -49,6 +49,7 @@ export function Parcels() {
   return (
     <section>
       <header class="today-head band"><Title k="parcels.title" /></header>
+      {q.rows && <section class="kpis" data-testid="parcels-counts"><button type="button" class="kpi" data-testid="kpi-parcels" onClick={() => openSheet('parcels', 'all')}><small>{t('today.kpi.parcels')}</small><strong>{formatQty(live.length)}</strong></button></section>}
       {demo ? <p class="muted" data-testid="parcel-demo-note">{t('parcel.demoActive')}</p> : live.length > 0 && <button class="btn" data-testid="parcel-add" onClick={() => setAdding(true)}>{t('parcel.add')}</button>}
       <Status q={{ ...q, rows: q.rows && live.length === 0 ? [] : q.rows }} message={t('list.empty')} action={demo ? undefined : { label: t('parcel.add'), run: () => setAdding(true) }} />
       {live.length > 0 && <RecordSearch query={query} onQuery={setQuery} empty={filtered.length === 0} />}
