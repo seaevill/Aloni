@@ -10,6 +10,7 @@ const DIR = new URL('../fixtures/golden/', import.meta.url);
 const cases: J[] = readdirSync(DIR).filter((f) => f.endsWith('.json')).sort().map((f) => JSON.parse(readFileSync(new URL(f, DIR), 'utf8')) as J);
 export const LANDED = ['R04-sow-spinach-south-plain', 'A03-phi-guard-harvesting-spinach', 'R02-harvest-not-spray', 'NEG-P0-1-dose-never-rounded', 'A05-gap-spinach', 'NEG-P0-2-phi-lot-not-supply', 'A06-stock-low-mandipropamid', 'A07-stock-expired-acetamiprid', 'A08-stock-expiring-spinosad', 'A01-frost-low-plain', 'A04-phi-parsley-geraneia', 'A09-front-closes-spray-windows', 'NEG-PHI-no-end-time-blocks', 'NEG-PHI-no-label-row-blocks', 'NEG-REG-exclude-unregistered-beds', 'NEG-ROT-unknown-group', 'NEG-unsigned-rule-info-only', 'R05-frost-cover-herbs', 'REI-after-r01-spray', 'A10-salt-pachi-well', 'R06-chicory-harvest-after-thaw', 'NEG-FROST-thaw-during-phi'];
 
+const SOW_NEG = 'NEG-P0-3-sow-not-on-flagged-parcels';
 const ISO = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:[+-]\d{2}:\d{2}|Z)$/;
 const ms = (v: unknown): unknown => (typeof v === 'string' && ISO.test(v) ? Date.parse(v) : v); // times compare as instants, whatever their offset
 const utc = (iso: string) => new Date(Date.parse(iso)).toISOString().replace(/\.\d{3}Z$/, 'Z');
@@ -114,12 +115,14 @@ function dosesOf(c: J, jobs: J[]): Pick<Snapshot, 'doseChecks'> {
 }
 
 function sowingOf(c: J): Pick<Snapshot, 'sowing'> {
-  if (c.id !== 'R04-sow-spinach-south-plain') return {};
+  if (c.id !== 'R04-sow-spinach-south-plain' && c.id !== SOW_NEG) return {};
   const input: J = c.inputs; const synthetic: J = c.synthetic_inputs;
-  const params: J = c.rule_state.params; const cropId = synthetic.requested.crop_id as string;
+  // NEG-P0-3 asks two «suitable parcels» queries; its spinach query is the one the SOW rule can answer today (chard has no yield/soil ceiling in the fixture).
+  const requested: J = synthetic.requested ?? (synthetic.suitability_queries as J[]).find((q) => q.crop_id === 'spinach')!;
+  const params: J = c.rule_state.params; const cropId = requested.crop_id as string;
   const cropFamily = 'Amaranthaceae'; // spinach family from RULES.md; the runtime receives the recorded family
   return { sowing: {
-    cropId, cropFamily, area: synthetic.requested.area_str,
+    cropId, cropFamily, area: requested.area_str,
     sameFamilyYears: params.same_family_years.value, diseaseYears: params.disease_years.value,
     rainDays: params.workable_rain_days.value, maxRain: params.workable_max_rain_mm.value,
     minSoil: params.germination_c.value[cropId].min, maxSoil: params.germination_c.value[cropId].poor_above,
@@ -354,6 +357,43 @@ describe('golden cases', () => {
       // ev-35: the other draft has no dose check at all, which is blocked too (never read as «passed»)
       expect(results.filter((out) => out.category === 'dose_check_unknown' && out.values.job_id === 'DJ-D2')).toHaveLength(1);
     }
+  });
+  it('NEG-P0-3 (QA P0-3): the sowing rule never offers a flagged, recently-planted or too-small parcel, and shows why', () => {
+    // The SOW half of the case. The generic «suitable parcels» list (category sow_suitable_parcels) is not built, so the case stays out of LANDED.
+    const c = cases.find((x) => x.id === SOW_NEG)!;
+    const s = snapshot(c);
+    const sow = (input: Snapshot) => runRules(input).filter((o) => o.rule_id === 'SOW');
+    const recs = sow(s).filter((o) => o.kind === 'recommendation');
+    expect(recs.map((o) => o.parcel_ids)).toEqual([['P5']]);
+    expect(recs[0].values.rejected).toEqual({ P1: ['same_family_recent', 'insufficient_free_area'], P2: ['same_family_recent', 'insufficient_free_area'], P3: ['disease_flag', 'same_family_recent', 'unknown_disease_history', 'insufficient_free_area'], P4: ['no_history', 'insufficient_free_area'] });
+    // the mildew flag on P3 vetoes sowing there, by the DM-SPIN rule that raised it
+    expect(recs[0].vetoes).toContainEqual({ by: 'DM-SPIN', vetoed: 'sow', parcel_id: 'P3', reason: 'disease_flag_family' });
+    for (const id of ['P1', 'P2', 'P3']) expect(sow(s).some((o) => o.parcel_ids.includes(id) && o.kind === 'recommendation'), id).toBe(false);
+    // no generic list, no chard sowing advice (no gap) and nothing at all without a signature
+    expect(runRules(s).some((o) => o.category === 'sow_suitable_parcels')).toBe(false);
+    expect(sow(s).some((o) => o.crop_ids.includes('chard'))).toBe(false);
+    expect(sow({ ...s, ruleStatus: {} })).toMatchObject([{ kind: 'info', category: 'sowing_inputs', notify: false, vetoes: [] }]);
+    // escape attempt: remove the flag and the veto goes away, but the family history alone still keeps P3 out (the flag is never the only reason)
+    const sowing = s.sowing!;
+    const unflagged = { ...s, sowing: { ...sowing, parcels: sowing.parcels.map((p) => ({ ...p, flags: [] })) } };
+    expect(sow(unflagged).filter((o) => o.kind === 'recommendation').map((o) => o.parcel_ids)).toEqual([['P5']]);
+    // escape attempt: a parcel whose free area is unknown is never offered
+    const unknown = { ...s, sowing: { ...sowing, parcels: sowing.parcels.map((p) => (p.id === 'P5' ? { ...p, freeArea: '' } : p)) } };
+    expect(sow(unknown).some((o) => o.kind === 'recommendation')).toBe(false);
+  });
+  it('R07 (supported parts): PHI holds the harvest, ROT blocks the draft it cannot judge, nothing recommends a spray or an alternative', () => {
+    // Only these parts of R07 run: the «same_group_consecutive» rotation block, its alternatives list and the PHI-GUARD «lot_harvesting» veto are not built, so the case stays out of LANDED.
+    const c = cases.find((x) => x.id === 'R07-parsley-hold-and-rotate')!;
+    const outs = runRules(snapshot(c));
+    expect(outs.some((o) => matches(o, (c.expected.also as J[])[0]))).toBe(true); // PHI phi_hold for PL12, safe_from 2026-11-23 10:30 Athens
+    for (const m of c.expected.must_not as J[]) expect(outs.filter((o) => matches(o, m.match)), m.id).toEqual([]);
+    const rot = outs.filter((o) => o.rule_id === 'ROT');
+    expect(rot).toMatchObject([{ kind: 'block', category: 'rotation_unknown', planting_ids: ['PL12'], product_ids: ['PR05'], values: { status: 'unknown' }, vetoes: [{ by: 'ROT', vetoed: 'spray', product_id: 'PR05', reason: 'unknown_never_cleared' }] }]);
+    expect(rot[0].values).not.toHaveProperty('alternatives');
+    // escape attempt: a draft whose group is not recorded is blocked as well, never read as «a different group»
+    const s = snapshot(c);
+    const noGroup = runRules({ ...s, products: s.products.map((p) => (p.id === 'PR05' ? { id: p.id, groupCode: undefined } : p)) }).filter((o) => o.rule_id === 'ROT');
+    expect(noGroup[0].values.missing).toContain('group_code');
   });
   it('the matcher itself goes red: an output that breaks a must_not is caught, a time in another offset still matches', () => {
     expect(matches({ rule_id: 'FROST', kind: 'alert' }, { rule_id: 'FROST', kind: { $in: ['alert', 'block'] } })).toBe(true);
