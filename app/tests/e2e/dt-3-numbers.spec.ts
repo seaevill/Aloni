@@ -10,6 +10,7 @@ test('weather: every temperature says «°C» and has at most one decimal (no 6,
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
+  await expect(page.getByTestId('wx-now-temp')).toContainText(`${NB}°C`);   // the strip fills asynchronously (slower on WebKit): wait for the temperatures, then read the whole strip
   const strip = await page.getByTestId('weather-strip').innerText();
   expect(strip).toContain(`${NB}°C`);
   await page.getByTestId('weather-strip').click();
