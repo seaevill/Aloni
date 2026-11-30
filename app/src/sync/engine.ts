@@ -3,7 +3,7 @@
 // 0001–0017 migrations and a real account trial). Every call is safe to repeat: ops carry their op_id, pull is a cursor.
 import type { AppDB, OutboxRow, Row } from '../db/schema';
 import { RPC_PREFIX } from '../repo';
-import { applyPulled, getCursor, markAcked, markPullDone, markRejected, replaceWeather, setCursor, type ServerAnswer } from '../repo/sync-apply';
+import { applyPulled, clearReset, getCursor, markAcked, markPullDone, markRejected, noteResetSeen, reconcileAfterReset, replaceWeather, resetOpen, setCursor, type ServerAnswer } from '../repo/sync-apply';
 
 export interface PulledRow { table: string; x: string; seq: number; row: Row }
 export interface PullAnswer { rows: PulledRow[]; more: boolean; reset: boolean; cursor: unknown }
@@ -81,17 +81,32 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
   return { sent, rejected };
 }
 
+/** The server's cursor says whose view this phone has: `v` = 'owner' for the owner, a fingerprint of her jobs for a worker. Anything unreadable is NOT a worker (nothing is removed on a guess). */
+const viewOf = (cursor: unknown): 'owner' | 'worker' | 'unknown' => {
+  const v = typeof cursor === 'object' && cursor !== null ? (cursor as { v?: unknown }).v : undefined;
+  return v === 'owner' ? 'owner' : typeof v === 'string' && v !== '' ? 'worker' : 'unknown';
+};
+
 /** Fetches what changed on the server since this phone's cursor. A `reset` (another generation of the server, or other jobs visible to this worker) means «everything again»: the rows are simply applied again, which is safe. */
 export async function pull(db: AppDB, tr: Transport, farmId: string): Promise<{ written: number; reset: boolean }> {
   let cursor: unknown = await getCursor(db, farmId);
   let written = 0; let reset = false;
+  let tracking = await resetOpen(db, farmId);   // a reset cut short by an earlier error is still open: finish it
+  let worker = false;
   for (let guard = 0; guard < 1000; guard++) {
     const a = await tr.pull(farmId, cursor, PULL_LIMIT);
     reset = reset || a.reset;
-    written += await applyPulled(db, farmId, a.rows.map((r) => ({ table: r.table, row: r.row })));
+    const rows = a.rows.map((r) => ({ table: r.table, row: r.row }));
+    written += await applyPulled(db, farmId, rows);
+    if (a.reset || tracking) { await noteResetSeen(db, farmId, rows, a.reset); tracking = true; }   // a new `reset` starts the memory afresh
     cursor = a.cursor;
+    worker = viewOf(cursor) === 'worker';
     await setCursor(db, farmId, cursor); // after the rows are in: a crash in between only repeats a page
-    if (!a.more) { await markPullDone(db, farmId); break; }
+    if (!a.more) {
+      await markPullDone(db, farmId);
+      if (tracking) { if (worker) await reconcileAfterReset(db, farmId); else await clearReset(db, farmId); }   // only a worker's phone is ever trimmed
+      break;
+    }
   }
   return { written, reset };
 }
