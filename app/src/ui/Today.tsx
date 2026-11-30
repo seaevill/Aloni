@@ -9,10 +9,10 @@ import { activeFarm, dataVersion, db, loadDemo, realFarmId, farmLabel } from '..
 import { daysLate, jobHub } from '../summary/jobs';
 import { openParcelForm, openSheet, tab } from './nav';
 import { formatDate, formatDateTime, lang, t, tn } from '../i18n';
-import { formatArea, formatQty } from '../i18n/format';
+import { formatArea, formatCrates, formatQty, tempNumber } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import { cutFromParcel } from '../spray/harvest';
-import { instantOf } from '../spray/time';
+import { athensDayOfInstant, instantOf } from '../spray/time';
 import { HarvestForm } from './HarvestForm';
 import { History } from './History';
 import { JobForm } from './JobForm';
@@ -33,7 +33,6 @@ import { reiToday, type ReiLine } from '../summary/rei';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { loadOrders } from '../orders/store';
 import { supplyByCrop } from '../orders/available';
-import { fractionText } from '../orders/dispatch';
 import { cutTodayBySlug, nextDay, tomorrowBoard, type BoardRow } from '../orders/tomorrow';
 import { CATALOG, cropName } from '../crops/catalog';
 import type { KlouvesOrders } from '../orders/klouves';
@@ -51,7 +50,7 @@ import type { Row } from '../db/schema';
 // today's jobs and «+ Ανάθεση εργασίας». The records of the past live on their own screen («Ιστορικό»). Nothing here decides anything: the numbers come from the same functions as before.
 
 /** Symbols that mean the same in every language (a word always sits next to them: colour is never the only signal). */
-const MARK = { blocked: 'lock', wait: 'hourglass', info: 'info' } as const;      // drawn icons by tone (a text glyph such as × looked like a close button)
+const MARK = { blocked: 'lock', wait: 'clock', info: 'info' } as const;      // drawn icons by tone (a text glyph such as × looked like a close button)
 const JOB_GROUPS = [['overdue', 'jobs.group.overdue'], ['today', 'jobs.group.today'], ['tomorrow', 'jobs.group.tomorrow'], ['later', 'jobs.group.later']] as const;
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const SP = ' ';
@@ -59,7 +58,7 @@ const BADGE = { unknown: { cls: 'badge blocked', mark: MARK.blocked }, from: { c
 const DASH = '\u2014';
 const DAY_MS = 86_400_000;
 /** «Πέμ 19»: weekday and day number only (the five days sit side by side on a phone). */
-const dayLabel = (iso: string): string => formatDate(iso).split(' ').slice(0, 2).join(' ');
+const dayLabel = (iso: string): string => formatDate(iso).split('\u00A0').slice(0, 2).join('\u00A0');
 
 interface FieldCard { weather: string; p: Row; state: 'free' | 'from' | 'unknown'; at: string; late: boolean; source: string; crops: string }
 
@@ -76,7 +75,7 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
   const src = provenance(perParcel, Date.now());
   const any = days.some((d) => d !== undefined);
   const val = (n: number | undefined, key: 'wx.kmh'): string => (n === undefined ? DASH : t(key, { v: formatQty(n) }));
-  const nowLine = [now && now.tmax !== undefined && now.tmin !== undefined ? t('wx.temp', { min: formatQty(now.tmin), max: formatQty(now.tmax) }) : DASH, val(now?.wind, 'wx.kmh'), now?.gust !== undefined ? t('wx.gust', { kmh: formatQty(now.gust) }) : '', now?.rain === undefined ? DASH : t('wx.rain', { mm: formatQty(now.rain) })].filter((x) => x !== '').join(' · ');   // low-high, wind, gust, rain: ONE line (the humidity is in the weather sheet)
+  const nowLine = [now && now.tmax !== undefined && now.tmin !== undefined ? t('wx.temp', { min: tempNumber(now.tmin), max: tempNumber(now.tmax) }) : DASH, val(now?.wind, 'wx.kmh'), now?.gust !== undefined ? t('wx.gust', { kmh: formatQty(now.gust) }) : '', now?.rain === undefined ? DASH : t('wx.rain', { mm: formatQty(now.rain) })].filter((x) => x !== '').join(' · ');   // low-high, wind, gust, rain: ONE line (the humidity is in the weather sheet)
   return (
     <div class="wx-card" data-testid="weather-strip" role="button" tabIndex={0} onClick={() => openSheet('weather', 'farm')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('weather', 'farm'); } }}>
       {!any && <p class="wx-none" data-testid="wx-none">{t('today.weather.setup')}</p>}
@@ -87,7 +86,7 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
           return (
             <div class={i === 0 ? 'd today' : 'd'} key={date} data-testid="wx-day">
               <span class="dn">{dayLabel(date)}</span>
-              <span class="t" data-testid="wx-temp">{d && d.tmin !== undefined && d.tmax !== undefined ? t('wx.temp', { min: formatQty(d.tmin), max: formatQty(d.tmax) }) : DASH}</span>
+              <span class="t" data-testid="wx-temp">{d && d.tmin !== undefined && d.tmax !== undefined ? t('wx.temp', { min: tempNumber(d.tmin), max: tempNumber(d.tmax) }) : DASH}</span>
               <span class="r" data-testid="wx-rain">{d && d.rain !== undefined ? t('wx.rain', { mm: formatQty(d.rain) }) : DASH}</span>
             </div>
           );
@@ -106,7 +105,7 @@ function fieldWeather(days: readonly Day[], today: string): string {
   if (!d || d.tmin === undefined || d.tmax === undefined) return '';
   const rain = d.rain !== undefined ? t('wx.rain', { mm: formatQty(d.rain) }) : '';
   const gust = d.gust !== undefined ? t('wx.gust', { kmh: formatQty(d.gust) }) : '';
-  return [t('wx.temp', { min: formatQty(d.tmin), max: formatQty(d.tmax) }), rain, gust].filter((x) => x !== '').join(' · ');
+  return [t('wx.temp', { min: tempNumber(d.tmin), max: tempNumber(d.tmax) }), rain, gust].filter((x) => x !== '').join(' · ');
 }
 
 /** First start: three short steps, in the order the farmer will do them. */
@@ -139,7 +138,7 @@ function CutRow({ l, rings }: { l: CutToday['lines'][number]; rings: Rings }) {
     <button type="button" class="card cutline" data-testid="cut" data-state={l.state} onClick={() => (explain ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
       <div class="field-head"><strong>{l.crop}</strong><span class="muted">{l.parcel}</span>{ring && <WaitRing daysLeft={ring.daysLeft} percent={ring.percent} />}</div>
       <span class={LINE[l.state].cls} data-testid="cut-line">{lineText(l)}</span>
-      {l.state === 'from' && <small data-testid="cut-source">{sourceText(l.source)}</small>}
+      {l.state === 'from' && l.source === 'manual' && <small data-testid="cut-source-manual">{sourceText(l.source)}</small>}
       {l.late && <span class="badge warn" data-testid="cut-late">{t('cut.late')}</span>}
     </button>
   );
@@ -177,6 +176,7 @@ function CutTodaySection({ ct, rings }: { ct: CutToday; rings: Rings }) {
     <section data-testid="cut-today" aria-label={t('cut.today')}>
       <h2>{t('cut.today')}</h2>
       {ct.lines.length > 0 && <p class="muted" data-testid="cut-headline">{t('cut.headline', { n: blocked, total: ct.lines.length })}</p>}
+      {ct.lines.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
       {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} />)}
       {fold && <details class="fold" data-testid="cut-free-group"><summary>{t('cut.free.n', { n: free.length })}</summary>{free.map((l) => <CutRow key={l.id} l={l} rings={rings} />)}</details>}
       {!fold && free.map((l) => <CutRow key={l.id} l={l} rings={rings} />)}
@@ -188,7 +188,7 @@ function CutTodaySection({ ct, rings }: { ct: CutToday; rings: Rings }) {
 }
 
 const cropLabel = (slug: string): string => { const c = CATALOG.find((x) => x.slug === slug); return c ? cropName(c, lang.value) : slug; };
-const CHIP = { missing: { cls: 'badge blocked', key: 'tomorrow.missing' }, covered: { cls: 'badge neutral', key: 'tomorrow.covered' }, surplus: { cls: 'badge unsigned', key: 'tomorrow.surplus' } } as const;
+const CHIP = { missing: { cls: 'badge warn', key: 'tomorrow.missing' }, covered: { cls: 'badge neutral', key: 'tomorrow.covered' }, surplus: { cls: 'badge unsigned', key: 'tomorrow.surplus' } } as const;
 
 /** «Αύριο φεύγουν»: tomorrow's orders (crop × crates, from the Κλούβες import of THIS farm) against the crates actually cut today, with ONE status chip per crop. A planting held by a waiting period never counts as supply. Information only. */
 function TomorrowSection({ rows }: { rows: { crops: readonly Row[]; plantings: readonly Row[]; links: readonly Row[]; sprays: readonly Row[]; harvests: readonly Row[]; labels: readonly Row[] } }) {
@@ -208,8 +208,8 @@ function TomorrowSection({ rows }: { rows: { crops: readonly Row[]; plantings: r
       {board.rows.length === 0 && <p class="muted" data-testid="tomorrow-none">{t('tomorrow.none')}</p>}
       {board.rows.map((r: BoardRow) => (
         <div class="card" key={r.slug} data-testid="tomorrow-row" data-state={r.state}>
-          <div class="field-head"><button type="button" class="row" data-testid="tomorrow-open" onClick={() => openSheet('tomorrow', r.slug)}><strong>{cropLabel(r.slug)}</strong></button><span class={CHIP[r.state].cls} data-testid="tomorrow-chip">{t(CHIP[r.state].key, { n: fractionText(Math.abs(r.gap)) })}</span></div>
-          <small data-testid="tomorrow-ordered">{t('tomorrow.line', { o: fractionText(r.ordered), c: fractionText(r.cut) })}</small>
+          <div class="field-head"><button type="button" class="row" data-testid="tomorrow-open" onClick={() => openSheet('tomorrow', r.slug)}><strong>{cropLabel(r.slug)}</strong></button><span class={CHIP[r.state].cls} data-testid="tomorrow-chip">{t(CHIP[r.state].key, { n: formatCrates(Math.abs(r.gap)) })}</span></div>
+          <small data-testid="tomorrow-ordered">{t('tomorrow.line', { o: formatCrates(r.ordered), c: formatCrates(r.cut) })}</small>
           <small data-testid="tomorrow-supply">{t('tomorrow.supply', { free: r.free, held: r.held, unknown: r.unknown })}</small>
         </div>
       ))}
@@ -305,7 +305,7 @@ export function Today() {
           {urgent && (
             <div class="cond-line urgent-line" data-testid="urgent" aria-label={t('today.urgent')}>
               <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
-              <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(urgent.at.slice(0, 10)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
+              <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
               <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
             </div>
           )}

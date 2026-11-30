@@ -5,6 +5,7 @@ import { APP_NAME_EL, DEMO_FARM_ID } from '../config';
 import { APP_VERSION } from '../version';
 import { LANGS, LANG_META, lang, setLang, t } from '../i18n';
 
+import { List, Row } from './ds';
 import { Photos } from './Photos';
 import { MoreSettings } from './MoreSettings';
 import { lazyScreen } from './lazyScreen';
@@ -26,6 +27,8 @@ const MENU_ICONS = {
   orders: 'M3 9h18v11H3zM3 9l3-5h12l3 5M8 13v3m4-3v3m4-3v3',
   worker: 'M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM17 10l2 2 3-4',
   workers: 'M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM18 4a3 3 0 0 1 0 6m1 4a4 4 0 0 1 2 4v2',
+  customers: 'M16 20v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M14 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0z',
+  weekly: 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3',
   photos: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15 9h1',
   money: 'M3 6h18v12H3zM3 10h18M7 15h3',
   stock: 'M3 7l9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4M12 11v10',
@@ -54,21 +57,33 @@ export function More() {
   return (
     <section class="more-v2">
       <header class="today-head band"><h1>{t('more.title')}</h1></header>
-      <nav class="menu" data-testid="more-menu" aria-label={t('more.menu')}>
-        <h2 class="menu-group">{t('ui.more.group.work')}</h2>
-        <button class="row" data-testid="open-register" onClick={() => setView('register')}><MenuIcon name="register" /><span>{t('register.open')}</span><span aria-hidden="true" class="chev" /></button>
-        <button class="row" data-testid="open-orders" onClick={() => setView('orders')}><MenuIcon name="orders" /><span>{t('orders.open')}</span><span aria-hidden="true" class="chev" /></button>
-        <button class="row" data-testid="open-stock" onClick={() => { tab.value = 'stock'; }}><MenuIcon name="stock" /><span>{t('tab.stock')}</span><span aria-hidden="true" class="chev" /></button>
-        {activeFarm.value === DEMO_FARM_ID && <button class="row" data-testid="open-worker-view" onClick={() => { workerView.value = ''; }}><MenuIcon name="worker" /><span>{t('more.workerView')}</span><span aria-hidden="true" class="chev" /></button>}
-        <button class="row" data-testid="open-customers" onClick={() => setView('customers')}><MenuIcon name="workers" /><span>{t('ui.cust.open')}</span><span aria-hidden="true" class="chev" /></button>
-        <button class="row" data-testid="open-money" onClick={() => setView('money')}><MenuIcon name="money" /><span>{t('ui.money.open')}</span><span aria-hidden="true" class="chev" /></button>
-        <button class="row" data-testid="open-workers" onClick={() => setView('workers')}><MenuIcon name="workers" /><span>{t('workers.open')}</span><span aria-hidden="true" class="chev" /></button>
-        <h2 class="menu-group">{t('ui.more.group.reports')}</h2>
-        <button class="row" data-testid="open-weekly-report" onClick={() => setView('weekly')}><MenuIcon name="register" /><span>{weeklyCopy[lang.value].title}</span><span aria-hidden="true" class="chev" /></button>
-        <button class="row" data-testid="open-photos" onClick={() => setView('photos')}><MenuIcon name="photos" /><span>{t('photos.title')}</span><span aria-hidden="true" class="chev" /></button>
-        <h2 class="menu-group">{t('ui.more.group.info')}</h2>
-        <button class="row" data-testid="open-info" onClick={() => setView('info')}><MenuIcon name="info" /><span>{t('more.info')}</span><span aria-hidden="true" class="chev" /></button>
-        <button class="row" data-testid="open-settings" onClick={() => setView('settings')}><MenuIcon name="settings" /><span>{t('more.settings')}</span><span aria-hidden="true" class="chev" /></button>
+      <nav class="more-menu" data-testid="more-menu" aria-label={t('more.menu')}>
+        <section class="more-group">
+          <h2 class="menu-group">{t('ui.more.group.work')}</h2>
+          <List>
+            <Row testid="open-register" leading={<MenuIcon name="register" />} heading={t('register.open')} onClick={() => setView('register')} />
+            <Row testid="open-orders" leading={<MenuIcon name="orders" />} heading={t('orders.open')} onClick={() => setView('orders')} />
+            <Row testid="open-stock" leading={<MenuIcon name="stock" />} heading={t('tab.stock')} onClick={() => { tab.value = 'stock'; }} />
+            {activeFarm.value === DEMO_FARM_ID && <Row testid="open-worker-view" leading={<MenuIcon name="worker" />} heading={t('more.workerView')} onClick={() => { workerView.value = ''; }} />}
+            <Row testid="open-customers" leading={<MenuIcon name="customers" />} heading={t('ui.cust.open')} onClick={() => setView('customers')} />
+            <Row testid="open-money" leading={<MenuIcon name="money" />} heading={t('ui.money.open')} onClick={() => setView('money')} />
+            <Row testid="open-workers" leading={<MenuIcon name="workers" />} heading={t('workers.open')} onClick={() => setView('workers')} />
+          </List>
+        </section>
+        <section class="more-group">
+          <h2 class="menu-group">{t('ui.more.group.reports')}</h2>
+          <List>
+            <Row testid="open-weekly-report" leading={<MenuIcon name="weekly" />} heading={weeklyCopy[lang.value].title} onClick={() => setView('weekly')} />
+            <Row testid="open-photos" leading={<MenuIcon name="photos" />} heading={t('photos.title')} onClick={() => setView('photos')} />
+          </List>
+        </section>
+        <section class="more-group">
+          <h2 class="menu-group">{t('ui.more.group.info')}</h2>
+          <List>
+            <Row testid="open-info" leading={<MenuIcon name="info" />} heading={t('more.info')} onClick={() => setView('info')} />
+            <Row testid="open-settings" leading={<MenuIcon name="settings" />} heading={t('more.settings')} onClick={() => setView('settings')} />
+          </List>
+        </section>
       </nav>
 
       <h2>{t('more.language')}</h2>

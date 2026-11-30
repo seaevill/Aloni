@@ -562,7 +562,7 @@
   "welcome.3": "or see the demo",
   "welcome.3.body": "Made-up data to show how it works. It never mixes with your own.",
   "unit.str": "stremma",
-  "wx.temp": "{min}–{max}°",
+  "wx.temp": "{min}–{max}\u00A0°C",
   "wx.rain": "{mm} mm",
   "wx.gust": "gusts {kmh} km/h",
   "dev.title": "For developers",

@@ -378,9 +378,13 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR #827: bekçi ONAY 4574e98, tüm kontroller yeşil (e2e 1/3 ilk denemede double-submit.spec.ts kurulumunda «Επιστροφή» yarışıyla kırmızıydı: Demo, eşitleme kapalı, bu farkla ilgisiz; q-2'deki aynı kalıp; yeniden koşu yeşil), birleşti 6f083d6.",
+        "pr": "https://github.com/seaevill/Aloni/pull/827"
+      }
     },
     {
       "id": "hata-8",
@@ -389,9 +393,13 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #834, squash 8c8e96e): bekleme bitişi Atina günüyle yazılıyor (athensDayOfInstant; Today üst kart, Κοπή sayfası, WaitSheet, EditTrail). Bekçi ONAY 487fb50; tüm kontroller yeşil (check, sql, static, e2e 3/3, pr-size, Workers Builds). Kırmızı önce: yardımcı yokken 12 test düştü.",
+        "pr": "https://github.com/seaevill/Aloni/pull/834"
+      }
     },
     {
       "id": "hata-9",
@@ -2263,7 +2271,8 @@
     "Toplantı 2026-11-30: ürün rehberi metinleri (content/crops/el.json «facts/tips/problems») kaynaksız; «γενικό κείμενο, χωρίς πηγή» etiketi mi (sözlükte yok), «problems» kalksın mı?",
     "Toplantı 2026-11-30: tekrarlayan işler ve kesim için işçide tek dokunuş «Έγινε» olsun mu; hangi iş türleri?",
     "Toplantı 2026-11-30 (çiftçi, doğrulanmadı): kasaların müşteride kalması sayılsın mı; ΕΛΓΑ hasar dosyası; pülverizatör ve uygulayıcı belgesi; ilaç faturası ve boş kutu; müşteri iadesi — hangileri sana lazım?",
-    "Bora yapacak (BORA.md madde 9, ★ evet, 30 Kasım 2026): bir sabah iPhone'la tarlada 4 ekranın fotoğrafını çekip gönder (Σήμερα, işçi, ilaçlama formu, Μητρώο)."
+    "Bora yapacak (BORA.md madde 9, ★ evet, 30 Kasım 2026): bir sabah iPhone'la tarlada 4 ekranın fotoğrafını çekip gönder (Σήμερα, işçi, ilaçlama formu, Μητρώο).",
+    "Bekçi notu (PR #834, 1 Aralık 2026): Άλλα → yedek ekranında son yedek tarihi de UTC günüyle yazılıyor (app/src/ui/Backup.tsx:51; gece 00:00–02:00 Atina arası alınan yedek bir gün erken görünür). Aynı athensDayOfInstant yardımcısıyla düzeltilmesi hata-* olarak sıraya girsin mi?"
   ],
   "gunluk": {
     "tarih": "2026-12-01",
@@ -2271,8 +2280,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-01",
-    "is": "yönetici koşusu 20261130-2146 — hata-6",
-    "sonuc": "Kota gecesi (sınır yok; 05:00'ten önce başlayan iş 1 Aralık sayısına girmez). hata-6 yapıldı: PR #820, bekçi ONAY 768def2, tüm kontroller yeşil, birleşti fb29a34. Main 4563f00e'deki kırmızı (live-job-cycle) gece yarısı test kaymasıydı; 7bb62ead yeşil; düzeltmesi hata-29 olarak sıraya girdi. Sağ kol maddelerine dokunulmadı. Zincir: evet (onaylı iş kaldı: hata-7 …)."
+    "is": "yönetici koşusu 20261130-2255 — hata-8",
+    "sonuc": "Kota gecesi (sınır yok; 05:00'ten önce başlayan iş 1 Aralık sayısına girmez). hata-8 yapıldı: PR #834, bekçi ONAY 487fb50, tüm kontroller ilk denemede yeşil, birleşti 8c8e96e. Bekçi notu: Backup.tsx:51 son yedek tarihini de UTC günüyle yazıyor (kapsam dışı; bekleyen_kararlar). Zincir: evet (onaylı iş kaldı: hata-9 …)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night»."
 }

@@ -35,7 +35,7 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
       <strong>{title}</strong>
       <ul class="checklist">
         {r.items.filter((i) => DEV.has(i.key) === (part === 'dev')).map((i) => {
-          const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge blocked', word: t('ready.missing') };
+          const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge todo', word: t('ready.missing') };
           return <li key={i.key} data-testid={`ready-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>;
         })}
       </ul>

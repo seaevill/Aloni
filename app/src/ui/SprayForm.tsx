@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { addDecimal, known, mulDecimal, type Decimal } from '@aloni/rules-core';
 import { t, type I18nKey } from '../i18n';
-import { formatDose, formatQty } from '../i18n/format';
+import { bindFormulation, formatDose, formatQty } from '../i18n/format';
 import { DOSE_UNITS, readUse, statusOf } from '../labels/label-use';
 import { putMany } from '../repo';
 import { balanceOf, effectiveLots } from '../stock/stock';
@@ -113,7 +113,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       <div class="seg two spray-choices" role="group" aria-label={t('spray.plantings')}>{live(plantings).map((p) => <button key={p.id} aria-pressed={sel.includes(p.id)} disabled={chosen.length > 0 && !sel.includes(p.id) && p.crop_id !== chosen[0]?.crop_id} onClick={() => toggle(p.id)}>{plantingName(p)}</button>)}</div>
       {chosen.length > 0 && <p class="muted" data-testid="spray-onecrop">{t('spray.oneCrop')}</p>}
       <h2 class="step" data-done={productId !== '' ? 'yes' : 'no'}>{t('spray.product')}</h2>
-      <div class="seg two spray-choices" role="group" aria-label={t('spray.product')}>{live(products).map((p) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); pickLabelDefaults(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0].crop_id) : undefined); }}>{nameOf(p)}</button>)}</div>
+      <div class="seg two spray-choices" role="group" aria-label={t('spray.product')}>{live(products).map((p) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); pickLabelDefaults(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0].crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>)}</div>
       {product && !text(product.reg_no) && <p class="badge warn bi" role="note" data-testid="spray-noreg">{t('product.noreg')}</p>}
       {productId && chosen.length > 0 && (
         <div class="card" data-testid="spray-label"><strong>{t('spray.label.title')}</strong>

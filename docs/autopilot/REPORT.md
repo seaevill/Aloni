@@ -12,6 +12,24 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 01:20 Atina — yönetici koşusu 20261130-2255
+1. **Uygulamada ne değişti:** Bekleme (PHI/REI) bitişinin günü artık doğru yazılıyor. Bekleme gece 00:00 ile 02:00 (yazın 03:00) Atina saati arasında bitiyorsa, Σήμερα üst kartı, «Κοπή» sayfası, bekleme sayfası ve kayıt geçmişi önceden bir gün erken gösteriyordu (ör. Cuma 00:30'da biten bekleme «Πέμ 3 Δεκ»). Şimdi Atina günü yazılıyor. Hasat kapısı zaten doğruydu; yalnız yazı değişti.
+2. **Senin için faydası:** Ekran bir tarlanın bekleme süresinin bir gün önce bittiğini söyleyip seni erken kesime yönlendiremez; gördüğün tarih ile kilidin açıldığı gün aynı.
+3. **Ne denendi, ne başarısız oldu:** Yeni birim testleri gece yarısı sınırlarını (kış ve yaz saati) dört farklı telefon saat diliminde deniyor; yardımcı yokken 12 test kırmızıydı, düzeltmeyle 39/39 yeşil. Ayrıca bir koruma testi bu dört ekranda eski yazım biçiminin geri gelmesini engelliyor. Bekçi tüm birim testlerini (1195) ve tür kontrolünü kendisi koştu: yeşil. GitHub'da tüm kontroller ilk denemede yeşil (derleme, SQL, stil, ekran testleri 3/3, boyut, Cloudflare derlemesi). Başarısız bir şey yok.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-9**, ardından tp-1, hata-10. Telefonda dene: bir ilaçlamayı, bekleme süresi gece yarısından sonra bitecek şekilde kaydet; Σήμερα üst kartındaki tarih bitişin Atina günü olmalı.
+5. **Senden gereken karar:** Bekçi, Άλλα altındaki yedek ekranında «son yedek» tarihinin de aynı şekilde gece bir gün erken görünebileceğini buldu. Bunun düzeltme işi olarak sıraya girmesini ister misin? (bekleyen kararlara yazıldı). #779 (haftalık denetim kuralları) hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#834](https://github.com/seaevill/Aloni/pull/834) (hata-8, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
+## 2026-12-01 00:55 Atina — yönetici koşusu 20261130-2224
+1. **Uygulamada ne değişti:** Gerçek çiftlikte eşitleme açıldıktan sonra çekilen fotoğraflar artık sunucuya gerçekten yükleniyor: her eşitleme turunda kayıtlar gittikten hemen sonra fotoğrafın kendisi de gönderiliyor. Fotoğraf gitmediyse kaydın yanındaki işaret «telefonda» kalıyor; önceden fotoğraf hiç gitmediği hâlde «gönderildi» görünüyordu. Demo çiftlikte görünen bir değişiklik yok.
+2. **Senin için faydası:** İlaçlama, gözlem ya da hasat kaydına eklenen fotoğraflar ikinci telefonda ve yedekte kaybolmuyor; «gönderildi» işareti artık doğruyu söylüyor.
+3. **Ne denendi, ne başarısız oldu:** Yeni birim testleri (fotoğraf her turda gider; gitmezse işaret «telefonda» kalır; tekrar denenir) eski kodla 4'ten 3'ü kırmızı, düzeltmeyle yeşil; bekçi bunu kendisi tekrar denedi. Birim testleri (1164) ve tür kontrolü yeşil. GitHub'da ilk denemede bir ekran testi kırmızıydı: test hazırlığında «Επιστροφή» düğmesine, ziraat mühendisi imza sayfası kapanmadan basılıyor (Demo çiftlik, eşitleme kapalı; bu değişiklikle ilgisi yok, daha önce q-2'de görülen aynı yarış). Yeniden koşuda tamamen yeşil, PR birleşti.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-8** (bekleme bitişi Σήμερα üst kartında), ardından hata-9, tp-1. Test hazırlığındaki «Επιστροφή» yarışı (q-2) tekrarladı; bir sonraki bakım işinde ele alınmalı. Telefonda dene (gerçek çiftlik açıkken): bir kayda fotoğraf ekle, internet açıkken bir dakika bekle, işaret «gönderildi» olmalı.
+5. **Senden gereken karar:** Yok (bu iş için). #779 (haftalık denetim kuralları) hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#827](https://github.com/seaevill/Aloni/pull/827) (hata-7, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 00:25 Atina — yönetici koşusu 20261130-2146
 1. **Uygulamada ne değişti:** İşçi telefonunda oturum düşerse (giriş süresi dolarsa, işçi listeden çıkarılırsa ya da «Αποσύνδεση»ye basılırsa) telefon artık **yalnızca giriş ekranını** gösteriyor. Önceden böyle bir telefon sahip uygulamasına dönüp sekme çubuğunu, etiket imzasını ve ilaçlama kaydını açabiliyordu. Telefon, davet kabul edilince «bu bir işçi telefonu» bilgisini kendinde saklıyor; adres çubuğundan sahip ekranlarına gitmeye çalışmak da giriş ekranına düşüyor. Sahibin kendi telefonu etkilenmiyor.
 2. **Senin için faydası:** İşçi telefonunda gerçek çiftlik verisi ve sahip işlemleri (etiket imzası, ilaçlama kaydı) artık açılamıyor; bu bir güvenlik açığıydı.

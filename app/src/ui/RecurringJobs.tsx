@@ -9,7 +9,7 @@ import { Icon } from './icons/Icon';
 // Εργασίες › «Επαναλαμβανόμενες»: a job written once («Κάθε Δευτέρα: έλεγχος χωραφιού») that comes back every week, in the owner's list and on the worker screen of the SAME phone.
 // Kept on this phone per farm; the screen says so. A line the owner wrote himself: no spray, no dose, no advice.
 const WEEK = ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-27', '2026-11-28', '2026-11-29'] as const;      // a known Monday…Sunday, only to get the weekday names in the screen's language
-export const weekdayName = (weekday: number): string => formatDate(WEEK[weekday - 1] as string).split(' ')[0] as string;
+export const weekdayName = (weekday: number): string => formatDate(WEEK[weekday - 1] as string).split('\u00A0')[0] as string;
 
 export function RecurringJobs() {
   const { busy, submit } = useSubmit();
