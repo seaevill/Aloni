@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-11-29",
+  "guncelleme": "2026-11-30",
   "son_denetim": {
-    "pr": "752",
-    "sha": "ecec4a8a4ba329ea9ede5c41c54d50e77af02bc6",
-    "takim": "aloni-gelistirme (hata-3)",
-    "karar": "ONAY (Register.tsx + register-v2.spec.ts; yeni test eski Register.tsx ile kirmizi, duzeltmeyle yesil; eski test degismedi; log kok nedenle uyusuyor; e2e CI bekleniyor)"
+    "pr": "756",
+    "sha": "3d2bf24fc3fba8242250001eb9506a5dbfc8b09a",
+    "takim": "aloni-gelistirme (hata-2)",
+    "karar": "ONAY (yeni e2e eski kodla 3/3 kirmizi, duzeltmeyle yesil; test gevsemedi; data-fab-yield disi dugmeler hala ortulebilir: kayitli kalan, RED degil; tum CI yesil)"
   },
   "denetim_sayaci": {
-    "onay": 60,
+    "onay": 61,
     "red": 6
   }
 }
