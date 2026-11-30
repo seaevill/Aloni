@@ -113,6 +113,7 @@
   "ui.bell.new": "New job for you",
   "ui.mark.sent": "sent",
   "ui.mark.rejected": "not accepted",
+  "ui.mark.phoneonly": "phone only",
   "ui.refused.title": "Why it was not accepted",
   "ui.refused.none": "The server's answer for this record is no longer here. The record is still on the phone.",
   "ui.invite.open": "Invite with QR or link",

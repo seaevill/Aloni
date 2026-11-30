@@ -65,6 +65,7 @@ export function UnsyncedMark({ id }: { id: string }) {
   const m = SYNC_CONNECTED ? syncMarks.value.get(id) : undefined;
   if (m === undefined) return null;
   if (m === 'phone') return <small class="unsynced" data-testid="mark-phone"><span class="dot" aria-hidden="true" />{t('sync.unsynced')}</small>;
+  if (m === 'phoneonly') return <small class="unsynced" data-testid="mark-phoneonly"><span class="dot" aria-hidden="true" />{t('ui.mark.phoneonly')}</small>;
   if (m === 'sent') return <small class="synced" data-testid="mark-sent"><Icon name="check" />{t('ui.mark.sent')}</small>;
   return <button type="button" class="unsynced refused-mark" data-testid="mark-rejected" onClick={() => openSheet('refused', id)}><span class="dot" aria-hidden="true" />{t('ui.mark.rejected')}</button>;
 }

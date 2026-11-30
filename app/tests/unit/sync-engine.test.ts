@@ -48,7 +48,7 @@ describe('the outbox goes to the server', () => {
     expect(await db.parcels.get('p3')).toBeTruthy(); // the record itself stays on the phone
     expect(await push(db, tr, F)).toEqual({ sent: 0, rejected: 0 }); // a refused op is not retried by itself
     await dismissRejected(db, ids.get('p3')!);
-    expect(await db.outbox.get(ids.get('p3')!)).toBeUndefined();
+    expect((await db.outbox.get(ids.get('p3')!))?.status).toBe('dismissed'); // kept: the record is still only on the phone (F6)
   });
 
   it('an op the server did not answer is a refusal (never «sent»), and a network error leaves everything pending', async () => {
