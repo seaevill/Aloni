@@ -99,3 +99,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-30 · kayıt PR denetimi · Kayıttaki "main kırmızıydı" iddiası CI günlüğündeki başarısız test adı ve iki SHA`nın check-run durumuyla birlikte doğrulanınca yeterli kanıt olur.
 
 - 2026-11-30 (#827): Maddede adı geçen "toplantı sondası" dosyası (reliability.test.ts) tabanda yoksa kırmızı kanıtı yerine yazılan yeni testin kendisiyle ver: `git checkout origin/main -- app/src` ile src'yi tabana al, testi koştur, 3/4 kırmızıyı gör, `git checkout <head> -- app/src` ile geri dön. e2e kapıları sürerken ONAY'a "birleştirme CI yeşili bekler" notunu ekle.
+
+- 2026-11-30 (#834): Tarih biçimi düzelten PR'da yalnız adı geçen dosyalara değil `grep "slice(0, *10)" app/src` ile tüm kalan kullanımlara bak (kalanlar UTC takvim aritmetiği ya da yedek dosya adı, bekleme bitişi değil); sınır testlerinin (21:59:59Z/22:00:00Z) dört telefon saat dilimi altında geçtiğini testi koşarak gör.
