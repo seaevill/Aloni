@@ -250,10 +250,10 @@ h3 .count { display:inline-block; min-width:var(--sp-24); padding:0 var(--sp-6);
 /* hata-27: a chip's text (crop, date, «🔒 … άγνωστο») breaks between words, never inside one («Μαϊντα-νός» read as clipped). overflow-wrap (from .seg button) still breaks a word that cannot fit a line at all. */
 .pick > span { hyphens:manual; -webkit-hyphens:manual; }
 
-/* «ready offline»: floats over the bottom of the screen, above the nav (no layout shift under a tap that is already on its way), does not take taps, goes away by itself */
-.offline-note { position:fixed; inset-block-end:calc(var(--nav-h) + env(safe-area-inset-bottom) + var(--tap-big) + var(--sp-24)); inset-inline:var(--sp-16); margin:0 auto; inline-size:fit-content; max-inline-size:calc(100% - 2 * var(--sp-16)); z-index:10; pointer-events:none; box-shadow:var(--shadow-card); }
-/* hata-24: at the BOTTOM (above the nav and above a toast), never at the top: the top belongs to the sticky Demo strip, which must always be visible. The worker view has no nav: above its tray instead. */
-.offline-note:has(~ [data-testid="worker-app"]) { inset-block-end:calc(var(--tap-big) + var(--sp-24) + env(safe-area-inset-bottom) + var(--sp-8)); }
+/* «ready offline»: a short note that moves nothing (fixed) and takes no taps. hata-24b: it sits OVER THE TAB BAR (chrome, not content), never over the page: floating above the bar hid the cards and buttons under it. A touch anywhere dismisses it (UpdateBar), otherwise it goes by itself. */
+.offline-note { position:fixed; inset-block-end:0; inset-inline:0; margin:0; box-sizing:border-box; min-block-size:calc(var(--tap) + var(--bw-1) + env(safe-area-inset-bottom)); max-block-size:calc(var(--tap) + var(--bw-1) + env(safe-area-inset-bottom)); overflow:hidden; padding:0 var(--sp-16) env(safe-area-inset-bottom); display:flex; align-items:center; justify-content:center; text-align:center; border-radius:0; z-index:11; pointer-events:none; background:var(--card); border-block-start:var(--bw-1) solid var(--line); }
+/* hata-24: never at the TOP: the top belongs to the sticky Demo strip, which must always be visible. The worker view has no tab bar (its big buttons are the bottom): there it floats above its tray, as before. */
+.offline-note:has(~ [data-testid="worker-app"]) { inset-block-end:calc(var(--tap-big) + var(--sp-24) + env(safe-area-inset-bottom) + var(--sp-8)); inset-inline:var(--sp-16); margin:0 auto; inline-size:fit-content; max-inline-size:calc(100% - 2 * var(--sp-16)); min-block-size:0; max-block-size:none; overflow:visible; padding:var(--sp-8) var(--sp-16); border-radius:var(--r-pill); border-block-start:0; box-shadow:var(--shadow-card); z-index:10; }
 
 /* ── Field Atelier P0 (2026-11-24): ivory canvas, warm-white cards, the bottom bar with a leaf-green marker, and the weather as a quiet card BELOW the day's work (the first screen is about what needs attention today) ── */
 nav.tabs { background:var(--card); border-top-color:var(--line); }

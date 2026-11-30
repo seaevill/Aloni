@@ -1,5 +1,5 @@
 import { EMPTY_ARTS } from './index';
-import { BigNum, Card, CropIcon, Mark, Wordmark, Chip, HeroCard, IconTile, ListRow, PageHead, SectionHead, Sparkline, Tag, TONES, WeatherStrip, WeekBars, type Tone, type WeatherDay, type WeekBar } from './index';
+import { BigNum, Card, CropIcon, Mark, Wordmark, Chip, HeroCard, IconTile, List, ListRow, Row, PageHead, SectionHead, Sparkline, Tag, TONES, WeatherStrip, WeekBars, type Tone, type WeatherDay, type WeekBar } from './index';
 import { Icon } from '../icons/Icon';
 import { CATALOG } from '../../crops/catalog';
 import { EmptyState } from '../states';
@@ -48,6 +48,12 @@ export function Gallery() {
         {ROWS.map(([name, meta]) => <ListRow key={name} icon={<IconTile name="crops" />} heading={name} meta={meta} trailing={<Chip tone="info">{SAMPLE.info}</Chip>} onClick={() => undefined} />)}
         <ListRow heading={ROWS[0]![0]} meta={ROWS[0]![1]} trailing={<Icon name="lock" />} />
       </Card>
+      <section data-testid="gallery-list">
+        <List>
+          {ROWS.map(([name, meta]) => <Row key={name} leading={<IconTile name="crops" />} heading={name} meta={meta} trailing={<Chip tone="info">{SAMPLE.info}</Chip>} onClick={noop} />)}
+          <Row heading={ROWS[0]![0]} meta={ROWS[0]![1]} trailing={<Icon name="lock" />} />
+        </List>
+      </section>
       <section data-testid="gallery-chips">
         {TONES.map((tone) => <p key={tone}><Chip tone={tone}>{SAMPLE[tone]}</Chip></p>)}
       </section>
