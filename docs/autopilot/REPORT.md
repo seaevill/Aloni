@@ -12,6 +12,24 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 19:19 Atina — yönetici koşusu 20261130-1719
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı; hiçbir ekip ajanı çalışmadı.
+2. **Senin için faydası:** Aşağıda bugünün ekran değişikliklerini tek listede görürsün; telefonda neye bakacağını bilirsin.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (son birleşme #795, önceki kayıt: derleme, SQL, stil, ekran testleri 3/3, Cloudflare derlemesi başarılı). Yarım kalan iş yok, bekleyen önizleme yok. Başarısız bir şey yok.
+4. **Önerim:** Yarın (1 Aralık) sıradaki ilk iş **hata-5** (güvenlik): işçi «Έγινε»ye bastığında bitiş saati ekranın açıldığı saatte kalıyor. Ardından hata-6, hata-7, hata-8.
+5. **Senden gereken karar:** hata-5 bugün alınsın istersen bugünkü sınırı artırdığını yazman yeter. Yoğun mod 1 Aralık'ta bitiyor (sonra günde 4 iş, 3 saatte bir): uzatmak ister misin? #779 (haftalık denetim kuralları) hâlâ senin birleştirmeni bekliyor.
+
+### Günün arayüz değişiklikleri (30 Kasım)
+**Açık önizleme:** yok; sana bekleyen görsel soru yok.
+**Bugün birleşen ekran değişiklikleri:**
+- [#754](https://github.com/seaevill/Aloni/pull/754) «Σήμερα»: tarlaya yeniden giriş yasağı olan kırmızı satırda artık iki değil tek kilit simgesi var. Resim: [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/hata-1/before-375.png) · [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/hata-1/after-375.png)
+- [#756](https://github.com/seaevill/Aloni/pull/756) «Σήμερα»: köşedeki yuvarlak «+» düğmesi artık hasat düğmesini örtmüyor. Resim: [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/hata-2/before-375.png) · [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/hata-2/after-375.png)
+- [#758](https://github.com/seaevill/Aloni/pull/758) [Önizleme, senin «Evet, birleşsin» onayınla] renk/boşluk ayarlarında çift tanım kaldırıldı; ekranda görünür fark amaçlanmadı. Resim: [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/dv-2-simera-before.png) · [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/dv-2-simera-after.png)
+- [#760](https://github.com/seaevill/Aloni/pull/760) Sunucunun kabul etmediği bir kayıtta «Το είδα»ya basınca kayıt artık silinmiyor; «yalnız bu telefonda» işaretiyle kalıyor. «Bu telefondaki verileri sil» uyarısı bu kayıtları da sayıyor. Resim yok.
+- [#752](https://github.com/seaevill/Aloni/pull/752) «Αρχείο ψεκασμών»: liste ve indirme/yazdırma düğmeleri tüm bilgiler yüklenene kadar beklemede; artık ürün adı eksik kayıt gösterilmiyor. Resim yok.
+
+PR'lar: [#795](https://github.com/seaevill/Aloni/pull/795) (önceki kayıt, birleşti). Bugünkü kod işi: 12 (değişmedi). Birleşti ≠ canlıda.
+
 ## 2026-11-30 18:19 Atina — yönetici koşusu 20261130-1619
 1. **Uygulamada ne değişti:** Hiçbir şey. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı; hiçbir ekip ajanı çalışmadı.
 2. **Senin için faydası:** Yok; bu koşu yalnızca durumu kontrol etti ve kayıt tuttu.
