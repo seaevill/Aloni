@@ -128,7 +128,9 @@ export async function refreshPending(db: AppDB): Promise<void> {
   pendingOps.value = rows.length;
   unsyncedIds.value = new Set(rows.map((r) => r.row_id));
   const all = await db.outbox.toArray();
-  syncMarks.value = recordMarks(all);
+  // a photo's record is acked before its bytes go up: until `media_up:<id>` is true it still says «phone», never «sent»
+  const up = new Set((await db.settings.where('key').startsWith('media_up:').toArray()).filter((r) => r.value === true).map((r) => r.key.slice('media_up:'.length)));
+  syncMarks.value = recordMarks(all.map((o) => (o.table === 'media' && o.status === 'acked' && !up.has(o.row_id) ? { ...o, status: 'pending' as const } : o)));
   rejectedOps.value = all.filter((o) => o.status === 'rejected');
   refusedIds.value = refusedRecordIds(all);
   unsentOps.value = rows.length + rejectedOps.value.length + heldDismissed(all).length;
