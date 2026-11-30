@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 04:41 Atina — yönetici koşusu 20261130-0213
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yeni iş almadı.
+2. **Senin için faydası:** Yok. Yalnızca bir test sorunu incelendi ve kayda geçti.
+3. **Ne denendi, ne başarısız oldu:** Önceki koşunun kayıt değişikliği yalnızca belgeydi, kod değişmedi. Buna rağmen ana dal **kırmızı** oldu. iPhone tarayıcısı (WebKit) testlerinden biri iki denemede de takıldı: bir ürüne ziraat mühendisi imzası kaydedildikten hemen sonra «Επιστροφή» düğmesine basılıyor, ama ekran ürün sayfasında kalıyor ve test bir dakika sonra pes ediyor. Aynı takılma birkaç gün önce de görülmüştü. Takım bunu bilgisayar tarayıcısında 28 kez ve 5 farklı zorlamayla yeniden üretmeye çalıştı, hepsi geçti. iPhone tarayıcısı bu ortama kurulamadığı için kök neden kanıtlanamadı. Kural gereği kod ve test değiştirilmedi, PR açılmadı. Bu iş (q-2) iki kez denendi ve şimdi «engelli». Ayrıca Cloudflare derlemesi aynı saniyede kayıt bırakmadan düştü. Bu büyük ihtimalle bir altyapı arızası, kanıtlanamadı. Canlıdaki sürüm bir önceki başarılı derlemede kaldı.
+4. **Önerim:** Yalnızca testi değiştiren küçük bir iş açılsın: imza kaydedildikten sonra Back'e basmadan önce imza satırının ekranda görünmesi beklensin (sen de imzayı görünce basarsın). Ayrıca takılma tekrar olursa ekranın durumunu kayda yazan bir tanı satırı eklensin, böylece bir sonraki düşüşte gerçek neden görünür.
+5. **Senden gereken karar:** (a) Bu test işi için yeni bir bakım maddesi açılsın mı? Ana dal kırmızı kaldıkça zamanlayıcı yeni iş almıyor, bu yüzden bu karar acil. (b) [Önizleme] #758 (dv-2) birleşsin mi? Tasarım işleri bunu bekliyor.
+
+PR'lar: yeni PR yok; [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 04:05 Atina — yönetici koşusu 20261130-0143
 1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi; değişiklik telefonun kayıtları sunucuya gönderme biçiminde. Bir ilaçlama kaydını düzeltince ya da beklemeye alınca yeni satır artık yalnızca gereken alanları taşıyor ve «kim düzeltti» bilgisi düzeltenin kendisi oluyor (önceden ilk yazan işçinin adı kalıyordu). Telefon kayıtları artık telefonun saatine göre değil, telefonda saklanan bir sıra numarasına göre gönderiyor; saat yanlış ayarlı olsa da sıra bozulmuyor. Kayıtlar ve «iş bitti» gibi işlemler aynı sırayla gidiyor (önceden işlemler hep önce gidiyordu).
 2. **Senin için faydası:** İlaçlama kayıt defterinde düzeltmeyi kimin yaptığı doğru görünür. Telefon saati kaysa bile önce yazılan kayıt önce gider; bir işin «bitti» bilgisi kaydından önce sunucuya ulaşmaz.

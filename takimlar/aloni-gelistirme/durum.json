@@ -71,11 +71,11 @@
       "onay": "Bora, 27 Kasım 2026",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 1,
+      "durum": "engelli",
+      "deneme": 2,
       "son_deneme": {
-        "tarih": "2026-11-27",
-        "sonuc": "kök neden kanıtlanamadı, kod değişmedi, PR yok: restore-drill.spec.ts:25 (CI run 45935919215) iki denemede de hesap silme sayfasında takıldı, yazı kutusu boş kalmış; yerelde CPU yüküyle 10/10 geçti",
+        "tarih": "2026-11-30",
+        "sonuc": "Main d980e15 (yalnız belge; kod 2fa5e95'te yeşil) kırmızı: e2e 1/3 job 141587619505, harvest.spec.ts:26 setup() satır 40–41 iki denemede: imza kaydından sonra «Επιστροφή» tıklandı, sayfa ürün detayında kaldı, stock-open 60 sn bulunamadı (harvest.spec.ts:10'daki 6f0585a düşüşüyle aynı desen, ikisi de setup(true)). Takım Chromium'da 28/28 + 5 yeniden üretme denemesiyle kırmızıyı üretemedi (WebKit bu ortamda kurulamıyor). Kök neden kanıtlanamadı, kod değişmedi, PR yok. İkinci başarısız deneme → engelli.",
         "pr": null
       },
       "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690. 2026-11-29 ikinci kanıt (yine PR'da, main'de değil): PR #735 SHA 84156cd, CI run 46249061477, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (eksik kod listesi boş); main e344c12'de geçti. Tek yeniden koşuda yeşil. 2026-11-29 üçüncü kanıt, bu kez MAIN'de: main b20770d (#739, yalnız belge), CI run 46257286833, job 141328747211, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste; ekranda «8 εγγραφές χρειάζονται συμπλήρωση» çizilmişti). Önceki main 24c4f05'te geçti. Main kırmızı; günlük sınır (12) dolu olduğu için 20261129-1218 koşusu düzeltme almadı. Yarın §4 adım 1 (main kırmızı) ya da adım 4 (main'de yeni kanıt) ile alınmalı. 2026-11-29 dördüncü kanıt, yine MAIN'de: main 2c84b77 (#740, yalnız belge), CI run 46262435507, job 141344950452, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste). Main hâlâ kırmızı; günlük sınır (12) dolu olduğu için 20261129-1318 koşusu da düzeltme almadı. 2026-11-29 beşinci kanıt (PR'da, main'de değil): kayıt PR'ı #743 SHA 3ea2975 (yalnız belge, kod main 78abb3d ile aynı), CI run 46277788608, job 141392953351, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde; aynı kod main 78abb3d'de geçti. 2026-11-29 altıncı kanıt (PR'da, main'de değil): kayıt PR'ı #745 SHA c8fa7b4 (yalnız belge, kod main a9ccfb9 ile aynı), CI run 46289154432, job 141428789322, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (Expected -6 / Received +1); aynı kod main a9ccfb9'da geçti."
@@ -1542,16 +1542,17 @@
     "ev-31 (#760): yeni Yunanca etiket «μόνο στο τηλέφωνο» («yalnızca telefonda»; reddedilip «Το είδα» denen kayıtta görünür) docs/i18n/glossary-el.md içinde yok; mevcut ekran kelimelerinden kuruldu. Bora onaylasın ya da başka ifade söylesin.",
     "ev-31 parça 2: «telefondaki sürümü bırak» (discardPhoneOnly) düğmesi ve «çatallanmış düzeltme» işareti için Yunanca metin gerekiyor; docs/i18n/glossary-el.md'de karşılığı yok.",
     "ev-31 kalanı (deneme 2 doldu, iki parça da başarılı): reddedilen hasat satırlarının toplam/dışa aktarımdan çıkması, dışa aktarımda «N kayıt kabul edilmedi» notu, çatal işareti ve bırakma düğmesi için yeni bir madde (ev-31c) açılsın mı? Notlu iki parça Yunanca metin onayını bekler.",
-    "ev-32 (bekçi notu, #764): bbch ve prescription_no sunucuda var (migration 0025) ama supabase/tests/phone-columns.json job_spray listesinde yok; telefon sözleşme dosyası bu iki sütun için eski. Sözleşmeyi güncelleyen ayrı bir madde açılsın mı? (supabase/** dosyası olduğu için Bora'nın yazılı birleştirme izni gerekir.)"
+    "ev-32 (bekçi notu, #764): bbch ve prescription_no sunucuda var (migration 0025) ama supabase/tests/phone-columns.json job_spray listesinde yok; telefon sözleşme dosyası bu iki sütun için eski. Sözleşmeyi güncelleyen ayrı bir madde açılsın mı? (supabase/** dosyası olduğu için Bora'nın yazılı birleştirme izni gerekir.)",
+    "q-2 engelli (2026-11-30, main d980e15 kırmızı: harvest.spec.ts:26 setup(true), imza kaydından hemen sonra «Επιστροφή» yutuluyor; kök neden kanıtlanamadı). Takım önerisi, yalnızca test, tek küçük PR: (1) signoff-save'den sonra Back'e basmadan önce imza satırının görünmesini beklemek (kullanıcı da imzayı görünce basar; ama gerçek bir 'dokunuş yutuluyor' hatasını saklayabilir); (2) Back'ten sonra stock-open 5 sn içinde görünmezse sayfa durumunu (imza satırı, odak, history.length) basan tanı satırı. Bunun için yeni bir bakım maddesi (onaylı) açılsın mı? Main bu test yüzünden kırmızı kaldıkça §4 adım 1 yeni iş almayı durdurur."
   ],
   "gunluk": {
     "tarih": "2026-11-30",
-    "kod_isi": 7
+    "kod_isi": 8
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261130-0143 (zincir) — ev-32",
-    "sonuc": "Main 084ff97 (kod 98b8809 yeşil); simdi boş; #758 (dv-2) Bora'yı bekliyor; dv-*/dt-* buna bağlı; q-2 yeni kanıt yok. ev-32 alındı (deneme 1): #764 bekçi RED (acaabf9: bekleme satırında bbch/prescription_no düşüyordu), takım düzeltti, ONAY (d8f4dc1), tüm kontroller yeşil, birleşti (2fa5e95). Kod işi 7/12. Zincir: evet."
+    "is": "yönetici koşusu 20261130-0213 (zincir) — main kırmızı, q-2",
+    "sonuc": "Main d980e15 (kayıt PR'ı #765, yalnız belge) kırmızı: check + e2e 1/3 (harvest.spec.ts:26, iki deneme) ve Workers Builds (aynı saniyede, kayıt yok). §4 adım 1 bakım, taşıyıcı q-2 (deneme 2): takım kök nedeni kanıtlayamadı, kod değişmedi, PR yok → q-2 engelli, soru bekleyen_kararlar'da. Kod işi 8/12. Zincir: hayır (main kırmızı, düzeltme için onaylı madde yok)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
