@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-30",
   "son_denetim": {
-    "pr": "764",
-    "sha": "d8f4dc167e44ed8beaa6a6f4819b567937aadcf5",
-    "takim": "aloni-gelistirme (ev-32)",
-    "karar": "ONAY (denetim 2; denetim 1 acaabf9 RED: buildWaitEntry bbch ve prescription_no alanlarını düşürüyordu, Reg. 2023/564; düzeltme sonrası yeni test geri alınınca kırmızı, kapsam büyümedi, 1033 test yeşil, supabase dokunulmadı)"
+    "pr": "767",
+    "sha": "53acdb470cdc5bf2c1bfa74df802e40c7f5990b8",
+    "takim": "aloni-gelistirme (ev-33)",
+    "karar": "ONAY (işçi telefonunda sıfırlama sonrası yalnızca sunucudan gelmiş, gösterilmeyen job-scoped satırlar yerelden gider; telefonun kendi yazdığı/bekleyen/reddedilen korunur; yeni 11 testin 5'i taban 4830ec9'da kırmızı, 1044 birim testi yeşil, tsc temiz)"
   },
   "denetim_sayaci": {
-    "onay": 64,
+    "onay": 65,
     "red": 7
   }
 }

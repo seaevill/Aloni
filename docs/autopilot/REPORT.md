@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 05:31 Atina — yönetici koşusu 20261130-0319
+1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi; değişiklik işçi telefonunun sunucuyla eşitlenmesinde. Bir iş işçiden alınıp başka birine verildiğinde, işçinin telefonu bir sonraki tam yenilemede o işi ve ona bağlı satırları (ürün, ilaçlama satırı, etiket kullanımı) kendi kopyasından temizliyor. Telefonda henüz gönderilmemiş, sunucunun kabul etmediği ya da işçinin kendi yazdığı kayıtlar asla silinmiyor. Sunucudaki kayıtlara hiç dokunulmuyor; ilaçlama kayıtları orada eskisi gibi en az 3 yıl duruyor. Sahibin telefonunda hiçbir şey silinmiyor.
+2. **Senin için faydası:** Başka işçiye verdiğin bir iş eski işçinin telefonunda «hayalet» olarak kalmıyor; işçi yalnızca kendi işlerini görüyor.
+3. **Ne denendi, ne başarısız oldu:** Önceki koşudaki kırmızı ana dal bu sefer yeşildi (aynı iPhone testi tekrar düşmedi). Bekleyen iş yoktu; tasarım işleri hâlâ #758'i beklediği için ilk bağımsız onaylı iş ev-33 alındı. 11 yeni test yazıldı; bekçi eski kodda 5'inin kırmızı olduğunu kendisi gördü (kalan 6'sı «korunan kayıt kalıyor» kanıtı). Yenileme yarıda kopsa bile sonraki yenileme işi bitiriyor; bu da test edildi. Bekçi ONAY verdi. Tüm otomatik kontroller (iPhone tarayıcısı WebKit dahil) yeşil; iş birleşti.
+4. **Önerim:** Sıradaki bağımsız iş ev-34 (karar motoru, stokta bilinmeyen bilgi sessiz kalmasın).
+5. **Senden gereken karar:** (a) [Önizleme] #758 (dv-2) birleşsin mi? Tüm tasarım işleri bunu bekliyor. (b) Bekçinin notu: iş panosundaki açık bir işi başka biri alınca eski işçinin telefonu bunu fark etmiyor; düzeltmesi sunucu klasörüne dokunur. Ayrı bir madde açılsın mı? (c) Önceki koşudan: iPhone testindeki aralıklı takılma için yalnızca testi değiştiren bakım maddesi açılsın mı?
+
+PR'lar: [#767](https://github.com/seaevill/Aloni/pull/767) (birleşti), [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 04:41 Atina — yönetici koşusu 20261130-0213
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yeni iş almadı.
 2. **Senin için faydası:** Yok. Yalnızca bir test sorunu incelendi ve kayda geçti.
