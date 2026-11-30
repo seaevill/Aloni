@@ -1562,7 +1562,8 @@
     "q-2 engelli (2026-11-30, main d980e15 kırmızı: harvest.spec.ts:26 setup(true), imza kaydından hemen sonra «Επιστροφή» yutuluyor; kök neden kanıtlanamadı). Takım önerisi, yalnızca test, tek küçük PR: (1) signoff-save'den sonra Back'e basmadan önce imza satırının görünmesini beklemek (kullanıcı da imzayı görünce basar; ama gerçek bir 'dokunuş yutuluyor' hatasını saklayabilir); (2) Back'ten sonra stock-open 5 sn içinde görünmezse sayfa durumunu (imza satırı, odak, history.length) basan tanı satırı. Bunun için yeni bir bakım maddesi (onaylı) açılsın mı? Main bu test yüzünden kırmızı kaldıkça §4 adım 1 yeni iş almayı durdurur.",
     "ev-33 (bekçi notu, #767): işçinin görünürlük parmak izi (sync_visibility) yalnızca kendisine atanmış işleri kapsıyor; iş panosundaki açık bir iş başkası tarafından alınınca sıfırlama tetiklenmiyor, o iş işçi telefonunda kalıyor. Düzeltme supabase/** dokunur; ayrı madde açılsın mı (Bora'nın yazılı birleştirme izni gerekir)?",
     "ev-16 takip: motorda uygun-parsel görünümü (sow_suitable_parcels), ROT aynı-grup kuralı (ziraat mühendisinin imzalı değerleri gerekir) ve PHI-GUARD lot vetosu; NEG-P0-3 ve R07 altın vakaları ancak bunlarla LANDED'a girer. Sıraya eklensin mi?",
-    "Haftalık denetim 2026-11-30 (REPORT.md «2026-11-30 07:21 Atina» tablosu): hangi kural adayları kurallar.md'ye eklensin? Öneri: A1–A5 ve B1–B7 «kurala ekle», B8 «sil», A6–A9 ve B9 «defterde kalsın». Bora açıkça onaylayana kadar kurallar.md ve defter.md değişmez (/denetim adım 4–6)."
+    "Haftalık denetim 2026-11-30 (REPORT.md «2026-11-30 07:21 Atina» tablosu): hangi kural adayları kurallar.md'ye eklensin? Öneri: A1–A5 ve B1–B7 «kurala ekle», B8 «sil», A6–A9 ve B9 «defterde kalsın». Bora açıkça onaylayana kadar kurallar.md ve defter.md değişmez (/denetim adım 4–6).",
+    "Tasarım incelemesi 2026-11-30: «Σήμερα» ekranında sağ alttaki «+» düğmesi, 375 px'te «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, today-register) sağ ucunu örtüyor (yerel Chromium ölçümü: düğme 303–359 × 623–679, satır 16–359 × 626–687). fab-overlap testi yalnızca ilaçlama/hasat/iş düğmelerini koruyor. dv-7 satırı Συνθήκες kartına taşıyacak; o zamana kadar küçük bir hata maddesi açılsın mı?"
   ],
   "gunluk": {
     "tarih": "2026-11-30",
@@ -1570,8 +1571,8 @@
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261130-0619 — yalnızca rapor",
-    "sonuc": "Main bed3af0 tüm kontroller yeşil. simdi boş; #758 (dv-2) gorsel_onay yok, dokunulmadı. Bugünkü kod işi sınırı dolu (12/12): kod işi yok, ajan koşmadı. Günlük tasarım incelemesi 09:00 Atina sonrası ilk koşuda. Zincir: hayır (sınır dolu)."
+    "is": "yönetici koşusu 20261130-0719 — günlük tasarım incelemesi",
+    "sonuc": "Main f4b0ffd tüm kontroller yeşil. simdi boş; #758 (dv-2) gorsel_onay yok, dokunulmadı. Bugünkü kod işi sınırı dolu (12/12): kod işi yok, ajan koşmadı. 09:00 Atina sonrası ilk koşu: tasarım tutanağı REPORT.md içinde; sıra değiştirilmedi. Zincir: hayır (sınır dolu)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
