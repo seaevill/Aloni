@@ -21,5 +21,12 @@
   "ui.notes.add": "＋ कल के लिए नोट",
   "ui.notes.placeholder": "कल क्या करना है?",
   "ui.notes.fromworker": "मज़दूर से",
-  "ui.notes.err": "नोट लिखें।"
+  "ui.notes.err": "नोट लिखें।",
+  "ui.bell.done": "काम पूरा हुआ",
+  "ui.bell.claimed": "{worker} ने काम ले लिया",
+  "ui.mark.sent": "भेजा गया",
+  "ui.mark.rejected": "स्वीकार नहीं हुआ",
+  "ui.mark.phoneonly": "सिर्फ़ फ़ोन में",
+  "ui.rec.title": "दोहराए जाने वाले काम",
+  "ui.rec.today": "आज के दोहराए जाने वाले काम"
 }

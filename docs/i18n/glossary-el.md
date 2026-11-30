@@ -82,3 +82,11 @@ Hindi replaces Albanian (Bora, 2026-11-19). Safety texts (re-entry lock, waiting
 | ψεκασμός | छिड़काव | |
 | στρέμμα | στρ. | stays the Greek unit on screen |
 
+| *hata-25, 2026-12-01, all «προς έλεγχο»:* | | |
+| Η εργασία ολοκληρώθηκε | काम पूरा हुआ | bell: job finished |
+| Ανέλαβε ο/η {worker} | {worker} ने काम ले लिया | bell; gender-neutral on purpose |
+| στάλθηκε | भेजा गया | state mark |
+| δεν έγινε δεκτό | स्वीकार नहीं हुआ | state mark |
+| μόνο στο τηλέφωνο | सिर्फ़ फ़ोन में | state mark |
+| Επαναλαμβανόμενες | दोहराए जाने वाले काम | heading |
+| Επαναλαμβανόμενες σήμερα | आज के दोहराए जाने वाले काम | worker screen heading |

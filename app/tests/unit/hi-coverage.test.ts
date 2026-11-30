@@ -2,6 +2,12 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import hi from '../../src/i18n/hi.json';
 import el from '../../src/i18n/el.json';
+import uiEl from '../../src/i18n/ui.el.json';
+import uiHi from '../../src/i18n/ui.hi.json';
+import uiTr from '../../src/i18n/ui.tr.json';
+import uiEn from '../../src/i18n/ui.en.json';
+import tr from '../../src/i18n/tr.json';
+import en from '../../src/i18n/en.json';
 
 // T12: everything a worker can reach has a Hindi text (no Greek fallback on the worker's own screens).
 // every file that draws something on the worker's own screens: the screen itself, the harvest form, the update bar, the sync chip and the “queued” line (states), the back bar and the demo banner
@@ -22,6 +28,17 @@ describe('Hindi coverage of the worker screens', () => {
   it('the unknown-value text and every dose unit exist in Hindi (formatDose and the unit table are built from templates)', () => {
     const need = ['value.unknown', ...Object.keys(el).filter((k) => k.startsWith('labeluse.unit.') && k !== 'labeluse.unit.title')];
     expect(need.filter((k) => !(k in hi))).toEqual([]);
+  });
+  // hata-25: the first test above only looks at keys of el.json, so every `ui.*` key (ui.el.json) slipped through and showed Greek to a Hindi worker («Επαναλαμβανόμενες σήμερα»)
+  it('every ui.* key the worker screens draw exists in ui.hi.json (no Greek fallback), and the repeating-jobs heading keys are there', () => {
+    const UI_FILES = [...FILES, 'src/ui/Bell.tsx', 'src/ui/TomorrowNotes.tsx', 'src/ui/StartChips.tsx'];
+    const used = new Set([...UI_FILES.flatMap((f) => [...keysIn(f), ...constKeys(f), ...[...readFileSync(f, 'utf8').matchAll(/'(ui\.[a-z0-9_.]+)'/g)].map((m) => m[1])]).filter((k) => k in uiEl), 'ui.rec.today', 'ui.rec.title']);
+    expect([...used].filter((k) => !(k in uiHi)).sort()).toEqual([]);
+  });
+  it('the keys of el, tr and en stay equal (hi is the worker subset: a key it lacks falls back to Greek on the OWNER screens only)', () => {
+    const keys = (d: Record<string, string>, u: Record<string, string>) => Object.keys({ ...d, ...u }).sort();
+    expect(keys(tr, uiTr)).toEqual(keys(el, uiEl));
+    expect(keys(en, uiEn)).toEqual(keys(el, uiEl));
   });
   it('src folder sanity: the worker files exist', () => {
     expect(readdirSync('src/ui')).toContain('WorkerApp.tsx');
