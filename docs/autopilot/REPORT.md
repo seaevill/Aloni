@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 04:05 Atina — yönetici koşusu 20261130-0143
+1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi; değişiklik telefonun kayıtları sunucuya gönderme biçiminde. Bir ilaçlama kaydını düzeltince ya da beklemeye alınca yeni satır artık yalnızca gereken alanları taşıyor ve «kim düzeltti» bilgisi düzeltenin kendisi oluyor (önceden ilk yazan işçinin adı kalıyordu). Telefon kayıtları artık telefonun saatine göre değil, telefonda saklanan bir sıra numarasına göre gönderiyor; saat yanlış ayarlı olsa da sıra bozulmuyor. Kayıtlar ve «iş bitti» gibi işlemler aynı sırayla gidiyor (önceden işlemler hep önce gidiyordu).
+2. **Senin için faydası:** İlaçlama kayıt defterinde düzeltmeyi kimin yaptığı doğru görünür. Telefon saati kaysa bile önce yazılan kayıt önce gider; bir işin «bitti» bilgisi kaydından önce sunucuya ulaşmaz.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşildi. Bekleyen iş yoktu; dv-2 önizlemesi (#758) hâlâ senin bakmanı bekliyor, tasarım işleri ona bağlı. q-2 atlandı (ana dalda yeni düşme yok). İlk bağımsız onaylı iş ev-32 alındı. 10 yeni testten 9'u eski kodda kırmızı, şimdi yeşil. Bekçi ilk sürümü **reddetti**: beklemeye alınan bir ilaçlamada bitki gelişme evresi (BBCH) ve reçete numarası kayboluyordu, bu da resmî kayıt dosyasında boş alan demekti. Takım düzeltti ve bunu yakalayan bir test ekledi; bekçi testin eski sürümde kırmızı olduğunu kendisi gördü ve ONAY verdi. Tüm otomatik kontroller (iPhone tarayıcısı WebKit dahil) yeşil, iş birleşti. Sunucu tarafına dokunulmadı.
+4. **Önerim:** Sıradaki bağımsız iş ev-33 (işçi telefonunda sıfırlamadan sonra sunucunun artık göstermediği kayıtlar). Bekçinin notu: sunucu ile telefon arasındaki sözleşme dosyasında bu iki alan (BBCH, reçete no) eksik; ayrı bir iş olarak açılabilir.
+5. **Senden gereken karar:** (a) [Önizleme] #758 (dv-2) birleşsin mi? Tüm tasarım işleri bunu bekliyor. (b) Sözleşme dosyasına BBCH ve reçete numarasını ekleyen ayrı bir iş açılsın mı? Bu dosya sunucu klasöründe olduğu için birleştirmek senin yazılı iznini ister.
+
+PR'lar: [#764](https://github.com/seaevill/Aloni/pull/764) (birleşti), [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 03:35 Atina — yönetici koşusu 20261130-0113
 1. **Uygulamada ne değişti:** Sunucunun kabul etmediği bir ilaçlama kaydı artık kayıt defteri dosyalarına (Μητρώο, makine ve doldurma dışa aktarımları) girmiyor. Bekleme süreleri (hasat ve tarlaya giriş yasağı) eskisi gibi o ilaçlamayı da sayıyor, çünkü ilaç tarlaya sıkıldı. Kabul edilmeyen bir düzeltme eski kaydın yerini almıyor. Bekleme hesabında ikisi birden sayılıyor ve uzun olan kazanıyor. «Αρχείο ψεκασμών» listesinde böyle bir kayıtta «δεν έγινε δεκτό» işareti görünüyor.
 2. **Senin için faydası:** Resmî kayıt dosyasında yalnızca sunucunun kabul ettiği ilaçlamalar bulunuyor. Bekleme süresi hiçbir durumda kısalmıyor.
