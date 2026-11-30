@@ -35,7 +35,7 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
   };
   return (
     <section class="card fert" data-testid="fert-plan">
-      <h4>{t('ui.fert.title')}</h4>
+      <h3>{t('ui.fert.title')}</h3>
       {plan.photoId && <div class="photos" data-testid="fert-photo"><MediaThumb id={plan.photoId} /></div>}
       {!demo && <>
         <input ref={input} type="file" accept="image/*" hidden aria-hidden="true" tabIndex={-1} onChange={(e) => void pick(e)} />
