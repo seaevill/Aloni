@@ -692,7 +692,7 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 2a): ekip boş «Φύλλο για τον γεωπόνο» kâğıdını hazırlar, hiçbir değer yazmadan; Bora onu Aralık'taki mühendis görüşmesine götürür (bekleyen_kararlar «Bora yapacak»). Başlık BORA.md madde 2'de tırnakla önerildi ve ★ ile onaylandı; sözlükte yoksa bu onay terim onayı sayılır (madde 22 ile aynı yol), ekip PR'ında docs/i18n/glossary-el.md'ye kaynağıyla eklenir. Aralık görüşmesi için öne alındı (tp-6'dan sonra)."
+      "not": "★ (madde 2a): ekip boş sayfayı hazırlar, hiçbir değer yazmadan; Bora onu Aralık'taki mühendis görüşmesine götürür (bekleyen_kararlar «Bora yapacak»). Başlık onaylı DEĞİL: Bora'ya gösterilen Türkçe özet «boş bir sayfa» diyordu, Yunanca başlığı görmedi. Bora cevap verene kadar geçici etiket kullanılır (mevcut bir anahtar; yeni Yunanca terim uydurulmaz, kural 5); soru bekleyen_kararlar'da. Aralık görüşmesi için öne alındı (tp-6'dan sonra)."
     },
     {
       "id": "dv-3",
@@ -2220,7 +2220,7 @@
     "Haftalık denetim 2026-11-30 (REPORT.md «2026-11-30 07:21 Atina» tablosu): hangi kural adayları kurallar.md'ye eklensin? Öneri: A1–A5 ve B1–B7 «kurala ekle», B8 «sil», A6–A9 ve B9 «defterde kalsın». Bora açıkça onaylayana kadar kurallar.md ve defter.md değişmez (/denetim adım 4–6).",
     "Tasarım incelemesi 2026-11-30: «Σήμερα» ekranında sağ alttaki «+» düğmesi, 375 px'te «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, today-register) sağ ucunu örtüyor (yerel Chromium ölçümü: düğme 303–359 × 623–679, satır 16–359 × 626–687). fab-overlap testi yalnızca ilaçlama/hasat/iş düğmelerini koruyor. dv-7 satırı Συνθήκες kartına taşıyacak; o zamana kadar küçük bir hata maddesi açılsın mı?",
     "Bora yapacak (BORA.md madde 1 ve 3, ★ 30 Kasım 2026): gerçek 2026 ilaçlamalarını 20 Aralık'a kadar uygulamaya gir («Αρχείο ψεκασμών» sayacı 0 olsun); her hafta yedek dosyası + CSV/PDF'yi bilgisayara ya da e-postana al. (7 günlük yedek satırı: tp-2; madde 5 dondurma: YONETICI.md «Freeze».)",
-    "Bora yapacak (BORA.md madde 2, ★ 30 Kasım 2026): Aralık'ta ziraat mühendisiyle bir görüşme: makine dosyasını (CSV) ve Yunanca PDF'yi okur, 16 kuralı ve eksik etiketleri imzalar; ekibin hazırlayacağı boş «Φύλλο για τον γεωπόνο» (tp-13, değersiz) götürülür.",
+    "Bora yapacak (BORA.md madde 2, ★ 30 Kasım 2026): Aralık'ta ziraat mühendisiyle bir görüşme: makine dosyasını (CSV) ve Yunanca PDF'yi okur, 16 kuralı ve eksik etiketleri imzalar; ekibin hazırlayacağı boş sayfa (tp-13, değersiz) götürülür.",
     "Bora yapacak (BORA.md madde 4, ★ 30 Kasım 2026): mühendise sor: σέλινο, μυρώνι, βλήτα için EPPO kodu; tünel/sera ilaçlaması (kullanım türü sütunu, SQL); Yunanistan'ın kendi kayıt biçimi; ΟΣΔΕ kimliği olmayan tarla için kabul edilen yer kimliği.",
     "dv-35 (toplantı 2026-11-30): güneş modu çerçeve modu olsun ve Σήμερα üst çubuğunda tek dokunuşla açılsın mı; koyu dolgu yalnız «όχι κοπή/όχι είσοδος» için mi, yeşil düğmeler kalsın mı? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 6 → dv-35 sirada (önizleme).",
     "dv-36 (toplantı 2026-11-30): Φυτά, Χωράφια içine katılsın (ανά χωράφι | ανά καλλιέργεια) ve yeni «Αρχείο» sekmesi gelsin mi? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 7 → dv-36 sirada (önizleme).",
@@ -2228,6 +2228,7 @@
     "tp-11 (SQL): saatlik rüzgâr/hamle için telefonun okuma yolu yazılsın mı? (Sunucuda veri var.) — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 21 → tp-11 sirada; ekip yazar, Bora birleştirir ve yükler.",
     "tp-12 (SQL): gerçek çiftlikte «Δεν έγινε» için skip_spray_job yazılsın mı? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 15 → tp-12 sirada; ekip yazar, Bora birleştirir ve yükler.",
     "tp-13: «Φύλλο για τον γεωπόνο» (boş kutulu, değersiz) hazırlansın mı; başlık ve süreç? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 2 → tp-13 sirada.",
+    "tp-13 başlığı: «Φύλλο για τον γεωπόνο» uygun mu? (sözlükte yok; kural 5)",
     "tp-14: işçi hasatında varış yeri isteğe bağlı mı, «Δεν ξέρω» mı, zorunlu mu? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 13a (isteğe bağlı, boş = bilinmiyor) → tp-14 sirada.",
     "tp-15: işçi kartında, Bora'nın kaydettiği depo hesabı görünsün mü? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 14a → tp-15 sirada.",
     "Bora yapacak (BORA.md madde 10, ★ 30 Kasım 2026): 6 sabit mesajı okuyacak Hintçe konuşan birini bul; kayıtlar gelince tp-16 başlar. Açık soru (★ yok): Arnavutça da olsun mu?",
