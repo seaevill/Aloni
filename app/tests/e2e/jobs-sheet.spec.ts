@@ -9,7 +9,7 @@ test('the counts line opens the jobs sheet; a job planned for a worker shows pro
   await iphone(page);
   await setup(page, true);
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('tasks-counts').click();
+  await page.getByTestId('jobs-none').click();                                                // dt-8 (32): with nothing to count the empty-state sentence is the way in; the sheet is the same
   const sheet = page.getByTestId('sheet-jobs');
   await expect(sheet.getByTestId('sheet-why')).toContainText('Δεν υπάρχουν εργασίες');       // nothing planned yet: the reason, not a blank
   await page.getByTestId('sheet-close').click();

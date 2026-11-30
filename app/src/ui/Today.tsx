@@ -325,7 +325,10 @@ export function Today() {
       {loaded && has && <CutTodaySection ct={ct} rings={rings} />}
       {loaded && has && <h2>{t('tasks.title')}</h2>}
       {loaded && has && tasksLine(hub.counts) !== '' && <button type="button" class="muted tasks-counts" data-testid="tasks-counts" onClick={() => openSheet('jobs', 'all')}>{tasksLine(hub.counts)}</button>}
-      {loaded && has && openJobs.length === 0 && <p class="muted" data-testid="jobs-none">{t('today.jobs.none')}</p>}
+      {/* dt-8 (32): all four counts are 0 → no line of zeros; the one empty-state sentence is itself the way into the «Εργασίες» sheet (recurring jobs live there) */}
+      {loaded && has && openJobs.length === 0 && (tasksLine(hub.counts) === ''
+        ? <button type="button" class="muted tasks-counts" data-testid="jobs-none" onClick={() => openSheet('jobs', 'all')}>{t('today.jobs.none')}</button>
+        : <p class="muted" data-testid="jobs-none">{t('today.jobs.none')}</p>)}
       {JOB_GROUPS.map(([key, label]) => jobGroups[key].length > 0 && (
         <section key={key} data-testid={`jobs-${key}`}>
           <h3 class={key === 'overdue' ? 'late' : undefined}>{t(label)} <span class="count" data-testid={`jobs-count-${key}`}>{jobGroups[key].length}</span></h3>
