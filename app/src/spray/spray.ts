@@ -129,23 +129,27 @@ function chainHeads(rows: readonly Row[]): { kept: Row[]; forks: Row[] } {
   return { kept: live.filter((r) => !forks.includes(r)), forks };
 }
 
-/** The record in force for each job: the newest row, an amending row replacing the one it amends. A refused correction is ignored (the original stays), and a forked correction yields one head (see chainHeads). */
+/**
+ * The records the waiting periods (PHI/REI, harvest gate) and the screens work from: an amending row replaces the one it amends, EXCEPT that a correction the server refused replaces nothing
+ * (the original stays) and stays itself (a refused correction may carry a LONGER wait; every row counts, the longer wait wins). Nothing here ever drops a sprayed record, so no wait can get shorter.
+ */
 export function effectiveSprays(rows: readonly Row[]): Row[] {
-  const { kept } = chainHeads(rows);
-  const amended = new Set(kept.map((r) => r.amends_id).filter((x): x is string => typeof x === 'string'));
-  return kept.filter((r) => !amended.has(r.id));
+  const refused = refusedIds.value;
+  const amended = new Set(rows.filter((r) => !refused.has(String(r.id))).map((r) => r.amends_id).filter((x): x is string => typeof x === 'string'));
+  return rows.filter((r) => !amended.has(r.id));
 }
 
-/** The corrections that lost a fork: the server allows one correction per record, so these are the ones to show as «not accepted». */
+/** The corrections that lost a fork: the server allows one correction per record, so these are the ones the server will not hold. */
 export function sprayForks(rows: readonly Row[]): Row[] { return chainHeads(rows).forks; }
 
 /**
- * For exports and the register: the records in force MINUS any the server refused. Waiting-period gates keep using effectiveSprays on purpose: a refused spraying still happened in the field,
- * so its waiting period keeps counting (dropping it would shorten a PHI/REI).
+ * For exports and the register ONLY (never for a waiting period): one head per record, nothing the server refused. Records are not deleted; the register lists what the server holds.
  */
 export function acceptedSprays(rows: readonly Row[]): Row[] {
+  const { kept } = chainHeads(rows);
   const refused = refusedIds.value;
-  return effectiveSprays(rows).filter((r) => !refused.has(String(r.id)));
+  const amended = new Set(kept.map((r) => r.amends_id).filter((x): x is string => typeof x === 'string'));
+  return kept.filter((r) => !amended.has(r.id) && !refused.has(String(r.id)));
 }
 
 /** A waiting period typed by Bora from the label, for a spray whose PHI is unknown: a NEW row, the original stays. Only offered while the PHI is unknown, so it can never shorten a known one. */

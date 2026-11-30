@@ -14,10 +14,11 @@ const fmt: Fmt = { when: (s) => s, num: (s) => s, name: () => '', flag: (f) => f
 afterEach(() => { refusedIds.value = new Set(); });
 
 describe('refused spray rows', () => {
-  it('a refused CORRECTION never replaces the record it amends: the original stays in force', () => {
+  it('a refused CORRECTION never replaces the record it amends: for the waiting periods BOTH count (the longer wait wins); exports list only the original', () => {
     refusedIds.value = new Set(['a']);
     const rows = [spray('o'), spray('a', { amends_id: 'o', created_at: '2026-11-21T08:00:00Z' })];
-    expect(effectiveSprays(rows).map((r) => r.id)).toEqual(['o']);
+    expect(effectiveSprays(rows).map((r) => r.id)).toEqual(['o', 'a']);
+    expect(acceptedSprays(rows).map((r) => r.id)).toEqual(['o']);
   });
   it('a refused ORIGINAL keeps counting for the waiting periods (the product WAS sprayed), but is left out of the accepted list used for exports', () => {
     refusedIds.value = new Set(['o']);
@@ -37,17 +38,18 @@ describe('forked corrections', () => {
   const a = spray('a', { amends_id: 'o', created_at: '2026-11-21T08:00:00Z' });
   const b = spray('b', { amends_id: 'o', created_at: '2026-11-21T09:00:00Z' });
   it('probe D3: two corrections of one record give ONE head (the later one), and the other is flagged as a fork', () => {
-    expect(effectiveSprays([o, a, b]).map((r) => r.id)).toEqual(['b']);
+    expect(acceptedSprays([o, a, b]).map((r) => r.id)).toEqual(['b']);
+    expect(effectiveSprays([o, a, b]).map((r) => r.id)).toEqual(['a', 'b']);   // the waiting periods keep BOTH
     expect(sprayForks([o, a, b]).map((r) => r.id)).toEqual(['a']);
   });
   it('the answer does not depend on the order of the rows; equal times fall back to the id', () => {
     const c = spray('c', { amends_id: 'o', created_at: '2026-11-21T09:00:00Z' });
-    expect(effectiveSprays([c, b, o, a]).map((r) => r.id)).toEqual(['c']);
-    expect(effectiveSprays([a, o, b, c]).map((r) => r.id)).toEqual(['c']);
+    expect(acceptedSprays([c, b, o, a]).map((r) => r.id)).toEqual(['c']);
+    expect(acceptedSprays([a, o, b, c]).map((r) => r.id)).toEqual(['c']);
   });
   it('a refused correction loses to an accepted one even when it is later, and is not counted as a fork', () => {
     refusedIds.value = new Set(['b']);
-    expect(effectiveSprays([o, a, b]).map((r) => r.id)).toEqual(['a']);
+    expect(acceptedSprays([o, a, b]).map((r) => r.id)).toEqual(['a']);
     expect(sprayForks([o, a, b])).toEqual([]);
   });
   it('a normal single correction chain is unchanged', () => {

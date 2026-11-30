@@ -3,6 +3,7 @@ import { buildLabelUse, withSignOff, type LabelUseInput } from '../../src/labels
 import { buildHarvest as buildHarvest0, cutFromParcel as cutFromParcel0, doneBlocked, harvestGate as harvestGate0, reiLockJob as reiLockJob0, reiLockParcel as reiLockParcel0 } from '../../src/spray/harvest';
 import { buildCorrection, buildSpray, buildWaitEntry, effectiveSprays, type SprayContext, type SprayInput } from '../../src/spray/spray';
 import type { Row } from '../../src/db/schema';
+import { refusedIds } from '../../src/sync/refused';
 
 const F = 'farm';
 const now = '2026-11-20T10:00:00.000Z';
@@ -100,6 +101,20 @@ describe('a LATE entry (the end of the spraying is more than 7 days before the r
   it('only the Demo seed may write history without a reason (the flag is explicit)', () => {
     const r = buildSpray(input({ sprayedAt: '2026-10-20T08:00:00Z' }), ctx({ historic: true }), F, now, ids);
     expect(r.ok).toBe(true);
+  });
+  it('escape attempt (F7): a correction the server REFUSED can only lengthen a wait, never shorten it: the harvest gate counts the original AND the refused correction, the longer wait wins', () => {
+    const orig = { ...build(input({ sprayedAt: '2026-11-18T08:00:00Z', lateReason: 'x' }), ctx({ historic: true })).spray, job_id: 'job1', id: 'o1', created_at: '2026-11-18T09:00:00Z' };
+    const fix: Row = { ...orig, id: 'c1', amends_id: 'o1', sprayed_at: '2026-11-20T08:00:00Z', created_at: '2026-11-20T09:00:00Z' };
+    const lk: Row[] = [{ id: 'jp1', farm_id: F, job_id: 'job1', planting_id: 'pl1' }];
+    const until = (rows: Row[]) => { const g = harvestGate('pl1', '2026-11-19T00:00:00Z', lk, rows); return g.ok ? undefined : g.until; };
+    try {
+      refusedIds.value = new Set();
+      expect(until([orig, fix])).toBe('2026-11-27T08:00:00Z');   // accepted correction replaces the original
+      refusedIds.value = new Set(['c1']);
+      expect(until([orig, fix])).toBe('2026-11-27T08:00:00Z');   // refused: still counted (the later, longer end)
+      const shorter: Row = { ...fix, sprayed_at: '2026-11-18T07:00:00Z' };
+      expect(until([orig, shorter])).toBe('2026-11-25T08:00:00Z');   // refused and shorter: the original still holds the gate
+    } finally { refusedIds.value = new Set(); }
   });
   it('the harvest gate and «Κοπή από» carry the mark of a late entry', () => {
     const late = build(input({ sprayedAt: '2026-11-18T08:00:00Z', lateReason: 'x' }), ctx({ historic: true })).spray; // not late here (2 days): use a stored late row
