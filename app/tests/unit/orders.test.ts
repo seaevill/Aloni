@@ -51,6 +51,10 @@ describe('like-with-like week comparison (hata-20)', () => {
   it('an import without per-day data falls back to the week total (cannot be cut)', () => {
     expect(weekUpTo({ ...orders.orders, days: undefined }, '2026-11-16', 0)).toEqual({ p1: 130 });
   });
+  it('a missing or negative day index is unknown: Monday only, never a guessed day', () => {
+    expect(weekUpTo(orders.orders, '2026-11-16', Number.NaN)).toEqual({ p1: 10 });
+    expect(weekUpTo(orders.orders, '2026-11-16', -3)).toEqual({ p1: 10 });
+  });
   it('escape attempt: an out-of-range offset never reaches into the next week', () => {
     expect(weekUpTo(orders.orders, '2026-11-16', 9)).toEqual({ p1: 130 });
   });

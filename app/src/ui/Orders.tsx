@@ -50,7 +50,7 @@ export function Orders({ onBack }: { onBack: () => void }) {
   const thisWeek = mondayOf(today);
   const lastWeek = thisWeek === undefined ? undefined : mondayOf(new Date(Date.parse(`${thisWeek}T00:00:00Z`) - DAY).toISOString().slice(0, 10));
   const now = cratesByCrop(thisWeek === undefined ? undefined : orders?.weeks[thisWeek], map);
-  const sameDay = Math.round((Date.parse(`${today}T00:00:00Z`) - Date.parse(`${thisWeek ?? today}T00:00:00Z`)) / DAY);      // today's place in the week: last week is counted only up to it (like with like)
+  const sameDay = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;      // today's place in the week, 0 = Monday (calendar part, no rounding): last week is counted only up to it (like with like)
   const before = cratesByCrop(lastWeek === undefined || !orders ? undefined : weekUpTo(orders, lastWeek, sameDay), map);
   const supply = supplyByCrop(new Date().toISOString(), crops.rows ?? [], plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], harvests.rows ?? [], labels.rows ?? []);
   const slugs = CATALOG.filter((c) => now.bySlug[c.slug] !== undefined || before.bySlug[c.slug] !== undefined);
