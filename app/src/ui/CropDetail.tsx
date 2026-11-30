@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { dateAfterDays } from '@aloni/rules-core';
 import { formatDate, formatDateTime, t, type I18nKey } from '../i18n';
-import { formatArea, formatQty } from '../i18n/format';
+import { formatArea, formatQty, tempNumber } from '../i18n/format';
 import { athensToday, validDate } from '../plantings/planting';
 import { effectiveSprays } from '../spray/spray';
 import type { Row } from '../db/schema';
@@ -80,7 +80,7 @@ export function CropDetail({ crop, onBack }: { crop: Row; onBack: () => void }) 
                   if (!date.known) return null;
                   const day = dayOf(days, date.value);
                   const temperature = day?.tmin !== undefined && day.tmax !== undefined
-                    ? t('wx.temp', { min: formatQty(day.tmin), max: formatQty(day.tmax) }) : DASH;
+                    ? t('wx.temp', { min: tempNumber(day.tmin), max: tempNumber(day.tmax) }) : DASH;
                   const rain = day?.rain !== undefined ? t('wx.rain', { mm: formatQty(day.rain) }) : undefined;
                   if (temperature === DASH && rain === undefined) return null;   // dt-8 (31): a day without a forecast is not a row of dashes
                   const dateLabel = formatDate(date.value);

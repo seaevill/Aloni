@@ -1,4 +1,5 @@
 import { formatDate } from '../i18n';
+import { athensDayOfInstant } from '../spray/time';
 import { t, type I18nKey } from '../i18n';
 import { formatArea } from '../i18n/format';
 import { editsOf, type Edit } from '../records/edits';
@@ -20,7 +21,7 @@ function shown(field: string, v: unknown): string {
   return text(v);
 }
 
-const lineOf = (e: Edit): string => t('edit.was', { when: formatDate(e.at.slice(0, 10)), reason: e.reason, values: Object.entries(e.before).map(([f, v]) => `${FIELD_KEYS[f] ? t(FIELD_KEYS[f]) : f}: ${shown(f, v)}`).join('; ') });
+const lineOf = (e: Edit): string => t('edit.was', { when: formatDate(athensDayOfInstant(e.at)), reason: e.reason, values: Object.entries(e.before).map(([f, v]) => `${FIELD_KEYS[f] ? t(FIELD_KEYS[f]) : f}: ${shown(f, v)}`).join('; ') });
 
 /** The earlier states of a parcel or planting, oldest first: the date, the reason and what the changed fields were before. Nothing when it was never edited. */
 export function EditTrail({ row }: { row: Row }) {

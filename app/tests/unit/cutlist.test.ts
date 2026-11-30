@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutToday } from '../../src/summary/cutlist';
+import { cutToday, cutFreeWhy } from '../../src/summary/cutlist';
 import type { Row } from '../../src/db/schema';
 import { signedLabelFor } from '../helpers/labels';
 
@@ -53,5 +53,32 @@ describe('cutToday', () => {
     expect(r.lines.find((l) => l.id === 'z')?.state).toBe('from');
     expect(r.lines.find((l) => l.id === 'y')?.state).toBe('free');
     expect([r.freeParcels, r.heldParcels]).toEqual([0, 2]);
+  });
+});
+
+// hata-9: «Χωρίς αναμονή» is also what a never-sprayed planting reads, so the sentence «the signed label shows the waiting is over» may be printed only when EVERY free line was sprayed and passed by a signed label.
+describe('cutFreeWhy (hata-9)', () => {
+  const links: Row[] = [{ id: 'l1', farm_id: 'f', job_id: 'j1', planting_id: 'a' }];
+  const sprays: Row[] = [{ id: 's1', farm_id: 'f', job_id: 'j1', product_id: 'pq', sprayed_at: '2026-11-10T08:00:00Z', phi_days: '7', rei_hours: '24' }];
+  it('a never-sprayed planting is free but is not «sprayed»: no signed-label sentence', () => {
+    const r = cutToday(parcels, plantings, [], [], name, NOW, LABS);
+    expect(r.lines.every((l) => l.state === 'free' && !l.sprayed)).toBe(true);
+    expect(cutFreeWhy(r.lines)).toBe(false);
+  });
+  it('a sprayed planting whose waiting is over by a signed label gets the sentence', () => {
+    const r = cutToday(parcels, plantings, links, sprays, name, NOW, LABS);
+    const a = r.lines.find((l) => l.id === 'a');
+    expect([a?.state, a?.sprayed]).toEqual(['free', true]);
+    expect(cutFreeWhy(r.lines.filter((l) => l.id === 'a'))).toBe(true);
+  });
+  it('escape attempt: one sprayed and one never-sprayed free line together do not earn the sentence', () => {
+    const r = cutToday(parcels, plantings, links, sprays, name, NOW, LABS);
+    expect(r.lines.map((l) => [l.id, l.state, l.sprayed])).toEqual([['a', 'free', true], ['b', 'free', false]]);
+    expect(cutFreeWhy(r.lines)).toBe(false);
+  });
+  it('an unsigned label (a Bora-typed value) is unknown, never free, so it can never earn the sentence', () => {
+    const r = cutToday(parcels, plantings, links, sprays, name, NOW, []);
+    expect(r.lines.find((l) => l.id === 'a')?.state).toBe('unknown');
+    expect(cutFreeWhy(r.lines.filter((l) => l.state === 'free'))).toBe(false);
   });
 });

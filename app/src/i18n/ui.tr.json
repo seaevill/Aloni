@@ -79,7 +79,7 @@
   "ui.wait.source.manual": "sahibin yazdığı değer",
   "ui.wait.note": "Kayıtlı verilerden. Ürün etiketi esastır; uygulama bir bekleme süresini asla kısaltmaz.",
   "ui.wait.open.crop": "Ürün sayfası",
-  "ui.weather.deg": "{v}°",
+  "ui.weather.deg": "{v}\u00A0°C",
   "ui.weather.kmh": "km/sa",
   "ui.weather.mm": "mm",
   "ui.weather.gust": "Hamle",
@@ -383,7 +383,7 @@
   "ui.guide.v.cuts": "{low}–{high} kesim",
   "ui.water.title": "Bu hafta su",
   "ui.water.rain": "Yağmur (7 gün)",
-  "ui.water.need": "İhtiyaç (ET0 × Kc)",
+  "ui.water.need": "İhtiyaç (ET₀ × Kc)",
   "ui.water.gap": "Fark",
   "ui.water.mm": "{n} mm",
   "ui.water.rec.unknown": "Kayıtlı sulama: bilinmiyor – {why}",
@@ -666,5 +666,7 @@
   "ui.money.lastprice": "Önceki fiyat: kasa başı {v} ({day})",
   "ui.money.lastprice.use": "Kullan",
   "ui.removed": "Silindi.",
-  "ui.loading": "Yükleniyor…"
+  "ui.loading": "Yükleniyor…",
+  "ui.agsheet.title": "Ziraat mühendisi için sayfa",
+  "ui.agsheet.open": "Ziraat mühendisi için sayfa"
 }

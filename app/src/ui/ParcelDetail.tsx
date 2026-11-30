@@ -4,7 +4,7 @@ import { loadCuts, type CutRecord } from '../cuts/cuts';
 import type { Work } from '../fieldwork/fieldwork';
 import { ParcelCut, METHOD_KEYS } from './ParcelCut';
 import { formatDate, formatDateTime, t, type I18nKey } from '../i18n';
-import { formatArea, formatQty } from '../i18n/format';
+import { formatArea, formatQty, tempNumber } from '../i18n/format';
 import { athensToday, validDate } from '../plantings/planting';
 import { cutFromParcel } from '../spray/harvest';
 import { effectiveSprays } from '../spray/spray';
@@ -63,7 +63,7 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
   const days = parseDays(weather.find((w) => w.parcel_id === parcel.id)?.days);
   const wx = dayOf(days, athensToday(new Date()) ?? '');
   const weatherSource = provenance([days], Date.now());
-  const wxLine = wx && wx.tmin !== undefined && wx.tmax !== undefined ? [t('wx.temp', { min: formatQty(wx.tmin), max: formatQty(wx.tmax) }), wx.rain !== undefined ? t('wx.rain', { mm: formatQty(wx.rain) }) : '', wx.gust !== undefined ? t('wx.gust', { kmh: formatQty(wx.gust) }) : ''].filter((x) => x !== '').join(' · ') : t('today.weather.none');
+  const wxLine = wx && wx.tmin !== undefined && wx.tmax !== undefined ? [t('wx.temp', { min: tempNumber(wx.tmin), max: tempNumber(wx.tmax) }), wx.rain !== undefined ? t('wx.rain', { mm: formatQty(wx.rain) }) : '', wx.gust !== undefined ? t('wx.gust', { kmh: formatQty(wx.gust) }) : ''].filter((x) => x !== '').join(' · ') : t('today.weather.none');
   const cropOf = (planting: Row) => crops.rows?.find((crop) => crop.id === planting.crop_id);
   const plantingLine = (p: Row): string => { const d = text(p.sown_on); const sk = (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)]; return [formatArea(p.area_str as string | number), validDate(d) ? formatDate(d) : '', sk ? t(sk) : ''].filter((x) => x !== '').join(' · '); };
   const cutLine = cut.state === 'free' ? t('cut.free') : cut.state === 'unknown' ? t('cut.unknown') : t('cut.from', { d: formatDateTime(cut.at) });

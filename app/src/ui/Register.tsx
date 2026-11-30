@@ -5,6 +5,7 @@ import { putSetting } from '../repo';
 import { MACHINE_COLUMNS, machineLines, toMachineCsv, toMachineJson, warningLines } from '../export/machine';
 import { DEMO_FARM_ID } from '../config';
 import { downloadText } from '../backup/download';
+import { filterRegisterYear, registerYears } from '../export/year';
 import { COLUMNS, registerLines, toCsv, type Column, type Fmt } from '../export/register';
 import { formatDateTimeYear, formatLocalIso, t, type I18nKey } from '../i18n';
 import { formatQty } from '../i18n/format';
@@ -49,20 +50,24 @@ export function Register({ onBack }: { onBack: () => void }) {
   const ready = all.every((q) => q.rows !== null);
   const lines = registerLines({ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }, { ...SCREEN, missing: t('register.missing') });
   const [editParcel, setEditParcel] = useState<Row | undefined>(undefined);
+  const [year, setYear] = useState<string | undefined>(undefined);   // the export year (tp-6): «all» by default, as before
   const [controller, setController] = useState<Awaited<ReturnType<typeof loadController>>>();
   const holder = controller?.name ?? '';
   const [storedVat, setStoredVat] = useState(''); const [vat, setVat] = useState(''); const [vatSaved, setVatSaved] = useState(false);
   useEffect(() => { void loadController(db).then((c) => setController(c)); void db.settings.get('business').then((r) => { const saved = String((r?.value as { vat_id?: string } | undefined)?.vat_id ?? ''); setVat(saved); setStoredVat(saved); }); }, []);
   const data = { sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] };
-  const csvLines = registerLines(data, { ...FMT, missing: t('register.missing') });
+  const years = registerYears(data.sprays);
+  const exportData = filterRegisterYear(data, year);   // only the downloads follow the year; the screen, the print and the fill-in lists keep every record
+  const suffix = year === undefined ? '' : '-' + year;
+  const csvLines = registerLines(exportData, { ...FMT, missing: t('register.missing') });
   if (editParcel) return <ParcelForm existing={editParcel} onDone={() => setEditParcel(undefined)} />;
   const stamp = formatLocalIso(new Date().toISOString());
   const day = stamp.split(' ')[0];
   const holderLine = t('register.holder', { name: holder || t('register.holder.none'), vat: vat || t('register.holder.none') });
-  const machine = () => { const m = machineLines(data, { name: holder, vatId: vat }); downloadText(`aloni-${demo ? 'demo-' : ''}register-machine-${day}.csv`, toMachineCsv(MACHINE_COLUMNS, m.map((l) => MACHINE_COLUMNS.map((c) => l[c]))), 'text/csv;charset=utf-8'); };
-  const json = () => downloadText(`aloni-${demo ? 'demo-' : ''}register-machine-${day}.json`, toMachineJson(data, { name: holder, vatId: vat }, new Date().toISOString()), 'application/json;charset=utf-8');
-  const warnings = () => downloadText(`aloni-${demo ? 'demo-' : ''}register-warnings-${day}.csv`, toMachineCsv(['record_id', 'warning_code'], warningLines(data, { name: holder, vatId: vat }).map((w) => [w.record_id, w.warning_code])), 'text/csv;charset=utf-8');
-  const csv = () => downloadText(`aloni-${demo ? 'demo-' : ''}psekasmoi-prosxedio-${stamp.split(' ')[0]}.csv`, toCsv(`${t('register.draft')} — ${holderLine}`, COLUMNS.map((c) => t(COL_KEYS[c])), csvLines), 'text/csv;charset=utf-8');
+  const machine = () => { const m = machineLines(exportData, { name: holder, vatId: vat }); downloadText(`aloni-${demo ? 'demo-' : ''}register-machine${suffix}-${day}.csv`, toMachineCsv(MACHINE_COLUMNS, m.map((l) => MACHINE_COLUMNS.map((c) => l[c]))), 'text/csv;charset=utf-8'); };
+  const json = () => downloadText(`aloni-${demo ? 'demo-' : ''}register-machine${suffix}-${day}.json`, toMachineJson(exportData, { name: holder, vatId: vat }, new Date().toISOString()), 'application/json;charset=utf-8');
+  const warnings = () => downloadText(`aloni-${demo ? 'demo-' : ''}register-warnings${suffix}-${day}.csv`, toMachineCsv(['record_id', 'warning_code'], warningLines(exportData, { name: holder, vatId: vat }).map((w) => [w.record_id, w.warning_code])), 'text/csv;charset=utf-8');
+  const csv = () => downloadText(`aloni-${demo ? 'demo-' : ''}psekasmoi-prosxedio${suffix}-${stamp.split(' ')[0]}.csv`, toCsv(`${t('register.draft')} — ${holderLine}`, COLUMNS.map((c) => t(COL_KEYS[c])), csvLines), 'text/csv;charset=utf-8');
   return (
     <section class="register detail" data-testid="register">
       <header class="band">
@@ -81,6 +86,12 @@ export function Register({ onBack }: { onBack: () => void }) {
           <button class="btn secondary" onClick={() => { void putSetting(db, realFarmId.value, 'business', { vat_id: vat.trim() }).then(() => { setVatSaved(true); setStoredVat(vat.trim()); }); }}>{t('register.vat.save')}</button>
           {vatSaved && <span class="msg" role="status">{t('register.vat.saved')}</span>}
         </label>
+      )}
+      {years.length > 1 && (
+        <div class="seg noprint" role="group" aria-label={t('ui.money.year')} data-testid="register-years">
+          <button aria-pressed={year === undefined} data-testid="register-year-all" onClick={() => setYear(undefined)}>{t('stock.filter.all', { n: lines.length })}</button>
+          {years.map((y) => <button key={y} aria-pressed={year === y} data-testid={'register-year-' + y} onClick={() => setYear(y)}>{y}</button>)}
+        </div>
       )}
       <div class="noprint register-actions">
         <button class="btn" data-testid="register-csv" disabled={!ready} onClick={csv}>{t('register.csv')}</button>

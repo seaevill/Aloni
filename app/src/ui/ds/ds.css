@@ -16,7 +16,21 @@
 .ds-tag { display:inline-flex; align-items:center; min-height:var(--tag-h); padding:0 var(--sp-8); border:var(--bw-1) solid var(--line); border-radius:var(--r-pill); font-size:var(--fs-meta); font-weight:600; color:var(--unknown-fg); background:transparent; box-sizing:border-box; }
 
 /* Surfaces (D3) */
-.ds-card { background:var(--card); border-radius:var(--r-card); box-shadow:var(--shadow-card); padding:var(--sp-16); margin:0 0 var(--sp-12); }
+.ds-card { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-3); padding:var(--sp-16); margin:0 0 var(--sp-12); }
+/* Grouped list and row (dv-12): a card with no padding; rows at least 56 px (72 on the worker screens); the divider is inset to the start of the text and only sits BETWEEN rows. */
+.ds-list { --row-min:var(--tap); background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-3); padding:0; margin:0; overflow:hidden; }
+[data-testid="worker-app"] .ds-list { --row-min:var(--tap-big); }
+.ds-lrow { --row-inset:var(--s-4); --lead-w:var(--s-8); position:relative; display:flex; align-items:center; gap:var(--s-3); width:100%; min-height:var(--row-min); padding:var(--s-3) var(--s-4); border:0; border-radius:0; background:transparent; box-shadow:none; margin:0; color:var(--fg); font:inherit; text-align:start; box-sizing:border-box; }
+.ds-lrow[data-lead="yes"] { --row-inset:calc(var(--s-4) + var(--lead-w) + var(--s-3)); }
+.ds-lrow + .ds-lrow::before { content:""; position:absolute; top:0; inset-inline-start:var(--row-inset); inset-inline-end:0; border-top:var(--bw-1) solid var(--line); }
+button.ds-lrow:active { background:var(--c-surface-2); }
+.ds-lrow:focus-visible { outline-offset:calc(var(--bw-2) * -1); }
+.ds-lrow-lead { flex:none; display:inline-flex; align-items:center; justify-content:center; width:var(--lead-w); }
+.ds-lrow-text { flex:1; min-width:0; display:flex; flex-direction:column; }
+.ds-lrow-title { font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:600; overflow-wrap:anywhere; }
+.ds-lrow-meta { font-size:var(--t-meta); line-height:var(--t-meta-lh); color:var(--c-ink-2); overflow-wrap:anywhere; }
+.ds-lrow-trailing { flex:none; max-width:55%; display:inline-flex; align-items:center; font-variant-numeric:tabular-nums; text-align:end; }
+.ds-lrow-chevron { flex:none; display:inline-flex; color:var(--c-ink-2); }
 .ds-hero { background:var(--green); color:var(--white); border-radius:var(--r-card); padding:var(--sp-16); margin:0 0 var(--sp-12); }
 .ds-hero-pill { display:inline-block; background:var(--lime); color:var(--on-lime); font-size:var(--fs-meta); font-weight:700; padding:var(--sp-4) var(--sp-12); border-radius:var(--r-pill); margin:0 0 var(--sp-8); }
 .ds-hero-title { margin:0; font-size:var(--fs-h2); font-weight:700; line-height:1.2; color:var(--white); }

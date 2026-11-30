@@ -79,7 +79,7 @@
   "ui.wait.source.manual": "value entered by the owner",
   "ui.wait.note": "From the recorded data. The product label is the law; the app never shortens a waiting period.",
   "ui.wait.open.crop": "Crop page",
-  "ui.weather.deg": "{v}°",
+  "ui.weather.deg": "{v}\u00A0°C",
   "ui.weather.kmh": "km/h",
   "ui.weather.mm": "mm",
   "ui.weather.gust": "Gusts",
@@ -383,7 +383,7 @@
   "ui.guide.v.cuts": "{low}–{high} cuts",
   "ui.water.title": "Water this week",
   "ui.water.rain": "Rain (7 days)",
-  "ui.water.need": "Need (ET0 × Kc)",
+  "ui.water.need": "Need (ET₀ × Kc)",
   "ui.water.gap": "Difference",
   "ui.water.mm": "{n} mm",
   "ui.water.rec.unknown": "Recorded irrigation: unknown – {why}",
@@ -666,5 +666,7 @@
   "ui.money.lastprice": "Last price: {v} per crate ({day})",
   "ui.money.lastprice.use": "Use it",
   "ui.removed": "Deleted.",
-  "ui.loading": "Loading…"
+  "ui.loading": "Loading…",
+  "ui.agsheet.title": "Sheet for the agronomist",
+  "ui.agsheet.open": "Sheet for the agronomist"
 }

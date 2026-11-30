@@ -2,9 +2,9 @@ import { TargetBlock } from './TargetBlock';
 import { formatDate, t } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
 import { cropSummary, harvestTable, type HarvestLine } from '../summary/drill';
-import { cutToday } from '../summary/cutlist';
+import { cutToday, cutFreeWhy } from '../summary/cutlist';
 import { dayOf } from '../summary/today';
-import { instantOf } from '../spray/time';
+import { athensDayOfInstant, instantOf } from '../spray/time';
 import { BigNum } from './ds/DataViz';
 import { CropIcon } from './illustrations/crops/CropIcon';
 import { Icon } from './icons/Icon';
@@ -74,15 +74,15 @@ function CutSheet({ close }: SheetProps) {
   const free = ct.lines.filter((l) => l.state === 'free'); const wait = ct.lines.filter((l) => l.state === 'from'); const unknown = ct.lines.filter((l) => l.state === 'unknown');
   const group = (head: string, why: string, rows: typeof ct.lines, trailing: (l: (typeof ct.lines)[number]) => string) => rows.length > 0 && (
     <section data-testid="sheet-group">
-      <h3>{head}</h3><p class="ds-muted">{why}</p>
+      <h3>{head}</h3>{why !== '' && <p class="ds-muted">{why}</p>}
       {rows.map((l) => <ListRow key={l.id} heading={l.crop} meta={l.parcel} trailing={<strong>{trailing(l)}</strong>} onClick={() => openCropSheet(plantings.rows?.find((p) => p.id === l.id)?.crop_id)} />)}
     </section>
   );
   return (
     <DetailSheet heading={t('ui.sheet.cut')} icon={<Icon name="sickle" />} onClose={close} testid="sheet-cut">
       {ct.lines.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.cut.none')}</p>}
-      {group(t('ui.sheet.cut.free'), t('ui.sheet.cut.free.why'), free, () => '')}
-      {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait, (l) => formatDate(l.at.slice(0, 10)))}
+      {group(t('ui.sheet.cut.free'), cutFreeWhy(free) ? t('ui.sheet.cut.free.why') : '', free, () => '')}
+      {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait, (l) => formatDate(athensDayOfInstant(l.at)))}
       {group(t('ui.sheet.cut.unknown'), t('ui.sheet.cut.unknown.why'), unknown, () => t('ui.unknown'))}
     </DetailSheet>
   );

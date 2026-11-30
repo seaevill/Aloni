@@ -114,17 +114,24 @@ export function formatMonth(yearMonth: string): string {
   return new Intl.DateTimeFormat(LOCALES[lang.value], { month: 'long', year: 'numeric', timeZone: TZ }).format(new Date(`${yearMonth}-15T12:00:00Z`));
 }
 
-/** ISO date -> "Δευ 16 Νοε" in Europe/Athens */
-export function formatDate(iso: string): string {
+/** ISO date -> «Δευ 16 Νοε» in Europe/Athens: THE day style of the app (dt-3). Non-breaking spaces: the date never splits at a line end. */
+export function fmtDay(iso: string): string {
   return new Intl.DateTimeFormat(LOCALES[lang.value], { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ })
-    .format(new Date(`${iso}T12:00:00Z`));
+    .format(new Date(`${iso}T12:00:00Z`)).replace(/ /g, '\u00A0');
 }
+export const formatDate = fmtDay;
 
-/** A UTC second «2026-11-20T08:00:00Z» -> «20 Νοε, 10:00» in Europe/Athens; an unusable value prints nothing made up (the caller shows «unknown»). */
-export function formatDateTime(iso: string): string {
+const athensKey = (d: Date): string => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
+
+/** A UTC second «2026-11-20T08:00:00Z» -> «Παρ 20 Νοε, 10:00» in Europe/Athens; on TODAY (Athens) only «10:00». An unusable value prints «unknown», nothing made up. `now` is a parameter for tests. */
+export function fmtDayTime(iso: string, now: Date = new Date()): string {
   const d = new Date(iso);
-  return Number.isNaN(d.getTime()) ? t('value.unknown') : new Intl.DateTimeFormat(LOCALES[lang.value], { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: TZ }).format(d); // 24-hour clock (Greek 12-hour «π.μ. μ.μ.» was hard to read)
+  if (Number.isNaN(d.getTime())) return t('value.unknown');
+  const time = new Intl.DateTimeFormat(LOCALES[lang.value], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: TZ }).format(d);   // 24-hour clock (Greek 12-hour would print «π.μ.»)
+  const day = athensKey(d);
+  return day === athensKey(now) ? time : `${fmtDay(day)}, ${time}`;
 }
+export const formatDateTime = fmtDayTime;
 
 /** «20 Νοε 2026, 10:00» in Europe/Athens: the year stays on a record that is kept for years (the printed register). */
 export function formatDateTimeYear(iso: string): string {

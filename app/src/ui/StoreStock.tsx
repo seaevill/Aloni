@@ -1,10 +1,9 @@
 import { useEffect, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm } from '../db';
 import { t } from '../i18n';
-import { formatQty } from '../i18n/format';
+import { formatCrates, formatQty } from '../i18n/format';
 import { loadOrders } from '../orders/store';
 import { supplyByCrop } from '../orders/available';
-import { fractionText } from '../orders/dispatch';
 import { cutTodayBySlug, nextDay, tomorrowBoard } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { storeStock, type StoreLine } from '../stock/store-stock';
@@ -44,7 +43,7 @@ export function StoreStock() {
       if (!o.orders?.days) { setTomorrow(t('ui.store.tomorrow.unknown')); return; }
       const supply = supplyByCrop(new Date().toISOString(), crops, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], harvests.rows ?? [], labels.rows ?? []);
       const board = tomorrowBoard(o.orders, o.map, supply, cutTodayBySlug(today, harvests.rows ?? [], plantings.rows ?? [], crops), nextDay(today));
-      setTomorrow(t('ui.store.tomorrow', { n: fractionText(board.rows.reduce((a, r) => a + r.ordered, 0)) }));
+      setTomorrow(t('ui.store.tomorrow', { n: formatCrates(board.rows.reduce((a, r) => a + r.ordered, 0)) }));
     }).catch(() => { if (live) setTomorrow(t('ui.store.tomorrow.unknown')); });
     return () => { live = false; };
   }, [farm, dataVersion.value, crops.length, harvests.rows?.length]);
