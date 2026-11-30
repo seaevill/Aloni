@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { loadOrders, saveOrders } from '../orders/store';
-import { addCustomerOrder, clientIdOf, weekCratesByClient } from '../orders/customers';
+import { addCustomerOrder, clientIdOf, customerWeek, weekCratesByClient } from '../orders/customers';
 import { fractionText } from '../orders/dispatch';
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
@@ -27,7 +27,7 @@ export async function loadCustomers(farm: string, server: boolean): Promise<Cust
   return ((await db.settings.get(key(farm)))?.value as Customer[] | undefined) ?? [];
 }
 
-export function Customers({ onBack }: { onBack: () => void }) {
+export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?: () => void }) {
   const farm = activeFarm.value;
   const [list, setList] = useState<Customer[] | undefined>(undefined);
   const [orders, setOrders] = useState<KlouvesOrders>(EMPTY);
@@ -40,7 +40,10 @@ export function Customers({ onBack }: { onBack: () => void }) {
   useEffect(() => { void reload(); }, [farm]);
   const week = weekCratesByClient(orders, athensToday(new Date()) ?? '');
   const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? t('ui.cust.week.none') : t('ui.cust.week', { n: fractionText(n) }); };
-  const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:'));
+  const ownIds = (list ?? []).map((c) => c.id);
+  const ownWeek = (id: string): string => { const w = customerWeek(orders, week, id, ownIds); return w.kind === 'crates' ? t('ui.cust.week', { n: fractionText(w.n) }) : w.kind === 'none' ? t('ui.cust.week.none') : t('value.unknown'); };   // unmatched = «άγνωστο», never «—»
+  const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
+  const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
   if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server) await saveOrders(db, farm, o, m); dataVersion.value++; await reload(); }} />;
   if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={async (c) => { if (server) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id); if (r.ok) await put(db, 'customers', r.row, 'insert'); dataVersion.value++; } else await putLocal(db, key(farm), [...(list ?? []), c]); await reload(); setAdding(false); }} />;
@@ -49,7 +52,8 @@ export function Customers({ onBack }: { onBack: () => void }) {
       <BackBar onBack={onBack} testId="customers-back" />
       <h1 tabIndex={-1}>{t('ui.cust.title')}</h1>
       {list !== undefined && list.length === 0 && imported.length === 0 && <p class="muted" data-testid="customers-none">{t('ui.cust.none')}</p>}
-      {(list ?? []).map((c) => <ListRow key={c.id} testid="customer" heading={c.name} meta={[c.phone === '' ? t('ui.cust.phone.none') : c.phone, weekLine(clientIdOf(c.id))].join(' · ')} onClick={() => setOpen(c.id)} />)}
+      {(list ?? []).map((c) => <ListRow key={c.id} testid="customer" heading={c.name} meta={[c.phone === '' ? t('ui.cust.phone.none') : c.phone, ownWeek(c.id)].join(' · ')} onClick={() => setOpen(c.id)} />)}
+      {unmatched > 0 && onOrders && <button class="btn secondary" data-testid="customers-match" onClick={onOrders}>{t('orders.map.toggle', { n: unmatched })}</button>}
       {imported.map((c) => <ListRow key={c.id} testid="customer-imported" heading={c.name} meta={[t('ui.cust.imported'), weekLine(c.id)].join(' · ')} />)}
       <button class="btn" data-testid="customer-add" onClick={() => setAdding(true)}>{t('ui.cust.add')}</button>
       {!server && <p class="muted">{t('ui.cust.local')}</p>}
