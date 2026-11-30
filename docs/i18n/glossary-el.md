@@ -35,6 +35,7 @@ Source: `docs/team-reviews/2026-11-17/greek-editor.md` (inputs, adopted by Bora'
 | demo data | επίδειξη | Επίδειξη |
 | topography class: plain / slope / coast | **Πεδινό** (proposed) / Πλαγιά / **Παραλιακό** (Bora) | – |
 | available crates | διαθέσιμες κλούβες | Διαθέσιμα |
+| agronomist sheet (tp-13; Bora approved 2026-12-01) | Φύλλο για τον γεωπόνο | – |
 
 «Προϊόν» means only a spray or fertiliser, never a crop. The crops tab is «Καλλιέργειες».
 
@@ -80,4 +81,4 @@ Hindi replaces Albanian (Bora, 2026-11-19). Safety texts (re-entry lock, waiting
 | αναμονή (PHI) | प्रतीक्षा अवधि | before harvest |
 | ψεκασμός | छिड़काव | |
 | στρέμμα | στρ. | stays the Greek unit on screen |
-- **Φύλλο για τον γεωπόνο** — printed sheet for the agronomist (tp-13). Approved by Bora 2026-12-01 («olur»).
+
