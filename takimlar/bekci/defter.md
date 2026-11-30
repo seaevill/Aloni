@@ -82,3 +82,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-30 (#758): CSS ikiz satir silen PR'da 'degerler ayniymis' iddiasini etkin degerle dogrula: dosyayi baglam (selektor/@media) basina ayristirip son-kazanir sozlugunu onceki/sonraki karsilastir; 'kacma denemesi' testini de gecici bir kural ekleyerek (6:1 renk cifti, yeni sabit renk) kirmiziya dusurup dosyayi geri al.
 
 - 2026-11-30 (#760): Bir testin beklentisi degisiyorsa "gevsetme mi, kural geregi mi" ayrimini yeni testin ayni davranisi daha sert dogruladigina bak (burada silinmedi -> dismissed kalir); kirmizi kaniti src dizinini `git checkout <taban> -- src` ile geri alip sonra `git checkout <head> -- src` ve `git checkout -- .` ile temizle.
+
+- 2026-11-30 (#764): `...rest` yerine sütun listesi kullanan değişikliklerde, listede olmayan ama açıkça geri okunan alanları (bbch, prescription_no) her kurucu için ayrı ayrı yokla: bir kurucuda geri okuma var diye kardeş kurucuda da vardır diye varsayma. Düzeltme turunda farkın yalnızca beklenen dosyalar olduğunu `git diff <önceki>..HEAD --stat` ile doğrula.

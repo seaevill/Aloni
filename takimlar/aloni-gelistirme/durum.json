@@ -828,9 +828,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-30",
+        "sonuc": "Birleşti #764 (2fa5e95): buildCorrection/buildWaitEntry yalnızca telefon sözleşmesi job_spray sütunlarını kopyalar, actor_id/device_id düzeltenin; outbox'a kalıcı op_seq sayacı (yedeğe girmez), gönderim saate değil seq'e göre, kayıt ve RPC'ler tek sırada. İlk bekçi RED (acaabf9: buildWaitEntry bbch ve prescription_no'yu düşürüyordu), takım düzeltti, ONAY d8f4dc1, tüm kontroller yeşil. Sunucu (supabase/**) değişmedi.",
+        "pr": "https://github.com/seaevill/Aloni/pull/764"
+      }
     },
     {
       "id": "ev-33",
@@ -1537,16 +1541,17 @@
     "hata-2 kalanı (bekçi, #756): Σήμερα'daki yüzen «+» artık «Νέος ψεκασμός», «Καταγραφή συγκομιδής» ve «+ Ανάθεση δουλειάς» düğmelerinden kaçıyor; ama tam genişlikli kartlar (Μητρώο satırı, Κοπή kartı, hava şeridi), bildirim kartı «Κατάλαβα» ve REI satırı kaydırırken hâlâ örtülebilir (eskiden de öyleydi). Bunun için ayrı bir düzeltme maddesi açılsın mı?",
     "ev-31 (#760): yeni Yunanca etiket «μόνο στο τηλέφωνο» («yalnızca telefonda»; reddedilip «Το είδα» denen kayıtta görünür) docs/i18n/glossary-el.md içinde yok; mevcut ekran kelimelerinden kuruldu. Bora onaylasın ya da başka ifade söylesin.",
     "ev-31 parça 2: «telefondaki sürümü bırak» (discardPhoneOnly) düğmesi ve «çatallanmış düzeltme» işareti için Yunanca metin gerekiyor; docs/i18n/glossary-el.md'de karşılığı yok.",
-    "ev-31 kalanı (deneme 2 doldu, iki parça da başarılı): reddedilen hasat satırlarının toplam/dışa aktarımdan çıkması, dışa aktarımda «N kayıt kabul edilmedi» notu, çatal işareti ve bırakma düğmesi için yeni bir madde (ev-31c) açılsın mı? Notlu iki parça Yunanca metin onayını bekler."
+    "ev-31 kalanı (deneme 2 doldu, iki parça da başarılı): reddedilen hasat satırlarının toplam/dışa aktarımdan çıkması, dışa aktarımda «N kayıt kabul edilmedi» notu, çatal işareti ve bırakma düğmesi için yeni bir madde (ev-31c) açılsın mı? Notlu iki parça Yunanca metin onayını bekler.",
+    "ev-32 (bekçi notu, #764): bbch ve prescription_no sunucuda var (migration 0025) ama supabase/tests/phone-columns.json job_spray listesinde yok; telefon sözleşme dosyası bu iki sütun için eski. Sözleşmeyi güncelleyen ayrı bir madde açılsın mı? (supabase/** dosyası olduğu için Bora'nın yazılı birleştirme izni gerekir.)"
   ],
   "gunluk": {
     "tarih": "2026-11-30",
-    "kod_isi": 6
+    "kod_isi": 7
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261130-0113 (zincir) — ev-31 parça 2",
-    "sonuc": "Main 94aa5ae (kod b2c39b3 yeşil); simdi boş; #758 (dv-2) Bora'yı bekliyor; dv-*/dt-* buna bağlı; q-2 yeni kanıt yok. ev-31 parça 2 alındı (deneme 2): #762 bekçi RED (d948cd2: reddedilen düzeltme kapılardan düşünce PHI/REI kısalabilirdi), takım düzeltti, ONAY (bff3124), tüm kontroller yeşil, birleşti (98b8809). ev-31 kalanı yeni madde bekliyor (bora-bekliyor). Kod işi 6/12. Zincir: evet."
+    "is": "yönetici koşusu 20261130-0143 (zincir) — ev-32",
+    "sonuc": "Main 084ff97 (kod 98b8809 yeşil); simdi boş; #758 (dv-2) Bora'yı bekliyor; dv-*/dt-* buna bağlı; q-2 yeni kanıt yok. ev-32 alındı (deneme 1): #764 bekçi RED (acaabf9: bekleme satırında bbch/prescription_no düşüyordu), takım düzeltti, ONAY (d8f4dc1), tüm kontroller yeşil, birleşti (2fa5e95). Kod işi 7/12. Zincir: evet."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
