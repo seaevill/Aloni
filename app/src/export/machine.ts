@@ -1,5 +1,5 @@
 import type { Row } from '../db/schema';
-import { effectiveSprays } from '../spray/spray';
+import { acceptedSprays } from '../spray/spray';
 import { EPPO_CODES } from './eppo';
 import { areaHa, dosePerHa } from './units';
 import type { RegisterData } from './register';
@@ -35,7 +35,7 @@ export function athensIso(instant: string): string {
 
 export function machineLines(d: RegisterData, holder: Holder): MachineLine[] {
   const out: MachineLine[] = [];
-  for (const s of effectiveSprays(d.sprays).sort((a, b) => text(a.sprayed_at).localeCompare(text(b.sprayed_at)))) {
+  for (const s of acceptedSprays(d.sprays).sort((a, b) => text(a.sprayed_at).localeCompare(text(b.sprayed_at)))) {
     const mine = d.links.filter((l) => l.job_id === s.job_id);
     for (const l of mine.length ? mine : [undefined]) {
       const pl = d.plantings.find((p) => p.id === l?.planting_id);
@@ -78,7 +78,7 @@ export function fillInOf(line: MachineLine): FillIn[] {
 
 /** The warnings, one line per spray record and code: the app's own flags (label_unsigned, dose_outside_label, max_apps_exceeded, late_entry, ...) AND the «fill in» codes (missing_*). */
 export function warningLines(d: RegisterData): Array<{ record_id: string; warning_code: string }> {
-  const flags = effectiveSprays(d.sprays).flatMap((s) => (Array.isArray(s.flags) ? (s.flags as unknown[]) : []).filter((f): f is string => typeof f === 'string').map((f) => ({ record_id: text(s.id), warning_code: f })));
+  const flags = acceptedSprays(d.sprays).flatMap((s) => (Array.isArray(s.flags) ? (s.flags as unknown[]) : []).filter((f): f is string => typeof f === 'string').map((f) => ({ record_id: text(s.id), warning_code: f })));
   const seen = new Set<string>();
   const fill = machineLines(d, { name: '', vatId: '' }).flatMap((l) => fillInOf(l).map((code) => ({ record_id: l.record_id, warning_code: code }))).filter((w) => { const k = `${w.record_id}|${w.warning_code}`; if (seen.has(k)) return false; seen.add(k); return true; });
   return [...flags, ...fill];
