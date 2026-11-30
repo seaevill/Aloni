@@ -28,5 +28,3 @@ void initDb().finally(async () => {
   void warmLazyScreens();      // same for the screens kept out of the first load (Άλλα: Μητρώο, Παραγγελίες, Πελάτες, Εργάτες, Πληροφορίες, weekly report): imported now, so they open offline later
 });
 
-// Load all three font files at start (Greek, Latin, Latin Extended for Turkish) while the phone is online, so no language ever has to fetch a font later, offline.
-for (const sample of ['α', 'a', 'ğ']) void document.fonts?.load('16px Commissioner', sample).catch(() => undefined);
