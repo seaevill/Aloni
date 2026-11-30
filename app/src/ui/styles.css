@@ -278,3 +278,17 @@ html[data-sun] .card, html[data-sun] .row { border-color:var(--fg); }
 .job-what { font-weight:700; color:var(--green); }
 .worker-tray button span { white-space:nowrap; hyphens:none; overflow-wrap:normal; font-size:var(--fs-16); }
 .worker-tray button { padding-inline:var(--sp-4); }
+/* dv-7: the conditions card (weather, re-entry, unknown wait, Μητρώο) is the first block of Σήμερα; the header is two lines */
+section.today { padding-bottom:calc(var(--tap) + var(--sp-24)); }
+.today-head .today-title { font-size:var(--fs-22); }
+.today-head .today-title .date::before, .today-head .farm span + span::before { content:"\00b7"; margin:0 var(--sp-6); }
+.today-head .today-title .date { font-size:inherit; font-weight:inherit; color:inherit; }
+.cond { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-8) var(--sp-14); margin:0 0 var(--sp-12); }
+.cond-title { position:absolute; top:var(--sp-8); inset-inline-end:var(--sp-14); z-index:1; display:flex; align-items:center; gap:var(--sp-4); min-height:var(--tap); background:none; border:0; padding:0; font:inherit; font-weight:800; color:var(--fg); text-align:start; }
+.wx-card { margin:0; }
+.wx-now { margin:0; min-height:var(--tap); display:flex; align-items:center; padding-inline-end:6rem; }
+.wx-card .wx-source { margin:var(--sp-6) 0 0; font-size:var(--fs-14); color:var(--muted); }
+.cond-line { display:flex; align-items:center; gap:var(--sp-8); flex-wrap:nowrap; margin:var(--sp-8) 0 0; }
+.cond-line strong { flex:1 1 auto; min-width:0; }
+.cond-line .btn { margin:0; flex:0 0 auto; }
+.cond .today-register { margin:var(--sp-8) 0 0; width:100%; text-align:start; min-height:var(--tap); }

@@ -16,7 +16,7 @@ test('Σήμερα (Demo, 375 px): urgent card, numbers and both capture buttons
     expect(box!.y + box!.height, `${id} is inside the first screen`).toBeLessThanOrEqual(812 - 72);   // above the 72 px bottom bar
   }
   const y = async (id: string) => (await first(id).boundingBox())!.y;
-  expect(await y('weather-strip')).toBeGreaterThan(await y('tasks-counts'));                         // weather after the day's work
+  expect(await y('weather-strip')).toBeLessThan(await y('tasks-counts'));                            // dv-7: the conditions card comes first, before the day's work
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   const colors = await page.evaluate(() => ({ canvas: getComputedStyle(document.body).backgroundColor, card: getComputedStyle(document.querySelector('.card')!).backgroundColor }));
   expect(colors.canvas).toBe('rgb(244, 243, 238)');                                                  // --c-bg #F4F3EE (design v2 PLAN §3, dv-3)
