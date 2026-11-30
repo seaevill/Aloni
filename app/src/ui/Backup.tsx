@@ -6,6 +6,7 @@ import { exportBackupNow } from '../backup/export';
 import { pendingOps } from '../repo';
 import { BackupError, makeBackup, markBackupDone, parseBackup, restoreBackup, type BackupErrorCode } from '../repo/backup';
 import { APP_VERSION } from '../version';
+import { Icon } from './icons/Icon';
 
 const ERROR_KEYS: Record<BackupErrorCode, I18nKey> = {
   format: 'backup.error.format', version: 'backup.error.version', sha256: 'backup.error.sha256', demo: 'backup.error.demo', conflict: 'backup.error.conflict', sync_pending: 'backup.error.sync_pending',
@@ -50,7 +51,7 @@ export function Backup() {
       {warnings.map((w) => <p class="draft" role="note" key={w}>{t(w)}</p>)}
       <p class="muted" data-testid="backup-note">{t('backup.note', { when: last ? formatDate(last.slice(0, 10)) : t('backup.never') })}</p>
       <p class="muted" data-testid="backup-sensitive">{t('backup.sensitive')}</p>
-      <button class="btn secondary" onClick={() => void exportBackup()}>{t('backup.export')}</button>
+      <button class="btn secondary" onClick={() => void exportBackup()}><span class="btn-ico" aria-hidden="true"><Icon name="export" size="var(--icon-md)" /></span>{t('backup.export')}</button>
       <button class="btn secondary" onClick={() => file.current?.click()}>{t('backup.restore')}</button>
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => void restore(e)} />
       {msg && <p class="msg" role="status" data-testid="backup-msg">{msg}</p>}

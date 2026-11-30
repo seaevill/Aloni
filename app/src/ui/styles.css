@@ -31,10 +31,11 @@ nav.tabs button[aria-current="page"] .ico { background:var(--lime); color:var(--
 nav.tabs .ico { font-size:var(--fs-20); line-height:1; }
 /* dv-15 buttons (design v2 PLAN §3): primary = brand fill with a faint top light and a 1 px shadow (no gloss, none in Sun mode); secondary = surface + 1.5 px strong line; tertiary (.quiet) = brand text; destructive (.danger) = secondary in the warn colour.
    Radius 12, label 17/600, 56 px high, icon and label centred on one line. One primary per view (tests/e2e/buttons-v2.spec.ts). */
-.btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-8); box-sizing:border-box; min-height:var(--tap); padding:0 var(--sp-16); width:100%; font:inherit; font-size:var(--fs-row); font-weight:600; line-height:1.2; text-align:center; border-radius:var(--r-btn); border:var(--bw-15) solid var(--c-brand); background-color:var(--c-brand); background-image:var(--sheen-btn); box-shadow:var(--shadow-btn); color:var(--white); margin:0 0 var(--sp-10); }
-.btn.secondary { background-color:var(--c-surface); background-image:none; box-shadow:none; border-color:var(--field); color:var(--fg); }
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-8); box-sizing:border-box; min-height:var(--tap); padding:0 var(--sp-16); width:100%; font:inherit; font-size:var(--fs-row); font-weight:600; line-height:1.2; text-align:center; border-radius:var(--r-btn); border:var(--bw-1) solid var(--btn-edge); background-color:var(--btn-deep); background-image:var(--sheen-btn); box-shadow:var(--shadow-btn); color:var(--white); margin:0 0 var(--sp-10); }
+.btn.secondary { background-color:var(--c-brand-tint); background-image:none; box-shadow:var(--shadow-btn-soft); border:var(--bw-1) solid var(--c-brand); color:var(--green); }
 .btn.danger { border-color:var(--warn); color:var(--warn); background-color:var(--c-surface); background-image:none; box-shadow:none; }
 html[data-sun] .btn { background-image:none; box-shadow:none; }
+html[data-sun] .btn.secondary { background-color:var(--white); border:var(--bw-2) solid var(--fg); color:var(--fg); }
 .seg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-8); margin:0 0 var(--sp-12); }
 .seg button { min-width:0; padding:0 var(--sp-6); overflow-wrap:break-word; hyphens:manual; min-height:var(--tap); font:inherit; border-radius:var(--r-btn); border:var(--bw-2) solid var(--line); background:var(--card); }
 .seg button[aria-pressed="true"] { border-color:var(--green); font-weight:700; color:var(--green); }

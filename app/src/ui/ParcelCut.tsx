@@ -24,7 +24,7 @@ export function ParcelCut({ parcelId, cuts, onChange }: { parcelId: string; cuts
         <p data-testid="cut-last"><strong>{formatDate(sprout.day)}</strong>{t('ui.cut.sep', { method: t(METHOD_KEYS[sprout.method]) })}</p>
         {sprout.n >= 1 && <p data-testid="cut-sprout">{t('ui.cut.sprout', { n: formatQty(sprout.n) })}</p>}
       </> : <p class="muted" data-testid="cut-none">{t('ui.cut.none')}</p>}
-      {!open && <button type="button" class="btn secondary" data-testid="cut-open" onClick={() => setOpen(true)}>{t('ui.cut.add')}</button>}
+      {!open && <button type="button" class="btn secondary" data-testid="cut-open" onClick={() => setOpen(true)}><span class="btn-ico" aria-hidden="true"><Icon name="cut" size="var(--icon-md)" /></span>{t('ui.cut.add')}</button>}
       {open && <div class="parcel-cut-form" data-testid="cut-form">
         <div class="chips" role="group" aria-label={t('ui.cut.method')}>
           {CUT_METHODS.map((m) => <button key={m} type="button" class="tag-btn" aria-pressed={method === m} data-testid={`cut-method-${m}`} onClick={() => setMethod(m)}>{t(METHOD_KEYS[m])}</button>)}
