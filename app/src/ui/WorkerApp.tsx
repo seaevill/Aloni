@@ -157,7 +157,7 @@ export function WorkerApp() {
       <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>
         <summary data-testid="worker-data-summary">{t('worker.data.title')}</summary>
         {DATA_LINES.map((k) => <p key={k}>{t(k)}</p>)}
-        {!noticeSeen && <button class="btn big" data-testid="worker-data-ack" onClick={() => void ackNotice()}>{t('worker.data.ack')}</button>}
+        {!noticeSeen && <button class="btn secondary big" data-testid="worker-data-ack" onClick={() => void ackNotice()}>{t('worker.data.ack')}</button>}
       </details>
       {!real && <DemoRibbon />}
       {!real && <h2>{t('worker.choose')}</h2>}
@@ -221,7 +221,7 @@ export function WorkerApp() {
           ))}
           {free.length > 0 && <section data-testid="worker-board"><h2>{t('ui.board.title')}</h2>
             {free.map((j) => <div class="card job" key={j.id} data-testid="worker-free-job"><small class="job-what" data-testid="worker-free-what">{freeLine(j)}</small><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
-              <button class="btn big" data-testid="worker-take" disabled={claiming.includes(String(j.id))} onClick={() => void take(j)}>{t('ui.board.take')}</button>
+              <button class="btn secondary big" data-testid="worker-take" disabled={claiming.includes(String(j.id))} onClick={() => void take(j)}>{t('ui.board.take')}</button>
               {claiming.includes(String(j.id)) && <p class="msg" role="status" data-testid="worker-take-pending">{t('ui.board.pending')}</p>}
               {(takenMsg === j.id || lostClaims.has(String(j.id))) && <p class="msg error" role="alert">{t('ui.board.taken')}</p>}
             </div>)}

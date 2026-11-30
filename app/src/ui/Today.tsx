@@ -315,8 +315,8 @@ export function Today() {
       {loaded && has && <TodayNumbers ct={ct} harvests={harvestRows.rows ?? []} />}
       {loaded && has && (
         <div class="pair">
-          <button class="btn big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}>{t('spray.add')}</button>
-          <button class="btn big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}>{t('harvest.add')}</button>
+          <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}>{t('spray.add')}</button>
+          <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}>{t('harvest.add')}</button>
         </div>
       )}
       {loaded && has && <CutTodaySection ct={ct} rings={rings} />}
@@ -335,7 +335,7 @@ export function Today() {
           {hub.doneToday.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}
         </section>
       )}
-      {loaded && has && <button class="btn" data-testid="job-open" data-fab-yield onClick={() => setPlanning(true)}>{t('job.add.plus')}</button>}
+      {loaded && has && <button class="btn secondary" data-testid="job-open" data-fab-yield onClick={() => setPlanning(true)}>{t('job.add.plus')}</button>}
       {loaded && has && <TomorrowSection rows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] }} />}
       {loaded && has && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       {loaded && has && (
