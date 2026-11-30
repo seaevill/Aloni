@@ -18,3 +18,28 @@ test('Ειδοποιήσεις: the quiet hours are kept (default 21:00–05:30)
   await expect(page.getByTestId('notify-toggle')).toHaveAttribute('aria-pressed', 'false');
   expect(errors).toEqual([]);
 });
+
+test('Ρυθμίσεις → κανόνες: every rule row shows the rule name and its status sentence apart (hata-23: they were glued, «Παράθυρο ψεκασμούΧωρίς έγκριση γεωπόνου…»)', async ({ page }) => {
+  const errors = await iphone(page);
+  await openSettings(page);
+  const rows = page.getByTestId('notify-rules').locator('li');
+  await expect(rows.first()).toBeVisible();
+  const n = await rows.count();
+  expect(n).toBeGreaterThanOrEqual(16);
+  for (let i = 0; i < n; i++) {
+    const row = rows.nth(i);
+    const id = (await row.getAttribute('data-testid')) ?? `row ${i}`;
+    const sentence = row.locator('.muted');
+    const text = (await row.innerText()).trim();
+    const said = (await sentence.innerText()).trim();
+    const name = text.slice(0, text.length - said.length);
+    expect(said.length, `${id}: status sentence`).toBeGreaterThan(0);
+    expect(name.trim().length, `${id}: rule name`).toBeGreaterThan(0);
+    expect(/\s$/.test(name), `${id}: a line break or space sits between name and sentence (innerText ${JSON.stringify(text)})`).toBe(true);
+    // the sentence starts below the name's line, not beside it
+    const nameBottom = await row.evaluate((li) => { const r = document.createRange(); r.selectNodeContents(li.firstChild as Node); return r.getBoundingClientRect().bottom; });
+    const sentenceTop = (await sentence.boundingBox())!.y;
+    expect(sentenceTop, `${id}: sentence top vs name bottom`).toBeGreaterThanOrEqual(nameBottom - 1);
+  }
+  expect(errors).toEqual([]);
+});
