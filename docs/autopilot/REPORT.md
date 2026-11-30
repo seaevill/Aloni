@@ -12,6 +12,23 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 09:19 Atina — yönetici koşusu 20261130-0719 (günlük tasarım incelemesi)
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu, 09:00'dan sonraki ilk koşu; kod işi yerine günlük tasarım incelemesi yapıldı (bugünkü 12 kod işi sınırı zaten dolu). Hiçbir ajan çalışmadı.
+2. **Senin için faydası:** Son 24 saatte birleşen ekran değişiklikleri tasarım planıyla karşılaştırıldı; bir yeni çakışma bulundu (aşağıda).
+3. **Ne denendi, ne başarısız oldu:** Ekranlar 375 px, tam sezon Demo ile açıldı ve ölçüldü (bu ortamda iPhone tarayıcısı inmiyor; ölçüm Chromium ile). Ekran yüksekliği bekçisi ve «+» düğmesi testleri yerelde yeşil. Main yeşil (son birleşme #776: tüm kontroller başarılı). Başarısız bir şey yok.
+4. **Önerim:** «+» düğmesinin ilaçlama kaydı satırını örtmesi için küçük bir hata maddesi; ya da dv-7'yi beklemek.
+5. **Senden gereken karar:** (a) [Önizleme] #758 (dv-2) birleşsin mi? (b) «+» düğmesi çakışması için şimdi küçük bir düzeltme maddesi açılsın mı, yoksa dv-7 mi beklensin? (c) Haftalık denetimdeki kural adayları (A1–A9, B1–B9).
+
+**Tasarım tutanağı (30 Kasım):**
+- «Σήμερα»: kırmızı «Επανείσοδος» satırında artık tek kilit simgesi var (hata-1, #754) — plana uygun. «+» düğmesi «Νέος ψεκασμός» / «Καταγραφή συγκομιδής» / iş düğmelerini artık örtmüyor (hata-2, #756; test 320/375/390 px yeşil).
+- «Σήμερα» (sapma): aynı «+» düğmesi 375 px'te «Αρχείο ψεκασμών: 9 εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, #733) sağ ucunu örtüyor; test bu satırı korumuyor. dv-7 satırı Συνθήκες kartına taşıyınca kapanır; soru «bekleyen kararlar»a yazıldı.
+- «Σήμερα» yüksekliği 4.276 px (hedef ≤ 1.800), ilk iş düğmesi 2.351 px'te (hedef ≤ 1.000) → dv-6 … dv-10. Değerler kayıtlı bütçeyle aynı; büyüme yok.
+- «Αρχείο ψεκασμών» (hata-3, #752): tablolar yüklenmeden çizmiyor — uyumlu. Büyük harfli «ΠΡΟΣΧΕΔΙΟ» uyarısı ve «ΕΠΙΔΕΙΞΗ» etiketi planın «büyük harf yok» kuralına uymuyor → dv-26 ve dv-13.
+- İşçi ekranı (#760, #767): yükseklik 3.282 px (hedef ≤ 2.000), ilk kendi işi 1.238 px'te (hedef ≤ 450); hâlâ alt sekme çubuğu ve işçi seçici var → dv-22.
+- Açık önizleme: #758 (dv-2) — görünür değişiklik yok, önce/sonra resimleri birebir aynı: [önce](https://github.com/seaevill/Aloni/blob/1130-dv-2-stil-bekcileri/docs/design/v2/shots/dv-2-simera-before.png) · [sonra](https://github.com/seaevill/Aloni/blob/1130-dv-2-stil-bekcileri/docs/design/v2/shots/dv-2-simera-after.png). Sıra değiştirilmedi. Bu kayıt resim içermez.
+
+PR'lar: [#776](https://github.com/seaevill/Aloni/pull/776) (birleşti, önceki koşu), [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Bugünkü kod işi: 12 (değişmedi). Birleşti ≠ canlıda.
+
 ## 2026-11-30 08:19 Atina — yönetici koşusu 20261130-0619
 1. **Uygulamada ne değişti:** Hiçbir şey. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı; hiçbir ajan çalışmadı. Bu koşu yalnızca durumu kaydetti.
 2. **Senin için faydası:** Yok; sınır, günde yapılan iş sayısını senin istediğin düzeyde tutuyor.
