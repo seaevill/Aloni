@@ -14,6 +14,7 @@ import { CropIcon, DetailSheet, ListRow, SheetFact } from './ds';
 import { nameOf } from './screens';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
+import { Icon } from './icons/Icon';
 
 // «Αύριο φεύγουν» → one crop: who ordered it tomorrow (per customer), what the STORE holds against the total (only crates whose record says «store»; old records without a destination are listed apart, never added),
 // and a text to copy for the driver. Information only: nothing is decided and no stock is moved here.
@@ -53,6 +54,6 @@ function TomorrowSheet({ id, close }: SheetProps) {
   );
 }
 function LoadButton({ done, onToggle }: { done: boolean; onToggle: () => void }) {
-  return <button type="button" class={done ? 'btn secondary' : 'btn'} aria-pressed={done} data-testid="tomorrow-loaded" onClick={onToggle}>{done ? t('ui.out.done') : t('ui.out.loaded')}</button>;
+  return <button type="button" class={done ? 'btn secondary' : 'btn'} aria-pressed={done} data-testid="tomorrow-loaded" onClick={onToggle}>{done && <span class="btn-ico" aria-hidden="true"><Icon name="check" size="var(--icon-sm)" /></span>}{done ? t('ui.out.done') : t('ui.out.loaded')}</button>;
 }
 registerSheet('tomorrow', TomorrowSheet);

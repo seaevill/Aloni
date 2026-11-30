@@ -1,4 +1,4 @@
-// One icon set on a 24 px grid: 2 px stroke, round caps and joins, currentColor, no fills (design sprint §1.6). Drawn here, original. D5 adds the rest of the set.
+// One icon set on a 24 px grid: 1.75 px stroke, round caps and joins, currentColor, no fills (design sprint §1.6). Drawn here, original. D5 adds the rest of the set.
 import { sizeClass } from '../ds/size';
 
 export const ICON_PATHS = {
@@ -45,7 +45,7 @@ export type IconName = keyof typeof ICON_PATHS;
 /** Decorative by default (aria-hidden): a word always sits next to it. `size` is a CSS length from tokens (--icon-sm / --icon-md). */
 export function Icon({ name, size = 'var(--icon-md)' }: { name: IconName; size?: string }) {
   return (
-    <svg class={sizeClass(size)} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon={name}>
+    <svg class={sizeClass(size)} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" data-icon={name}>
       <path d={ICON_PATHS[name]} />
     </svg>
   );

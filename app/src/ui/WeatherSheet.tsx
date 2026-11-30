@@ -23,7 +23,7 @@ function DemoHourly({ tmin, tmax }: { tmin: number; tmax: number }) {
     <section data-testid="weather-hourly-demo">
       <h3>{t('ui.weather.hourly')}</h3>
       <p class="ds-muted">{t('ui.weather.hourly.demo')}</p>
-      {SHAPE.map(([h, tenth]) => <div class="card" key={h} data-testid="weather-hour"><strong>{t('ui.weather.hour', { h: String(h).padStart(2, '0') })}</strong><span>{t('ui.weather.deg', { v: tempNumber(tmin + (tmax - tmin) * tenth / 10) })}</span></div>)}
+      {SHAPE.map(([h, tenth]) => <div class="card hour-row" key={h} data-testid="weather-hour"><strong>{t('ui.weather.hour', { h: String(h).padStart(2, '0') })}</strong><span>{t('ui.weather.deg', { v: tempNumber(tmin + (tmax - tmin) * tenth / 10) })}</span></div>)}
     </section>
   );
 }

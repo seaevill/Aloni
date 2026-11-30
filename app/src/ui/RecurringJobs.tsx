@@ -4,6 +4,7 @@ import { activeFarm, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { athensToday } from '../plantings/planting';
 import { addRule, dueToday, loadRules, nextOccurrence, removeRule, type Rule } from '../recurring/recurring';
+import { Icon } from './icons/Icon';
 
 // Εργασίες › «Επαναλαμβανόμενες»: a job written once («Κάθε Δευτέρα: έλεγχος χωραφιού») that comes back every week, in the owner's list and on the worker screen of the SAME phone.
 // Kept on this phone per farm; the screen says so. A line the owner wrote himself: no spray, no dose, no advice.
@@ -33,7 +34,7 @@ export function RecurringJobs() {
           </div>
         );
       })}
-      {!adding && <button type="button" class="btn secondary" data-testid="rec-add" onClick={() => setAdding(true)}>{t('ui.rec.add')}</button>}
+      {!adding && <button type="button" class="btn secondary" data-testid="rec-add" onClick={() => setAdding(true)}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.rec.add')}</button>}
       {adding && <div class="rec-form" data-testid="rec-form">
         <div class="chips" role="group" aria-label={t('ui.rec.day')}>
           {WEEK.map((_, i) => <button key={i} type="button" class="tag-btn" aria-pressed={weekday === i + 1} data-testid={`rec-day-${i + 1}`} onClick={() => setWeekday(i + 1)}>{weekdayName(i + 1)}</button>)}
