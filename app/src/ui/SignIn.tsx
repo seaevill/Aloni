@@ -6,6 +6,7 @@ import { t, type I18nKey } from '../i18n';
 import { RESEND_WAIT_S, cleanCode, codeError, resendLeft, type CodeError } from '../auth/code';
 import { claimInvitations, requestCode, session, tokenFor, verifyCode, type Session } from '../auth/gotrue';
 import { loadSession, saveSession } from '../auth/store';
+import { rememberWorkerPhone } from '../auth/role';
 import { setSyncFlag } from '../sync/golive';
 import { CreateFarm } from './CreateFarm';
 
@@ -31,6 +32,7 @@ export function SignIn() {
     const digits = cleanCode(code); if (!digits) return;
     try { const s = await verifyCode(BACKEND, email, digits, Date.now()); await save(s);
       const farms = await claimInvitations(BACKEND, s.access_token);
+      if (farms[0]) await rememberWorkerPhone();                      // a claimed invitation = a WORKER membership: this phone is a worker phone from now on
       if (farms[0] && (await adoptFarm(db, farms[0])) === 'adopted') { realFarmId.value = farms[0]; activeFarm.value = farms[0]; dataVersion.value++; await setSyncFlag(db, true); } // a worker's fresh phone takes the farm's id
       setFailed(undefined); setSent(false); setElapsed(RESEND_WAIT_S); setCode(''); } catch (e) { setFailed(codeError(e)); }
   };

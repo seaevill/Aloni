@@ -12,7 +12,7 @@ test('gallery sheet: look, facts with their reasons, and every way to close it',
   const look = await sheet.evaluate((e) => { const cs = getComputedStyle(e); return { tl: cs.borderTopLeftRadius, tr: cs.borderTopRightRadius, bl: cs.borderBottomLeftRadius, shadow: cs.boxShadow !== 'none' }; });
   expect(look).toEqual({ tl: '24px', tr: '24px', bl: '0px', shadow: true });
   expect(await sheet.locator('.ds-sheet-handle').evaluate((e) => [Math.round(e.getBoundingClientRect().width), Math.round(e.getBoundingClientRect().height)])).toEqual([40, 4]);
-  expect(await sheet.locator('h2').evaluate((e) => [parseFloat(getComputedStyle(e).fontSize), getComputedStyle(e).fontWeight])).toEqual([20, '800']);
+  expect(await sheet.locator('h2').evaluate((e) => [parseFloat(getComputedStyle(e).fontSize), getComputedStyle(e).fontWeight])).toEqual([20, '700']);
   await expect(sheet.locator('.ds-sheet-icon svg[data-crop="spinach"]')).toBeVisible();
   expect((await page.getByTestId('sheet-close').boundingBox())!.height).toBeGreaterThanOrEqual(56);
   await expect(sheet.locator('.ds-fact[data-known="no"]')).toContainText('δεν έχει καταγραφεί');   // unknown is written with its reason

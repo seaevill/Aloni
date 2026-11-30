@@ -107,7 +107,7 @@
   justify-content: center;
 }
 .crop-tile .crop-tile-name strong {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 [data-testid="planting-demo-note"] {
