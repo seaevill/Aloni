@@ -27,7 +27,9 @@ for (const [language, width] of RUNS) {
     const tab = (id: string) => goTab(page, id);
     await tab('more'); await page.getByTestId('open-settings').click(); await (language === 'classic' ? page.getByTestId('demo-load') : page.getByTestId('demo-season-load')).click(); await expect(page.getByTestId('demo-banner')).toBeVisible();
     await tab('today'); await visit('today'); await lower('today-lower');
-    for (const id of ['kpi-parcels', 'kpi-crops', 'today-cut7-big', 'today-canharvest']) { await page.getByTestId(id).click(); await visit(`today-${id}`); await page.getByTestId('sheet-close').first().click(); }
+    for (const id of ['today-cut7-big', 'num-cut']) { await page.getByTestId(id).click(); await visit(`today-${id}`); await page.getByTestId('sheet-close').first().click(); }
+    for (const [at, id] of [['parcels', 'kpi-parcels'], ['crops', 'kpi-crops']] as const) { await tab(at); await page.getByTestId(id).click(); await visit(`${at}-${id}`); await page.getByTestId('sheet-close').first().click(); }
+    await tab('today');
     await page.getByTestId('history-open').click(); await visit('history'); await back(page);
     await tab('crops'); await visit('crops'); await page.getByTestId('crop-open').first().click(); await visit('crop-detail'); await lower('crop-detail-lower'); await back(page);
     await page.getByTestId('season-calendar-open').click(); await visit('season-calendar'); await back(page);

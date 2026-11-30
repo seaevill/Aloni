@@ -4,7 +4,7 @@ import { loadOrders, saveMap, saveOrders } from '../orders/store';
 import { CATALOG, cropName } from '../crops/catalog';
 import { lang, t, tn } from '../i18n';
 import { formatQty } from '../i18n/format';
-import { cratesByCrop, mondayOf, parseBackup, suggestCropMap, type KlouvesOrders } from '../orders/klouves';
+import { cratesByCrop, mondayOf, weekUpTo, parseBackup, suggestCropMap, type KlouvesOrders } from '../orders/klouves';
 import { sowHint, supplyByCrop, type SowHint } from '../orders/available';
 import { copyText, dispatchDay, dispatchText, fractionText } from '../orders/dispatch';
 import { athensToday } from '../plantings/planting';
@@ -50,7 +50,8 @@ export function Orders({ onBack }: { onBack: () => void }) {
   const thisWeek = mondayOf(today);
   const lastWeek = thisWeek === undefined ? undefined : mondayOf(new Date(Date.parse(`${thisWeek}T00:00:00Z`) - DAY).toISOString().slice(0, 10));
   const now = cratesByCrop(thisWeek === undefined ? undefined : orders?.weeks[thisWeek], map);
-  const before = cratesByCrop(lastWeek === undefined ? undefined : orders?.weeks[lastWeek], map);
+  const sameDay = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;      // today's place in the week, 0 = Monday (calendar part, no rounding): last week is counted only up to it (like with like)
+  const before = cratesByCrop(lastWeek === undefined || !orders ? undefined : weekUpTo(orders, lastWeek, sameDay), map);
   const supply = supplyByCrop(new Date().toISOString(), crops.rows ?? [], plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], harvests.rows ?? [], labels.rows ?? []);
   const slugs = CATALOG.filter((c) => now.bySlug[c.slug] !== undefined || before.bySlug[c.slug] !== undefined);
   const date = shiftDay(today, offset);
