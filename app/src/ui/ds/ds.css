@@ -35,7 +35,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-hero-pill { display:inline-block; background:var(--lime); color:var(--on-lime); font-size:var(--fs-meta); font-weight:700; padding:var(--sp-4) var(--sp-12); border-radius:var(--r-pill); margin:0 0 var(--sp-8); }
 .ds-hero-title { margin:0; font-size:var(--fs-h2); font-weight:700; line-height:1.2; color:var(--white); }
 .ds-row { display:flex; align-items:center; gap:var(--sp-12); width:100%; min-height:var(--tap); padding:var(--sp-8) 0; border:0; border-bottom:var(--bw-1) solid var(--line); background:none; color:var(--fg); font:inherit; text-align:start; box-sizing:border-box; }
-.ds-card > .ds-row:last-child { border-bottom:0; }
+.ds-row:last-child { border-bottom:0; }   /* dt-1 (42): no divider under the last row of any list */
 .ds-row-icon { flex:none; display:inline-flex; }
 .ds-row-text { flex:1; min-width:0; display:flex; flex-direction:column; gap:var(--sp-2); }
 .ds-row-title { font-size:var(--fs-row); font-weight:700; overflow-wrap:anywhere; }
@@ -177,7 +177,7 @@ button.tasks-counts, button.today-register { display:block; width:100%; text-ali
 .bell-count { position:absolute; top:var(--sp-4); right:var(--sp-4); min-width:var(--sp-24); height:var(--sp-24); padding:0 var(--sp-4); border-radius:var(--r-pill); background:var(--lime); color:var(--on-lime); font-weight:700; font-size:var(--fs-14); line-height:var(--sp-24); text-align:center; box-sizing:border-box; }
 .worker-head { display:flex; align-items:center; justify-content:space-between; gap:var(--sp-12); }
 .worker-head h1 { margin:0; }
-.worker-head .bell-btn { position:static; flex:none; background:var(--green); }
+.worker-head .bell-btn { position:relative; top:auto; right:auto; flex:none; background:var(--green); }
 .synced { display:inline-flex; align-items:center; gap:var(--sp-4); color:var(--green); font-size:var(--fs-14); font-weight:700; }
 .synced svg { width:var(--sp-14); height:var(--sp-14); }
 button.refused-mark { min-height:var(--tap); padding:0 var(--sp-12); border:0; border-radius:var(--r-pill); background:var(--blocked-bg); color:var(--blocked-fg); font:inherit; font-size:var(--fs-14); font-weight:700; cursor:pointer; }
@@ -189,3 +189,6 @@ button.refused-mark { min-height:var(--tap); padding:0 var(--sp-12); border:0; b
 .install-steps { list-style:none; padding-inline-start:0; }
 .install-steps li { display:flex; align-items:center; gap:var(--sp-12); margin-bottom:var(--sp-12); }
 .install-pic { flex:none; width:var(--tile); height:var(--tile); display:inline-flex; align-items:center; justify-content:center; border-radius:var(--r-md); background:var(--lime-soft); color:var(--green); }
+
+/* dt-1 (39): first in the page, the ribbon rides over main's top padding: no strip of page above it */
+main > .demo-ribbon:first-child, main > .offline-note:first-child + .demo-ribbon { margin-block-start:calc(-1 * var(--sp-16)); }
