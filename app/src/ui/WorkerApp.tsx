@@ -178,7 +178,7 @@ export function WorkerApp() {
               {lockOf(j).state !== 'none' && <div class="ds-chip-block" role="alert" data-testid="worker-lock"><Chip tone="blocked">{lockText(lockOf(j))}</Chip></div>}
               {open?.job !== j.id && (
                 <div class="seg two big">
-                  <button class="go" data-testid="job-done" aria-disabled={doneBlocked(lockOf(j)) ? 'true' : undefined} onClick={() => { if (doneBlocked(lockOf(j))) { setLockMsg({ job: j.id, text: lockText(lockOf(j)) }); return; } setLockMsg(undefined); setOpen({ job: j.id, mode: 'done' }); }}><span aria-hidden="true">{MARK.ok}</span> {t('worker.done')}</button>
+                  <button class="go" data-testid="job-done" aria-disabled={doneBlocked(lockOf(j)) ? 'true' : undefined} onClick={() => { if (doneBlocked(lockOf(j))) { setLockMsg({ job: j.id, text: lockText(lockOf(j)) }); return; } setLockMsg(undefined); setWhen(athensLocalNow(new Date()) ?? ''); setOpen({ job: j.id, mode: 'done' }); }}><span aria-hidden="true">{MARK.ok}</span> {t('worker.done')}</button>
                   {!real && <button class="stop" data-testid="job-skip" onClick={() => setOpen({ job: j.id, mode: 'skip' })}><span aria-hidden="true">{MARK.no}</span> {t('worker.notdone')}</button>}
                 </div>
               )}
@@ -188,7 +188,7 @@ export function WorkerApp() {
                   <label class="field">{t('worker.start')}<input class="input" type="datetime-local" value={startWhen} data-testid="worker-start" onInput={(e) => setStartWhen((e.target as HTMLInputElement).value)} /></label>
                   <StartChips end={when} value={startWhen} labelKey="worker.start" onPick={setStartWhen} />
                   {startError && <p class="msg error" role="alert" data-testid="worker-start-error">{t('worker.start.error')}</p>}
-                  <label class="field">{t('worker.time')}<input class="input" type="datetime-local" value={when} onInput={(e) => setWhen((e.target as HTMLInputElement).value)} /></label>
+                  <label class="field">{t('worker.time')}<input class="input" type="datetime-local" value={when} data-testid="worker-time" onInput={(e) => setWhen((e.target as HTMLInputElement).value)} /></label>
                   {isLate(athensInstant(when) ?? '', new Date().toISOString()) && athensInstant(when) !== undefined && (
                     <label class="field">{t('spray.late.reason')}<input class="input" value={lateReason} autoComplete="off" data-testid="worker-late-reason" onInput={(e) => setLateReason((e.target as HTMLInputElement).value)} /></label>
                   )}
@@ -244,7 +244,7 @@ export function WorkerApp() {
           <button class="btn big" data-testid="observe-save" onClick={() => void submit(() => saveObservation())} disabled={busy}>{t('worker.observe.save')}</button>
         </>
       )}
-      <button class="btn secondary big" data-testid="worker-exit" onClick={() => { workerView.value = undefined; }}>{t('worker.exit')}</button>
+      {!real && <button class="btn secondary big" data-testid="worker-exit" onClick={() => { workerView.value = undefined; }}>{t('worker.exit')}</button>}
       <div class="seg big worker-tray" data-testid="worker-tray">{TABS.map(([id, k]) => <button key={id} aria-pressed={tabId === id} data-testid={`worker-tab-${id}`} onClick={() => { setHarvestSaved(false); setTabId(id); }}><Icon name={TAB_ICON[id]} /><span>{t(k)}</span></button>)}</div>
     </main>
   );

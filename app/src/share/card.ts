@@ -19,7 +19,7 @@ export interface ShareInput {
   colors: ShareColors;
 }
 export interface ShareColors { forest: string; lime: string; soft: string; sage: string; amber: string; amberInk: string; ink: string }
-const TOKEN_OF: Record<keyof ShareColors, string> = { forest: '--brand-forest', lime: '--brand-lime', soft: '--lime-soft', sage: '--brand-sage', amber: '--amber-bg', amberInk: '--amber-fg', ink: '--brand-ink' };
+const TOKEN_OF: Record<keyof ShareColors, string> = { forest: '--brand-forest', lime: '--brand-lime', soft: '--brand-soft', sage: '--brand-sage', amber: '--brand-amber', amberInk: '--brand-amber-ink', ink: '--brand-ink' };
 /** The card colours from the page's own tokens. Never Sun mode: none of these seven tokens changes there, so the posted picture is the same in any mode. */
 export function readShareColors(root: Element = document.documentElement): ShareColors {
   const cs = getComputedStyle(root);

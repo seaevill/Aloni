@@ -4,7 +4,13 @@ import { describe, expect, it } from 'vitest';
 // Sun-readable UI (Bora): text contrast >= 7:1 (WCAG AAA), borders/icons >= 3:1.
 // Every colour used in styles.css must be listed here, so a new colour cannot slip in without a contrast check.
 const css = ['tokens.css', 'styles.css'].map((f) => readFileSync(new URL(`../../src/ui/${f}`, import.meta.url), 'utf8')).join('\n'); // the colours live in tokens.css
-const token = (name: string) => new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,6})`).exec(css)?.[1] ?? '';
+// An old name may read a v2 name (dv-3: `--bg:var(--c-bg)`): follow the chain to the first literal colour, so the pair that is checked is the value the screens really get.
+const token = (name: string, depth = 0): string => {
+  const raw = new RegExp(`--${name}:\\s*([^;}]+)`).exec(css)?.[1]?.trim() ?? '';
+  const alias = /^var\(--([\w-]+)\)$/.exec(raw)?.[1];
+  if (alias && depth < 6) return token(alias, depth + 1);
+  return /^#[0-9a-fA-F]{3,6}$/.test(raw) ? raw : '';
+};
 
 const lum = (hex: string) => {
   const h = hex.replace('#', '');
@@ -14,6 +20,9 @@ const lum = (hex: string) => {
 };
 const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
 
+// the dark values of the v2 palette live in html[data-theme="dark"] (off until dt-11); they are held to the same bar
+const darkCss = /html\[data-theme="dark"\]\s*\{([^{}]*)\}/.exec(css)?.[1] ?? '';
+const dark = (name: string): string => new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,6})`).exec(darkCss)?.[1] ?? '';
 const BG = token('bg'), CARD = token('card'), FG = token('fg'), GREEN = token('green'), WARN = token('warn'), LINE = token('line'), FIELD = token('field');
 const MUTED = token('muted'), TAB = token('tab'), AMBER_BG = token('amber-bg'), AMBER_FG = token('amber-fg'), DANGER = token('danger'), CALM_BG = token('calm-bg'), CALM_FG = token('calm-fg'), FOREST2 = token('forest-2'), LIME = token('lime'), ON_LIME = token('on-lime');
 const TEXT: Array<[string, string, string]> = [
@@ -26,6 +35,10 @@ const TEXT: Array<[string, string, string]> = [
   ['share card: number and date (ink) on the sage page', token('brand-ink'), token('brand-sage')], ['share card: name and handle (forest) on the sage page', token('brand-forest'), token('brand-sage')],
   ['share card / splash: forest seams and disc against the lime stones', token('brand-forest'), token('brand-lime')],
   ['QR code ink on its white square (a scanner needs more than text does)', token('qr-ink'), '#fff'],
+  ['v2: free chip', token('c-free-fg'), token('c-free-bg')], ['v2: white on brand (primary button)', '#fff', token('c-brand')], ['v2: ink-2 on surface-2 (inset well)', token('c-ink-2'), token('c-surface-2')], ['v2: brand on its tint (selected tab pill)', token('c-brand'), token('c-brand-tint')], ['v2: neutral chip', token('c-neutral-fg'), token('c-neutral-bg')],
+  ['share card: forest on the soft lime (picture colours do not follow the theme)', token('brand-forest'), token('brand-soft')], ['share card: amber ink on amber', token('brand-amber-ink'), token('brand-amber')],
+  ['v2 dark (off until dt-11): ink on bg', dark('c-ink'), dark('c-bg')], ['v2 dark: ink-2 on surface', dark('c-ink-2'), dark('c-surface')], ['v2 dark: ink on surface', dark('c-ink'), dark('c-surface')], ['v2 dark: ink on accent', dark('c-bg'), dark('c-accent')],
+  ['v2 dark: hold', dark('c-hold-fg'), dark('c-hold-bg')], ['v2 dark: warn', dark('c-warn-fg'), dark('c-warn-bg')], ['v2 dark: free', dark('c-free-fg'), dark('c-free-bg')], ['v2 dark: line is decorative, ink-2 on line', dark('c-ink-2'), dark('c-line')],
   ['white on the dark band', '#fff', FOREST2], ['white on a dark weather tile', '#fff', token('card-on-dark')],
 ];
 

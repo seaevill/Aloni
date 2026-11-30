@@ -33,3 +33,20 @@ test('Άλλα → Πελάτες: add a customer, type an order for tomorrow, s
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('tomorrow-row').filter({ hasText: 'Μαϊντανός' })).toBeVisible();
 });
+
+test('hata-21: a customer not matched to the Κλούβες clients reads «άγνωστο» (never «—») and offers «Αντιστοίχιση ›»', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-16T10:00:00Z'));
+  await page.goto('/');
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-customers').click();
+  await page.getByTestId('customer-add').click();
+  await page.getByTestId('customer-name').fill('Νέος Πελάτης');
+  await page.getByTestId('customer-save').click();
+  const row = page.getByTestId('customer').filter({ hasText: 'Νέος Πελάτης' });
+  await expect(row).toContainText('άγνωστο');
+  await expect(row).not.toContainText('Αυτή την εβδομάδα: —');
+  await page.getByTestId('customers-match').click();
+  await expect(page.getByTestId('orders')).toBeVisible();
+});

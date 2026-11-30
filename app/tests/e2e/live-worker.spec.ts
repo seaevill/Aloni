@@ -46,6 +46,7 @@ test('a worker\'s first sign-in: the farm is taken from the invitation, the rost
   await expect(page.getByTestId('worker-job')).toContainText('Σπανάκι');
   await expect(page.getByTestId('job-done')).toBeVisible();
   await expect(page.getByTestId('job-skip')).toHaveCount(0);   // the server has no «not done» yet: the demo-only button is not offered on a real farm
+  await expect(page.getByTestId('worker-exit')).toHaveCount(0);   // hata-26: a real worker account has nowhere to «exit» to (the button did nothing): it is the Demo view's button only
 });
 
 test('«Έγινε» without signal waits in the outbox and says so; with signal it goes to the server once, and the job is then done', async ({ page, context }) => {

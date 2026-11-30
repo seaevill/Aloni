@@ -37,6 +37,23 @@ export function addCustomerOrder(orders: KlouvesOrders, map: Record<string, stri
   return { ok: true, orders: { ...orders, products, clients, days, weeks }, map: { ...map, [product]: input.slug } };
 }
 
+export type CustomerWeek = { kind: 'crates'; n: number } | { kind: 'none' } | { kind: 'unknown' };
+
+/** This week's crates for one customer of the list. Orders typed here sit under `own:<id>`; the Κλούβες import (and the Demo season) keep the plain id: both are this customer. A customer with no client entry under either id, while the
+ * order data holds clients nobody has claimed, is «unknown» (not matched yet), never «—». «—» (`none`) is only for a linked customer with nothing this week, or when there is nothing to match against. */
+export function customerWeek(orders: KlouvesOrders | undefined, week: ReadonlyMap<string, number>, customerId: string, ownIds: readonly string[]): CustomerWeek {
+  const ids = [clientIdOf(customerId), customerId];
+  const clients = orders?.clients ?? [];
+  if (!clients.some((c) => ids.includes(c.id))) {
+    const claimed = new Set(ownIds.flatMap((i) => [clientIdOf(i), i]));
+    return clients.some((c) => !claimed.has(c.id)) ? { kind: 'unknown' } : { kind: 'none' };
+  }
+  const sums: Record<string, number> = {};
+  for (const id of ids) { const n = week.get(id); if (n !== undefined) bump(sums, 'n', n); }
+  const n = sums.n;
+  return n !== undefined && n > 0 ? { kind: 'crates', n } : { kind: 'none' };
+}
+
 /** Crates ordered per client in the Monday–Sunday week of `day` (quarters kept exactly). A client with nothing that week is absent from the map: the screen says «—», never 0. */
 export function weekCratesByClient(orders: KlouvesOrders | undefined, day: string): Map<string, number> {
   const sums: Record<string, number> = {};

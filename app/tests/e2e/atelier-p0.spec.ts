@@ -19,8 +19,8 @@ test('Σήμερα (Demo, 375 px): urgent card, numbers and both capture buttons
   expect(await y('weather-strip')).toBeGreaterThan(await y('tasks-counts'));                         // weather after the day's work
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   const colors = await page.evaluate(() => ({ canvas: getComputedStyle(document.body).backgroundColor, card: getComputedStyle(document.querySelector('.card')!).backgroundColor }));
-  expect(colors.canvas).toBe('rgb(245, 242, 233)');                                                  // ivory #F5F2E9
-  expect(colors.card).toBe('rgb(255, 254, 250)');                                                    // warm white #FFFEFA
+  expect(colors.canvas).toBe('rgb(244, 243, 238)');                                                  // --c-bg #F4F3EE (design v2 PLAN §3, dv-3)
+  expect(colors.card).toBe('rgb(255, 255, 255)');                                                    // --c-surface #FFFFFF (dv-3)
   const marker = await page.evaluate(() => { const b = document.querySelector('nav.tabs [aria-current="page"]')!; const s = getComputedStyle(b, '::before'); return [s.content, getComputedStyle(b.querySelector('.ico')!).backgroundColor]; });
   expect(['none', 'normal']).toContain(marker[0]);                                                   // dt-1 (61): the leaf bar on the top edge is gone, the lime pill is the one marker of the current tab
   expect(marker[1]).toBe('rgb(213, 243, 107)');

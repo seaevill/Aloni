@@ -46,7 +46,7 @@ export function More() {
   if (view === 'info') return <Info onBack={() => setView('main')} />;
   if (view === 'weekly') return <WeeklyReport onBack={() => setView('main')} />;
   if (view === 'orders') return <Orders onBack={() => setView('main')} />;
-  if (view === 'customers') return <Customers onBack={() => setView('main')} />;
+  if (view === 'customers') return <Customers onBack={() => setView('main')} onOrders={() => setView('orders')} />;
   if (view === 'money') return <Money onBack={() => setView('main')} />;
   if (view === 'register') return <Register onBack={() => setView('main')} />;
   if (view === 'workers') return <Workers onBack={() => setView('main')} />;

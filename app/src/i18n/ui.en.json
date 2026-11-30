@@ -20,7 +20,7 @@
   "ui.today.plantings.other": "plantings",
   "ui.today.holdUnknown": "+{n} waiting or unknown",
   "ui.today.cut7": "Crates, 7 days",
-  "ui.today.perDay": "per day, logged only",
+  "ui.today.loggedOnly": "logged only",
   "ui.share.title": "Picture to share",
   "ui.share.privacy": "The picture has no worker or field names, location, spraying, product or price. You tap share yourself.",
   "ui.share.crates": "crates this week",

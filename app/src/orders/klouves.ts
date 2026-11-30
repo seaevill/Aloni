@@ -79,6 +79,23 @@ export function suggestCropMap(products: readonly KlProduct[]): Record<string, s
   return out;
 }
 
+/** Product id → crates for the days of one week from its Monday up to `dayIndex` (0 = Monday … 6 = Sunday), all clients. For comparing «last week so far» with «this week so far». An import without per-day data cannot be cut: it returns the whole week. */
+export function weekUpTo(orders: KlouvesOrders, monday: string, dayIndex: number): Record<string, number> {
+  if (!orders.days) return orders.weeks[monday] ?? {};
+  const out: Record<string, number> = {};
+  // The loop counts days from Monday while the index allows: NaN or negative = Monday only, above 6 = the whole week.
+  for (let i = 0; i < 7; i++) {
+    if (i > 0 && !(i <= dayIndex)) break;
+    const day = new Date(Date.parse(`${monday}T00:00:00Z`) + i * DAY).toISOString().slice(0, 10);
+    for (const client of Object.values(orders.days[day] ?? {})) for (const [pid, q] of Object.entries(client)) {
+      const before = out[pid];
+      if (before === undefined) out[pid] = q;
+      else out[pid] = before + q;
+    }
+  }
+  return out;
+}
+
 /** Crates per crop slug for one week; products without a crop (or mapped to nothing) are not counted and are listed in `unmapped`. */
 export function cratesByCrop(week: Record<string, number> | undefined, cropMap: Readonly<Record<string, string>>): { bySlug: Record<string, number>; unmapped: string[] } {
   const bySlug: Record<string, number> = {};
