@@ -12,6 +12,38 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 07:21 Atina — yönetici koşusu 20261130-0519 (haftalık denetim)
+1. **Uygulamada ne değişti:** Uygulamada hiçbir şey değişmedi. Bugün pazartesi; saat 07:00'den sonraki ilk koşu kod işi yerine haftalık denetimi yaptı (bugünkü 12 kod işi sınırı zaten dolmuştu). İki takımın defterindeki ~130 ders okundu ve tekrar edenler aşağıdaki tabloda «kural adayı» olarak toplandı. Şirket bilgi sayfalarında (wiki) 4 eskimiş bilgi tarihli yeni satırla düzeltildi: koşuların artık birbirini zincirle başlatması, 45 dakika kuralındaki yönetim dalı istisnası, altın test sayısının 22/28 olması, ilk tasarım önizlemesinin (#758) senin bakışını beklemesi. Eski satırlar silinmedi.
+2. **Senin için faydası:** Ekip aynı hatayı tekrar tekrar defterine yazıyor; onayladığın adaylar kurala dönüşürse her koşuda zorunlu kontrol olur ve defter kısalır.
+3. **Ne denendi, ne başarısız oldu:** Kural dosyalarına ve defterlere dokunulmadı; bunlar ancak senin açık onayınla değişir. Main yeşil (son kod işi #773: tüm kontroller başarılı). [Önizleme] #758 hâlâ senin cevabını bekliyor; ona dokunulmadı. Başarısız bir şey yok.
+4. **Önerim:** Tablodaki «kurala ekle» satırlarının hepsini onaylaman; «sil» ve «defterde kalsın» satırları da öneriye göre.
+5. **Senden gereken karar:** (a) Aşağıdaki tabloda hangi adaylar kurala eklensin (numara yazman yeter, ör. «A1–A5, B1–B7 evet»)? (b) [Önizleme] #758 (dv-2) birleşsin mi? Diğer tasarım işleri bunu bekliyor.
+
+**Kural adayları (haftalık denetim, 2026-11-30)**
+
+| No | Takım | Kural adayı (tek cümle) | Dayandığı dersler | Öneri |
+|---|---|---|---|---|
+| A1 | aloni-gelistirme | Her iş, maddedeki iddiayı repoda ölçerek başlar (kod ve test aranır, testler koşulur); zaten yapılmış kısım yeniden yazılmaz, yalnızca kalan boşluk yapılır. | is-0, is-3, is-5, q-31 (27 Kas), dv-2 (30 Kas) | kurala ekle |
+| A2 | aloni-gelistirme | Tarihe/saate bağlı her test saati sabitler; düzeltme birkaç farklı sahte tarihte koşturularak kanıtlanır. | bakım orders-per-farm ve yönetici koşusu (28 Kas), bakim-1129, dv-1 (29 Kas); bekçi #636, #698 | kurala ekle |
+| A3 | aloni-gelistirme | Paylaşılan bir seçici, test kimliği ya da menü değişince tüm kullanımları aranır ve sıra/sayı kontrol eden her ekran testi koşulur. | is-7 yönetici, is-9, ev-9 (iki ders, 28 Kas); bekçi #638, #688 | kurala ekle |
+| A4 | aloni-gelistirme | Aynı karar iki yerde veriliyorsa önce tek bir yardımcıda toplanır; her yer onu kullanır. | ev-1, ev-2, ev-3, ev-7 (28 Kas), ar-2b (29 Kas), ev-31 (30 Kas) | kurala ekle |
+| A5 | aloni-gelistirme | Görünen bir değişiklikte önce/sonra resmi PR açılmadan alınır (sonradan eklenen commit bekçi onayını geçersiz kılar). | is-4 (27 Kas), is-6b (27 Kas), ev-27, ar-2a (29 Kas) | kurala ekle |
+| A6 | aloni-gelistirme | Kod denetimi (lint) ipuçları: ekranda metin birleştirme ve sayısal varsayılan yasakları. | is-2c, is-2d, is-10, ev-4, ev-5, ev-24, ev-34 | defterde kalsın (lint zaten zorluyor) |
+| A7 | aloni-gelistirme | Yerel ekran testi ortam notları (Chromium yolu; çevrimdışı simge hatası ortamdan gelir). | is-2, is-2c, is-5, hata-1; bekçi #653, #659, #696, #722, #724, #731, #733 | defterde kalsın (wiki'de de var) |
+| A8 | aloni-gelistirme | Ara sıra düşen testte kök neden yalnızca GitHub'ın hata anı kanıtıyla yazılır; kanıt yoksa test gevşetilmez. | q-2 (27 Kas), ev-45, hata-3, q-2 (30 Kas); bekçi #714, #752 | defterde kalsın (kalite kurallarında zaten var) |
+| A9 | aloni-gelistirme | Yönetici: bekçinin kaydedilmemiş dosyaları kayıt dalına geçmeden kopyalanır; «biten» listesine yalnızca birleşmiş PR girer. | is-2d yönetici, is-8 yönetici | defterde kalsın (yönetici adımlarında var) |
+| B1 | bekçi | Kırmızı→yeşil kanıtı: bekçi kod değişikliğini geçici olarak eski hâline alıp yeni testlerin gerçekten düştüğünü kendisi görür (eski önizleme sunucusunun açık kalmadığını da kontrol eder). | #673, #675, #677, #684, #720, #722, #752, #756, #760, #767, #769, #771 | kurala ekle |
+| B2 | bekçi | Değişen her test beklentisi eski/yeni yan yana okunur; aynı davranışı daha sert kontrol eden yeni test yoksa bu gevşetmedir (RED). | #623, #636, #655, #760, #769, #771 | kurala ekle |
+| B3 | bekçi | Kayıt PR'ında her PR numarası, SHA ve kontrol sonucu GitHub'dan tek tek doğrulanır; rapor metnine güvenilmez. | #598, #622, #726, #744, #751 ve 4 tarihsiz ders | kurala ekle |
+| B4 | bekçi | Takım «bu test main'de de düşüyor» derse aynı komut temiz main'de koşturularak kanıtlanır. | #635, #657, #659, #724, #733 | kurala ekle |
+| B5 | bekçi | Yeni ya da değişen her Yunanca metin terim sözlüğünde aranır; yoksa «bekleyen kararlar»da olduğu doğrulanır. | #604 (iki ders), #608, #659; takım is-11 yönetici | kurala ekle |
+| B6 | bekçi | Görsel PR'da resimler açılıp bakılır, PR'daki boyut sayıları resmin kendisinden ölçülür. | #612, #621, #623 (iki ders), #659 | kurala ekle |
+| B7 | bekçi | PR boyutu GitHub'ın gösterdiği sayıdan değil ekibin ölçüm betiğinden okunur. | #677; takım ev-3 ve ev-5 yönetici | kurala ekle |
+| B8 | bekçi | Bekçi onayı anında kontroller bitmemiş olabilir; onay tek başına birleştirme izni değildir. | #598, #599, #623, #688, #714 | sil (Anayasa 1 ve yönetici §7 zaten söylüyor) |
+| B9 | bekçi | Sığ kopyada SHA doğrulamadan önce geçmiş derinleştirilir; ana dal ilerlediyse üç noktalı fark kullanılır. | #667, #704 | defterde kalsın |
+
+PR'lar: [#773](https://github.com/seaevill/Aloni/pull/773) (birleşti, önceki koşu), [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 07:08 Atina — yönetici koşusu 20261130-0457
 1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi; yalnızca karar motorunun «altın» testleri genişledi. Prototipte bulunan bir hatayı (hastalık işaretli tarlaya ıspanak ekimi önermek) önleyen test artık gerçekten koşuyor: motor yalnızca uygun tarlayı öneriyor, işaretli ve dolu tarlaları gerekçesiyle dışarıda bırakıyor. Rotasyon vakasında motorun bugün yapabildiği kısım da test ediliyor (bekleme uyarısı, «rotasyon bilinmiyor» engeli, ilaç önerisi yok). Durum belgesindeki sayı düzeltildi: 28 test vakasının 22'si tam koşuyor, 6'sı bekliyor.
 2. **Senin için faydası:** Prototipte yapılmış bir hatanın geri gelmesi artık otomatik testle yakalanıyor; belgedeki sayılar gerçek.
