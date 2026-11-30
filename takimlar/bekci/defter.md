@@ -96,3 +96,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-30 (#794): Rapordaki "sıradaki onaylı iş sayısı" iddiasını durum.json'dan `durum==sirada` ve `onay` dolu süzgeciyle say (toplam sirada uzunluğu 165 başka sayıdır); ilk eleman listenin başı değil, bu süzgeçten geçen ilk iştir.
 
 - 2026-11-30 (#795): Kayıt PR'ında "birleşti" iddiasını `pulls/<n>` içindeki `merged` ve `merge_commit_sha` alanıyla, taban SHA ile eşleştirerek doğrula; kontrol listesi aynı üç API çağrısıyla (check-runs, açık PR listesi, pulls/<n>) kapanır.
+- 2026-11-30 · kayıt PR denetimi · Kayıttaki "main kırmızıydı" iddiası CI günlüğündeki başarısız test adı ve iki SHA`nın check-run durumuyla birlikte doğrulanınca yeterli kanıt olur.

@@ -16,6 +16,7 @@ import { BigNum, Card, DetailSheet, ListRow, SheetFact } from './ds';
 import { showUndo } from './Toast';
 import { serverRecordsOn } from '../owner-records/mode';
 import { loadCustomers, type Customer } from './Customers';
+import { Icon } from './icons/Icon';
 
 // Άλλα → «Ταμείο» (F1, docs/milestones/F1.md): the owner's own income/expense book, on THIS phone only. Not official bookkeeping (the screen says so).
 // Rows are never edited or removed: «Διόρθωση» writes an amending row, «Ακύρωση» a void row, and «Αναίρεση» amends the void. Owner app only.
@@ -79,8 +80,8 @@ export function Money({ onBack }: { onBack: () => void }) {
         <p data-testid="money-out">{t('ui.money.out.total', { v: formatMoney(s.outCents) })}</p>
       </Card>
       <div>
-        <button class="btn" data-testid="money-add-in" onClick={() => setView({ kind: 'form', dir: 'in' })}>{t('ui.money.add.in')}</button>
-        <button class="btn secondary" data-testid="money-add-out" onClick={() => setView({ kind: 'form', dir: 'out' })}>{t('ui.money.add.out')}</button>
+        <button class="btn" data-testid="money-add-in" onClick={() => setView({ kind: 'form', dir: 'in' })}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.money.add.in')}</button>
+        <button class="btn secondary" data-testid="money-add-out" onClick={() => setView({ kind: 'form', dir: 'out' })}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.money.add.out')}</button>
       </div>
       {owed.byCustomer.length > 0 && (
         <Card testid="money-owed">

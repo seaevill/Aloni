@@ -36,6 +36,7 @@ export async function bootSync(): Promise<void> {
     transport: async () => (session.value && syncEnabled.value ? httpTransport({ url: BACKEND.url, apiKey: BACKEND.apiKey, token }) : undefined),   // OFF until the wizard (or an invitation) switched it on
     farm: () => (syncEnabled.value ? realFarmId.value : ''), // the REAL farm only: the Demo farm never syncs; reading the switch here restarts the rounds when it turns on
     online: () => online.value,
+    media: (m) => httpMediaPut({ url: BACKEND.url, apiKey: BACKEND.apiKey, token }, realFarmId.value)(m),   // photo bytes go up in every round, after the records
     changed: () => { dataVersion.value++; void refreshPending(db); },
   }, EVERY_MS);
 }

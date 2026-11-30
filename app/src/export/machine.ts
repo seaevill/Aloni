@@ -61,7 +61,7 @@ export function machineLines(d: RegisterData, holder: Holder): MachineLine[] {
 }
 
 /** What a person must still fill in, per record: a field the Annex asks for that the app does not hold (empty in the machine file). */
-export const FILL_IN = ['missing_product_name', 'missing_treated_area', 'missing_authorisation_number', 'missing_start_time', 'missing_iacs_parcel_id', 'missing_eppo_code', 'missing_bbch_stage', 'dose_not_per_area'] as const;
+export const FILL_IN = ['missing_product_name', 'missing_treated_area', 'missing_authorisation_number', 'missing_start_time', 'missing_iacs_parcel_id', 'missing_eppo_code', 'missing_bbch_stage', 'dose_not_per_area', 'missing_holder'] as const;
 export type FillIn = (typeof FILL_IN)[number];
 export function fillInOf(line: MachineLine): FillIn[] {
   const out: FillIn[] = [];
@@ -77,11 +77,14 @@ export function fillInOf(line: MachineLine): FillIn[] {
 }
 
 /** The warnings, one line per spray record and code: the app's own flags (label_unsigned, dose_outside_label, max_apps_exceeded, late_entry, ...) AND the «fill in» codes (missing_*). */
-export function warningLines(d: RegisterData): Array<{ record_id: string; warning_code: string }> {
+/** The producer name or ΑΦΜ is empty (whitespace counts as empty): read only, nothing is filled in. It is entered under Πληροφορίες (name) and in the register (ΑΦΜ). */
+export const holderMissing = (h: Holder): boolean => h.name.trim() === '' || h.vatId.trim() === '';
+export function warningLines(d: RegisterData, holder?: Holder): Array<{ record_id: string; warning_code: string }> {
   const flags = acceptedSprays(d.sprays).flatMap((s) => (Array.isArray(s.flags) ? (s.flags as unknown[]) : []).filter((f): f is string => typeof f === 'string').map((f) => ({ record_id: text(s.id), warning_code: f })));
   const seen = new Set<string>();
   const fill = machineLines(d, { name: '', vatId: '' }).flatMap((l) => fillInOf(l).map((code) => ({ record_id: l.record_id, warning_code: code }))).filter((w) => { const k = `${w.record_id}|${w.warning_code}`; if (seen.has(k)) return false; seen.add(k); return true; });
-  return [...flags, ...fill];
+  const who = holder && holderMissing(holder) ? acceptedSprays(d.sprays).map((sp) => ({ record_id: text(sp.id), warning_code: 'missing_holder' })) : [];   // one line per record, like every other code
+  return [...flags, ...fill, ...who];
 }
 
 const cell = (v: string): string => (/[",\r\n]/.test(v) ? `"${v.split('"').join('""')}"` : v);
@@ -92,5 +95,5 @@ export function toMachineCsv(head: readonly string[], rows: ReadonlyArray<readon
 
 /** The same lines and warnings as the CSV files, as one machine-readable JSON document. Nothing is added or computed here beyond what the CSV holds. */
 export function toMachineJson(d: RegisterData, holder: Holder, generatedAt: string): string {
-  return `${JSON.stringify({ regulation: 'Regulation (EU) 2023/564', format_version: 1, generated_at: generatedAt, holder: { name: holder.name, vat_id: holder.vatId }, records: machineLines(d, holder), warnings: warningLines(d) }, undefined, 2)}\n`;
+  return `${JSON.stringify({ regulation: 'Regulation (EU) 2023/564', format_version: 1, generated_at: generatedAt, holder: { name: holder.name, vat_id: holder.vatId }, records: machineLines(d, holder), warnings: warningLines(d, holder) }, undefined, 2)}\n`;
 }
