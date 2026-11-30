@@ -873,9 +873,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-30",
+        "sonuc": "Birleşti 233823b (PR #771): doz kontrolü hiç olmayan taslak ilaçlama «dose_check_unknown» ile engelli; FROST/SPRAY-WIN/STOCK durum kaydı imzalı değilse bilgi satırı (bildirim yok); SALT ve supplyTable Atina günü. Bekçi ONAY 443d9b4, tüm kontroller yeşil.",
+        "pr": 771
+      }
     },
     {
       "id": "ev-16",
@@ -1556,12 +1560,12 @@
   ],
   "gunluk": {
     "tarih": "2026-11-30",
-    "kod_isi": 10
+    "kod_isi": 11
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261130-0419 (zincir) — ev-34",
-    "sonuc": "Main 1f43cad yeşil. simdi boştu; dv-* önizleme #758'i beklediği için ilk bağımsız onaylı iş ev-34 alındı. Takım PR #769, bekçi ONAY acfad1e, CI yeşil, birleşti 2eb0a1d. Kod işi 10/12. Zincir: evet."
+    "is": "yönetici koşusu 20261130-0440 — ev-35",
+    "sonuc": "Main 22528ba yeşil. simdi boştu; dv-* önizleme #758'i beklediği için ilk bağımsız onaylı iş ev-35 alındı. Takım PR #771, bekçi ONAY 443d9b4, CI yeşil, birleşti 233823b. Kod işi 11/12. Zincir: evet."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }

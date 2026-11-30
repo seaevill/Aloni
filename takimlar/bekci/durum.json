@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-30",
   "son_denetim": {
-    "pr": "769",
-    "sha": "acfad1e4ae1033335fe2266e729ec02f27f804bf",
-    "takim": "aloni-gelistirme (ev-34)",
-    "karar": "ONAY (STOCK okunamayan parti/karışık birim artık stock_unknown/stock_unit_mismatch; tekrarlı dikim kimliği bir kez sayılır, farklı rakamlı tekrar bilinmiyor; 6 yeni test tabanda kırmızı, 217 + 1044 test yeşil, tsc ve lint temiz)"
+    "pr": "771",
+    "sha": "443d9b429270b0f19c0145df913609b94c398d8f",
+    "takim": "aloni-gelistirme (ev-35)",
+    "karar": "ONAY (taslak ilaçlamada doz kontrolü hiç yoksa dose_check_unknown engeli; FROST/SPRAY-WIN/STOCK durum kaydı yoksa bilgi satırı; SALT ve supplyTable Atina günü; 9 yeni test tabanda kırmızı, 229 + golden 12 yeşil; eski testler daraltıldı ama sertleştirildi)"
   },
   "denetim_sayaci": {
-    "onay": 66,
+    "onay": 67,
     "red": 7
   }
 }

@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 06:50 Atina — yönetici koşusu 20261130-0440
+1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi; değişiklik karar motorunda. (a) Taslak bir ilaçlamanın doz kontrolü hiç yapılmamışsa motor artık sessiz kalmıyor; «doz kontrolü bilinmiyor» deyip onu engelli sayıyor. (b) Don, ilaçlama penceresi ve stok kurallarında ziraat mühendisi onayı kaydı yoksa motor artık boş kalmıyor; «bu kural onaysız, karar vermiyor» diye bilgi satırı çıkarıyor. Bildirim gönderilmiyor. (c) Tuzluluk ve haftalık arz hesabı artık günü Atina saatine göre sayıyor (önceden gece 00:00–02:00 arası bir önceki güne düşebiliyordu).
+2. **Senin için faydası:** Boş bir ekran «her şey yolunda» gibi okunmuyor; motor bilmediğini ya da onaysız olduğunu açıkça söylüyor. Gece yarısından hemen sonraki kayıtlar doğru haftaya giriyor.
+3. **Ne denendi, ne başarısız oldu:** 12 yeni test yazıldı; bekçi eski kodda 9'unun kırmızı olduğunu kendisi gördü. Karar motorunun 229 testi ve altın testler yeşil. İki eski test, yeni ayrı uyarıyı sayacak şekilde daraltıldı; bekçi bunun gevşetme olmadığını, altın testin daha sıkı olduğunu doğruladı. iPhone tarayıcısı (WebKit) dahil tüm otomatik kontroller yeşil. Bekçi ONAY verdi, iş birleşti. Eksik kalan: uygulama ekranları yeni «doz kontrolü bilinmiyor» uyarısını henüz göstermiyor (motor çıktısında var).
+4. **Önerim:** Sıradaki bağımsız iş ev-16 (altın testler: işaretli tarlaya ekim önerilmesin).
+5. **Senden gereken karar:** (a) [Önizleme] #758 (dv-2) birleşsin mi? Tüm tasarım işleri bunu bekliyor. (b) Önceki koşudan: son kullanma tarihi hiç yazılmamış ilaç partisi de «stok bilinmiyor» saysın mı?
+
+PR'lar: [#771](https://github.com/seaevill/Aloni/pull/771) (birleşti), [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 06:19 Atina — yönetici koşusu 20261130-0419
 1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi; değişiklik karar motorunun stok ve hasat hesabında. (a) Aynı ilacın iki partisi farklı birimle yazıldıysa (örneğin biri litre, biri kilo) motor artık birini ötekinin üstüne yazmıyor ve birimi çevirmiyor; «birim farklı, bilinmiyor» diyor. (b) Miktarı ya da yazılmış son kullanma tarihi okunamayan bir parti (örneğin 30 Şubat) artık sayılmıyor; o ilaç için «yeter / yetmez» denmiyor, «stok bilinmiyor» deniyor. (c) Aynı ekim iki kez kayıtlıysa haftalık arz ve hasat tahmininde bir kez sayılıyor; iki kayıt farklı rakam söylüyorsa toplanmıyor, «bilinmiyor» oluyor.
 2. **Senin için faydası:** Eksik ya da çelişkili stok bilgisi yanlış bir «yeterli» sonucuna dönüşmüyor; motor bilmediğini söylüyor.
