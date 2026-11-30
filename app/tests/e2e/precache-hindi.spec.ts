@@ -13,7 +13,7 @@ test('the first install does not carry the Hindi font; the rule that caches it o
   const sw = readFileSync(SW, 'utf8');
   expect(sw).not.toMatch(/url:"assets\/noto-sans-devanagari[^"]*\.woff2"/);        // not a precache entry
   expect(sw).toContain('font-hindi');                                              // cached on first use instead
-  expect(sw).toMatch(/commissioner-latin-wght-normal[^"]*\.woff2/);               // the fonts the Greek screen needs stay in the first install
+  expect(sw).not.toMatch(/commissioner/);                                           // dv-4: Greek, Latin and Turkish use the system font, so no text font is in the first install
 });
 
 test('Hindi on the worker screen really uses the Hindi font', async ({ page }) => {
