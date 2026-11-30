@@ -1570,8 +1570,8 @@
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261130-0519 — haftalık denetim (pazartesi, 07:00 sonrası ilk koşu)",
-    "sonuc": "Main ffef010: son kod işi #773 tüm kontroller yeşil. simdi boş; #758 (dv-2) gorsel_onay bekliyor, dokunulmadı. Kod işi yok (12/12 ve denetim koşusu). /denetim 1–3: 18 satırlık kural adayı tablosu REPORT.md'de (A1–A9, B1–B9); kurallar.md ve defter.md'ye dokunulmadı. Wiki: 4 tarihli yeni satır (zincir, 45 dk istisnası, altın sayı 22/28, #758). Zincir: hayır (sınır dolu)."
+    "is": "yönetici koşusu 20261130-0619 — yalnızca rapor",
+    "sonuc": "Main bed3af0 tüm kontroller yeşil. simdi boş; #758 (dv-2) gorsel_onay yok, dokunulmadı. Bugünkü kod işi sınırı dolu (12/12): kod işi yok, ajan koşmadı. Günlük tasarım incelemesi 09:00 Atina sonrası ilk koşuda. Zincir: hayır (sınır dolu)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
