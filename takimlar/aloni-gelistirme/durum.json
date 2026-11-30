@@ -338,7 +338,19 @@
         "sonuc": "[Önizleme] #758 açık, birleştirilmedi: bekçi ONAY (1d42659), tüm kontroller yeşil. Maddenin çoğu main'de zaten vardı (CSS taraması, 7:1 kontrast, sabit değer sayısı 0); eklenen: aynı özel değişkenin iki kez tanımını yakalayan test (tokens.css'ten etkin değeri aynı 22 ikiz satır silindi) ve düşük kontrast kaçma denemesi. Önce/sonra resmi bayt bayt aynı: görünür değişiklik yok.",
         "pr": 758
       },
-      "gosterim": true
+      "gosterim": true,
+      "gorsel_onay": "Bora, 30 Kasım 2026: «Evet, birleşsin» (#758)"
+    },
+    {
+      "id": "hata-4",
+      "baslik": "[Hata] Σήμερα'da yüzen «+» düğmesi 375 px'te «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, #733) sağ ucunu örtüyor; hata-2'nin örtüşme testi bu satırı da kapsasın (kırmızı önce), düğme ya da satır kalkmaz; 320/375/390 px.",
+      "kaynak": "docs/autopilot/REPORT.md, tasarım tutanağı 30 Kasım (koşu 20261130-0719)",
+      "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     },
     {
       "id": "dv-3",
