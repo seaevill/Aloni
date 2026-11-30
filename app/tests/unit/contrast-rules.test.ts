@@ -81,6 +81,12 @@ describe('the guard itself cannot be slipped past', () => {
   it('catches the 2026-11 refused-mark pair (dark text on the dark red, 1.36:1)', () => {
     expect(only('.x { background:var(--blocked-bg, var(--lime-soft)); color:var(--fg); }')!.ratio!).toBeLessThan(2);
   });
+  it('catches a pair that only reaches 6:1 (the bar is 7:1, not 4.5:1)', () => {
+    const six = tokensOf(':root { --a:#767676; --b:#ffffff; }');   // 4.5:1 is not enough either
+    expect(rulePairs('.x { color:var(--a); background:var(--b); }', six)[0]!.ratio!).toBeLessThan(7);
+    const near = tokensOf(':root { --a:#595959; --b:#ffffff; }');   // 7.0:1 on white: right at the line
+    expect(rulePairs('.x { color:var(--a); background:var(--b); }', near)[0]!.ratio!).toBeGreaterThanOrEqual(7);
+  });
   it('passes the repaired pair', () => expect(only('.x { background:var(--blocked-bg); color:var(--blocked-fg); }')!.ratio!).toBeGreaterThanOrEqual(7));
   it('an unknown variable is not computable (null), and a fallback is used only when it is a real colour', () => {
     expect(only('.x { color:var(--nope); background:var(--card); }')!.ratio).toBeNull();

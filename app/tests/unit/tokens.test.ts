@@ -67,3 +67,25 @@ describe('no literal look values outside tokens.css', () => {
     expect([...used].filter((u) => !defined.has(u))).toEqual([]);
   });
 });
+
+// One custom property is declared ONCE per rule and ONCE in :root across all stylesheets: a twin line goes stale when only one copy is edited (UI-08).
+const declaredTwice = (text: string): string[] => [...strip(text).matchAll(/([^{}]+)\{([^{}]*)\}/g)].flatMap((m) => {
+  const names = [...m[2].matchAll(/(--[\w-]+)\s*:/g)].map((d) => d[1]);
+  return names.filter((n, i) => names.indexOf(n) !== i).map((n) => `${m[1].trim()} { ${n} }`);
+});
+describe('no custom property is declared twice', () => {
+  it('no rule of any stylesheet in src/ui declares the same custom property twice', () => {
+    const files = walk('ui').filter((f) => f.endsWith('.css'));
+    expect(files.length).toBeGreaterThan(20);
+    expect(files.flatMap((f) => declaredTwice(read(f)).map((d) => `${f}: ${d}`))).toEqual([]);
+  });
+  it('a :root custom property lives in ONE stylesheet only', () => {
+    const owners = new Map<string, Set<string>>();
+    for (const f of walk('ui').filter((x) => x.endsWith('.css'))) for (const m of strip(read(f)).matchAll(/(?<![\w-])(:root)\s*\{([^{}]*)\}/g)) for (const d of m[2].matchAll(/(--[\w-]+)\s*:/g)) owners.set(d[1], (owners.get(d[1]) ?? new Set()).add(f));
+    expect([...owners].filter(([, fs]) => fs.size > 1).map(([n, fs]) => `${n}: ${[...fs].join(', ')}`)).toEqual([]);
+  });
+  it('escape attempt: the check goes red on a twin line, also when the twin sits far from the first copy', () => {
+    expect(declaredTwice(':root{--a:1px;--b:2px;--a:1px}')).toEqual([':root { --a }']);
+    expect(declaredTwice(':root{--a:1px} .x{--a:2px}')).toEqual([]);   // a scoped override in another rule is a theme, not a twin
+  });
+});
