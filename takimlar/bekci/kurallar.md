@@ -25,3 +25,15 @@ Farkın içinde şunlardan biri varsa başka hiçbir şeye bakmadan RED ver:
 - Her RED gerekçesi bir madde numarasına ve bir dosya/satıra dayanır. Dayanağı olmayan gerekçe yazılmaz.
 - Emin olmadığın şeyi RED sebebi yapma; "not" olarak ekle.
 - Aynı PR için üçüncü kez çağrıldıysan karar verme; "iki düzeltme hakkı doldu, Bora'ya bildir" yaz.
+
+## Haftalık denetim 2026-11-30
+
+Eklendi: 2026-11-30, haftalık denetim, Bora onayı («Evet, önerildiği gibi»).
+
+11. Kırmızı→yeşil kanıtı: bekçi kod değişikliğini geçici olarak eski hâline alıp yeni testlerin gerçekten düştüğünü kendisi görür (eski önizleme sunucusunun açık kalmadığını da kontrol eder).
+12. Değişen her test beklentisi eski/yeni yan yana okunur; aynı davranışı daha sert kontrol eden yeni test yoksa bu gevşetmedir (RED).
+13. Kayıt PR'ında her PR numarası, SHA ve kontrol sonucu GitHub'dan tek tek doğrulanır; rapor metnine güvenilmez.
+14. Takım «bu test main'de de düşüyor» derse aynı komut temiz main'de koşturularak kanıtlanır.
+15. Yeni ya da değişen her Yunanca metin terim sözlüğünde aranır; yoksa «bekleyen kararlar»da olduğu doğrulanır.
+16. Görsel PR'da resimler açılıp bakılır, PR'daki boyut sayıları resmin kendisinden ölçülür.
+17. PR boyutu GitHub'ın gösterdiği sayıdan değil ekibin ölçüm betiğinden okunur.
