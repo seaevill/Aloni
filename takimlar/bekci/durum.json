@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-30",
   "son_denetim": {
-    "pr": "771",
-    "sha": "443d9b429270b0f19c0145df913609b94c398d8f",
-    "takim": "aloni-gelistirme (ev-35)",
-    "karar": "ONAY (taslak ilaçlamada doz kontrolü hiç yoksa dose_check_unknown engeli; FROST/SPRAY-WIN/STOCK durum kaydı yoksa bilgi satırı; SALT ve supplyTable Atina günü; 9 yeni test tabanda kırmızı, 229 + golden 12 yeşil; eski testler daraltıldı ama sertleştirildi)"
+    "pr": "782",
+    "sha": "8eb4c5c647dc3a45a0132eb4709aa314399938cb",
+    "takim": "aloni-gelistirme (yönetici kayıt PR'ı)",
+    "karar": "ONAY (yalnız REPORT.md ve durum.json değişti; sır yok; main beb0c14 yeşil, #781 birleşti, açık PR #779/#508/#782, kod_isi=12, simdi=null)"
   },
   "denetim_sayaci": {
-    "onay": 67,
+    "onay": 68,
     "red": 7
   }
 }
