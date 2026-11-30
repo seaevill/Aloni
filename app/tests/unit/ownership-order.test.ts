@@ -38,6 +38,12 @@ describe('an amending spray row copies only the columns the phone writes (F2, F9
     for (const k of Object.keys(r.row)) expect(contract.job_spray, k).toContain(k);
     for (const k of ['chain_no', 'hash', 'received_at', 'created_by', 'server_seq', 'local_only_note', 'actor_id', 'device_id']) expect(r.row, k).not.toHaveProperty(k);
   });
+  it('the Reg. (EU) 2023/564 fields of the original (bbch, prescription_no) stay on the waiting entry and on the correction', () => {
+    const w = buildWaitEntry({ ...unknownWait, bbch: '14', prescription_no: '123' }, '7', '24', '2026-11-21T08:00:00Z', 'sp3', 'label');
+    expect(w.ok && w.row).toMatchObject({ bbch: '14', prescription_no: '123' });
+    const c = buildCorrection({ ...pulled, bbch: '14', prescription_no: '123' }, input, { movements: [], lotBalance: undefined }, F, '2026-11-21T08:00:00Z', ids);
+    expect(c.ok && c.spray).toMatchObject({ bbch: '14', prescription_no: '123' });
+  });
   it('saved on the owner phone, the amending row names the owner and the owner phone, not the worker', async () => {
     const db = await newDb();
     const r = buildWaitEntry(unknownWait, '7', '24', '2026-11-21T08:00:00Z', 'sp2', 'label');
