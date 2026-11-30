@@ -115,11 +115,7 @@
 }
 
 .crop-card {
-  margin-block: 0;
-}
-
-.crop-card + .crop-card {
-  border-block-start: 0;
+  margin-block: 0 var(--sp-10);   /* dt-1 (41): the rows are separate cards with a gap, as on Χωράφια */
 }
 
 /* «Ρυθμός συγκομιδής» and «Από τις καταγραφές σας» on the crop page */

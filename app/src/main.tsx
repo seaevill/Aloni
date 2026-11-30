@@ -22,6 +22,7 @@ void initDb().finally(async () => {
   await loadSun().catch(() => undefined);      // «Φως ημέρας» before the first screen: no flash of the normal look
   await ensureLang(lang.value).catch(() => undefined);      // the phone's language (not Greek) is loaded before the first screen
 
+  document.querySelector('#app > .splash')?.remove();      // the static opening logo from index.html goes when the first real screen is drawn (it used to stay under every page)
   if (import.meta.env.VITE_DS_GALLERY === 'true' && location.search.includes('ds-gallery')) { const { Gallery } = await import('./ui/ds/Gallery'); render(<Gallery />, document.getElementById('app')!); return; }   // never in production
   render(<App />, document.getElementById('app')!); void bootSync();
   void ensureAllLangs().catch(() => undefined);      // warm the other languages right after the first screen (they are then in the cache before the phone goes offline)

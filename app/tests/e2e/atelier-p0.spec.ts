@@ -21,9 +21,9 @@ test('Σήμερα (Demo, 375 px): urgent card, numbers and both capture buttons
   const colors = await page.evaluate(() => ({ canvas: getComputedStyle(document.body).backgroundColor, card: getComputedStyle(document.querySelector('.card')!).backgroundColor }));
   expect(colors.canvas).toBe('rgb(245, 242, 233)');                                                  // ivory #F5F2E9
   expect(colors.card).toBe('rgb(255, 254, 250)');                                                    // warm white #FFFEFA
-  const marker = await page.evaluate(() => { const s = getComputedStyle(document.querySelector('nav.tabs [aria-current="page"]')!, '::before'); return [s.content, s.height]; });
-  expect(marker[0]).not.toBe('none');                                                                // the leaf marker above the current tab
-  expect(marker[1]).toBe('3px');
+  const marker = await page.evaluate(() => { const b = document.querySelector('nav.tabs [aria-current="page"]')!; const s = getComputedStyle(b, '::before'); return [s.content, getComputedStyle(b.querySelector('.ico')!).backgroundColor]; });
+  expect(['none', 'normal']).toContain(marker[0]);                                                   // dt-1 (61): the leaf bar on the top edge is gone, the lime pill is the one marker of the current tab
+  expect(marker[1]).toBe('rgb(213, 243, 107)');
   await page.getByTestId('harvest-open').click();                                                     // harvest capture: one tap from here
   await expect(page.getByTestId('harvest-crates')).toBeVisible();
 });
