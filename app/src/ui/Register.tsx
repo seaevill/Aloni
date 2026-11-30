@@ -15,6 +15,7 @@ import { ErrorState } from './states';
 import { useRows } from './useRows';
 import type { Flag } from '../spray/spray';
 import type { DoseUnit } from '@aloni/rules-core';
+import { RegisterFillByCause } from './RegisterFillByCause';
 import { RegisterFillIn } from './RegisterFillIn';
 import { ParcelForm } from './ParcelForm';
 import type { Row } from '../db/schema';
@@ -70,6 +71,7 @@ export function Register({ onBack }: { onBack: () => void }) {
       </header>
       <p class="badge blocked" data-testid="register-draft">{t('register.draft')}</p>
       {all.some((q) => q.failed) && <ErrorState onRetry={retry} />}
+      {ready && <RegisterFillByCause data={data} readOnly={demo} onParcel={setEditParcel} />}
       {ready && <RegisterFillIn data={data} readOnly={demo} onParcel={setEditParcel} />}
       <p class="muted">{t('register.generated', { d: formatDateTimeYear(new Date().toISOString()) })}</p>
       <p class="muted" data-testid="register-holder">{holderLine}</p>
