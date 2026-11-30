@@ -152,6 +152,13 @@ export function acceptedSprays(rows: readonly Row[]): Row[] {
   return kept.filter((r) => !amended.has(r.id) && !refused.has(String(r.id)));
 }
 
+/**
+ * The columns of a spray record the phone itself writes (job_spray in supabase/tests/phone-columns.json, without the two ids the repo stamps). An amending row copies ONLY these from the row it
+ * amends: a pulled row also carries server-owned columns (chain_no, hash, ...) that the server refuses, and the original author's actor_id/device_id, which are not the corrector's (F2, F9).
+ */
+export const SPRAY_COPY_COLUMNS = ['amend_reason', 'amends_id', 'applicator_id', 'created_at', 'dose_str', 'dose_unit', 'farm_id', 'flags', 'id', 'job_id', 'label_state', 'label_use_id', 'lot_key', 'note', 'phi_days', 'phi_source', 'phi_until', 'product_id', 'qty_str', 'rei_hours', 'rei_until', 'sprayed_at', 'started_at', 'water_l'] as const;
+const copyColumns = (original: Row): Row => Object.fromEntries(SPRAY_COPY_COLUMNS.filter((k) => k in original).map((k) => [k, original[k]])) as Row;
+
 /** A waiting period typed by Bora from the label, for a spray whose PHI is unknown: a NEW row, the original stays. Only offered while the PHI is unknown, so it can never shorten a known one. */
 export type WaitEntry = { ok: true; row: Row } | { ok: false; phi: boolean; rei: boolean; known: boolean; reason: boolean };
 /** Bora's entry of the label's waiting periods is a NEW row that amends the original; it says WHY (a correction always has a reason: who, when and why stay traceable). */
@@ -163,7 +170,7 @@ export function buildWaitEntry(original: Row, phiText: string, reiText: string, 
   const sprayedAt = String(original.sprayed_at);
   const pe = phiEnd(sprayedAt, phi);
   const re = reiEnd(sprayedAt, rei);
-  const { phi_until: _a, rei_until: _b, ...rest } = original;
+  const { phi_until: _a, rei_until: _b, ...rest } = copyColumns(original);
   return { ok: true, row: { ...rest, id, amends_id: original.id, phi_days: phiText.trim(), rei_hours: reiText.trim(), phi_source: 'manual', amend_reason: reason.trim(), created_at: nowIso, ...(pe.known ? { phi_until: pe.value } : {}), ...(re.known ? { rei_until: re.value } : {}) } };
 }
 
@@ -199,7 +206,7 @@ export function buildCorrection(original: Row, input: CorrectionInput, ctx: Corr
   };
   if (Object.values(errors).some(Boolean) || !dose || !input.doseUnit) return { ok: false, errors };
 
-  const { phi_until: _p, rei_until: _r, note: _n, water_l: _w, received_at: _rc, started_at: _s, bbch: _b, prescription_no: _pn, ...rest } = original;
+  const { phi_until: _p, rei_until: _r, note: _n, water_l: _w, started_at: _s, ...rest } = copyColumns(original);
   const flags = (Array.isArray(original.flags) ? original.flags : []) as Flag[];
   const spray: Row = {
     ...rest, id: ids.spray, farm_id: farmId, amends_id: original.id, amend_reason: input.reason.trim(), created_at: nowIso,

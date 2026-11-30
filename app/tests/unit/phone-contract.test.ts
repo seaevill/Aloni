@@ -83,8 +83,8 @@ describe('phone ↔ server contract', () => {
     const used = new Set<string>();
     const ordered = [...writes.map((w) => { const op = ops.find((o) => !used.has(o.op_id) && o.table === w.table && o.row_id === w.row.id && o.op === w.op); if (!op) throw new Error(`no op for ${w.table}`); used.add(op.op_id); return op; }), ops.find((o) => o.table === 'settings')!];
     const stable = (text: string) => ops.reduce((t, o) => t.split(o.device_id).join('phone-device').split(o.actor_id).join('phone-actor'), text); // random ids of this run → fixed text
-    const opsFile = (JSON.parse(stable(JSON.stringify(ordered))) as Array<Record<string, unknown>>).map(({ status: _status, ...o }, i) => ({ ...o, op_id: id(1000 + i), at: now }));
-    out.__op_fields = [...new Set(ops.flatMap((o) => Object.keys(o)))].sort();
+    const opsFile = (JSON.parse(stable(JSON.stringify(ordered))) as Array<Record<string, unknown>>).map(({ status: _status, seq: _seq, ...o }, i) => ({ ...o, op_id: id(1000 + i), at: now }));
+    out.__op_fields = [...new Set(ops.flatMap((o) => Object.keys(o)))].filter((k) => k !== 'seq').sort();   // `seq` is the phone's own send order: toWire never sends it, so it is not part of the contract
     expect(Object.keys(out).sort()).toEqual(['__op_fields', 'crop_targets', 'crops', 'customer_orders', 'customers', 'day_notes', 'job_harvest', 'job_plantings', 'job_spray', 'jobs', 'label_uses', 'media', 'observations', 'parcels', 'plantings', 'products', 'settings', 'soil_tests', 'stock_lots', 'stock_movements', 'worker_cards', 'workers']);
     // the contract file has one line per table, so a change shows as one changed line
     if (process.env.UPDATE_CONTRACT) { writeFileSync(FILE, `{\n${Object.entries(out).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);  writeFileSync(OPS, `${JSON.stringify(opsFile)}\n`); }
