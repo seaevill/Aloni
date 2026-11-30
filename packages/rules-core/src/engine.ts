@@ -264,7 +264,7 @@ function salinity(s: Snapshot): Output[] {
 /** STOCK: low stock before the next planned spray (a block when it is not even enough), expired and soon-to-expire lots. Needs signed thresholds; never notifies yet. */
 function stock(s: Snapshot): Output[] {
   if (s.ruleStatus.STOCK !== 'signed' || !s.stock) return [];
-  const sev = { stock_low: 'medium', stock_insufficient: 'high', stock_expired: 'low', stock_expiring: 'low' } as const;
+  const sev = { stock_low: 'medium', stock_insufficient: 'high', stock_expired: 'low', stock_expiring: 'low', stock_unknown: 'low', stock_unit_mismatch: 'low' } as const;
   return stockHits(s.stock, s.asOf).map((h) => blank({ rule_id: 'STOCK', kind: h.category === 'stock_insufficient' ? 'block' : 'alert', category: h.category, severity: sev[h.category], product_ids: [h.productId], values: h.values }));
 }
 

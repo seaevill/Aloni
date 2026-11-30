@@ -37,10 +37,26 @@ describe('STOCK', () => {
     expect(stockHits(base({ lots: [lot('P', '0.1'), lot('P', '0.07')], planned: [plan('P', '1.5', '0.06')] }), NOW)[0]).toMatchObject({ category: 'stock_low', values: { qty: '0.17', threshold_qty: '0.18' } });
   });
 
-  it('a missing or unreadable input gives NO alert (it cannot be judged), never a guessed one', () => {
-    expect(stockHits(base({ lots: [lot('P', ''), lot('Q', '0,5')], planned: [plan('P', '1.5', '0.06'), plan('Q', '', '0.06')] }), NOW)).toEqual([]);
-    expect(stockHits(base({ lots: [lot('P', '0.1')], planned: [{ ...plan('P', '1.5', '0.06'), doseUnit: 'kg' }] }), NOW)).toEqual([]); // another unit: not compared
-    expect(stockHits(base({ lots: [lot('P', '0.1', 'soon')], planned: [] }), NOW)).toEqual([]);          // a date that is not a date
+  it('an unreadable quantity or expiry is never read as fine: the lot is not counted and the product says «stock unknown»', () => {
+    expect(stockHits(base({ lots: [lot('P', '')], planned: [plan('P', '1.5', '0.06')] }), NOW)).toEqual([{ productId: 'P', category: 'stock_unknown', values: { unknown_lots: 1 } }]);
+    expect(stockHits(base({ lots: [lot('P', '0.5', '2026-02-30')], planned: [] }), NOW)).toEqual([{ productId: 'P', category: 'stock_unknown', values: { unknown_lots: 1 } }]); // an impossible date (V8 would roll it over)
+    expect(stockHits(base({ lots: [lot('P', '0.1', 'soon')], planned: [] }), NOW)).toEqual([{ productId: 'P', category: 'stock_unknown', values: { unknown_lots: 1 } }]);
+  });
+
+  it('escape attempt: an unknown lot next to a readable one never lets the readable one judge «enough» or «insufficient»', () => {
+    const h = stockHits(base({ lots: [lot('P', '0.01'), lot('P', '', '2027-01-01')], planned: [plan('P', '1.5', '0.06')] }), NOW);
+    expect(h.map((x) => x.category)).toEqual(['stock_unknown']);
+  });
+
+  it('lots in different units are not converted and the last one does not erase the first: «unit differs: unknown»', () => {
+    const ml = { productId: 'P', qty: parseDecimal('200'), unit: 'ml', expiry: undefined };
+    const h = stockHits(base({ lots: [lot('P', '0.5'), ml], planned: [plan('P', '10', '0.1')] }), NOW);
+    expect(h).toEqual([{ productId: 'P', category: 'stock_unit_mismatch', values: { units: ['L', 'ml'] } }]);
+  });
+
+  it('a planned use in another unit is not compared and a missing planned input gives no sufficiency alert', () => {
+    expect(stockHits(base({ lots: [lot('P', '0.1')], planned: [{ ...plan('P', '1.5', '0.06'), doseUnit: 'kg' }] }), NOW)).toEqual([]);
+    expect(stockHits(base({ lots: [lot('Q', '0.5')], planned: [plan('Q', '', '0.06')] }), NOW)).toEqual([]);
   });
 
   it('the day is the Athens day, not the UTC day, and the expiring window is inclusive', () => {

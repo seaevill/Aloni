@@ -35,6 +35,20 @@ function day(date: string): number {
 const nonnegative = (value: number | undefined): value is number => value !== undefined && Number.isFinite(value) && value >= 0;
 
 /**
+ * One row per planting id. A repeated row with the same figures is counted once; a repeated id with different figures cannot be
+ * judged, so it is returned as unknown (wait 'unknown') and is never summed.
+ */
+export function uniquePlantings(plantings: readonly HarvestForecastPlanting[]): HarvestForecastPlanting[] {
+  const seen = new Map<string, HarvestForecastPlanting>();
+  for (const p of plantings) {
+    const first = seen.get(p.id);
+    if (!first) seen.set(p.id, p);
+    else if (JSON.stringify(first) !== JSON.stringify(p)) seen.set(p.id, { id: p.id, cropId: first.cropId, wait: 'unknown' });
+  }
+  return [...seen.values()];
+}
+
+/**
  * Forward volume from the caller's Athens calendar day, inclusive. Existing
  * waits are supplied by the planting gate. This model never clears a hold.
  */
@@ -46,7 +60,7 @@ export function harvestForecast(from: string, plantings: readonly HarvestForecas
   const crops = new Map<string, CropForecast>();
   let crates7 = 0;
   let crates28 = 0;
-  for (const p of plantings) {
+  for (const p of uniquePlantings(plantings)) {
     if (p.wait === 'held') {
       heldIds.push(p.id);
       continue;

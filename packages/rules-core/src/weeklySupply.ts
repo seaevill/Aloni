@@ -1,4 +1,4 @@
-import type { HarvestForecastPlanting } from './harvestForecast';
+import { uniquePlantings, type HarvestForecastPlanting } from './harvestForecast';
 import { projectedCrates } from './supply';
 import { dateAfterDays, isCalendarDate } from './waits';
 
@@ -41,7 +41,7 @@ export function weeklySupply(input: WeeklySupplyInput, weeks?: number): SupplyWe
   const daysSinceMonday = (new Date(today * dayMs).getUTCDay() + 6) % 7;
   const firstMonday = today - daysSinceMonday;
   const monday = new Date(firstMonday * dayMs).toISOString().slice(0, 10);
-  const plantings = input.plantings.filter((p) => p.cropId === input.cropId);
+  const plantings = uniquePlantings(input.plantings).filter((p) => p.cropId === input.cropId);
   const clear = plantings.filter((p) => p.wait === 'clear');
   const excluded = plantings.filter((p) => p.wait !== 'clear');
   const eligibleKnown = clear.length > 0 || (excluded.length > 0 && excluded.every((p) => p.wait === 'held'));
