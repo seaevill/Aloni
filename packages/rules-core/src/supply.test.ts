@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
+import { harvestForecast } from './harvestForecast';
 import { supplyTable } from './supply';
+import { weeklySupply } from './weeklySupply';
 
 // Golden case A05 (fixtures/golden/A05-gap-spinach.json, copied here: rules-core tests read no files): the weekly table must match the prototype's figures within one crate.
 // The rule is unsigned: the table is information, never an alert.
@@ -29,5 +31,20 @@ describe('SUPPLY vs ORDERS (A05, information only)', () => {
   it('a planting with an unreadable date counts for nothing', () => {
     const t = supplyTable('2026-11-16', 1, [{ id: 'X', cropId: 'c', estCrates: 70, loggedCrates: 0, harvestFrom: 'soon', harvestTo: '2026-11-29', safeFrom: undefined }], { cropId: 'c', cratesPerWeek: 10, multipliers: [] });
     expect(t[0].supply).toBe(0); expect(t[0].gap).toBe(10);
+  });
+});
+
+describe('duplicate planting rows (ev-34)', () => {
+  const p = { id: 'PL1', cropId: 'spinach', harvestFrom: '2026-11-20', harvestTo: '2026-11-22', estimatedCrates: 40, loggedCrates: 0, wait: 'clear' as const };
+  it('weeklySupply counts a repeated planting id once', () => {
+    expect(weeklySupply({ cropId: 'spinach', today: '2026-11-20', plantings: [p, { ...p }], orders: { '2026-11-16': 60 } }, 1)[0]?.eligible).toBe(40);
+  });
+  it('harvestForecast counts a repeated planting id once', () => {
+    expect(harvestForecast('2026-11-20', [p, { ...p }])?.crates7).toBe(40);
+  });
+  it('a repeated id with DIFFERENT figures cannot be judged: it is unknown, never summed', () => {
+    const f = harvestForecast('2026-11-20', [p, { ...p, estimatedCrates: 90 }]);
+    expect(f?.crates7).toBe(0);
+    expect(f?.unknownIds).toEqual(['PL1']);
   });
 });
