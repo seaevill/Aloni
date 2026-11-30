@@ -20,6 +20,9 @@ First match wins: (1) main red → maintenance from the failing log; (2) `simdi`
 
 Chaining: there is no loop inside a run. A run does one item, then ends with its record PR; the next fire (hourly until 2026-12-01) takes the next item. Example 2026-11-28: is-8 (#653), is-9 (#655), is-10 (#657), is-11 (#659) merged in four consecutive runs, each followed by a record PR (#654/#656/#658/#660; see `docs/autopilot/REPORT.md` headers of 2026-11-28).
 
+- 2026-11-30 (superseding the paragraph above; source: `takimlar/aloni-gelistirme/durum.json` `son_kosu` «yönetici koşusu 20261130-0457 (zincir)» and the REPORT.md section «2026-11-30 07:08 Atina», read at main ffef010): runs now chain. As its last step a run that leaves approved work and is under the daily cap fires the next run at once («zincir»), at most once per run, valid up to and including 2026-12-01 (Athens). This rule lives in the runner's scheduled-task prompt, not in `docs/autopilot/YONETICI.md` (not there at ffef010).
+- 2026-11-28/29 (YONETICI.md §4, read at ffef010): §4 also has a Monday weekly audit (first run at or after 07:00 Athens, instead of a code job), a daily design review (first run at or after 09:00), the preview flow for `gosterim: true` items (merge only with Bora's `gorsel_onay`), and the 19:00 evening list. Details: [design-v2.md](design-v2.md); approvals: [owner-preferences.md](owner-preferences.md).
+
 ## Team and bekçi (YONETICI.md §5–§7)
 
 - The team (`aloni-gelistirme`) and bekçi run as general-purpose sub-agents with the body of `.claude/agents/<name>.md` as identity.

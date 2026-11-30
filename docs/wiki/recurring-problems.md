@@ -7,6 +7,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 - Rule (YONETICI.md §1, at main 682c32d): the runner stops («Claude Code aktif – müdahale yok») if anyone else committed or updated a PR in the last 45 minutes. Exempt are only `lock/`, `*-kayit-*` and the queue's own item branches.
 - Problem (2026-11-27/28): the main session («sağ kol») opens its own management PRs on `MMDD-sag-kol-*` branches, e.g. #620 `1127-sag-kol-ciftci`, #652 `1128-sag-kol-isler`, and the 2026-11-28 evaluation PRs. These are not exempt, so for 45 minutes after each of them the runner skips its turn even though the work it would do is unrelated. Which runs were skipped this way is not recorded in a committed file (unknown).
 - Workaround until the rule changes: open management PRs right after a runner fire, and batch them. Possible fix (not decided as of 2026-11-28): add `*-sag-kol-*` to the exemption list in YONETICI.md §1.
+- 2026-11-30 (source: the runner's scheduled-task prompt, run 20261130-0519): management PRs on branches matching `^[0-9]{4}-(sag-kol|tek-yonetim|yogun-mod)` no longer count as an active session. YONETICI.md §1 at main ffef010 still lists only `lock/`, `*-kayit-*` and item branches, so file and prompt disagree; the prompt is what runs. Unknown who decided the prompt change (no DECISIONS row found at ffef010).
 
 ## Proxy 403: branch deletion, git-data API, GraphQL, outside hosts
 
@@ -30,6 +31,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 ## Stale numbers in STATUS and READMEs
 
 - 2026-11-28 (report 4-accuracy §1e): `docs/STATUS.md:176` and `fixtures/golden/README.md` still say «9 golden cases run, 18 skipped». The true count on 682c32d is 21 of 27 in rules-core; the old app harness still skips 18 with a reason that is no longer true. Queue item ev-17 removes the stale harness and generates the count from `LANDED.length`.
+- 2026-11-30 (PR #773, `docs/STATUS.md:176` at ffef010): the count is now 22 of 28 golden cases running in rules-core, 6 skipped (A02, R01, R03, R07, NEG-N-shared-valve, NEG-P0-3; R07 and NEG-P0-3 run their supported parts separately). ev-17 (old app harness) is still `sirada`.
 - 2026-11-27 (`takimlar/aloni-gelistirme/defter.md`, is-0): the queue had been built from chat; rebuild status from `docs/STATUS.md` and `git log`, and start every item with «what gap is actually left».
 - 2026-11-27 (same defter, is-3 and is-5): BACKLOG held the same job twice ([ ] and [x]); grep code and tests before writing new code.
 - Rule of thumb: a number in a document is a claim. Generate it from the code or test that owns it, or date it.
