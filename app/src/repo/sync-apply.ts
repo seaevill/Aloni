@@ -3,7 +3,7 @@ import type { AppDB, FarmTable, OutboxRow, Row } from '../db/schema';
 import { isDeviceOnlyKey } from './backup';
 import { fromServer } from './from-server';
 import { heldDismissed } from '../sync/marks';
-import { RPC_PREFIX, isAppendOnly, refreshPending } from './index';
+import { RPC_PREFIX, evictFromServer, isAppendOnly, refreshPending } from './index';
 
 export interface ServerAnswer { status: 'applied' | 'duplicate' | 'rejected'; code?: string; reason?: string }
 
@@ -89,3 +89,41 @@ export async function setCursor(db: AppDB, farmId: string, cursor: unknown): Pro
 export const PULL_DONE_PREFIX = 'pull_done:';
 export async function markPullDone(db: AppDB, farmId: string): Promise<void> { await db.settings.put({ key: `${PULL_DONE_PREFIX}${farmId}`, value: true }); }
 export async function pullDone(db: AppDB, farmId: string): Promise<boolean> { return (await db.settings.get(`${PULL_DONE_PREFIX}${farmId}`))?.value === true; }
+
+/**
+ * Worker phones (F10). After a pull `reset` the server shows a worker only her current jobs and what hangs on them. The ids seen during the full re-pull are remembered here (device-local, page by page,
+ * so a reset cut short by the network is still finished later); when the re-pull is complete, `reconcileAfterReset` removes this phone's copy of what was not shown.
+ */
+export const RESET_SEEN_PREFIX = 'reset_seen:';
+/** The tables the server scopes to a worker's own jobs (RLS of 0004/0013/0017); every other table is shown to her whole, so a missing row there means nothing. */
+const JOB_SCOPED = ['jobs', 'job_plantings', 'job_spray', 'products', 'label_uses'] as const;
+type Seen = Record<string, string[]>;
+const seenKey = (farmId: string) => `${RESET_SEEN_PREFIX}${farmId}`;
+
+export async function resetOpen(db: AppDB, farmId: string): Promise<boolean> { return (await db.settings.get(seenKey(farmId))) !== undefined; }
+/** Starts (fresh = true: the server just said `reset`) or continues the memory of the ids a reset pull has shown. */
+export async function noteResetSeen(db: AppDB, farmId: string, rows: ReadonlyArray<{ table: string; row: Record<string, unknown> }>, fresh: boolean): Promise<void> {
+  const seen: Seen = fresh ? {} : ((await db.settings.get(seenKey(farmId)))?.value as Seen | undefined) ?? {};
+  for (const r of rows) if (r.row.farm_id === farmId && typeof r.row.id === 'string' && (JOB_SCOPED as readonly string[]).includes(r.table)) (seen[r.table] ??= []).push(r.row.id);
+  await db.settings.put({ key: seenKey(farmId), value: seen });
+}
+export async function clearReset(db: AppDB, farmId: string): Promise<void> { await db.settings.delete(seenKey(farmId)); }
+
+/** Removes this phone's copy of job-scoped rows the finished reset did not show, then forgets the memory. A row stays if the phone has anything to say about it (unsent, refused, refused-and-seen), and an append-only row stays if THIS phone wrote it (it has an outbox entry): only what came from the server goes. Returns how many were removed. */
+export async function reconcileAfterReset(db: AppDB, farmId: string): Promise<number> {
+  const seen = ((await db.settings.get(seenKey(farmId)))?.value as Seen | undefined) ?? {};
+  let removed = 0;
+  await db.transaction('rw', db.tables, async () => {
+    const mine = await db.outbox.where('farm_id').equals(farmId).toArray();
+    const held = new Set(heldDismissed(mine));
+    const open = new Set(mine.filter((o) => o.status === 'pending' || o.status === 'rejected' || held.has(o)).map((o) => `${o.table}:${o.row_id}`));
+    const written = new Set(mine.map((o) => `${o.table}:${o.row_id}`));
+    for (const table of JOB_SCOPED) {
+      const shown = new Set(seen[table] ?? []);
+      const gone = (await db.table<Row>(table).where('farm_id').equals(farmId).toArray()).map((r) => r.id).filter((id) => !shown.has(id) && !open.has(`${table}:${id}`) && !(isAppendOnly(table) && written.has(`${table}:${id}`)));
+      if (gone.length) { await evictFromServer(db, table, gone); removed += gone.length; }
+    }
+    await clearReset(db, farmId);
+  });
+  return removed;
+}

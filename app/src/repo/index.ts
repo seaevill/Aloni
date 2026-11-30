@@ -11,6 +11,18 @@ import type { AppDB, OutboxRow, Row } from '../db/schema';
 export const APPEND_ONLY = ['job_spray', 'job_harvest', 'job_fertilise', 'job_irrigate', 'job_sow', 'stock_lots', 'stock_movements', 'observations', 'media'] as const;
 export const isAppendOnly = (table: string) => (APPEND_ONLY as readonly string[]).includes(table);
 
+/** The rows being removed from THIS phone's copy because the server no longer shows them to this worker (see evictFromServer). Empty at every other moment. */
+const evicting = new Set<string>();
+/**
+ * The ONE way a record of an append-only table leaves this phone: a worker phone whose server stopped showing it (the job went to someone else). Only the local copy goes; the server's record is untouched.
+ * The guard below stays shut for everything else, also while this runs (it is open for exactly these keys).
+ */
+export async function evictFromServer(db: AppDB, table: string, ids: readonly string[]): Promise<void> {
+  const keys = ids.map((id) => `${table}:${id}`);
+  for (const k of keys) evicting.add(k);
+  try { await db.table(table).bulkDelete([...ids]); } finally { for (const k of keys) evicting.delete(k); }
+}
+
 /** Safety net behind put(): even a direct Dexie write to an append-only table throws. */
 export function guardAppendOnly(db: AppDB): void {
   for (const table of db.tables) {
@@ -19,7 +31,7 @@ export function guardAppendOnly(db: AppDB): void {
       if (row?.farm_id !== DEMO_FARM_ID) throw new Error(`${table.name} is append-only: insert an amending row instead`);
     };
     table.hook('updating', ((_mods: unknown, _key: unknown, obj: { farm_id?: string }) => refuse(obj)) as never);
-    table.hook('deleting', ((_key: unknown, obj: { farm_id?: string }) => refuse(obj)) as never);
+    table.hook('deleting', ((key: unknown, obj: { farm_id?: string }) => { if (!evicting.has(`${table.name}:${String(key)}`)) refuse(obj); }) as never);
   }
 }
 
