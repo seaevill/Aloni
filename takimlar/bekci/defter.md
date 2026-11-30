@@ -90,3 +90,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-30 (#769): Eski testin beklentisi tersine dönüyorsa ("NO alert" -> "stock_unknown") gevşetme değil sertleştirme olduğunu eski beklentiyi tabana karşı yeni testle çalıştırıp kırmızı sayısını (6) görerek doğrula; src dosyalarını `git checkout origin/main -- <dosyalar>` ile geri alıp `git checkout <head> -- .` ile döndür.
 
 - 2026-11-30 (#771): Yeni kural eski testin "tek çıktı" varsayımını kırdığında süzgeç (kategori/iş kimliği) gevşetme sayılmaz, ancak aynı davranışın yeni testte daha sert doğrulandığını (burada golden DJ-D2 için ayrıca bloğu sayıyor) görürsen; kırmızı kanıtı tabandan `git worktree add --detach`, yeni test dosyasını kopyala, kök node_modules symlink ile üret ve işin sonunda worktree'yi kaldır.
+
+- 2026-11-30 (#782): Yalnız kayıt dosyası değiştiren yönetici PR'ında önce `git diff --name-only origin/main...HEAD` ile dosya listesini, sonra `gh api .../commits/<taban>/check-runs` ve `pulls/<n>` ile rapordaki iddiaları (yeşil taban, birleşen PR, açık PR listesi) GitHub'dan doğrula; rapor sözüne değil API çıktısına güven.
