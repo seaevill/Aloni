@@ -25,3 +25,13 @@ Kaynak: 1–7 arası maddeler 17 Kasım 2026 ekip toplantısı kararlarından al
 - Ana dala doğrudan yazma. Birleştirme yalnızca Anayasa madde 1'deki iki koşulla (tüm CI kapıları yeşil ve bekçi ONAY) yapılır; biri eksikse birleştirme, Bora'ya bildir.
 - Testi atlama, devre dışı bırakma ya da silerek geçirme.
 - Gerçek müşteri ya da işçi verisini test verisi olarak kullanma.
+
+## Haftalık denetim 2026-11-30
+
+Eklendi: 2026-11-30, haftalık denetim, Bora onayı («Evet, önerildiği gibi»).
+
+11. Her iş, maddedeki iddiayı repoda ölçerek başlar (kod ve test aranır, testler koşulur); zaten yapılmış kısım yeniden yazılmaz, yalnızca kalan boşluk yapılır.
+12. Tarihe/saate bağlı her test saati sabitler; düzeltme birkaç farklı sahte tarihte koşturularak kanıtlanır.
+13. Paylaşılan bir seçici, test kimliği ya da menü değişince tüm kullanımları aranır ve sıra/sayı kontrol eden her ekran testi koşulur.
+14. Aynı karar iki yerde veriliyorsa önce tek bir yardımcıda toplanır; her yer onu kullanır.
+15. Görünen bir değişiklikte önce/sonra resmi PR açılmadan alınır (sonradan eklenen commit bekçi onayını geçersiz kılar).
