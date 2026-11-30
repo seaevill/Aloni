@@ -24,3 +24,7 @@ Long-lived memory of how this repo is run. English. Started 2026-11-28.
 ## Design
 
 - [design-v2.md](design-v2.md): the 2026-11-28 design council, the agreed plan `docs/design/v2/PLAN.md`, height and tap targets, the `dv-*`/`dt-*` queue items, superseded items, and the runner's daily design review (as of 2026-11-29).
+
+## Meetings
+
+- [meeting-2026-11-30.md](meeting-2026-11-30.md): five-seat team meeting on main 7db392a (farmer, worker, design, reliability, product), merged findings M01–M70, where they went in the queue (hata-6 … hata-28, tp-1 … tp-20, dv-29 … dv-37) and Bora's decision list (as of 2026-11-30).
