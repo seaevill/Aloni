@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 06:19 Atina — yönetici koşusu 20261130-0419
+1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi; değişiklik karar motorunun stok ve hasat hesabında. (a) Aynı ilacın iki partisi farklı birimle yazıldıysa (örneğin biri litre, biri kilo) motor artık birini ötekinin üstüne yazmıyor ve birimi çevirmiyor; «birim farklı, bilinmiyor» diyor. (b) Miktarı ya da yazılmış son kullanma tarihi okunamayan bir parti (örneğin 30 Şubat) artık sayılmıyor; o ilaç için «yeter / yetmez» denmiyor, «stok bilinmiyor» deniyor. (c) Aynı ekim iki kez kayıtlıysa haftalık arz ve hasat tahmininde bir kez sayılıyor; iki kayıt farklı rakam söylüyorsa toplanmıyor, «bilinmiyor» oluyor.
+2. **Senin için faydası:** Eksik ya da çelişkili stok bilgisi yanlış bir «yeterli» sonucuna dönüşmüyor; motor bilmediğini söylüyor.
+3. **Ne denendi, ne başarısız oldu:** Yeni testler yazıldı; bekçi eski kodda 6'sının kırmızı olduğunu kendisi gördü. Karar motorunun 217, uygulamanın 1044 testi yeşil; iPhone tarayıcısı (WebKit) dahil tüm otomatik kontroller yeşil. Bekçi ONAY verdi, iş birleşti. Eksik kalan: son kullanma tarihi hiç yazılmamış parti hâlâ sayılıyor (uygulama tarihsiz alıma izin veriyor); ekranlar iki yeni «bilinmiyor» uyarısını henüz göstermiyor.
+4. **Önerim:** Sıradaki bağımsız iş ev-35 (karar motoru küçük kapılar: doz kontrolü olmayan taslak ilaçlama).
+5. **Senden gereken karar:** (a) [Önizleme] #758 (dv-2) birleşsin mi? Tüm tasarım işleri bunu bekliyor. (b) Son kullanma tarihi hiç yazılmamış ilaç partisi de «stok bilinmiyor» saysın mı, yoksa bugünkü gibi sayılsın mı? (c) Önceki koşulardan: iş panosu düzeltmesi (sunucu klasörü) ve iPhone testindeki takılma için bakım maddesi açılsın mı?
+
+PR'lar: [#769](https://github.com/seaevill/Aloni/pull/769) (birleşti), [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 05:31 Atina — yönetici koşusu 20261130-0319
 1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi; değişiklik işçi telefonunun sunucuyla eşitlenmesinde. Bir iş işçiden alınıp başka birine verildiğinde, işçinin telefonu bir sonraki tam yenilemede o işi ve ona bağlı satırları (ürün, ilaçlama satırı, etiket kullanımı) kendi kopyasından temizliyor. Telefonda henüz gönderilmemiş, sunucunun kabul etmediği ya da işçinin kendi yazdığı kayıtlar asla silinmiyor. Sunucudaki kayıtlara hiç dokunulmuyor; ilaçlama kayıtları orada eskisi gibi en az 3 yıl duruyor. Sahibin telefonunda hiçbir şey silinmiyor.
 2. **Senin için faydası:** Başka işçiye verdiğin bir iş eski işçinin telefonunda «hayalet» olarak kalmıyor; işçi yalnızca kendi işlerini görüyor.
