@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 03:05 Atina — yönetici koşusu 20261130-0052
+1. **Uygulamada ne değişti:** Sunucunun kabul etmediği bir kayıtta «Το είδα»ya basınca kayıt artık telefondan silinmiyor. Kayıt telefonda kalıyor ve yanında «μόνο στο τηλέφωνο» (yalnızca telefonda) yazıyor; «gönderildi» görünmüyor. Sunucudan yeni veri çekilince bu kayıt ezilmiyor. Hesap silme koruması da bu kayıtları gönderilmemiş sayıyor, yani bunlar dururken silmeye izin vermiyor.
+2. **Senin için faydası:** Kabul edilmeyen bir ilaçlama ya da hasat kaydı tek dokunuşla sessizce kaybolamaz; neyin sunucuya gitmediğini görürsün.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşildi. Bekleyen iş yoktu; dv-2 önizlemesi (#758) hâlâ senin bakmanı bekliyor. Bütün tasarım işleri ona bağlı olduğu için bekliyor. q-2 atlandı: ana dalda yeni düşme yok. Bu yüzden ilk bağımsız onaylı iş ev-31 alındı ve takım onu ikiye böldü. 1. parçada yeni testlerden 5'i eski kodda kırmızı, şimdi yeşil. Eski bir test bilerek güncellendi («silinir» yerine «telefonda tutulur»), bu daha sıkı bir beklenti. Bekçi kırmızıyı kendisi de gördü ve ONAY verdi. Tüm otomatik kontroller (iPhone tarayıcısı WebKit dahil) yeşil, iş birleşti. Kalan: işaretli kaydı elle bırakma düğmesi henüz yok, 2. parçaya kaldı.
+4. **Önerim:** Sıradaki iş ev-31'in 2. parçası. Bu parçada reddedilen ilaçlama ve hasat satırları kararlardan ve dışa aktarımdan çıkacak, «kabul edilmedi» listesinde görünecek, bir de bırakma düğmesi gelecek.
+5. **Senden gereken karar:** (a) [Önizleme] #758: «Görünür değişiklik yok, birleşsin» diyor musun? Tasarım işleri bunu bekliyor. (b) Yeni Yunanca etiket «μόνο στο τηλέφωνο» sözlükte yok. Uygun mu, yoksa başka bir ifade mi söylersin?
+
+PR'lar: #760 (birleşti), #758 (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 02:44 Atina — yönetici koşusu 20261130-0029
 1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Tasarım planının ilk «koruma» işi (dv-2) önizleme olarak hazır: renk ve ölçü tanımlarının tutulduğu dosyada aynı tanım iki kez yazılmışsa artık otomatik test bunu yakalıyor; 22 tekrar satırı silindi (değerleri aynıydı). Yazı ile zemin arasındaki karşıtlık (en az 7:1) kontrolüne bir deneme daha eklendi.
 2. **Senin için faydası:** Sonraki tasarım işlerinde bir renk ya da boyut iki yerde farklı tanımlanıp ekranı sessizce bozamaz.

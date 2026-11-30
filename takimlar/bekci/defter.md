@@ -80,3 +80,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-30 (#756): Playwright config reuseExistingServer ile eski bir preview sunucusu 4173te kaldiysa kod geri alinsa bile eski derlemeyi sunar ve kirmizi kanit yalanci yesil cikar; geri alma denemesinde once `ss`/curl ile portu kontrol et, yoksa eski kodu ayri outDir e derleyip ayri portta sun.
 
 - 2026-11-30 (#758): CSS ikiz satir silen PR'da 'degerler ayniymis' iddiasini etkin degerle dogrula: dosyayi baglam (selektor/@media) basina ayristirip son-kazanir sozlugunu onceki/sonraki karsilastir; 'kacma denemesi' testini de gecici bir kural ekleyerek (6:1 renk cifti, yeni sabit renk) kirmiziya dusurup dosyayi geri al.
+
+- 2026-11-30 (#760): Bir testin beklentisi degisiyorsa "gevsetme mi, kural geregi mi" ayrimini yeni testin ayni davranisi daha sert dogruladigina bak (burada silinmedi -> dismissed kalir); kirmizi kaniti src dizinini `git checkout <taban> -- src` ile geri alip sonra `git checkout <head> -- src` ve `git checkout -- .` ile temizle.

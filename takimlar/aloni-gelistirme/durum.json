@@ -813,8 +813,13 @@
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-30",
+        "sonuc": "1. parça (F6) birleşti: «Το είδα» kaydı silmez, dismissed + «yalnızca telefonda» işareti, çekme üstüne yazmaz, hesap silme koruması sayar. Bekçi ONAY (3f75e07), tüm kontroller yeşil. 2. parça (F7) kalıyor.",
+        "pr": "https://github.com/seaevill/Aloni/pull/760"
+      },
+      "not": "Parça 2 kaldı: effectiveSprays tek baş + çatal işareti, reddedilen job_spray/job_harvest satırları kararlardan/dışa aktarımdan çıkar ve «kabul edilmedi» listesinde; ayrıca discardPhoneOnly için düğme (bekçi notu: bugün kullanıcının kilidi elle açma yolu yok). Parça 1 başarılı olduğu için deneme 1 bir başarısızlık değildir."
     },
     {
       "id": "ev-32",
@@ -1529,16 +1534,17 @@
     "ar-2a (PR #731): «εγγραφή / εγγραφές χρειάζονται συμπλήρωση» — «εγγραφή» docs/i18n/glossary-el.md içinde yok (register.col.record zaten kullanıyor); sözlüğe eklensin mi? Ayrıca düzeltme satırındaki BBCH kutusunun mevcut «(προαιρετικό)» etiketi Μητρώο'dan açılınca tam uymuyor; sözlükte karşılığı yok, başka söz ister misin?",
     "ar-2b (PR #733): madde metni «Μητρώο:» diyordu; «Μητρώο» docs/i18n/glossary-el.md içinde yok, bu yüzden Σήμερα satırı ekranın mevcut adını kullanıyor: «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση». «Μητρώο» mu istersin (sözlüğe eklenir), yoksa böyle kalsın mı?",
     "harvest.spec.ts:10 («harvest counter: +1 buttons…») main 6f0585a'da (yalnız belge değişikliği) bir kez düştü: 60 sn içinde «stock-open» düğmesi bulunamadı. Aralıklı test listesine (hata-3 gibi) bakım maddesi olarak eklensin mi? Bora/sağ kol onayı gerekir.",
-    "hata-2 kalanı (bekçi, #756): Σήμερα'daki yüzen «+» artık «Νέος ψεκασμός», «Καταγραφή συγκομιδής» ve «+ Ανάθεση δουλειάς» düğmelerinden kaçıyor; ama tam genişlikli kartlar (Μητρώο satırı, Κοπή kartı, hava şeridi), bildirim kartı «Κατάλαβα» ve REI satırı kaydırırken hâlâ örtülebilir (eskiden de öyleydi). Bunun için ayrı bir düzeltme maddesi açılsın mı?"
+    "hata-2 kalanı (bekçi, #756): Σήμερα'daki yüzen «+» artık «Νέος ψεκασμός», «Καταγραφή συγκομιδής» ve «+ Ανάθεση δουλειάς» düğmelerinden kaçıyor; ama tam genişlikli kartlar (Μητρώο satırı, Κοπή kartı, hava şeridi), bildirim kartı «Κατάλαβα» ve REI satırı kaydırırken hâlâ örtülebilir (eskiden de öyleydi). Bunun için ayrı bir düzeltme maddesi açılsın mı?",
+    "ev-31 (#760): yeni Yunanca etiket «μόνο στο τηλέφωνο» («yalnızca telefonda»; reddedilip «Το είδα» denen kayıtta görünür) docs/i18n/glossary-el.md içinde yok; mevcut ekran kelimelerinden kuruldu. Bora onaylasın ya da başka ifade söylesin."
   ],
   "gunluk": {
     "tarih": "2026-11-30",
-    "kod_isi": 4
+    "kod_isi": 5
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261130-0029 — dv-2 (önizleme)",
-    "sonuc": "Main f951539 (kod 072dbdc yeşil); simdi boştu, açık önizleme yok. q-2 atlandı (main'de yeni kanıt yok; son kanıtı hata-3 düzeltti). dv-2 alındı (deneme 1): [Önizleme] #758 bekçi ONAY (1d42659), tüm kontroller yeşil, Bora'nın görsel onayını bekliyor. Kod işi 4/12. Zincir: evet."
+    "is": "yönetici koşusu 20261130-0052 — ev-31 parça 1",
+    "sonuc": "Main 8167ddb (kod 072dbdc yeşil); simdi boştu; açık önizleme #758 (dv-2) Bora'yı bekliyor. q-2 atlandı (main'de yeni kanıt yok). dv-*/dt-* maddeleri dv-2'ye bağlı (PLAN §8: dv-2 her görsel dilimden önce) → bekliyor. Bağımsız ilk onaylı madde ev-31 alındı: parça 1 #760 bekçi ONAY (3f75e07), tüm kontroller yeşil, birleşti (b2c39b3). Kod işi 5/12. Zincir: evet."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }

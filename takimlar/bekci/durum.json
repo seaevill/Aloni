@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-30",
   "son_denetim": {
-    "pr": "758",
-    "sha": "1d4265963c259ebb567098371bfa09deb0dfa36f",
-    "takim": "aloni-gelistirme (dv-2, onizleme)",
-    "karar": "ONAY (22 ikiz satirin etkin degerleri onceki/sonraki hesapta ozdes; yeni test eski tokens.css ile kirmizi; 6:1 ve yeni sabit renk mutasyonlari kirmizi; test gevsemedi; e2e denetim aninda in_progress, birlestirme yok)"
+    "pr": "760",
+    "sha": "3f75e0724f68dd522954392720ea1a0dfb33d328",
+    "takim": "aloni-gelistirme (ev-31 parca 1)",
+    "karar": "ONAY (typecheck + 172 dosya/1011 test yesil; yeni test eski src ile 5 kirmizi; eski test beklentisi yeni kuralin geregi, gevsetme degil; supabase dokunulmadi; 143+/18-; e2e CI'dan okunacak, birlestirme yok)"
   },
   "denetim_sayaci": {
-    "onay": 62,
+    "onay": 63,
     "red": 6
   }
 }
