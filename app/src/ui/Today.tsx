@@ -12,7 +12,7 @@ import { formatDate, formatDateTime, lang, t, tn } from '../i18n';
 import { formatArea, formatCrates, formatQty, tempNumber } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import { cutFromParcel } from '../spray/harvest';
-import { instantOf } from '../spray/time';
+import { athensDayOfInstant, instantOf } from '../spray/time';
 import { HarvestForm } from './HarvestForm';
 import { History } from './History';
 import { JobForm } from './JobForm';
@@ -303,7 +303,7 @@ export function Today() {
       {loaded && has && urgent && (
         <section class="hero" data-testid="urgent" aria-label={t('today.urgent')}>
           <span class="kicker"><span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>{SP}{t('today.urgent')}</span>
-          <h2>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(urgent.at.slice(0, 10)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</h2>
+          <h2>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</h2>
           <button class="btn lime" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
         </section>
       )}

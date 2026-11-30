@@ -1,6 +1,6 @@
 import { formatDate, t } from '../i18n';
 import { harvestGate } from '../spray/harvest';
-import { instantOf } from '../spray/time';
+import { athensDayOfInstant, instantOf } from '../spray/time';
 import { plantingWait, runningSince, waitRing } from '../summary/wait';
 import { Chip } from './ds/Chip';
 import { DetailSheet, SheetFact } from './ds/DetailSheet';
@@ -16,7 +16,7 @@ import type { Row } from '../db/schema';
 
 // «Αναμονή»: the sheet behind a cut card. A running wait gets the ring (days left, percent elapsed); an unknown wait says WHY and shows no ring; a finished wait says so. All from the recorded spraying and the SIGNED label of the
 // planting's own crop, by the same gate as the harvest check. Nothing here shortens a waiting period or gives a dose.
-const day = (iso: string | undefined): string => (iso === undefined || iso === '' ? '' : formatDate(iso.slice(0, 10)));
+const day = (iso: string | undefined): string => { const d = athensDayOfInstant(iso); return d === '' ? '' : formatDate(d); };
 
 function WaitSheet({ id, close }: SheetProps) {
   const plantings = useRows('plantings'); const parcels = useRows('parcels'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
