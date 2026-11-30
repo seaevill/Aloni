@@ -173,7 +173,7 @@ Codex ekran PR'ları: #294 Καλλιέργειες kartları · #296 Χωράφ
 | Senkron / işçi | 70 | kod hazır, LIVE kapalı; gerçek hesapla denenmedi |
 | Hava / bildirim | 65 | hava: kaynak MET Norway (ücretsiz, anahtarsız); sunucu işi + 0029 + telefon ekranı (kaynak, saat, «παλιά δεδομένα») yazıldı, **hiçbiri açık değil** (RUNBOOK §14); bildirim: 16 kural listelenir, hepsi «imzasız = bildirim yok» |
 | Sipariş | 40 | Κλούβες yedeğini elle yükleme + «Διαθέσιμες κλούβες» ekranı hazır; otomatik bağlantı yok |
-| Kural motoru (golden) | – | 27 vakanın 27'si şema kontrolünden geçiyor; **9 motorda çalışıyor, 18 atlandı** (motor kodu yok: don, püskürtme penceresi, rotasyon, azot, ekim, ruhsat, tuz, hasat tahmini) |
+| Kural motoru (golden) | – | 28 vakanın 28'i şema kontrolünden geçiyor; **22 motorda tam çalışıyor, 6 atlandı** (2026-11-30, `packages/rules-core/tests/golden.test.ts` LANDED listesi): A02 (DM-SPIN), R01 (püskürtme penceresi önerisi), R03 (azot kararı), R07 (rotasyon bloğu), NEG-N-shared-valve, NEG-P0-3 («uygun parsel» listesi). R07 ve NEG-P0-3'ün motorun desteklediği parçaları ayrı testlerle koşuyor, ama vakanın tamamı yok |
 
 ## (b) Bu turda telefonda ne değişti
 - **Σήμερα**: son 7 ve 28 günde kesilen kasa karoları eklendi. Prototip | uygulama: `docs/design/compare/today.png`. Öz puan 7/10.
