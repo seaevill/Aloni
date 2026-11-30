@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 02:21 Atina — yönetici koşusu 20261129-2341
+1. **Uygulamada ne değişti:** Σήμερα ekranında sağ altta yüzen «+» düğmesi, sayfayı kaydırırken «Νέος ψεκασμός», «Καταγραφή συγκομιδής» ve «+ Ανάθεση δουλειάς» düğmelerinin üstüne gelip yazılarını kapatıyordu. Artık bu düğmelerin altından geçerken onların hemen üstüne ya da altına kayıyor; hiçbir düğme kalkmadı, «+» her zaman görünür ve alt sekme çubuğunun üstünde kalıyor.
+2. **Senin için faydası:** Hasat ve ilaçlama düğmelerinin yazısı her zaman okunuyor; yanlışlıkla «+»'ya basma riski azaldı.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşildi, bekleyen iş ya da önizleme yoktu; sıradaki onaylı iş hata-2 alındı. Önce örtüşmeyi yakalayan yeni test yazıldı (320, 375 ve 390 px genişlikte sayfa baştan sona kaydırılıyor); eski kodda üçü de kırmızı, şimdi yeşil. Takımın ilk denemesi «+»'yı gizlemekti, başka testleri bozdu, bırakıldı. Bekçi eski kodu ayrı derleyip kırmızıyı kendisi gördü, ONAY verdi. Tüm otomatik kontroller (iPhone tarayıcısı WebKit dahil) yeşil; birleşti. Kalan: «+» bazı geniş kartların («Αρχείο ψεκασμών» satırı, kesim kartı, hava şeridi, bildirim kartı) üstünden hâlâ geçebiliyor; eskiden de böyleydi. Önce/sonra resimleri: docs/design/hata-2/before-375.png ve after-375.png.
+4. **Önerim:** Sıradaki işler q-2 (aralıklı testleri izleme, yalnızca yeni kanıtla) ve dv-2 (tasarım planı, önizleme olarak sana gösterilecek).
+5. **Senden gereken karar:** «+»'nın geniş kartları da örtmemesi için ayrı bir düzeltme maddesi açılsın mı? (bekleyen kararlarda). Telefonda istersen: Άλλα → Επίδειξη: πλήρης σεζόν → Σήμερα, sayfayı aşağı kaydır; «+» düğmelerin yazısını kapatmamalı.
+
+PR'lar: #756. Birleşti ≠ canlıda.
+
 ## 2026-11-30 01:19 Atina — yönetici koşusu 20261129-2319
 1. **Uygulamada ne değişti:** Σήμερα ekranında, ilaçlamadan sonra tarlaya girişin henüz yasak olduğunu gösteren kırmızı satırda kilit simgesi iki kez görünüyordu; artık tek kilit var. Satırın yazısı ve rengi aynı.
 2. **Senin için faydası:** Satır daha temiz okunuyor; çift simge bir hata gibi duruyordu.

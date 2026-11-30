@@ -76,3 +76,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-29 (#751): Kayit PR'inda 'main kirmizi' iddiasini check-runs ve job logu ile dogrulamak yeterli; iddia ile log birebir tuttu.
 
 - 2026-11-29 (#752): Aralikli test duzeltmesinde duzeltmeyi geri alip yeni testin kirmizi oldugunu kendin calistirarak dogrula (git show eski:dosya > dosya, test, git checkout ile geri al); CI FAILURE CONTEXT sayfa anlik goruntusu yaris iddiasini dogrular.
+
+- 2026-11-30 (#756): Playwright config reuseExistingServer ile eski bir preview sunucusu 4173te kaldiysa kod geri alinsa bile eski derlemeyi sunar ve kirmizi kanit yalanci yesil cikar; geri alma denemesinde once `ss`/curl ile portu kontrol et, yoksa eski kodu ayri outDir e derleyip ayri portta sun.
