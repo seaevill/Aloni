@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 23:18 Atina — yönetici koşusu 20261130-2118
+1. **Uygulamada ne değişti:** İşçi ekranında bir işi bitirirken «Έγινε»ye basınca açılan bitiş saati artık **basıldığı anın saatini** gösteriyor. Önceden ekran sabah 07:00'de açılıp 11:00'de «Έγινε»ye basılınca bitiş 07:00 yazıyordu. «πριν από …» çipleri de yeni saatten geri sayıyor; pencereyi kapatıp yeniden açınca saat tekrar okunuyor. Başka hiçbir şey değişmedi.
+2. **Senin için faydası:** Bekleme süreleri (PHI/REI) bitiş saatinden sayıldığı için, yanlış (erken) bitiş saati tarlanın erken açılmış görünmesine ve Μητρώο'nun yanlış olmasına yol açabiliyordu. Bu güvenlik açığı kapandı.
+3. **Ne denendi, ne başarısız oldu:** Yeni ekran testi saati ekran açıldıktan 4 saat sonrasına ilerletiyor: eski kodla kırmızı (beklenen 16:30, gelen 12:30), düzeltmeyle yeşil; bekçi bunu kendisi tekrar denedi. Birim testleri (1048), stil ve tür kontrolleri yeşil. GitHub'da tüm kontroller yeşil (derleme, SQL, stil, ekran testleri 3/3, boyut, Cloudflare derlemesi). Başarısız bir şey yok.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-6** (işçi telefonunda oturum düşünce yenileme), ardından hata-7, hata-8. Telefonda dene: işçi görünümünde bir işi aç, birkaç dakika bekle, «Έγινε»ye bas: bitiş saati şimdiki saat olmalı.
+5. **Senden gereken karar:** Yok (bu iş için). #779 (haftalık denetim kuralları) hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#810](https://github.com/seaevill/Aloni/pull/810) (hata-5, birleşti). Kod işi: 13 (kota gecesi, sınır yok). Birleşti ≠ canlıda.
+
 ## 2026-11-30 22:19 Atina — yönetici koşusu 20261130-2019
 1. **Uygulamada ne değişti:** Hiçbir şey. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı; hiçbir ekip ajanı çalışmadı.
 2. **Senin için faydası:** Yok; bu koşu yalnızca durumu kontrol etti ve kayıt tuttu. Günün arayüz listesi 19:19 bölümünde.

@@ -8,7 +8,7 @@ import { shareCardSvg, topCropSlugs, type ShareColors, type ShareInput } from '.
 // The colours come from tokens.css, as readShareColors reads them in the browser (card.ts holds no colour literal).
 const tokenCss = readFileSync(new URL('../../src/ui/tokens.css', import.meta.url), 'utf8');
 const token = (name: string): string => /^#[0-9a-fA-F]{6}$/.exec(new RegExp(`${name}:\\s*(#[0-9a-fA-F]{6})`).exec(tokenCss)?.[1] ?? '')?.[0] ?? `MISSING ${name}`;
-const colors: ShareColors = { forest: token('--brand-forest'), lime: token('--brand-lime'), soft: token('--lime-soft'), sage: token('--brand-sage'), amber: token('--amber-bg'), amberInk: token('--amber-fg'), ink: token('--brand-ink') };
+const colors: ShareColors = { forest: token('--brand-forest'), lime: token('--brand-lime'), soft: token('--brand-soft'), sage: token('--brand-sage'), amber: token('--brand-amber'), amberInk: token('--brand-amber-ink'), ink: token('--brand-ink') };
 const base: ShareInput = { colors, name: 'Αλώνι', dateText: 'Σάβ 21 Νοε', cratesText: '340', cropSlugs: ['spinach', 'rocket', 'chard'], handle: '', demo: false, captions: { crates: 'κλούβες αυτή την εβδομάδα', demo: 'ΕΠΙΔΕΙΞΗ – φανταστικά στοιχεία' } };
 const texts = (svg: string): string[] => [...svg.matchAll(/<text[^>]*>([^<]*)<\/text>/g)].map((m) => m[1]!);
 

@@ -60,7 +60,7 @@ export function Notifications() {
       <ul class="list" data-testid="notify-rules">
         {RULE_IDS.map((id) => {
           const n = noticeOf(signoffs, id, new Date(), s);
-          return <li key={id} data-testid={`rule-${id}`} data-notice={n}>{RULE_NAME[id]()}<span class="muted">{NOTICE_TEXT[n]()}</span></li>;
+          return <li key={id} data-testid={`rule-${id}`} data-notice={n}>{RULE_NAME[id]()}<span class="muted rule-note">{NOTICE_TEXT[n]()}</span></li>;
         })}
       </ul>
       {bad && <p class="msg error" role="alert">{t('notify.error.time')}</p>}

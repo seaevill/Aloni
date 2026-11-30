@@ -167,7 +167,7 @@ function TodayNumbers({ ct, harvests }: { ct: CutToday; harvests: readonly Row[]
       </button>
       <button type="button" class="today-num" data-testid="today-cut7-big" onClick={() => openSheet('crates', '7')}>
         <BigNum caption={t('ui.today.cut7')} value={logged === undefined ? undefined : formatQty(logged)} />
-        <Sparkline values={cratesPerDay(harvests, nowIso, 7)} caption={t('ui.today.perDay')} />
+        <Sparkline values={cratesPerDay(harvests, nowIso, 7)} caption={t('ui.today.loggedOnly')} />
       </button>
     </section>
   );
