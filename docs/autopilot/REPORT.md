@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 01:39 Atina — yönetici koşusu 20261130-2317
+1. **Uygulamada ne değişti:** Σήμερα → «Κοπή» sayfasında «Χωρίς αναμονή» başlığının altındaki açıklama cümlesi (imzalı etiket beklemenin bittiğini gösteriyor) artık yalnızca listedeki her tarla gerçekten ilaçlanmış ve beklemesi imzalı etiketle bitmişse görünüyor. Hiç ilaçlanmamış bir ekim de «serbest» sayıldığı için, önceden bu cümle ilaçlanmamış tarlalar için de yazılıyordu. Şimdi böyle bir durumda cümle hiç çıkmıyor. Yeni Yunanca söz yok.
+2. **Senin için faydası:** Ekran hiç olmamış bir ilaçlama ve imza için söz vermiyor; gördüğün açıklama tarlanın gerçek durumuyla uyuşuyor.
+3. **Ne denendi, ne başarısız oldu:** İş «doğrula» idi: önce test yazıldı ve test kırmızı çıktı (cümle ilaçlanmamış ekimde de görünüyordu), bu yüzden kod düzeltildi. Yeni testler karışık, hiç ilaçlanmamış ve imzasız etiket durumlarını deniyor; eski kodla 4'ü kırmızı, düzeltmeyle yeşil. Bekçi tüm birim testlerini (1240) ve tür kontrolünü kendisi koştu. GitHub'da ilk denemede Cloudflare derlemesi aynı saniyede başlayıp düştü (log yok, altyapı arızası; diğer bütün kontroller yeşildi). Dal ana dalla güncellendi (değişiklik aynı kaldı, bekçi bunu yeniden doğruladı); ikinci denemede tüm kontroller yeşil, PR birleşti.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **tp-1** (işçi ekranında «Επανείσοδος» satırı), ardından hata-10, hata-11. Telefonda dene: Demo'da Σήμερα → «Κοπή» sayfasını aç; hiç ilaçlanmamış bir ekim «Χωρίς αναμονή» altındaysa açıklama cümlesi görünmemeli.
+5. **Senden gereken karar:** Yok (bu iş için). Önceki koşudan: yedek ekranındaki «son yedek» tarihi düzeltmesi sıraya girsin mi? #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#839](https://github.com/seaevill/Aloni/pull/839) (hata-9, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 01:20 Atina — yönetici koşusu 20261130-2255
 1. **Uygulamada ne değişti:** Bekleme (PHI/REI) bitişinin günü artık doğru yazılıyor. Bekleme gece 00:00 ile 02:00 (yazın 03:00) Atina saati arasında bitiyorsa, Σήμερα üst kartı, «Κοπή» sayfası, bekleme sayfası ve kayıt geçmişi önceden bir gün erken gösteriyordu (ör. Cuma 00:30'da biten bekleme «Πέμ 3 Δεκ»). Şimdi Atina günü yazılıyor. Hasat kapısı zaten doğruydu; yalnız yazı değişti.
 2. **Senin için faydası:** Ekran bir tarlanın bekleme süresinin bir gün önce bittiğini söyleyip seni erken kesime yönlendiremez; gördüğün tarih ile kilidin açıldığı gün aynı.
