@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 02:44 Atina — yönetici koşusu 20261130-0029
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Tasarım planının ilk «koruma» işi (dv-2) önizleme olarak hazır: renk ve ölçü tanımlarının tutulduğu dosyada aynı tanım iki kez yazılmışsa artık otomatik test bunu yakalıyor; 22 tekrar satırı silindi (değerleri aynıydı). Yazı ile zemin arasındaki karşıtlık (en az 7:1) kontrolüne bir deneme daha eklendi.
+2. **Senin için faydası:** Sonraki tasarım işlerinde bir renk ya da boyut iki yerde farklı tanımlanıp ekranı sessizce bozamaz.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşildi. q-2 (aralıklı testleri izleme) atlandı: ana dalda yeni düşme yok, son düşmeyi hata-3 düzeltmişti. Takım işin çoğunun önceki işlerde zaten yapıldığını ölçtü, yalnızca eksik iki parçayı ekledi. Yeni test eski dosyada kırmızı, şimdi yeşil. Bekçi her silinen satırın etkin değerini (normal ve güneş modu) önce/sonra karşılaştırdı: fark yok; ONAY verdi. Tüm otomatik kontroller yeşil. Önizleme olduğu için birleştirilmedi.
+4. **Önerim:** Görünür fark olmadığı için onaylarsan birleşir; sonra sıradaki tasarım işi dv-3 (tasarım sistemi v2 değişkenleri).
+5. **Senden gereken karar:** [Önizleme] #758: Σήμερα önce/sonra resimleri birebir aynı ([önce](https://github.com/seaevill/Aloni/blob/1130-dv-2-stil-bekcileri/docs/design/v2/shots/dv-2-simera-before.png), [sonra](https://github.com/seaevill/Aloni/blob/1130-dv-2-stil-bekcileri/docs/design/v2/shots/dv-2-simera-after.png)). «Görünür değişiklik yok, birleşsin» diyor musun? Ayrıca önceki koşudan: «+»'nın geniş kartları da örtmemesi için yeni madde açılsın mı?
+
+PR'lar: #758 (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 02:21 Atina — yönetici koşusu 20261129-2341
 1. **Uygulamada ne değişti:** Σήμερα ekranında sağ altta yüzen «+» düğmesi, sayfayı kaydırırken «Νέος ψεκασμός», «Καταγραφή συγκομιδής» ve «+ Ανάθεση δουλειάς» düğmelerinin üstüne gelip yazılarını kapatıyordu. Artık bu düğmelerin altından geçerken onların hemen üstüne ya da altına kayıyor; hiçbir düğme kalkmadı, «+» her zaman görünür ve alt sekme çubuğunun üstünde kalıyor.
 2. **Senin için faydası:** Hasat ve ilaçlama düğmelerinin yazısı her zaman okunuyor; yanlışlıkla «+»'ya basma riski azaldı.

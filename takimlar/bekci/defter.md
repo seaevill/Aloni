@@ -78,3 +78,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-29 (#752): Aralikli test duzeltmesinde duzeltmeyi geri alip yeni testin kirmizi oldugunu kendin calistirarak dogrula (git show eski:dosya > dosya, test, git checkout ile geri al); CI FAILURE CONTEXT sayfa anlik goruntusu yaris iddiasini dogrular.
 
 - 2026-11-30 (#756): Playwright config reuseExistingServer ile eski bir preview sunucusu 4173te kaldiysa kod geri alinsa bile eski derlemeyi sunar ve kirmizi kanit yalanci yesil cikar; geri alma denemesinde once `ss`/curl ile portu kontrol et, yoksa eski kodu ayri outDir e derleyip ayri portta sun.
+
+- 2026-11-30 (#758): CSS ikiz satir silen PR'da 'degerler ayniymis' iddiasini etkin degerle dogrula: dosyayi baglam (selektor/@media) basina ayristirip son-kazanir sozlugunu onceki/sonraki karsilastir; 'kacma denemesi' testini de gecici bir kural ekleyerek (6:1 renk cifti, yeni sabit renk) kirmiziya dusurup dosyayi geri al.
