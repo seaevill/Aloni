@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { sowHint, supplyByCrop } from '../../src/orders/available';
-import { cratesByCrop, mondayOf, parseBackup, suggestCropMap } from '../../src/orders/klouves';
+import { cratesByCrop, mondayOf, parseBackup, suggestCropMap, weekUpTo } from '../../src/orders/klouves';
 import { signedLabelFor } from '../helpers/labels';
 import type { Row } from '../../src/db/schema';
 
@@ -27,6 +27,32 @@ describe('Κλούβες backup', () => {
     const map = suggestCropMap(cfg.products);
     expect(map).toEqual({ p1: 'spinach', p2: 'spinach' });
     expect(cratesByCrop({ p1: 2, p2: 1, p3: 5 }, map)).toEqual({ bySlug: { spinach: 3 }, unmapped: ['p3'] });
+  });
+});
+
+describe('like-with-like week comparison (hata-20)', () => {
+  const orders = parseBackup(backup({
+    'klv.db.cfg': cfg,
+    'klv.db.day.2026-11-16': { orders: { c1: { p1: 10 } } },   // last week Mon
+    'klv.db.day.2026-11-18': { orders: { c1: { p1: 20 } } },   // last week Wed
+    'klv.db.day.2026-11-22': { orders: { c1: { p1: 100 } } },  // last week Sun
+    'klv.db.day.2026-11-23': { orders: { c1: { p1: 4 } } },    // this week Mon
+  }));
+  if (!orders.ok) throw new Error('fixture');
+  it('on a Monday last week counts only its Monday, not the whole week', () => {
+    expect(weekUpTo(orders.orders, '2026-11-16', 0)).toEqual({ p1: 10 });   // never 130
+  });
+  it('on a Wednesday last week counts Mon..Wed', () => {
+    expect(weekUpTo(orders.orders, '2026-11-16', 2)).toEqual({ p1: 30 });
+  });
+  it('on a Sunday it is the whole week', () => {
+    expect(weekUpTo(orders.orders, '2026-11-16', 6)).toEqual({ p1: 130 });
+  });
+  it('an import without per-day data falls back to the week total (cannot be cut)', () => {
+    expect(weekUpTo({ ...orders.orders, days: undefined }, '2026-11-16', 0)).toEqual({ p1: 130 });
+  });
+  it('escape attempt: an out-of-range offset never reaches into the next week', () => {
+    expect(weekUpTo(orders.orders, '2026-11-16', 9)).toEqual({ p1: 130 });
   });
 });
 
