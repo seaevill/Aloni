@@ -331,9 +331,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "bora-gorsel-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-30",
+        "sonuc": "[Önizleme] #758 açık, birleştirilmedi: bekçi ONAY (1d42659), tüm kontroller yeşil. Maddenin çoğu main'de zaten vardı (CSS taraması, 7:1 kontrast, sabit değer sayısı 0); eklenen: aynı özel değişkenin iki kez tanımını yakalayan test (tokens.css'ten etkin değeri aynı 22 ikiz satır silindi) ve düşük kontrast kaçma denemesi. Önce/sonra resmi bayt bayt aynı: görünür değişiklik yok.",
+        "pr": 758
+      },
       "gosterim": true
     },
     {
@@ -1529,12 +1533,12 @@
   ],
   "gunluk": {
     "tarih": "2026-11-30",
-    "kod_isi": 3
+    "kod_isi": 4
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261129-2341 — hata-2",
-    "sonuc": "Main 4fbae02 (kod 9231f13 yeşil); simdi boştu, açık önizleme yok. hata-2 alındı (deneme 1): #756 bekçi ONAY (3d2bf24), tüm kontroller yeşil, squash 072dbdc. Kod işi 3/12. Zincir: evet (sırada q-2/dv-2)."
+    "is": "yönetici koşusu 20261130-0029 — dv-2 (önizleme)",
+    "sonuc": "Main f951539 (kod 072dbdc yeşil); simdi boştu, açık önizleme yok. q-2 atlandı (main'de yeni kanıt yok; son kanıtı hata-3 düzeltti). dv-2 alındı (deneme 1): [Önizleme] #758 bekçi ONAY (1d42659), tüm kontroller yeşil, Bora'nın görsel onayını bekliyor. Kod işi 4/12. Zincir: evet."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
