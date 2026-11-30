@@ -342,6 +342,17 @@
       "gorsel_onay": "Bora, 30 Kasım 2026: «Evet, birleşsin» (#758)"
     },
     {
+      "id": "hata-5",
+      "baslik": "[Hata, P0 güvenlik] İşçi «Έγινε»: bitiş saati işçi ekranının açıldığı ana sabitleniyor (app/src/ui/WorkerApp.tsx:80, useState(athensLocalNow(new Date()))); ekran 07:00'de açılıp 11:00'de «Έγινε»ye basılınca bitiş 07:00, «πριν από 30 λεπτά» 06:30 çıkıyor. PHI/REI bitişten sayıldığı için tarla erken açılabilir, Μητρώο yanlış olur. Önce saati ilerleten kırmızı test (vitest/Playwright clock), sonra «Έγινε» açıldığında saat o anın saatine ayarlansın; başka davranış değişmez.",
+      "kaynak": "Toplantı 2026-11-30, işçi temsilcisi raporu (scratchpad meeting/2-worker.md), main 7db392a",
+      "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "hata-4",
       "baslik": "[Hata] Σήμερα'da yüzen «+» düğmesi 375 px'te «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, #733) sağ ucunu örtüyor; hata-2'nin örtüşme testi bu satırı da kapsasın (kırmızı önce), düğme ya da satır kalkmaz; 320/375/390 px.",
       "kaynak": "docs/autopilot/REPORT.md, tasarım tutanağı 30 Kasım (koşu 20261130-0719)",
