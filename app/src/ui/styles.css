@@ -282,7 +282,7 @@ html[data-sun] .card, html[data-sun] .row { border-color:var(--fg); }
 .worker-tray button { padding-inline:var(--sp-4); }
 /* dv-7: the conditions card (weather, re-entry, unknown wait, Μητρώο) is the first block of Σήμερα; the header is two lines */
 section.today { padding-bottom:calc(var(--tap) + var(--sp-24)); }
-.today-head .today-title { font-size:var(--fs-22); }
+section.today .today-head.band { padding-block:var(--sp-12); }
 .today-head .today-title .date::before, .today-head .farm span + span::before { content:"\00b7"; margin:0 var(--sp-6); }
 .today-head .today-title .date { font-size:inherit; font-weight:inherit; color:inherit; }
 .cond { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-8) var(--sp-14); margin:0 0 var(--sp-12); }

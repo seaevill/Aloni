@@ -20,7 +20,7 @@ import { ObservationForm } from './ObservationForm';
 import { QuickAdd } from './QuickAdd';
 import { SprayForm } from './SprayForm';
 import { EmptyState, ErrorState, SavedWhere } from './states';
-import { Title, nameOf, retry } from './screens';
+import { nameOf, retry } from './screens';
 import { useRows, type Rows } from './useRows';
 import { dayOf, farmDay, parseDays, provenance, type Day } from '../weather/strip';
 import { cratesLogged, cratesPerDay, doneRecords } from '../summary/today';
