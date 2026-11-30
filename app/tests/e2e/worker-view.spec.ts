@@ -124,7 +124,7 @@ test('worker view: the big crate counter (72 px buttons, a number of at least 40
   const h = (id: string) => page.getByTestId(id).evaluate((e) => e.getBoundingClientRect().height);
   expect(await h('harvest-less')).toBeGreaterThanOrEqual(72);
   expect(await h('harvest-more')).toBeGreaterThanOrEqual(72);
-  expect(await page.getByTestId('harvest-count').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(40);
+  expect(await page.getByTestId('harvest-count').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(34);   // the display step of the dv-4 scale (was 40)
   await expect(page.getByText('κλούβες κομμένες')).toBeVisible();
   await page.getByTestId('harvest-chip').filter({ hasText: 'Σπανάκι' }).first().click(); // a planting
   for (let i = 0; i < 3; i += 1) await page.getByTestId('harvest-more').click();
