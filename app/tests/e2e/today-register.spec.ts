@@ -50,3 +50,42 @@ test('a real farm with no spraying has no line; one incomplete record shows «1 
   await line.click();
   await expect(page.getByTestId('register-fillin-count')).toHaveText('1 εγγραφή χρειάζεται συμπλήρωση');
 });
+
+// tp-3: a gap only the agronomist or a source can close (the crop's EPPO code, left empty on purpose for celery) is not in Σήμερα's count; the register lists it apart, and the record is still there.
+test('a record lacking only the EPPO code: no Σήμερα line, but the register lists it under its own heading', async ({ page }) => {
+  await iphone(page);
+  await setup(page, true);
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  await page.evaluate(() => new Promise<void>((ok, bad) => {
+    const o = indexedDB.open('aloni'); o.onerror = () => bad(new Error('open'));
+    o.onsuccess = () => {
+      const tx = o.result.transaction(['plantings', 'products', 'crops', 'parcels', 'job_spray', 'job_plantings'], 'readwrite');
+      const pl = tx.objectStore('plantings').getAll(); const pr = tx.objectStore('products').getAll(); const cr = tx.objectStore('crops').getAll(); const pa = tx.objectStore('parcels').getAll();
+      tx.oncomplete = () => ok();
+      pl.onsuccess = () => pr.onsuccess = () => cr.onsuccess = () => pa.onsuccess = () => {
+        const p = (pl.result as Array<{ id: string; farm_id: string; crop_id: string; parcel_id: string }>)[0]!; const prod = (pr.result as Array<{ id: string }>)[0]!;
+        const crop = (cr.result as Array<{ id: string }>).find((c) => c.id === p.crop_id)!; const parcel = (pa.result as Array<{ id: string }>).find((x) => x.id === p.parcel_id)!;
+        tx.objectStore('crops').put({ ...crop, slug: 'celery' });
+        tx.objectStore('products').put({ ...prod, reg_no: '123/45' });
+        tx.objectStore('parcels').put({ ...parcel, opekepe_code: '001' });
+        tx.objectStore('job_plantings').put({ id: 'tp3-l', farm_id: p.farm_id, job_id: 'tp3-j', planting_id: p.id, area_str_treated: '0.25' });
+        tx.objectStore('job_spray').put({ id: 'tp3-s', farm_id: p.farm_id, job_id: 'tp3-j', product_id: prod.id, sprayed_at: '2026-11-20T08:00:00Z', started_at: '2026-11-20T07:00:00Z', bbch: '14', dose_str: '0.025', dose_unit: 'ml/str' });
+      };
+    };
+  }));
+  await page.reload();
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  const shot = process.env.TP3_SHOT;   // evidence for the PR: the same data before and after the change
+  if (shot) await page.screenshot({ path: `${shot}-today.png`, animations: 'disabled' });
+  const todayLine = await page.getByTestId('today-register').count();
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-register').click();
+  if (shot) { await page.getByTestId('register').scrollIntoViewIfNeeded(); await page.waitForTimeout(500); await page.screenshot({ path: `${shot}-register.png`, animations: 'disabled' }); }
+  expect(todayLine).toBe(0);
+  await expect(page.getByTestId('register-fillin')).toHaveCount(0);
+  await expect(page.getByTestId('register-needsource-count')).toContainText('1 εγγραφή χρειάζεται συμπλήρωση');
+  await expect(page.getByTestId('register-needsource-item')).toHaveAttribute('data-code', 'missing_eppo_code');
+  await expect(page.getByTestId('register-fill-go')).toHaveCount(0);
+});

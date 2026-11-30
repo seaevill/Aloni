@@ -19,14 +19,14 @@ export interface ShareInput {
   colors: ShareColors;
 }
 export interface ShareColors { forest: string; lime: string; soft: string; sage: string; amber: string; amberInk: string; ink: string }
-const TOKEN_OF: Record<keyof ShareColors, string> = { forest: '--brand-forest', lime: '--brand-lime', soft: '--lime-soft', sage: '--brand-sage', amber: '--amber-bg', amberInk: '--amber-fg', ink: '--brand-ink' };
+const TOKEN_OF: Record<keyof ShareColors, string> = { forest: '--brand-forest', lime: '--brand-lime', soft: '--brand-soft', sage: '--brand-sage', amber: '--brand-amber', amberInk: '--brand-amber-ink', ink: '--brand-ink' };
 /** The card colours from the page's own tokens. Never Sun mode: none of these seven tokens changes there, so the posted picture is the same in any mode. */
 export function readShareColors(root: Element = document.documentElement): ShareColors {
   const cs = getComputedStyle(root);
   return Object.fromEntries(Object.entries(TOKEN_OF).map(([k, v]) => [k, cs.getPropertyValue(v).trim()])) as unknown as ShareColors;
 }
 const W = 1080, H = 1350;
-const FONT = 'Commissioner, system-ui, -apple-system, Segoe UI, sans-serif';
+const FONT = '-apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Noto Sans, system-ui, sans-serif';
 export const HANDLE_MAX = 40;
 const esc = (s: string): string => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 
@@ -52,15 +52,15 @@ export function shareCardSvg(i: ShareInput): string {
   const parts = [
     `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${c.sage}"/>`,
     markSvg(60, 60, 180, c),
-    `<text x="270" y="170" font-family="${FONT}" font-size="96" font-weight="800" fill="${c.forest}">${esc(i.name)}</text>`,
+    `<text x="270" y="170" font-family="${FONT}" font-size="96" font-weight="700" fill="${c.forest}">${esc(i.name)}</text>`,
     `<text x="270" y="230" font-family="${FONT}" font-size="44" font-weight="600" fill="${c.ink}">${esc(i.dateText)}</text>`,
     tiles,
   ];
   if (i.cratesText !== undefined) {
-    parts.push(`<text x="540" y="1040" text-anchor="middle" font-family="${FONT}" font-size="240" font-weight="800" fill="${c.ink}">${esc(i.cratesText)}</text>`);
+    parts.push(`<text x="540" y="1040" text-anchor="middle" font-family="${FONT}" font-size="240" font-weight="700" fill="${c.ink}">${esc(i.cratesText)}</text>`);
     parts.push(`<text x="540" y="1110" text-anchor="middle" font-family="${FONT}" font-size="48" font-weight="600" fill="${c.ink}">${esc(i.captions.crates)}</text>`);
   }
-  if (i.demo) parts.push(`<rect x="0" y="1230" width="${W}" height="120" fill="${c.amber}"/><text x="540" y="1305" text-anchor="middle" font-family="${FONT}" font-size="46" font-weight="800" fill="${c.amberInk}">${esc(i.captions.demo)}</text>`);
+  if (i.demo) parts.push(`<rect x="0" y="1230" width="${W}" height="120" fill="${c.amber}"/><text x="540" y="1305" text-anchor="middle" font-family="${FONT}" font-size="46" font-weight="700" fill="${c.amberInk}">${esc(i.captions.demo)}</text>`);
   if (handle !== '') parts.push(`<text x="60" y="${i.demo ? 1190 : 1300}" font-family="${FONT}" font-size="40" font-weight="600" fill="${c.forest}">${esc(handle)}</text>`);
   parts.push('</svg>');
   return parts.join('');

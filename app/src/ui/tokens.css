@@ -1,28 +1,40 @@
 :root {
   /* ONE place for every colour, size, space, corner and shadow of the screens. The values are the ones the app has always had; a new look changes only this file. */
-  --bg:#f5f2e9; --fg:#15251b; --green:#0b3525; --card:#fffefa; --line:#d9d6c8; --field:#6b7062; --warn:#6e1708;
-  --white:#fff; --muted:#2d4033; --tab:#2d4033; --amber-bg:#ffedc2; --amber-fg:#432c00; --danger:#6e1708; --calm-bg:#dce6d8; --calm-fg:#0e2a16;
-  --forest-2:#0b3525; --card-on-dark:#174b37; --lime:#d5f36b; --on-lime:#0e2a16; --bar:rgba(245,242,233,.97); --sage:#dce6d8; --leaf:#4f8a35; --nav-bar-w:28px; --wx-day-min:3.6rem; --pair-min:10rem; --step-min:4.5rem; --nav-bar-h:3px;    /* theme 2026-11 (docs/design/theme-2026-11): lime only as a FILL behind dark text, never as text */
-  --font:"Commissioner",system-ui,-apple-system,"Segoe UI",sans-serif; --lh:1.4;
-  --fs-14:.875rem; --fs-16:1rem; --fs-18:1.125rem; --fs-20:1.25rem; --fs-22:1.375rem; --fs-30:1.875rem; --icon:24px; --ls-title:-.025em; --ls-h2:-.015em; --fs-count:2.5rem;
-  --font-hi:"Commissioner","Noto Sans Devanagari",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --bg:var(--c-bg); --fg:var(--c-ink); --green:#0b3525; --card:var(--c-surface); --line:var(--c-line); --field:var(--c-line-strong); --warn:var(--c-hold-fg);
+  --white:#fff; --muted:var(--c-ink-2); --tab:var(--c-ink-2); --amber-bg:var(--c-warn-bg); --amber-fg:var(--c-warn-fg); --danger:var(--c-hold-fg); --calm-bg:#dce6d8; --calm-fg:#0e2a16;
+  --forest-2:var(--green); --card-on-dark:#174b37; --lime:var(--c-accent); --on-lime:var(--calm-fg); --bar:rgba(245,242,233,.97); --sage:var(--calm-bg); --leaf:#4f8a35; --nav-bar-w:28px; --wx-day-min:3.6rem; --pair-min:10rem; --step-min:4.5rem; --nav-bar-h:3px;    /* theme 2026-11 (docs/design/theme-2026-11): lime only as a FILL behind dark text, never as text */
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif; --lh:1.4;
+  --fs-14:.875rem; --fs-16:1rem; --fs-18:1.0625rem; --fs-20:1.25rem; --fs-22:1.25rem; --fs-30:1.75rem; --icon:24px; --ls-title:-.025em; --ls-h2:-.015em; --fs-count:2.125rem;
+  --font-hi:"Noto Sans Devanagari","Kohinoor Devanagari",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif;
   /* design sprint 2026-11-21 (D1): type scale, status tones, motion. The 14 px floor holds everywhere (docs/design/design-sprint-2026-11-21.md §1). */
-  --fs-hero:44px; --fs-title:30px; --fs-h2:22px; --fs-row:18px; --fs-body:16px; --fs-meta:14px;
-  --hold-bg:#fce3dc; --hold-fg:#6e1708; --blocked-bg:#6e1708; --blocked-fg:#fff; --frost-bg:#e1ecfa; --frost-fg:#0a2c52;
-  --lime-soft:#eaf8c4; --lime-soft-fg:#134a2b; --unknown-border:#d9d6c8; --unknown-fg:#2d4033;
-  --chip-h:32px; --tag-h:28px; --icon-sm:16px; --badge-icon:none; --icon-md:24px; --tile:56px; --invite-qr:280px; --qr-ink:#000000; --r-sheet:24px; --sheet-max:85vh; --handle-w:40px; --handle-h:4px; --empty-art:160px; --bar-h:56px;
+  --fs-hero:2.125rem; --fs-title:1.75rem; --fs-h2:1.25rem; --fs-row:1.0625rem; --fs-body:1rem; --fs-meta:.875rem;
+  --hold-bg:var(--c-hold-bg); --hold-fg:var(--c-hold-fg); --blocked-bg:var(--c-blocked-bg); --blocked-fg:var(--c-blocked-fg); --frost-bg:var(--c-frost-bg); --frost-fg:var(--c-frost-fg);
+  --lime-soft:#eaf8c4; --lime-soft-fg:#134a2b; --unknown-border:var(--c-line); --unknown-fg:var(--c-unknown-fg);
+  --chip-h:32px; --tag-h:28px; --icon-sm:16px; --badge-icon:none; --icon-md:24px; --tile:56px; --invite-qr:280px; --qr-ink:#000000; --r-sheet:var(--r-4); --sheet-max:85vh; --handle-w:40px; --handle-h:4px; --empty-art:160px; --bar-h:56px;
   --tile-row:72px;
-  --dur-1:120ms; --dur-2:200ms; --dur-3:280ms; --ease:cubic-bezier(.2,.8,.2,1);
-  --sp-2:2px; --sp-4:4px; --sp-6:6px; --sp-8:8px; --sp-10:10px; --sp-12:12px; --sp-14:14px; --sp-16:16px; --sp-24:24px; --sp-48:48px;
-  --r-sm:8px; --r-md:12px; --r-btn:14px; --r-card:22px; --r-pill:99px; --bw-1:1px; --bw-2:2px;
+  --dur-1:var(--d-1); --dur-2:var(--d-2); --dur-3:var(--d-3); --ease:var(--d-ease);
+  --sp-2:2px; --sp-4:var(--s-1); --sp-6:6px; --sp-8:var(--s-2); --sp-10:10px; --sp-12:var(--s-3); --sp-14:14px; --sp-16:var(--s-4); --sp-24:var(--s-6); --sp-48:48px;
+  --r-sm:var(--r-1); --r-md:var(--r-2); --r-btn:14px; --r-card:22px; --r-pill:99px; --bw-1:1px; --bw-2:2px;
   --tap:56px; --sketch-h:220px; --map-h:56vh; --tap-step:36px; --tap-big:72px; --thumb:96px; --dot:10px; --btn-min-w:96px; --max-w:640px; --nav-h:72px; --main-pad-bottom:88px;
   /* rem steps for the side stylesheets (rem, not px, so Sun mode's +12.5 % text still scales them as before) */
   --rs-4:.25rem; --rs-8:.5rem; --rs-10:.625rem; --rs-12:.75rem; --rs-20:1.25rem; --rs-32:2rem; --rs-36:2.25rem; --rs-88:5.5rem; --col-min-7:7.5rem; --col-min-8:8rem;
   --ls-caps-4:.04em; --ls-wordmark:-.03em;
   /* brand colours for the share card (a picture, so it cannot read var()) and the static splash in index.html: the same values as the app icon */
-  --brand-forest:#134a2b; --brand-lime:#c6f062; --brand-sage:#edf2e8; --brand-ink:#0e1c12;
+  --brand-forest:#134a2b; --brand-lime:#c6f062; --brand-sage:#edf2e8; --brand-ink:#0e1c12; --brand-soft:#eaf8c4; --brand-amber:#ffedc2; --brand-amber-ink:#432c00;
   --shadow-sheet:0 -8px 32px rgba(14,28,18,.18),0 -1px 0 rgba(14,28,18,.06); --scrim:rgba(14,28,18,.45);
   --shadow-card:0 1px 0 rgba(14,28,18,.06),0 4px 14px rgba(14,28,18,.06); --blur-bar:blur(22px) saturate(170%);
+  /* design system v2 (dv-3, docs/design/v2/PLAN.md §3): the new names, light values. The old names above read these when the role is the same; the screens move to the new names slice by slice. */
+  --c-bg:#f4f3ee; --c-surface:var(--white); --c-surface-2:#ecebe4; --c-ink:#14201a; --c-ink-2:#3a463f; --c-line:#dedcd2; --c-line-strong:#7d8379; --c-brand:#1e5236; --c-brand-tint:#e3efde; --c-accent:#d5f36b;
+  --c-free-bg:#e4f2cc; --c-free-fg:#173f22; --c-hold-bg:#fbe4dc; --c-hold-fg:#6e1708; --c-blocked-bg:#7a1a0c; --c-blocked-fg:var(--white); --c-warn-bg:#ffedc2; --c-warn-fg:#432c00;
+  --c-frost-bg:#e1ecfa; --c-frost-fg:#0a2c52; --c-unknown-bg:var(--white); --c-unknown-fg:#2d3a32; --c-neutral-bg:#eeede6; --c-neutral-fg:var(--c-unknown-fg);
+  --t-display:2.125rem; --t-display-lh:2.5rem; --t-title:1.75rem; --t-title-lh:2.125rem; --t-h2:1.25rem; --t-h2-lh:1.625rem; --t-row:1.0625rem; --t-row-lh:1.375rem; --t-body:1rem; --t-body-lh:1.375rem; --t-meta:.875rem; --t-meta-lh:1.25rem;
+  --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px;
+  --r-1:8px; --r-2:12px; --r-3:16px; --r-4:24px; --d-1:120ms; --d-2:200ms; --d-3:280ms; --d-ease:cubic-bezier(.2,.8,.2,1);
+}
+
+/* dark values of the v2 palette: written down, switched OFF. Nothing sets data-theme and no prefers-color-scheme rule exists until Bora answers dt-11 (tests/unit/tokens-v2.test.ts keeps it that way). */
+html[data-theme="dark"] {
+  --c-bg:#0f1612; --c-surface:#18211b; --c-ink:#eef1ea; --c-ink-2:#bfc8be; --c-line:#2c362f; --c-accent:#cdeb6a; --c-hold-bg:#3a140c; --c-hold-fg:#ffd9cc; --c-warn-bg:#33260a; --c-warn-fg:#ffe7a8; --c-free-bg:#17301c; --c-free-fg:#d4f0b0;
 }
 
 /* very narrow phones (≤300 px): buttons stack in one column. Lives here because tokens.css is the only file allowed to hold px values. */

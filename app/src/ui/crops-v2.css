@@ -107,7 +107,7 @@
   justify-content: center;
 }
 .crop-tile .crop-tile-name strong {
-  font-weight: 800;
+  font-weight: 700;
 }
 
 [data-testid="planting-demo-note"] {
@@ -131,3 +131,8 @@
 .water { display: grid; gap: var(--sp-2); margin-block: var(--sp-12); }
 .water small { display: block; }
 .water-form { display: grid; gap: var(--sp-2); }
+.list-head { align-items: center; display: flex; gap: var(--sp-8); justify-content: space-between; }
+.list-head .ds-head { flex: 1 1 auto; min-width: 0; }
+.list-count { background: var(--card); border: var(--bw-1) solid var(--line); border-radius: var(--r-card); color: var(--fg); display: flex; flex: 0 0 auto; flex-direction: column; font: inherit; gap: var(--sp-2); min-height: var(--tap); padding: var(--sp-4) var(--sp-12); text-align: start; }
+.list-count small { color: var(--muted); font-size: var(--fs-14); }
+.list-count strong { font-size: var(--fs-18); font-variant-numeric: tabular-nums; }

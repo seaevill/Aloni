@@ -32,9 +32,12 @@ type View = { kind: 'main' } | { kind: 'form'; dir: Direction; from?: MoneyEntry
 
 export function Money({ onBack }: { onBack: () => void }) {
   const farm = activeFarm.value;
-  const today = athensToday(new Date()) ?? '1970-01-01';
+  const [tick, setTick] = useState(Date.now());
+  useEffect(() => { const id = setInterval(() => setTick(Date.now()), 60_000); return () => clearInterval(id); }, []);   // the Athens midnight (31 Dec → 1 Jan) moves the year on by itself
+  const today = athensToday(new Date(tick)) ?? '1970-01-01';
   const [rows, setRows] = useState<MoneyEntry[] | undefined>(undefined);
-  const [year, setYear] = useState(today.slice(0, 4));
+  const [picked, setYear] = useState<string | undefined>(undefined);   // only a year the person chose or saved into; otherwise the year follows the Athens date
+  const year = picked ?? today.slice(0, 4);
   const [view, setView] = useState<View>({ kind: 'main' });
   const [customers, setCustomers] = useState<Customer[]>([]);
   const reload = async () => setRows(await loadMoney(db, farm));

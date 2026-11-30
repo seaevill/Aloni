@@ -166,7 +166,7 @@ function TodayNumbers({ ct, harvests }: { ct: CutToday; harvests: readonly Row[]
       </button>
       <button type="button" class="today-num" data-testid="today-cut7-big" onClick={() => openSheet('crates', '7')}>
         <BigNum caption={t('ui.today.cut7')} value={logged === undefined ? undefined : formatQty(logged)} />
-        <Sparkline values={cratesPerDay(harvests, nowIso, 7)} caption={t('ui.today.perDay')} />
+        <Sparkline values={cratesPerDay(harvests, nowIso, 7)} caption={t('ui.today.loggedOnly')} />
       </button>
     </section>
   );
@@ -250,11 +250,9 @@ export function Today() {
   const hub = jobHub(jobs.rows ?? [], athensToday(new Date()) ?? '');
   const jobGroups = hub.open;
   const lateLine = (j: Row): string => { const n = daysLate(text(j.planned_for), athensToday(new Date()) ?? ''); return n === undefined ? '' : t('ui.job.late', { n }); };
-  const cratesText = (days: number): string => { const n = cratesLogged(harvestRows.rows ?? [], new Date().toISOString(), days); return n === undefined ? t('value.unknown') : formatCrates(n); };   // the SAME Athens-calendar-day window as the table behind the tile
   const openJobs = [...jobGroups.overdue, ...jobGroups.today, ...jobGroups.tomorrow, ...jobGroups.later];
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const demo = activeFarm.value !== realFarmId.value;
-  const cropsInUse = demo && live(plantings).length === 0 ? live(crops).length : new Set(live(plantings).map((p) => p.crop_id)).size;   // the Demo counts the farm's crops only while it has no plantings: the same rule as the «Καλλιέργειες» source sheet (queue 34e)
   const loaded = rows.every((q) => q.rows);
   const has = live(parcels).length + live(plantings).length + live(products).length + live(lots).length + (demo ? live(crops).length : 0) > 0;
   if (sharing && Share) return <Share onClose={() => setSharing(false)} />;
@@ -342,22 +340,14 @@ export function Today() {
       {loaded && has && <TomorrowSection rows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] }} />}
       {loaded && has && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       {loaded && has && (
-        <section class="kpis" data-testid="today-kpis">
-          <button type="button" class="kpi" data-testid="kpi-parcels" onClick={() => openSheet('parcels', 'all')}><small>{t('today.kpi.parcels')}</small><strong>{formatQty(live(parcels).length)}</strong></button>
-          <button type="button" class="kpi" data-testid="kpi-crops" onClick={() => openSheet('crops', 'all')}><small>{t('today.kpi.crops')}</small><strong>{formatQty(cropsInUse)}</strong></button>
-          <button type="button" class="kpi" data-testid="today-cut28" onClick={() => openSheet('crates', '28')}><small>{t('today.kpi.cut28')}</small><strong>{cratesText(28)}</strong></button>
-          <button type="button" class="kpi wide" data-testid="today-canharvest" onClick={() => openSheet('cut', 'today')}><small>{t('today.kpi.harvest')}</small><strong>{formatQty(ct.freeParcels)}</strong><small>{t('today.kpi.held', { n: ct.heldParcels })}</small></button>
-        </section>
-      )}
-      {loaded && has && (
         <section class="card" data-testid="today-who">
           <strong>{t('today.who')}</strong>
           {doneToday.length === 0 && <small data-testid="today-who-none">{t('today.who.none')}</small>}
           <TodayDone records={doneToday} />
         </section>
       )}
-      {loaded && has && <button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.title')}</span><span aria-hidden="true" class="chev" /></button>}
-      {loaded && has && <p class="card" data-testid="today-counts">{t('today.counts', { plantings: formatQty(live(plantings).length) })}</p>}
+      {/* «today-counts» is the marker ~100 specs wait for («Σήμερα is drawn with its data»); since dv-6 it wraps the last row, the planting count itself lives in the Φυτά header */}
+      {loaded && has && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.title')}</span><span aria-hidden="true" class="chev" /></button></div>}
     </section>
   );
 }

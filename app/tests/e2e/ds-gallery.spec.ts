@@ -50,12 +50,12 @@ test('surfaces: no nested cards, flat 56 px rows, hero is forest, title on sage,
   const hero = await page.getByTestId('ds-hero').evaluate((e) => getComputedStyle(e).backgroundColor);
   expect(hero).toBe('rgb(11, 53, 37)');
   const titleBg = await page.locator('.ds-title').evaluate((e) => { let n: Element | null = e; while (n && getComputedStyle(n).backgroundColor === 'rgba(0, 0, 0, 0)') n = n.parentElement; return n ? getComputedStyle(n).backgroundColor : ''; });
-  expect(titleBg).toBe('rgb(245, 242, 233)');                                           // sage page, not a forest band
+  expect(titleBg).toBe('rgb(244, 243, 238)');                                           // sage page, not a forest band
   const bar = page.getByTestId('ds-topbar');
   await expect(bar).toHaveAttribute('data-shown', 'no');
   await page.evaluate(() => window.scrollTo(0, 400));
   await expect(bar).toHaveAttribute('data-shown', 'yes');
-  expect(await bar.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(18);
+  expect(await bar.evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBeGreaterThanOrEqual(17);
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(bar).toHaveAttribute('data-shown', 'no');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
@@ -67,11 +67,11 @@ test('data viz: unknown is not zero, gaps break the line, hatched unknown is sep
   const nums = page.locator('.ds-bignum');
   await expect(nums).toHaveCount(3);
   await expect(nums.nth(0).locator('.ds-bignum-value')).toHaveText('12 κλούβες');
-  expect(await nums.nth(0).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(44);
+  expect(await nums.nth(0).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(34);
   await expect(nums.nth(1).locator('.ds-bignum-value')).toHaveText('άγνωστο');           // missing: never 0, never a dash
-  expect(await nums.nth(1).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(22);
+  expect(await nums.nth(1).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(20);
   await expect(nums.nth(2).locator('.ds-bignum-value')).toHaveText('0');                  // a real zero stays a zero
-  expect(await nums.nth(2).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(22);
+  expect(await nums.nth(2).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(20);
   const sparks = page.locator('.ds-spark');
   await expect(sparks.nth(0).locator('circle.ds-spark-solo')).toHaveCount(2);              // [3, null, 5]: two segments, no line across the gap
   await expect(sparks.nth(0).locator('polyline')).toHaveCount(0);
@@ -135,7 +135,7 @@ test('eight empty states: 160 px art, 20/800 headline, one action of at least 56
     const s = states.nth(i);
     await expect(s.locator('button')).toHaveCount(1);                                      // one action only
     expect((await s.locator('button').boundingBox())!.height).toBeGreaterThanOrEqual(56);
-    expect(await s.locator('h2').evaluate((e) => [parseFloat(getComputedStyle(e).fontSize), getComputedStyle(e).fontWeight])).toEqual([20, '800']);
+    expect(await s.locator('h2').evaluate((e) => [parseFloat(getComputedStyle(e).fontSize), getComputedStyle(e).fontWeight])).toEqual([20, '700']);
   }
 });
 

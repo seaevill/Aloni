@@ -30,3 +30,14 @@ test('Κλούβες backup: loaded by hand, crates per crop this week, an unkno
   await expect(page.getByTestId('orders-rocket-week')).toContainText('3');   // kept on the phone
   expect(errors).toEqual([]);
 });
+
+test('hata-20: on a Monday last week is counted only up to its Monday, never the whole week', async ({ page }) => {
+  await fixClock(page, '2026-11-23T10:30:00Z');
+  const errors = await iphone(page);
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-orders').click();
+  const cfg = { products: [{ id: 'p1', name: 'Σπανάκι' }], clients: [] };
+  await page.getByTestId('orders-file').setInputFiles(file({ 'klv.db.cfg': cfg, 'klv.db.day.2026-11-23': { orders: { c1: { p1: 4 } } }, 'klv.db.day.2026-11-16': { orders: { c1: { p1: 5 } } }, 'klv.db.day.2026-11-22': { orders: { c1: { p1: 100 } } } }));
+  await expect(page.getByTestId('orders-spinach-week')).toContainText('Αυτή την εβδομάδα: 4 κλούβες · προηγούμενη: 5');
+  expect(errors).toEqual([]);
+});

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Row } from '../../src/db/schema';
-import { fillInRecords } from '../../src/export/fillin';
+import { fillInRecords, fillInSplit } from '../../src/export/fillin';
 import { machineLines } from '../../src/export/machine';
 import { buildCorrection } from '../../src/spray/spray';
 
@@ -72,5 +72,29 @@ describe('the correction row that fills the gaps (ar-2a)', () => {
     expect(none.ok && none.spray).toMatchObject({ amends_id: 's1' });
     expect(none.ok && 'bbch' in none.spray).toBe(false);
     expect(none.ok && 'started_at' in none.spray).toBe(false);
+  });
+});
+
+describe('two lists: what the owner can fix and what needs the agronomist or a source (tp-3)', () => {
+  const celery = { ...base, crops: [{ id: 'c1', farm_id: F, slug: 'celery' }] as Row[], sprays: [base.sprays[1]!], links: [base.links[2]!] };   // s2 is complete except the crop code, left empty on purpose
+  it('a record lacking only the EPPO code is NOT in the owner list but is still listed under «needs a source»; the full list and the exports are unchanged', () => {
+    const sp = fillInSplit(celery);
+    expect(sp.fixable).toEqual([]);
+    expect(sp.needsSource.map((r) => [r.sprayId, r.items.map((i) => i.code)])).toEqual([['s2', ['missing_eppo_code']]]);
+    expect(fillInRecords(celery).map((r) => r.sprayId)).toEqual(['s2']);                  // the record is never dropped
+    expect(machineLines(celery, { name: '', vatId: '' })[0]!.eppo_code).toBe('');          // the machine file still says «empty», nothing invented
+  });
+  it('a record lacking both goes in both lists, each with only its own items; a spinach record with no gaps is in neither', () => {
+    const both = { ...celery, links: [{ id: 'l3', farm_id: F, job_id: 'j2', planting_id: 'pl1' }] as Row[] };
+    const sp = fillInSplit(both);
+    expect(sp.fixable[0]!.items.map((i) => i.code)).toEqual(['missing_treated_area']);
+    expect(sp.needsSource[0]!.items.map((i) => i.code)).toEqual(['missing_eppo_code']);
+    const none = fillInSplit({ ...base, sprays: [base.sprays[1]!], links: [base.links[2]!] });
+    expect(none.fixable).toEqual([]); expect(none.needsSource).toEqual([]);
+  });
+  it('every other gap stays in the owner list (escape attempt: nothing but the EPPO code is moved out)', () => {
+    const sp = fillInSplit(base);
+    expect(sp.fixable.map((r) => r.sprayId)).toEqual(['s1']);
+    expect(sp.needsSource).toEqual([]);
   });
 });
