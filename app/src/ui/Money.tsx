@@ -69,7 +69,7 @@ export function Money({ onBack }: { onBack: () => void }) {
     <section class="money" data-testid="money">
       <BackBar onBack={onBack} testId="money-back" />
       <h1 tabIndex={-1}>{t('ui.money.title')}</h1>
-      <p class="draft" role="note" data-testid="money-notbooks">{t('ui.money.notbooks')}</p>
+      <p class="muted" role="note" data-testid="money-notbooks">{t('ui.money.notbooks')}</p>
       <div class="seg" role="group" aria-label={t('ui.money.year')}>
         {yearsOf(rows, today.slice(0, 4)).map((y) => <button key={y} aria-pressed={year === y} data-testid={`money-year-${y}`} onClick={() => setYear(y)}>{y}</button>)}
       </div>
@@ -80,7 +80,7 @@ export function Money({ onBack }: { onBack: () => void }) {
       </Card>
       <div>
         <button class="btn" data-testid="money-add-in" onClick={() => setView({ kind: 'form', dir: 'in' })}>{t('ui.money.add.in')}</button>
-        <button class="btn" data-testid="money-add-out" onClick={() => setView({ kind: 'form', dir: 'out' })}>{t('ui.money.add.out')}</button>
+        <button class="btn secondary" data-testid="money-add-out" onClick={() => setView({ kind: 'form', dir: 'out' })}>{t('ui.money.add.out')}</button>
       </div>
       {owed.byCustomer.length > 0 && (
         <Card testid="money-owed">

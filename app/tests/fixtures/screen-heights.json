@@ -4,13 +4,13 @@
  "browsers": {
   "chromium": {
    "baseline": {
-    "today.height": 3943,
+    "today.height": 3910,
     "today.rei-today": 363,
-    "today.weather-strip": 2397,
+    "today.weather-strip": 2378,
     "today.cut-today": 755,
-    "today.job-open": 2331,
-    "today.tomorrow": 2719,
-    "today.history-open": 3645,
+    "today.job-open": 2312,
+    "today.tomorrow": 2692,
+    "today.history-open": 3612,
     "crop.height": 4079,
     "crop.crop-sketch": 573,
     "crop.fert-plan": 809,
@@ -36,20 +36,20 @@
     "stock.height": 7491,
     "stock.stock-filters": 685,
     "stock.product": 817,
-    "worker.height": 3251,
+    "worker.height": 3166,
     "worker.worker-data": 330,
     "worker.worker-job": 1232,
-    "worker.worker-board": 1962,
-    "worker.worker-exit": 2977
+    "worker.worker-board": 1878,
+    "worker.worker-exit": 2892
    },
    "budget": {
-    "today.height": 3943,
+    "today.height": 3910,
     "today.rei-today": 363,
-    "today.weather-strip": 2397,
+    "today.weather-strip": 2378,
     "today.cut-today": 755,
-    "today.job-open": 2331,
-    "today.tomorrow": 2719,
-    "today.history-open": 3645,
+    "today.job-open": 2312,
+    "today.tomorrow": 2692,
+    "today.history-open": 3612,
     "crop.height": 4079,
     "crop.crop-sketch": 573,
     "crop.fert-plan": 809,
@@ -75,22 +75,22 @@
     "stock.height": 7491,
     "stock.stock-filters": 685,
     "stock.product": 817,
-    "worker.height": 3251,
+    "worker.height": 3166,
     "worker.worker-data": 330,
     "worker.worker-job": 1232,
-    "worker.worker-board": 1962,
-    "worker.worker-exit": 2977
+    "worker.worker-board": 1878,
+    "worker.worker-exit": 2892
    }
   },
   "webkit": {
    "baseline": {
-    "today.height": 3941,
+    "today.height": 3908,
     "today.rei-today": 367,
-    "today.weather-strip": 2395,
+    "today.weather-strip": 2376,
     "today.cut-today": 754,
-    "today.job-open": 2329,
-    "today.tomorrow": 2717,
-    "today.history-open": 3643,
+    "today.job-open": 2310,
+    "today.tomorrow": 2690,
+    "today.history-open": 3610,
     "crop.height": 4079,
     "crop.crop-sketch": 580,
     "crop.fert-plan": 809,
@@ -116,20 +116,20 @@
     "stock.height": 7491,
     "stock.stock-filters": 688,
     "stock.product": 820,
-    "worker.height": 3305,
+    "worker.height": 3220,
     "worker.worker-data": 330,
     "worker.worker-job": 1262,
-    "worker.worker-board": 1999,
-    "worker.worker-exit": 3031
+    "worker.worker-board": 1915,
+    "worker.worker-exit": 2946
    },
    "budget": {
-    "today.height": 3941,
+    "today.height": 3908,
     "today.rei-today": 367,
-    "today.weather-strip": 2395,
+    "today.weather-strip": 2376,
     "today.cut-today": 754,
-    "today.job-open": 2329,
-    "today.tomorrow": 2717,
-    "today.history-open": 3643,
+    "today.job-open": 2310,
+    "today.tomorrow": 2690,
+    "today.history-open": 3610,
     "crop.height": 4079,
     "crop.crop-sketch": 580,
     "crop.fert-plan": 809,
@@ -155,11 +155,11 @@
     "stock.height": 7491,
     "stock.stock-filters": 688,
     "stock.product": 820,
-    "worker.height": 3305,
+    "worker.height": 3220,
     "worker.worker-data": 330,
     "worker.worker-job": 1262,
-    "worker.worker-board": 1999,
-    "worker.worker-exit": 3031
+    "worker.worker-board": 1915,
+    "worker.worker-exit": 2946
    }
   }
  }

@@ -1,0 +1,59 @@
+import { expect, test, type Page } from '@playwright/test';
+import { goTab, openSettings } from './helpers/tabs';
+import { iphone } from './helpers/iphone';
+
+// dt-6: one icon, one meaning (design council findings 56, 57, 58, 65, 67), Demo farm, 375 px.
+test.use({ viewport: { width: 375, height: 812 } });
+async function demo(page: Page): Promise<void> {
+  await iphone(page);
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+}
+
+test('56: no colour emoji anywhere: the lock on a harvest chip and on the worker screen is the drawn icon', async ({ page }) => {
+  await demo(page);
+  await page.getByTestId('harvest-open').click();
+  const chips = page.getByTestId('harvest-chip');
+  await expect(chips.first()).toBeVisible();
+  expect(await page.locator('main').innerText()).not.toContain('🔒');
+  expect(await chips.locator('svg[data-icon="lock"]').count(), 'a locked chip shows the drawn lock').toBeGreaterThan(0);
+  await page.goBack();
+  await goTab(page, 'more');
+  await page.getByTestId('open-worker-view').click();
+  await expect(page.getByTestId('worker-app')).toBeVisible();
+  expect(await page.getByTestId('worker-app').innerText()).not.toContain('🔒');
+});
+
+test('57: a shortage of crates and a setup to-do are not a red lock: red is for «do not harvest» only', async ({ page }) => {
+  await demo(page);
+  for (const chip of await page.getByTestId('tomorrow-chip').all()) expect(await chip.evaluate((e) => e.classList.contains('blocked')), await chip.innerText()).toBe(false);
+  await openSettings(page);
+  const missing = page.locator('[data-testid="readiness"] li[data-ok="no"] .badge');
+  expect(await missing.count()).toBeGreaterThan(0);
+  for (const badge of await missing.all()) expect(await badge.evaluate((e) => e.classList.contains('blocked'))).toBe(false);
+});
+
+test('58: every row of Άλλα has its own icon (no two rows share a drawing)', async ({ page }) => {
+  await demo(page);
+  await goTab(page, 'more');
+  const shapes = await page.locator('.more-menu-icon path').evaluateAll((els) => els.map((e) => e.getAttribute('d') ?? ''));
+  expect(shapes.length).toBeGreaterThan(8);
+  expect(new Set(shapes).size, 'two rows share an icon').toBe(shapes.length);
+});
+
+test('65: «Πηγή: υπογεγραμμένη ετικέτα» is said once on Σήμερα, not under every card', async ({ page }) => {
+  await demo(page);
+  expect(await page.getByTestId('cut-source').count()).toBeLessThanOrEqual(1);
+  expect(await page.locator('[data-testid="cut"] [data-testid="cut-source"]').count()).toBe(0);
+});
+
+test('67: the Ταμείο note is a quiet note (not the amber error box) and «+ Έσοδο» / «+ Έξοδο» are not two identical primaries', async ({ page }) => {
+  await demo(page);
+  await goTab(page, 'more');
+  await page.getByTestId('open-money').click();
+  const note = page.getByTestId('money-notbooks');
+  await expect(note).toBeVisible();
+  expect(await note.evaluate((e) => e.classList.contains('draft'))).toBe(false);
+  const bg = async (id: string): Promise<string> => page.getByTestId(id).evaluate((e) => getComputedStyle(e).backgroundColor);
+  expect(await bg('money-add-in')).not.toBe(await bg('money-add-out'));
+});
