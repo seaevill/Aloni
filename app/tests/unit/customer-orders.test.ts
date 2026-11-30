@@ -46,3 +46,29 @@ describe('weekCratesByClient: crates per client in the Monday–Sunday week of a
     expect(weekCratesByClient(undefined, '2026-11-24').size).toBe(0);
   });
 });
+
+import { customerWeek } from '../../src/orders/customers';
+describe('customerWeek (hata-21): a customer with crates on the dispatch board never reads «—»; an unmatched one reads unknown', () => {
+  const orders: KlouvesOrders = { products: [{ id: 'p', name: 'x' }], weeks: {}, skipped: 0,
+    clients: [{ id: 'u1', name: 'Πελάτης Α' }, { id: 'own:u2', name: 'Μαρία' }, { id: 'k9', name: 'Εισηγμένος' }],
+    days: { '2026-11-23': { u1: { p: 10.5 }, 'own:u2': { p: 4 }, k9: { p: 2 } } } };
+  const week = weekCratesByClient(orders, '2026-11-23');
+  const own = ['u1', 'u2', 'u3'];
+  it('a customer whose orders sit under the plain (imported / Demo) id gets the real number', () => {
+    expect(customerWeek(orders, week, 'u1', own)).toEqual({ kind: 'crates', n: 10.5 });
+  });
+  it('a customer whose orders were typed here (own:) gets the real number', () => {
+    expect(customerWeek(orders, week, 'u2', own)).toEqual({ kind: 'crates', n: 4 });
+  });
+  it('an unmatched customer (no client entry) while unclaimed imported clients exist is unknown, not none', () => {
+    expect(customerWeek(orders, week, 'u3', own)).toEqual({ kind: 'unknown' });
+  });
+  it('escape attempt: a linked customer with nothing this week is «none»; an imported client keeps its own number', () => {
+    expect(customerWeek(orders, weekCratesByClient(orders, '2026-12-14'), 'u1', own)).toEqual({ kind: 'none' });
+    expect(customerWeek(orders, week, 'k9', own)).toEqual({ kind: 'crates', n: 2 });
+  });
+  it('with no unclaimed imported clients there is nothing to match against: none', () => {
+    expect(customerWeek({ ...orders, clients: [{ id: 'u1', name: 'Α' }] }, week, 'u3', own)).toEqual({ kind: 'none' });
+    expect(customerWeek(undefined, new Map(), 'u3', own)).toEqual({ kind: 'none' });
+  });
+});
