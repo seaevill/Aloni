@@ -32,6 +32,8 @@ describe('the register export by application year (tp-6)', () => {
     const w = warningLines(filterRegisterYear(data, '2027'));
     expect(new Set(w.map((x) => x.record_id))).toEqual(new Set(['b']));
     expect(w.length).toBeGreaterThan(0);
+    const h = warningLines(filterRegisterYear(data, '2026'), { name: '', vatId: '' });
+    expect(h.filter((x) => x.warning_code === 'missing_holder').map((x) => x.record_id)).toEqual(['a2']);   // the holder warning follows the year too, one line per record in that year
   });
   it('a correction follows the ORIGINAL record even when its own date is moved into the next year', () => {
     const moved = { ...data, sprays: [sprays[0]!, { ...sprays[1]!, sprayed_at: '2027-02-01T08:00:00Z' }, sprays[2]!] as Row[] };

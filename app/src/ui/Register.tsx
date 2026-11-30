@@ -66,7 +66,7 @@ export function Register({ onBack }: { onBack: () => void }) {
   const holderLine = t('register.holder', { name: holder || t('register.holder.none'), vat: vat || t('register.holder.none') });
   const machine = () => { const m = machineLines(exportData, { name: holder, vatId: vat }); downloadText(`aloni-${demo ? 'demo-' : ''}register-machine${suffix}-${day}.csv`, toMachineCsv(MACHINE_COLUMNS, m.map((l) => MACHINE_COLUMNS.map((c) => l[c]))), 'text/csv;charset=utf-8'); };
   const json = () => downloadText(`aloni-${demo ? 'demo-' : ''}register-machine${suffix}-${day}.json`, toMachineJson(exportData, { name: holder, vatId: vat }, new Date().toISOString()), 'application/json;charset=utf-8');
-  const warnings = () => downloadText(`aloni-${demo ? 'demo-' : ''}register-warnings${suffix}-${day}.csv`, toMachineCsv(['record_id', 'warning_code'], warningLines(exportData).map((w) => [w.record_id, w.warning_code])), 'text/csv;charset=utf-8');
+  const warnings = () => downloadText(`aloni-${demo ? 'demo-' : ''}register-warnings${suffix}-${day}.csv`, toMachineCsv(['record_id', 'warning_code'], warningLines(exportData, { name: holder, vatId: vat }).map((w) => [w.record_id, w.warning_code])), 'text/csv;charset=utf-8');
   const csv = () => downloadText(`aloni-${demo ? 'demo-' : ''}psekasmoi-prosxedio${suffix}-${stamp.split(' ')[0]}.csv`, toCsv(`${t('register.draft')} — ${holderLine}`, COLUMNS.map((c) => t(COL_KEYS[c])), csvLines), 'text/csv;charset=utf-8');
   return (
     <section class="register detail" data-testid="register">
