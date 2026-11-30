@@ -3,6 +3,7 @@
 // 0001–0017 migrations and a real account trial). Every call is safe to repeat: ops carry their op_id, pull is a cursor.
 import type { AppDB, OutboxRow, Row } from '../db/schema';
 import { RPC_PREFIX } from '../repo';
+import { uploadMedia, type MediaPut } from './media';
 import { applyPulled, clearReset, getCursor, markAcked, markPullDone, markRejected, noteResetSeen, reconcileAfterReset, replaceWeather, resetOpen, setCursor, type ServerAnswer } from '../repo/sync-apply';
 
 export interface PulledRow { table: string; x: string; seq: number; row: Row }
@@ -127,10 +128,11 @@ export async function pullWeather(db: AppDB, tr: Transport, farmId: string, now:
   } catch { return false; }
 }
 
-/** One round: push, then pull, then the weather. */
-export async function syncOnce(db: AppDB, tr: Transport, farmId: string) {
+/** One round: push, then the photo bytes (when an uploader is wired; a failure fails the round), then pull, then the weather. */
+export async function syncOnce(db: AppDB, tr: Transport, farmId: string, media?: MediaPut) {
   const p = await push(db, tr, farmId);
+  const photos = media ? (await uploadMedia(db, media, farmId, 2)).uploaded : undefined;   // undefined = no uploader wired   // the photo record is acked by push; its bytes go up here, and the record says «sent» only when they have (marks.ts)
   const q = await pull(db, tr, farmId);
   const weather = await pullWeather(db, tr, farmId, Date.now());
-  return { sent: p.sent, rejected: p.rejected, written: q.written, reset: q.reset, weather };
+  return { sent: p.sent, rejected: p.rejected, written: q.written, reset: q.reset, weather, photos };
 }
