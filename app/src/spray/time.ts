@@ -9,6 +9,17 @@ export function athensLocalNow(d: Date): string | undefined {
   return Number.isNaN(d.getTime()) ? undefined : ATHENS.format(d).replace(' ', 'T');
 }
 
+const ATHENS_DAY = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' });
+/**
+ * The Athens calendar day «YYYY-MM-DD» of a stored moment (a UTC second). The first ten characters of the stored text are the UTC day, which is the day
+ * BEFORE for a moment between 00:00 and 03:00 Athens time; a waiting period must be printed with the Athens day. An unusable value gives '' (nothing made up).
+ */
+export function athensDayOfInstant(iso: string | undefined): string {
+  if (iso === undefined) return '';
+  const ms = Date.parse(iso);
+  return Number.isNaN(ms) ? '' : ATHENS_DAY.format(new Date(ms));
+}
+
 const LOCAL = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/;
 /**
  * A time typed as Athens wall-clock «YYYY-MM-DDTHH:mm» → a UTC second. The phone's time zone plays no part. Athens is +02:00 in winter and +03:00 in summer, so

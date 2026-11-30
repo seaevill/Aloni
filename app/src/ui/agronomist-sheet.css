@@ -1,0 +1,24 @@
+/* «Φύλλο για τον γεωπόνο»: shown in a sheet, printed as plain A4 pages (the sheet layer becomes ordinary flow so it can break across pages) */
+.agsheet { display: grid; gap: var(--sp-8); color: var(--fg); background: var(--card); padding: var(--sp-8); border-radius: var(--r-card); }
+.ag-title { display: none; margin: 0; }
+.agsheet h3 { margin: var(--sp-12) 0 var(--sp-4); }
+.agsheet ul { list-style: none; margin: 0; padding: 0; }
+.ag-row { display: flex; align-items: center; gap: var(--sp-8); padding-block: var(--sp-4); border-bottom: var(--bw-1) solid var(--line); }
+.ag-id { flex: 1; min-width: 0; overflow-wrap: anywhere; font-size: var(--fs-14); }
+.ag-box { display: inline-block; min-width: calc(var(--sp-48) * 2); height: var(--rs-32); border: var(--bw-2) solid currentColor; background: var(--card); }
+.ag-unit { min-width: var(--sp-48); }
+.ag-pair { display: grid; gap: var(--sp-4); padding-block: var(--sp-8); border-bottom: var(--bw-1) solid var(--line); }
+.ag-field { display: flex; align-items: center; gap: var(--sp-8); justify-content: space-between; }
+.ag-print { margin-top: var(--sp-12); }
+@media print {
+  @page { size: A4; margin: 14mm; }
+  body:has(.agsheet) { background: var(--card); }
+  body:has(.agsheet) main, body:has(.agsheet) nav.tabs, body:has(.agsheet) .ds-scrim, body:has(.agsheet) .ds-sheet-grab, body:has(.agsheet) .ds-sheet-head, body:has(.agsheet) .ag-print { display: none; }
+  body:has(.agsheet) .ds-sheet-layer { position: static; display: block; }
+  body:has(.agsheet) .ds-sheet { max-height: none; box-shadow: none; animation: none; }
+  body:has(.agsheet) .ds-sheet-body { overflow: visible; padding: 0; }
+  body.ds-sheet-open { overflow: visible; }
+  .ag-title { display: block; }
+  .agsheet h3 { break-after: avoid; }
+  .ag-row, .ag-pair { break-inside: avoid; }
+}

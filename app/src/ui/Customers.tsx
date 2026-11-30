@@ -2,9 +2,9 @@ import { useSubmit } from './useSubmit';
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { formatDate, t } from '../i18n';
+import { formatCrates } from '../i18n/format';
 import { loadOrders, saveOrders } from '../orders/store';
 import { addCustomerOrder, clientIdOf, customerWeek, weekCratesByClient } from '../orders/customers';
-import { fractionText } from '../orders/dispatch';
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { CATALOG } from '../crops/catalog';
@@ -39,9 +39,9 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const reload = async () => { const on = await serverRecordsOn(db); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
   useEffect(() => { void reload(); }, [farm]);
   const week = weekCratesByClient(orders, athensToday(new Date()) ?? '');
-  const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? t('ui.cust.week.none') : t('ui.cust.week', { n: fractionText(n) }); };
+  const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? t('ui.cust.week.none') : t('ui.cust.week', { n: formatCrates(n) }); };
   const ownIds = (list ?? []).map((c) => c.id);
-  const ownWeek = (id: string): string => { const w = customerWeek(orders, week, id, ownIds); return w.kind === 'crates' ? t('ui.cust.week', { n: fractionText(w.n) }) : w.kind === 'none' ? t('ui.cust.week.none') : t('value.unknown'); };   // unmatched = «άγνωστο», never «—»
+  const ownWeek = (id: string): string => { const w = customerWeek(orders, week, id, ownIds); return w.kind === 'crates' ? t('ui.cust.week', { n: formatCrates(w.n) }) : w.kind === 'none' ? t('ui.cust.week.none') : t('value.unknown'); };   // unmatched = «άγνωστο», never «—»
   const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);

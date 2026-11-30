@@ -39,7 +39,7 @@ import { workerView } from './nav';
 const LANG_NAME = { el: 'lang.name.el', tr: 'lang.name.tr', en: 'lang.name.en', hi: 'lang.name.hi' } as const;
 const DATA_LINES = ['worker.data.who', 'worker.data.what', 'worker.data.why', 'worker.data.noloc', 'worker.data.rights', 'worker.data.full'] as const;
 /** Language-free symbols: they show in every language, whatever the translation says (a worker who cannot read the words still sees ✓ ✗ 🔒). */
-const MARK = { ok: '✓', no: '✗', lock: '🔒' } as const;
+const MARK = { ok: '✓', no: '✗' } as const;
 const HOLD_MS = 10000; // 10 seconds to take it back
 const JOB_GROUPS = [['overdue', 'jobs.group.overdue'], ['today', 'jobs.group.today'], ['tomorrow', 'jobs.group.tomorrow'], ['later', 'jobs.group.later']] as const;
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
@@ -212,10 +212,11 @@ export function WorkerApp() {
               <small class="status-line">{t(queuedKey(SYNC_CONNECTED))}</small>
             </div>
           ))}
+          {finished.some((j) => j.status === 'done') && <small class="status-line" data-testid="worker-status">{t(queuedKey(SYNC_CONNECTED))}</small>}
           {finished.map((j) => (
             <div class="card" key={j.id} data-testid="worker-finished">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}
               <small class="worker-finished-line">{j.status === 'done' && <CheckDraw />}{finishedLine(j)}</small>
-              {j.status === 'done' && <small class="status-line" data-testid="worker-status">{t(queuedKey(SYNC_CONNECTED))}</small>}
+              
             </div>
           ))}
           {free.length > 0 && <section data-testid="worker-board"><h2>{t('ui.board.title')}</h2>

@@ -4,7 +4,7 @@ import { formatArea, formatQty } from '../i18n/format';
 import { cropSummary, harvestTable, type HarvestLine } from '../summary/drill';
 import { cutToday } from '../summary/cutlist';
 import { dayOf } from '../summary/today';
-import { instantOf } from '../spray/time';
+import { athensDayOfInstant, instantOf } from '../spray/time';
 import { BigNum } from './ds/DataViz';
 import { CropIcon } from './illustrations/crops/CropIcon';
 import { Icon } from './icons/Icon';
@@ -82,7 +82,7 @@ function CutSheet({ close }: SheetProps) {
     <DetailSheet heading={t('ui.sheet.cut')} icon={<Icon name="sickle" />} onClose={close} testid="sheet-cut">
       {ct.lines.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.cut.none')}</p>}
       {group(t('ui.sheet.cut.free'), t('ui.sheet.cut.free.why'), free, () => '')}
-      {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait, (l) => formatDate(l.at.slice(0, 10)))}
+      {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait, (l) => formatDate(athensDayOfInstant(l.at)))}
       {group(t('ui.sheet.cut.unknown'), t('ui.sheet.cut.unknown.why'), unknown, () => t('ui.unknown'))}
     </DetailSheet>
   );
