@@ -4,14 +4,13 @@
  "browsers": {
   "chromium": {
    "baseline": {
-    "today.height": 4256,
+    "today.height": 3943,
     "today.rei-today": 368,
     "today.weather-strip": 2397,
     "today.cut-today": 755,
     "today.job-open": 2331,
     "today.tomorrow": 2719,
-    "today.today-kpis": 3497,
-    "today.history-open": 3902,
+    "today.history-open": 3645,
     "crop.height": 4079,
     "crop.crop-sketch": 580,
     "crop.fert-plan": 809,
@@ -44,14 +43,13 @@
     "worker.worker-exit": 3008
    },
    "budget": {
-    "today.height": 4256,
+    "today.height": 3943,
     "today.rei-today": 368,
     "today.weather-strip": 2397,
     "today.cut-today": 755,
     "today.job-open": 2331,
     "today.tomorrow": 2719,
-    "today.today-kpis": 3497,
-    "today.history-open": 3902,
+    "today.history-open": 3645,
     "crop.height": 4079,
     "crop.crop-sketch": 580,
     "crop.fert-plan": 809,
@@ -86,14 +84,13 @@
   },
   "webkit": {
    "baseline": {
-    "today.height": 4254,
+    "today.height": 3941,
     "today.rei-today": 367,
     "today.weather-strip": 2395,
     "today.cut-today": 754,
     "today.job-open": 2329,
     "today.tomorrow": 2717,
-    "today.today-kpis": 3495,
-    "today.history-open": 3900,
+    "today.history-open": 3643,
     "crop.height": 4079,
     "crop.crop-sketch": 580,
     "crop.fert-plan": 809,
@@ -126,14 +123,13 @@
     "worker.worker-exit": 3031
    },
    "budget": {
-    "today.height": 4254,
+    "today.height": 3941,
     "today.rei-today": 367,
     "today.weather-strip": 2395,
     "today.cut-today": 754,
     "today.job-open": 2329,
     "today.tomorrow": 2717,
-    "today.today-kpis": 3495,
-    "today.history-open": 3900,
+    "today.history-open": 3643,
     "crop.height": 4079,
     "crop.crop-sketch": 580,
     "crop.fert-plan": 809,
