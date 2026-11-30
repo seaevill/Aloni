@@ -17,3 +17,20 @@ test('worker view in Hindi: crop names «पालक · Σπανάκι», dose 
   expect(chips.some((c) => /[ऀ-ॿ]/.test(c) && /[Ͱ-Ͽ]/.test(c))).toBe(true);
   expect(errors).toEqual([]);
 });
+
+// hata-25: «Επαναλαμβανόμενες σήμερα» stayed Greek in Hindi (ui.rec.today missing in ui.hi.json). The rule's own title is the owner's text (data), the heading is an i18n key: no Greek letter in it.
+test('worker view in Hindi: the repeating-jobs heading comes from Hindi keys, not Greek', async ({ page }) => {
+  const errors = await iphone(page);
+  await page.clock.setFixedTime(new Date('2026-11-23T10:00:00Z'));          // a Monday in Athens: the Demo has a Monday rule
+  await page.goto('/');
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByRole('button', { name: 'हिन्दी' }).first().click();
+  await page.getByTestId('open-worker-view').click();
+  const box = page.getByTestId('rec-today');
+  await expect(box).toBeVisible();
+  const heading = await box.locator('h2').innerText();
+  expect(heading).toMatch(/[ऀ-ॿ]/);
+  expect(heading).not.toMatch(/[Ͱ-Ͽἀ-῿]/);
+  expect(errors).toEqual([]);
+});
