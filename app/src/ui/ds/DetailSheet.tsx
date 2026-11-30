@@ -29,7 +29,7 @@ export function DetailSheet({ heading, icon, onClose, children, testid, history 
           <h2 id="ds-sheet-title" tabIndex={-1} ref={head}>{heading}</h2>
           <button type="button" class="ds-sheet-close" data-testid="sheet-close" aria-label={t('ui.sheet.close')} onClick={onClose}><Icon name="x-mark" /></button>
         </header>
-        <div class="ds-sheet-body">{children}</div>
+        <div class="ds-sheet-body" tabIndex={0}>{children}</div>
       </section>
     </div>
   );

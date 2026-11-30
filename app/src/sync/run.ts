@@ -5,6 +5,7 @@ import { session } from '../auth/gotrue';
 import { pendingOps } from '../repo';
 import type { AppDB } from '../db/schema';
 import { syncOnce, type Transport } from './engine';
+import type { MediaPut } from './media';
 
 /** The last failure of a round (undefined = the last round worked or none ran yet). Shown as a calm line; the next round retries by itself. */
 export const syncError = signal<string | undefined>(undefined);
@@ -17,6 +18,8 @@ export interface Deps {
   transport: () => Promise<Transport | undefined>;
   farm: () => string;
   online: () => boolean;
+  /** The photo uploader (live only); undefined = the round sends records only. */
+  media?: MediaPut;
   /** Something changed on this phone (rows pulled, ops sent): screens re-read. */
   changed: () => void;
 }
@@ -33,10 +36,10 @@ export function createRunner(d: Deps): { tick: () => Promise<'skipped' | 'ok' | 
         const tr = farm === '' ? undefined : await d.transport();
         if (farm !== lastFarm) { lastSyncOk.value = undefined; lastFarm = farm; }      // another farm or sync switched off: the old «last good round» is not this one's
         if (!tr) { lastSyncOk.value = undefined; return 'skipped'; }                      // signed out or switched off: nothing can be called «works» any more
-        const r = await syncOnce(d.db, tr, farm);
+        const r = await syncOnce(d.db, tr, farm, d.media);
         syncError.value = undefined;
         lastSyncOk.value = r.rejected > Number('0') ? undefined : new Date().toISOString();   // a round where the server REFUSED a record is not a good round
-        if (r.written > 0 || r.sent > 0 || r.rejected > 0 || r.weather) d.changed();
+        if (r.written > 0 || r.sent > 0 || r.rejected > 0 || r.weather || (r.photos !== undefined && r.photos > 0)) d.changed();
         return 'ok';
       } catch (e) {
         syncError.value = e instanceof Error ? e.message : 'sync failed';
