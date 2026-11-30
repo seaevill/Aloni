@@ -12,7 +12,7 @@ const FILE = JSON.parse(readFileSync(new URL('../fixtures/screen-heights.json', 
 const PRINT = process.env.SCREEN_HEIGHTS_PRINT === '1';   // prints the measured JSON to paste into the budget file (first run of a new browser, or after a slice lowered a number)
 
 const SECTIONS: Record<string, string[]> = {
-  today: ['rei-today', 'weather-strip', 'cut-today', 'job-open', 'tomorrow', 'today-kpis', 'history-open'],
+  today: ['rei-today', 'weather-strip', 'cut-today', 'job-open', 'tomorrow', 'history-open'],
   crop: ['crop-sketch', 'fert-plan', 'crop-weather', 'crop-pace-wrap', 'year-compare', 'crop-guide-open', 'detail-lastspray', 'crop-plantings'],
   parcel: ['detail-key', 'detail-planting', 'fieldwork', 'parcel-yield', 'detail-spray', 'timeline', 'analysis-open'],
   more: ['open-register', 'open-stock', 'open-settings', 'open-info'],
