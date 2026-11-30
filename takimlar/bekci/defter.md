@@ -97,3 +97,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 
 - 2026-11-30 (#795): Kayıt PR'ında "birleşti" iddiasını `pulls/<n>` içindeki `merged` ve `merge_commit_sha` alanıyla, taban SHA ile eşleştirerek doğrula; kontrol listesi aynı üç API çağrısıyla (check-runs, açık PR listesi, pulls/<n>) kapanır.
 - 2026-11-30 · kayıt PR denetimi · Kayıttaki "main kırmızıydı" iddiası CI günlüğündeki başarısız test adı ve iki SHA`nın check-run durumuyla birlikte doğrulanınca yeterli kanıt olur.
+
+- 2026-11-30 (#827): Maddede adı geçen "toplantı sondası" dosyası (reliability.test.ts) tabanda yoksa kırmızı kanıtı yerine yazılan yeni testin kendisiyle ver: `git checkout origin/main -- app/src` ile src'yi tabana al, testi koştur, 3/4 kırmızıyı gör, `git checkout <head> -- app/src` ile geri dön. e2e kapıları sürerken ONAY'a "birleştirme CI yeşili bekler" notunu ekle.
