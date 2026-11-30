@@ -796,6 +796,77 @@
       "gosterim": true
     },
     {
+      "id": "dv-29",
+      "baslik": "[Tasarım] İlk ekran sözleşmesi (bekçi testi, dv-1'in yanına): Σήμερα'da 812 px içinde (a) her «όχι είσοδος/όχι κοπή» satırı, (b) ilk serbest kesim satırı, (c) ilk geciken ya da bugünkü iş veya tek satır «N δουλειές ›»; işçi ekranında ilk kendi işi. Bugün sağlanmayan şartlar commit'li JSON'da «bilinen ihlal» listesinde; liste yalnız kısalır (dv-1 gibi mandal), uzatmak DECISIONS satırı ister; kaçma denemesi. Görünür değişiklik yok. ~120 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M40; papers/3-design.md §1.1, §5 R7",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "dv-30",
+      "baslik": "[Tasarım] Durum üç işaretle: <Status kind> bileşeni simge + söz + şekil getirir, renk dördüncü (engelli = dolu çubuk + kilit + fiil; bekleme/uyarı = 2 px düz kenar + saat; bilinmeyen = 2 px kesikli kenar + «?» + «άγνωστο»; serbest = orak + «ελεύθερο» yalnız sözlükteyse). İlerleme halkaları sayı + birim taşır, yay ≥ 4 px. Seçili sekme koyu hap + kalın yazı. dt-6 (simge tek anlam) yerinde kalır, bu madde ona dayanır. Bitti sayılır: her [data-status] bir simge ve bir söz içerir (DOM testi); parlama süzgeçli (grayscale/contrast) 4 ekran resmi PR'da ve durumlar renksiz ayırt edilir. ~250 satır; aşarsa dv-30a/30b. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M41; papers/3-design.md §1.3, §1.5, §4.1–4.3, §4.5",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-31",
+      "baslik": "[Tasarım] Form taşımasında önce ilaçlama formu (dv-15/dt-5 sırası ilaçlamayla başlar): ekim kutucukları tarlaya göre gruplu (hasat formundaki gibi), birim doz alanının içinde, formlarda sekme çubuğu yok, yapışkan düğme hiçbir kutucuğu örtmez (örtüşme testi 320/375/390). Ölçü: 58 → ~44 denetim, 2.792 → ~2.200 px. Doz değeri, yuvarlama ve etiket kapıları değişmez. ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M42; papers/3-design.md §1.8, §3#7",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-32",
+      "baslik": "[Tasarım] İşçi kartı ve dil: kendi iş kartında önce ürün çizimi + «Ψεκασμός · Μαϊντανός · Λάκκα» büyük, ilaç adı ikinci (boş iş kartı gibi, ev-26); dil düğmesi küre simgesi + dilin kendi adı («हिन्दी», «Ελληνικά»), kod değil; gözlem türleri simgeli (çiy, don, zararlı, hastalık); işçi ekranında en küçük yazı 16 px (Hintçe 18 px). dv-22'ye ek; dv-22'den sonra. Bitti sayılır: işçi ekranında 16 px altı yazı 0 (Hintçe 18), ev-12 72 px testi yeşil, Hintçe görünümde resim. ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M43; papers/2-worker.md P7, P8, P9, heat and light; papers/1-farmer.md F12",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-33",
+      "baslik": "[Tasarım] Ρυθμίσεις kural listesi sadeleşir: 16 satırda tekrarlanan «Χωρίς έγκριση γεωπόνου…» cümlesi listenin başında bir kez, satırlarda yalnız ad + durum işareti (dv-30). Ölçü: 918 → ~400 px. hata-23 önce gelir. ~80 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M44; papers/3-design.md §3#5",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-34",
+      "baslik": "[Tasarım] Ürün sayfasından 14 günlük hava ızgarası çıkar (6 gün «—» gösteriyor); hava yalnız tarla sayfasında ve hava sayfasında, ürün sayfasında en çok bir satır «›» ile (tasarım kuralı R5: her bilgi tek evde). dv-18'e ek, dv-18'den sonra. Bitti sayılır: Σπανάκι sayfası ≤ 3.300 px (dv-1 bütçesi iner), hava tarla sayfasından açılır (e2e). ~80 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M45; papers/3-design.md §3#9, §4.7",
+      "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
       "id": "dt-11",
       "baslik": "[Detay] Sözlük ve sahip seçimleri (bulgular 3, 5, 12, 13, 22, 90, 75, 77, 82 ve yeni tasarım başlıkları): sekme «Φυτά» mı «Καλλιέργειες» mi; «μπλοκαρισμένες» yerine hangi fiil; «Εμβαδόν» mı «Έκταση» mı; iPhone'daki «Ana ekrana ekle» etiketinin tam Yunancası; «Πληροφορίες» grup başlığı; «Συνθήκες σήμερα» ve «Μην μπείτε» başlıkları; gübre de listelendiği hâlde ürünler satırı «Σκευάσματα» olsun mu; koyu tema olsun mu; hasatta yarım kasa; başlangıç saati önceden dolsun mu; ana ekran adı «Αλώνι» olsun mu. Önce sözlük (docs/i18n/glossary-el.md), sonra metinler. ~60 satır.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra – (Bora'yı bekler); council/3-details.md toplu iş 11 ve docs/design/v2/PLAN.md §9",
@@ -1144,9 +1215,10 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "Toplantı 2026-11-30 (docs/meetings/2026-11-30/MINUTES.md §9, «önce ölç»): ilk iki ölçüm turu (tp-9) bitene ve 2027 kaydı oturana kadar ertelendi; silinmedi, onay yerinde. Geri almak için durum «sirada» yapılır."
     },
     {
       "id": "ev-53",
@@ -1164,6 +1236,50 @@
       "baslik": "[P3] İlk yükleme: update-*.js (68 kB gz, Dexie + eşitleme) ilk boyamadan ayrılsın — yalnızca 22 Kasım çevrimdışı ilk oturum kararı korunabiliyorsa; korunamıyorsa iş kapanır ve nedeni yazılır. ~150 satır.",
       "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 2-interface UI-19",
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-7",
+      "baslik": "[Özellik] İlaçlama formunda kaydetmeden önce tek bilgi satırı: seçilen ekimin ürünü için bugünkü/yarınki siparişler ve imzalı PHI'ye göre kesim tarihi (ör. «Σπανάκι: αύριο 20 · κοπή από 14 Δεκ»). Engellemez, tampon yok, [SET] değeri yok (ev-36 değildir); PHI bilinmiyorsa «άγνωστο». Sipariş verisi mevcut Παραγγελίες/Κλούβες kayıtlarından. Kırmızı test: Demo Σπανάκι + Αζοξυστροβίνη + yarın 20 kasa → satır; imzasız etikette tarih yok. Cümle sözlükte yoksa bekleyen_kararlar ve iş bekler. ~150 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M36; papers/1-farmer.md F5, #2",
+      "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-8",
+      "baslik": "[Özellik] İlaçlama kaydedildikten sonra «aynı karışım başka ürüne» düğmesi formu işçi, başlangıç/bitiş saati ve ilaçla yeniden açar; DOZ TAŞINMAZ (boş kalır), her ürün kendi imzalı etiketini ayrıca kontrol eder; «Μία καλλιέργεια ανά καταχώριση» kuralı kalır. Kırmızı e2e: doz alanı boş, etiket kapısı yeni ürün için çalışır. Düğme metni sözlükte yoksa bekleyen_kararlar ve iş bekler. ~150 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M37; papers/1-farmer.md F6, #3",
+      "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-9",
+      "baslik": "[Özellik, belge] Ölçüm planı: docs/measurement/PLAN.md (İngilizce) + Bora için tek sayfa Türkçe docs/measurement/OLCUM.md. Sahip: ayda bir, iPhone'da ~20 dk, ilk tur 7 Aralık 2026 haftası; SUS (yalnız kaynağı gösterilmiş doğrulanmış Yunanca metin; kendi çevirimiz yok, kaynak bulunamazsa «doğrulanmadı» yazılır); 5 zamanlı görev (5-product §4); hedefleri Bora ilk turdan sonra koyar. İşçi: iki ayda bir 3 görev, yalnız başarı/hata; kişi başına uygulamada saklanmaz. Pilot ölçüleri. «Ölçmeden yeni özellik yok» kuralı ve ertelenen maddelerin listesi. Kod yok. ~150 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M38; papers/5-product.md §0.5, §4",
+      "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-10",
+      "baslik": "[Özellik, belge] RUNBOOK.md'ye «işçinin ilk günü» (Türkçe, 10 dakika) bölümü: Bora işçinin telefonunda Demo uygulama görünümünü açar, «Έγινε», hasat ve fotoğrafı birlikte bir kez yapar, sonra gerçek çiftliğe geçer; dil düğmesi; veri notu. Kod yok. ~40 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M39; papers/2-worker.md P18",
+      "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
@@ -1298,9 +1414,10 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "Toplantı 2026-11-30 (docs/meetings/2026-11-30/MINUTES.md §9, «önce ölç»): ilk iki ölçüm turu (tp-9) bitene ve 2027 kaydı oturana kadar ertelendi; silinmedi, onay yerinde. Geri almak için durum «sirada» yapılır."
     },
     {
       "id": "ar-7a",
@@ -1309,9 +1426,10 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "Toplantı 2026-11-30 (docs/meetings/2026-11-30/MINUTES.md §9, «önce ölç»): ilk iki ölçüm turu (tp-9) bitene ve 2027 kaydı oturana kadar ertelendi; silinmedi, onay yerinde. Geri almak için durum «sirada» yapılır."
     },
     {
       "id": "ar-7b",
@@ -1320,9 +1438,10 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "Toplantı 2026-11-30 (docs/meetings/2026-11-30/MINUTES.md §9, «önce ölç»): ilk iki ölçüm turu (tp-9) bitene ve 2027 kaydı oturana kadar ertelendi; silinmedi, onay yerinde. Geri almak için durum «sirada» yapılır."
     },
     {
       "id": "ar-8a",
@@ -1331,9 +1450,10 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "Toplantı 2026-11-30 (docs/meetings/2026-11-30/MINUTES.md §9, «önce ölç»): ilk iki ölçüm turu (tp-9) bitene ve 2027 kaydı oturana kadar ertelendi; silinmedi, onay yerinde. Geri almak için durum «sirada» yapılır."
     },
     {
       "id": "ar-8b",
@@ -1342,9 +1462,10 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "Toplantı 2026-11-30 (docs/meetings/2026-11-30/MINUTES.md §9, «önce ölç»): ilk iki ölçüm turu (tp-9) bitene ve 2027 kaydı oturana kadar ertelendi; silinmedi, onay yerinde. Geri almak için durum «sirada» yapılır."
     },
     {
       "id": "ar-10a",
@@ -1353,14 +1474,161 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "Toplantı 2026-11-30 (docs/meetings/2026-11-30/MINUTES.md §9, «önce ölç»): ilk iki ölçüm turu (tp-9) bitene ve 2027 kaydı oturana kadar ertelendi; silinmedi, onay yerinde. Geri almak için durum «sirada» yapılır."
     },
     {
       "id": "ar-1d",
       "baslik": "[SQL] Planlanmış hasat işi için hedef kasa sütunu, gerçek sahip/işçi rolleriyle kırmızı test; işçi yalnızca kendine atanmış kesimi görür; bağımsız inceleme, Bora yükler.",
       "kaynak": "docs/research/2026-11-28-product-research.md §7 F1",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "dv-35",
+      "baslik": "[Tasarım, Bora kararı] Güneş modu = çerçeve modu: her durum dolgusu beyaz + 3 px koyu kenar + simge, yeşil ve limon dolgular kalkar, yazı yalnız koyu, sayılar ≥ 600 kalınlık, gölge yok; Σήμερα uygulama çubuğunda güneş simgesi (tek dokunuş, telefon başına kalır). Ayrıca rol parlaklık kuralı: içerikte koyu dolgu yalnız «όχι κοπή / όχι είσοδος»; marka yeşili düğme rengi olarak kalsın mı. Bora karar verince önizleme (gosterim). Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M46; papers/3-design.md §1.4, §3#6, §4.1, §4.4",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-36",
+      "baslik": "[Tasarım, Bora kararı] Sekmeler (5): Σήμερα · Χωράφια (üstte «ανά χωράφι | ανά καλλιέργεια», tek liste modeli; Φυτά buraya katılır) · Παραγγελίες · Αρχείο (Ψεκασμοί/Μητρώο, Συγκομιδές, Αποθήκη, Ταμείο) · Άλλα; eski adresler çalışır. PLAN.md'deki «Φυτά ayrı sekme» önerisinin yerine geçer; dv-11, dv-21 ile ilişkisi Bora cevabından sonra yazılır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M47; papers/3-design.md §1.6, §2",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dv-37",
+      "baslik": "[Tasarım, Bora kararı] Tek ekleme yolu: tek «+» açılınca 4 form (Ψεκασμός, Συγκομιδή, Δουλειά, Παρατήρηση); satır işleri (ör. «Κοπή», dv-24) formu doldurur. Bora 28 Kasım 2026'da çift düğme + yüzen «+»nın kalmasını seçti; ölçümle bir kez yeniden sorulur (çift 104 px; «+» Μητρώο satırını örtüyor, hata-4). Cevap «kalsın» ise madde kapanır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M48; papers/3-design.md §2",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "tp-11",
+      "baslik": "[SQL, Bora kararı] Saatlik rüzgâr/hamle/yağmur/nem telefonda: sunucu saatlik veriyi saklıyor (supabase/functions/_shared/openmeteo.ts HOURLY, weather_hourly tablosu) ama telefonun okuma yolu yok; gerçek çiftlikte ui.weather.hourly.why «sunucu burada yalnız günlük değer tutuyor» diyor, bu doğru değil. Bugün ve yarın için okuma yolu (yeni SQL dosyası, gerçek authenticated sahip/işçi rolleriyle kırmızı test) + tablo: pencere yok, renk yok, hüküm yok. Bora onaylar ve yükler.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M49; papers/1-farmer.md F13, #10",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-12",
+      "baslik": "[SQL, Bora kararı] Gerçek çiftlikte «Δεν έγινε»: sunucu fonksiyonu skip_spray_job(job, reason) (yeni SQL dosyası, gerçek işçi rolüyle kırmızı test, Bora yükler); şimdi düğme yalnız Demo'da (WorkerApp.tsx:180), iş «Καθυστερημένες» kırmızıya dönüyor. Ara çözüm olarak «Δεν έγινε → yöneticiye söyleyin» notu da Yunanca terim ister.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M50; papers/2-worker.md C6/P11; DECISIONS 2026-11-19",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-13",
+      "baslik": "[Özellik, Bora kararı] «Φύλλο για τον γεωπόνο»: yazdırılabilir Yunanca sayfa: RULES.md'deki her [SET] eşiği boş kutuyla ve kullanılan her ürün × ürün (καλλιέργεια) çifti için imzalı etiket satırı yoksa boş alanlar; uygulama hiçbir değer doldurmaz. Başlık ve süreç (mühendis ne imzalar, Bora nasıl girer) Bora'nın kararı.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M51; papers/1-farmer.md F8; papers/5-product.md C3, C9",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-14",
+      "baslik": "[Bora kararı] İşçi hasat formunda varış yeri (Αποθήκη / Απευθείας φόρτωση) isteğe bağlı olsun (boş = bilinmiyor, varsayılan yok) ya da üçüncü seçenek «Δεν ξέρω»; şimdi zorunlu ve hata ancak kaydetmede çıkıyor. ar-1c/dv-24 ile 4 dokunuş hedefi buna bağlı.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M52; papers/2-worker.md C8/P12",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-15",
+      "baslik": "[Bora kararı] İşçi kartında depo miktarı: Bora o iş için depo hesabını (SprayCalcSheet) kaydettiyse kartta «Ψεκαστήρας 16 L: …» satırı, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz (güvenlik kuralı 1).",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M53; papers/1-farmer.md F12, #13; papers/2-worker.md C11/P15",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-16",
+      "baslik": "[Bora kararı] Sesli mesaj: 6 sabit mesaj (kilit, yapıldı, yapılmadı, kaydedildi, hasat kaydedildi, veri notu) için ▶ düğmesi; kayıtları Bora'nın bulduğu Hintçe konuşan biri yapar (makine sesi uydurulmaz), çevrimdışı için önbelleğe alınır. Arnavutça da olsun mu?",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M54; papers/2-worker.md P17; papers/research-deep-wj2xla3x1.md",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-17",
+      "baslik": "[Bora kararı] Hintçe metinleri ana dili Hintçe biri okur: cinsiyetsiz biçimler («ले लें», «ठीक है»), işçi için tek söz «कर्मचारी» («मज़दूर» değil), bildirimde ″ yerine «सेकंड», bildirim metni kayıt türüne göre (iş/hasat/gözlem). Okuyan kişiyi Bora bulur.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M55; papers/2-worker.md C12/P16",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-18",
+      "baslik": "[Bora kararı] Telefon saati şüpheliyse (hata-13 algılar) ekranda kırmızı satır (öneri «η ώρα του κινητού είναι λάθος», sözlükte yok) ve saat düzelene kadar hasat kapısı kapalı (hiçbir zaman şüpheli saatle açılmaz). Metin ve davranış Bora'nın onayından sonra.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M56; papers/4-reliability.md P2-c (R6)",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-19",
+      "baslik": "[Bora kararı] Tarla adları Hintçe okuyana: (a) her tarlaya numara + renk (tarladaki direğe de boyanır, ekranda gösterilir) ya da (b) tarla başına Devanagari yazılış (bir insan yazar, makine tahmini yok).",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M57; papers/2-worker.md C4/P10",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "tp-20",
+      "baslik": "[Bora kararı] Gizlilik metni: avukat kontrolü (AB dışına aktarım: Cloudflare, hava verisi; ilişki bitince silme; saklama) ve tam metnin Hintçesi (şimdi yalnız kısa worker.data.* notu Hintçe). Avukat ve çevirmen Bora'dan.",
+      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M58; papers/5-product.md §0.4, §2c",
       "onay": null,
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
@@ -1591,7 +1859,30 @@
     "ev-33 (bekçi notu, #767): işçinin görünürlük parmak izi (sync_visibility) yalnızca kendisine atanmış işleri kapsıyor; iş panosundaki açık bir iş başkası tarafından alınınca sıfırlama tetiklenmiyor, o iş işçi telefonunda kalıyor. Düzeltme supabase/** dokunur; ayrı madde açılsın mı (Bora'nın yazılı birleştirme izni gerekir)?",
     "ev-16 takip: motorda uygun-parsel görünümü (sow_suitable_parcels), ROT aynı-grup kuralı (ziraat mühendisinin imzalı değerleri gerekir) ve PHI-GUARD lot vetosu; NEG-P0-3 ve R07 altın vakaları ancak bunlarla LANDED'a girer. Sıraya eklensin mi?",
     "Haftalık denetim 2026-11-30 (REPORT.md «2026-11-30 07:21 Atina» tablosu): hangi kural adayları kurallar.md'ye eklensin? Öneri: A1–A5 ve B1–B7 «kurala ekle», B8 «sil», A6–A9 ve B9 «defterde kalsın». Bora açıkça onaylayana kadar kurallar.md ve defter.md değişmez (/denetim adım 4–6).",
-    "Tasarım incelemesi 2026-11-30: «Σήμερα» ekranında sağ alttaki «+» düğmesi, 375 px'te «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, today-register) sağ ucunu örtüyor (yerel Chromium ölçümü: düğme 303–359 × 623–679, satır 16–359 × 626–687). fab-overlap testi yalnızca ilaçlama/hasat/iş düğmelerini koruyor. dv-7 satırı Συνθήκες kartına taşıyacak; o zamana kadar küçük bir hata maddesi açılsın mı?"
+    "Tasarım incelemesi 2026-11-30: «Σήμερα» ekranında sağ alttaki «+» düğmesi, 375 px'te «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, today-register) sağ ucunu örtüyor (yerel Chromium ölçümü: düğme 303–359 × 623–679, satır 16–359 × 626–687). fab-overlap testi yalnızca ilaçlama/hasat/iş düğmelerini koruyor. dv-7 satırı Συνθήκες kartına taşıyacak; o zamana kadar küçük bir hata maddesi açılsın mı?",
+    "Toplantı 2026-11-30 (docs/meetings/2026-11-30/BORA.md madde 1–5): gerçek 2026 ilaçlamaları 20 Aralık'a kadar girilsin mi; mühendis CSV+PDF'yi okuyup kuralları imzalasın mı; yedek ve dışa aktarım haftada bir telefon dışına; 15 Aralık'tan sonra yalnız kayıt/yedek düzeltmeleri (dondurma).",
+    "Toplantı 2026-11-30: mühendise sorulacaklar: σέλινο, μυρώνι, βλήτα için EPPO kodu; tünel/sera ilaçlaması (kullanım türü sütunu, SQL); Yunanistan'ın kendi kayıt biçimi; ΟΣΔΕ kimliği olmayan tarla için kabul edilen yer kimliği.",
+    "dv-35 (toplantı 2026-11-30): güneş modu çerçeve modu olsun ve Σήμερα üst çubuğunda tek dokunuşla açılsın mı; koyu dolgu yalnız «όχι κοπή/όχι είσοδος» için mi, yeşil düğmeler kalsın mı?",
+    "dv-36 (toplantı 2026-11-30): Φυτά, Χωράφια içine katılsın (ανά χωράφι | ανά καλλιέργεια) ve yeni «Αρχείο» sekmesi gelsin mi?",
+    "dv-37 (toplantı 2026-11-30): çift ekleme düğmesi + yüzen «+» yerine tek «+» (4 seçenek) olsun mu? (28 Kasım'da «kalsın» dedin; ölçüm: 104 px, «+» bir satırı örtüyor.)",
+    "tp-11 (SQL): saatlik rüzgâr/hamle için telefonun okuma yolu yazılsın mı? (Sunucuda veri var.)",
+    "tp-12 (SQL): gerçek çiftlikte «Δεν έγινε» için skip_spray_job yazılsın mı?",
+    "tp-13: «Φύλλο για τον γεωπόνο» (boş kutulu, değersiz) hazırlansın mı; başlık ve süreç?",
+    "tp-14: işçi hasatında varış yeri isteğe bağlı mı, «Δεν ξέρω» mı, zorunlu mu?",
+    "tp-15: işçi kartında, Bora'nın kaydettiği depo hesabı görünsün mü?",
+    "tp-16: işçi ekranına Hintçe sesli mesaj (kaydı kim yapar); Arnavutça da?",
+    "tp-17: Hintçe metinleri ana dili Hintçe biri okusun mu; kim?",
+    "tp-18: telefon saati şüpheliyse ekran metni ve hasat kapısının kapalı kalması.",
+    "tp-19: tarla adları Hintçe okuyana: numara + renk mi, Devanagari yazılış mı?",
+    "tp-20: gizlilik metni için avukat kontrolü ve Hintçe tam metin.",
+    "Toplantı 2026-11-30 (pilot, kod yok): komşuların verisini Bora'nın görmemesi için ayrı proje/yönetici mi yazılı kural mı; her çiftlikle veri sözleşmesi (avukat); ayrılırken veri teslimi ve 90 gün önceden haber (öneri); Supabase ücretsiz plan 7 gün sonra durur (doğrulanmadı) — pilotlardan önce plan kararı.",
+    "Toplantı 2026-11-30: boş ilaçlama işini yalnız ilaçlama belgesi olan işçiler alabilsin mi (belge kuralı doğrulanmadı); KKD (eldiven, maske) yalnız imzalı etiket verisinden gösterilsin mi.",
+    "Toplantı 2026-11-30: işçi kendi bugünkü kasa sayısını görsün mü (yalnız kendisi, karşılaştırma yok); işçi başına hedef/kasa geçmişi tutulmasın (ar-1b/1c hedefleri gün sonunda biter) — RoPA'ya eklensin mi?",
+    "Toplantı 2026-11-30: tasarımcının 10 tutarlılık kuralı (R1–R10) ve 15 maddelik görsel bekçi listesi kurallar.md'ye eklensin mi? (/denetim ile, Bora'nın açık sözüyle.)",
+    "Toplantı 2026-11-30: ürün rehberi metinleri (content/crops/el.json «facts/tips/problems») kaynaksız; «γενικό κείμενο, χωρίς πηγή» etiketi mi (sözlükte yok), «problems» kalksın mı?",
+    "Toplantı 2026-11-30: tekrarlayan işler ve kesim için işçide tek dokunuş «Έγινε» olsun mu; hangi iş türleri?",
+    "Toplantı 2026-11-30 (çiftçi, doğrulanmadı): kasaların müşteride kalması sayılsın mı; ΕΛΓΑ hasar dosyası; pülverizatör ve uygulayıcı belgesi; ilaç faturası ve boş kutu; müşteri iadesi — hangileri sana lazım?",
+    "Toplantı 2026-11-30: güneşte deneme: bir sabah iPhone'la tarlada 4 ekranın fotoğrafı (Σήμερα, işçi, ilaçlama formu, Μητρώο)."
   ],
   "gunluk": {
     "tarih": "2026-11-30",
