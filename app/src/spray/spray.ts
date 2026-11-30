@@ -1,4 +1,5 @@
 import { compareDecimal, known, parseDecimal, parseInstant, parsePhiDays, parseReiHours, phiEnd, reiEnd, type Decimal, type DoseUnit } from '@aloni/rules-core';
+import { refusedIds } from '../sync/refused';
 import type { Row } from '../db/schema';
 import { DOSE_UNITS, NOT_ON_LABEL, readUse, signedUseOf, statusOf } from '../labels/label-use';
 import { sumSigned } from '../stock/balance';
@@ -116,10 +117,35 @@ export function buildSpray(input: SprayInput, ctx: SprayContext, farmId: string,
   return { ok: true, job, jobPlantings, spray, movement, flags };
 }
 
-/** The record in force for each job: the newest row, an amending row replacing the one it amends. */
+const newer = (a: Row, b: Row): boolean => { const x = String(a.created_at ?? ''); const y = String(b.created_at ?? ''); return x !== y ? x > y : String(a.id) > String(b.id); };
+
+/** F7: of several corrections of ONE record (two offline phones; the server allows one) exactly one stays: an accepted one before a refused one, then the later, then the larger id. The rest are the forks. */
+function chainHeads(rows: readonly Row[]): { kept: Row[]; forks: Row[] } {
+  const refused = refusedIds.value;
+  const live = rows.filter((r) => !(refused.has(String(r.id)) && typeof r.amends_id === 'string'));   // a refused correction never replaces the record it amends
+  const best = new Map<string, Row>();
+  for (const r of live) if (typeof r.amends_id === 'string') { const have = best.get(r.amends_id); if (have === undefined || newer(r, have)) best.set(r.amends_id, r); }
+  const forks = live.filter((r) => typeof r.amends_id === 'string' && best.get(r.amends_id) !== r);
+  return { kept: live.filter((r) => !forks.includes(r)), forks };
+}
+
+/** The record in force for each job: the newest row, an amending row replacing the one it amends. A refused correction is ignored (the original stays), and a forked correction yields one head (see chainHeads). */
 export function effectiveSprays(rows: readonly Row[]): Row[] {
-  const amended = new Set(rows.map((r) => r.amends_id).filter((x): x is string => typeof x === 'string'));
-  return rows.filter((r) => !amended.has(r.id));
+  const { kept } = chainHeads(rows);
+  const amended = new Set(kept.map((r) => r.amends_id).filter((x): x is string => typeof x === 'string'));
+  return kept.filter((r) => !amended.has(r.id));
+}
+
+/** The corrections that lost a fork: the server allows one correction per record, so these are the ones to show as «not accepted». */
+export function sprayForks(rows: readonly Row[]): Row[] { return chainHeads(rows).forks; }
+
+/**
+ * For exports and the register: the records in force MINUS any the server refused. Waiting-period gates keep using effectiveSprays on purpose: a refused spraying still happened in the field,
+ * so its waiting period keeps counting (dropping it would shorten a PHI/REI).
+ */
+export function acceptedSprays(rows: readonly Row[]): Row[] {
+  const refused = refusedIds.value;
+  return effectiveSprays(rows).filter((r) => !refused.has(String(r.id)));
 }
 
 /** A waiting period typed by Bora from the label, for a spray whose PHI is unknown: a NEW row, the original stays. Only offered while the PHI is unknown, so it can never shorten a known one. */

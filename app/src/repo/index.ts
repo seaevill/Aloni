@@ -1,4 +1,5 @@
 import { heldDismissed, recordMarks, type Mark } from '../sync/marks';
+import { refusedIds, refusedRecordIds } from '../sync/refused';
 // THE write path. Every record the user creates or changes goes through put(): the row and its outbox entry are written in ONE
 // transaction (both or neither). The Demo farm never gets an outbox entry. Append-only tables accept inserts only: a correction
 // is a NEW row that points at the old one (`amends_id`). Nothing outside src/repo and src/db may write to Dexie (ESLint W01).
@@ -107,6 +108,7 @@ export async function refreshPending(db: AppDB): Promise<void> {
   const all = await db.outbox.toArray();
   syncMarks.value = recordMarks(all);
   rejectedOps.value = all.filter((o) => o.status === 'rejected');
+  refusedIds.value = refusedRecordIds(all);
   unsentOps.value = rows.length + rejectedOps.value.length + heldDismissed(all).length;
 }
 

@@ -1,4 +1,4 @@
-import { effectiveSprays } from '../spray/spray';
+import { acceptedSprays } from '../spray/spray';
 import type { RegisterData } from './register';
 import { FILL_IN, fillInOf, machineLines, type FillIn } from './machine';
 
@@ -17,7 +17,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 export function fillInRecords(d: RegisterData): FillRecord[] {
   const lines = machineLines(d, { name: '', vatId: '' });
   const out: FillRecord[] = [];
-  for (const s of effectiveSprays(d.sprays).sort((a, b) => text(a.sprayed_at).localeCompare(text(b.sprayed_at)))) {
+  for (const s of acceptedSprays(d.sprays).sort((a, b) => text(a.sprayed_at).localeCompare(text(b.sprayed_at)))) {
     const mine = d.links.filter((l) => l.job_id === s.job_id);
     const items: FillItem[] = [];
     const add = (i: FillItem) => { if (!items.some((x) => x.code === i.code && x.parcelId === i.parcelId)) items.push(i); };

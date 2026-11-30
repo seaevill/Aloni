@@ -1,5 +1,5 @@
 import type { Row } from '../db/schema';
-import { effectiveSprays } from '../spray/spray';
+import { acceptedSprays } from '../spray/spray';
 
 // The spray register for an inspection: one line per spray × planting, in time order, with the fields a record of plant-protection-product use needs
 // (date and time, field, crop, treated area, product and registration number, dose and unit, quantity used, water, who applied, the label state and the
@@ -15,7 +15,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === '
 
 export function registerLines(d: RegisterData, f: Fmt): RegisterLine[] {
   const lines: RegisterLine[] = [];
-  const sorted = effectiveSprays(d.sprays).sort((a, b) => text(a.sprayed_at).localeCompare(text(b.sprayed_at)));
+  const sorted = acceptedSprays(d.sprays).sort((a, b) => text(a.sprayed_at).localeCompare(text(b.sprayed_at)));
   for (const s of sorted) {
     const product = d.products.find((p) => p.id === s.product_id);
     const worker = d.workers.find((w) => w.id === s.applicator_id);
