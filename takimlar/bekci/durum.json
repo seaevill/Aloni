@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-30",
   "son_denetim": {
-    "pr": "834",
-    "sha": "487fb509398d10685ce88fd0fb1d188f66d49321",
-    "takim": "aloni-gelistirme (hata-8)",
-    "karar": "ONAY (vitest 183 dosya 1195 geçti, tsc temiz; e2e/static/Workers CI o an sürüyordu)"
+    "pr": "839",
+    "sha": "a129c28d00d76a0c2b523d513021a230068745de",
+    "takim": "aloni-gelistirme (hata-9, main birleşmesi sonrası yeniden)",
+    "karar": "ONAY (PR farkı 685614a ile birebir aynı; vitest 1240 geçti/18 skip önceden var, tsc temiz; e2e/static/sql/Workers CI o an sürüyordu)"
   },
   "denetim_sayaci": {
-    "onay": 73,
+    "onay": 75,
     "red": 7
   }
 }
