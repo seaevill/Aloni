@@ -38,7 +38,7 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
       </div>
 
       <h2>{t('ui.more.group.demo')}</h2>
-      <button class="btn" data-testid="demo-load" onClick={async () => { await loadDemo(); setMsg(t('more.demoLoaded')); }}>{demoLabel}</button>
+      <button class="btn secondary" data-testid="demo-load" onClick={async () => { await loadDemo(); setMsg(t('more.demoLoaded')); }}>{demoLabel}</button>
       <button class="btn secondary" data-testid="demo-season-load" onClick={async () => { await loadDemoSeason(); setMsg(t('more.demoLoaded')); }}>{t('more.demoSeason')}</button>
       {hasDemo.value && (
         <button class="btn danger" onClick={async () => { await deleteDemo(); showUndo(t('more.demoRemoved'), loadDemo); }}>{t('more.removeDemo')}</button>

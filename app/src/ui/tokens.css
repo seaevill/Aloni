@@ -14,7 +14,7 @@
   --tile-row:72px;
   --dur-1:var(--d-1); --dur-2:var(--d-2); --dur-3:var(--d-3); --ease:var(--d-ease);
   --sp-2:2px; --sp-4:var(--s-1); --sp-6:6px; --sp-8:var(--s-2); --sp-10:10px; --sp-12:var(--s-3); --sp-14:14px; --sp-16:var(--s-4); --sp-24:var(--s-6); --sp-48:48px;
-  --r-sm:var(--r-1); --r-md:var(--r-2); --r-btn:14px; --r-card:22px; --r-pill:99px; --bw-1:1px; --bw-2:2px;
+  --r-sm:var(--r-1); --r-md:var(--r-2); --r-btn:var(--r-2); --r-card:22px; --r-pill:99px; --bw-1:1px; --bw-15:1.5px; --bw-2:2px;
   --tap:56px; --sketch-h:220px; --map-h:56vh; --tap-step:36px; --tap-big:72px; --thumb:96px; --dot:10px; --btn-min-w:96px; --max-w:640px; --nav-h:72px; --main-pad-bottom:88px;
   /* rem steps for the side stylesheets (rem, not px, so Sun mode's +12.5 % text still scales them as before) */
   --rs-4:.25rem; --rs-8:.5rem; --rs-10:.625rem; --rs-12:.75rem; --rs-20:1.25rem; --rs-32:2rem; --rs-36:2.25rem; --rs-88:5.5rem; --col-min-7:7.5rem; --col-min-8:8rem;
@@ -22,7 +22,7 @@
   /* brand colours for the share card (a picture, so it cannot read var()) and the static splash in index.html: the same values as the app icon */
   --brand-forest:#134a2b; --brand-lime:#c6f062; --brand-sage:#edf2e8; --brand-ink:#0e1c12; --brand-soft:#eaf8c4; --brand-amber:#ffedc2; --brand-amber-ink:#432c00;
   --shadow-sheet:0 -8px 32px rgba(14,28,18,.18),0 -1px 0 rgba(14,28,18,.06); --scrim:rgba(14,28,18,.45);
-  --shadow-card:0 1px 0 rgba(14,28,18,.06),0 4px 14px rgba(14,28,18,.06); --blur-bar:blur(22px) saturate(170%);
+  --shadow-card:0 1px 0 rgba(14,28,18,.06),0 4px 14px rgba(14,28,18,.06); --shadow-btn:0 1px 2px rgba(14,28,18,.24),inset 0 1px 0 rgba(255,255,255,.14); --sheen-btn:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,0) 60%); --blur-bar:blur(22px) saturate(170%);
   /* design system v2 (dv-3, docs/design/v2/PLAN.md §3): the new names, light values. The old names above read these when the role is the same; the screens move to the new names slice by slice. */
   --c-bg:#f4f3ee; --c-surface:var(--white); --c-surface-2:#ecebe4; --c-ink:#14201a; --c-ink-2:#3a463f; --c-line:#dedcd2; --c-line-strong:#7d8379; --c-brand:#1e5236; --c-brand-tint:#e3efde; --c-accent:#d5f36b;
   --c-free-bg:#e4f2cc; --c-free-fg:#173f22; --c-hold-bg:#fbe4dc; --c-hold-fg:#6e1708; --c-blocked-bg:#7a1a0c; --c-blocked-fg:var(--white); --c-warn-bg:#ffedc2; --c-warn-fg:#432c00;
