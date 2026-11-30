@@ -15,7 +15,7 @@ Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygu
 ## 2026-11-30 16:20 Atina — yönetici koşusu 20261130-1419
 1. **Uygulamada ne değişti:** Hiçbir şey. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı; hiçbir ekip ajanı çalışmadı.
 2. **Senin için faydası:** Yok; bu koşu yalnızca durumu kontrol etti ve kayıt tuttu.
-3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (son kayıt #784: derleme, SQL, stil, ekran testleri 3/3, Cloudflare derlemesi başarılı). Sağ kolun az önce sıraya eklediği hata-5 (#785, yalnızca iş listesi) kontrolleri bu koşu sırasında sürüyordu. Yarım kalan iş yok, bekleyen önizleme yok. Başarısız bir şey yok.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (son kayıt #784: derleme, SQL, stil, ekran testleri 3/3, Cloudflare derlemesi başarılı). Sağ kolun az önce sıraya eklediği hata-5 (#785, yalnızca iş listesi) kontrolleri bu koşu sırasında sürüyordu. Yarım kalan iş yok, bekleyen önizleme yok. Bu kayıt PR'ında (#786) bir ekran testi bir kez zaman aşımına uğradı (işi atanamayan ürün testi, «Δεν μπορείτε να αναθέσετε»; uygulama kodu ana dalla aynıydı); yeniden çalıştırınca geçti. Yeniden geçmesi bir düzeltme değildir: bu test ara sıra düşebiliyor, gözlemde.
 4. **Önerim:** Yarın (1 Aralık) sıradaki ilk iş **hata-5** (güvenlik): işçi «Έγινε»ye bastığında bitiş saati ekranın açıldığı saatte kalıyor; tarla yeniden giriş ve hasat beklemesi bu yüzden erken bitmiş görünebilir. Ardından hata-4 ve dv-3.
 5. **Senden gereken karar:** hata-5 bugün sınır yüzünden bekliyor. Bugün düzeltilmesini istersen bugünkü sınırı 1 artırdığını yazman yeter; yoksa yarın ilk iş olarak alınır. Haftalık denetim kural PR'ı #779 hâlâ senin birleştirmeni bekliyor.
 
