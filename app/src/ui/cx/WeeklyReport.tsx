@@ -10,6 +10,7 @@ import { balanceOf, effectiveLots, flagsOf } from '../../stock/stock';
 import { dayOf } from '../../summary/today';
 import { plantingWait } from '../../summary/wait';
 import { Card, PageHead, WeekBars } from '../ds';
+import { kindTitle } from '../jobkind';
 import { nameOf } from '../screens';
 import { useRows } from '../useRows';
 import '../weekly-report-v2.css';
@@ -78,8 +79,15 @@ export function WeeklyReport({ onBack }: { onBack: () => void }) {
     return ids.size ? [...ids].map((id) => entryName(parcelRows, id)).join(' · ') : t('value.unknown');
   };
   const inSprays = sprayRows.filter((r) => inWeek(r.sprayed_at));
+  // A done spray that has its record is already listed under the sprays; the other done jobs are named by kind + crop + parcel (found through job_plantings).
+  const sprayJobs = new Set(sprayRows.map((r) => r.job_id));
   const done = own(jobs).filter((r) => r.status === 'done');
-  const inJobs = done.filter((r) => inWeek(r.done_at));
+  const jobLine = (job: Row) => {
+    const targets = linkRows.filter((l) => l.job_id === job.id).map((l) => plantingRows.find((p) => p.id === l.planting_id)).filter((p): p is Row => p !== undefined);
+    const names = (rows: readonly Row[], key: string) => [...new Set(targets.map((p) => rows.find((r) => r.id === p[key])).filter((r): r is Row => r !== undefined).map(nameOf))].join(' · ');
+    return detailLine(...[kindTitle({ kind: job.kind }) ?? entryName(productRows, job.product_id), names(cropRows, 'crop_id'), names(parcelRows, 'parcel_id'), formatDateTime(text(job.done_at))].filter(Boolean));
+  };
+  const inJobs = done.filter((r) => inWeek(r.done_at) && !(r.kind === 'spray' && sprayJobs.has(r.id)));
   const missingDate = [...own(harvests).map((r) => r.harvested_at), ...sprayRows.map((r) => r.sprayed_at), ...done.map((r) => r.done_at)].some((at) => dayOf(at) === '');
   const stock = effectiveLots(own(lots)).flatMap((lot) => {
     const ledger = movementRows.filter((r) => r.lot_key === lot.lot_key && r.product_id === lot.product_id);
@@ -120,7 +128,7 @@ export function WeeklyReport({ onBack }: { onBack: () => void }) {
         {detailLine(entryName(productRows, r.product_id), sprayParcels(r), formatDateTime(text(r.sprayed_at)))}
       </li>)}</ul> : empty}</Card>
       <h2>{copy.jobs}</h2>
-      <Card>{inJobs.length ? <ul>{inJobs.map((r) => <li key={r.id}>{detailLine(entryName(parcelRows, r.parcel_id), formatDateTime(text(r.done_at)))}</li>)}</ul> : empty}</Card>
+      <Card>{inJobs.length ? <ul>{inJobs.map((r) => <li key={r.id}>{jobLine(r)}</li>)}</ul> : empty}</Card>
       {missingDate && <p>{copy.unreadable}</p>}
       <h2>{copy.stock}</h2>
       <Card>{stock.length ? <ul>{stock.map(({ lot, caption }) => <li key={lot.id}>
