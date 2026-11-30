@@ -13,6 +13,6 @@ test('worker harvest: every planting chip carries its crop picture before the na
   await expect(chips.first()).toBeVisible();
   const n = await chips.count();
   expect(n).toBeGreaterThan(2);
-  await expect(page.locator('[data-testid="harvest-chip"] svg')).toHaveCount(n);
+  await expect(page.locator('[data-testid="harvest-chip"] svg:not([data-icon="lock"])')).toHaveCount(n);
   expect((await chips.first().boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(56);
 });
