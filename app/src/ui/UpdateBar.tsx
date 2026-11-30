@@ -9,8 +9,10 @@ const OFFLINE_NOTE_MS = 4000;
 export function UpdateBar() {
   useEffect(() => {
     if (!offlineReady.value) return undefined;
-    const timer = setTimeout(() => { offlineReady.value = false; }, OFFLINE_NOTE_MS);
-    return () => clearTimeout(timer);
+    const dismiss = () => { offlineReady.value = false; };
+    const timer = setTimeout(dismiss, OFFLINE_NOTE_MS);
+    document.addEventListener('pointerdown', dismiss, { capture: true, once: true });     // a touch anywhere clears it (it never takes the touch: pointer-events none)
+    return () => { clearTimeout(timer); document.removeEventListener('pointerdown', dismiss, { capture: true }); };
   }, [offlineReady.value]);
   return (
     <>
