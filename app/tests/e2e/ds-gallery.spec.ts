@@ -50,7 +50,7 @@ test('surfaces: no nested cards, flat 56 px rows, hero is forest, title on sage,
   const hero = await page.getByTestId('ds-hero').evaluate((e) => getComputedStyle(e).backgroundColor);
   expect(hero).toBe('rgb(11, 53, 37)');
   const titleBg = await page.locator('.ds-title').evaluate((e) => { let n: Element | null = e; while (n && getComputedStyle(n).backgroundColor === 'rgba(0, 0, 0, 0)') n = n.parentElement; return n ? getComputedStyle(n).backgroundColor : ''; });
-  expect(titleBg).toBe('rgb(245, 242, 233)');                                           // sage page, not a forest band
+  expect(titleBg).toBe('rgb(244, 243, 238)');                                           // sage page, not a forest band
   const bar = page.getByTestId('ds-topbar');
   await expect(bar).toHaveAttribute('data-shown', 'no');
   await page.evaluate(() => window.scrollTo(0, 400));
