@@ -888,9 +888,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-11-30",
+        "sonuc": "Birleşti (PR #773), dürüst daraltma: NEG-P0-3 ve R07 LANDED listesine girmedi (motorda sow_suitable_parcels, ROT same_group_consecutive ve PHI-GUARD lot_harvesting yok; çıktı uydurulmadı); motorun verdiği parçalar ayrı testlerle koşuyor; STATUS 22/28. Bekçi ONAY af4618b (mutasyonla kırmızı gördü), tüm kontroller yeşil. Kalan motor parçaları için takip maddesi Bora onayı bekliyor.",
+        "pr": 773
+      }
     },
     {
       "id": "ev-17",
@@ -1556,16 +1560,17 @@
     "ev-31 kalanı (deneme 2 doldu, iki parça da başarılı): reddedilen hasat satırlarının toplam/dışa aktarımdan çıkması, dışa aktarımda «N kayıt kabul edilmedi» notu, çatal işareti ve bırakma düğmesi için yeni bir madde (ev-31c) açılsın mı? Notlu iki parça Yunanca metin onayını bekler.",
     "ev-32 (bekçi notu, #764): bbch ve prescription_no sunucuda var (migration 0025) ama supabase/tests/phone-columns.json job_spray listesinde yok; telefon sözleşme dosyası bu iki sütun için eski. Sözleşmeyi güncelleyen ayrı bir madde açılsın mı? (supabase/** dosyası olduğu için Bora'nın yazılı birleştirme izni gerekir.)",
     "q-2 engelli (2026-11-30, main d980e15 kırmızı: harvest.spec.ts:26 setup(true), imza kaydından hemen sonra «Επιστροφή» yutuluyor; kök neden kanıtlanamadı). Takım önerisi, yalnızca test, tek küçük PR: (1) signoff-save'den sonra Back'e basmadan önce imza satırının görünmesini beklemek (kullanıcı da imzayı görünce basar; ama gerçek bir 'dokunuş yutuluyor' hatasını saklayabilir); (2) Back'ten sonra stock-open 5 sn içinde görünmezse sayfa durumunu (imza satırı, odak, history.length) basan tanı satırı. Bunun için yeni bir bakım maddesi (onaylı) açılsın mı? Main bu test yüzünden kırmızı kaldıkça §4 adım 1 yeni iş almayı durdurur.",
-    "ev-33 (bekçi notu, #767): işçinin görünürlük parmak izi (sync_visibility) yalnızca kendisine atanmış işleri kapsıyor; iş panosundaki açık bir iş başkası tarafından alınınca sıfırlama tetiklenmiyor, o iş işçi telefonunda kalıyor. Düzeltme supabase/** dokunur; ayrı madde açılsın mı (Bora'nın yazılı birleştirme izni gerekir)?"
+    "ev-33 (bekçi notu, #767): işçinin görünürlük parmak izi (sync_visibility) yalnızca kendisine atanmış işleri kapsıyor; iş panosundaki açık bir iş başkası tarafından alınınca sıfırlama tetiklenmiyor, o iş işçi telefonunda kalıyor. Düzeltme supabase/** dokunur; ayrı madde açılsın mı (Bora'nın yazılı birleştirme izni gerekir)?",
+    "ev-16 takip: motorda uygun-parsel görünümü (sow_suitable_parcels), ROT aynı-grup kuralı (ziraat mühendisinin imzalı değerleri gerekir) ve PHI-GUARD lot vetosu; NEG-P0-3 ve R07 altın vakaları ancak bunlarla LANDED'a girer. Sıraya eklensin mi?"
   ],
   "gunluk": {
     "tarih": "2026-11-30",
-    "kod_isi": 11
+    "kod_isi": 12
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261130-0440 — ev-35",
-    "sonuc": "Main 22528ba yeşil. simdi boştu; dv-* önizleme #758'i beklediği için ilk bağımsız onaylı iş ev-35 alındı. Takım PR #771, bekçi ONAY 443d9b4, CI yeşil, birleşti 233823b. Kod işi 11/12. Zincir: evet."
+    "is": "yönetici koşusu 20261130-0457 (zincir) — ev-16",
+    "sonuc": "Main 233823b yeşil. simdi boştu; dv-* önizleme #758'i beklediği için ilk bağımsız onaylı iş ev-16 alındı. Takım PR #773, bekçi ONAY af4618b, CI yeşil, birleşti. Kod işi 12/12: günlük sınır doldu. Zincir: hayır."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }

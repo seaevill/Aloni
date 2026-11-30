@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 07:08 Atina — yönetici koşusu 20261130-0457
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi; yalnızca karar motorunun «altın» testleri genişledi. Prototipte bulunan bir hatayı (hastalık işaretli tarlaya ıspanak ekimi önermek) önleyen test artık gerçekten koşuyor: motor yalnızca uygun tarlayı öneriyor, işaretli ve dolu tarlaları gerekçesiyle dışarıda bırakıyor. Rotasyon vakasında motorun bugün yapabildiği kısım da test ediliyor (bekleme uyarısı, «rotasyon bilinmiyor» engeli, ilaç önerisi yok). Durum belgesindeki sayı düzeltildi: 28 test vakasının 22'si tam koşuyor, 6'sı bekliyor.
+2. **Senin için faydası:** Prototipte yapılmış bir hatanın geri gelmesi artık otomatik testle yakalanıyor; belgedeki sayılar gerçek.
+3. **Ne denendi, ne başarısız oldu:** Madde iki vakanın tam koşmasını istiyordu; bu olmadı, çünkü motorda gereken üç parça henüz yok (uygun tarla listesi, «aynı ürün grubu üst üste» kuralı, parti bazında hasat bekleme engeli). Sonuç uydurulmadı; motorun yaptığı kısım test edildi. Bekçi testleri kodu bilerek bozarak denedi, her seferinde kırmızı oldu; ONAY verdi. 231 test yeşil, iPhone tarayıcısı (WebKit) dahil tüm kontroller yeşil; iş birleşti. Bugünkü 12 kod işi sınırı doldu, bugün yeni kod işi başlamıyor.
+4. **Önerim:** Eksik üç motor parçası için bir madde açılsın; «aynı ürün grubu» kuralı ziraat mühendisinin imzalı değerlerini bekler.
+5. **Senden gereken karar:** (a) [Önizleme] #758 (dv-2) birleşsin mi? Tüm tasarım işleri bunu bekliyor. (b) Eksik üç motor parçası sıraya eklensin mi? (c) Önceki koşudan: son kullanma tarihi hiç yazılmamış ilaç partisi de «stok bilinmiyor» saysın mı?
+
+PR'lar: [#773](https://github.com/seaevill/Aloni/pull/773) (birleşti), [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 06:50 Atina — yönetici koşusu 20261130-0440
 1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi; değişiklik karar motorunda. (a) Taslak bir ilaçlamanın doz kontrolü hiç yapılmamışsa motor artık sessiz kalmıyor; «doz kontrolü bilinmiyor» deyip onu engelli sayıyor. (b) Don, ilaçlama penceresi ve stok kurallarında ziraat mühendisi onayı kaydı yoksa motor artık boş kalmıyor; «bu kural onaysız, karar vermiyor» diye bilgi satırı çıkarıyor. Bildirim gönderilmiyor. (c) Tuzluluk ve haftalık arz hesabı artık günü Atina saatine göre sayıyor (önceden gece 00:00–02:00 arası bir önceki güne düşebiliyordu).
 2. **Senin için faydası:** Boş bir ekran «her şey yolunda» gibi okunmuyor; motor bilmediğini ya da onaysız olduğunu açıkça söylüyor. Gece yarısından hemen sonraki kayıtlar doğru haftaya giriyor.
