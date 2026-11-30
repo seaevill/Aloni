@@ -14,7 +14,8 @@ test('Σήμερα has the «Εργασίες» heading and a summary line that 
   await expect(page.getByTestId('jobs-none')).not.toContainText('0');
   await page.getByTestId('jobs-none').click();
   await expect(page.getByTestId('recurring')).toBeVisible();
-  await page.keyboard.press('Escape');
+  await page.getByTestId('sheet-close').click();
+  await expect(page.getByTestId('sheet-jobs')).toHaveCount(0);
   await page.getByTestId('job-open').click();
   await page.getByRole('button', { name: 'Σπανάκι · Κάτω Κάμπος' }).click();
   await page.getByRole('button', { name: 'Kocide 2000' }).click();
