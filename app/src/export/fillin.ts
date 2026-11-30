@@ -1,6 +1,6 @@
 import { acceptedSprays } from '../spray/spray';
 import type { RegisterData } from './register';
-import { FILL_IN, fillInOf, machineLines, type FillIn } from './machine';
+import { FILL_IN, fillInOf, holderMissing, machineLines, type FillIn, type Holder } from './machine';
 
 /** Where a missing value is entered: the registration number on the product, the ΟΣΔΕ code on the field, the start / BBCH / dose through a correction row of the spraying; `info` = nothing to type here. */
 export type FillTarget = 'product-reg' | 'parcel' | 'spray' | 'info';
@@ -9,12 +9,12 @@ export interface FillRecord { sprayId: string; productId: string; items: FillIte
 
 const TARGET: Record<FillIn, FillTarget> = {
   missing_product_name: 'info', missing_treated_area: 'info', missing_eppo_code: 'info', missing_authorisation_number: 'product-reg',
-  missing_start_time: 'spray', missing_bbch_stage: 'spray', dose_not_per_area: 'spray', missing_iacs_parcel_id: 'parcel',
+  missing_start_time: 'spray', missing_bbch_stage: 'spray', dose_not_per_area: 'spray', missing_iacs_parcel_id: 'parcel', missing_holder: 'info',
 };
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 /** The register records (in force, oldest first) that still lack a value the Annex asks for, with where each value is entered. Reads only: nothing is filled in, defaulted or guessed. */
-export function fillInRecords(d: RegisterData): FillRecord[] {
+export function fillInRecords(d: RegisterData, holder?: Holder): FillRecord[] {
   const lines = machineLines(d, { name: '', vatId: '' });
   const out: FillRecord[] = [];
   for (const s of acceptedSprays(d.sprays).sort((a, b) => text(a.sprayed_at).localeCompare(text(b.sprayed_at)))) {
@@ -29,6 +29,7 @@ export function fillInRecords(d: RegisterData): FillRecord[] {
         else add({ code, target: TARGET[code], productId: code === 'missing_authorisation_number' ? text(s.product_id) : undefined });
       }
     });
+    if (holder && holderMissing(holder)) add({ code: 'missing_holder', target: 'info' });   // the producer name / ΑΦΜ: entered under Πληροφορίες, never guessed
     const rank = (i: FillItem) => FILL_IN.indexOf(i.code);
     if (items.length) out.push({ sprayId: text(s.id), productId: text(s.product_id), items: items.sort((a, b) => rank(a) - rank(b)) });
   }

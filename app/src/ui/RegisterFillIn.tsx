@@ -9,7 +9,7 @@ import type { Row } from '../db/schema';
 import { nameOf } from './screens';
 import { SprayCorrection } from './SprayCorrection';
 
-const FILL_KEYS: Record<(typeof FILL_IN)[number], I18nKey> = { missing_product_name: 'register.fill.name', missing_treated_area: 'register.fill.area', missing_authorisation_number: 'register.fill.auth', missing_start_time: 'register.fill.start', missing_iacs_parcel_id: 'register.fill.iacs', missing_eppo_code: 'register.fill.eppo', missing_bbch_stage: 'register.fill.bbch', dose_not_per_area: 'register.fill.dose' };
+const FILL_KEYS: Record<(typeof FILL_IN)[number], I18nKey> = { missing_product_name: 'register.fill.name', missing_treated_area: 'register.fill.area', missing_authorisation_number: 'register.fill.auth', missing_start_time: 'register.fill.start', missing_iacs_parcel_id: 'register.fill.iacs', missing_eppo_code: 'register.fill.eppo', missing_bbch_stage: 'register.fill.bbch', dose_not_per_area: 'register.fill.dose', missing_holder: 'info.controller.name' };
 const joinDot = (parts: readonly string[]): string => parts.filter((x) => x !== '').join(' · ');
 const itemId = (spray: string, code: string, parcel: string | undefined): string => `${spray}|${code}|${parcel ?? ''}`;
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
