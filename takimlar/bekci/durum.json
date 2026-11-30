@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-30",
   "son_denetim": {
-    "pr": "795",
-    "sha": "073330b5d55e0bb6a09e7636e4ff0059031dad0e",
+    "pr": "824",
+    "sha": "a196a39be2310313d6b535336294cf64472e7754",
     "takim": "aloni-gelistirme (yönetici kayıt PR'ı)",
-    "karar": "ONAY (yalnız REPORT.md ve durum.json; sır yok; main 6bc63e8 yeşil, #793/#794 birleşti, açık PR #779/#508, kod_isi=12, simdi=null, ilk iş hata-5)"
+    "karar": "ONAY (yalnız REPORT.md, durum.json, defter.md; sır yok; #820 birleşti fb29a34, ONAY 768def25 ile, tüm check-run'lar yeşil; main 4563f00e e2e 3/3 kırmızı, 7bb62ead yeşil; hata-29 onayı hata-6 ile aynı)"
   },
   "denetim_sayaci": {
-    "onay": 70,
+    "onay": 71,
     "red": 7
   }
 }
