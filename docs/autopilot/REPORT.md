@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 08:19 Atina — yönetici koşusu 20261130-0619
+1. **Uygulamada ne değişti:** Hiçbir şey. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı; hiçbir ajan çalışmadı. Bu koşu yalnızca durumu kaydetti.
+2. **Senin için faydası:** Yok; sınır, günde yapılan iş sayısını senin istediğin düzeyde tutuyor.
+3. **Ne denendi, ne başarısız oldu:** Hiçbir şey denenmedi. Main yeşil (son birleşme #775: tüm kontroller başarılı). Açık iş yok. [Önizleme] #758 (dv-2) hâlâ senin bakışını bekliyor; ona dokunulmadı. Saat 09:00'dan sonraki ilk koşu günlük tasarım incelemesini yapacak.
+4. **Önerim:** #758'e bakıp «birleşsin» demen; sıradaki tasarım işleri (dv-3 ve sonrası) onu bekliyor. Yarın (1 Aralık) sınır yeniden 12, sonra 4.
+5. **Senden gereken karar:** (a) [Önizleme] #758 (dv-2) birleşsin mi? (b) Önceki koşudaki kural adayları tablosu (A1–A9, B1–B9): hangileri kurala eklensin?
+
+PR'lar: [#775](https://github.com/seaevill/Aloni/pull/775) (birleşti, önceki koşu), [#758](https://github.com/seaevill/Aloni/pull/758) (önizleme, açık). Birleşti ≠ canlıda.
+
 ## 2026-11-30 07:21 Atina — yönetici koşusu 20261130-0519 (haftalık denetim)
 1. **Uygulamada ne değişti:** Uygulamada hiçbir şey değişmedi. Bugün pazartesi; saat 07:00'den sonraki ilk koşu kod işi yerine haftalık denetimi yaptı (bugünkü 12 kod işi sınırı zaten dolmuştu). İki takımın defterindeki ~130 ders okundu ve tekrar edenler aşağıdaki tabloda «kural adayı» olarak toplandı. Şirket bilgi sayfalarında (wiki) 4 eskimiş bilgi tarihli yeni satırla düzeltildi: koşuların artık birbirini zincirle başlatması, 45 dakika kuralındaki yönetim dalı istisnası, altın test sayısının 22/28 olması, ilk tasarım önizlemesinin (#758) senin bakışını beklemesi. Eski satırlar silinmedi.
 2. **Senin için faydası:** Ekip aynı hatayı tekrar tekrar defterine yazıyor; onayladığın adaylar kurala dönüşürse her koşuda zorunlu kontrol olur ve defter kısalır.
