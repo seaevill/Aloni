@@ -14,15 +14,15 @@ h2 { font-size:var(--fs-22); font-weight:700; line-height:1.15; letter-spacing:v
 h2.step { counter-increment: step; display:flex; align-items:center; gap:var(--sp-8); }
 h2.step::before { content:counter(step); flex:none; display:inline-flex; align-items:center; justify-content:center; min-width:var(--sp-24); height:var(--sp-24); border-radius:var(--r-pill); border:var(--bw-2) solid var(--line); color:var(--muted); font-size:var(--fs-16); font-weight:700; }
 h2.step[data-done="yes"]::before { content:"✓"; background:var(--green); border-color:var(--green); color:var(--white); }
-h1 { font-size:var(--fs-30); font-weight:700; line-height:1.05; letter-spacing:var(--ls-title); margin:0 0 var(--sp-12); display:flex; flex-wrap:wrap; gap:var(--sp-8); align-items:center; overflow-wrap:break-word; hyphens:auto; }
+h1 { font-size:var(--fs-30); font-weight:700; line-height:1.05; letter-spacing:var(--ls-title); margin:0 0 var(--sp-12); display:flex; flex-wrap:wrap; gap:var(--sp-8); align-items:center; overflow-wrap:break-word; hyphens:manual; }
 .badge { font-size:var(--fs-14); font-weight:700; background:var(--warn); color:var(--white); padding:var(--sp-2) var(--sp-8); border-radius:var(--r-pill); }
-.card { overflow-wrap:break-word; hyphens:auto; background:var(--card); border:0; box-shadow:var(--shadow-card); border-radius:var(--r-card); padding:var(--sp-12) var(--sp-14); margin:0 0 var(--sp-10); }
+.card { overflow-wrap:break-word; hyphens:manual; background:var(--card); border:0; box-shadow:var(--shadow-card); border-radius:var(--r-card); padding:var(--sp-12) var(--sp-14); margin:0 0 var(--sp-10); }
 small { font-size:var(--fs-14); } /* base floor: unclassed <small> was 13.3 px (evaluation 2026-11-28 UI-05) */
 .card small { display:block; font-size:var(--fs-14); color:var(--muted); }
 nav.tabs { position:fixed; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:var(--card); border-top:var(--bw-1) solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
 nav.tabs button { min-width:0; padding:0 var(--sp-2); line-height:1.15; text-align:center; overflow-wrap:anywhere; min-height:var(--tap); border:0; background:none; font:inherit; font-size:var(--fs-14); color:var(--tab); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-2); }
 nav.tabs button[aria-current="page"] { color:var(--forest-2); font-weight:700; }
-nav.tabs button { min-width:0; padding:0 var(--sp-2); line-height:1.15; text-align:center; overflow-wrap:break-word; hyphens:auto; min-height:var(--tap); border:0; background:none; font:inherit; font-size:var(--fs-14); color:var(--tab); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-2); }
+nav.tabs button { min-width:0; padding:0 var(--sp-2); line-height:1.15; text-align:center; overflow-wrap:break-word; hyphens:manual; min-height:var(--tap); border:0; background:none; font:inherit; font-size:var(--fs-14); color:var(--tab); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-2); }
 nav.tabs button[aria-current="page"] { color:var(--forest-2); font-weight:700; }
 nav.tabs button { overflow-wrap:anywhere; overflow:hidden; }
 nav.tabs button > * { min-width:0; max-width:100%; }   /* 200 % text: a long label breaks inside its own cell instead of pushing the page sideways (D15) */
@@ -33,7 +33,7 @@ nav.tabs .ico { font-size:var(--fs-20); line-height:1; }
 .btn.secondary { background:var(--card); color:var(--green); }
 .btn.danger { border-color:var(--warn); color:var(--warn); background:var(--card); }
 .seg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-8); margin:0 0 var(--sp-12); }
-.seg button { min-width:0; padding:0 var(--sp-6); overflow-wrap:break-word; hyphens:auto; min-height:var(--tap); font:inherit; border-radius:var(--r-btn); border:var(--bw-2) solid var(--line); background:var(--card); }
+.seg button { min-width:0; padding:0 var(--sp-6); overflow-wrap:break-word; hyphens:manual; min-height:var(--tap); font:inherit; border-radius:var(--r-btn); border:var(--bw-2) solid var(--line); background:var(--card); }
 .seg button[aria-pressed="true"] { border-color:var(--green); font-weight:700; color:var(--green); }
 .msg { color:var(--green); font-weight:600; }
 .muted { color:var(--muted); }
@@ -112,7 +112,7 @@ h3 { font-size:var(--fs-18); font-weight:700; margin:var(--sp-12) 0 var(--sp-6);
 .card.field .badge { display:flex; border-radius:var(--r-sm); padding:var(--sp-8) var(--sp-10); margin:var(--sp-6) 0 0; }
 
 /* One badge system: signed = green/lime, unsigned = amber, blocked = red, info = grey. Every badge has an icon AND a word (colour is never the only signal). */
-.badge { display:inline-flex; align-items:center; gap:var(--sp-6); }
+.badge { display:inline-flex; align-items:center; gap:var(--sp-6); --badge-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 100 18 9 9 0 000-18zM12 11v6M12 7.5h.01'/%3E%3C/svg%3E"); }   /* dt-1 (55): a plain badge (the demo one) gets the info icon; an empty mask painted a black square */
 .badge::before { content:""; flex:none; width:var(--icon-sm); height:var(--icon-sm); background:currentColor; -webkit-mask:var(--badge-icon) center / contain no-repeat; mask:var(--badge-icon) center / contain no-repeat; }   /* a DRAWN icon (a mask), not a text glyph: «×» in a red pill looked like a close button */
 .badge.signed { background:var(--lime); color:var(--on-lime); --badge-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7'/%3E%3C/svg%3E"); }
 .badge.unsigned, .badge.changed, .badge.warn { --badge-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3a9 9 0 100 18 9 9 0 000-18zM12 7v5l3 2'/%3E%3C/svg%3E"); }
@@ -202,7 +202,7 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 @media print { .detail .band { background:none; color:inherit; margin:0 0 var(--sp-8); padding:0; } .detail .band h1 { color:inherit; } }
 
 /* Worker screen (theme B): the three actions sit in a tray that stays at the bottom of the screen on a blurred bar; the buttons are 72 px */
-.worker-tray { position:sticky; bottom:0; z-index:3; margin:var(--sp-16) calc(-1 * var(--sp-16)) 0; padding:var(--sp-8) var(--sp-16) calc(var(--sp-8) + env(safe-area-inset-bottom)); background:var(--bar); }
+.worker-tray { width:calc(100% + 2 * var(--sp-16)); max-width:none; position:sticky; bottom:0; z-index:3; margin:var(--sp-16) calc(-1 * var(--sp-16)) 0; padding:var(--sp-8) var(--sp-16) calc(var(--sp-8) + env(safe-area-inset-bottom)); background:var(--bar); }
 @supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { .worker-tray { -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 /* kurallar 7 (ev-12): inside the worker app EVERY button, chip, summary and input is at least 72 px tall (gloves, sun). worker-layout.spec.ts holds the line. */
 [data-testid="worker-app"] :is(button, summary, input:not([type="hidden"], [type="checkbox"], [type="radio"]), select, textarea) { min-height:var(--tap-big); }
@@ -255,7 +255,7 @@ h3 .count { display:inline-block; min-width:var(--sp-24); padding:0 var(--sp-6);
 /* ── Field Atelier P0 (2026-11-24): ivory canvas, warm-white cards, the bottom bar with a leaf-green marker, and the weather as a quiet card BELOW the day's work (the first screen is about what needs attention today) ── */
 nav.tabs { background:var(--card); border-top-color:var(--line); }
 nav.tabs button { position:relative; }
-nav.tabs button[aria-current="page"]::before { content:""; position:absolute; inset-block-start:0; inset-inline-start:50%; transform:translateX(-50%); inline-size:var(--nav-bar-w); block-size:var(--nav-bar-h); border-radius:var(--r-pill); background:var(--leaf); }
+/* dt-1 (61): the lime pill is the ONE marker of the active tab (the green bar on the top edge is gone) */
 .wx.dark { background:var(--card); color:var(--fg); border:var(--bw-1) solid var(--line); }
 .wx.dark h2, .wx.dark .wx-row, .wx.dark .wx-none, .wx.dark .wx-source { color:var(--fg); }
 .wx.dark .tile { background:var(--sage); }
@@ -284,3 +284,6 @@ html[data-sun] .card, html[data-sun] .row { border-color:var(--fg); }
 .job-what { font-weight:700; color:var(--green); }
 .worker-tray button span { white-space:nowrap; hyphens:none; overflow-wrap:normal; font-size:var(--fs-16); }
 .worker-tray button { padding-inline:var(--sp-4); }
+
+/* dt-1 (30): the hourly rows: hour on the start side, degrees on the end side */
+.hour-row { display:flex; justify-content:space-between; align-items:baseline; gap:var(--sp-12); }
