@@ -80,4 +80,4 @@ Hindi replaces Albanian (Bora, 2026-11-19). Safety texts (re-entry lock, waiting
 | αναμονή (PHI) | प्रतीक्षा अवधि | before harvest |
 | ψεκασμός | छिड़काव | |
 | στρέμμα | στρ. | stays the Greek unit on screen |
-
+- **Φύλλο για τον γεωπόνο** — printed sheet for the agronomist (tp-13). Approved by Bora 2026-12-01 («olur»).
