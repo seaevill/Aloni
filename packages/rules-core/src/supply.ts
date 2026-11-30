@@ -8,8 +8,12 @@ export interface SupplyPlanting { id: string; cropId: string; estCrates: number;
 export interface WeeklyOrder { cropId: string; cratesPerWeek: number; multipliers: ReadonlyArray<{ weekStart: string; factor: number }> }
 export interface SupplyRow { week: string; orders: number; supply: number; gap: number; byPlanting: Record<string, number> }
 
+import { athensDate } from './stock';
+
 const DAY = 86_400_000;
 const dayNumber = (iso: string): number => Date.parse(`${iso.slice(0, 10)}T00:00:00Z`) / DAY;   // a midnight UTC instant divided by a day is a whole number (or NaN for an unreadable date)
+/** `asOf` is a calendar day (kept as is) or an instant (its ATHENS day: Monday 00:30 Athens is Sunday 22:30Z and still belongs to the Monday week). Anything else stays unreadable. */
+const farmDay = (asOf: string): string => (/^\d{4}-\d{2}-\d{2}$/.test(asOf) || Number.isNaN(Date.parse(asOf)) ? asOf : athensDate(asOf));
 const isoOf = (n: number): string => new Date(n * DAY).toISOString().slice(0, 10);
 const mondayOf = (n: number): number => n - ((new Date(n * DAY).getUTCDay() + 6) % 7);
 
@@ -24,7 +28,7 @@ export function projectedCrates(remaining: number, from: number, to: number, sta
 
 /** The table for one crop from `asOf` (the first week is the week of asOf) for `weeks` weeks. A planting with an unreadable date counts for nothing (never guessed). */
 export function supplyTable(asOf: string, weeks: number, plantings: readonly SupplyPlanting[], order: WeeklyOrder): SupplyRow[] {
-  const today = dayNumber(asOf);
+  const today = dayNumber(farmDay(asOf));
   const first = mondayOf(today);
   const rows: SupplyRow[] = [];
   for (let w = 0; w < weeks; w += 1) {
