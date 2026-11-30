@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { known } from '@aloni/rules-core';
 import { dataVersion, db, activeFarm } from '../db';
 import { t } from '../i18n';
-import { formatDose } from '../i18n/format';
+import { bindFormulation, formatDose } from '../i18n/format';
 import { DOSE_UNITS, readUse, statusOf } from '../labels/label-use';
 import { athensToday } from '../plantings/planting';
 import { putMany } from '../repo';
@@ -44,7 +44,7 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
       <h2>{t('job.plantings')}</h2>
       <div class="seg two">{live(plantings).map((p) => <button key={p.id} aria-pressed={sel.includes(p.id)} onClick={() => toggle(p.id)}>{plantingName(p)}</button>)}</div>
       <h2>{t('spray.product')}</h2>
-      <div class="seg two">{live(products).map((p) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); offer(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0]?.crop_id) : undefined); }}>{nameOf(p)}</button>)}</div>
+      <div class="seg two">{live(products).map((p) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); offer(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0]?.crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>)}</div>
       {productId && chosen.length > 0 && (
         <div class="card" data-testid="job-label"><strong>{t('spray.label.title')}</strong>
           {label ? <><span class={`badge ${statusOf(label)}`}>{badgeText(label, statusOf(label))}</span><Lines row={label} /></> : <span class="badge blocked">{t(FLAG_KEYS.label_none)}</span>}

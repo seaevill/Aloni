@@ -17,7 +17,7 @@ test('Κλούβες backup: loaded by hand, crates per crop this week, an unkno
   const cfg = { products: [{ id: 'p1', name: 'Σπανάκι' }, { id: 'p2', name: 'Κάτι άγνωστο' }], clients: [] };
   await page.getByTestId('orders-file').setInputFiles(file({ 'klv.db.cfg': cfg, [`klv.db.day.${today}`]: { orders: { c1: { p1: 2.5, p2: 3 }, c2: { p1: 0.25 }, c3: { p1: 0.3 } } } }));
   await expect(page.getByTestId('orders-bad')).toHaveCount(0);
-  await expect(page.getByTestId('orders-spinach-week')).toContainText('2,75');
+  await expect(page.getByTestId('orders-spinach-week')).toContainText('2¾');
   await expect(page.getByTestId('orders-skipped')).toBeVisible();
   await expect(page.getByTestId('orders-unmapped')).toBeVisible();
   await expect(page.getByTestId('orders-spinach-free')).toBeVisible();

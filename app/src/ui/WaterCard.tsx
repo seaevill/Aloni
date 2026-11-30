@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, db } from '../db';
 import { DEMO_FARM_ID } from '../config';
 import { t, type I18nKey } from '../i18n';
-import { formatDerived } from '../i18n/format';
+import { formatFixed } from '../i18n/format';
 import { putLocal } from '../repo';
 import { athensToday } from '../plantings/planting';
 import { hoursFor, volumeFor, weekWater, type Part, type Volume } from '../summary/water';
@@ -19,9 +19,9 @@ const DEMO_KC = '1';          // FICTIONAL, the Demo farm only
 const kcOf = (kcs: Readonly<Record<string, string>>, id: string, demo: boolean): string | undefined => kcs[id] ?? (demo ? DEMO_KC : undefined);
 const line = (label: I18nKey, p: Part): string => t('ui.water.line', { label: t(label), value: mm(p) });
 const WHY_V: Record<'no-et0' | 'no-kc' | 'no-rain' | 'no-area', I18nKey> = { ...WHY, 'no-area': 'ui.water.why.area' };
-const m3 = (v: Volume): string => (v.known ? t('ui.water.m3', { n: formatDerived(v.m3, 1) }) : t('ui.water.unknown', { why: t(WHY_V[v.reason]) }));
+const m3 = (v: Volume): string => (v.known ? t('ui.water.m3', { n: formatFixed(v.m3, 1) }) : t('ui.water.unknown', { why: t(WHY_V[v.reason]) }));
 const vline = (label: I18nKey, v: Volume): string => t('ui.water.line', { label: t(label), value: m3(v) });
-const mm = (p: Part): string => (p.known ? t('ui.water.mm', { n: formatDerived(p.mm, 1) }) : t('ui.water.unknown', { why: t(WHY[p.reason]) }));
+const mm = (p: Part): string => (p.known ? t('ui.water.mm', { n: formatFixed(p.mm, 1) }) : t('ui.water.unknown', { why: t(WHY[p.reason]) }));
 
 export function WaterCard({ days, crops }: { days: readonly Day[]; crops: ReadonlyArray<{ crop: Row; areas: readonly string[] }> }) {
   const farm = activeFarm.value; const demo = farm === DEMO_FARM_ID;
@@ -41,7 +41,7 @@ export function WaterCard({ days, crops }: { days: readonly Day[]; crops: Readon
         const w = weekWater(days, today, kc);
         const vNeed = volumeFor(w.need, areas); const vGap = volumeFor(w.gap, areas);
         const hrs = vNeed.known ? hoursFor(vNeed.m3, flow) : undefined;
-        const hoursText = hrs === undefined ? t('ui.water.unknown', { why: t(WHY_V['no-et0']) }) : hrs.known ? t('ui.water.hours.v', { n: formatDerived(hrs.hours, 1) }) : t('ui.water.unknown', { why: t('ui.water.why.flow') });
+        const hoursText = hrs === undefined ? t('ui.water.unknown', { why: t(WHY_V['no-et0']) }) : hrs.known ? t('ui.water.hours.v', { n: formatFixed(hrs.hours, 1) }) : t('ui.water.unknown', { why: t('ui.water.why.flow') });
         return (
           <div key={id} data-testid="water-crop">
             <strong>{nameOf(c)}</strong>

@@ -39,7 +39,7 @@ test('stored weather: the table, the wind / gust / rain numbers, the source with
   await page.getByTestId('weather-strip').click();
   const sheet = page.getByTestId('sheet-weather');
   await expect(sheet.locator('[data-testid="ds-weather"] tr')).toHaveCount(5);                      // five days
-  await expect(sheet.locator('[data-testid="ds-weather"] tr[data-known="yes"]').first()).toContainText('11°');
+  await expect(sheet.locator('[data-testid="ds-weather"] tr[data-known="yes"]').first()).toContainText('11\u00A0°C');
   await expect(sheet.locator('[data-testid="ds-weather"] tr[data-known="no"]').last()).toContainText('άγνωστο');   // a day without values says so once
   await expect(sheet.locator('.ds-bignum')).toHaveCount(3);
   await expect(sheet).toContainText('MET Norway (CC BY 4.0)');
