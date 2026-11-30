@@ -331,11 +331,11 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "bora-gorsel-bekliyor",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-11-30",
-        "sonuc": "[Önizleme] #758 açık, birleştirilmedi: bekçi ONAY (1d42659), tüm kontroller yeşil. Maddenin çoğu main'de zaten vardı (CSS taraması, 7:1 kontrast, sabit değer sayısı 0); eklenen: aynı özel değişkenin iki kez tanımını yakalayan test (tokens.css'ten etkin değeri aynı 22 ikiz satır silindi) ve düşük kontrast kaçma denemesi. Önce/sonra resmi bayt bayt aynı: görünür değişiklik yok.",
+        "sonuc": "Birleşti (PR #758, squash 1ec6a23): Bora görsel onayı «Evet, birleşsin»; bekçi ONAY 1d42659 = PR başı; tüm kontroller yeşil. Kod işi sayılmadı (ekip düzeltmesi yok).",
         "pr": 758
       },
       "gosterim": true,
@@ -1531,6 +1531,11 @@
       "id": "ev-15",
       "baslik": "Karar motoru sınır testleri: ondalık doz, çift etiket satırı, sakin saat, rüzgâr/hamle/yağmur/sıcaklık/Delta-T, stok eşitlikleri, REI gece yarısı",
       "pr": 720
+    },
+    {
+      "id": "dv-2",
+      "baslik": "Stil bekçileri: aynı özel değişkenin iki kez tanımını yakalayan test, 22 ikiz satır silindi, 6:1 kontrast kaçma denemesi",
+      "pr": 758
     }
   ],
   "bekleyen_kararlar": [
@@ -1583,8 +1588,8 @@
   },
   "son_kosu": {
     "tarih": "2026-11-30",
-    "is": "yönetici koşusu 20261130-0719 — günlük tasarım incelemesi",
-    "sonuc": "Main f4b0ffd tüm kontroller yeşil. simdi boş; #758 (dv-2) gorsel_onay yok, dokunulmadı. Bugünkü kod işi sınırı dolu (12/12): kod işi yok, ajan koşmadı. 09:00 Atina sonrası ilk koşu: tasarım tutanağı REPORT.md içinde; sıra değiştirilmedi. Zincir: hayır (sınır dolu)."
+    "is": "yönetici koşusu 20261130-0919 — #758 (dv-2) birleştirme",
+    "sonuc": "Main 8434b06 tüm kontroller yeşil. #758 gorsel_onay (Bora) + bekçi ONAY 1d42659 = baş SHA + tüm kontroller yeşil → birleşti (1ec6a23). Bugünkü kod işi sınırı dolu (12/12): yeni iş yok, ajan yalnızca kayıt bekçisi. Zincir: hayır (sınır dolu)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }

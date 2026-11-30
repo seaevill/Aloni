@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 11:19 Atina — yönetici koşusu 20261130-0919
+1. **Uygulamada ne değişti:** Ekranda görünen bir şey değişmedi. «Evet, birleşsin» cevabınla [Önizleme] #758 (dv-2, stil bekçileri) ana dala birleşti: renk/ölçü listesinde iki kez yazılmış 22 satır temizlendi (değerleri aynıydı) ve bunun tekrar olmasını yakalayan bir test eklendi. Önce/sonra resimleri birebir aynı.
+2. **Senin için faydası:** Bundan sonraki tasarım işleri (dv-3 ve sonrası) bu bekçilerin üstüne kurulacak; düşük kontrastlı yazı ya da plan dışı renk eklenirse test kırmızıya düşer.
+3. **Ne denendi, ne başarısız oldu:** Birleştirmeden önce: bekçi onayı PR'ın son haliyle aynı, tüm kontroller yeşil (derleme, SQL, stil, ekran testleri 3/3, boyut, Cloudflare derlemesi). Main birleştirmeden önce yeşildi. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı. Başarısız bir şey yok.
+4. **Önerim:** Yarın (1 Aralık) sıradaki ilk iş hata-4 («+» düğmesinin «Αρχείο ψεκασμών» satırını örtmesi), sonra dv-3 (yeni renk/ölçü değişkenleri, önce sana gösterilecek).
+5. **Senden gereken karar:** Haftalık denetim kural PR'ı #779 senin birleştirmeni bekliyor. Bunun dışında yeni karar yok.
+
+PR'lar: [#758](https://github.com/seaevill/Aloni/pull/758) (birleşti). Bugünkü kod işi: 12 (değişmedi). Birleşti ≠ canlıda.
+
 ## 2026-11-30 09:19 Atina — yönetici koşusu 20261130-0719 (günlük tasarım incelemesi)
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu, 09:00'dan sonraki ilk koşu; kod işi yerine günlük tasarım incelemesi yapıldı (bugünkü 12 kod işi sınırı zaten dolu). Hiçbir ajan çalışmadı.
 2. **Senin için faydası:** Son 24 saatte birleşen ekran değişiklikleri tasarım planıyla karşılaştırıldı; bir yeni çakışma bulundu (aşağıda).
