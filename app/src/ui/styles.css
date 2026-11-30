@@ -5,7 +5,7 @@ input, select, textarea, button { font-variant-numeric:tabular-nums; }
 a, button { color:inherit; }   /* no UA blue links, no UA black buttons (UI-14); a class that sets its own colour wins */
 :focus-visible { outline:var(--bw-2) solid var(--fg); outline-offset:var(--sp-2); }   /* ONE ring for every control (UI-16); on a dark surface it is the light colour (next rule) */
 .dark :focus-visible, .band :focus-visible, .ds-hero :focus-visible { outline-color:var(--lime); }
-.btn-ico { display:inline-flex; vertical-align:middle; margin-inline-end:var(--sp-8); }
+.btn-ico { display:inline-flex; flex:none; }
 #app { min-height:100dvh; display:flex; flex-direction:column; }
 main { flex:1; padding:var(--sp-16) var(--sp-16) calc(var(--main-pad-bottom) + env(safe-area-inset-bottom)); max-width:var(--max-w); width:100%; margin:0 auto; }
 h2 { font-size:var(--fs-22); font-weight:700; line-height:1.15; letter-spacing:var(--ls-h2); margin:var(--sp-16) 0 var(--sp-8); }
@@ -29,9 +29,12 @@ nav.tabs button > * { min-width:0; max-width:100%; }   /* 200 % text: a long lab
 nav.tabs button[aria-current="page"] .ico { background:var(--lime); color:var(--on-lime); border-radius:var(--r-pill); padding:var(--sp-2) var(--sp-14); }
 @supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { nav.tabs { background:var(--bar); -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 nav.tabs .ico { font-size:var(--fs-20); line-height:1; }
-.btn { min-height:var(--tap); padding:0 var(--sp-16); width:100%; font:inherit; font-weight:700; border-radius:var(--r-btn); border:var(--bw-2) solid var(--green); background:var(--green); color:var(--white); margin:0 0 var(--sp-10); }
-.btn.secondary { background:var(--card); color:var(--green); }
-.btn.danger { border-color:var(--warn); color:var(--warn); background:var(--card); }
+/* dv-15 buttons (design v2 PLAN §3): primary = brand fill with a faint top light and a 1 px shadow (no gloss, none in Sun mode); secondary = surface + 1.5 px strong line; tertiary (.quiet) = brand text; destructive (.danger) = secondary in the warn colour.
+   Radius 12, label 17/600, 56 px high, icon and label centred on one line. One primary per view (tests/e2e/buttons-v2.spec.ts). */
+.btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-8); box-sizing:border-box; min-height:var(--tap); padding:0 var(--sp-16); width:100%; font:inherit; font-size:var(--fs-row); font-weight:600; line-height:1.2; text-align:center; border-radius:var(--r-btn); border:var(--bw-15) solid var(--c-brand); background-color:var(--c-brand); background-image:var(--sheen-btn); box-shadow:var(--shadow-btn); color:var(--white); margin:0 0 var(--sp-10); }
+.btn.secondary { background-color:var(--c-surface); background-image:none; box-shadow:none; border-color:var(--field); color:var(--fg); }
+.btn.danger { border-color:var(--warn); color:var(--warn); background-color:var(--c-surface); background-image:none; box-shadow:none; }
+html[data-sun] .btn { background-image:none; box-shadow:none; }
 .seg { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-8); margin:0 0 var(--sp-12); }
 .seg button { min-width:0; padding:0 var(--sp-6); overflow-wrap:break-word; hyphens:auto; min-height:var(--tap); font:inherit; border-radius:var(--r-btn); border:var(--bw-2) solid var(--line); background:var(--card); }
 .seg button[aria-pressed="true"] { border-color:var(--green); font-weight:700; color:var(--green); }
@@ -54,7 +57,7 @@ nav.tabs .ico { font-size:var(--fs-20); line-height:1; }
 .thumb { min-height:var(--thumb); padding:0; border:var(--bw-1) solid var(--line); border-radius:var(--r-md); background:var(--card); overflow:hidden; }
 .photo { display:block; width:100%; height:var(--thumb); object-fit:cover; }
 .photo.big { height:auto; max-width:100%; border-radius:var(--r-md); margin-top:var(--sp-12); }
-.btn[aria-pressed="true"] { border:var(--bw-2) solid var(--green); font-weight:700; }
+.btn[aria-pressed="true"] { border:var(--bw-2) solid var(--c-brand); font-weight:700; }
 .badge.unsigned, .badge.changed, .badge.warn { background:var(--amber-bg); color:var(--amber-fg); }
 .badge.blocked { background:var(--danger); color:var(--white); display:flex; border-radius:var(--r-sm); padding:var(--sp-8) var(--sp-10); margin:var(--sp-6) 0; }
 .card.blocked { border:var(--bw-2) solid var(--danger); }
@@ -69,7 +72,7 @@ nav.tabs .ico { font-size:var(--fs-20); line-height:1; }
 .status-line { margin:var(--sp-4) 0 0; color:var(--muted); font-size:var(--fs-14); }
 /* worker decision buttons (theme 2026-11): «Έγινε» = filled forest, «Δεν έγινε» = red outline; apart by fill, border colour and word, not by colour alone */
 .seg.big button.go { background:var(--green); border-color:var(--green); color:var(--white); font-weight:700; }
-.seg.big button.go:disabled { background:var(--card); border-color:var(--line); color:var(--muted); font-weight:600; }
+.seg.big button.go:disabled { background:var(--c-surface-2); border-color:var(--line); color:var(--c-ink-2); font-weight:600; box-shadow:none; }
 .seg.big button.stop { background:var(--card); border-color:var(--warn); color:var(--warn); font-weight:700; }
 .card .seg.big { margin:var(--sp-12) 0 0; }
 .card .badge.blocked { font-weight:700; }
@@ -95,7 +98,7 @@ h3 { font-size:var(--fs-18); font-weight:700; margin:var(--sp-12) 0 var(--sp-6);
 .hero { background:var(--forest-2); color:var(--white); border-radius:var(--r-card); padding:var(--sp-14); margin:0 0 var(--sp-12); box-shadow:var(--shadow-card); }
 .hero h2 { margin:var(--sp-8) 0 var(--sp-12); color:var(--white); }
 .hero .kicker { display:inline-block; background:var(--lime); color:var(--on-lime); font-size:var(--fs-14); font-weight:700; padding:var(--sp-2) var(--sp-10); border-radius:var(--r-pill); }
-.btn.lime { background:var(--lime); border-color:var(--lime); color:var(--on-lime); margin:0; }
+.btn.lime { background-color:var(--lime); background-image:none; border-color:var(--lime); color:var(--on-lime); margin:0; }
 .wx-row { display:flex; justify-content:space-between; gap:var(--sp-4); }
 .wx-row .d { display:flex; flex-direction:column; align-items:center; font-variant-numeric:tabular-nums; font-size:var(--fs-14); }
 .wx-row .d.today { font-weight:700; }
@@ -143,7 +146,7 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 
 .mapbox { width:100%; height:var(--map-h); border-radius:var(--r-card); overflow:hidden; background:var(--card); margin:0 0 var(--sp-8); }
 /* Ui touches (round 3): rare actions are quiet, the two main records sit side by side */
-.btn.quiet { width:auto; min-height:var(--tap); background:none; border:0; color:var(--muted); text-decoration:underline; font-weight:600; }
+.btn.quiet { width:auto; min-height:var(--tap); background:none; background-image:none; box-shadow:none; border:0; color:var(--c-brand); text-decoration:underline; text-underline-offset:var(--sp-4); font-weight:600; }
 .pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-8); margin:0 0 var(--sp-10); }
 .pair .btn { margin:0; }
 
