@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 00:25 Atina — yönetici koşusu 20261130-2146
+1. **Uygulamada ne değişti:** İşçi telefonunda oturum düşerse (giriş süresi dolarsa, işçi listeden çıkarılırsa ya da «Αποσύνδεση»ye basılırsa) telefon artık **yalnızca giriş ekranını** gösteriyor. Önceden böyle bir telefon sahip uygulamasına dönüp sekme çubuğunu, etiket imzasını ve ilaçlama kaydını açabiliyordu. Telefon, davet kabul edilince «bu bir işçi telefonu» bilgisini kendinde saklıyor; adres çubuğundan sahip ekranlarına gitmeye çalışmak da giriş ekranına düşüyor. Sahibin kendi telefonu etkilenmiyor.
+2. **Senin için faydası:** İşçi telefonunda gerçek çiftlik verisi ve sahip işlemleri (etiket imzası, ilaçlama kaydı) artık açılamıyor; bu bir güvenlik açığıydı.
+3. **Ne denendi, ne başarısız oldu:** İki yeni ekran testi (oturum reddedilince sahip ekranı yok; sahip adreslerine kaçma denemesi) eski kodla kırmızı, düzeltmeyle yeşil; bekçi bunu kendisi tekrar denedi. Birim testleri (1055) ve tür kontrolü yeşil. GitHub'da ilk denemede bir ekran testi kırmızıydı: eski bir test, Atina gece yarısından sonraki ilk 5 dakikada «bugün biten işler»i boş buluyor (bitiş saati «5 dakika önce» = dün). Aynı anda ana daldaki bir sürüm de bu yüzden kırmızıydı; sonraki sürüm yeşil. Kök neden bulunduktan sonra yeniden koşu tamamen yeşil, PR birleşti. Testin düzeltmesi **hata-29** olarak sıraya girdi. Bilinen eksik: bu güncellemeden önce davet almış işçi telefonları bilgiyi bir sonraki girişte saklayacak.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-7** (canlı eşitlemeden sonra çekilen fotoğraflar), ardından hata-8, hata-9. Telefonda dene: işçi telefonunda «Αποσύνδεση»ye bas: yalnızca giriş ekranı görünmeli, sekme çubuğu olmamalı.
+5. **Senden gereken karar:** Yok (bu iş için). #779 (haftalık denetim kuralları) hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#820](https://github.com/seaevill/Aloni/pull/820) (hata-6, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-11-30 23:18 Atina — yönetici koşusu 20261130-2118
 1. **Uygulamada ne değişti:** İşçi ekranında bir işi bitirirken «Έγινε»ye basınca açılan bitiş saati artık **basıldığı anın saatini** gösteriyor. Önceden ekran sabah 07:00'de açılıp 11:00'de «Έγινε»ye basılınca bitiş 07:00 yazıyordu. «πριν από …» çipleri de yeni saatten geri sayıyor; pencereyi kapatıp yeniden açınca saat tekrar okunuyor. Başka hiçbir şey değişmedi.
 2. **Senin için faydası:** Bekleme süreleri (PHI/REI) bitiş saatinden sayıldığı için, yanlış (erken) bitiş saati tarlanın erken açılmış görünmesine ve Μητρώο'nun yanlış olmasına yol açabiliyordu. Bu güvenlik açığı kapandı.
