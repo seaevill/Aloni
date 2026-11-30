@@ -12,7 +12,7 @@ test('Άλλα: the same entries (plus Ταμείο after Πελάτες), in th
   await page.locator('nav.tabs [data-tab="more"]').click();
   const menu = page.getByTestId('more-menu');
   await expect(menu.locator('h2.menu-group')).toHaveText(['Καθημερινή δουλειά', 'Αναφορές και φωτογραφίες', 'Πληροφορίες']);
-  const order = await menu.locator('button.row').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
+  const order = await menu.locator('button.ds-lrow').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
   expect(order).toEqual(['open-register', 'open-orders', 'open-stock', 'open-worker-view', 'open-customers', 'open-money', 'open-workers', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']);   // the order the earlier tests fixed: nothing moved, only headings were added and Αποθήκη (is-7) and the settings row (is-9)
   for (const id of ['open-workers', 'open-customers', 'open-money', 'open-orders', 'open-stock', 'open-worker-view', 'open-register', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']) await expect(menu.getByTestId(id), id).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Επίδειξη (φανταστικά στοιχεία)' })).toHaveCount(0);   // the Demo block lives on the settings screen, not under the menu
