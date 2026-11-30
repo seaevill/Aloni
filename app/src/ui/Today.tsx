@@ -20,14 +20,14 @@ import { ObservationForm } from './ObservationForm';
 import { QuickAdd } from './QuickAdd';
 import { SprayForm } from './SprayForm';
 import { EmptyState, ErrorState, SavedWhere } from './states';
-import { Title, nameOf, retry } from './screens';
+import { nameOf, retry } from './screens';
 import { useRows, type Rows } from './useRows';
 import { dayOf, farmDay, parseDays, provenance, type Day } from '../weather/strip';
 import { cratesLogged, cratesPerDay, doneRecords } from '../summary/today';
 import { TodayDone, usePhoneDestinations } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
 import './TomorrowSheet';
-import { BigNum, Sparkline } from './ds';
+import { AppBar, BigNum, Sparkline } from './ds';
 import { Icon } from './icons/Icon';
 import { reiToday, type ReiLine } from '../summary/rei';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
@@ -277,14 +277,9 @@ export function Today() {
   const showInstall = isIos(navigator.userAgent, navigator.maxTouchPoints) && !(matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true);      // iPhone Safari that is not on the Home Screen yet
   return (
     <section class="today">
-      <header class="today-head band">
-        <p class="brand" data-testid="brand">{APP_NAME_EL}</p>
-        <p class="date" data-testid="today-date">{today ? formatDate(today) : ''}</p>
-        <Title k="today.title" />
-        <p class="farm" data-testid="today-farm">{farmLabel(activeFarm.value)}</p>
-        {loaded && has && <Bell id="owner" />}
-        {loaded && has && <button type="button" class="share-btn" data-testid="share-open" aria-label={t('ui.share.button')} onClick={openShare}><Icon name="share" /></button>}
-      </header>
+      <AppBar heading={t('today.title')}
+        subtitle={<><span data-testid="brand">{APP_NAME_EL}</span>{' · '}<span data-testid="today-date">{today ? formatDate(today) : ''}</span>{' · '}<span data-testid="today-farm">{farmLabel(activeFarm.value)}</span></>}
+        actions={loaded && has ? <><Bell id="owner" /><button type="button" class="share-btn" data-testid="share-open" aria-label={t('ui.share.button')} onClick={openShare}><Icon name="share" /></button></> : undefined} />
       {showInstall && <ListRow icon={<Icon name="share" />} heading={t('ui.install.card')} meta={t('ui.install.card.meta')} onClick={() => openSheet('install', 'all')} testid="install-open" />}
       {rows.some((q) => q.failed) && <ErrorState onRetry={retry} />}
       {/* the confirmation of the record just saved sits on the FIRST screen (queue item 8b): the farmer comes back here at the top and must see it without scrolling */}
