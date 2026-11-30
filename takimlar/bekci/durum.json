@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-11-30",
   "son_denetim": {
-    "pr": "767",
-    "sha": "53acdb470cdc5bf2c1bfa74df802e40c7f5990b8",
-    "takim": "aloni-gelistirme (ev-33)",
-    "karar": "ONAY (işçi telefonunda sıfırlama sonrası yalnızca sunucudan gelmiş, gösterilmeyen job-scoped satırlar yerelden gider; telefonun kendi yazdığı/bekleyen/reddedilen korunur; yeni 11 testin 5'i taban 4830ec9'da kırmızı, 1044 birim testi yeşil, tsc temiz)"
+    "pr": "769",
+    "sha": "acfad1e4ae1033335fe2266e729ec02f27f804bf",
+    "takim": "aloni-gelistirme (ev-34)",
+    "karar": "ONAY (STOCK okunamayan parti/karışık birim artık stock_unknown/stock_unit_mismatch; tekrarlı dikim kimliği bir kez sayılır, farklı rakamlı tekrar bilinmiyor; 6 yeni test tabanda kırmızı, 217 + 1044 test yeşil, tsc ve lint temiz)"
   },
   "denetim_sayaci": {
-    "onay": 65,
+    "onay": 66,
     "red": 7
   }
 }
