@@ -35,7 +35,7 @@ describe('i18n', () => {
   });
   it('uses Greek formats by default', () => {
     expect(lang.value).toBe('el');
-    expect(formatDate('2026-11-16')).toBe('Δευ 16 Νοε');
+    expect(formatDate('2026-11-16')).toBe('Δευ\u00A016\u00A0Νοε');   // dt-3: the date never splits at a line end
   });
 });
 

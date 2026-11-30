@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { t } from '../i18n';
-import { formatQty } from '../i18n/format';
-import { copyText, dispatchDay, dispatchText, fractionText } from '../orders/dispatch';
+import { formatCrates, formatQty } from '../i18n/format';
+import { copyText, dispatchDay, dispatchText } from '../orders/dispatch';
 import { loadOrders } from '../orders/store';
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
@@ -42,9 +42,9 @@ function TomorrowSheet({ id, close }: SheetProps) {
   return (
     <DetailSheet heading={nameOf(crop ?? {}) || id} icon={<CropIcon slug={id} size="calc(var(--tile) - var(--sp-16))" />} onClose={close} testid="tomorrow-sheet">
       <h3>{t('ui.tom.customers')}</h3>
-      {clients.map((c) => <div key={c.clientId}><ListRow testid="tomorrow-customer" heading={c.name} meta={t('ui.store.crates', { n: fractionText(c.total) })} /><LoadButton done={Object.hasOwn(outs, outKey(day, c.clientId, id))} onToggle={() => void toggleLoaded(c.clientId, c.total)} /></div>)}
+      {clients.map((c) => <div key={c.clientId}><ListRow testid="tomorrow-customer" heading={c.name} meta={t('ui.store.crates', { n: formatCrates(c.total) })} /><LoadButton done={Object.hasOwn(outs, outKey(day, c.clientId, id))} onToggle={() => void toggleLoaded(c.clientId, c.total)} /></div>)}
       <span data-testid="tomorrow-store"><SheetFact name={t('ui.store.title')} value={inStore === undefined ? undefined : t('ui.tom.store', { n: formatQty(inStore) })} unknown={t('ui.tom.store.none')} /></span>
-      {inStore !== undefined && <p data-testid="tomorrow-gap">{inStore >= ordered ? t('ui.tom.gap.enough') : t('ui.tom.gap.short', { n: fractionText(ordered - inStore) })}</p>}
+      {inStore !== undefined && <p data-testid="tomorrow-gap">{inStore >= ordered ? t('ui.tom.gap.enough') : t('ui.tom.gap.short', { n: formatCrates(ordered - inStore) })}</p>}
       {inStore === undefined && <p class="ds-muted">{t('ui.tom.gap.unknown')}</p>}
       {line !== undefined && line.unknown > 0 && <p class="ds-muted">{t('ui.tom.old', { n: formatQty(line.unknown) })}</p>}
       <button class="btn" data-testid="tomorrow-copy" onClick={() => void copy()}>{t('ui.tom.copy')}</button>

@@ -136,7 +136,7 @@ function HistoryLine({ h }: { h: MoneyEntry }) {
 }
 
 function EntryForm({ dir, from, today, customers, rows, onBack, onSave }: { dir: Direction; from?: MoneyEntry; today: string; customers: Customer[]; rows: MoneyEntry[]; onBack: () => void; onSave: (e: MoneyEntry) => Promise<void> }) {
-  const [amount, setAmount] = useState(from ? formatMoney(from.cents).replace(/\s€$/, '') : '');
+  const [amount, setAmount] = useState(from ? formatMoney(from.cents, { group: false }).replace(/\s€$/, '') : '');
   const [category, setCategory] = useState<string>(from ? from.category : '');
   const [day, setDay] = useState(from ? from.day : today);
   const [crop, setCrop] = useState(from?.crop !== undefined ? from.crop : '');
@@ -185,7 +185,7 @@ function EntryForm({ dir, from, today, customers, rows, onBack, onSave }: { dir:
         {err === 'crates' && <p class="msg error" role="alert" data-testid="money-error">{t('ui.money.err.crates')}</p>}
         {last !== undefined && <>
           <p data-testid="money-lastprice">{t('ui.money.lastprice', { v: formatMoney(last.cents), day: formatDate(last.day) })}</p>
-          <button type="button" class="btn secondary" data-testid="money-use-price" disabled={suggested === undefined} onClick={() => { if (suggested !== undefined) setAmount(formatMoney(suggested).replace(/\s€$/, '')); }}>{t('ui.money.lastprice.use')}</button>
+          <button type="button" class="btn secondary" data-testid="money-use-price" disabled={suggested === undefined} onClick={() => { if (suggested !== undefined) setAmount(formatMoney(suggested, { group: false }).replace(/\s€$/, '')); }}>{t('ui.money.lastprice.use')}</button>
         </>}
       </>}
       <label class="field">{t('ui.money.note')}<input class="input" value={note} maxLength={80} autoComplete="off" data-testid="money-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>

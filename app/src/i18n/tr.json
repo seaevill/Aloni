@@ -562,7 +562,7 @@
   "welcome.3": "ya da gösteriyi görün",
   "welcome.3.body": "Nasıl çalıştığını görmeniz için hayali veriler. Kendi verilerinizle karışmaz.",
   "unit.str": "dekar",
-  "wx.temp": "{min}–{max}°",
+  "wx.temp": "{min}–{max}\u00A0°C",
   "wx.rain": "{mm} mm",
   "wx.gust": "hamle {kmh} km/sa",
   "dev.title": "Geliştiriciler için",

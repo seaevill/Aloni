@@ -2,11 +2,11 @@ import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { loadOrders, saveMap, saveOrders } from '../orders/store';
 import { CATALOG, cropName } from '../crops/catalog';
-import { lang, t, tn } from '../i18n';
-import { formatQty } from '../i18n/format';
+import { fmtDay, lang, t, tn } from '../i18n';
+import { formatCrates, formatQty } from '../i18n/format';
 import { cratesByCrop, mondayOf, parseBackup, suggestCropMap, type KlouvesOrders } from '../orders/klouves';
 import { sowHint, supplyByCrop, type SowHint } from '../orders/available';
-import { copyText, dispatchDay, dispatchText, fractionText } from '../orders/dispatch';
+import { copyText, dispatchDay, dispatchText } from '../orders/dispatch';
 import { athensToday } from '../plantings/planting';
 import { BackBar } from './BackBar';
 import { useRows } from './useRows';
@@ -15,9 +15,10 @@ const SOW_TEXT: Record<SowHint, () => string> = { ready: () => '', held: () => t
 const DAY = 86_400_000;
 /** For the plural word only: one crate or less reads «κλούβα», anything above it «κλούβες» (1½ κλούβες, ½ κλούβα). */
 const oneOrMore = (n: number): number => (n <= 1 ? 1 : 2);
-const DAY_LABEL = new Intl.DateTimeFormat('el-GR', { weekday: 'long', day: 'numeric', month: 'numeric', timeZone: 'Europe/Athens' });
 const shiftDay = (iso: string, d: number): string => new Date(Date.parse(`${iso}T12:00:00Z`) + d * DAY).toISOString().slice(0, 10);
-const dayLabel = (iso: string): string => DAY_LABEL.format(new Date(`${iso}T12:00:00Z`));
+/** One day style (dt-3): «Δευ 23 Νοε». The text copied for the driver uses plain spaces. */
+const dayLabel = (iso: string): string => fmtDay(iso);
+const crates = (v: number | undefined): string => (v === undefined ? t('value.unknown') : formatCrates(v));
 const COPY_NOTE = { shared: '', copied: 'dispatch.copied', manual: 'dispatch.manual', cancelled: '' } as const;
 
 /** More → «Διαθέσιμες κλούβες»: the Κλούβες backup (read by hand, one way), what is ordered per crop, and what can be cut now. Waiting-period-held plantings never count as supply. */
@@ -55,7 +56,7 @@ export function Orders({ onBack }: { onBack: () => void }) {
   const slugs = CATALOG.filter((c) => now.bySlug[c.slug] !== undefined || before.bySlug[c.slug] !== undefined);
   const date = shiftDay(today, offset);
   const clients = dispatchDay(orders, map, date);
-  const dispatchTxt = dispatchText(clients, { header: t('dispatch.header', { day: dayLabel(date) }), total: (q, n) => tn('dispatch.total', oneOrMore(n), { q }) });
+  const dispatchTxt = dispatchText(clients, { header: t('dispatch.header', { day: dayLabel(date).replace(/\u00A0/g, ' ') }), total: (q, n) => tn('dispatch.total', oneOrMore(n), { q }) });
   const copy = async () => setCopied(await copyText(dispatchTxt, { share: typeof navigator.share === 'function' ? (d) => navigator.share(d) : undefined, clipboard: navigator.clipboard }));
   const heldSlug = (slug: string | undefined): boolean => { const s = slug === undefined ? undefined : supply[slug]; return s !== undefined && s.free === 0 && s.held + s.unknown > 0; }; // nothing free but something held or unknown: shown in red, never counted as supply
   const weeksAhead = thisWeek === undefined ? [] : [0, 1, 2, 3].map((k) => shiftDay(thisWeek, 7 * k));
@@ -86,9 +87,9 @@ export function Orders({ onBack }: { onBack: () => void }) {
             <div class="card" key={c.clientId} data-testid="dispatch-client">
               <strong>{c.name}</strong>
               {c.items.map((i) => (
-                <small key={i.productId} data-testid="dispatch-item">{t('dispatch.line', { name: i.name, qty: fractionText(i.qty) })}{i.slug === undefined && <span class="badge unsigned">{t('dispatch.unmapped')}</span>}{heldSlug(i.slug) && <span class="badge blocked" data-testid="dispatch-held">{t('dispatch.held')}</span>}</small>
+                <small key={i.productId} data-testid="dispatch-item">{t('dispatch.line', { name: i.name, qty: formatCrates(i.qty) })}{i.slug === undefined && <span class="badge unsigned">{t('dispatch.unmapped')}</span>}{heldSlug(i.slug) && <span class="badge blocked" data-testid="dispatch-held">{t('dispatch.held')}</span>}</small>
               ))}
-              <small data-testid="dispatch-client-total">{tn('dispatch.total', oneOrMore(c.total), { q: fractionText(c.total) })}</small>
+              <small data-testid="dispatch-client-total">{tn('dispatch.total', oneOrMore(c.total), { q: formatCrates(c.total) })}</small>
             </div>
           ))}
           {clients.length > 0 && <button class="btn" data-testid="dispatch-copy" onClick={() => void copy()}>{t('dispatch.copy')}</button>}
@@ -100,11 +101,11 @@ export function Orders({ onBack }: { onBack: () => void }) {
         <section data-testid="fourweeks">
           <h2>{t('ui.fw.title')}</h2>
           <div class="fw-grid" role="table">
-            <div class="fw-row" role="row"><span /> {weeksAhead.map((w) => <strong key={w} role="columnheader" data-testid="fourweeks-head">{dayLabel(w).split(' ').slice(-1)[0]}</strong>)}</div>
+            <div class="fw-row" role="row"><span /> {weeksAhead.map((w) => <strong key={w} role="columnheader" data-testid="fourweeks-head" aria-label={dayLabel(w)}><span>{dayLabel(w).split('\u00A0')[0]}</span> <span>{dayLabel(w).split('\u00A0').slice(1).join('\u00A0')}</span></strong>)}</div>
             {fourSlugs.map((c) => (
               <div class="fw-row" role="row" key={c.slug} data-testid="fourweeks-row">
                 <span role="rowheader">{cropName(c, lang.value)}</span>
-                {perWeek.map((w, i) => <span key={weeksAhead[i]} role="cell" data-testid="fourweeks-cell">{w.bySlug[c.slug] === undefined ? t('ui.fw.none') : formatQty(w.bySlug[c.slug] ?? '')}</span>)}
+                {perWeek.map((w, i) => <span key={weeksAhead[i]} role="cell" data-testid="fourweeks-cell">{w.bySlug[c.slug] === undefined ? t('ui.fw.none') : crates(w.bySlug[c.slug])}</span>)}
               </div>
             ))}
           </div>
@@ -119,9 +120,9 @@ export function Orders({ onBack }: { onBack: () => void }) {
         return (
           <section class="card" key={c.slug} data-testid={`orders-${c.slug}`}>
             <strong>{cropName(c, lang.value)}</strong>
-            <p data-testid={`orders-${c.slug}-week`}>{t('orders.line.week', { a: formatQty(now.bySlug[c.slug] ?? ''), b: formatQty(before.bySlug[c.slug] ?? '') })}</p>
-            <p data-testid={`orders-${c.slug}-free`}>{t('orders.line.free', { n: formatQty(s?.free ?? ''), c: formatQty(s?.cut7 ?? '') })}</p>
-            {s && s.held + s.unknown > 0 && <p class="muted" data-testid={`orders-${c.slug}-held`}>{t('orders.held', { n: formatQty(s.held + s.unknown) })}</p>}
+            <p data-testid={`orders-${c.slug}-week`}>{t('orders.line.week', { a: crates(now.bySlug[c.slug]), b: crates(before.bySlug[c.slug]) })}</p>
+            <p data-testid={`orders-${c.slug}-free`}>{t('orders.line.free', { n: crates(s?.free), c: crates(s?.cut7) })}</p>
+            {s && s.held + s.unknown > 0 && <p class="muted" data-testid={`orders-${c.slug}-held`}>{t('orders.held', { n: formatCrates(s.held + s.unknown) })}</p>}
             {hint !== 'ready' && <p class="msg" role="status" data-testid={`orders-${c.slug}-sow`}>{SOW_TEXT[hint]()}</p>}
           </section>
         );
