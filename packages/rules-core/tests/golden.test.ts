@@ -346,11 +346,13 @@ describe('golden cases', () => {
     for (const check of [{ ...draft, target: 'Different target' }, { ...draft, unit: 'ml/str' as const }]) {
       const results = runRules({ ...input, doseChecks: [check] });
       expect(results.find((out) => out.category === 'label_dose')?.values.dose_in_range).toEqual({ 'DJ-D1': null });
-      expect(results.filter((out) => out.category === 'dose_check_unknown')).toEqual([{
+      expect(results.filter((out) => out.category === 'dose_check_unknown' && out.values.job_id === 'DJ-D1')).toEqual([{
         rule_id: 'REG', kind: 'block', category: 'dose_check_unknown', severity: 'high', notify: false,
         parcel_ids: [], planting_ids: ['PL04'], product_ids: ['PR11'], crop_ids: [], values: { job_id: 'DJ-D1' },
         vetoes: [{ by: 'REG', vetoed: 'spray', job_id: 'DJ-D1', reason: 'dose_unknown' }],
       }]);
+      // ev-35: the other draft has no dose check at all, which is blocked too (never read as «passed»)
+      expect(results.filter((out) => out.category === 'dose_check_unknown' && out.values.job_id === 'DJ-D2')).toHaveLength(1);
     }
   });
   it('the matcher itself goes red: an output that breaks a must_not is caught, a time in another offset still matches', () => {

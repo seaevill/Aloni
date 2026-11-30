@@ -171,12 +171,12 @@ describe('REG and ROT: a draft spray never covers beds that are not on a signed 
   const two = [{ id: 'pl', parcelId: 'p', cropId: 'crop' }, { id: 'pl2', parcelId: 'p', cropId: 'other' }];
   const draft = { id: 'd', kind: 'spray', plantingIds: ['pl', 'pl2'], productId: 'prod' };
   it('only the planting whose crop is on the signed label is allowed; the others are excluded one by one', () => {
-    const o = runRules(snap({ plantings: two, draftJobs: [draft], jobs: [] })).filter((x) => x.rule_id === 'REG');
+    const o = runRules(snap({ plantings: two, draftJobs: [draft], jobs: [] })).filter((x) => x.rule_id === 'REG' && x.category === 'exclude_unregistered_beds'); // the missing dose check is its own block (smallGates.test.ts)
     expect(o).toHaveLength(1);
     expect(o[0]).toEqual(full({ rule_id: 'REG', kind: 'block', category: 'exclude_unregistered_beds', severity: 'high', planting_ids: ['pl2'], product_ids: ['prod'], values: { job_id: 'd', allowed_planting_ids: ['pl'], exclude_planting_ids: ['pl2'] }, vetoes: [{ by: 'REG', vetoed: 'spray', planting_id: 'pl2', reason: 'not_on_label' }] }));
   });
   it('an UNSIGNED label registers nothing: every bed is excluded', () => {
-    const o = runRules(snap({ plantings: two, draftJobs: [draft], jobs: [], uses: [use('7', '24', false)] })).filter((x) => x.rule_id === 'REG');
+    const o = runRules(snap({ plantings: two, draftJobs: [draft], jobs: [], uses: [use('7', '24', false)] })).filter((x) => x.rule_id === 'REG' && x.category === 'exclude_unregistered_beds');
     expect(o[0].values.allowed_planting_ids).toEqual([]);
   });
   it('rotation: no group code, no maximum applications or no minimum interval = unknown, listed, never «pass»', () => {

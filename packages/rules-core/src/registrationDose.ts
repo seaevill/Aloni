@@ -64,3 +64,12 @@ export function registrationDose(s: Snapshot, checks: readonly DoseCheck[]): Dos
     },
   }, ...blocks];
 }
+
+/** A draft spray that no dose check covers has an UNKNOWN dose, which is «blocked», never «passed» (RULES REG). Drafts with a check are judged by `registrationDose`. */
+export function missingDoseChecks(s: Snapshot, checks: readonly DoseCheck[]): DoseOutput[] {
+  return s.draftJobs.filter((j) => j.kind === 'spray' && !checks.some((c) => c.jobId === j.id)).map((job) => ({
+    kind: 'block', category: 'dose_check_unknown', severity: 'high',
+    planting_ids: [...job.plantingIds], product_ids: [job.productId], values: { job_id: job.id },
+    vetoes: [{ by: 'REG', vetoed: 'spray', job_id: job.id, reason: 'dose_unknown' }],
+  }));
+}

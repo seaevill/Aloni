@@ -1,4 +1,4 @@
-import { registrationDose, type DoseCheck } from './registrationDose';
+import { missingDoseChecks, registrationDose, type DoseCheck } from './registrationDose';
 import { gapOutputs, type GapFacts } from './gap';
 import { frostNights, thawMornings, type FrostFacts, type FrostHit } from './frost';
 import { harvestGuard, type HarvestGuardFact } from './harvestGuard';
@@ -268,11 +268,11 @@ function stock(s: Snapshot): Output[] {
   return stockHits(s.stock, s.asOf).map((h) => blank({ rule_id: 'STOCK', kind: h.category === 'stock_insufficient' ? 'block' : 'alert', category: h.category, severity: sev[h.category], product_ids: [h.productId], values: h.values }));
 }
 
-/** A rule with unsigned thresholds only shows what it would look at. Never an alert, never a severity, never a notification. */
+/** A rule whose status is anything but «signed» (unsigned, or no status entry at all: a gap must never read as «all clear») only shows what it would look at. Never an alert, never a severity, never a notification. */
 function infoOnly(s: Snapshot): Output[] {
-  const frost = s.ruleStatus.FROST === 'unsigned' ? s.parcelsForInfo.map((id) => blank({ rule_id: 'FROST', kind: 'info', category: 'frost_inputs', parcel_ids: [id], values: { shows_inputs: true, badge: 'not_signed_off', notify: false } })) : [];
-  const spray = s.ruleStatus['SPRAY-WIN'] === 'unsigned' ? Object.keys(s.weather?.hours ?? {}).map((id) => blank({ rule_id: 'SPRAY-WIN', kind: 'info', category: 'spray_window_inputs', parcel_ids: [id], values: { shows_inputs: true, badge: 'not_signed_off', notify: false } })) : [];
-  const stockInfo = s.ruleStatus.STOCK === 'unsigned' ? [...new Set((s.stock?.lots ?? []).map((l) => l.productId))].map((id) => blank({ rule_id: 'STOCK', kind: 'info', category: 'stock_inputs', product_ids: [id], values: { shows_inputs: true, badge: 'not_signed_off', notify: false } })) : [];
+  const frost = s.ruleStatus.FROST !== 'signed' ? s.parcelsForInfo.map((id) => blank({ rule_id: 'FROST', kind: 'info', category: 'frost_inputs', parcel_ids: [id], values: { shows_inputs: true, badge: 'not_signed_off', notify: false } })) : [];
+  const spray = s.ruleStatus['SPRAY-WIN'] !== 'signed' ? Object.keys(s.weather?.hours ?? {}).map((id) => blank({ rule_id: 'SPRAY-WIN', kind: 'info', category: 'spray_window_inputs', parcel_ids: [id], values: { shows_inputs: true, badge: 'not_signed_off', notify: false } })) : [];
+  const stockInfo = s.ruleStatus.STOCK !== 'signed' ? [...new Set((s.stock?.lots ?? []).map((l) => l.productId))].map((id) => blank({ rule_id: 'STOCK', kind: 'info', category: 'stock_inputs', product_ids: [id], values: { shows_inputs: true, badge: 'not_signed_off', notify: false } })) : [];
   const nitrogen = s.ruleStatus.N === 'signed' ? [] : (s.nitrogen ?? []).map((reading) => blank({
     rule_id: 'N',
     kind: 'info',
@@ -292,5 +292,5 @@ export function runRules(s: Snapshot): Output[] {
   if (!parseInstant(s.asOf).known) return [blank({ rule_id: 'ENGINE', kind: 'block', category: 'now_unreadable', severity: 'high', vetoes: [{ by: 'ENGINE', vetoed: 'everything', reason: 'unreadable_now' }] })];
   const gaps = s.gap ? gapOutputs(s.gap, s.asOf, s.ruleStatus.GAP === 'signed') : [];
   const doses = s.doseChecks ? registrationDose(s, s.doseChecks).map((result) => blank({ rule_id: 'REG', ...result })) : [];
-  return [...doses, ...phi(s), ...harvestGuard(s).map(blank), ...rei(s), ...reg(s), ...rot(s), ...sprayWindowClosed(s), ...frost(s), ...salinity(s), ...stock(s), ...sowingWindow(s).map(blank), ...gaps.map((gap) => blank({ rule_id: 'GAP', ...gap })), ...infoOnly(s)];
+  return [...doses, ...missingDoseChecks(s, s.doseChecks ?? []).map((result) => blank({ rule_id: 'REG', ...result })), ...phi(s), ...harvestGuard(s).map(blank), ...rei(s), ...reg(s), ...rot(s), ...sprayWindowClosed(s), ...frost(s), ...salinity(s), ...stock(s), ...sowingWindow(s).map(blank), ...gaps.map((gap) => blank({ rule_id: 'GAP', ...gap })), ...infoOnly(s)];
 }
