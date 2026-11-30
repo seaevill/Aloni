@@ -35,7 +35,7 @@ Source: `docs/team-reviews/2026-11-17/greek-editor.md` (inputs, adopted by Bora'
 | demo data | επίδειξη | Επίδειξη |
 | topography class: plain / slope / coast | **Πεδινό** (proposed) / Πλαγιά / **Παραλιακό** (Bora) | – |
 | available crates | διαθέσιμες κλούβες | Διαθέσιμα |
-| agronomist sheet (tp-13; Bora approved 2026-12-01) | Φύλλο για τον γεωπόνο | – |
+| agronomist sheet (tp-13; Bora approved 2026-11-30) | Φύλλο για τον γεωπόνο | – |
 
 «Προϊόν» means only a spray or fertiliser, never a crop. The crops tab is «Καλλιέργειες».
 

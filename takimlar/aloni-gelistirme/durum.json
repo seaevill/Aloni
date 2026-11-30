@@ -692,7 +692,7 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 2a): ekip boş sayfayı hazırlar, hiçbir değer yazmadan; Bora onu Aralık'taki mühendis görüşmesine götürür (bekleyen_kararlar «Bora yapacak»). Aralık görüşmesi için öne alındı (tp-6'dan sonra). Başlık onaylandı: Bora, 1 Aralık 2026, «olur» (soru: «Φύλλο για τον γεωπόνο» uygun mu?)."
+      "not": "★ (madde 2a): ekip boş sayfayı hazırlar, hiçbir değer yazmadan; Bora onu Aralık'taki mühendis görüşmesine götürür (bekleyen_kararlar «Bora yapacak»). Aralık görüşmesi için öne alındı (tp-6'dan sonra). Başlık onaylandı: Bora, 30 Kasım 2026, «olur» (soru: «Φύλλο για τον γεωπόνο» uygun mu?)."
     },
     {
       "id": "dv-3",
@@ -1921,7 +1921,7 @@
       "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 10a) onaylandı, ama iş Bora'nın 6 sabit mesajı okuyacak Hintçe konuşan birini bulması ve kayıtları vermesi sonrası başlar (makine sesi yok). Arnavutça yok: Bora, 1 Aralık 2026, «arnavutça gerek yok»."
+      "not": "★ (madde 10a) onaylandı, ama iş Bora'nın 6 sabit mesajı okuyacak Hintçe konuşan birini bulması ve kayıtları vermesi sonrası başlar (makine sesi yok). Arnavutça yok: Bora, 30 Kasım 2026, «arnavutça gerek yok»."
     },
     {
       "id": "tp-17",
@@ -2228,10 +2228,10 @@
     "tp-11 (SQL): saatlik rüzgâr/hamle için telefonun okuma yolu yazılsın mı? (Sunucuda veri var.) — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 21 → tp-11 sirada; ekip yazar, Bora birleştirir ve yükler.",
     "tp-12 (SQL): gerçek çiftlikte «Δεν έγινε» için skip_spray_job yazılsın mı? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 15 → tp-12 sirada; ekip yazar, Bora birleştirir ve yükler.",
     "tp-13: «Φύλλο για τον γεωπόνο» (boş kutulu, değersiz) hazırlansın mı; başlık ve süreç? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 2 → tp-13 sirada.",
-    "tp-13 başlığı: «Φύλλο για τον γεωπόνο» uygun mu? (sözlükte yok; kural 5) — Cevap 1 Aralık 2026 (Bora: «olur»): başlık onaylandı, sözlüğe eklendi.",
+    "tp-13 başlığı: «Φύλλο για τον γεωπόνο» uygun mu? (sözlükte yok; kural 5) — Cevap 30 Kasım 2026 (Bora: «olur»): başlık onaylandı, sözlüğe eklendi.",
     "tp-14: işçi hasatında varış yeri isteğe bağlı mı, «Δεν ξέρω» mı, zorunlu mu? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 13a (isteğe bağlı, boş = bilinmiyor) → tp-14 sirada.",
     "tp-15: işçi kartında, Bora'nın kaydettiği depo hesabı görünsün mü? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 14a → tp-15 sirada.",
-    "Bora yapacak (BORA.md madde 10, ★ 30 Kasım 2026): 6 sabit mesajı okuyacak Hintçe konuşan birini bul; kayıtlar gelince tp-16 başlar. Arnavutça yok (Bora, 1 Aralık 2026: «arnavutça gerek yok»).",
+    "Bora yapacak (BORA.md madde 10, ★ 30 Kasım 2026): 6 sabit mesajı okuyacak Hintçe konuşan birini bul; kayıtlar gelince tp-16 başlar. Arnavutça yok (Bora, 30 Kasım 2026: «arnavutça gerek yok»).",
     "Bora yapacak (BORA.md madde 11, ★ 30 Kasım 2026): Hintçe metinleri okuyacak ana dili Hintçe birini bul; sonra tp-17 başlar.",
     "tp-18: telefon saati şüpheliyse ekran metni ve hasat kapısının kapalı kalması. — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 22, metin «η ώρα του κινητού είναι λάθος» ve kapı kapalı → tp-18 sirada (hata-13'ten sonra).",
     "tp-19: tarla adları Hintçe okuyana: numara + renk mi, Devanagari yazılış mı? — Cevap 30 Kasım 2026 (Bora: «Hepsi harika fikirler», ★): madde 12a (numara + renk, direğe de) → tp-19 sirada; direği Bora boyar.",
@@ -2254,5 +2254,5 @@
     "is": "yönetici koşusu 20261130-1419 — yalnız rapor",
     "sonuc": "Main 7db392a tüm kontroller yeşil; 63d9e9c (#785, hata-5 sıraya eklendi, yalnız durum.json) kontrolleri koşu sırasında sürüyordu. simdi boş, açık önizleme yok (açık PR: #779 Bora birleştirecek, #508 araştırma). Bugünkü kod işi sınırı dolu (12/12): hata-5 (P0) dahil yeni iş yok, ekip ajanı çalışmadı. Zincir: hayır (sınır dolu)."
   },
-  "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
+  "yogun_mod": "Bora 27 Kasım 2026: 30 Kasım 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12."
 }
