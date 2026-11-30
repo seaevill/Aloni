@@ -34,3 +34,19 @@ export function fillInRecords(d: RegisterData): FillRecord[] {
   }
   return out;
 }
+
+/** Gaps the owner cannot close by typing: the crop's EPPO code is left empty on purpose until the agronomist or a source proves one (eppo.ts). Everything else the Annex asks for can be entered in the app. */
+export const NEEDS_SOURCE: readonly FillIn[] = ['missing_eppo_code'];
+
+/** The same records as `fillInRecords`, in two lists: what the owner can fix (typed in the app) and what needs the agronomist or a source. A record with both kinds of gap is in both, each with only its own items. Nothing is dropped, and the register's exports and warning file still use the full list. */
+export function fillInSplit(d: RegisterData): { fixable: FillRecord[]; needsSource: FillRecord[] } {
+  const fixable: FillRecord[] = [];
+  const needsSource: FillRecord[] = [];
+  for (const r of fillInRecords(d)) {
+    const mine = r.items.filter((i) => !NEEDS_SOURCE.includes(i.code));
+    const theirs = r.items.filter((i) => NEEDS_SOURCE.includes(i.code));
+    if (mine.length) fixable.push({ ...r, items: mine });
+    if (theirs.length) needsSource.push({ ...r, items: theirs });
+  }
+  return { fixable, needsSource };
+}
