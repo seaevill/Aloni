@@ -2,7 +2,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { formatDate, t } from '../i18n';
 import { storePhoto } from '../media/photo';
-import { addItem, dueDay, loadPlans, removeItem, setPhoto, type FertPlan } from '../fert/plan';
+import { addItem, dueDay, loadPlans, removeItem, restoreItem, setPhoto, type FertPlan } from '../fert/plan';
+import { showUndo } from './Toast';
 import { fertCalc, type FertCalc } from '../fert/calc';
 import { formatQty } from '../i18n/format';
 import { MediaThumb } from './Photos';
@@ -51,7 +52,7 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
             <p class="fert-quote">{i.text}</p>
             {due !== undefined && <small data-testid="fert-date">{formatDate(due)}</small>}
             {calcText(fertCalc(i, areaStr)) !== '' && <small data-testid="fert-calc">{calcText(fertCalc(i, areaStr))}</small>}
-            <button type="button" class="btn quiet" data-testid="fert-remove" onClick={() => void removeItem(db, farm, plantingId, i.id).then(reload)}>{t('ui.fert.remove')}</button>
+            <button type="button" class="btn quiet" data-testid="fert-remove" onClick={() => void removeItem(db, farm, plantingId, i.id).then(reload).then(() => showUndo(t('ui.removed'), async () => { await restoreItem(db, farm, plantingId, i); void reload(); }))}>{t('ui.fert.remove')}</button>
           </div>
         );
       })}

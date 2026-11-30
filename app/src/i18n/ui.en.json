@@ -335,7 +335,6 @@
   "ui.weather.hourly.demo": "Illustrative hours – demo data, not a real forecast",
   "ui.weather.hour": "{h}:00",
   "ui.cust.week": "This week: {n} crates",
-  "ui.cust.week.none": "This week: —",
   "ui.cust.imported": "from Κλούβες",
   "ui.fw.title": "Orders per week (4 weeks)",
   "ui.fw.note": "Crates that are ordered. Not a production forecast and not an order to sow.",
@@ -665,5 +664,7 @@
   "ui.money.crates": "Crates",
   "ui.money.err.crates": "Write a whole number of crates.",
   "ui.money.lastprice": "Last price: {v} per crate ({day})",
-  "ui.money.lastprice.use": "Use it"
+  "ui.money.lastprice.use": "Use it",
+  "ui.removed": "Deleted.",
+  "ui.loading": "Loading…"
 }

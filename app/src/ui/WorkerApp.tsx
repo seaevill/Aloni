@@ -29,6 +29,7 @@ import { doneBlocked, reiLockJob, type Lock } from '../spray/harvest';
 import { useSubmit } from './useSubmit';
 import type { Row } from '../db/schema';
 import { DemoRibbon } from './DemoRibbon';
+import { newestFirst } from '../worker/newest-first';
 import { HarvestForm } from './HarvestForm';
 import { nameOf } from './screens';
 import { queuedKey } from './states';
@@ -94,7 +95,7 @@ export function WorkerApp() {
   };
   const groups = groupJobs(open_, athensToday(new Date()) ?? '');
   const waiting = mine.filter((j) => j.status === 'planned' && queued.includes(j.id));
-  const finished = mine.filter((j) => j.status !== 'planned');
+  const finished = newestFirst(mine.filter((j) => j.status !== 'planned'));
   const plantingsOf = (job: Row) => (links.rows ?? []).filter((l) => l.job_id === job.id).map((l) => plantings.rows?.find((p) => p.id === l.planting_id)).filter((p): p is Row => !!p);
   const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) });
   const lockOf = (job: Row): Lock => reiLockJob([...new Set(plantingsOf(job).map((p) => text(p.parcel_id)))], instantOf(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []); // ANY field of the job locks it

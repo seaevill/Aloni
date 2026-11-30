@@ -39,7 +39,7 @@ nav.tabs .ico { font-size:var(--fs-20); line-height:1; }
 .unsynced { display:flex; align-items:center; }
 .dot { display:inline-block; width:var(--dot); height:var(--dot); margin-right:var(--sp-6); border-radius:50%; background:var(--warn); }
 .empty { text-align:center; padding:var(--sp-24) var(--sp-8); }
-.toast { position:fixed; left:var(--sp-16); right:var(--sp-16); bottom:calc(var(--nav-h) + env(safe-area-inset-bottom)); z-index:10; display:flex; gap:var(--sp-12); align-items:center; justify-content:space-between; padding:var(--sp-8) var(--sp-8) var(--sp-8) var(--sp-16); background:var(--fg); color:var(--white); border-radius:var(--r-md); }
+.toast { position:fixed; left:var(--sp-16); right:var(--sp-16); bottom:calc(var(--nav-h) + env(safe-area-inset-bottom)); z-index:30; display:flex; gap:var(--sp-12); align-items:center; justify-content:space-between; padding:var(--sp-8) var(--sp-8) var(--sp-8) var(--sp-16); background:var(--fg); color:var(--white); border-radius:var(--r-md); }
 .toast .btn { width:auto; min-width:var(--btn-min-w); margin:0; }
 .toast .toast-where { display:block; font-size:var(--fs-14); }
 .msg.warn { color:var(--amber-fg); }
@@ -278,3 +278,6 @@ html[data-sun] .card, html[data-sun] .row { border-color:var(--fg); }
 .job-what { font-weight:700; color:var(--green); }
 .worker-tray button span { white-space:nowrap; hyphens:none; overflow-wrap:normal; font-size:var(--fs-16); }
 .worker-tray button { padding-inline:var(--sp-4); }
+
+/* dt-8 (64): «Εκτός σύνδεσης» floats over the top of the screen with its icon: it never pushes the page down and does not take taps */
+.chip.offline-chip { position:fixed; inset-block-start:calc(env(safe-area-inset-top) + var(--sp-8)); inset-inline:var(--sp-16); margin:0 auto; inline-size:fit-content; max-inline-size:calc(100% - 2 * var(--sp-16)); z-index:9; pointer-events:none; box-shadow:var(--shadow-card); display:flex; align-items:center; gap:var(--sp-6); }

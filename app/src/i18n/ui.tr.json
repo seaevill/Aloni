@@ -335,7 +335,6 @@
   "ui.weather.hourly.demo": "Gösterim saatleri – demo verisi, gerçek tahmin değil",
   "ui.weather.hour": "{h}:00",
   "ui.cust.week": "Bu hafta: {n} kasa",
-  "ui.cust.week.none": "Bu hafta: —",
   "ui.cust.imported": "Κλούβες'ten",
   "ui.fw.title": "Haftalık siparişler (4 hafta)",
   "ui.fw.note": "Sipariş edilen kasalar. Üretim tahmini ya da ekim emri değildir.",
@@ -665,5 +664,7 @@
   "ui.money.crates": "Kasa sayısı",
   "ui.money.err.crates": "Kasa sayısını tam sayı olarak yaz.",
   "ui.money.lastprice": "Önceki fiyat: kasa başı {v} ({day})",
-  "ui.money.lastprice.use": "Kullan"
+  "ui.money.lastprice.use": "Kullan",
+  "ui.removed": "Silindi.",
+  "ui.loading": "Yükleniyor…"
 }

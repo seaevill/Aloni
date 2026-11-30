@@ -39,9 +39,9 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const reload = async () => { const on = await serverRecordsOn(db); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
   useEffect(() => { void reload(); }, [farm]);
   const week = weekCratesByClient(orders, athensToday(new Date()) ?? '');
-  const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? t('ui.cust.week.none') : t('ui.cust.week', { n: fractionText(n) }); };
+  const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? '' : t('ui.cust.week', { n: fractionText(n) }); };
   const ownIds = (list ?? []).map((c) => c.id);
-  const ownWeek = (id: string): string => { const w = customerWeek(orders, week, id, ownIds); return w.kind === 'crates' ? t('ui.cust.week', { n: fractionText(w.n) }) : w.kind === 'none' ? t('ui.cust.week.none') : t('value.unknown'); };   // unmatched = «άγνωστο», never «—»
+  const ownWeek = (id: string): string => { const w = customerWeek(orders, week, id, ownIds); return w.kind === 'crates' ? t('ui.cust.week', { n: fractionText(w.n) }) : w.kind === 'none' ? '' : t('value.unknown'); };   // unmatched = «άγνωστο», never «—»
   const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
@@ -52,9 +52,9 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
       <BackBar onBack={onBack} testId="customers-back" />
       <h1 tabIndex={-1}>{t('ui.cust.title')}</h1>
       {list !== undefined && list.length === 0 && imported.length === 0 && <p class="muted" data-testid="customers-none">{t('ui.cust.none')}</p>}
-      {(list ?? []).map((c) => <ListRow key={c.id} testid="customer" heading={c.name} meta={[c.phone === '' ? t('ui.cust.phone.none') : c.phone, ownWeek(c.id)].join(' · ')} onClick={() => setOpen(c.id)} />)}
+      {(list ?? []).map((c) => <ListRow key={c.id} testid="customer" heading={c.name} meta={[c.phone === '' ? t('ui.cust.phone.none') : c.phone, ownWeek(c.id)].filter((x) => x !== '').join(' · ')} onClick={() => setOpen(c.id)} />)}
       {unmatched > 0 && onOrders && <button class="btn secondary" data-testid="customers-match" onClick={onOrders}>{t('orders.map.toggle', { n: unmatched })}</button>}
-      {imported.map((c) => <ListRow key={c.id} testid="customer-imported" heading={c.name} meta={[t('ui.cust.imported'), weekLine(c.id)].join(' · ')} />)}
+      {imported.map((c) => <ListRow key={c.id} testid="customer-imported" heading={c.name} meta={[t('ui.cust.imported'), weekLine(c.id)].filter((x) => x !== '').join(' · ')} />)}
       <button class="btn" data-testid="customer-add" onClick={() => setAdding(true)}>{t('ui.cust.add')}</button>
       {!server && <p class="muted">{t('ui.cust.local')}</p>}
     </section>
