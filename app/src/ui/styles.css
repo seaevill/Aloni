@@ -236,6 +236,8 @@ h3 .count { display:inline-block; min-width:var(--sp-24); padding:0 var(--sp-6);
 .worker-data > summary { min-height:var(--tap-big); line-height:var(--tap-big); font-weight:700; cursor:pointer; }   /* «Τα δεδομένα σας»: a 72 px row (keeps its ▸ marker), not a 22 px line of text */
 
 .pick { display:inline-flex; align-items:center; gap:var(--sp-8); text-align:start; }
+/* hata-27: a chip's text (crop, date, «🔒 … άγνωστο») breaks between words, never inside one («Μαϊντα-νός» read as clipped). overflow-wrap (from .seg button) still breaks a word that cannot fit a line at all. */
+.pick > span { hyphens:manual; -webkit-hyphens:manual; }
 
 /* «ready offline»: floats over the top of the screen (no layout shift under a tap that is already on its way), does not take taps, goes away by itself */
 .offline-note { position:fixed; inset-block-start:calc(env(safe-area-inset-top) + var(--sp-8)); inset-inline:var(--sp-16); margin:0 auto; inline-size:fit-content; max-inline-size:calc(100% - 2 * var(--sp-16)); z-index:10; pointer-events:none; box-shadow:var(--shadow-card); }
