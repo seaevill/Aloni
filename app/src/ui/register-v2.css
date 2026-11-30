@@ -56,3 +56,7 @@
 .register-fill-item { display: grid; gap: var(--rs-8); }
 .register-fill-item .btn { margin: 0; min-height: var(--tile); }
 .register-fill-edit { display: grid; gap: var(--rs-8); }
+.register-cause { display: grid; gap: var(--rs-8); }
+.register-cause-head { margin: 0; text-align: start; justify-content: space-between; }
+.register-cause-head::after { content: '›'; margin-inline-start: var(--rs-8); }
+.register-cause-head[aria-expanded="true"]::after { content: '⌄'; }
