@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-11-30 17:18 Atina — yönetici koşusu 20261130-1518
+1. **Uygulamada ne değişti:** Hiçbir şey. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı; hiçbir ekip ajanı çalışmadı.
+2. **Senin için faydası:** Yok; bu koşu yalnızca durumu kontrol etti ve kayıt tuttu.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (son birleşme #792, kararlarının kaydı: derleme, SQL, stil, ekran testleri 3/3, Cloudflare derlemesi başarılı). Yarım kalan iş yok, bekleyen önizleme yok. Başarısız bir şey yok.
+4. **Önerim:** Yarın (1 Aralık) sıradaki ilk iş **hata-5** (güvenlik): işçi «Έγινε»ye bastığında bitiş saati ekranın açıldığı saatte kalıyor. Ardından hata-6, hata-7, hata-8 (bekleme bitişinin bir gün erken yazılması). Kararlarınla sırada onaylı 114 iş var; günde 12 ile bunlar haftalar sürer.
+5. **Senden gereken karar:** hata-5 bugün sınır yüzünden bekliyor; bugün alınsın istersen bugünkü sınırı artırdığını yazman yeter. Yoğun mod 1 Aralık'ta bitiyor (sonra günde 4 iş, 3 saatte bir): uzatmak ister misin? #779 (haftalık denetim kuralları) hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#786](https://github.com/seaevill/Aloni/pull/786) (önceki kayıt, birleşti), [#792](https://github.com/seaevill/Aloni/pull/792) (kararların kaydı, birleşti). Bugünkü kod işi: 12 (değişmedi). Birleşti ≠ canlıda.
+
 ## 2026-11-30 16:20 Atina — yönetici koşusu 20261130-1419
 1. **Uygulamada ne değişti:** Hiçbir şey. Bugünkü 12 kod işi sınırı dolu olduğu için yeni iş başlatılmadı; hiçbir ekip ajanı çalışmadı.
 2. **Senin için faydası:** Yok; bu koşu yalnızca durumu kontrol etti ve kayıt tuttu.
