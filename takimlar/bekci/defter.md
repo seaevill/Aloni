@@ -113,3 +113,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#858): «Algılama only» işlerinde kapsamı madde metnine göre tek tek say (ekrana metin yok, kapı değişmedi, hiçbir tüketici bağlanmadı); yeni yerel depolama anahtarı için oturum silme (`localStorage.clear`) ve çakışma yollarını grep ile ara, tam eslint'i kökten koş (takım yalnız değişen dosyaları lint ediyor).
 
 - 2026-12-01 (#861): vitest`i her zaman app/ klasöründen koş (kökten koşunca Playwright spec`leri ve docs probe dosyaları 240 sahte hata verir); «koşulsuz satırı koşullu yap» işlerinde Demo/sunucusuz kolunun eski testlerde aynı metni verdiğini (worker-view.spec) ve hi.json anahtar kapsamını ayrıca doğrula.
+
+- 2026-12-01 (#863): Metin kaldıran PR'da kırmızıyı `git checkout origin/main -- src/i18n` ile eski metne dönüp yeni testin yalnız beklenen anahtarlarda (el/tr/en) kırıldığını gör, sonra geri al; kaldırılan sorunun docs/compliance ve toplantı belgesinde durduğunu grep ile doğrula.
