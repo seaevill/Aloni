@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { backupStale, storageWarnings } from '../../src/backup/warnings';
+import { backupRowShown, backupStale, storageWarnings } from '../../src/backup/warnings';
 
 const DAY = 86_400_000;
 const now = Date.parse('2026-11-20T12:00:00Z');
@@ -23,5 +23,21 @@ describe('storageWarnings', () => {
   it('refused persistent storage is warned about, an unknown answer is not', () => {
     expect(storageWarnings({ ios: false, standalone: false, persisted: false })).toEqual(['warn.persist']);
     expect(storageWarnings({ ios: false, standalone: false, persisted: undefined })).toEqual([]);
+  });
+});
+
+// tp-2: the backup-age row on Σήμερα. Real farm with records and a missing/old backup = row; Demo = never.
+describe('backupRowShown: one row for the real farm only', () => {
+  const old = new Date(now - 8 * DAY).toISOString();
+  const fresh = new Date(now - DAY).toISOString();
+  const base = { demo: false, hasRecords: true, pending: 0, last: undefined as string | undefined, now };
+  it('records and no backup ever = row', () => expect(backupRowShown(base)).toBe(true));
+  it('records and a backup 8 days old = row', () => expect(backupRowShown({ ...base, last: old })).toBe(true));
+  it('a backup made since = no row', () => expect(backupRowShown({ ...base, last: fresh })).toBe(false));
+  it('an empty real farm = no row', () => expect(backupRowShown({ ...base, hasRecords: false })).toBe(false));
+  it('unsent changes alone count as something to lose', () => expect(backupRowShown({ ...base, hasRecords: false, pending: 2 })).toBe(true));
+  it('escape attempt: the Demo farm never shows it, however old or empty the backup is', () => {
+    expect(backupRowShown({ ...base, demo: true })).toBe(false);
+    expect(backupRowShown({ ...base, demo: true, last: old, pending: 5 })).toBe(false);
   });
 });

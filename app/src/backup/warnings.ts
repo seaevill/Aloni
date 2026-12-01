@@ -21,3 +21,8 @@ export function storageWarnings(env: { standalone: boolean; ios: boolean; persis
 export function isIos(ua: string, touchPoints: number): boolean {
   return /iPad|iPhone|iPod/.test(ua) || (/Mac/.test(ua) && touchPoints > 1);
 }
+
+/** The backup-age row on Σήμερα: real farm only (never the Demo), and only when there is something to lose. */
+export function backupRowShown(a: { demo: boolean; hasRecords: boolean; pending: number; last: string | undefined; now: number }): boolean {
+  return !a.demo && backupStale(a.last, a.now, a.hasRecords || a.pending > 0);
+}

@@ -69,6 +69,7 @@ html[data-sun] .btn.secondary { background-color:var(--white); border:var(--bw-2
 .badge.unsigned, .badge.changed, .badge.warn { background:var(--amber-bg); color:var(--amber-fg); }
 .badge.blocked { background:var(--danger); color:var(--white); display:flex; border-radius:var(--r-sm); padding:var(--sp-8) var(--sp-10); margin:var(--sp-6) 0; }
 .card.blocked { border:var(--bw-2) solid var(--danger); }
+.chip.backup-row { display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-4); }
 .chip.calm, .chip.ok { background:var(--calm-bg); color:var(--calm-fg); }
 .btn.big, .seg.big button { min-height:var(--tap-big); font-size:var(--fs-18); }
 .badge.calm { background:var(--calm-bg); color:var(--calm-fg); }

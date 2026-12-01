@@ -13,6 +13,9 @@ export const openParcelForm = signal(false);
 /** The line on Σήμερα about records to complete opens «Αρχείο ψεκασμών» (inside Άλλα) directly. */
 export const openRegister = signal(false);
 
+/** The backup-age row on Σήμερα opens the backup page (Άλλα → settings) directly. */
+export const openBackup = signal(false);
+
 // The address says where you are: #/<own|demo>/<tab>. A reload (or a cold start) comes back to the same farm and tab; the same is kept in the device-only setting `ui_state` when the address is empty.
 export type FarmKey = 'own' | 'demo';
 export const TABS_IN_ORDER: readonly Tab[] = ['today', 'crops', 'parcels', 'stock', 'more'];
