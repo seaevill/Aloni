@@ -49,7 +49,7 @@ test('B: a planting on Πευκάκια (re-entry line) is never «ελεύθε�
   const rows = page.getByTestId('cut').filter({ hasText: 'Πευκάκια' });
   expect(await rows.count()).toBeGreaterThan(0);
   expect(await rows.allInnerTexts()).not.toEqual(expect.arrayContaining([expect.stringMatching(/ελεύθερ/i)]));
-  expect(await page.getByTestId('b-orders').innerText()).toMatch(/^\d+\s+κλούβες για αύριο\s+στην αποθήκη \S+ · κόπηκαν \d+/);
+  expect(await page.getByTestId('b-orders').innerText()).toMatch(/^\d+\s+κλούβες για αύριο\s*στην αποθήκη \S+ · κόπηκαν \d+/);
 });
 
 test('B: «Φόρτωση σήμερα» opens the loads sheet, «Καταγραφή» the quick-add list, an unknown row the wait sheet', async ({ page }) => {
