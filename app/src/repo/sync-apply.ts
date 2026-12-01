@@ -129,8 +129,8 @@ export async function reconcileAfterReset(db: AppDB, farmId: string): Promise<nu
 }
 
 /**
- * A worker card was erased (ev-51): the surname and phone must not stay in older queued payloads of that worker's card. Acked ops are already stubs; ops still waiting, refused or seen keep their place
- * (they must still be sent or shown) but the two personal values in them become null, exactly what the erase itself writes.
+ * A worker card was erased (ev-51): the surname and phone must not stay in older queued payloads of that worker's card. New acked ops are already stubs; an op acked BEFORE ev-51 may still carry the payload. Only this worker's two personal values are blanked, in ops of any status (waiting and refused ones keep their place:
+ * they must still be sent or shown). This is targeted, never a bulk clean-up of old payloads.
  */
 export async function scrubWorkerCardOps(db: AppDB, farmId: string, workerId: string): Promise<void> {
   await db.outbox.where('farm_id').equals(farmId).and((o) => o.table === 'worker_cards' && o.row != null && (o.row as { worker_id?: unknown }).worker_id === workerId)

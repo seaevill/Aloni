@@ -1,5 +1,4 @@
 import 'fake-indexeddb/auto';
-import Dexie from 'dexie';
 import { describe, expect, it } from 'vitest';
 import { AppDB, type OutboxRow, type Row } from '../../src/db/schema';
 import { putMany, putRpc } from '../../src/repo';
@@ -206,16 +205,12 @@ describe('the outbox after an ack (ev-51)', () => {
     expect((await db.outbox.filter((o) => o.row_id === 's').first())!.row == null).toBe(true);
   });
 
-  it('entries acked by an older version of the app (payload still there) are compacted when the database is upgraded', async () => {
+  it('payloads of ops acked BEFORE this change are left untouched by it (no bulk clean-up of existing data: that needs the owner\'s word)', async () => {
     const name = `old-${crypto.randomUUID()}`;
-    const old = new Dexie(name); old.version(12).stores({ outbox: 'op_id, farm_id, status' }); await old.open();   // the shape before ev-51 (schema version 12)
-    const mk = (op_id: string, status: string, phone: string) => ({ op_id, farm_id: F, table: 'customers', row_id: `k${op_id}`, op: 'insert', row: { phone }, device_id: 'd', actor_id: 'a', at: '2026-11-20T10:00:00Z', status });
-    await old.table('outbox').bulkAdd([mk('o1', 'acked', '6911112222'), mk('o2', 'pending', '6933334444'), mk('o3', 'rejected', '6955556666')]);
-    old.close();
+    const first = new AppDB(name); await first.open();
+    await first.outbox.add({ op_id: 'o1', farm_id: F, table: 'customers', row_id: 'k1', op: 'insert', row: { phone: '6911112222' }, device_id: 'd', actor_id: 'a', at: '2026-11-20T10:00:00Z', status: 'acked' });
+    first.close();
     const db = new AppDB(name); await db.open();
-    expect((await db.outbox.get('o1'))!.row == null).toBe(true);
-    expect((await db.outbox.get('o1'))!.status).toBe('acked');
-    expect((await db.outbox.get('o2'))!.row).toMatchObject({ phone: '6933334444' });
-    expect((await db.outbox.get('o3'))!.row).toMatchObject({ phone: '6955556666' });
+    expect((await db.outbox.get('o1'))!.row).toMatchObject({ phone: '6911112222' });
   });
 });

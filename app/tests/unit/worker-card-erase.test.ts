@@ -99,6 +99,22 @@ describe('erasing a card leaves the erased values nowhere on the phone (ev-51)',
     expect(pending.length).toBeGreaterThan(0);                                                // the pending ops are still there to be sent (only the personal values are blanked)
   });
 
+  it('a card op acked before ev-51 (payload still there) loses exactly this worker\'s surname and phone, nothing else (targeted, part of the card erase)', async () => {
+    const db = await newDb();
+    const old = { id: 'c1', farm_id: TEST_FARM_ID, worker_id: W, surname: SURNAME, phone: PHONE };
+    const keep = { id: 'c2', farm_id: TEST_FARM_ID, worker_id: OTHER, surname: 'Άλλος', phone: '6922222222' };
+    const at = '2026-11-22T10:00:00Z';
+    await db.outbox.bulkAdd([
+      { op_id: 'a1', farm_id: TEST_FARM_ID, table: 'worker_cards', row_id: 'c1', op: 'insert', row: old, device_id: 'd', actor_id: 'a', at, status: 'acked' },
+      { op_id: 'a2', farm_id: TEST_FARM_ID, table: 'worker_cards', row_id: 'c2', op: 'insert', row: keep, device_id: 'd', actor_id: 'a', at, status: 'acked' },
+    ]);
+    await eraseWorkerCard(db, TEST_FARM_ID, W, now);
+    const a1 = (await db.outbox.get('a1'))!; const a2 = (await db.outbox.get('a2'))!;
+    expect(JSON.stringify(a1)).not.toMatch(new RegExp(`${SURNAME}|${PHONE}`));
+    expect(a1.row).toMatchObject({ id: 'c1', worker_id: W });   // the rest of the payload is untouched
+    expect(a2.row).toEqual(keep);                               // another worker's old payload is untouched
+  });
+
   it('only the erased worker: another worker\'s card payloads stay as they are', async () => {
     const db = await newDb();
     const base = { farm_id: TEST_FARM_ID, created_at: '2026-11-22T10:00:00.000Z', updated_at: '2026-11-22T10:00:00.000Z', deleted_at: null };

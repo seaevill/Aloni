@@ -75,8 +75,6 @@ export class AppDB extends Dexie {
     this.version(9).stores({ worker_cards: 'id, farm_id, worker_id', customers: 'id, farm_id', customer_orders: 'id, farm_id, customer_id, for_day' });   // the owner-only records of SQL 0037 (used once the server has them)
     this.version(12).stores({ field_cuts: 'id, farm_id, parcel_id', field_work: 'id, farm_id, parcel_id' });   // cut and fertilise/irrigate records of SQL 0042 (owner only; used once the owner confirmed 0042)
     this.version(11).stores({ day_notes: 'id, farm_id, for_day' });   // notes for the next days (SQL 0039): owner AND worker write and read them
-    // ev-51: an acked op is kept only as a stub (no payload). Entries acked by an older version still carry the whole row (customer phones, worker surnames): drop those payloads once.
-    this.version(13).stores({}).upgrade((tx) => tx.table('outbox').where('status').equals('acked').modify({ row: null }));
     this.version(10).stores({ crop_targets: 'id, farm_id, crop_id' });   // the season target of SQL 0041 (owner only; used once the owner confirmed 0041)
   }
 }
