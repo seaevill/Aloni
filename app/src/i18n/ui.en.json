@@ -84,6 +84,8 @@
   "ui.weather.kmh": "km/h",
   "ui.weather.mm": "mm",
   "ui.weather.gust": "Gusts",
+  "ui.today.wx.temp": "Today",
+  "ui.today.wx.rain": "Rain",
   "ui.weather.legend": "Day · high · low · rain · wind",
   "ui.weather.source": "Source",
   "ui.weather.source.demo": "demo data (no source)",
