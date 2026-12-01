@@ -82,6 +82,7 @@ export function CropDetail({ crop, onBack }: { crop: Row; onBack: () => void }) 
                   const temperature = day?.tmin !== undefined && day.tmax !== undefined
                     ? t('wx.temp', { min: tempNumber(day.tmin), max: tempNumber(day.tmax) }) : DASH;
                   const rain = day?.rain !== undefined ? t('wx.rain', { mm: formatQty(day.rain) }) : undefined;
+                  if (temperature === DASH && rain === undefined) return null;   // dt-8 (31): a day without a forecast is not a row of dashes
                   const dateLabel = formatDate(date.value);
                   return <li key={date.value} data-testid="crop-weather-day"><time dateTime={date.value}>{dateLabel}</time><span>{temperature}</span>{rain && <span>{rain}</span>}</li>;
                 })}

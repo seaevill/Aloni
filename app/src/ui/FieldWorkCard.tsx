@@ -8,6 +8,7 @@ import { addWork, loadWork, removeWork, snapshotOf, type Snapshot, type Work } f
 import type { Day } from '../weather/strip';
 import { weatherLine } from '../weather/line';
 import './fieldwork.css';
+import { Icon } from './icons/Icon';
 
 // Χωράφι › «Λίπανση / Άρδευση»: RECORDS of what was done, typed by the owner (the app suggests nothing). The weather of that day is copied from the stored weather when it is known.
 // Kept on this phone per farm (the server tables exist but do not sync yet); the screen says so.
@@ -47,8 +48,8 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
         </div>
       ))}
       {kind === undefined && <div class="fieldwork-buttons">
-        <button type="button" class="btn secondary" data-testid="work-add-fertilise" onClick={() => open('fertilise')}>{t('ui.work.add.fertilise')}</button>
-        <button type="button" class="btn secondary" data-testid="work-add-irrigate" onClick={() => open('irrigate')}>{t('ui.work.add.irrigate')}</button>
+        <button type="button" class="btn secondary" data-testid="work-add-fertilise" onClick={() => open('fertilise')}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-md)" /></span>{t('ui.work.add.fertilise')}</button>
+        <button type="button" class="btn secondary" data-testid="work-add-irrigate" onClick={() => open('irrigate')}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-md)" /></span>{t('ui.work.add.irrigate')}</button>
       </div>}
       {kind !== undefined && <div class="fieldwork-form" data-testid="work-form">
         <label class="field"><span class="ds-muted">{t('ui.work.day')}</span><input class="input" type="date" max={today} value={day} data-testid="work-day" onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>

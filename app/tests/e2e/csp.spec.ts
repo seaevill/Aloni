@@ -24,8 +24,10 @@ test('the app runs under the production CSP: no violations, demo import and serv
   expect(problems).toEqual([]);
 });
 
-test('the version with its build id is visible in More', async ({ page }) => {
+test('the app name and the build date are visible in More (dt-8: no «0.0.0 · local»)', async ({ page }) => {
   await page.goto('/');
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await expect(page.locator('main')).toContainText(/Αλώνι · έκδοση \d+\.\d+\.\d+ · \w{5,7}/);
+  await expect(page.locator('main')).toContainText(/Αλώνι · έκδοση \d{1,2}\s[^\s]+\s20\d\d/);
+  await expect(page.locator('main')).not.toContainText('0.0.0');
+  await expect(page.locator('main')).not.toContainText('local');
 });

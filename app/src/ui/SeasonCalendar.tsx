@@ -2,7 +2,7 @@ import { useState } from 'preact/hooks';
 import { activeFarm } from '../db';
 import { t } from '../i18n';
 import { formatQty } from '../i18n/format';
-import { seasonMonths } from '../summary/season-calendar';
+import { isEmptySeason, seasonMonths } from '../summary/season-calendar';
 import { PageHead } from './ds';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
@@ -31,7 +31,8 @@ export function SeasonCalendar({ onBack }: { onBack: () => void }) {
       </select>
     </label>}
     {failed ? <p role="alert">{t('state.error')}</p> : !loaded ? <p role="status">{t('ui.seasonCalendar.loading')}</p> : <>
-      {model && <div class="season-calendar-grid">
+      {model && isEmptySeason(model) && <p class="muted" data-testid="season-empty">{t('ui.seasonCalendar.none')}</p>}
+      {model && !isEmptySeason(model) && <div class="season-calendar-grid">
         {model.months.map((month, index) => <section class="card season-calendar-month" key={index} data-testid="season-month">
           <h2>{monthNames[index]}</h2>
           <p>{t('ui.seasonCalendar.sown', { n: month.sown ? formatQty(month.sown) : t('ui.seasonCalendar.none') })}</p>

@@ -104,6 +104,11 @@ export function formatDateLong(iso: string): string {
     .format(new Date(`${iso}T12:00:00Z`));
 }
 
+/** «2026-11-30» -> «30 Νοεμβρίου 2026» (the build date in More) */
+export function formatDayYear(iso: string): string {
+  return new Intl.DateTimeFormat(LOCALES[lang.value], { day: 'numeric', month: 'long', year: 'numeric', timeZone: TZ }).format(new Date(`${iso}T12:00:00Z`)).replace(/ /g, '\u00A0');
+}
+
 /** «2026-11» -> «Νοέμβριος 2026» (the ledger's month rows) */
 export function formatMonth(yearMonth: string): string {
   return new Intl.DateTimeFormat(LOCALES[lang.value], { month: 'long', year: 'numeric', timeZone: TZ }).format(new Date(`${yearMonth}-15T12:00:00Z`));

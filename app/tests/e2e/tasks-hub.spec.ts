@@ -8,7 +8,14 @@ test('Σήμερα has the «Εργασίες» heading and a summary line that 
   await setup(page, true);
   await expect(page.getByRole('heading', { name: 'Εργασίες' })).toBeVisible();
   const line = page.getByTestId('tasks-counts');
-  await expect(line).toHaveText('0 καθυστερημένες · 0 σήμερα · 0 επόμενες · 0 έγιναν σήμερα');
+  // dt-8 (32): nothing to count → no line of zeros; the one empty-state sentence stands in its place (and still opens the «Εργασίες» sheet)
+  await expect(line).toHaveCount(0);
+  await expect(page.getByTestId('jobs-none')).toHaveText('Σήμερα δεν υπάρχουν δουλειές.');
+  await expect(page.getByTestId('jobs-none')).not.toContainText('0');
+  await page.getByTestId('jobs-none').click();
+  await expect(page.getByTestId('recurring')).toBeVisible();
+  await page.getByTestId('sheet-close').click();
+  await expect(page.getByTestId('sheet-jobs')).toHaveCount(0);
   await page.getByTestId('job-open').click();
   await page.getByRole('button', { name: 'Σπανάκι · Κάτω Κάμπος' }).click();
   await page.getByRole('button', { name: 'Kocide 2000' }).click();
@@ -16,5 +23,6 @@ test('Σήμερα has the «Εργασίες» heading and a summary line that 
   await page.getByRole('button', { name: 'Γιώργος' }).click();
   await page.getByTestId('job-save').click();
   await expect(page.getByTestId('job-saved')).toBeVisible();
-  await expect(line).toHaveText('0 καθυστερημένες · 1 σήμερα · 0 επόμενες · 0 έγιναν σήμερα');
+  await expect(line).toHaveText('1 σήμερα');                                                  // dt-8 (32): only the part that is not 0 is written
+  await expect(page.getByTestId('jobs-none')).toHaveCount(0);
 });

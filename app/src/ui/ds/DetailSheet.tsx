@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { useEffect, useRef } from 'preact/hooks';
+import { useLayoutEffect, useRef } from 'preact/hooks';
 import { t } from '../../i18n';
 import { useBack } from '../backstack';
 import { Icon } from '../icons/Icon';
@@ -12,7 +12,7 @@ export function DetailSheet({ heading, icon, onClose, children, testid, history 
   const head = useRef<HTMLHeadingElement>(null);
   const drag = useRef<number | undefined>(undefined);
   useBack(history, onClose);      // a transient menu that opens another screen passes history={false}: its own history entry would be taken back under the screen it opens
-  useEffect(() => {
+  useLayoutEffect(() => {   // the Escape listener is there in the same commit that shows the sheet (a passive effect could run after a fast Escape)
     head.current?.focus();
     document.body.classList.add('ds-sheet-open');
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };

@@ -4,6 +4,7 @@ import { formatDate, t } from '../i18n';
 import { formatDerived, formatQty } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import { putLocal } from '../repo';
+import { showUndo } from './Toast';
 import { cropStats, harvestPace, isFew, recentPace, type PlanInput } from '../summary/crop-stats';
 import type { Row } from '../db/schema';
 
@@ -26,7 +27,7 @@ export function CropPace({ crop, plantings, harvests }: { crop: Row; plantings: 
   const save = async (next: Plans) => { setPlans(next); await putLocal(db, key(farm), next); };
   const open = () => { setCrates(plan?.crates ?? ''); setEnd(plan?.end ?? ''); setEditing(true); };
   const submit = async () => { const p = harvestPace({ crates, end }, today); if (!p.known) return; await save({ ...plans, [id]: { crates: crates.trim(), end } }); setEditing(false); };
-  const clear = async () => { const { [id]: _gone, ...rest } = plans; await save(rest); setEditing(false); };
+  const clear = async () => { const { [id]: _gone, ...rest } = plans; const before = plans; await save(rest); setEditing(false); showUndo(t('ui.removed'), async () => { await save(before); }); };
   const check = harvestPace({ crates, end }, today);
   const editLabel = t(pace.known ? 'ui.pace.change' : 'ui.pace.set');
   const yieldNote = stats.yield ? t(isFew(stats.yield.n) ? 'ui.own.few' : 'ui.own.from', { k: formatQty(stats.yield.n) }) : '';
