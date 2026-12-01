@@ -31,6 +31,7 @@ test('Άλλα → Πελάτες: add a customer, type an order for tomorrow, s
   await page.getByTestId('customer-back').click();
   await expect(page.getByTestId('customer').filter({ hasText: 'Μαρία Παπά' })).toContainText('Αυτή την εβδομάδα: 12 κλούβες');       // per customer, this week
   await page.locator('nav.tabs [data-tab="today"]').click();
+  await page.getByTestId('loads-line').click();                                                  // dv-10: the board is one tap behind the line in the Κοπή block
   await expect(page.getByTestId('tomorrow-row').filter({ hasText: 'Μαϊντανός' })).toBeVisible();
 });
 
