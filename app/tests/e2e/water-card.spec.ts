@@ -13,7 +13,8 @@ test('Demo: the weekly water card shows rain, need and difference; the note says
   await page.getByTestId('parcel-open').first().click();
   const card = page.getByTestId('water-card');
   await expect(card).toBeVisible();
-  await expect(card.getByTestId('water-rain')).toContainText('mm');
+  await expect(card.getByTestId('water-rain')).toContainText('mm');                                  // the week's rain is on the closed card (dv-20)
+  await card.locator('summary').click();                                                            // the rest opens with one tap
   await expect(card.getByTestId('water-need').first()).toContainText('mm');
   await expect(card.getByTestId('water-gap').first()).toContainText('mm');
   await expect(card.getByTestId('water-vneed').first()).toHaveText('Όγκος ανάγκης: 21,0 m³');            // 14 mm × 1,5 στρ. (the first crop of the parcel), exactly

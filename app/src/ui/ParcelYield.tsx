@@ -23,8 +23,11 @@ export function ParcelYield({ parcel, plantings, harvests, work, cropName, cropB
   const lines = y.sources.map((s) => ({ id: s.id, text: [cropName(s.plantingId), formatDateTime(s.at), t('ui.yield.crates', { n: formatQty(s.crates) }), s.archived ? t('ui.yield.archived.tag') : ''].filter((x) => x !== '').join(' · ') }));
   const byCropLines = y.known ? y.byCrop.map((c) => ({ id: c.cropId, text: t('ui.yield.crop.line', { crop: cropById(c.cropId), n: one(c.perStrema), crates: formatQty(String(c.crates)) }) })) : [];
   return (
-    <section class="card" data-testid="parcel-yield">
-      <h2>{t('ui.yield.title')}</h2>
+    <details class="card yield" data-testid="parcel-yield">
+      <summary>
+        <h2>{t('ui.yield.title')}</h2>
+        <small class="headline" data-testid="yield-headline">{y.known ? t('ui.yield.value', { n: one(y.perStrema) }) : t('ui.yield.unknown', { why: t(YIELD_WHY[y.reason] as I18nKey, { n: String(y.unreadable) }) })}</small>
+      </summary>
       {y.known
         ? <p data-testid="yield-value"><strong>{t('ui.yield.value', { n: one(y.perStrema) })}</strong><small>{t('ui.yield.of', { crates: formatQty(String(y.crates)), area: formatArea(y.area) })}</small><small>{t('ui.yield.scope')}</small></p>
         : <p class="muted" data-testid="yield-unknown">{t('ui.yield.unknown', { why: t(YIELD_WHY[y.reason] as I18nKey, { n: String(y.unreadable) }) })}</p>}
@@ -47,6 +50,6 @@ export function ParcelYield({ parcel, plantings, harvests, work, cropName, cropB
           : <span class="muted">{t('ui.water.rec.unknown', { why: waterWhy })}</span>}
       </p>
       {w.records > 0 && !onServer && <p class="muted" data-testid="water-local">{t('ui.work.local')}</p>}
-    </section>
+    </details>
   );
 }
