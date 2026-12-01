@@ -11,7 +11,7 @@ import { Icon } from '../icons/Icon';
 export function DetailSheet({ heading, icon, onClose, children, testid, history = true }: { heading: string; icon?: ComponentChildren; onClose: () => void; children: ComponentChildren; testid?: string; history?: boolean }) {
   const head = useRef<HTMLHeadingElement>(null);
   const drag = useRef<number | undefined>(undefined);
-  useBack(history, onClose);      // a transient menu that opens another screen passes history={false}: its own history entry would be taken back under the screen it opens
+  useBack(history, onClose, false, true);      // a transient menu that opens another screen passes history={false}: its own history entry would be taken back under the screen it opens
   useLayoutEffect(() => {   // the Escape listener is there in the same commit that shows the sheet (a passive effect could run after a fast Escape)
     head.current?.focus();
     document.body.classList.add('ds-sheet-open');

@@ -44,7 +44,15 @@ export const hashOf = (farm: FarmKey, t: Tab, s?: SheetRef): string => (s ? `#/$
 // A sheet's own history entry going away (backstack.ts `leave`) lands on the entry below it, which was given the sheet's address when the sheet opened: backstack calls this again right then.
 export const writeSheet = (): void => {
   const at = parseHash(location.hash);
-  if (at) history.replaceState(history.state, '', hashOf(at.farm, at.tab, sheet.value));
+  const next = at && hashOf(at.farm, at.tab, sheet.value);
+  if (next && next !== location.hash) history.replaceState(history.state, '', next);      // only when the sheet part is wrong: a screen that is not a sheet never touches the history here
+};
+/** A sheet takes its history entry (backstack.ts). While it opens the address names it on the entry the farmer is on (writeSheet); the entry UNDER the sheet gets the address without it before the new top entry takes the address with it:
+ *  closing the sheet goes back to a clean entry, so a reload that lands right after the close (before any event could fix the address) cannot bring the sheet back. A screen that is not a sheet pushes as before. */
+export const pushEntry = (isSheet: boolean): void => {
+  const at = isSheet ? parseHash(location.hash) : undefined;
+  if (at?.sheet) history.replaceState(history.state, '', hashOf(at.farm, at.tab));
+  history.pushState({ aloni: 1 }, '', at?.sheet ? hashOf(at.farm, at.tab, at.sheet) : location.href);
 };
 /** Opens a detail sheet (the address changes with it). */
 export const openSheet = (kind: string, id: string): void => { sheet.value = { kind, id }; writeSheet(); };
