@@ -103,3 +103,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-11-30 (#834): Tarih biçimi düzelten PR'da yalnız adı geçen dosyalara değil `grep "slice(0, *10)" app/src` ile tüm kalan kullanımlara bak (kalanlar UTC takvim aritmetiği ya da yedek dosya adı, bekleme bitişi değil); sınır testlerinin (21:59:59Z/22:00:00Z) dört telefon saat dilimi altında geçtiğini testi koşarak gör.
 
 - 2026-11-30 (#839): "Update branch" birleşmesinden sonra yeniden onayda `diff <(git diff eskiTaban...eskiHead) <(git diff origin/main...HEAD)` ile PR farkının birebir aynı olduğunu göster; yalnız SHA`yı değil farkı karşılaştır.
+
+- 2026-12-01 (#843): Yerel e2e için WebKit yoksa `PW_BROWSER=chromium PW_CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` ile koş (git worktree için kök ve app node_modules symlink); ekran-yükseklik bütçesi PR`larında fixture farkını baseline/budget ayrı ayrı karşılaştır (yalnız budget yükselmeli, DECISIONS «screen-heights: <anahtar>» satırı her anahtar için olmalı).
+
+- 2026-12-01 (#843 yeniden): Main birleşmesinden sonra çakışması çözülen dosyada sahibin ekranının hâlâ aynı sınıfı/testid`yi ve aynı metni verdiğini komşu spec`i (rei-today.spec) koşarak doğrula; yalnız PR`ın kendi testine güvenme.
