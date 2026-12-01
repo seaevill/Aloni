@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-01",
   "son_denetim": {
-    "pr": "871",
-    "sha": "83d37ec9d93769540cd375831f03b8d66a865f9b",
-    "takim": "aloni-gelistirme (hata-17 işçi gözlem formu eksik alan)",
-    "karar": "ONAY (vitest 1287 geçti/18 skip önceden var; tsc ve eslint temiz; worker-view e2e chromium 7/7 yeşil; WorkerApp eski haline dönünce iki yeni test kırmızı; 52 satır; ui.quick.observe.error el/tr/en'de vardı, hi eklendi)"
+    "pr": "874",
+    "sha": "6b35af24c5b64eae3dc4e641e52c3c00fc1248a9",
+    "takim": "aloni-gelistirme (hata-29 live-job-cycle saat sabitleme)",
+    "karar": "ONAY (live-job-cycle chromium yeşil; main testi saat 00:02 Atina'ya sabitlenince kırmızı, jobs-done çıkmıyor; sadece test dosyası 5+/1-; midnight sınırı job-hub unit testinde zaten var)"
   },
   "denetim_sayaci": {
-    "onay": 83,
+    "onay": 84,
     "red": 7
   }
 }
