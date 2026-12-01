@@ -29,7 +29,8 @@ import { TodayRegister } from './TodayRegister';
 import './TomorrowSheet';
 import { BigNum, Sparkline } from './ds';
 import { Icon } from './icons/Icon';
-import { reiToday, type ReiLine } from '../summary/rei';
+import { reiToday } from '../summary/rei';
+import { ReiLines } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { loadOrders } from '../orders/store';
 import { supplyByCrop } from '../orders/available';
@@ -135,7 +136,6 @@ const lineText = (l: CutLine): string => (l.state === 'from' ? t(LINE.from.key, 
 const FOLD_FREE_FROM = 4;   // from this many «free to cut» rows on, they fold into one line (fewer stay as they are)
 
 type Rings = ReadonlyMap<string, { daysLeft: number; percent: number } | undefined>;
-const reiText = (l: ReiLine): string => [l.parcel, l.state === 'running' ? t('rei.today.running', { d: formatDateTime(l.until) }) : t('rei.today.unknown')].filter((x) => x !== '').join(' · ');
 function CutRow({ l, rings }: { l: CutToday['lines'][number]; rings: Rings }) {
   const ring = rings.get(l.id);
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
@@ -307,11 +307,7 @@ export function Today() {
           <button class="btn lime" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
         </section>
       )}
-      {loaded && has && rei.length > 0 && (
-        <section class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-          {rei.map((l) => <div class="card" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiText(l)}</span></div>)}
-        </section>
-      )}
+      {loaded && has && <ReiLines lines={rei} say={t} id="rei-today" lineId="rei-line" />}
       {loaded && has && <TodayNumbers ct={ct} harvests={harvestRows.rows ?? []} />}
       {loaded && has && <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />}
       {loaded && has && (
