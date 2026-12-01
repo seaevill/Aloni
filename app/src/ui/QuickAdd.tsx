@@ -36,12 +36,13 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       f.classList.toggle('quick-fab-away', rects.some((r) => hits(f.getBoundingClientRect(), r, 0)));      // still on one of those buttons after the hop (no free spot): the «＋» steps out of the way until the page moves on
     };
     const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
+    const onScroll = () => { check(); soon(); };   // dv-38a: the hop is recomputed AT the scroll event (a page that scrolls again before the next frame no longer keeps the «＋» where the page WAS: WebKit left it 1-3 steps behind), then once more after the frame
     soon();
-    window.addEventListener('scroll', soon, { passive: true });
+    window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', soon);
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(soon) : null;
     ro?.observe(document.body);
-    return () => { gone = true; window.removeEventListener('scroll', soon); window.removeEventListener('resize', soon); ro?.disconnect(); };
+    return () => { gone = true; window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', soon); ro?.disconnect(); };
   }, []);
   const go = (f: () => void) => () => { setOpen(false); f(); };
   return (
