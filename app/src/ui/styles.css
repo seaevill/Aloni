@@ -283,6 +283,7 @@ section.today .today-head.band { padding-block:var(--sp-12); }
 .cond { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-8) var(--sp-14); margin:0 0 var(--sp-12); }
 .cond-title { position:absolute; top:var(--sp-8); inset-inline-end:var(--sp-14); z-index:1; display:flex; align-items:center; gap:var(--sp-4); min-height:var(--tap); background:none; border:0; padding:0; font:inherit; font-weight:700; color:var(--fg); text-align:start; }
 .wx-card { margin:0; }
+.wx-card .wx-none { margin:0; min-height:var(--tap); box-sizing:border-box; display:flex; align-items:center; padding-inline-end:calc(var(--tap) + var(--sp-24)); }   /* hata-35: the no-location prompt is a tap target (the whole card opens the weather sheet): never under the tap minimum, in any language, while the stored weather has not arrived */
 .wx-now { margin:0; min-height:var(--tap); display:flex; align-items:center; padding-inline-end:calc(var(--tap) + var(--sp-24)); }
 .wx-card .wx-source { margin:var(--sp-6) 0 0; font-size:var(--fs-14); color:var(--muted); }
 .cond-line { display:flex; align-items:center; gap:var(--sp-8); flex-wrap:nowrap; margin:var(--sp-8) 0 0; }
