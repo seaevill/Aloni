@@ -111,13 +111,13 @@
     "worker.worker-exit": 2825
    },
    "budget": {
-    "today.height": 2050,
+    "today.height": 1984,
     "today.rei-today": 260,
     "today.weather-strip": 135,
     "today.cut-today": 568,
-    "today.job-open": 1184,
-    "today.history-open": 1816,
-    "today.loads-line": 1110,
+    "today.job-open": 1117,
+    "today.history-open": 1750,
+    "today.loads-line": 1043,
     "crop.height": 982,
     "crop.crop-guide-open": 828,
     "crop.detail-lastspray": 557,

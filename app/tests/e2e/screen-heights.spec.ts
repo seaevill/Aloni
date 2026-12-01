@@ -77,7 +77,7 @@ test('screen heights and section tops stay within 2 % of the committed budget', 
   test.setTimeout(120_000);
   await seasonDemo(page);
   const measured = await allScreens(page);
-  console.log(`SCREEN_HEIGHTS ${browserName} ${JSON.stringify(measured)}`);
+  if (PRINT) console.log(`SCREEN_HEIGHTS ${browserName} ${JSON.stringify(measured)}`);
   const entry = FILE.browsers[browserName];
   expect(entry, `no budget for ${browserName}: run with SCREEN_HEIGHTS_PRINT=1 and commit the printed numbers as baseline and budget\n${JSON.stringify(measured)}`).toBeTruthy();
   expect(overBudget(measured, entry!.budget, FILE.tolerance), `measured ${JSON.stringify(measured)}`).toEqual([]);
