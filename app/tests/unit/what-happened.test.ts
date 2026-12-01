@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { ensureAllLangs, lang } from '../../src/i18n';
-import type { DoneRecord } from '../../src/summary/today';
+import { doneRecords, type DoneRecord } from '../../src/summary/today';
 import { skippedToday, whatHappened, type WhatHappenedInput } from '../../src/summary/what-happened';
 await ensureAllLangs();
 afterEach(() => { lang.value = 'el'; });
@@ -17,12 +17,12 @@ describe('P1 everything known', () => {
   it('el: the total with crop and field, then where the crates went', () => {
     expect(said(P1)).toEqual({
       cut: 'Σήμερα κόπηκαν 6 κλούβες: 2 κλούβες Σπανάκι από το χωράφι Μεγάλος Κάμπος και 4 κλούβες Ρόκα από το χωράφι Λάκκα.',
-      store: 'Στην αποθήκη μπήκαν 2 κλούβες.', dispatch: 'Απευθείας φορτώθηκαν 4 κλούβες.',
+      store: 'Στην αποθήκη μπήκαν 2 κλούβες.', dispatch: 'Απευθείας φορτώθηκαν 4 κλούβες.', 'cutby-none': 'Για 2 κοπές δεν γράφτηκε ποιος τις έκανε.',
     });
   });
   it('tr and en say the same', () => {
     lang.value = 'tr';
-    expect(said(P1)).toEqual({ cut: 'Bugün 6 kasa kesildi: Μεγάλος Κάμπος adlı tarladan 2 kasa Σπανάκι ve Λάκκα adlı tarladan 4 kasa Ρόκα.', store: 'Depoya 2 kasa girdi.', dispatch: '4 kasa doğrudan yüklendi.' });
+    expect(said(P1)).toEqual({ cut: 'Bugün 6 kasa kesildi: Μεγάλος Κάμπος adlı tarladan 2 kasa Σπανάκι ve Λάκκα adlı tarladan 4 kasa Ρόκα.', store: 'Depoya 2 kasa girdi.', dispatch: '4 kasa doğrudan yüklendi.', 'cutby-none': '2 kesimde kimin yaptığı yazılmamış.' });
     lang.value = 'en';
     expect(said(P1).cut).toBe('Today 6 crates were cut: 2 crates of Σπανάκι from the field Μεγάλος Κάμπος and 4 crates of Ρόκα from the field Λάκκα.');
   });
@@ -32,7 +32,7 @@ describe('P1 everything known', () => {
     lang.value = 'en'; expect(said([rec({ id: 'a', crates: '1', cropId: 'c1' }), rec({ id: 'b', crates: '2', cropId: 'c2' })]).cut).toBe('Today 3 crates were cut: 1 crate of Σπανάκι from the field Μεγάλος Κάμπος and 2 crates of Ρόκα from the field Μεγάλος Κάμπος.');
   });
   it('one crate uses the singular form, and one crop in one field has no list', () => {
-    expect(said([rec({ id: 'a', crates: '1', destination: 'store' })])).toEqual({ cut: 'Σήμερα κόπηκε 1 κλούβα Σπανάκι από το χωράφι Μεγάλος Κάμπος.', store: 'Στην αποθήκη μπήκε 1 κλούβα.' });
+    expect(said([rec({ id: 'a', crates: '1', destination: 'store' })])).toEqual({ cut: 'Σήμερα κόπηκε 1 κλούβα Σπανάκι από το χωράφι Μεγάλος Κάμπος.', store: 'Στην αποθήκη μπήκε 1 κλούβα.', 'cutby-none': 'Για 1 κοπή δεν γράφτηκε ποιος την έκανε.' });
   });
   it('two harvests of the same crop and field are one item, summed as typed (whole crates)', () => {
     expect(said([rec({ id: 'a', crates: '2' }), rec({ id: 'b', crates: '3' })]).cut).toBe('Σήμερα κόπηκαν 5 κλούβες Σπανάκι από το χωράφι Μεγάλος Κάμπος.');
@@ -77,8 +77,26 @@ describe('P3 missing data is said once and never guessed', () => {
   });
 });
 
+describe('the date sentence', () => {
+  it('Σάββατο is neuter: «από το Σάβ 28 Νοε»; tr has a verb-free but complete phrase with «günü»', () => {
+    expect(said([], { lastCutDay: '2026-11-28' }).lastcut).toBe('Η τελευταία κοπή που έχετε γράψει είναι από το Σάβ\u00A028\u00A0Νοε.');
+    lang.value = 'tr'; expect(said([], { lastCutDay: '2026-11-30' }).lastcut).toBe('Yazdığınız son kesim 30\u00A0Kas\u00A0Pzt günü.');
+  });
+});
+
+describe('real records: a crate count that is not a whole number is «unreadable», never summed', () => {
+  it.each(['1,5', '½', '1.5', 'δύο'])('crates_str «%s» goes to the unreadable sentence and adds nothing', (typed) => {
+    const day = '2026-12-01';
+    const harvests = [{ id: 'h1', harvested_at: `${day}T08:00:00Z`, crates_str: typed, destination: 'store', planting_id: 'pl' }, { id: 'h2', harvested_at: `${day}T09:00:00Z`, crates_str: '2', destination: 'store', planting_id: 'pl' }] as never;
+    const records = doneRecords(day, [], harvests, [], [], [{ id: 'pl', crop_id: 'c1', parcel_id: 'p1' }] as never, () => '', () => '');
+    const s = said(records);
+    expect(s['bad-crates']).toBe('1 καταγραφή έχει αριθμό που δεν διαβάζεται· δεν την προσθέσαμε.');
+    expect(s.cut).toBe('Σήμερα κόπηκαν 2 κλούβες Σπανάκι από το χωράφι Μεγάλος Κάμπος.');
+  });
+});
+
 describe('Greek «τη» / «την» before the date', () => {
-  it.each([['2026-11-30', 'τη Δευ'], ['2026-11-19', 'την Πέμ'], ['2026-11-24', 'την Τρί'], ['2026-11-22', 'την Κυρ'], ['2026-11-28', 'τη Σάβ'], ['2026-11-25', 'την Τετ'], ['2026-11-27', 'την Παρ']])('%s → από %s', (day, want) => {
+  it.each([['2026-11-30', 'τη Δευ'], ['2026-11-19', 'την Πέμ'], ['2026-11-24', 'την Τρί'], ['2026-11-22', 'την Κυρ'], ['2026-11-28', 'το Σάβ'], ['2026-11-25', 'την Τετ'], ['2026-11-27', 'την Παρ']])('%s → από %s', (day, want) => {
     expect(said([], { lastCutDay: day }).lastcut).toContain(`από ${want}\u00A0`);
   });
 });

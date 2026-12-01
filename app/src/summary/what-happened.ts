@@ -18,7 +18,8 @@ export interface WhatHappenedInput {
 /** Greek «από την Πέμ 19 Νοε» / «από τη Δευ 30 Νοε»: τη(ν) keeps the ν before a vowel and before κ π τ ξ ψ γκ μπ ντ. The other languages take the plain date. */
 export const dateWithArticle = (iso: string): string => {
   const d = formatDate(iso);
-  return lang.value === 'el' ? `${/^(?:[αεηιουωάέήίόύώ]|[κπτξψ]|γκ|μπ|ντ)/i.test(d) ? 'την' : 'τη'} ${d}` : d;
+  const article = /^Σάβ/.test(d) ? 'το' : /^(?:[αεηιουωάέήίόύώ]|[κπτξψ]|γκ|μπ|ντ)/i.test(d) ? 'την' : 'τη';   // Σάββατο is neuter, the other six days are feminine
+  return lang.value === 'el' ? `${article} ${d}` : d;
 };
 const join = (items: readonly string[]): string => new Intl.ListFormat(LANG_META[lang.value].locale, { type: 'conjunction' }).format(items);
 const sum = (rs: readonly DoneRecord[]): number => rs.reduce((n, r) => { const w = parseWhole<'Crates'>(r.crates ?? ''); return w.known ? n + w.value : n; }, 0);   // only readable whole crates are added
@@ -50,7 +51,7 @@ export function whatHappened(i: WhatHappenedInput): { recorded: boolean; sentenc
   const who = group(known.filter((r) => r.worker !== ''), (r) => `${r.worker}|${r.cropId}|${r.parcelId}`).map((g) => tn('ui.wh.cutby.item', sum(g), { who: g[0]!.worker, crop: nm(g[0]!.cropId, t('ui.wh.crop.unknown')), at: where('ui.wh.at', g[0]!.parcelId) }));
   if (who.length > 0) say('cutby', t('ui.wh.cutby', { list: who.join(' · ') }));
   const noWorker = known.filter((r) => r.worker === '').length;
-  if (who.length > 0 && noWorker > 0) say('cutby-none', tn('ui.wh.cutby.none', noWorker));
+  if (noWorker > 0) say('cutby-none', tn('ui.wh.cutby.none', noWorker));
   const sprays = i.records.filter((r) => r.kind === 'spray');
   if (sprays.length > 0) say('done', tn('ui.wh.done', sprays.length, { list: sprays.map((r) => t('ui.wh.spray', { who: r.worker === '' ? t('ui.wh.who.unknown') : r.worker, at: where('ui.wh.at', r.parcelId), product: r.product })).join(' · ') }));
   i.skipped.forEach((s, n) => {
