@@ -23,6 +23,7 @@ test('Σήμερα has the «Εργασίες» heading and a summary line that 
   await page.getByRole('button', { name: 'Γιώργος' }).click();
   await page.getByTestId('job-save').click();
   await expect(page.getByTestId('job-saved')).toBeVisible();
-  await expect(line).toHaveText('1 σήμερα');                                                  // dt-8 (32): only the part that is not 0 is written
+  await expect(page.getByTestId('jobs-count-today')).toHaveText('1');                       // dv-9: the group heading counts today's jobs; the row below the cards only counts tomorrow and later (here: none, so it names the sheet)
+  await expect(line).toHaveText('Εργασίες');
   await expect(page.getByTestId('jobs-none')).toHaveCount(0);
 });
