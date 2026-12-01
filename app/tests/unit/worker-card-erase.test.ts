@@ -3,6 +3,8 @@ import { describe, expect, it } from 'vitest';
 import { DEMO_FARM_ID } from '../../src/config';
 import { TEST_FARM_ID, newDb } from '../helpers/factories';
 import { eraseWorkerCard, restoreWorkerCard } from '../../src/workers/card-erase';
+import { put } from '../../src/repo';
+import { markAcked } from '../../src/repo/sync-apply';
 
 // hata-16: the privacy notice says «other data is deleted when the working relationship ends». When a worker leaves the roster, what the owner typed on the worker's card (surname, phone) must go;
 // the name stays on the (archived) worker row because the spray and harvest records keep pointing at it for 3 years and are never touched.
@@ -70,5 +72,41 @@ describe('eraseWorkerCard', () => {
     const gone = await eraseWorkerCard(db, TEST_FARM_ID, W, now);
     expect(gone).toEqual({ farm: TEST_FARM_ID, workerId: W, local: undefined, rows: [] });
     expect(await db.outbox.count()).toBe(0);
+  });
+});
+
+// ev-51 (security review F5): an ACKED outbox entry used to keep its whole payload for ever, so the surname and phone typed on a card (and every customer phone) stayed in IndexedDB after the card was erased.
+describe('erasing a card leaves the erased values nowhere on the phone (ev-51)', () => {
+  const SURNAME = 'Ξενοφωντίδης'; const PHONE = '6977123456';
+  const everything = async (db: Awaited<ReturnType<typeof newDb>>): Promise<string> => {
+    const parts: string[] = [];
+    for (const t of db.tables) parts.push(t.name, JSON.stringify(await t.toArray()));
+    return parts.join('\n');
+  };
+
+  it('scans every store: the old acked, the old pending and the new queued payloads carry neither surname nor phone', async () => {
+    const db = await newDb();
+    const card = { id: 'c1', farm_id: TEST_FARM_ID, worker_id: W, surname: SURNAME, phone: PHONE, created_at: '2026-11-22T10:00:00.000Z', updated_at: '2026-11-22T10:00:00.000Z', deleted_at: null };
+    await put(db, 'worker_cards', card, 'insert');
+    const first = await db.outbox.toArray();
+    await markAcked(db, first.map((o) => o.op_id));                                           // the server has it: old acked payload
+    await put(db, 'worker_cards', { ...card, phone: '6977999999', updated_at: '2026-11-23T10:00:00.000Z' }, 'update');   // an edit still waiting: old pending payload
+    expect(await everything(db)).toContain(SURNAME);                                          // sanity: the values really are on the phone before the erase
+    await eraseWorkerCard(db, TEST_FARM_ID, W, now);
+    const all = await everything(db);
+    for (const v of [SURNAME, PHONE, '6977999999']) expect(all).not.toContain(v);
+    const pending = (await db.outbox.toArray()).filter((o) => o.status === 'pending');
+    expect(pending.length).toBeGreaterThan(0);                                                // the pending ops are still there to be sent (only the personal values are blanked)
+  });
+
+  it('only the erased worker: another worker\'s card payloads stay as they are', async () => {
+    const db = await newDb();
+    const base = { farm_id: TEST_FARM_ID, created_at: '2026-11-22T10:00:00.000Z', updated_at: '2026-11-22T10:00:00.000Z', deleted_at: null };
+    await put(db, 'worker_cards', { ...base, id: 'c1', worker_id: W, surname: SURNAME, phone: PHONE }, 'insert');
+    await put(db, 'worker_cards', { ...base, id: 'c2', worker_id: OTHER, surname: 'Άλλος', phone: '6922222222' }, 'insert');
+    await eraseWorkerCard(db, TEST_FARM_ID, W, now);
+    const mine = (await db.outbox.toArray()).find((o) => o.row_id === 'c2')!;
+    expect(mine.status).toBe('pending');
+    expect(mine.row).toMatchObject({ surname: 'Άλλος', phone: '6922222222' });
   });
 });

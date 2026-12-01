@@ -7,9 +7,9 @@ import { RPC_PREFIX, evictFromServer, isAppendOnly, refreshPending } from './ind
 
 export interface ServerAnswer { status: 'applied' | 'duplicate' | 'rejected'; code?: string; reason?: string }
 
-/** The server accepted these ops (or had them already): they leave the queue. */
+/** The server accepted these ops (or had them already): they leave the queue. Only a stub stays (ids, table, status, seq, group: the marks and the «sent» line need those); the payload goes (ev-51), so a phone number typed once is not kept for ever. */
 export async function markAcked(db: AppDB, opIds: readonly string[]): Promise<void> {
-  await db.outbox.where('op_id').anyOf([...opIds]).modify({ status: 'acked' });
+  await db.outbox.where('op_id').anyOf([...opIds]).modify({ status: 'acked', row: null });
   await refreshPending(db);
 }
 
@@ -126,4 +126,13 @@ export async function reconcileAfterReset(db: AppDB, farmId: string): Promise<nu
     await clearReset(db, farmId);
   });
   return removed;
+}
+
+/**
+ * A worker card was erased (ev-51): the surname and phone must not stay in older queued payloads of that worker's card. Acked ops are already stubs; ops still waiting, refused or seen keep their place
+ * (they must still be sent or shown) but the two personal values in them become null, exactly what the erase itself writes.
+ */
+export async function scrubWorkerCardOps(db: AppDB, farmId: string, workerId: string): Promise<void> {
+  await db.outbox.where('farm_id').equals(farmId).and((o) => o.table === 'worker_cards' && o.row != null && (o.row as { worker_id?: unknown }).worker_id === workerId)
+    .modify((o) => { o.row = { ...(o.row as Record<string, unknown>), surname: null, phone: null }; });
 }
