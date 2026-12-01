@@ -20,7 +20,7 @@ import { ObservationForm } from './ObservationForm';
 import { QuickAdd } from './QuickAdd';
 import { SprayForm } from './SprayForm';
 import { EmptyState, ErrorState, SavedWhere } from './states';
-import { Title, nameOf, retry } from './screens';
+import { nameOf, retry } from './screens';
 import { useRows, type Rows } from './useRows';
 import { dayOf, farmDay, parseDays, provenance, type Day } from '../weather/strip';
 import { cratesLogged, cratesPerDay, doneRecords } from '../summary/today';
@@ -76,17 +76,13 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
   const now = days[0];
   const src = provenance(perParcel, Date.now());
   const any = days.some((d) => d !== undefined);
-  const val = (n: number | undefined, key: 'wx.kmh' | 'wx.pct'): string => (n === undefined ? DASH : t(key, { v: formatQty(n) }));
+  const val = (n: number | undefined, key: 'wx.kmh'): string => (n === undefined ? DASH : t(key, { v: formatQty(n) }));
+  const nowTemp = now && now.tmax !== undefined && now.tmin !== undefined ? t('wx.temp', { min: tempNumber(now.tmin), max: tempNumber(now.tmax) }) : DASH;
+  const nowRest = ['', val(now?.wind, 'wx.kmh'), now?.gust !== undefined ? t('wx.gust', { kmh: formatQty(now.gust) }) : '', now?.rain === undefined ? DASH : t('wx.rain', { mm: formatQty(now.rain) })].filter((x, k) => k === 0 || x !== '').join(' \u00b7 ');   // low-high, wind, gust, rain: ONE line (the humidity is in the weather sheet)
   return (
-    <section class="wx dark" data-testid="weather-strip" role="button" tabIndex={0} onClick={() => openSheet('weather', 'farm')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('weather', 'farm'); } }}>
-      <h2>{t('today.weather')}</h2>
+    <div class="wx-card" data-testid="weather-strip" role="button" tabIndex={0} onClick={() => openSheet('weather', 'farm')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('weather', 'farm'); } }}>
       {!any && <p class="wx-none" data-testid="wx-none">{t('today.weather.setup')}</p>}
-      {any && <div class="tiles">
-        <div class="tile"><small>{t('wx.maxmin')}</small><strong data-testid="wx-now-temp">{now && now.tmax !== undefined && now.tmin !== undefined ? t('wx.temp', { min: tempNumber(now.tmin), max: tempNumber(now.tmax) }) : DASH}</strong></div>
-        <div class="tile"><small>{t('wx.wind')}</small><strong>{val(now?.wind, 'wx.kmh')}</strong>{now?.gust !== undefined && <small>{t('wx.gust', { kmh: formatQty(now.gust) })}</small>}</div>
-        <div class="tile"><small>{t('wx.humidity')}</small><strong>{val(now?.rh, 'wx.pct')}</strong></div>
-        <div class="tile"><small>{t('wx.rain.today')}</small><strong>{now?.rain === undefined ? DASH : t('wx.rain', { mm: formatQty(now.rain) })}</strong></div>
-      </div>}
+      {any && <p class="wx-now" data-testid="wx-now-line"><span><strong data-testid="wx-now-temp">{nowTemp}</strong><strong>{nowRest}</strong></span></p>}
       {any && <div class="wx-row">
         {dates.map((date, i) => {
           const d = days[i];
@@ -102,7 +98,7 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
       {any && src && (
         <p class="wx-source" data-testid="wx-source">{sourceLine(src)}{src.stale && <strong data-testid="wx-stale"> {t('wx.stale')}</strong>}</p>
       )}
-    </section>
+    </div>
   );
 }
 
@@ -280,10 +276,8 @@ export function Today() {
   return (
     <section class="today">
       <header class="today-head band">
-        <p class="brand" data-testid="brand">{APP_NAME_EL}</p>
-        <p class="date" data-testid="today-date">{today ? formatDate(today) : ''}</p>
-        <Title k="today.title" />
-        <p class="farm" data-testid="today-farm">{farmLabel(activeFarm.value)}</p>
+        <h1 class="today-title"><span>{t('today.title')}</span><span class="date" data-testid="today-date">{today ? formatDate(today) : ''}</span></h1>
+        <p class="farm"><span class="brand" data-testid="brand">{APP_NAME_EL}</span><span data-testid="today-farm">{farmLabel(activeFarm.value)}</span></p>
         {loaded && has && <Bell id="owner" />}
         {loaded && has && <button type="button" class="share-btn" data-testid="share-open" aria-label={t('ui.share.button')} onClick={openShare}><Icon name="share" /></button>}
       </header>
@@ -302,20 +296,26 @@ export function Today() {
       {loaded && !has && (
         <EmptyState art="parcels" message={t('welcome.start')} actionLabel={t('parcel.add')} onAction={() => { openParcelForm.value = true; tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void loadDemo()} />
       )}
-      {loaded && has && urgent && (
-        <section class="hero" data-testid="urgent" aria-label={t('today.urgent')}>
-          <span class="kicker"><span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>{SP}{t('today.urgent')}</span>
-          <h2>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</h2>
-          <button class="btn lime" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
-        </section>
-      )}
-      {loaded && has && rei.length > 0 && (
-        <section class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-          {rei.map((l) => <div class="card" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiText(l)}</span></div>)}
+      {loaded && has && (
+        <section class="cond" data-testid="conditions" aria-label={t('today.weather')}>
+          <button type="button" class="cond-title" data-testid="weather-open" onClick={() => openSheet('weather', 'farm')}><span>{t('today.weather')}</span><span aria-hidden="true" class="chev" /></button>
+          <WeatherStrip perParcel={[...weatherOf.values()]} />
+          {rei.length > 0 && (
+            <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
+              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiText(l)}</span></div>)}
+            </div>
+          )}
+          {urgent && (
+            <div class="cond-line urgent-line" data-testid="urgent" aria-label={t('today.urgent')}>
+              <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
+              <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
+              <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
+            </div>
+          )}
+          <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
         </section>
       )}
       {loaded && has && <TodayNumbers ct={ct} harvests={harvestRows.rows ?? []} />}
-      {loaded && has && <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />}
       {loaded && has && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>
@@ -342,7 +342,6 @@ export function Today() {
         </section>
       )}
       {loaded && has && <button class="btn secondary" data-testid="job-open" data-fab-yield onClick={() => setPlanning(true)}>{t('job.add.plus')}</button>}
-      {loaded && has && <WeatherStrip perParcel={[...weatherOf.values()]} />}
       {loaded && has && <TomorrowSection rows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] }} />}
       {loaded && has && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       {loaded && has && (

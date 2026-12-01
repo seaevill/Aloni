@@ -57,6 +57,7 @@ function WeatherSheet({ close }: SheetProps) {
             <BigNum caption={t('ui.weather.gust')} value={now?.gust === undefined ? undefined : formatQty(now.gust)} unit={t('ui.weather.kmh')} size="small" />
             <BigNum caption={t('wx.rain.today')} value={now?.rain === undefined ? undefined : formatQty(now.rain)} unit={t('ui.weather.mm')} size="small" />
           </div>
+          <div data-testid="weather-humidity"><SheetFact name={t('wx.humidity')} value={DASH_FREE(now?.rh, 'wx.pct')} unknown={t('ui.unknown')} /></div>
           <p class="ds-muted">{t('ui.weather.legend')}</p>
           <WeatherStrip days={strip} />
           <SheetFact name={t('ui.weather.source')} value={src ? src.names.join(', ') : undefined} unknown={t('ui.weather.source.demo')} />
