@@ -22,8 +22,8 @@ test('demo: hero, weather, the cut number and both big buttons are in the first 
   await page.locator('nav.tabs [data-tab="orders"]').click();
   const nums = page.locator('[data-testid="today-numbers"] .ds-bignum');
   await expect(nums).toHaveCount(1);
-  await expect(nums.nth(0).locator('.ds-bignum-caption')).toHaveText('Κλούβες 7 ημ.');
-  await expect(page.getByTestId('today-cut7-big').locator('figcaption')).toContainText('καταγράφηκαν');
+  await expect(nums.nth(0).locator('.ds-bignum-caption')).toHaveText('Κλούβες που κόπηκαν, 7 ημέρες');
+  await expect(page.getByTestId('today-cut7-big').locator('figcaption')).toContainText('Μετράμε μόνο όσα γράψατε');
   expect(errors).toEqual([]);
 });
 

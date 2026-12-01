@@ -36,6 +36,13 @@ Source: `docs/team-reviews/2026-11-17/greek-editor.md` (inputs, adopted by Bora'
 | topography class: plain / slope / coast | **Πεδινό** (proposed) / Πλαγιά / **Παραλιακό** (Bora) | – |
 | available crates | διαθέσιμες κλούβες | Διαθέσιμα |
 | agronomist sheet (tp-13; Bora approved 2026-11-30) | Φύλλο για τον γεωπόνο | – |
+| ripe (plantings); only to say the app does NOT know it | ώριμες (φυτεύσεις) – «Αν είναι ώριμες, δεν το ξέρουμε»; never to claim ripeness | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
+| needed today / «to be cut today» | χρειάζονται / «Να κοπούν σήμερα» – only from orders (VOICE.md §1 principle 4), never from the plant | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
+| free (no waiting period running) | ελεύθερες (φυτεύσεις) – means «Χωρίς αναμονή», not ripe | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
+| job | δουλειά / δουλειές | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
+| destination of a harvest; direct loading; Loaded | προορισμός / απευθείας φόρτωση / Φορτώθηκε | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
+| was written / you wrote (spoken «καταγράφηκε») | γράφτηκε / γράψατε – buttons keep «Καταγραφή» | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
+| order matching (Κλούβες import) | αντιστοίχιση | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
 
 «Προϊόν» means only a spray or fertiliser, never a crop. The crops tab is «Καλλιέργειες».
 
