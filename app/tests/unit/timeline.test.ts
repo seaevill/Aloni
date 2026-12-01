@@ -139,3 +139,19 @@ describe('«Τελευταίοι ψεκασμοί» vs the timeline: one stated 
     expect(onB).toEqual(expect.arrayContaining(['sown:p1', 'harvest:h1', 'spray:s1', 'spray:sb']));
   });
 });
+
+// dv-20: every spray line of the merged Χρονολόγιο names the crop it was sprayed on (the plantings of THIS parcel that the job covers)
+describe('the spray line names the crop', () => {
+  const pls = [planting('p1', 'A', 'c1', '2026-10-01'), planting('p3', 'A', 'c3', '2026-10-02'), planting('p2', 'B', 'c2', '2026-10-05')];
+  const lk = [link('j1', 'p1'), link('j1', 'p3'), link('j1', 'p2'), link('j2', 'p2')];
+  const sp = [spray('s1', 'j1', '2026-11-10T08:00:00.000Z', 'x'), spray('s2', 'j2', '2026-11-12T08:00:00.000Z', 'y')];
+  it("lists the crops of the parcel's own plantings the job covers (not the other parcel's), once each", () => {
+    expect(parcelTimeline('A', pls, lk, sp, [], names).find((x) => x.kind === 'spray')).toMatchObject({ kind: 'spray', crops: ['crop:c1', 'crop:c3'] });
+    expect(parcelTimeline('B', pls, lk, sp, [], names).filter((x) => x.kind === 'spray').map((x) => (x.kind === 'spray' ? x.crops : []))).toEqual([['crop:c2'], ['crop:c2']]);
+  });
+  it('a spraying that only covers archived plantings of the parcel is tagged archived (its crop is still named)', () => {
+    const arch = [{ ...pls[0]!, deleted_at: '2026-11-22T00:00:00.000Z' }, { ...pls[1]!, deleted_at: '2026-11-22T00:00:00.000Z' }];
+    expect(parcelTimeline('A', arch, lk, sp, [], names).find((x) => x.kind === 'spray')).toMatchObject({ archived: true, crops: ['crop:c1', 'crop:c3'] });
+    expect(parcelTimeline('A', [arch[0]!, pls[1]!], lk, sp, [], names).find((x) => x.kind === 'spray')).not.toHaveProperty('archived');
+  });
+});

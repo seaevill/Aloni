@@ -10,6 +10,9 @@ export const workerView = signal<string | undefined>(undefined);
 /** «Προσθήκη χωραφιού» on an empty Σήμερα opens the parcel form directly (one tap). */
 export const openParcelForm = signal(false);
 
+/** A planting row on a field's page opens the page of its crop: the id of the crop row, read once by the Φυτά screen (dv-20). */
+export const openCropId = signal<string | undefined>(undefined);
+
 /** The line on Σήμερα about records to complete opens «Αρχείο ψεκασμών» (inside Άλλα) directly. */
 export const openRegister = signal(false);
 

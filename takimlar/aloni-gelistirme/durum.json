@@ -556,11 +556,15 @@
       "baslik": "[Hata] Σήμερα'da yüzen «+» düğmesi 375 px'te «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, #733) sağ ucunu örtüyor; hata-2'nin örtüşme testi bu satırı da kapsasın (kırmızı önce), düğme ya da satır kalkmaz; 320/375/390 px.",
       "kaynak": "docs/autopilot/REPORT.md, tasarım tutanağı 30 Kasım (koşu 20261130-0719)",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #869, squash 7fffeaf): bekçi ONAY başta SHA, tüm CI kapıları yeşil.",
+        "pr": 869
+      },
       "not": "1 Aralık 05:00 sabah resminde: «+» düğmesi dv-8 sonrası «Για κοπή σήμερα · 6 φυτεύσεις» başlığını da örtüyor; aynı düzeltme kapsar."
     },
     {
@@ -935,11 +939,15 @@
       "baslik": "[Tasarım] Σήμερα 4/5, Δουλειές bloğu: geciken ve bugünkü işler kart; yarın ve sonrası tek satır «Αύριο N · Αργότερα N ›» (jobs sayfası); «Έγιναν σήμερα» ile «Σήμερα έγιναν» tek liste; «+ Ανάθεση» blok başlığında; «Όλο το ιστορικό ›» en sonda. Bitti sayılır: Σήμερα ≤ 1.900 px, job-open üstü ≤ 1.000 px, tek «Έγιναν σήμερα» başlığı, her iş jobs sayfasından ≤ 1 dokunuşta açılır (e2e). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-9-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 9; council/2-flows.md S5",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #870, squash c4fc68c): bekçi ONAY başta SHA, tüm CI kapıları yeşil (gece modu devamı).",
+        "pr": 870
+      },
       "gosterim": true
     },
     {
@@ -947,11 +955,15 @@
       "baslik": "[Tasarım] Σήμερα 5/5, yükleme satırı: Κοπή bloğunda tek satır «Φεύγουν σήμερα/αύριο: λείπουν N ›» (12:00 geçişi, mevcut eksik/karşılandı hesabı); «Αύριο φεύγουν» panosu Σήμερα gövdesinden çıkar, tomorrow sayfasından açılır, dv-11'de Παραγγελίες sekmesine yerleşir. Bitti sayılır: satır ≤ 72 px, Σήμερα ≤ 1.800 px (hedef), pano 1 dokunuşta, beklemedeki ekim arz sayılmaz (mevcut test). ~150 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-10-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 10; council/2-flows.md S6; ev-25 (Σήμερα kısmı) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #876, squash 4fc6d59): bekçi ONAY başta SHA, tüm CI kapıları yeşil (gece modu devamı).",
+        "pr": 876
+      },
       "gosterim": true
     },
     {
@@ -959,9 +971,9 @@
       "baslik": "[Tasarım] Παραγγελίες sekmesi (sahip, 5. sekme): nav.ts'e 'orders' (Tab, TABS_IN_ORDER, parseHash, savedState); sekmede Φεύγουν σήμερα/αύριο panosu → Αποστολή ανά πελάτη → Στην αποθήκη (StoreStock) → Κλούβες 7/28 ημερών («σύνολο 7 ημερών» altyazısı, 7 günlük çubuklar) → Πελάτες ›; Άλλα'dan Παραγγελίες ve Πελάτες satırları kalkar; Demo'ya özel «Προβολή εργάτη» satırı Ρυθμίσεις'e taşınır (orada açılır, e2e); işçide Παραγγελίες sekmesi yok; eski adresler (#/own/more, #/own/stock) çalışır. Bitti sayılır: bugünkü siparişler 1 dokunuşta (önce 2), Άλλα 10 → 8 satır, işçi ekranında sekme, müşteri adı ve fiyat yok (test), eski adresler açılır (e2e). ~380 satır; aşarsa dv-11a/dv-11b. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-11-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 11; council/2-flows.md S7; ev-25 (pano), ev-50 (çubuk kısmı) ve ev-22 (altyazı) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1031,11 +1043,15 @@
       "baslik": "[Detay] Her alt ekranda aynı başlık (bulgular 37, 38, 50, 88): dv-13'teki çubuk sekme dışı tüm ekranlarda (hasat formu, iş formu, paylaşma, Αποθήκη dahil geri düğmesi), yapışkan çubuk Demo şeridinin altına kaymaz, alt sayfa başlığında simge yuvası tek kural, işçi ekranında Demo şeridi en üstte. Bitti sayılır: sekme dışı her ekranda geri düğmesi (e2e), kaydırınca çakışma yok (resim), önce/sonra. ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-4-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 16; council/3-details.md toplu iş 4",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #873, squash b590407): bekçi ONAY başta SHA, tüm CI kapıları yeşil.",
+        "pr": 873
+      },
       "gosterim": true
     },
     {
@@ -1140,9 +1156,9 @@
       "baslik": "[Tasarım] Αποθήκη ekranı (ürünler): StoreStock dv-11 ile çıktıktan sonra sade ürün kartı (ad, ruhsat no, etiket durumu çipi, stok), ayrıntı product sayfasında (sayfa kimliği değişmez), filtreler üstte; satır etiketi «Αποθήκη» kalır («Σκευάσματα» dt-11 cevabına bağlı). Bitti sayılır: sayfa ≤ 3.500 px (önce 7.491), product sayfa kimliği aynı, etiket imzası akışının testleri değişmeden yeşil. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-17-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 23; council/2-flows.md S8",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -2239,11 +2255,15 @@
       "baslik": "[Hata] Σήμερα Συνθήκες kartındaki 5 günlük hava şeridinde (375 px) sıcaklık sütunları birbirine yapışıyor («1–16 °C0,5–15 °C»); gece önce/sonra resminde görüldü.",
       "kaynak": "gece 2026-11-30/12-01 bulguları (sağ kol)",
       "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #868, squash d568b2d): bekçi ONAY başta SHA, tüm CI kapıları yeşil.",
+        "pr": 868
+      }
     },
     {
       "id": "hata-31",
@@ -2545,7 +2565,8 @@
     "Gece 1 Aralık (sağ kol): hata-21 — «eşleşmemiş müşteri» kuralı doğru mu? (Müşterinin içe aktarılmış Κλούβες kaydı yokken sahipsiz içe aktarılmış müşteriler varsa «— άγνωστο» + «Αντιστοίχιση (n) ›».)",
     "Gece 1 Aralık (sağ kol): hata-25 — Hintçe yalnız işçi ekranındaki anahtarlar için eşit tutuldu (149 anahtar); 7 yeni Hintçe metin kontrol edilmedi («προς έλεγχο», tp-17).",
     "Gece 1 Aralık (sağ kol): dt-6 — «σε αναμονή» tonu hâlâ kum saati (tasarım galerisi testi 8 ton = 8 simge istiyor); kilit mi olsun? dt-7 — dil düğmeleri «EL/TR/EN/HI» mi, «Ελληνικά · Türkçe · English · हिन्दी» mi?",
-    "2026-12-01 (hata-16, bekçi notu): işçi arşivlenince telefonda ve worker_cards satırında soyad/telefon artık siliniyor, ama sunucunun denetim günlüğü (write_audit) eski soyad/telefonu tutuyor. Gizlilik metnindeki «çalışma bitince silinir» sözü bunu da kapsıyor mu? Kapsıyorsa sunucu SQL işi gerekir (avukat sorusu tp-20 ile birlikte; Bora onayı)."
+    "2026-12-01 (hata-16, bekçi notu): işçi arşivlenince telefonda ve worker_cards satırında soyad/telefon artık siliniyor, ama sunucunun denetim günlüğü (write_audit) eski soyad/telefonu tutuyor. Gizlilik metnindeki «çalışma bitince silinir» sözü bunu da kapsıyor mu? Kapsıyorsa sunucu SQL işi gerekir (avukat sorusu tp-20 ile birlikte; Bora onayı).",
+    "1 Aralık (sağ kol): dt-4 bulgu 88 — işçi ekranında Demo şeridi en üste alınsın mı? Bunun için worker.worker-data ekran bütçesi 186 → ~206 px yükselmeli (bütçeler yalnız senin onayınla yükselir)."
   ],
   "gunluk": {
     "tarih": "2026-12-01",

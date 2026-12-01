@@ -17,12 +17,13 @@ for (const width of [320, 375, 390]) {
     await expect(key.getByTestId('detail-cut')).toHaveText(/^Κοπή/);
     await expect(key).toContainText('Τελευταίος ψεκασμός');
     await expect(key.getByTestId('detail-key-spray')).not.toBeEmpty();
+    // dv-20: the drawing is the page header, inside the same card as the facts (it used to come after them)
     const keyBox = await key.boundingBox();
-    const sketchBox = await detail.getByTestId('parcel-sketch').boundingBox();
-    expect(keyBox && sketchBox && keyBox.y < sketchBox.y).toBe(true);
+    const sketchBox = await key.getByTestId('parcel-sketch').boundingBox();
+    expect(keyBox && sketchBox && sketchBox.y >= keyBox.y && sketchBox.y + sketchBox.height <= keyBox.y + keyBox.height).toBe(true);
     expect((keyBox?.y ?? 999) + (keyBox?.height ?? 999)).toBeLessThanOrEqual(740);
-    // nothing lost: the remaining facts, the full spray list, timeline and actions are still on the page
-    for (const label of ['Τοπογραφία', 'Υψόμετρο', 'Κωδικός ΟΣΔΕ', 'Τελευταίοι ψεκασμοί']) await expect(detail).toContainText(label);
+    // nothing lost: the remaining facts, the sprayings (now lines of the Χρονολόγιο), timeline and actions are still on the page
+    for (const label of ['Τοπογραφία', 'Υψόμετρο', 'Κωδικός ΟΣΔΕ', 'Χρονολόγιο']) await expect(detail).toContainText(label);
     await expect(detail.getByTestId('detail-weather')).toBeVisible();
     await expect(detail.getByTestId('timeline')).toBeAttached();
     await expect(detail.getByTestId('analysis-open')).toBeAttached();

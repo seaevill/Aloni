@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
 import { useBack } from './backstack';
 import { activeFarm, loadDemo, realFarmId } from '../db';
 import { t } from '../i18n';
@@ -10,7 +10,7 @@ import { SeasonCalendar } from './SeasonCalendar';
 import { CropDetail } from './CropDetail';
 import { AppBar, Chip, CropIcon, type Tone } from './ds';
 import { PlantingForm } from './PlantingForm';
-import { openSheet, tab } from './nav';
+import { openCropId, openSheet, tab } from './nav';
 import { cropsInUse } from '../summary/counts';
 import { nameOf, Status } from './screens';
 import { EmptyState } from './states';
@@ -30,6 +30,7 @@ export function Crops() {
   const parcels = useRows('parcels');
   const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
   const liveParcels = parcels.rows?.filter((p) => !p.deleted_at) ?? [];
+  useEffect(() => { if (openCropId.value !== undefined) { setShownId(openCropId.value); openCropId.value = undefined; } }, [openCropId.value]);   // a planting row on a field's page opened this crop (dv-20)
   useBack(calendar || adding || !!editing || !!shownId, () => { setCalendar(false); setAdding(false); setEditing(undefined); setShownId(undefined); }, adding || !!editing);
   if (calendar) return <SeasonCalendar onBack={() => setCalendar(false)} />;
   if (adding) return <PlantingForm parcels={liveParcels} onDone={() => setAdding(false)} />;

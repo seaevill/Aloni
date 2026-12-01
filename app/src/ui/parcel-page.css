@@ -1,0 +1,23 @@
+/* dv-20: the parcel page. The drawing and the name are the page header; the plantings are rows that open the crop page; the Χρονολόγιο lines are compact. Tokens only. */
+.parcel-page h2 { margin: var(--sp-8) 0 var(--sp-6); }
+.parcel-head { display: grid; gap: var(--sp-4); padding-block: var(--sp-10); margin-block-end: var(--sp-4); }
+.parcel-head-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-12); align-items: center; }
+.parcel-head-draw { min-width: 0; }
+.parcel-head-draw .sketch { margin: 0; }
+.parcel-head-draw .sketch-note { margin: var(--sp-2) 0 0; }
+.parcel-head-name { min-width: 0; display: grid; gap: var(--sp-2); }
+.parcel-head-name h1 { margin: 0; }
+.parcel-head .row { border-top: var(--bw-1) solid var(--line); border-radius: 0; padding-inline: 0; }
+.parcel-head .badge.blocked { margin: 0; }
+.planting-open { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); width: 100%; font: inherit; color: var(--fg); text-align: start; border: 0; margin: 0 0 var(--sp-6); }
+.planting-text { display: grid; gap: var(--sp-2); min-width: 0; }
+.parcel-timeline .card { padding: var(--sp-6) var(--sp-14); margin: 0 0 var(--sp-4); }
+/* Νερό: closed by default; the summary keeps the title and the week's rain on one tap target (dv-20) */
+.water > summary { min-height: var(--tap); cursor: pointer; }
+.water[open] > summary { margin-block-end: var(--sp-8); }
+.water > div { margin-block-end: var(--sp-8); }
+/* Απόδοση: closed by default; the title and the one-line headline stay visible, the full text and the sources open with a tap (dv-20) */
+.yield > summary { min-height: var(--tap); cursor: pointer; }
+.yield > summary h2 { display: inline; margin: 0; font-size: var(--fs-18); }
+.yield[open] > summary { margin-block-end: var(--sp-8); }
+.yield[open] > summary .headline { display: none; }

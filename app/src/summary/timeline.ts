@@ -9,7 +9,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === '
 
 export type TimelineEvent =
   | { kind: 'sown'; id: string; at: string; crop: string; archived?: true }
-  | { kind: 'spray'; id: string; at: string; product: string; phiUntil?: string; reiUntil?: string }
+  | { kind: 'spray'; id: string; at: string; product: string; /** the crops of THIS parcel's plantings the job covers, once each */ crops: string[]; archived?: true; phiUntil?: string; reiUntil?: string }
   | { kind: 'harvest'; id: string; at: string; crop: string; crates: string; archived?: true }
   | { kind: 'cut'; id: string; at: string; method: 'shredder' | 'hand' | 'other' }
   | { kind: 'fertilise'; id: string; at: string; nForm: string; kgPerStr?: string }
@@ -56,10 +56,14 @@ export function parcelTimeline(
     ...(more.observations ?? []).filter((o) => o.parcel_id === parcelId && !o.deleted_at && text(o.observed_at) !== '').map((o): TimelineEvent => ({ kind: 'observation', id: String(o.id), at: text(o.observed_at), what: text(o.kind), ...(text(o.note) !== '' ? { note: text(o.note) } : {}) })),
     ...cuts.map((c): TimelineEvent => ({ kind: 'cut', id: c.id, at: c.day, method: c.method })),
     ...mine.filter((p) => text(p.sown_on) !== '').map((p): TimelineEvent => ({ kind: 'sown', id: String(p.id), at: text(p.sown_on), crop: names.crop(p.crop_id), ...(p.deleted_at ? { archived: true as const } : {}) })),
-    ...sprays.filter((s) => jobs.has(String(s.job_id)) && text(s.sprayed_at) !== '').map((s): TimelineEvent => ({
-      kind: 'spray', id: String(s.id), at: text(s.sprayed_at), product: names.product(s.product_id),
+    ...sprays.filter((s) => jobs.has(String(s.job_id)) && text(s.sprayed_at) !== '').map((s): TimelineEvent => {
+      const covered = mine.filter((p) => links.some((l) => l.job_id === s.job_id && l.planting_id === p.id));
+      return {
+      kind: 'spray', id: String(s.id), at: text(s.sprayed_at), product: names.product(s.product_id), crops: [...new Set(covered.map((p) => names.crop(p.crop_id)).filter((n) => n !== ''))],
+      ...(covered.length > 0 && covered.every((p) => p.deleted_at) ? { archived: true as const } : {}),
       ...(text(s.phi_until) !== '' ? { phiUntil: text(s.phi_until) } : {}), ...(text(s.rei_until) !== '' ? { reiUntil: text(s.rei_until) } : {}),
-    })),
+      };
+    }),
     ...harvests.filter((h) => !h.deleted_at && ids.has(String(h.planting_id))).map((h): TimelineEvent => ({ kind: 'harvest', id: String(h.id), at: text(h.harvested_at), crop: cropOf(h.planting_id), crates: text(h.crates_str), ...(archivedIds.has(String(h.planting_id)) ? { archived: true as const } : {}) })),
   ];
   const dated: { event: TimelineEvent; instant: number }[] = [];
