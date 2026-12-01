@@ -9,6 +9,7 @@ test('seed: unknown until the grower writes a rate, then rate × area per planti
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Μαϊντανός' }).click();
+  await page.getByTestId('crop-history').locator('summary').click();                  // dv-19: the pace, the seed and the year compare are in the folded history section
   const card = page.getByTestId('seed-card');
   await expect(card.getByTestId('seed-rate')).toHaveText('Δεν έχει καταχωριστεί δόση σποράς.');
   await expect(card.getByTestId('seed-kg').first()).toContainText('άγνωστο – λείπει η δόση σποράς');
@@ -25,6 +26,7 @@ test('seed: unknown until the grower writes a rate, then rate × area per planti
   await page.reload();
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Μαϊντανός' }).click();
+  await page.getByTestId('crop-history').locator('summary').click();                  // dv-19: the pace, the seed and the year compare are in the folded history section
   await expect(page.getByTestId('seed-rate')).toHaveText('Δόση σποράς που γράψατε: 0,6 kg/στρ.');
   await expect(page.getByTestId('seed-card')).not.toContainText(/ασφαλ/i);
 });
