@@ -1,7 +1,7 @@
 /* Motion (D10, design sprint §1.11): motion only CONFIRMS an action, it never asks for attention. Allowed: press, check-draw (after the write is committed), counter roll, sheet slide-up, chip fade-in.
    Forbidden: pulsing, blinking, loops, parallax, shimmer, animated hold or blocked cards, anything that delays input. Durations and easing come from tokens.css. */
 :where(.btn, .seg button, .ds-row):active { transform:scale(.98); }
-:where(.btn):active { filter:brightness(.92); }   /* pressed: 8 % darker, a second signal next to the scale */
+:where(.btn):active { filter:brightness(.88); }   /* pressed: 12 % darker, a second signal next to the scale */
 :where(.btn, .seg button, .ds-row) { transition:transform var(--dur-1) var(--ease), filter var(--dur-1) var(--ease); }
 
 @keyframes ds-check-draw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }

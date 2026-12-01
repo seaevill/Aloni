@@ -9,6 +9,7 @@ import { MediaThumb } from './Photos';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
 import { useSubmit } from './useSubmit';
+import { Icon } from './icons/Icon';
 
 const KIND_KEYS: Record<ObservationKind, I18nKey> = { dew: 'worker.kind.dew', frost_damage: 'worker.kind.frost_damage', disease: 'worker.kind.disease', pest: 'worker.kind.pest', other: 'worker.kind.other' };
 
@@ -41,7 +42,7 @@ export function ObservationForm({ onDone }: { onDone: (saved: boolean) => void }
       <div class="seg two">{OBSERVATION_KINDS.map((k) => <button key={k} aria-pressed={kind === k} data-testid={`kind-${k}`} onClick={() => setKind(k)}>{t(KIND_KEYS[k])}</button>)}</div>
       <label class="field">{t('worker.observe.note')}<input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
       <input ref={file} type="file" accept="image/*" capture="environment" hidden aria-hidden="true" tabIndex={-1} onChange={(e) => void pick(e)} />
-      <button class="btn secondary" data-testid="observe-photo" onClick={() => file.current?.click()}>{t('worker.observe.photo')}</button>
+      <button class="btn secondary" data-testid="observe-photo" onClick={() => file.current?.click()}><span class="btn-ico" aria-hidden="true"><Icon name="camera" size="var(--icon-md)" /></span>{t('worker.observe.photo')}</button>
       {photoId && <div class="photos"><MediaThumb id={photoId} /></div>}
       {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
       {failed && <p class="msg error" role="alert" data-testid="observe-error">{t('ui.quick.observe.error')}</p>}
