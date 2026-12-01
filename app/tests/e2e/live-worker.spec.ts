@@ -79,3 +79,26 @@ test('«Έγινε» without signal waits in the outbox and says so; with signal
   expect(Object.keys(state.completions[0]!).sort()).toEqual(['p_job', 'p_late_reason', 'p_ended_at', 'p_started_at', 'p_note'].sort());
   expect(state.completions[0]).toMatchObject({ p_job: 'job1', p_note: null, p_late_reason: null });
 });
+
+test('hata-40: a signed-in worker who types an owner sheet address (job, product, spray, account) sees her own screen and no sheet; her bell still opens', async ({ page }) => {
+  await mock(page);
+  await page.goto('/');
+  await openSettings(page);
+  await page.getByTestId('sign-in').locator('input').first().fill('worker@example.org');
+  await page.getByTestId('signin-send').click();
+  await page.getByTestId('sign-in').locator('input').nth(1).fill('123456');
+  await page.getByTestId('signin-verify').click();
+  await expect(page.getByTestId('worker-job')).toHaveCount(1);
+  for (const kind of ['job', 'product', 'spray', 'account']) {
+    await page.evaluate((h) => { location.hash = h; }, `#/own/today/sheet/${kind}/job1`);
+    await page.reload();
+    await expect(page.getByTestId('worker-job'), kind).toHaveCount(1);
+    await expect(page.locator('.ds-sheet-layer'), kind).toHaveCount(0);
+  }
+  await page.evaluate((h) => { location.hash = h; }, '#/own/today/sheet/notices/owner');   // the owner's bell is not hers
+  await page.reload();
+  await expect(page.getByTestId('worker-job')).toHaveCount(1);
+  await expect(page.locator('.ds-sheet-layer')).toHaveCount(0);
+  await page.getByTestId('bell').click();
+  await expect(page.getByTestId('sheet-notices')).toBeVisible();
+});

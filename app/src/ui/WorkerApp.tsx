@@ -36,7 +36,7 @@ import { workerSentLine } from '../sync/saved-where';
 import { online } from './sync';
 import { showHeldUndo } from './Toast';
 import { useRows } from './useRows';
-import { workerView } from './nav';
+import { workerSelf, workerView } from './nav';
 import { ReiLines } from './ReiLines';
 import { reiToday } from '../summary/rei';
 
@@ -64,6 +64,7 @@ export function WorkerApp() {
   const me = people.find((w) => w.id === workerView.value) ?? people[0];
   const [noticeSeen, setNoticeSeen] = useState(true);
   useEffect(() => { const w = workerLang(); if (w) void ensureLang(w).then(() => { lang.value = w; }).catch(() => undefined); return restoreOwnerLang; }, []);      // the worker's language lives only while this view is open
+  useEffect(() => { workerSelf.value = me ? text(me.id) : undefined; }, [text(me?.id)]);
   useEffect(() => { void db.settings.get(`notice_seen_at:${text(me?.id)}`).then((r) => setNoticeSeen(r !== undefined)); }, [text(me?.id)]);
   const ackNotice = async () => { await putLocal(db, `notice_seen_at:${text(me?.id)}`, new Date().toISOString()); setNoticeSeen(true); };
   const [langOpen, setLangOpen] = useState(false);   // the four languages hide behind ONE button
