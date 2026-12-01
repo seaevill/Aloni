@@ -3,7 +3,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { DEMO_FARM_ID } from '../../src/config';
 import { AppDB, type Row } from '../../src/db/schema';
 import { importDemo, type PrototypeData } from '../../src/db/import-demo';
-import { actorId, deviceId, guardAppendOnly, pendingCount, pendingOps, put, putMany, putSetting, unsyncedIds } from '../../src/repo';
+import { actorId, deviceId, guardAppendOnly, pendingCount, pendingOps, pendingRecords, put, putMany, putSetting, unsyncedIds } from '../../src/repo';
 import { readFileSync } from 'node:fs';
 import { TEST_FARM_ID, newDb } from '../helpers/factories';
 import type { Table } from 'dexie';
@@ -55,6 +55,30 @@ describe('repo.put: one write path', () => {
     await put(db, 'parcels', row({ farm_id: DEMO_FARM_ID }));
     expect(pendingOps.value).toBe(1);
     expect([...unsyncedIds.value]).toEqual([a.id]);
+  });
+
+  // hata-73 (QA F4): the chip counts what the person DID, not the technical steps. One spray is one action but several outbox operations.
+  it('five actions, one of them a 4-step spray, are 5 records waiting (the operations are 9)', async () => {
+    const db = await newDb();
+    await put(db, 'parcels', row());
+    await put(db, 'parcels', row());
+    await put(db, 'parcels', row());
+    await putMany(db, [{ table: 'parcels', row: row() }, { table: 'parcels', row: row() }]);   // one action, 2 steps
+    await putMany(db, [{ table: 'parcels', row: row() }, { table: 'parcels', row: row() }, { table: 'parcels', row: row() }, { table: 'parcels', row: row() }]);   // one spray: 4 steps
+    expect(pendingOps.value).toBe(9);
+    expect(pendingRecords.value).toBe(5);
+  });
+
+  it('a demo write is never counted, and the count goes down when the server has taken the record', async () => {
+    const db = await newDb();
+    await put(db, 'parcels', row({ farm_id: DEMO_FARM_ID }));
+    expect(pendingRecords.value).toBe(0);
+    await putMany(db, [{ table: 'parcels', row: row() }, { table: 'parcels', row: row() }]);
+    expect(pendingRecords.value).toBe(1);
+    await db.outbox.toCollection().modify({ status: 'acked' });
+    const { refreshPending } = await import('../../src/repo');
+    await refreshPending(db);
+    expect(pendingRecords.value).toBe(0);
   });
 
   it('owner settings are queued too', async () => {

@@ -116,6 +116,8 @@ export const pendingCount = (db: AppDB): Promise<number> => db.outbox.where('sta
 
 /** What the screens show: how many records have not reached the server yet, and which ones (the unsynced dot). */
 export const pendingOps = signal(0);
+/** How many things the person DID are still waiting: one phone transaction (one spray = 4 operations) is ONE record. The chip says this number, never the technical one (hata-73). */
+export const pendingRecords = signal(0);
 export const unsyncedIds = signal<ReadonlySet<string>>(new Set());
 /** One mark per record from the outbox (E3): on the phone / sent / refused. */
 export const syncMarks = signal<ReadonlyMap<string, Mark>>(new Map());
@@ -126,6 +128,7 @@ export const unsentOps = signal(0);
 export async function refreshPending(db: AppDB): Promise<void> {
   const rows = await db.outbox.where('status').equals('pending').toArray();
   pendingOps.value = rows.length;
+  pendingRecords.value = new Set(rows.map((r) => r.group_id ?? r.op_id)).size;
   unsyncedIds.value = new Set(rows.map((r) => r.row_id));
   const all = await db.outbox.toArray();
   // a photo's record is acked before its bytes go up: until `media_up:<id>` is true it still says «phone», never «sent»
