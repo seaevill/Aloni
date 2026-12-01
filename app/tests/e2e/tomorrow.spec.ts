@@ -14,9 +14,8 @@ test('the demo farm shows tomorrow\'s fictional orders with one status chip per 
   const rows = board.getByTestId('tomorrow-row');
   expect(await rows.count()).toBeGreaterThan(0);
   const first = rows.first();
-  await expect(first.getByTestId('tomorrow-ordered')).toContainText(/\d/);
-  await expect(first.getByTestId('tomorrow-chip')).toHaveCount(1);                           // ONE chip: missing, covered or surplus
-  await expect(first.getByTestId('tomorrow-chip')).toContainText(/Λείπουν|Περισσεύουν|Καλύπτεται/);
+  await expect(first.getByTestId('tomorrow-facts')).toContainText(/^Παραγγέλθηκαν [\d,½¼¾]+ · στην αποθήκη: .+ · σήμερα κόπηκαν [\d,½¼¾]+$/);   // hata-67: facts, no shortfall chip
+  await expect(first.getByTestId('tomorrow-chip')).toHaveCount(0);
   await expect(first.getByTestId('tomorrow-supply')).toContainText('σε αναμονή');             // held plantings are shown apart and said not to count
   await expect(first.getByTestId('tomorrow-supply')).toContainText('δεν μετρούν');
 });

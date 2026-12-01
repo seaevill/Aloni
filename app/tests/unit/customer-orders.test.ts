@@ -72,3 +72,25 @@ describe('customerWeek (hata-21): a customer with crates on the dispatch board n
     expect(customerWeek(undefined, new Map(), 'u3', own)).toEqual({ kind: 'none' });
   });
 });
+
+import { clientIdOf, ordersOfCustomer } from '../../src/orders/customers';
+describe('hata-54: a customer id that already carries `own:` (the season Demo) is not prefixed a second time', () => {
+  it('clientIdOf is idempotent; a plain id still gets its prefix', () => {
+    expect(clientIdOf('own:season-A')).toBe('own:season-A');
+    expect(clientIdOf('cu1')).toBe('own:cu1');
+  });
+  it('an order typed for a prefixed customer joins that customer\'s client entry (one client, no `own:own:`)', () => {
+    const seeded: KlouvesOrders = { products: [{ id: 'd-sp', name: 'Σπανάκι' }], weeks: {}, skipped: 0, days: { '2026-11-23': { 'own:season-A': { 'd-sp': 8 } } }, clients: [{ id: 'own:season-A', name: 'Πελάτης Α' }] };
+    const r = addCustomerOrder(seeded, { 'd-sp': 'spinach' }, { customerId: 'own:season-A', customerName: 'Πελάτης Α', slug: 'spinach', cropName: 'Σπανάκι', day: '2026-11-24', crates: '10' });
+    if (!r.ok) throw new Error('x');
+    expect((r.orders.clients ?? []).map((c) => c.id)).toEqual(['own:season-A']);
+    expect(Object.keys(r.orders.days?.['2026-11-24'] ?? {})).toEqual(['own:season-A']);
+  });
+  it('ordersOfCustomer lists the lines under the own id AND the plain imported id, newest first (what customerWeek sums)', () => {
+    const o: KlouvesOrders = { products: [], weeks: {}, skipped: 0, clients: [],
+      days: { '2026-11-23': { 'own:season-A': { 'd-sp': 8, x: 1 } }, '2026-11-25': { 'own:u1': { 'own-crop:parsley': 2 }, u1: { 'd-sp': 3 } }, '2026-11-24': { other: { 'd-sp': 9 } } } };
+    const map = { 'd-sp': 'spinach', 'own-crop:parsley': 'parsley' };
+    expect(ordersOfCustomer(o, map, 'own:season-A')).toEqual([{ d: '2026-11-23', slug: 'spinach', n: 8 }]);
+    expect(ordersOfCustomer(o, map, 'u1')).toEqual([{ d: '2026-11-25', slug: 'parsley', n: 2 }, { d: '2026-11-25', slug: 'spinach', n: 3 }]);
+  });
+});
