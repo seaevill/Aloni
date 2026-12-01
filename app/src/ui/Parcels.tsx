@@ -1,6 +1,6 @@
 import { ParcelSketch } from './ParcelSketch';
 import { useEffect, useState } from 'preact/hooks';
-import { openParcelForm, openSheet } from './nav';
+import { openParcelForm, openSheet, reopenParcelId } from './nav';
 import { useBack } from './backstack';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { t } from '../i18n';
@@ -33,6 +33,7 @@ export function Parcels() {
   const q = useRows('parcels');
   const plantings = useRows('plantings'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
   useBack(adding || !!analysing || !!editing || !!shownId, () => { setAdding(false); setAnalysing(undefined); setEditing(undefined); setShownId(undefined); }, adding || !!editing);
+  useEffect(() => { if (reopenParcelId.value !== undefined) { setShownId(reopenParcelId.value); reopenParcelId.value = undefined; } }, [reopenParcelId.value]);   // Back from a crop page that was opened from this field's page (hata-37)
   useEffect(() => { if (openParcelForm.value) { openParcelForm.value = false; setAdding(true); } }, [openParcelForm.value]);
   if (adding) return <ParcelForm onDone={() => setAdding(false)} />;
   if (editing) return <ParcelForm existing={editing} onDone={() => setEditing(undefined)} />;

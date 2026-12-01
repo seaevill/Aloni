@@ -26,7 +26,7 @@ import { EditTrail } from './EditTrail';
 import { TOPO_KEYS } from './ParcelForm';
 import { STATUS_KEYS } from './PlantingForm';
 import { nameOf } from './screens';
-import { openCropId, tab } from './nav';
+import { cropFromParcelId, openCropId, tab } from './nav';
 import { useRows } from './useRows';
 import { useWeather } from './useWeather';
 import './parcel-page.css';
@@ -80,7 +80,7 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
     ['detail.elevation', parcel.elevation_m === undefined || parcel.elevation_m === null ? t('ui.unknown') : `${formatQty(parcel.elevation_m as number | string)} m`],
     ['detail.osde', text(parcel.opekepe_code) || t('ui.unknown')],
   ];
-  const openCrop = (crop: Row | undefined) => { if (!crop) return; openCropId.value = String(crop.id); tab.value = 'crops'; };   // the crop page lives in the Φυτά tab
+  const openCrop = (crop: Row | undefined) => { if (!crop) return; cropFromParcelId.value = text(parcel.id); openCropId.value = String(crop.id); tab.value = 'crops'; };   // the crop page lives in the Φυτά tab
   const shownEvents = allShown ? stream : stream.slice(0, SHOWN);
   return (
     <section class="detail parcel-page" data-testid="parcel-detail">
