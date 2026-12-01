@@ -301,7 +301,6 @@
   "spray.label.title": "Label for this product and this crop",
   "spray.by": "Sprayed by: {name}",
   "spray.planting": "{crop} · {parcel}",
-  "spray.error.fill": "Fill in what is missing: plantings, product, worker, time, dose and unit.",
   "spray.error.dose": "The dose must be above 0, e.g. 0,025.",
   "spray.error.qty": "Write the quantity taken from the lot, e.g. 0,25.",
   "spray.error.water": "Invalid water amount. Write e.g. 100.",
@@ -526,7 +525,6 @@
   "job.date": "Date",
   "job.save": "Assign",
   "job.saved": "The job was assigned to the worker.",
-  "job.error.fill": "Fill in what is missing: plantings, product, worker, date, dose and unit.",
   "job.error.unit": "Choose the dose unit.",
   "spray.flag.max_apps_exceeded": "Over the label's maximum applications",
   "spray.over.reason": "Why the maximum applications are exceeded",
@@ -818,5 +816,14 @@
   "timeline.irrigate.m3": "{n} m³",
   "timeline.irrigate.min": "{n} min",
   "timeline.observation": "Observation: {what}",
-  "timeline.cap": "Showing the {n} most recent records."
+  "timeline.cap": "Showing the {n} most recent records.",
+  "form.missing": "Still missing: {fields}.",
+  "form.missing.plantings": "plantings",
+  "form.missing.product": "product",
+  "form.missing.worker": "worker",
+  "form.missing.applicator": "worker",
+  "form.missing.plannedFor": "date",
+  "form.missing.time": "time",
+  "form.missing.dose": "dose",
+  "form.missing.doseUnit": "dose unit"
 }
