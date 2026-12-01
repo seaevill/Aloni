@@ -69,7 +69,7 @@ test('escape attempt: a waiting or unknown planting is never drawn among the fre
 test('a free row says the last harvest and its crates; the empty fields are ONE muted line; the big number opens the cut sheet', async ({ page }) => {
   await seasonDemo(page);
   const last = page.getByTestId('cut-last');
-  expect(await last.count(), 'some free planting has been cut before').toBeGreaterThan(0);
+  await expect(last.first(), 'some free planting has been cut before').toBeVisible();   // waits for the rows (WebKit draws them later)
   await expect(last.first()).toContainText(/κλούβ/);
   await expect(page.getByTestId('cut-empty')).toHaveCount(1);
   await expect(page.getByTestId('cut-empty')).toContainText('Χωρίς φύτευση');
