@@ -9,7 +9,7 @@ import { AppBar, List, Row } from './ds';
 import { Photos } from './Photos';
 import { MoreSettings } from './MoreSettings';
 import { lazyScreen } from './lazyScreen';
-import { openRegister, tab, workerView } from './nav';
+import { openBackup, openRegister, tab, workerView } from './nav';
 import { weeklyCopy } from '../content/weekly-report';
 import './more-v2.css';
 
@@ -42,8 +42,9 @@ function MenuIcon({ name }: { name: keyof typeof MENU_ICONS }) {
 }
 
 export function More() {
-  const [view, setView] = useState<'main' | 'info' | 'photos' | 'workers' | 'register' | 'orders' | 'weekly' | 'customers' | 'money' | 'settings'>(openRegister.value ? 'register' : 'main');
+  const [view, setView] = useState<'main' | 'info' | 'photos' | 'workers' | 'register' | 'orders' | 'weekly' | 'customers' | 'money' | 'settings'>(openRegister.value ? 'register' : openBackup.value ? 'settings' : 'main');
   useEffect(() => { openRegister.value = false; }, []);
+  useEffect(() => { if (openBackup.value) { openBackup.value = false; setView('settings'); } }, [openBackup.value]);
   useBack(view !== 'main', () => setView('main'));
   if (view === 'settings') return <MoreSettings onBack={() => setView('main')} />;
   if (view === 'info') return <Info onBack={() => setView('main')} />;
