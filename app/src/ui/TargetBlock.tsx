@@ -11,6 +11,7 @@ import { Chip } from './ds/Chip';
 import { ProgressRing } from './ds/ProgressRing';
 import { SheetFact } from './ds/DetailSheet';
 import { useRows } from './useRows';
+import { useSubmit } from './useSubmit';
 
 // The season target on the crop sheet (E6): the target the owner typed, the crates LOGGED since the start day, what remains, and a ring. Until the server table exists (SQL 0040) the target is kept on THIS phone only, and the sheet says so.
 const keyOf = (cropId: string): string => `season_target:${activeFarm.value}:${cropId}`;
@@ -28,6 +29,7 @@ const isTarget = (v: unknown): v is SeasonTarget => typeof v === 'object' && v !
 export function TargetBlock({ cropId }: { cropId: string }) {
   const plantings = useRows('plantings'); const harvests = useRows('job_harvest');
   const rows = useRows('crop_targets');
+  const { busy, submit } = useSubmit();
   const [server, setServer] = useState<boolean | null>(null);
   const [local, setLocal] = useState<SeasonTarget | undefined | null>(null);       // null = still reading (the phone-only target)
   const [editing, setEditing] = useState(false); const [crates, setCrates] = useState(''); const [since, setSince] = useState(''); const [bad, setBad] = useState<'crates' | 'since' | undefined>(undefined);
@@ -40,7 +42,7 @@ export function TargetBlock({ cropId }: { cropId: string }) {
     if (r.ok) void put(db, 'crop_targets', r.row, 'insert').then(() => delLocal(db, keyOf(cropId))).then(() => { setLocal(undefined); dataVersion.value++; });
   }, [server, rows.rows, stored, local, cropId]);
   if (server === null || local === null || (server && !rows.rows)) return null;
-  const save = async () => {
+  const save = () => submit(async () => {
     const r = parseTarget(crates, since);
     if (!r.ok) { setBad(r.why); return; }
     if (server) {
@@ -49,7 +51,7 @@ export function TargetBlock({ cropId }: { cropId: string }) {
       await put(db, 'crop_targets', row.row, 'insert'); dataVersion.value++;
     } else { await putLocal(db, keyOf(cropId), r.value); setLocal(r.value); }
     setEditing(false); setBad(undefined);
-  };
+  });
   const clear = async () => { await delLocal(db, keyOf(cropId)); setLocal(undefined); setEditing(false); };
   const editLabel = target ? t('ui.target.change') : t('ui.target.set');
   const edit = () => { setCrates(target?.crates ?? ''); setSince(target?.since ?? ''); setBad(undefined); setEditing(true); };
@@ -74,7 +76,7 @@ export function TargetBlock({ cropId }: { cropId: string }) {
           {bad === 'crates' && <p class="msg error" role="alert">{t('ui.target.err.crates')}</p>}
           <label class="field">{t('ui.target.since')}<input class="input" type="date" value={since} data-testid="target-since" onInput={(e) => setSince((e.target as HTMLInputElement).value)} /></label>
           {bad === 'since' && <p class="msg error" role="alert">{t('ui.target.err.since')}</p>}
-          <button type="button" class="btn" data-testid="target-save" onClick={() => void save()}>{t('ui.target.save')}</button>
+          <button type="button" class="btn" data-testid="target-save" disabled={busy} onClick={() => void save()}>{t('ui.target.save')}</button>
         </div>
       ) : (
         <>

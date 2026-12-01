@@ -7,6 +7,7 @@ import { delLocal, put, putLocal } from '../repo';
 import { buildDayNote } from '../owner-records/records';
 import { serverNotesOn } from '../owner-records/mode';
 import { useRows } from './useRows';
+import { useSubmit } from './useSubmit';
 import { Icon } from './icons/Icon';
 
 // Εργασίες → notes for the next days («＋ Σημείωση για αύριο»). The owner and the worker write and read them; a note a worker wrote is tagged «από εργάτη».
@@ -29,7 +30,8 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
       await delLocal(db, key(farm)); setLocal([]); dataVersion.value++;
     })();
   }, [server, local.length, farm]);
-  const add = async () => {
+  const { busy, submit } = useSubmit();
+  const add = () => submit(async () => {
     if (text.trim() === '') { setBad(true); return; }
     setBad(false);
     if (server) {
@@ -38,7 +40,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
       await put(db, 'day_notes', r.row, 'insert'); dataVersion.value++;
     } else { await putLocal(db, key(farm), [...local, { id: crypto.randomUUID(), day: nextDay(today), text: text.trim(), byWorker }]); await load(); }
     setText('');
-  };
+  });
   const notes: Note[] = server
     ? (rows.rows ?? []).filter((r) => !r.deleted_at && r.status !== 'deleted' && typeof r.for_day === 'string' && typeof r.text === 'string').map((r) => ({ id: String(r.id), day: String(r.for_day), text: String(r.text), byWorker: typeof r.from_worker === 'boolean' ? r.from_worker : byWorker }))
     : local;
@@ -50,7 +52,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
       {shown.map((n) => <div class="card" key={n.id} data-testid="note"><span>{n.text}</span><small>{formatDate(n.day)}</small>{n.byWorker && <small><b data-testid="note-by-worker">{t('ui.notes.fromworker')}</b></small>}</div>)}
       <label class="field"><span class="ds-muted">{t('ui.notes.placeholder')}</span><input class="input" value={text} maxLength={280} autoComplete="off" data-testid="note-text" onInput={(e) => setText((e.target as HTMLInputElement).value)} /></label>
       {bad && <p class="msg error" role="alert" data-testid="note-error">{t('ui.notes.err')}</p>}
-      <button class="btn secondary" data-testid="note-add" onClick={() => void add()}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.notes.add')}</button>
+      <button class="btn secondary" data-testid="note-add" disabled={busy} onClick={() => void add()}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.notes.add')}</button>
     </section>
   );
 }

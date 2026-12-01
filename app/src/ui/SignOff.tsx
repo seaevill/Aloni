@@ -7,6 +7,7 @@ import { MediaThumb } from './Photos';
 import { athensToday } from '../plantings/planting';
 import { put } from '../repo';
 import type { Row } from '../db/schema';
+import { useSubmit } from './useSubmit';
 
 /** Records that an agronomist approved EXACTLY these label values (name + real date), with a note and an optional photo of the label or the signature. The app does not check the claim; editing any value removes it. */
 export function SignOff({ row, onDone }: { row: Row; onDone: () => void }) {
@@ -26,14 +27,15 @@ export function SignOff({ row, onDone }: { row: Row; onDone: () => void }) {
     setPhotoFailed(r.result === 'error');
     if (r.id) setPhotoId(r.id);
   };
-  const save = async () => {
+  const { busy, submit } = useSubmit();
+  const save = () => submit(async () => {
     const tooLong = note.trim().length > NOTE_MAX;
     const signed = tooLong ? undefined : withSignOff(row, by, on, new Date().toISOString(), { note, ...(photoId ? { photoId } : {}) });
     if (!signed) { setFailed({ by: !tooLong && by.trim() === '', on: !tooLong && by.trim() !== '', note: tooLong }); return; }
     await put(db, 'label_uses', signed);
     dataVersion.value++;
     onDone();
-  };
+  });
   return (
     <div class="card" data-testid="signoff-form">
       <p class="muted">{t('signoff.note')}</p>
@@ -53,7 +55,7 @@ export function SignOff({ row, onDone }: { row: Row; onDone: () => void }) {
       <button class="btn secondary" data-testid="signoff-photo" onClick={() => file.current?.click()}>{t('signoff.photo')}</button>
       {photoId && <div class="photos"><MediaThumb id={photoId} /></div>}
       {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
-      <button class="btn" data-testid="signoff-save" onClick={() => void save()}>{t('product.save')}</button>
+      <button class="btn" data-testid="signoff-save" disabled={busy} onClick={() => void save()}>{t('product.save')}</button>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </div>
   );
