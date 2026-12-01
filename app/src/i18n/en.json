@@ -276,7 +276,7 @@
   "workers.add": "Add worker",
   "workers.empty": "No workers yet. They are needed to record who sprayed.",
   "workers.error.name": "Write a name.",
-  "workers.archived": "Worker archived.",
+  "workers.archived": "Worker archived. Their access to the farm ends.",
   "workers.saved": "Worker saved.",
   "workers.demo": "This is the demo. Choose \"My farm\" to add workers.",
   "spray.title": "Sprays",
