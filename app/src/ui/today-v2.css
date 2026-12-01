@@ -26,3 +26,5 @@
 .cutline .field-head .muted { font-size:var(--fs-meta); }   /* the field's name is the second line of the row's text: smaller, so name + field + chip stay on ONE line in WebKit too */
 /* the Μητρώο line sits 4 px lower in its button: the «＋» hops above the button and a page that has scrolled 24 px since still leaves it clear of the text (fab-overlap, WebKit) */
 .cond .today-register { padding:var(--sp-12) 0 var(--sp-4); }
+/* hata-71: Daylight mode at 320 px: the four weather tiles' text floors added up to 3 px more than the card, the page scrolled sideways; a smaller left padding gives it back */
+@media (max-width:359px) { html[data-sun] .wx-tile { padding-inline-start:var(--sp-4); } }
