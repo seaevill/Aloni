@@ -3,8 +3,7 @@ import { dataVersion, db, activeFarm } from '../db';
 import { t } from '../i18n';
 import { formatCrates, formatQty } from '../i18n/format';
 import { loadOrders } from '../orders/store';
-import { supplyByCrop } from '../orders/available';
-import { cutTodayBySlug, nextDay, tomorrowBoard } from '../orders/tomorrow';
+import { nextDay, tomorrowBoard } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { storeStock, type StoreLine } from '../stock/store-stock';
 import { loadDestinations } from '../stock/destination';
@@ -34,16 +33,15 @@ const ageChip = (l: StoreLine) => (l.ageDays === undefined ? null : <span data-t
 export function StoreStock() {
   const { lines, crops, today } = useHarvestData();
   const [tomorrow, setTomorrow] = useState<string | undefined>(undefined);
-  const harvests = useRows('job_harvest'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
+  const harvests = useRows('job_harvest');
   const farm = activeFarm.value;
   useEffect(() => {
     let live = true;
     void loadOrders(db, farm).then((o) => {
       if (!live) return;
       if (!o.orders?.days) { setTomorrow(t('ui.store.tomorrow.unknown')); return; }
-      const supply = supplyByCrop(new Date().toISOString(), crops, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], harvests.rows ?? [], labels.rows ?? []);
-      const board = tomorrowBoard(o.orders, o.map, supply, cutTodayBySlug(today, harvests.rows ?? [], plantings.rows ?? [], crops), nextDay(today));
-      setTomorrow(t('ui.store.tomorrow', { n: formatCrates(board.rows.reduce((a, r) => a + r.ordered, 0)) }));
+      const board = tomorrowBoard(o.orders, o.map, nextDay(today));
+      setTomorrow(t('ui.store.tomorrow', { n: formatCrates(Object.values(board.ordered).reduce((a, q) => a + q, Number('0'))) }));
     }).catch(() => { if (live) setTomorrow(t('ui.store.tomorrow.unknown')); });
     return () => { live = false; };
   }, [farm, dataVersion.value, crops.length, harvests.rows?.length]);
