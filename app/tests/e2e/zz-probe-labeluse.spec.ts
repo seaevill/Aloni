@@ -14,7 +14,7 @@ async function addProduct(page: Page) {
 }
 const inputs = (page: Page) => page.locator('main input.input');
 
-for (let i = 0; i < 25; i += 1) {
+for (let i = 0; i < 60; i += 1) {
   test(`PROBE labeluse edit fill ${i}`, async ({ page, browserName }) => {
     await iphone(page);
     await addProduct(page);
@@ -44,6 +44,7 @@ for (let i = 0; i < 25; i += 1) {
       const real = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!;
       Object.defineProperty(el, 'value', { configurable: true, get() { return real.get!.call(this); }, set(v: string) { w.__p.push(`${at()} setValue ${JSON.stringify(v)} (was ${JSON.stringify(real.get!.call(this))})`); real.set!.call(this, v); } });
     });
+    if (i % 2 === 1) await page.evaluate(() => { setInterval(() => { const t0 = performance.now(); while (performance.now() - t0 < 22) { /* main-thread jank, like a slow runner */ } }, 25); });
     await inputs(page).nth(3).fill('3');
     const snap = (label: string) => page.evaluate((l) => {
       const el = document.querySelector('[data-probe]') as HTMLInputElement | null;
@@ -55,7 +56,7 @@ for (let i = 0; i < 25; i += 1) {
     await page.waitForTimeout(450); const s2 = await snap('500ms');
     const events = await page.evaluate(() => (window as unknown as { __p: string[] }).__p);
     const bad = s0.nth3Value !== '3' || s1.nth3Value !== '3' || s2.nth3Value !== '3';
-    console.log(`PROBE ${bad ? 'BAD' : 'ok'} ${browserName} #${i} ${JSON.stringify([s0, s1, s2])} events=${JSON.stringify(events)}`);
+    console.log(`PROBE ${bad ? 'BAD' : 'ok'} ${browserName} #${i} jank=${i % 2 === 1} ${JSON.stringify([s0, s1, s2])} events=${JSON.stringify(events)}`);
     expect(true).toBe(true);
   });
 }
