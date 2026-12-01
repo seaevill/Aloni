@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-01",
+  "guncelleme": "2026-12-02",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -16,10 +16,166 @@
       "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-01",
-        "sonuc": "Başladı: kanıt paketi, kalite (çevrimdışı/eşitleme) ve geliştirici incelemesi koşuyor; ardından UX, ürün, çiftçi, ziraat bakışları; rapor Türkçe.",
+        "tarih": "2026-12-02",
+        "sonuc": "Rapor hazır (docs/urun/2026-12-01-urun-mukemmelligi.md): kanıt paketi (94 ekran, 21 görev ölçümü, 21 zincir bağlantısı, 70 metin), altı bakış açısı, öncelikli liste, üç alternatif Σήμερα tasarımı. Öncelikli liste ve ana ekran seçimi Bora'nın onayını bekliyor; o zamana dek erteleme_pe1 sürer. Kanıtta bulunan hatalar hata-50…hata-62 olarak sıraya girdi.",
         "pr": null
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-50",
+      "baslik": "[Hata, güvenlik görünürlüğü] Yeniden giriş (REI) süren tarladaki ekim «ελεύθερη» görünüyor (Σήμερα, «Κοπή σήμερα», sahip ve işçi hasat çipleri): Πευκάκια kırmızı REI satırı ile «Κόλιανδρο Πευκάκια ελεύθερη» aynı ekranda. YALNIZ GÖRÜNÜM: REI süren tarladaki ekim «serbest» yazmaz, tarlanın REI cümlesini gösterir; hasat kapısı (harvestGate, 0032) DEĞİŞMEZ — kapsam sorusu ev-37 (ziraat mühendisi). Kırmızı e2e önce.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-51",
+      "baslik": "[Hata] Hasat kaydedilince onay yazısı ekranın dışında kalıyor: sahip «Η συγκομιδή καταγράφηκε.» görünen alanın 991 px üstünde, işçi «Καταγράφηκαν 12 κλούβες» 691 px üstünde (kanıt B1, O4, W2). Çift kayıt riski (kayıtlar yalnız ekleme). Onay kaydırma konumunda görünmeli; kırmızı e2e 375×812 (sahip + işçi).",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-52",
+      "baslik": "[Hata, veri] Yedeğin indirilmesi BAŞLAR başlamaz «yedek alındı» sayılıyor (backup/export.ts:11-13 → markBackupDone): iPhone kaydetme penceresi iptal edilse de Σήμερa yedek hatırlatması 7 gün kalkıyor (kalite F2). Yedek ancak dosya kaydedildiği doğrulanınca (paylaşım sonucu ya da «Το αποθήκευσα» dokunuşu, dosya adı ve boyutuyla) sayılmalı. Kırmızı test önce.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-53",
+      "baslik": "[Hata, güvenlik] «Ίδια με την ετικέτα» düğmesi imzasız ve «ΑΠΟΚΛΕΙΣΜΕΝΟ» etiketlerde de çıkıyor (SprayForm.tsx:149, JobForm.tsx:61; kanıt B10): kart «δεν μπορεί να χρησιμοποιηθεί» derken altında dozu kopyalayan düğme var. Düğme yalnız imzalı tek değerli etikette görünsün (dv-25 metni de böyle diyor). Doz değeri değişmez, kural değişmez; kırmızı e2e önce.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-54",
+      "baslik": "[Hata] Sezon Demo müşterileri: Πελάτες listesinde «Αυτή την εβδομάδα: 70½ κλούβες» varken müşteri sayfası «Δεν υπάρχουν παραγγελίες» diyor; sayfadan eklenen sipariş aynı müşteri için ikinci kart açıyor (kanıt B2; db/demo-season/people.ts:20 kimliği zaten own: önekli, orders/customers.ts tekrar önekliyor). Kırmızı test önce.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-55",
+      "baslik": "[Hata] Ψεκασμός ataması eksik alan uyarısı doldurulmuş alanları da sayıyor: doz ve birim boşken «Συμπληρώστε ό,τι λείπει: φυτείες, προϊόν, εργάτη, ημερομηνία, δόση και μονάδα.» (kanıt B4, O5-spray). Yalnız gerçekten eksik olanları saysın. Kırmızı test önce.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-56",
+      "baslik": "[Hata] «Τι έγινε σήμερα»: tek ilaçlama için «Σήμερα έγινε 1 δουλειά» ama altında «Αναλυτικά (2)» ve açınca aynı ilaçlama iki satır (kanıt B5, D8b). Sayı ve liste aynı şeyi saysın. Kırmızı test önce.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-57",
+      "baslik": "[Hata] Çevrimdışı çipi ekran başlığını örtüyor: çip [109,8,266,44] başlık «Σήμερα» [16,9,239,43] üstünde, «Σήμερ» okunuyor; aşağıda «Αρχείο ψεκασμών…» satırını örtüyor (kalite F8). Çip uygulama çubuğunda kendi yerine. Kırmızı e2e 320/375/390.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-58",
+      "baslik": "[Hata] Sezon Demo saat 07:00'de bugünkü ilaçlamayı 09:00'da «bitti» gösteriyor (zil «Η εργασία ολοκληρώθηκε · 09:00», «Τι έγινε σήμερα» 1 iş) — gelecekteki olay geçmiş gibi (kanıt B6). Demo kayıtları saatten sonra olmasın ya da gelecek kayıt «yapıldı» sayılmasın.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-59",
+      "baslik": "[Hata] Hasat formu ve işçi «Συγκομιδή»: «Μαϊντανός Προγραμματισμένη» çipinin yazısı taşıyor (164 px çip, 192 px yazı; kanıt B3). Kırmızı e2e 320/375.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-60",
+      "baslik": "[Hata, test] Saate bağlı düşen test: demo-screens.spec.ts:72 (hava «12 ώρες») günün belli saatlerinde main'de de kırmızı (hata-41/44 ajanı bildirdi). Kök neden; gevşetme yok.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-61",
+      "baslik": "[Hata, test] useBack sayfa geçmiş kaydını boyamadan SONRA bir efektte itiyor; hata-47 testi history.state.aloni===1 bekleyerek geçiyor (bekçi SHOULD #914). Kaydı yerleşim efektinde/eşzamanlı itmek; backstack skip yolunda writeSheet için doğrudan test. Gevşetme yok.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-62",
+      "baslik": "[Hata, test] backup.spec.ts:31 ikinci telefon için localhost:4173 sabit (paylaşılan makinede başka sürüme bağlanıyor); live-golive:53,77,89,106 Chromium'da kaydet → history.back() → reload çakışması (ERR_ABORTED); çevrimdışı favicon isteği konsol hatası sayılıyor (9 spec). Kök neden; gevşetme yok. Kaynak: kalite T4 ve test koşusu.",
+      "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
+      "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
@@ -1590,7 +1746,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1601,7 +1757,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1612,7 +1768,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1647,7 +1803,11 @@
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "pe-1 kalite incelemesi tarayıcıda yeniden üretti: iki telefon aynı tarlayı çevrimdışı düzenleyince A'nın ad değişikliği ve değişiklik geçmişi A'da, B'de ve sunucuda kayboluyor; çip «Ο συγχρονισμός δουλεύει» diyor, reddedilen işaret yok (0012_phone_contract.sql:66-74 bütün satırı yazıyor, repo/sync-apply.ts:58,62). TECH-SPEC:149 alan başına son-yazan-kazanır diyor. Kırmızı iki cihaz testi önce.",
+        "pr": null
+      },
       "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
     },
     {
@@ -1799,7 +1959,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1822,7 +1982,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1833,7 +1993,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -2959,7 +3119,13 @@
       "dv-11b": "sirada",
       "ar-21": "sirada",
       "dv-17": "calisiyor",
-      "dl-1": "calisiyor"
+      "dl-1": "calisiyor",
+      "ev-17": "sirada",
+      "ev-18": "sirada",
+      "ev-21": "sirada",
+      "ev-51": "sirada",
+      "ev-53": "sirada",
+      "ev-54": "sirada"
     }
   }
 }
