@@ -2330,20 +2330,50 @@
       "baslik": "[Hata] Tekrarlayan düşen test: app/tests/e2e/labeluse.spec.ts:119 (onay sayacı «3» beklenirken boş geliyor). Gece ve sabah birkaç PR'da CI shard 2'de düştü, yeniden koşunca geçti. Kök nedeni bulunacak (test beklemesi mi, sayaç geç mi doluyor); assertion gevşetilmeden düzeltilecek.",
       "kaynak": "sabah 2026-12-01 bulguları (sağ kol)",
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #889, squash b635c8f), sabah devamı: önce kırmızı test, bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil. Kök neden: BackBar kapanışındaki gecikmeli odak geri verme (requestAnimationFrame) yeni formda yazılan rakamı «Αποθήκευση» düğmesine kaydırıyordu (yavaş cihazda etiket değeri kaybı: Μέγιστες εφαρμογές boş, PHI eski değer). Düzeltme: odak yalnız kimse bir kutuda değilken geri verilir; labeluse testi değişmedi.",
+        "pr": 889
+      }
     },
     {
       "id": "hata-37",
       "baslik": "[Hata] Geri tuşu: Tarla sayfasında bir ekim satırından ürün sayfasına geçip «Πίσω» denince Φυτά listesine dönüyor; açıldığı tarla sayfasına dönmeli (sabah ekran turunda görüldü, dv-19/dv-20 sonrası). Önce kırmızı e2e testi (tarla → ekim satırı → ürün → geri = aynı tarla sayfası).",
       "kaynak": "sabah 2026-12-01 bulguları (sağ kol)",
       "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #888, squash 54d0acb), sabah devamı: önce kırmızı test, bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil. Kök neden: tarla sayfasındaki ekim satırı ürün sayfasını Φυτά sekmesine geçerek açıyordu, tarla sayfası düşüyordu.",
+        "pr": 888
+      }
+    },
+    {
+      "id": "dv-11b",
+      "baslik": "[Tasarım] dv-11'in ikinci parçası (450 satır sınırı yüzünden bölündü): Demo'daki «Προβολή εργάτη» satırı Άλλα'dan Ρυθμίσεις içine taşınır (PLAN.md §4); testlerde ortak openWorkerView yardımcısı (~45 dosyada birer satır, ~190 satır). dv-11a (#887) birleştikten sonra.",
+      "kaynak": "sabah 2026-12-01 (sağ kol)",
+      "onay": "Bora 29 Kasım 2026: dv-11 onaylı plan (PLAN.md §4); bölme dv-11 kapsamında.",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-38",
+      "baslik": "[Hata] dv-11 bekçi notu (#887): yeni quick-fab-away davranışının (sayfa düğmesini örterse «+» gizlenir) kendi testi yok; gözlem (Παρατήρηση) yalnız Σήμερα'daki «+» ile açılıyor. Test: «+» gizlendiği her durumda gözlem yine ulaşılabilir olmalı (kırmızı test önce); gerekiyorsa «+» gizlenmek yerine yukarı kayar. dv-11a (#887) birleştikten sonra.",
+      "kaynak": "sabah 2026-12-01 (sağ kol)",
+      "onay": "Bora 29 Kasım 2026: hata düzeltme izni («Evet, ikisine de»); dv-11 kapsamının takibi.",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
     }
