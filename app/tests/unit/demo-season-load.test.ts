@@ -76,10 +76,10 @@ describe('Demo season (queue item 32a)', () => {
 
 describe('Demo season sprays and stock (queue item 32b)', () => {
   const NOWMS = Date.parse(`${TODAY}T14:00:00Z`);
-  it('nine sprays through the real builder; doses are the label records\' own text; one lot per product with a quantity', async () => {
+  it('ten sprays through the real builder; doses are the label records\' own text; one lot per product with a quantity', async () => {
     const db = await load();
     const sprays = await db.job_spray.toArray();
-    expect(sprays).toHaveLength(9);
+    expect(sprays).toHaveLength(10);
     const labels = await db.label_uses.toArray();
     for (const s of sprays) { const l = labels.find((x) => x.id === s.label_use_id); expect(l, String(s.id)).toBeDefined(); expect(s.dose_str).toBe(l!.dose_min); expect(s.dose_unit).toBe(l!.dose_unit); }
     expect((await db.workers.where('farm_id').equals(DEMO_FARM_ID).toArray()).map((w) => w.name)).toEqual(expect.arrayContaining(['Νίκος', 'Ελένη', 'Θεόδωρος']));
@@ -99,7 +99,7 @@ describe('Demo season sprays and stock (queue item 32b)', () => {
     expect(empty).toBeDefined();
     const lot = await db.stock_lots.get(String(empty!.lot_key)); const mv = (await db.stock_movements.toArray()).filter((m) => m.lot_key === lot!.lot_key);
     expect(mv.map((m) => `${String(m.direction)}${String(m.qty_str)}`).sort()).toEqual(['in0.1', 'out0.1']);   // received 0,1 L, sprayed 0,1 L: balance exactly 0
-    expect(jobs.filter((j) => j.kind === 'spray' && j.status === 'done')).toHaveLength(9);
+    expect(jobs.filter((j) => j.kind === 'spray' && j.status === 'done')).toHaveLength(10);
   });
 });
 
