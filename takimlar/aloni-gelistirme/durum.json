@@ -1168,11 +1168,15 @@
       "baslik": "[Tasarım] Ürün sayfası 1: küçük başlık (44 px çizim adın yanında, Latince ad 14 px italik), durum satırı, CropDetail ve Crops.tsx'teki iki ekim listesi tek «Φυτεύσεις» listesi; satır ekim sayfasını açar (çizim, gübre planı, kapalı 14 günlük hava, düzenle, arşivle, iz); «Φυτείες N» yinelemesi kalkar; son ilaçlama listenin altında. Bitti sayılır: Σπανάκι ≤ 2.300 px, ekim başlığı bir kez, son ilaçlama üstü ≤ 1.000 px, düzenle ve arşivle ≤ 2 dokunuş (e2e). ~350 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-18-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 24; council/2-flows.md S9; council/1-visual.md §4 dilim 11",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #880, squash 535de08), sabah devamı: bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil; tasarım işi «Quota night» kuralıyla önizlemesiz.",
+        "pr": 880
+      },
       "gosterim": true
     },
     {
@@ -1180,11 +1184,15 @@
       "baslik": "[Tasarım] Ürün sayfası 2: «Ιστορικό καλλιέργειας» bölümü (hasat hızı, yıl karşılaştırması, tohum); Συμβουλές ve Οδηγός satır olarak en altta. Bitti sayılır: Σπανάκι ≤ 2.000 px, üç kartın içeriği yeni bölümden açılır (e2e). ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-19-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 25; council/2-flows.md S10",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #885, squash 9e3db77), sabah devamı: bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil; tasarım işi «Quota night» kuralıyla önizlemesiz.",
+        "pr": 885
+      },
       "gosterim": true
     },
     {
@@ -1208,11 +1216,15 @@
       "baslik": "[Tasarım] Tarla sayfası sırası: çizim sayfa başlığı (ekim etiketleriyle) → ana bilgiler (alan, «1 από 2 ελεύθερες», etkin REI satırı, son ilaçlama, bugünün hava satırı) → Φυτεύσεις satırları (ürün sayfasını açar) → son ilaçlamalarla birleşik Χρονολόγιο (her ilaçlama satırında ürün adı, 10 satır + «Όλο ›») → Καταγραφές → Απόδοση, Νερό → Στοιχεία χωραφιού (ΚΑΕΚ/ΟΣΔΕ en son, bilinmeyen «άγνωστο», «—» değil). Bitti sayılır: Πευκάκια ≤ 2.800 px, Φυτεύσεις üstü ≤ 450 px, Χρονολόγιο üstü ≤ 1.200 px, ΚΑΕΚ Αναλύσεις'ten önceki son kart, her ilaçlama satırında ürün adı (test). ~400 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-20-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 27; council/2-flows.md S11; council/1-visual.md §4 dilim 12; ev-42 (sayfa kısmı) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #883, squash b54e22f), sabah devamı: bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil; tasarım işi «Quota night» kuralıyla önizlemesiz.",
+        "pr": 883
+      },
       "gosterim": true
     },
     {
@@ -1220,11 +1232,15 @@
       "baslik": "[Tasarım] Φυτά ve Χωράφια listeleri: satırda ürün karesi, durum çipi, 7 günlük kasa, tarla adları; karışık tarlada «1 από 2 ελεύθερες»; «Έτοιμο για κοπή» → «Χωρίς αναμονή» (el/tr/en/hi); liste başlığında sayı satırı (dv-6). Bitti sayılır: Demo Μεγάλος Κάμπος «1 από 2» gösterir, «Έτοιμο για κοπή» metni kalmaz, beklemedeki ekim asla serbest sayılmaz (mevcut test). ~350 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-21-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 28; council/2-flows.md S12; council/1-visual.md §4 dilim 14; ev-42 (liste kısmı) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #884, squash b6a0d22), sabah devamı: bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil; tasarım işi «Quota night» kuralıyla önizlemesiz.",
+        "pr": 884
+      },
       "gosterim": true
     },
     {
@@ -2308,6 +2324,28 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
+    },
+    {
+      "id": "hata-36",
+      "baslik": "[Hata] Tekrarlayan düşen test: app/tests/e2e/labeluse.spec.ts:119 (onay sayacı «3» beklenirken boş geliyor). Gece ve sabah birkaç PR'da CI shard 2'de düştü, yeniden koşunca geçti. Kök nedeni bulunacak (test beklemesi mi, sayaç geç mi doluyor); assertion gevşetilmeden düzeltilecek.",
+      "kaynak": "sabah 2026-12-01 bulguları (sağ kol)",
+      "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-37",
+      "baslik": "[Hata] Geri tuşu: Tarla sayfasında bir ekim satırından ürün sayfasına geçip «Πίσω» denince Φυτά listesine dönüyor; açıldığı tarla sayfasına dönmeli (sabah ekran turunda görüldü, dv-19/dv-20 sonrası). Önce kırmızı e2e testi (tarla → ekim satırı → ürün → geri = aynı tarla sayfası).",
+      "kaynak": "sabah 2026-12-01 bulguları (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     }
   ],
   "biten": [
@@ -2566,7 +2604,8 @@
     "Gece 1 Aralık (sağ kol): hata-25 — Hintçe yalnız işçi ekranındaki anahtarlar için eşit tutuldu (149 anahtar); 7 yeni Hintçe metin kontrol edilmedi («προς έλεγχο», tp-17).",
     "Gece 1 Aralık (sağ kol): dt-6 — «σε αναμονή» tonu hâlâ kum saati (tasarım galerisi testi 8 ton = 8 simge istiyor); kilit mi olsun? dt-7 — dil düğmeleri «EL/TR/EN/HI» mi, «Ελληνικά · Türkçe · English · हिन्दी» mi?",
     "2026-12-01 (hata-16, bekçi notu): işçi arşivlenince telefonda ve worker_cards satırında soyad/telefon artık siliniyor, ama sunucunun denetim günlüğü (write_audit) eski soyad/telefonu tutuyor. Gizlilik metnindeki «çalışma bitince silinir» sözü bunu da kapsıyor mu? Kapsıyorsa sunucu SQL işi gerekir (avukat sorusu tp-20 ile birlikte; Bora onayı).",
-    "1 Aralık (sağ kol): dt-4 bulgu 88 — işçi ekranında Demo şeridi en üste alınsın mı? Bunun için worker.worker-data ekran bütçesi 186 → ~206 px yükselmeli (bütçeler yalnız senin onayınla yükselir)."
+    "1 Aralık (sağ kol): dt-4 bulgu 88 — işçi ekranında Demo şeridi en üste alınsın mı? Bunun için worker.worker-data ekran bütçesi 186 → ~206 px yükselmeli (bütçeler yalnız senin onayınla yükselir).",
+    "1 Aralık (sağ kol): sözlük kontrolü — yeni Yunanca metinler: «Χωρίς αναμονή» (Φυτά listesinde ürün çipi, dv-21), «N από M ελεύθερες» (Χωράφια listesinde tarla çipi, dv-21), ürün sayfası durum cümlesi «Για κοπή: n από m φυτεύσεις · επόμενη ελεύθερη … · Άγνωστη αναμονή: k» (dv-18, PLAN.md'den alındı). Sözlükte yoklar; uygun mu, başka söz mü?"
   ],
   "gunluk": {
     "tarih": "2026-12-01",
