@@ -1,3 +1,4 @@
+import { activeFarm, realFarmId } from '../db';
 import { TargetBlock } from './TargetBlock';
 import { formatDate, t } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
@@ -11,6 +12,7 @@ import { Icon } from './icons/Icon';
 import { DetailSheet, SheetFact } from './ds/DetailSheet';
 import { ListRow } from './ds/Surfaces';
 import { nameOf } from './screens';
+import { PlantingSheet } from './PlantingSheet';
 import { openSheet, type Tab } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
@@ -102,7 +104,7 @@ function CropSheet({ id, close }: SheetProps) {
       <TargetBlock cropId={id} />
       <h3>{t('ui.sheet.crop.plantings')}</h3>
       {s.plantings.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crop.plantings.none')}</p>}
-      {s.plantings.map((p) => <ListRow key={p.id} heading={p.parcel === '' ? t('ui.unknown') : p.parcel} meta={p.area === '' ? t('ui.sheet.area.unknown') : formatArea(p.area)} />)}
+      {s.plantings.map((p) => <ListRow key={p.id} heading={p.parcel === '' ? t('ui.unknown') : p.parcel} meta={p.area === '' ? t('ui.sheet.area.unknown') : formatArea(p.area)} onClick={() => openSheet('planting', p.id)} />)}   {/* hata-46: a row you can tap opens the planting sheet */}
     </DetailSheet>
   );
 }
@@ -111,4 +113,15 @@ registerSheet('crates', CratesSheet);
 registerSheet('parcels', ParcelsSheet);
 registerSheet('crops', CropsSheet);
 registerSheet('cut', CutSheet);
+
+/** hata-46: one planting from a crop's sheet: the SAME planting sheet the crop page opens. Close (or Back) returns to that crop's sheet; a planting that no longer exists says so. */
+function PlantingById({ id, close }: SheetProps) {
+  const plantings = useRows('plantings'); const parcels = useRows('parcels');
+  if (!plantings.rows || !parcels.rows) return null;
+  const p = plantings.rows.find((x) => x.id === id && !x.deleted_at);
+  if (!p) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
+  return <PlantingSheet p={p} plantings={plantings.rows} parcels={parcels.rows} demo={activeFarm.value !== realFarmId.value} onClose={typeof p.crop_id === 'string' ? () => openCropSheet(p.crop_id) : close} />;
+}
+
 registerSheet('crop', CropSheet);
+registerSheet('planting', PlantingById);

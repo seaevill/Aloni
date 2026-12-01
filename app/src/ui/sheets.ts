@@ -11,7 +11,7 @@ export const sheetComponent = (kind: string): ComponentType<SheetProps> | undefi
  *  a kind is shown to a worker ONLY if it is listed here (deny by default). Everything else is owner-only. tests/unit/sheet-audience.test.ts fails when a registered kind is in neither list. */
 export const WORKER_SHEETS: readonly string[] = ['notices'];   // the worker's own bell (Bell on WorkerApp): notices about her own jobs; no dose, no stock, no prices
 export const OWNER_SHEETS: readonly string[] = [
-  'account', 'agsheet', 'crate', 'crates', 'crop', 'crops', 'cut', 'done', 'install', 'invite', 'job', 'jobs', 'loads', 'parcels', 'product', 'refused', 'spray', 'spraycalc', 'store', 'tomorrow', 'wait', 'weather', 'whatsnew', 'worker',
+  'account', 'agsheet', 'crate', 'crates', 'crop', 'crops', 'cut', 'done', 'install', 'invite', 'job', 'jobs', 'loads', 'parcels', 'planting', 'product', 'refused', 'spray', 'spraycalc', 'store', 'tomorrow', 'wait', 'weather', 'whatsnew', 'worker',
 ];
 /** A worker's bell is HER bell: «notices» opens only with her own `worker-<id>`; «owner» or another worker's id is refused. 'wait' = her row is not known yet (nothing shows, the address is kept). */
 export const workerSheetAccess = (kind: string, id: string, self: string | undefined): 'allow' | 'deny' | 'wait' => {
