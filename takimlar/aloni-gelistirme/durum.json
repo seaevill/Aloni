@@ -7,6 +7,22 @@
   "simdi": null,
   "sirada": [
     {
+      "id": "pe-1",
+      "baslik": "[Program, Bora kararı] Ürün mükemmelliği: önce kanıta dayalı durum raporu (ekranlar, dokunma sayısı ve süre ölçümü, tekrar eden bilgi, sipariş → iş → hasat → depo → sevkiyat bağlantıları, el/tr/en dil, çevrimdışı ve eşitleme testi), altı bakış açısı (UX, ürün yöneticisi, çiftçi, ziraat mühendisi, geliştirici, kalite), sonra öncelikli liste (her öneride fayda, maliyet, risk, başarı ölçütü) ve alternatif Σήμερα tasarımları. Testler gevşemez; ilaçlama/hasat güvenlik kuralları değişmez; üretime dokunulmaz.",
+      "kaynak": "Bora sohbeti 2026-12-01",
+      "onay": "Bora 1 Aralık 2026 (sohbet), «ALONI — Product Excellence Program»: «Bundan sonraki temel amacımız daha fazla özellik eklemek değil, çiftçinin daha az zaman ve enerji harcayarak günlük operasyonlarını yönetmesini sağlamaktır.» … «Yeni özelliklerden önce mevcut fonksiyonların kullanılabilirliğini değerlendirin.» … «İlk olarak mevcut durumun kanıta dayalı raporunu, ardından önceliklendirilmiş geliştirme listesini ve alternatif ana ekran tasarımlarını hazırlayın.» … «Mevcut testleri gevşetmeyin. İlaçlama ve hasat güvenliği kurallarını değiştirmeyin. Üretim ortamına doğrudan müdahale etmeyin.» … «Mevcut tasarım kimliğini, güvenlik kurallarını, veri mimarisini ve yetkilendirme sistemini koruyun.»",
+      "sahip": "sag-kol",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Başladı: kanıt paketi, kalite (çevrimdışı/eşitleme) ve geliştirici incelemesi koşuyor; ardından UX, ürün, çiftçi, ziraat bakışları; rapor Türkçe.",
+        "pr": null
+      },
+      "gosterim": false
+    },
+    {
       "id": "is-6b-4",
       "baslik": "Σήμερα yinelenen sayılar, 4. parça (is-6b-3'ün kalanı): (a) «Χωράφια χωρίς αναμονή» ile «Για κοπή σήμερα» farklı birim sayıyor — hangisinin kalacağı Bora'nın cevabına bağlı; (c) QuickAdd ile sayfadaki spray/harvest/job düğmelerinin tekrarı — hangisinin kalacağı Bora'nın cevabına bağlı, düğme işlevi silinmez. Özellik kaybı yok; testler gevşetilmez; 375 px önce/sonra görüntü.",
       "kaynak": "is-6b-3'ün bölünen kalanı (PR #635); özgün kaynak: Bora, 27 Kasım 2026: çiftçilerden ve gerçek kullanıcılardan gelen geri bildirim",
@@ -1022,7 +1038,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1163,7 +1179,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1271,7 +1287,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1283,7 +1299,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1295,7 +1311,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1307,7 +1323,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1319,7 +1335,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1331,7 +1347,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1343,7 +1359,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1355,7 +1371,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1367,7 +1383,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1379,7 +1395,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1390,7 +1406,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1402,7 +1418,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1414,7 +1430,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1426,7 +1442,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1438,7 +1454,7 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1653,7 +1669,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1664,7 +1680,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1687,7 +1703,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1749,7 +1765,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1760,7 +1776,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1828,7 +1844,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1839,7 +1855,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1850,7 +1866,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1861,7 +1877,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1872,7 +1888,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1883,7 +1899,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1894,7 +1910,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1905,7 +1921,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1916,7 +1932,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1927,7 +1943,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1938,7 +1954,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1949,7 +1965,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1960,7 +1976,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1971,7 +1987,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -1982,7 +1998,7 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -2065,7 +2081,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 23)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
@@ -2077,7 +2093,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 6)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
@@ -2090,7 +2106,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 7)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
@@ -2103,7 +2119,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 8)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
@@ -2116,7 +2132,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 21)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 21): okuma için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
@@ -2128,7 +2144,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 15)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 15): «Δεν έγινε» için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
@@ -2140,7 +2156,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 13)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 13a): varış yeri isteğe bağlı, boş = bilinmiyor, varsayılan yok; «Δεν ξέρω» seçeneği eklenmez. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
@@ -2152,7 +2168,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 14)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
@@ -2188,7 +2204,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 22)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 22): metin «η ώρα του κινητού είναι λάθος» ve saat düzelene kadar hasat kapısı kapalı. İfade docs/i18n/glossary-el.md'de yok; Bora'nın bu tam metni onaylaması kural 5 için terim onayı sayılır, ekip PR'ında sözlüğe kaynağıyla («Bora, 30 Kasım 2026, BORA.md madde 22») eklenir. hata-13 (algılama) birleştikten sonra."
@@ -2200,7 +2216,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 12)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 12a): her tarlaya numara + renk; numarayı ve rengi Bora seçer (uygulama atamaz, uydurmaz), tarladaki direği Bora boyar. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
@@ -2224,7 +2240,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 16)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 16a). Belge kuralının yasal dayanağı doğrulanmadı (işçi bildirisi); karar Bora'nın. KKD satırı bu işe dahil değil (★ yok, bekleyen_kararlar). SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
@@ -2236,7 +2252,7 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 17)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 17a). RoPA notu (işçi başına kasa geçmişi tutulmaz) ayrı soru olarak bekleyen_kararlar'da. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
@@ -2367,7 +2383,7 @@
       "onay": "Bora 29 Kasım 2026: dv-11 onaylı plan (PLAN.md §4); bölme dv-11 kapsamında.",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null
     },
@@ -2422,7 +2438,7 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «Havaya bastım … saatlik veriler var gün için ancak o saatlere bastığımda ben detaylı veri görmek istiyorum»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-01",
@@ -2438,12 +2454,12 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «uygulamanın genel dili insan dili gibi değil çok yapay tüm uygulama için konuşuyorum … Bugün pachi shildeki tarlanızdan 2 kasa ıspanak megara bölgesinden 4 kasa roka hasat edildi … tüm alanlara entegre etmemiz lazım … eline bunu alan bir çiftçi bu ne bu nedir diye keşfedene kadar uygulamadan sıkılır»",
       "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-01",
-        "sonuc": "Adım 2 ve 3 sürüyor: VOICE.md §6 PR 1 (#898), PR 2 Σήμερα sayfaları (#905, 2fb7c5f), PR 3 «Τι έγινε σήμερα» işlevi (#908, 9059db8) ve ekranı (#909, 3310f82) birleşti. #909'da iki yükleme yarışı bulunup kapatıldı (blok, «hiçbir şey yazılmadı» satırı ve «Αναλυτικά» sayısı yalnız bütün kaynaklar yüklenince görünür; WebKit'te de çalışan yavaş telefon testi). Sırada: PR 3b — cümleleri gövde boyutuna büyütmek (ölçüm: today.height 2076, izin 2042; bütçe ölçülerek yükseltilir, DECISIONS satırı); PR 4 (Παραγγελίες ve depo, VOICE §2 satır 13–20). PR 10 notları: satır 8 birimli değer, «ελεύθερα»/«Beklemesi yok» → «χωρίς αναμονή»/«Bekleme süresi yok», tr sayfa başlıkları «Kasalar, 7 gün»/«Kasa, tüm kayıtlı», «5 ekim» ay adı gibi okunuyor, alt çubuk «Parseller» → «Tarlalar», ui.job.cut tr «en erken kesim». Takip: telefon hedefleri kayıttan/çiftlik değişiminden sonra yeniden okunurken kısa pencere; yükleme hatasında sebep satırı.",
-        "pr": 909
+        "sonuc": "PR 1 (#898), PR 2 (#905), PR 3 işlev (#908) ve ekran (#909), PR 3b gövde boyutu (#911, c0bd9fb; today bütçesi ölçülerek yükseldi, DECISIONS satırı) birleşti. PR 4 (Παραγγελίες ve depo) ve sonrası pe-1 dil incelemesinden sonra; PR 10 notları ve takipler önceki kayıtta duruyor.",
+        "pr": 911
       },
       "gosterim": false,
       "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»"
@@ -2487,9 +2503,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR açık (#913), sağ kolun ajanı çalışıyor; bekçi ve CI bekleniyor.",
+        "pr": 913
+      },
       "gosterim": false
     },
     {
@@ -2531,9 +2551,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR açık (#914), sağ kolun ajanı çalışıyor; bekçi ve CI bekleniyor.",
+        "pr": 914
+      },
       "gosterim": false
     },
     {
@@ -2575,9 +2599,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #912, squash bc05bca): Σήμερα tarla listesindeki satırlar tarla sayfasını, iş detayındaki ekim satırları ekim sayfasını açar (kayıtlı sayfa türleri, OWNER_SHEETS, geri ile dönüş, yeniden yükleme testli). Bekçi SHOULD (giderildi): örnek tarla çizimi yalnız Demo çiftlikte; PlantingSheet'teki aynı açık da kapandı, kaçış testi eklendi. Takip: ParcelSheet ile ParcelDetail aynı bilgi satırlarını iki yerde üretiyor, ortak yardımcıya alınmalı (pe-1 tekrar listesine girdi).",
+        "pr": 912
+      },
       "gosterim": false
     },
     {
@@ -2585,6 +2613,18 @@
       "baslik": "[Hata, düşük öncelik] (1) demo-load'a basıp beklemeden alt çubuğa dokunan diğer testler (demo-practice.spec.ts:17,65; demo-season-walk.spec.ts:28 ve benzerleri) loadDemoAndSettle'a geçsin; (2) Demo yüklenirken alt çubuk yeniden mi kuruluyor, bu gerekli mi (gerçek kullanıcıda dokunuş kaçabilir) incelensin. Kaynak: bekçi #907.",
       "kaynak": "bekçi bulgusu #907 (sağ kol)",
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-49",
+      "baslik": "[Hata, test] hata-46 testi «planting sheet address survives a reload» yarışlı: açık sayfanın üstüne location.hash yazıyor; önce sayfa kapanmalı (closeSheetAndSettle), sonra adres yazılıp yenilenmeli. Gevşetme yok; kök neden. Kaynak: bekçi #912.",
+      "kaynak": "bekçi bulgusu #912 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
@@ -2862,5 +2902,64 @@
     "is": "yönetici koşusu 20261201-0511 — tp-2",
     "sonuc": "tp-2 yapıldı: PR #879, bekçi ONAY 1f1bb96, tüm kontroller yeşil, birleşti eefce2b. 1 Aralık kod işi 4/12."
   },
-  "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night»."
+  "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
+  "erteleme_pe1": {
+    "tarih": "2026-12-01",
+    "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+    "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+    "onceki_durum": {
+      "dt-2": "sirada",
+      "dv-22": "sirada",
+      "dt-10": "sirada",
+      "dv-23": "sirada",
+      "dt-9": "sirada",
+      "dv-24": "sirada",
+      "dv-25": "sirada",
+      "dv-26": "sirada",
+      "dv-27": "sirada",
+      "dv-28": "sirada",
+      "dv-29": "sirada",
+      "dv-30": "sirada",
+      "dv-31": "sirada",
+      "dv-32": "sirada",
+      "dv-33": "sirada",
+      "dv-34": "sirada",
+      "ev-40": "sirada",
+      "ev-41": "sirada",
+      "ev-43": "sirada",
+      "ev-48": "sirada",
+      "ev-49": "sirada",
+      "tp-7": "sirada",
+      "tp-8": "sirada",
+      "tp-9": "sirada",
+      "tp-10": "sirada",
+      "ar-1a": "sirada",
+      "ar-1b": "sirada",
+      "ar-1c": "sirada",
+      "ar-5a": "sirada",
+      "ar-5b": "sirada",
+      "ar-6a": "sirada",
+      "ar-4a": "sirada",
+      "ar-4b": "sirada",
+      "ar-3a": "sirada",
+      "ar-3b": "sirada",
+      "ar-3c": "sirada",
+      "ar-1d": "sirada",
+      "dv-35": "sirada",
+      "dv-36": "sirada",
+      "dv-37": "sirada",
+      "tp-11": "sirada",
+      "tp-12": "sirada",
+      "tp-14": "sirada",
+      "tp-15": "sirada",
+      "tp-18": "sirada",
+      "tp-19": "sirada",
+      "tp-21": "sirada",
+      "tp-22": "sirada",
+      "dv-11b": "sirada",
+      "ar-21": "sirada",
+      "dv-17": "calisiyor",
+      "dl-1": "calisiyor"
+    }
+  }
 }
