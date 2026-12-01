@@ -85,3 +85,6 @@
 | sync.rejected.dismiss | देख लिया | Το είδα | Gördüm | |
 | sync.rejected.title | सर्वर ने ये रिकॉर्ड नहीं माने | Ο διακομιστής δεν δέχτηκε αυτές τις εγγραφές | Sunucu bu kayıtları kabul etmedi | |
 | invite.title | निमंत्रण | Πρόσκληση | Davet | |
+| rei.today.aria | खेत में दोबारा प्रवेश | Επανείσοδος στα χωράφια | Tarlaya giriş | |
+| rei.today.running | खेत में दोबारा जाना: {d} तक नहीं | Επανείσοδος έως {d} | Tarlaya giriş: {d} sonrası | |
+| rei.today.unknown | खेत में दोबारा जाना: पता नहीं | Επανείσοδος: άγνωστο | Tarlaya giriş: bilinmiyor | |
