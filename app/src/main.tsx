@@ -7,6 +7,7 @@ import './ui/styles.css';
 import './ui/ds/ds.css';
 import './ui/ds/motion.css';
 import { App } from './ui/App';
+import { sheet } from './ui/nav';
 import { warmLazyScreens } from './ui/lazyScreen';
 import { db, initDb } from './db';
 import { ensureAllLangs, ensureLang, lang } from './i18n';
@@ -27,6 +28,7 @@ void initDb().finally(async () => {
   if (import.meta.env.VITE_DS_GALLERY === 'true' && location.search.includes('ds-gallery')) { const { Gallery } = await import('./ui/ds/Gallery'); render(<Gallery />, document.getElementById('app')!); return; }   // never in production
   render(<App />, document.getElementById('app')!); void bootSync(); watchHints();
   void ensureAllLangs().catch(() => undefined);      // warm the other languages right after the first screen (they are then in the cache before the phone goes offline)
+  void import('./ui/sheetFocus').then((m) => m.watch(() => sheet.value), () => undefined);      // hata-41: the focus goes back to the opener when a sheet closes (a lazy chunk: watches the sheets from here on)
   void warmLazyScreens();      // same for the screens kept out of the first load (Άλλα: Μητρώο, Παραγγελίες, Πελάτες, Εργάτες, Πληροφορίες, weekly report): imported now, so they open offline later
 });
 
