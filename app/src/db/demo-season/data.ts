@@ -65,5 +65,5 @@ export const SEASON_SPRAYS: readonly SeasonSpray[] = [
   { id: 's8', planting: 'pl8', product: 'PR08', day: -8, worker: 1 },
   { id: 's9', planting: 'pl11', product: 'PR07', day: -4, worker: 2 },
   { id: 's10', planting: 'pl9', product: 'PR03', day: -15, worker: 0, lotQty: '0.1' },
-  { id: 's11', planting: 'pl2', product: 'PR01', day: -2, worker: 1 },      // dv-21: Μεγάλος Κάμπος is a MIXED field: Spinach is free, Chard has a spraying whose label is unsigned (waiting period unknown, so not free): «1 από 2 ελεύθερες»
+  { id: 's11', planting: 'pl2', product: 'PR07', day: -2, worker: 1 },      // dv-21: Μεγάλος Κάμπος is a MIXED field: Spinach is free, Chard is in its waiting period (a SIGNED label, PHI 7 days, until +5): «1 από 2 ελεύθερες»
 ];
