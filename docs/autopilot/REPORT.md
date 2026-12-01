@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 05:35 Atina — yönetici koşusu 20261201-0319
+1. **Uygulamada ne değişti:** Εργάτες ekranında bir işçiyi «Αρχειοθέτηση» ile listeden çıkarınca, işçi kartındaki soyadı ve telefon numarası artık siliniyor (telefonda ve sunucudaki kartta). İşçinin adı ve ilaçlama, hasat, iş kayıtları olduğu gibi kalıyor. Yanlışlıkla arşivlediysen 5 saniyelik «Αναίρεση» kartı da geri getiriyor. Gizlilik metni değişmedi; yeni Yunanca söz yok.
+2. **Senin için faydası:** Gizlilik metni «çalışma bitince diğer veriler silinir» diyordu ama bunu yapan kod yoktu; şimdi söz tutuluyor. Kayıtların 3 yıllık saklama kuralı bozulmadı.
+3. **Ne denendi, ne başarısız oldu:** Önce test: arşivden sonra kart duruyordu (kırmızı). Düzeltmeyle yeşil. 5 yeni birim testi başka işçinin kartına, Demo çiftliğine ve ilaçlama/hasat kayıtlarına dokunulmadığını kontrol ediyor. Tüm birim testleri (1287), tür ve stil kontrolleri yeşil. Bekçi bunları ve ekran testini kendisi koşturdu, sunucu kurallarıyla uyumu da kontrol etti. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti.
+4. **Önerim:** Sıradaki iş **hata-17** (işçi «Σημείωση» formunda tarla seçilmeden kaydetme). Telefonda dene: Demo'da Εργάτες → bir işçiyi arşivle → «Αναίρεση»ye bas; işçi kartı telefonuyla geri gelmeli. Bir daha arşivle ve bekle; kart açılmamalı.
+5. **Senden gereken karar:** Sunucunun değişiklik günlüğü eski soyad/telefonu hâlâ tutuyor. «Silinir» sözü bunu da kapsıyor mu? Kapsıyorsa sunucu tarafı ayrı bir iş gerekir (avukat sorusuyla, tp-20, birlikte bakılabilir). #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#865](https://github.com/seaevill/Aloni/pull/865) (hata-16, birleşti). Kod işi: 1 Aralık 1/12. Birleşti ≠ canlıda.
+
 ## 2026-12-01 05:12 Atina — yönetici koşusu 20261201-0256
 1. **Uygulamada ne değişti:** İşçinin gördüğü gizlilik metninde (Πληροφορίες) köşeli parantez içindeki avukat notu «[Προς έλεγχο από δικηγόρο: …]» artık görünmüyor (Yunanca, Türkçe, İngilizce). Başka hiçbir cümle değişmedi; yeni Yunanca söz yok.
 2. **Senin için faydası:** İşçiler ve ileride komşu üreticiler iç not gibi duran, yarım kalmış bir cümle görmüyor. Avukat sorusu (AB dışına aktarım) kaybolmadı: uyum taslağında ve tp-20'de senin kararını bekliyor.

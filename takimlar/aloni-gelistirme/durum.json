@@ -528,9 +528,13 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR #865 birleşti (f4c1050): silme kodu yoktu (kırmızı testle doğrulandı). İşçi Εργάτες'te arşivlenince telefondaki kart ayarı silinir, canlı worker_cards satırında soyad/telefon null + deleted_at (kuyruğa kişisel veri gitmez); 5 sn «Αναίρεση» kartı geri getirir. Ad, ilaçlama/hasat/iş kayıtları, gizlilik metni, supabase/** değişmedi. Bekçi ONAY 3c20a3b, tüm kontroller yeşil. Kalan: sunucu audit logu eski soyad/telefonu tutar (bekleyen_kararlar).",
+        "pr": 865
+      }
     },
     {
       "id": "hata-17",
@@ -2473,16 +2477,17 @@
     "Gece 1 Aralık (sağ kol): hata-21 — «eşleşmemiş müşteri» kuralı doğru mu? (Müşterinin içe aktarılmış Κλούβες kaydı yokken sahipsiz içe aktarılmış müşteriler varsa «— άγνωστο» + «Αντιστοίχιση (n) ›».)",
     "Gece 1 Aralık (sağ kol): hata-25 — Hintçe yalnız işçi ekranındaki anahtarlar için eşit tutuldu (149 anahtar); 7 yeni Hintçe metin kontrol edilmedi («προς έλεγχο», tp-17).",
     "Gece 1 Aralık (sağ kol): dt-6 — «σε αναμονή» tonu hâlâ kum saati (tasarım galerisi testi 8 ton = 8 simge istiyor); kilit mi olsun? dt-7 — dil düğmeleri «EL/TR/EN/HI» mi, «Ελληνικά · Türkçe · English · हिन्दी» mi?",
-    "Gece 1 Aralık (sağ kol), sıraya önerilen küçük hatalar (onayınla girer): işçi ekranında geri-al bildirimi Demo şeridiyle çakışabilir; işçi ekranında yapışkan «Καταγραφή» düğmesi alttaki çipleri örtüyor; işçi ekranında «Έτοιμο και χωρίς σήμα» notu tepsiyi örtebilir; weekUpTo geçersiz günde «bilinmiyor» dönsün (şimdi yalnız Pazartesi sayıyor)."
+    "Gece 1 Aralık (sağ kol), sıraya önerilen küçük hatalar (onayınla girer): işçi ekranında geri-al bildirimi Demo şeridiyle çakışabilir; işçi ekranında yapışkan «Καταγραφή» düğmesi alttaki çipleri örtüyor; işçi ekranında «Έτοιμο και χωρίς σήμα» notu tepsiyi örtebilir; weekUpTo geçersiz günde «bilinmiyor» dönsün (şimdi yalnız Pazartesi sayıyor).",
+    "2026-12-01 (hata-16, bekçi notu): işçi arşivlenince telefonda ve worker_cards satırında soyad/telefon artık siliniyor, ama sunucunun denetim günlüğü (write_audit) eski soyad/telefonu tutuyor. Gizlilik metnindeki «çalışma bitince silinir» sözü bunu da kapsıyor mu? Kapsıyorsa sunucu SQL işi gerekir (avukat sorusu tp-20 ile birlikte; Bora onayı)."
   ],
   "gunluk": {
     "tarih": "2026-12-01",
-    "kod_isi": 0
+    "kod_isi": 1
   },
   "son_kosu": {
     "tarih": "2026-12-01",
-    "is": "yönetici koşusu 20261201-0256 — hata-15",
-    "sonuc": "İş 04:58 Atina'da (kota gecesi, 05:00'ten önce) başladı; 1 Aralık sayısına girmedi. hata-15 yapıldı: PR #863, bekçi ONAY 1195fea, tüm kontroller yeşil, birleşti 92d3a45. Zincir: evet (onaylı iş kaldı: hata-16 …; 1 Aralık sınırı 12, kod_isi 0)."
+    "is": "yönetici koşusu 20261201-0319 — hata-16",
+    "sonuc": "hata-16 yapıldı: PR #865, bekçi ONAY 3c20a3b, tüm kontroller yeşil, birleşti f4c1050. 1 Aralık kod işi 1/12. Zincir: denenecek (onaylı iş kaldı: hata-17 …); önceki koşuda zincir çağrısı izin denetiminde reddedilmişti."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night»."
 }

@@ -115,3 +115,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#861): vitest`i her zaman app/ klasöründen koş (kökten koşunca Playwright spec`leri ve docs probe dosyaları 240 sahte hata verir); «koşulsuz satırı koşullu yap» işlerinde Demo/sunucusuz kolunun eski testlerde aynı metni verdiğini (worker-view.spec) ve hi.json anahtar kapsamını ayrıca doğrula.
 
 - 2026-12-01 (#863): Metin kaldıran PR'da kırmızıyı `git checkout origin/main -- src/i18n` ile eski metne dönüp yeni testin yalnız beklenen anahtarlarda (el/tr/en) kırıldığını gör, sonra geri al; kaldırılan sorunun docs/compliance ve toplantı belgesinde durduğunu grep ile doğrula.
+
+- 2026-12-01 (#865): Yerel silme/anonimleştirme PR'ında sunucu tablosunun (0037) RLS, nullable ve «live» tekil indeks kurallarına bak (soft-delete + undo çakışması), kuyruktaki satırda kişisel veri olmadığını ve eski outbox/audit kopyalarının (sunucuda SQL gerektirir) kapsam dışı kaldığını not et.
