@@ -49,7 +49,6 @@ export function WeekBars({ weeks }: { weeks: readonly WeekBar[] }) {
   return (
     <div class="ds-weeks">
       {weeks.map((w, i) => {
-        const facts = [w.orders === null ? '' : t('ui.week.orders', { n: formatQty(w.orders) }), w.eligible === null ? '' : t('ui.week.eligible', { n: formatQty(w.eligible) })].filter((x) => x !== '').join(' · ');
         const hatch = hatchId(i);
         const unknownFrom = w.eligible === null ? undefined : pct(w.eligible);   // the hatched part starts where the eligible bar ends (undefined = at the left edge)
         return (
@@ -63,7 +62,12 @@ export function WeekBars({ weeks }: { weeks: readonly WeekBar[] }) {
               {w.orders !== null && <g data-testid="week-orders"><rect x={pct(w.orders)} y="16" width="3" height="40" class="ds-week-mark" /><text x={pct(w.orders)} y="12" text-anchor="middle" class="ds-week-num">{formatQty(w.orders)}</text></g>}
             </svg>
             {w.unknown !== null && <small class="ds-week-note">{t('ui.week.unknown')}</small>}
-            {facts !== '' && <span class="ds-week-facts" data-testid="week-facts">{facts}</span>}
+            {(w.orders !== null || w.eligible !== null) && (
+              <span class="ds-week-facts" data-testid="week-facts">
+                {w.orders !== null && <span data-testid="week-fact-orders">{t('ui.week.orders', { n: formatQty(w.orders) })}</span>}
+                {w.eligible !== null && <span data-testid="week-fact-eligible">{t('ui.week.eligible', { n: formatQty(w.eligible) })}</span>}
+              </span>
+            )}
           </div>
         );
       })}
