@@ -26,7 +26,7 @@ export function groupJobs(jobs: readonly Row[], today: string): JobGroups {
   return g;
 }
 
-export interface JobHub { open: JobGroups; doneToday: Row[]; counts: { overdue: number; today: number; upcoming: number; doneToday: number } }
+export interface JobHub { open: JobGroups; doneToday: Row[]; /** closed by the worker with «Δεν έγινε» on this Athens day (ar-20): reachable, so the reason can be read; never counted */ skippedToday: Row[]; counts: { overdue: number; today: number; upcoming: number; doneToday: number } }
 const athensDay = (instant: string): string | undefined => {
   const ms = Date.parse(instant);
   return Number.isFinite(ms) ? new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date(ms)) : undefined;
@@ -37,13 +37,15 @@ export function jobHub(jobs: readonly Row[], today: string): JobHub {
   const live = jobs.filter((j) => !j.deleted_at);          // EVERY kind of job (spray, fertilise, irrigate, sow, harvest, other): nothing is hidden because a screen was built for sprayings first
   const open = groupJobs(live.filter((j) => j.status === 'planned'), today);
   const doneToday = live.filter((j) => j.status === 'done' && typeof j.done_at === 'string' && athensDay(j.done_at) === today).sort((a, b) => String(a.done_at).localeCompare(String(b.done_at)));
-  return { open, doneToday, counts: { overdue: open.overdue.length, today: open.today.length, upcoming: open.tomorrow.length + open.later.length, doneToday: doneToday.length } };
+  const skippedToday = live.filter((j) => j.status === 'skipped' && typeof j.updated_at === 'string' && athensDay(j.updated_at) === today).sort((a, b) => String(a.updated_at).localeCompare(String(b.updated_at)));
+  return { open, doneToday, skippedToday, counts: { overdue: open.overdue.length, today: open.today.length, upcoming: open.tomorrow.length + open.later.length, doneToday: doneToday.length } };
 }
 
 // ---- Εργασίες → one job's detail ----
 export interface JobDetailRows { jobs: readonly Row[]; links: readonly Row[]; plantings: readonly Row[]; sprays: readonly Row[]; harvests: readonly Row[] }
 export interface JobDetail {
   id: string; kind: string; plannedFor: string | undefined; late: boolean; status: string; productId: string | undefined; workerId: string | undefined;
+  /** as stored, never rounded or defaulted */ doseStr: string | undefined; doseUnit: string | undefined; note: string | undefined; skipReason: string | undefined;
   plantings: Array<{ id: string; cropId: string; parcelId: string }>;
   spray: { id: string; at: string } | undefined;
   harvests: Array<{ id: string; at: string; crates: number | undefined }>;
@@ -64,5 +66,6 @@ export function jobDetail(jobId: string, rows: JobDetailRows, today: string): Jo
   const harvests = rows.harvests.filter((h) => ids.has(str(h.planting_id)) && (plannedFor === undefined || athensDay(str(h.harvested_at)) !== undefined && (athensDay(str(h.harvested_at)) ?? '') >= plannedFor))
     .sort((a, b) => str(b.harvested_at).localeCompare(str(a.harvested_at)))
     .map((h) => { const n = parseWhole<'Crates'>(str(h.crates_str)); return { id: str(h.id), at: str(h.harvested_at), crates: n.known ? n.value : undefined }; });
-  return { id: jobId, kind: str(job.kind), plannedFor, late, status, productId: str(job.product_id) === '' ? undefined : str(job.product_id), workerId: str(job.worker_id) === '' ? undefined : str(job.worker_id), plantings, spray: sprayRow ? { id: str(sprayRow.id), at: str(sprayRow.sprayed_at) } : undefined, harvests };
+  return { id: jobId, kind: str(job.kind), plannedFor, late, status, productId: str(job.product_id) === '' ? undefined : str(job.product_id), workerId: str(job.worker_id) === '' ? undefined : str(job.worker_id),
+    doseStr: str(job.dose_str) === '' ? undefined : str(job.dose_str), doseUnit: str(job.dose_unit) === '' ? undefined : str(job.dose_unit), note: str(job.notes) === '' ? undefined : str(job.notes), skipReason: str(job.skip_reason) === '' ? undefined : str(job.skip_reason), plantings, spray: sprayRow ? { id: str(sprayRow.id), at: str(sprayRow.sprayed_at) } : undefined, harvests };
 }

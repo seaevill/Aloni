@@ -26,7 +26,7 @@ function JobsSheet({ close }: SheetProps) {
   const who = (j: Row): string => text((workers.rows ?? []).find((w) => w.id === j.worker_id)?.name) || t('ui.jobs.worker.none');
   const lateText = (j: Row): string | undefined => { const n = daysLate(text(j.planned_for), athensToday(new Date()) ?? ''); return n === undefined ? undefined : t('ui.job.late', { n }); };
   const row = (j: Row, when: string) => <ListRow key={String(j.id)} heading={kindTitle(j as { kind?: unknown }) ?? (nameOf((products.rows ?? []).find((p) => p.id === j.product_id) ?? {}) || t('ui.unknown'))} meta={[where(j) || t('ui.jobs.where.none'), who(j), lateText(j)].filter((x) => x !== undefined).join(' · ')} trailing={<strong>{when}</strong>} onClick={() => openSheet('job', String(j.id))} testid="job-row" />;
-  const empty = GROUPS.every(([k]) => hub.open[k].length === 0) && hub.doneToday.length === 0;
+  const empty = GROUPS.every(([k]) => hub.open[k].length === 0) && hub.doneToday.length === 0 && hub.skippedToday.length === 0;
   return (
     <DetailSheet heading={t('tasks.title')} icon={<Icon name="calendar" />} onClose={close} testid="sheet-jobs">
       {empty && <p class="ds-muted" data-testid="sheet-why">{t('ui.jobs.none')}</p>}
@@ -34,6 +34,7 @@ function JobsSheet({ close }: SheetProps) {
         <section key={k} data-testid={`sheet-jobs-${k}`}><h3>{t(label)}</h3>{hub.open[k].map((j) => row(j, text(j.planned_for) === '' ? t('ui.jobs.day.none') : formatDate(text(j.planned_for))))}</section>
       ))}
       {hub.doneToday.length > 0 && <section data-testid="sheet-jobs-done"><h3>{t('jobs.group.done')}</h3>{hub.doneToday.map((j) => row(j, formatDateTime(text(j.done_at))))}</section>}
+      {hub.skippedToday.length > 0 && <section data-testid="sheet-jobs-skipped"><h3>{t('jobs.group.skipped')}</h3>{hub.skippedToday.map((j) => row(j, text(j.planned_for) === '' ? t('ui.jobs.day.none') : formatDate(text(j.planned_for))))}</section>}
       <RecurringJobs />
       <TomorrowNotes />
     </DetailSheet>

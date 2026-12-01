@@ -22,7 +22,7 @@ const WEEKS: WeekBar[] = [
   { name: 'Εβδ. 47', orders: 100, eligible: 80, unknown: 20 }, { name: 'Εβδ. 48', orders: 60, eligible: 80, unknown: null }, { name: 'Εβδ. 49', orders: null, eligible: null, unknown: 40 }, { name: 'Εβδ. 50', orders: 80, eligible: 80, unknown: null },
 ];
 const DAYS: WeatherDay[] = [{ name: 'Δευ', tmax: '18°', tmin: '9°', rain: '0 mm', wind: '12 km/h' }, { name: 'Τρί' }, { name: 'Τετ', tmax: '17°', tmin: '8°' }];
-const CAP = ['Για κοπή σήμερα', 'Κλούβες 7 ημ.', 'Παραγγελίες εβδ.'];
+const CAP = ['Για κοπή σήμερα', 'Κλούβες που κόπηκαν, 7 ημέρες', 'Παραγγελίες εβδ.'];
 const EMPTY_HEAD = 'Δεν υπάρχει τίποτα ακόμα';
 const EMPTY_BODY = 'Μια πρόταση που λέει τι να κάνετε.';
 const EMPTY_ACTION = 'Η μία ενέργεια';
