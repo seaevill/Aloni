@@ -51,15 +51,15 @@ export function useLoads(rows: LoadRows): Loads | undefined {
 const cropLabel = (slug: string): string => { const c = CATALOG.find((x) => x.slug === slug); return c ? cropName(c, lang.value) : slug; };
 const CHIP = { missing: { cls: 'badge warn', key: 'tomorrow.missing' }, covered: { cls: 'badge neutral', key: 'tomorrow.covered' }, surplus: { cls: 'badge unsigned', key: 'tomorrow.surplus' } } as const;
 
-/** The ONE line in the Κοπή block. Without an import it says how to load one (nothing is invented); with nothing ordered it says so; otherwise «Φεύγουν αύριο: λείπουν N» (or «καλύπτεται») and opens the board. */
+/** The ONE line in the Κοπή block. Without an import it says how to load one (nothing is invented); with nothing ordered it says so; otherwise a sentence: «Για αύριο λείπουν N κλούβες από τις παραγγελίες» (or «… οι παραγγελίες καλύπτονται») and opens the board. */
 export function LoadsLine({ rows }: { rows: LoadRows }) {
   const loads = useLoads(rows);
   if (!loads) return null;
   if (loads.kind === 'noimport') return <p class="muted cut-empty" data-testid="tomorrow-noimport">{t('tomorrow.noimport')}</p>;
-  const when = t(loads.isToday ? 'loads.when.today' : 'loads.when.tomorrow');
+  const day = t(loads.isToday ? 'loads.day.today' : 'loads.day.tomorrow');
   const text = loads.board.rows.length === 0
     ? t(loads.isToday ? 'loads.none.today' : 'tomorrow.none')
-    : loads.missing > 0 ? t('loads.line.missing', { when, n: formatCrates(loads.missing) }) : t('loads.line.ok', { when });
+    : loads.missing > 0 ? t(loads.missing === 1 ? 'loads.line.missing.one' : 'loads.line.missing.other', { day, n: formatCrates(loads.missing) }) : t('loads.line.ok', { day });
   const state = loads.board.rows.length === 0 ? 'none' : loads.missing > 0 ? 'missing' : 'covered';
   return (
     <button type="button" class="row loads-line" data-testid="loads-line" data-state={state} onClick={() => openSheet('loads', 'all')}>

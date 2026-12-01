@@ -192,11 +192,14 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cutline .field-head { align-items:center; flex-wrap:wrap; }
 /* dv-8: the Κοπή block header carries the big number; the held plantings sit behind one count row; empty fields are one muted line */
 .cut-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:var(--sp-12); }
-.cut-head h2 { margin:var(--sp-8) 0; min-width:0; }
+.cut-title { flex:1 1 0; min-width:0; }
+.cut-head h2 { margin:var(--sp-6) 0 0; min-width:0; }
+.cut-note { margin:0 0 var(--sp-2); font-size:var(--fs-meta); line-height:1.2; }   /* the «we do not know if they are ripe» line (dl-1): two tight lines beside the count, so the block grows by about one line, not two */
 .cut-count { display:flex; flex-wrap:wrap; margin-inline-start:auto; align-items:baseline; gap:var(--sp-6); min-height:var(--tap); padding:0; border:0; background:none; font:inherit; color:inherit; text-align:end; }
 .cut-count strong { font-size:var(--fs-hero); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
 .cut-count span:not(.chev) { font-size:var(--fs-14); font-weight:700; }
 details.cut-held > summary { justify-content:space-between; }
+details.cut-held > summary .badge { margin:0; }   /* dl-1: the held sentence is longer and wraps to two lines; without the pill's own margin the row stays one tap high (56 px) */
 details.cut-held[open] > summary .chev { transform:rotate(135deg); }
 .cutline .field-head .badge, .cutline .field-head .ds-chip { margin-inline-start:auto; }
 .cut-empty { margin:var(--sp-8) 0 0; font-size:var(--fs-14); }

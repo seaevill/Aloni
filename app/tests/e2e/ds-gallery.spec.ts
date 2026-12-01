@@ -77,7 +77,7 @@ test('data viz: unknown is not zero, seven bars, a gap is no bar, hatched unknow
   await expect(stats.nth(0).locator('rect.ds-stat-bar')).toHaveCount(6);
   await expect(stats.nth(0).locator('polyline')).toHaveCount(0);
   await expect(stats.nth(1).locator('rect.ds-stat-bar')).toHaveCount(0);
-  await expect(stats.nth(1).locator('figcaption')).toHaveText('Κλούβες 7 ημ.');            // the bars never stand alone
+  await expect(stats.nth(1).locator('figcaption')).toHaveText('Κλούβες που κόπηκαν, 7 ημέρες');            // the bars never stand alone
   expect(await stats.nth(1).locator('svg').evaluate((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height])).toEqual([120, 32]);
   const weeks = page.getByTestId('week');
   await expect(weeks).toHaveCount(4);
