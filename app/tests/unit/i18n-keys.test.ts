@@ -3,7 +3,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { dictionaries, ensureAllLangs } from '../../src/i18n';
 await ensureAllLangs();      // tr, en and hi are loaded on demand in the app; the checks compare all of them
-import { findI18nProblems, type Dicts } from './helpers/i18n-check';
+import { findBracketedNotes, findI18nProblems, type Dicts } from './helpers/i18n-check';
 
 const SRC = new URL('../../src/', import.meta.url).pathname;
 const source = (readdirSync(SRC, { recursive: true }) as string[])
@@ -45,5 +45,15 @@ describe('i18n checks go red on bad input (negative tests)', () => {
   it('a placeholder that differs', () => {
     const bad: Dicts = { ...dicts, tr: { a: 'a {m}', b: 'b' } };
     expect(findI18nProblems(bad, code).placeholderMismatch).toEqual(['tr:a']);
+  });
+});
+
+describe('no drafting notes reach the reader (hata-15)', () => {
+  it.each(['el', 'tr', 'en', 'hi'] as const)('%s: no bracketed note in any user-facing text', (l) => expect(findBracketedNotes(dictionaries[l], l)).toEqual([]));
+  it('escape attempt: a bracketed note on any key goes red, also on an allowed key with different text', () => {
+    expect(findBracketedNotes({ a: 'x [x] y' }, 'el')).toEqual(['el:a: [x]']);
+    expect(findBracketedNotes({ 'info.controller.unset': '[not set] [note]' }, 'en')).toEqual(['en:info.controller.unset: [note]']);
+    expect(findBracketedNotes({ 'register.holder.none': '[not set]' }, 'en')).toEqual([]);
+    expect(findBracketedNotes({ a: 'Hello {name}' }, 'en')).toEqual([]);
   });
 });

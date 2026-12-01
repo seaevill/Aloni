@@ -30,3 +30,19 @@ export function findI18nProblems(dicts: Dicts, source: string): Problems {
   }
   return { missingInDict, deadKeys, keySetMismatch, placeholderMismatch };
 }
+
+/**
+ * Bracketed notes ("[To be checked by a lawyer: ...]") are drafting notes, not text for the reader. `{name}` placeholders are not notes.
+ * The only brackets allowed are the two "not set" display values below, matched by key AND exact text (a new one needs a decision here).
+ */
+export const ALLOWED_BRACKETED: Readonly<Record<string, readonly string[]>> = {
+  'info.controller.unset': ['[δεν έχει οριστεί]', '[not set]', '[girilmedi]'],
+  'register.holder.none': ['[δεν έχει οριστεί]', '[not set]', '[tanımlı değil]'],
+};
+export function findBracketedNotes(dict: Record<string, string>, lang: string): string[] {
+  const found: string[] = [];
+  for (const [k, v] of Object.entries(dict)) {
+    for (const m of v.matchAll(/\[[^\]]*\]/g)) if (!ALLOWED_BRACKETED[k]?.includes(m[0])) found.push(`${lang}:${k}: ${m[0]}`);
+  }
+  return found;
+}
