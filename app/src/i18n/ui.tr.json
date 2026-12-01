@@ -79,7 +79,7 @@
   "ui.wait.source.manual": "sahibin yazdığı değer",
   "ui.wait.note": "Kayıtlı verilerden. Ürün etiketi esastır; uygulama bir bekleme süresini asla kısaltmaz.",
   "ui.wait.open.crop": "Ürün sayfası",
-  "ui.weather.deg": "{v} °C",
+  "ui.weather.deg": "{v}\u00A0°C",
   "ui.weather.kmh": "km/sa",
   "ui.weather.mm": "mm",
   "ui.weather.gust": "Hamle",

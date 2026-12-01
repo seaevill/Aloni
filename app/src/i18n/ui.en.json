@@ -79,7 +79,7 @@
   "ui.wait.source.manual": "value entered by the owner",
   "ui.wait.note": "From the recorded data. The product label is the law; the app never shortens a waiting period.",
   "ui.wait.open.crop": "Crop page",
-  "ui.weather.deg": "{v} °C",
+  "ui.weather.deg": "{v}\u00A0°C",
   "ui.weather.kmh": "km/h",
   "ui.weather.mm": "mm",
   "ui.weather.gust": "Gusts",

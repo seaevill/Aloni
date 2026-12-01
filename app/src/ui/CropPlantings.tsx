@@ -29,7 +29,7 @@ export function CropPlantings({ mine, plantings, parcels, demo, waitOf, onEdit }
   const weather = useWeather();
   const today = athensToday(new Date());
   const parcelName = (p: Row): string => text(parcels.find((x) => x.id === p.parcel_id)?.name);
-  const line = (p: Row): string => { const d = text(p.sown_on); const sk = (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)]; return [formatArea(p.area_str as string | number), validDate(d) ? formatDate(d) : '', sk ? t(sk) : ''].filter((x) => x !== '').join(' · '); };
+  const line = (p: Row): string => { const d = text(p.sown_on); const sk = (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)]; return [formatArea(p.area_str as string | number), validDate(d) ? formatDate(d) : '', sk ? t(sk) : '', text(p.variety), text(p.lot_label)].filter((x) => x !== '').join(' · '); };
   const shown = mine.find((p) => p.id === openId);
   const archive = async (p: Row) => {
     setOpenId(undefined);
