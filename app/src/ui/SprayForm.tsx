@@ -146,7 +146,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       {labelDose && (
         <p class="muted" data-testid="spray-label-dose">{labelDose.single ? t('spray.label.dose', { v: labelDose.min, unit: t(UNIT_KEYS[labelDose.unit]) }) : t('spray.label.range', { a: labelDose.min, b: labelDose.max, unit: t(UNIT_KEYS[labelDose.unit]) })}</p>
       )}
-      {labelDose?.single && <button class="btn secondary" data-testid="spray-dose-same" onClick={() => { setDose(labelDose.min); setUnit(labelDose.unit); }}>{t('spray.label.same')}</button>}
+      {labelDose?.single && label && statusOf(label) === 'signed' && <button class="btn secondary" data-testid="spray-dose-same" onClick={() => { setDose(labelDose.min); setUnit(labelDose.unit); }}>{t('spray.label.same')}</button>}
       <label class="field">{t('spray.dose')}
         <input class="input" value={dose} inputMode="decimal" autoComplete="off" data-testid="spray-dose" onInput={(e) => setDose((e.target as HTMLInputElement).value)} />
       </label>
