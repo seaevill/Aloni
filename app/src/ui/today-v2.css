@@ -23,3 +23,6 @@
 .cut-body > [data-testid="cut-last"] { grid-column:1 / -1; }
 .cutline .field-head { gap:var(--sp-6); }
 .cutline .field-head .ds-chip { padding:0 var(--sp-8); gap:var(--sp-4); }
+.cutline .field-head .muted { font-size:var(--fs-meta); }   /* the field's name is the second line of the row's text: smaller, so name + field + chip stay on ONE line in WebKit too */
+/* the Μητρώο line sits 4 px lower in its button: the «＋» hops above the button and a page that has scrolled 24 px since still leaves it clear of the text (fab-overlap, WebKit) */
+.cond .today-register { padding:var(--sp-12) 0 var(--sp-4); }
