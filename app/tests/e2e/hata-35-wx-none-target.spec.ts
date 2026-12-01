@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone, LANGS } from './helpers/iphone';
+import { loadDemoAndSettle } from './helpers/demo';
 import { goTab } from './helpers/tabs';
 
 // hata-35: the weather card on Σήμερα is one tap target (it opens the weather sheet). While the stored weather has not arrived (or a parcel has no location)
@@ -9,7 +10,7 @@ test('the no-location weather card is a full-size tap target in every language a
   await iphone(page);
   await goTab(page, 'more');
   await page.getByTestId('open-settings').click();
-  await page.getByTestId('demo-load').click();
+  await loadDemoAndSettle(page);
   for (const lang of LANGS) {
     await goTab(page, 'today');
     await goTab(page, 'more');

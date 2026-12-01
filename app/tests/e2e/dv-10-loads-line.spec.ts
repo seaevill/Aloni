@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { closeSheetAndSettle } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
 
 // dv-10, Σήμερα 5/5: the loads. ONE line closes the Κοπή block («Για αύριο λείπουν N κλούβες από τις παραγγελίες ›», before 12:00 Athens «Για σήμερα …» (dl-1: a sentence, not «Φεύγουν αύριο: λείπουν N»)); the board «Αύριο φεύγουν» is no longer in the body of Σήμερα,
@@ -59,8 +60,7 @@ test('12:00 switch: at 11:59 in Athens the line and the board are about TODAY, a
   await expect(page.getByTestId('loads-line')).toContainText('Για σήμερα');
   await page.getByTestId('loads-line').click();
   await expect(page.getByTestId('sheet-loads').getByRole('heading', { name: 'Σήμερα φεύγουν' })).toBeVisible();
-  await page.getByTestId('sheet-close').click();
-  await expect(page.getByTestId('sheet-loads')).toHaveCount(0);
+  await closeSheetAndSettle(page);   // the address still names the sheet a frame after it closed: a reload in that window reopens it over the bar (hata-42 pattern)
   await page.clock.setFixedTime(new Date('2026-11-20T10:00:00Z'));   // 12:00 in Athens
   await page.reload();
   await page.locator('nav.tabs [data-tab="today"]').click();
