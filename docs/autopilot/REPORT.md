@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 05:12 Atina — yönetici koşusu 20261201-0256
+1. **Uygulamada ne değişti:** İşçinin gördüğü gizlilik metninde (Πληροφορίες) köşeli parantez içindeki avukat notu «[Προς έλεγχο από δικηγόρο: …]» artık görünmüyor (Yunanca, Türkçe, İngilizce). Başka hiçbir cümle değişmedi; yeni Yunanca söz yok.
+2. **Senin için faydası:** İşçiler ve ileride komşu üreticiler iç not gibi duran, yarım kalmış bir cümle görmüyor. Avukat sorusu (AB dışına aktarım) kaybolmadı: uyum taslağında ve tp-20'de senin kararını bekliyor.
+3. **Ne denendi, ne başarısız oldu:** Önce yeni bir test yazıldı: uygulamadaki hiçbir metinde köşeli parantezli not kalmasın. Eski metinle 3 dilde kırmızı, düzeltmeyle yeşil; bilerek bir «[x]» eklenince test yakalıyor. Tüm birim testleri (1282), tür ve stil kontrolleri yeşil; bekçi bunları kendisi koşturdu. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti.
+4. **Önerim:** Sıradaki iş **hata-16** (gizlilik metni «çalışma bitince veriler silinir» diyor; bunu yapan kod var mı, önce testle bakılacak), ardından hata-17. Telefonda dene: işçi görünümünde Πληροφορίες → gizlilik metni; köşeli parantezli satır olmamalı.
+5. **Senden gereken karar:** Yok. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#863](https://github.com/seaevill/Aloni/pull/863) (hata-15, birleşti). Kod işi: 04:58'de, kota gecesi bitmeden başladı; 1 Aralık sayısına girmedi (bugün 0/12). Birleşti ≠ canlıda.
+
 ## 2026-12-01 04:50 Atina — yönetici koşusu 20261201-0223
 1. **Uygulamada ne değişti:** İşçi ekranında «Αποθηκεύτηκε · θα σταλεί όταν έχει σήμα» satırı artık yalnızca kayıt gerçekten telefonda bekliyorsa görünüyor («Έχουν γίνει» listesinde ve hasat kaydından sonra). Sunucu kaydı aldıysa satır kalkıyor. İnternet yokken işçi ekranının üstünde, sahip ekranlarındaki gibi çevrimdışı işareti çıkıyor. Yeni Yunanca söz yok.
 2. **Senin için faydası:** İşçi artık kaydının gidip gitmediğini görebiliyor. Önceden gönderilmiş kayıt da «bekliyor» gibi görünüyordu, bu da gereksiz endişeye ya da kaydın ikinci kez girilmesine yol açabilirdi.
