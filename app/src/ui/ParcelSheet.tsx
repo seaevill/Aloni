@@ -11,7 +11,7 @@ import { DetailSheet, SheetFact } from './ds/DetailSheet';
 import { ListRow } from './ds/Surfaces';
 import { nameOf } from './screens';
 import { openSheet, openSheetFrom } from './nav';
-import { registerSheet, type SheetProps } from './sheets';
+import type { SheetProps } from './sheets';
 import { ParcelSketch } from './ParcelSketch';
 import { useRows } from './useRows';
 import { useWeather } from './useWeather';
@@ -19,7 +19,7 @@ import { useWeather } from './useWeather';
 const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
 
 /** hata-47: one field from the fields list («Χωράφια N»), without leaving the tab: the facts at the top of the field's page (drawing, area, cut, re-entry, last spray, today's weather) and its plantings. Read-only; the field's own page (edit, history, analyses) stays in the Χωράφια tab. Close returns to the fields list. */
-function ParcelSheet({ id, close }: SheetProps) {
+export function ParcelSheet({ id, close }: SheetProps) {
   const parcels = useRows('parcels'); const plantings = useRows('plantings'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const products = useRows('products'); const labels = useRows('label_uses');
   const weather = useWeather();
   if (!parcels.rows) return null;
@@ -51,4 +51,3 @@ function ParcelSheet({ id, close }: SheetProps) {
     </DetailSheet>
   );
 }
-registerSheet('parcel', ParcelSheet);

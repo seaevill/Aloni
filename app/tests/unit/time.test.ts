@@ -78,7 +78,7 @@ describe.each(['UTC', 'Europe/Istanbul', 'America/New_York', 'Europe/Athens'])('
 
 // The four screens that print a waiting end must not go back to cutting the stored UTC text («at.slice(0, 10)» is the UTC day, a day early after 22:00Z).
 describe('screens print the Athens day of a stored moment', () => {
-  it.each(['Today.tsx', 'TodaySheets.tsx', 'WaitSheet.tsx', 'EditTrail.tsx'])('%s does not cut the UTC date text', async (file) => {
+  it.each(['Today.tsx', 'TodaySheetsBody.tsx', 'WaitSheet.tsx', 'EditTrail.tsx'])('%s does not cut the UTC date text', async (file) => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(new URL(`../../src/ui/${file}`, import.meta.url), 'utf8');
     expect(src).not.toMatch(/formatDate\([^)]*\.slice\(0, 10\)\)/);

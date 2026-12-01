@@ -117,6 +117,9 @@ test('the field sheet address survives a reload; an id that does not exist says 
   await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/\/sheet\/parcel\/[A-Za-z0-9_-]+$/);
   await page.reload();
   await expect(page.getByTestId('sheet-parcel').locator('h2')).toHaveText(name);
+  await page.getByTestId('sheet-close').click();                       // to the list, then out: typing an address over an open sheet is read by its Back handler as a Back
+  await expect(page.getByTestId('sheet-parcels')).toBeVisible();
+  await closeSheetAndSettle(page);
   await page.evaluate(() => { location.hash = '#/demo/parcels/sheet/parcel/no-such-field'; });
   await page.reload();
   await expect(page.getByTestId('sheet-notfound')).toBeVisible();
