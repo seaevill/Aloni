@@ -13,4 +13,9 @@ export const WORKER_SHEETS: readonly string[] = ['notices'];   // the worker's o
 export const OWNER_SHEETS: readonly string[] = [
   'account', 'agsheet', 'crate', 'crates', 'crop', 'crops', 'cut', 'done', 'install', 'invite', 'job', 'jobs', 'loads', 'parcels', 'product', 'refused', 'spray', 'spraycalc', 'store', 'tomorrow', 'wait', 'weather', 'whatsnew', 'worker',
 ];
-export const workerMayOpen = (kind: string): boolean => WORKER_SHEETS.includes(kind);
+/** A worker's bell is HER bell: «notices» opens only with her own `worker-<id>`; «owner» or another worker's id is refused. 'wait' = her row is not known yet (nothing shows, the address is kept). */
+export const workerSheetAccess = (kind: string, id: string, self: string | undefined): 'allow' | 'deny' | 'wait' => {
+  if (!WORKER_SHEETS.includes(kind)) return 'deny';
+  if (self === undefined) return 'wait';
+  return id === `worker-${self}` ? 'allow' : 'deny';
+};

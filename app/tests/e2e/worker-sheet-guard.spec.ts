@@ -61,6 +61,26 @@ test('worker view: her own bell (notices) still opens, from the button and from 
   await expect(page.getByTestId('sheet-notices')).toBeVisible();
 });
 
+test('worker view: the bell is HER bell: «notices/owner» and another worker\'s bell open nothing and write no owner seen-state; her own id still opens from the address', async ({ page }) => {
+  await enterWorkerView(page);
+  await page.getByTestId('bell').click();
+  await expect.poll(() => page.evaluate(() => location.hash)).toContain('/sheet/notices/worker-');
+  const own = (await page.evaluate(() => location.hash)).split('/').pop() as string;   // worker-<id>
+  const others = await page.evaluate((mine) => new Promise<string[]>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('workers').objectStore('workers').getAllKeys(); q.onsuccess = () => res((q.result as string[]).map((k) => `worker-${String(k)}`).filter((k) => k !== mine)); }; }), own);
+  expect(others.length).toBeGreaterThan(0);
+  const settingKeys = () => page.evaluate(() => new Promise<string[]>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('settings').objectStore('settings').getAllKeys(); q.onsuccess = () => res((q.result as string[]).sort()); }; }));
+  const before = await settingKeys();      // (the owner's own keys from the owner's Σήμερα, before the worker view, are already there)
+  for (const id of ['owner', others[0] as string, 'worker-nobody']) {
+    await typeAddress(page, `#/demo/today/sheet/notices/${id}`);
+    await expect(page.getByTestId('worker-app'), id).toBeVisible();
+    await expect(page.locator('.ds-sheet-layer'), id).toHaveCount(0);
+    await expect.poll(() => page.evaluate(() => location.hash), id).not.toContain('/sheet/');
+  }
+  expect((await settingKeys()).filter((k) => !k.endsWith(`:${own}`))).toEqual(before.filter((k) => !k.endsWith(`:${own}`)));      // nothing else was written: the owner's «bell_open» / «bell_seen_at» and another worker's keys stay as they were (her own keys may change)
+  await typeAddress(page, `#/demo/today/sheet/notices/${own}`);
+  await expect(page.getByTestId('sheet-notices')).toBeVisible();
+});
+
 test('owner (not a worker): the same address still opens the sheet', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();

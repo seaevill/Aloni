@@ -26,8 +26,11 @@ import { deviceRole, deviceRoleLoaded, loadDeviceRole } from '../auth/role';
 import { SignIn } from './SignIn';
 import { useRows } from './useRows';
 import { useEffect, useState } from 'preact/hooks';
+import { settled } from './settle';
 import { activeFarm, db } from '../db';
 import { putLocal } from '../repo';
+
+const WORKER_VIEW_READ_MS = 1500;      // how long the stored worker view may take to read before the owner screen shows anyway
 
 // Αποθήκη is not in the bar any more (is-7): it opens from Άλλα. It stays a routable tab («#/own/stock», saved state), shown under Άλλα.
 // Keys are spelled out as literals so the i18n key test can see them (no dynamic t(`tab.${id}`)).
@@ -47,7 +50,7 @@ export function App() {
   const Screen = screen;
   // the worker view survives a reload: the roster worker being shown is kept on THIS phone (a device-local setting, never synced)
   const [workerViewRead, setWorkerViewRead] = useState(false);   // the stored worker view is read first: a reload on a worker phone never flashes an owner screen or an owner sheet from the address
-  useEffect(() => { void db.settings.get('worker_view').then((r) => { const v = r?.value as { id?: unknown; farm?: unknown } | null | undefined; if (v && typeof v.id === 'string' && typeof v.farm === 'string' && workerView.value === undefined) { activeFarm.value = v.farm; workerView.value = v.id; } }).finally(() => setWorkerViewRead(true)); }, []);
+  useEffect(() => { void settled(db.settings.get('worker_view').then((r) => { const v = r?.value as { id?: unknown; farm?: unknown } | null | undefined; if (v && typeof v.id === 'string' && typeof v.farm === 'string' && workerView.value === undefined) { activeFarm.value = v.farm; workerView.value = v.id; } }), WORKER_VIEW_READ_MS).then(() => setWorkerViewRead(true)); }, []);   // a failed or never-settling read shows the owner screen after a short wait, as before
   useEffect(() => { void putLocal(db, 'worker_view', workerView.value === undefined ? null : { id: workerView.value, farm: activeFarm.value }); }, [workerView.value]);
   useEffect(() => {      // the address and the device-only «ui_state» follow the farm and the tab (T7)
     const farm: FarmKey = activeFarm.value === DEMO_FARM_ID ? 'demo' : 'own';

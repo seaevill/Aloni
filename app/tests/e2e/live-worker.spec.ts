@@ -95,6 +95,10 @@ test('hata-40: a signed-in worker who types an owner sheet address (job, product
     await expect(page.getByTestId('worker-job'), kind).toHaveCount(1);
     await expect(page.locator('.ds-sheet-layer'), kind).toHaveCount(0);
   }
+  await page.evaluate((h) => { location.hash = h; }, '#/own/today/sheet/notices/owner');   // the owner's bell is not hers
+  await page.reload();
+  await expect(page.getByTestId('worker-job')).toHaveCount(1);
+  await expect(page.locator('.ds-sheet-layer')).toHaveCount(0);
   await page.getByTestId('bell').click();
   await expect(page.getByTestId('sheet-notices')).toBeVisible();
 });
