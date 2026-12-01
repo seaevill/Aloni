@@ -7,6 +7,7 @@ import { RESEND_WAIT_S, cleanCode, codeError, resendLeft, type CodeError } from 
 import { claimInvitations, requestCode, session, tokenFor, verifyCode, type Session } from '../auth/gotrue';
 import { loadSession, saveSession } from '../auth/store';
 import { rememberWorkerPhone } from '../auth/role';
+import { signOutNote, signOutNow } from '../auth/signout';
 import { setSyncFlag } from '../sync/golive';
 import { unsentOps } from '../repo';
 import { syncEnabled } from '../sync/golive';
@@ -47,10 +48,10 @@ export function SignIn() {
       {asking && unsent > 0 ? (
         <>
           <p class="msg" role="alert" data-testid="signout-warn">{t('ui.account.why.unsent', { n: unsent })}</p>
-          <button class="btn danger" data-testid="signout-confirm" onClick={() => { setAsking(false); void save(undefined); }}>{t('signin.out')}</button>
+          <button class="btn danger" data-testid="signout-confirm" onClick={() => { setAsking(false); void signOutNow(session.value!); }}>{t('signin.out')}</button>
           <button class="btn secondary" data-testid="signout-cancel" onClick={() => setAsking(false)}>{t('ui.work.cancel')}</button>
         </>
-      ) : <button class="btn secondary" data-testid="signout" onClick={() => { if (unsent > 0) setAsking(true); else void save(undefined); }}>{t('signin.out')}</button>}
+      ) : <button class="btn secondary" data-testid="signout" onClick={() => { if (unsent > 0) setAsking(true); else void signOutNow(session.value!); }}>{t('signin.out')}</button>}
     </section>
   );
   const wait = resendLeft(elapsed);
@@ -65,6 +66,7 @@ export function SignIn() {
       {sent && <label class="field">{t('signin.code')}<input class="input" inputMode="numeric" pattern="[0-9]*" value={code} autoComplete="one-time-code" onInput={(e) => setCode((e.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 6))} /></label>}
       {sent && <button class="btn" data-testid="signin-verify" disabled={!cleanCode(code)} onClick={() => void enter()}>{t('signin.verify')}</button>}
       {sent && <button class="btn secondary" data-testid="signin-resend" disabled={wait > 0} onClick={() => void ask()}>{resendLabel}</button>}
+      {signOutNote.value && <p class="msg" role="status" data-testid="signout-offline">{t('ui.signout.notreached')}</p>}
       {failed && <p class="msg error" role="alert" data-testid="signin-error">{errorText}</p>}
     </section>
   );

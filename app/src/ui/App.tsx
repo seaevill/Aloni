@@ -70,6 +70,8 @@ export function App() {
   if (!workerViewRead || (AUTH_ENABLED && !deviceRoleLoaded.value)) return null;     // the stored role is read first: a worker phone never flashes the owner screens
   // a WORKER phone (it claimed an invitation) is never the owner app: signed in as a roster worker = her screens, anything else (session gone, removed from the roster) = the sign-in screen only
   if (AUTH_ENABLED && deviceRole.value === 'worker' && !isWorkerAccount) return <><UpdateBar /><main data-testid="worker-signedout"><SignIn /></main><Toast /></>;
+  // an OWNER phone that signed out («Αποσύνδεση», hata-74) shows only the sign-in screen (the Demo farm stays open: it holds no real data)
+  if (AUTH_ENABLED && deviceRole.value === 'owner' && !session.value && activeFarm.value !== DEMO_FARM_ID) return <><UpdateBar /><main data-testid="owner-signedout"><SignIn /></main><Toast /></>;
   if (isWorkerAccount || workerView.value !== undefined) return <><UpdateBar /><WorkerApp /><SheetHost forWorker /><Toast /></>;
   if (onboarding) return <main><Onboarding done={endOnboarding} /></main>;   // owner first run only: never reached by the worker route above
   return (

@@ -33,6 +33,12 @@ export async function verifyCode(e: Endpoint, email: string, code: string, now: 
   return toSession(await post(e, 'verify', { type: 'email', email: email.trim().toLowerCase(), token: code.trim() }, f), now);
 }
 
+/** Ends the session on the auth server (scope «global»: every session of this account, so a lost phone is cut off too; its refresh tokens are revoked, an access token already issued lives until it expires, max 1 hour). 401 = the session is already gone. */
+export async function logout(e: Endpoint, accessToken: string, f: Fetch = fetch): Promise<void> {
+  const res = await f(`${e.url}/auth/v1/logout?scope=global`, { method: 'POST', headers: headers(e, accessToken) });
+  if (!res.ok && res.status !== 401) throw new AuthHttp(res.status);
+}
+
 /** A fresh token from the refresh token (they are single-use: the answer carries the next one). */
 export async function refreshSession(e: Endpoint, s: Session, now: number, f: Fetch = fetch): Promise<Session> {
   const res = await f(`${e.url}/auth/v1/token?grant_type=refresh_token`, { method: 'POST', headers: headers(e), body: JSON.stringify({ refresh_token: s.refresh_token }) });
