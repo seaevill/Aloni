@@ -543,20 +543,25 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR #871 birleşti (squash 488bbbe): işçi «Σημείωση» formunda tarla ya da tür eksikken kayıt yerine mevcut ui.quick.observe.error mesajı çıkar ve odak ona gider; iki kaçma testi (tür var tarla yok, tarla var tür yok) eski kodla kırmızı, düzeltmeyle yeşil. Bekçi ONAY 83d37ec, tüm kontroller yeşil. Not: Hintçe satır (ui.hi.json) takımın çevirisi, Hintçe denetimi görmedi.",
+        "pr": 871
+      }
     },
     {
       "id": "hata-4",
       "baslik": "[Hata] Σήμερα'da yüzen «+» düğmesi 375 px'te «Αρχείο ψεκασμών: N εγγραφές χρειάζονται συμπλήρωση» satırının (ar-2b, #733) sağ ucunu örtüyor; hata-2'nin örtüşme testi bu satırı da kapsasın (kırmızı önce), düğme ya da satır kalkmaz; 320/375/390 px.",
       "kaynak": "docs/autopilot/REPORT.md, tasarım tutanağı 30 Kasım (koşu 20261130-0719)",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "1 Aralık 05:00 sabah resminde: «+» düğmesi dv-8 sonrası «Για κοπή σήμερα · 6 φυτεύσεις» başlığını da örtüyor; aynı düzeltme kapsar."
     },
     {
       "id": "hata-18",
@@ -922,9 +927,9 @@
       "baslik": "[Tasarım] Σήμερα 4/5, Δουλειές bloğu: geciken ve bugünkü işler kart; yarın ve sonrası tek satır «Αύριο N · Αργότερα N ›» (jobs sayfası); «Έγιναν σήμερα» ile «Σήμερα έγιναν» tek liste; «+ Ανάθεση» blok başlığında; «Όλο το ιστορικό ›» en sonda. Bitti sayılır: Σήμερα ≤ 1.900 px, job-open üstü ≤ 1.000 px, tek «Έγιναν σήμερα» başlığı, her iş jobs sayfasından ≤ 1 dokunuşta açılır (e2e). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-9-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 9; council/2-flows.md S5",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -934,9 +939,9 @@
       "baslik": "[Tasarım] Σήμερα 5/5, yükleme satırı: Κοπή bloğunda tek satır «Φεύγουν σήμερα/αύριο: λείπουν N ›» (12:00 geçişi, mevcut eksik/karşılandı hesabı); «Αύριο φεύγουν» panosu Σήμερα gövdesinden çıkar, tomorrow sayfasından açılır, dv-11'de Παραγγελίες sekmesine yerleşir. Bitti sayılır: satır ≤ 72 px, Σήμερα ≤ 1.800 px (hedef), pano 1 dokunuşta, beklemedeki ekim arz sayılmaz (mevcut test). ~150 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-10-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 10; council/2-flows.md S6; ev-25 (Σήμερα kısmı) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -1018,9 +1023,9 @@
       "baslik": "[Detay] Her alt ekranda aynı başlık (bulgular 37, 38, 50, 88): dv-13'teki çubuk sekme dışı tüm ekranlarda (hasat formu, iş formu, paylaşma, Αποθήκη dahil geri düğmesi), yapışkan çubuk Demo şeridinin altına kaymaz, alt sayfa başlığında simge yuvası tek kural, işçi ekranında Demo şeridi en üstte. Bitti sayılır: sekme dışı her ekranda geri düğmesi (e2e), kaydırınca çakışma yok (resim), önce/sonra. ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-4-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 16; council/3-details.md toplu iş 4",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -2220,6 +2225,61 @@
         "sonuc": "Birleşti (PR #841, squash 2a4e431), gece koşusu.",
         "pr": 841
       }
+    },
+    {
+      "id": "hata-30",
+      "baslik": "[Hata] Σήμερα Συνθήκες kartındaki 5 günlük hava şeridinde (375 px) sıcaklık sütunları birbirine yapışıyor («1–16 °C0,5–15 °C»); gece önce/sonra resminde görüldü.",
+      "kaynak": "gece 2026-11-30/12-01 bulguları (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
+      "sahip": "sag-kol",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-31",
+      "baslik": "[Hata] İşçi ekranında geri-al bildirimi ([data-testid=worker-app] ~ .toast) Demo şeridiyle çakışabilir (hata-24 raporu, #805).",
+      "kaynak": "gece 2026-11-30/12-01 bulguları (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-32",
+      "baslik": "[Hata] İşçi ekranında yapışkan «Καταγραφή» düğmesi alttaki hasat çiplerini örtüyor (hata-27 raporu, #809).",
+      "kaynak": "gece 2026-11-30/12-01 bulguları (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-33",
+      "baslik": "[Hata] İşçi ekranında «Έτοιμο και χωρίς σήμα» notu tepsi düğmelerini örtebilir (hata-24b raporu, #837).",
+      "kaynak": "gece 2026-11-30/12-01 bulguları (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-34",
+      "baslik": "[Hata] weekUpTo geçersiz/negatif gün indeksinde yalnız Pazartesi toplamı veriyor; «bilinmiyor» dönmeli (hata-20 bekçi notu, #804).",
+      "kaynak": "gece 2026-11-30/12-01 bulguları (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     }
   ],
   "biten": [
@@ -2477,17 +2537,16 @@
     "Gece 1 Aralık (sağ kol): hata-21 — «eşleşmemiş müşteri» kuralı doğru mu? (Müşterinin içe aktarılmış Κλούβες kaydı yokken sahipsiz içe aktarılmış müşteriler varsa «— άγνωστο» + «Αντιστοίχιση (n) ›».)",
     "Gece 1 Aralık (sağ kol): hata-25 — Hintçe yalnız işçi ekranındaki anahtarlar için eşit tutuldu (149 anahtar); 7 yeni Hintçe metin kontrol edilmedi («προς έλεγχο», tp-17).",
     "Gece 1 Aralık (sağ kol): dt-6 — «σε αναμονή» tonu hâlâ kum saati (tasarım galerisi testi 8 ton = 8 simge istiyor); kilit mi olsun? dt-7 — dil düğmeleri «EL/TR/EN/HI» mi, «Ελληνικά · Türkçe · English · हिन्दी» mi?",
-    "Gece 1 Aralık (sağ kol), sıraya önerilen küçük hatalar (onayınla girer): işçi ekranında geri-al bildirimi Demo şeridiyle çakışabilir; işçi ekranında yapışkan «Καταγραφή» düğmesi alttaki çipleri örtüyor; işçi ekranında «Έτοιμο και χωρίς σήμα» notu tepsiyi örtebilir; weekUpTo geçersiz günde «bilinmiyor» dönsün (şimdi yalnız Pazartesi sayıyor).",
     "2026-12-01 (hata-16, bekçi notu): işçi arşivlenince telefonda ve worker_cards satırında soyad/telefon artık siliniyor, ama sunucunun denetim günlüğü (write_audit) eski soyad/telefonu tutuyor. Gizlilik metnindeki «çalışma bitince silinir» sözü bunu da kapsıyor mu? Kapsıyorsa sunucu SQL işi gerekir (avukat sorusu tp-20 ile birlikte; Bora onayı)."
   ],
   "gunluk": {
     "tarih": "2026-12-01",
-    "kod_isi": 1
+    "kod_isi": 2
   },
   "son_kosu": {
     "tarih": "2026-12-01",
-    "is": "yönetici koşusu 20261201-0319 — hata-16",
-    "sonuc": "hata-16 yapıldı: PR #865, bekçi ONAY 3c20a3b, tüm kontroller yeşil, birleşti f4c1050. 1 Aralık kod işi 1/12. Zincir: denenecek (onaylı iş kaldı: hata-17 …); önceki koşuda zincir çağrısı izin denetiminde reddedilmişti."
+    "is": "yönetici koşusu 20261201-0419 — hata-17",
+    "sonuc": "hata-17 yapıldı: PR #871, bekçi ONAY 83d37ec, tüm kontroller yeşil, birleşti 488bbbe. 1 Aralık kod işi 2/12. Sıradaki onaylı iş: hata-29 (dv-9, dv-10, dt-4, hata-4, hata-30 sağ kola ayrılmış)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night»."
 }

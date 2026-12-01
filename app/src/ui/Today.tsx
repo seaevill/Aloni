@@ -2,6 +2,7 @@ import { isIos } from '../backup/warnings';
 import './InstallSheet';
 import { ListRow } from './ds/Surfaces';
 import { Bell } from './Bell';
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { useBack } from './backstack';
 import { APP_NAME_EL } from '../config';
@@ -52,7 +53,7 @@ import type { Row } from '../db/schema';
 
 /** Symbols that mean the same in every language (a word always sits next to them: colour is never the only signal). */
 const MARK = { blocked: 'lock', wait: 'clock', info: 'info' } as const;      // drawn icons by tone (a text glyph such as × looked like a close button)
-const JOB_GROUPS = [['overdue', 'jobs.group.overdue'], ['today', 'jobs.group.today'], ['tomorrow', 'jobs.group.tomorrow'], ['later', 'jobs.group.later']] as const;
+const CARD_GROUPS = [['overdue', 'jobs.group.overdue'], ['today', 'jobs.group.today']] as const;   // dv-9: tomorrow and later are no cards on Σήμερα, they are one row (upcomingLine) to the jobs sheet
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const SP = ' ';
 const BADGE = { unknown: { cls: 'badge blocked', mark: MARK.blocked }, from: { cls: 'badge unsigned', mark: MARK.wait }, free: { cls: 'badge neutral', mark: MARK.info } } as const;
@@ -61,6 +62,11 @@ const DAY_MS = 86_400_000;
 /** «Πέμ 19»: weekday and day number only (the five days sit side by side on a phone). */
 /** dt-8 (32): a part of the task counts that says 0 is left out (same wording, same order as «tasks.counts»). */
 const tasksLine = (c: { overdue: number; today: number; upcoming: number; doneToday: number }): string => t('tasks.counts', { o: c.overdue, t: c.today, u: c.upcoming, d: c.doneToday }).split(' · ').filter((part) => !/^0\s/.test(part)).join(' · ');
+/** dv-9: «Αύριο 2 · Αργότερα 2», the one row that stands for the jobs of tomorrow and later (a part that says 0 is left out, dt-8 32). With nothing upcoming the row only names the sheet it opens. */
+const upcomingLine = (tomorrow: number, later: number): string => {
+  const parts = [tomorrow > 0 ? `${t('jobs.group.tomorrow')} ${tomorrow}` : '', later > 0 ? `${t('jobs.group.later')} ${later}` : ''].filter((x) => x !== '');
+  return parts.length === 0 ? t('tasks.title') : parts.join(' · ');
+};
 const dayLabel = (iso: string): string => formatDate(iso).split('\u00A0').slice(0, 2).join('\u00A0');
 
 interface FieldCard { weather: string; p: Row; state: 'free' | 'from' | 'unknown'; at: string; late: boolean; source: string; crops: string }
@@ -90,7 +96,7 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
           return (
             <div class={i === 0 ? 'd today' : 'd'} key={date} data-testid="wx-day">
               <span class="dn">{dayLabel(date)}</span>
-              <span class="t" data-testid="wx-temp">{d && d.tmin !== undefined && d.tmax !== undefined ? t('wx.temp', { min: tempNumber(d.tmin), max: tempNumber(d.tmax) }) : DASH}</span>
+              <span class="t" data-testid="wx-temp">{dayTemp(d)}</span>
               <span class="r" data-testid="wx-rain">{d && d.rain !== undefined ? (d.rain === 0 ? '' : t('wx.rain', { mm: formatQty(d.rain) })) : DASH}</span>
             </div>
           );
@@ -101,6 +107,15 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
       )}
     </div>
   );
+}
+
+/** The temperature of one day in the 5-day strip: «0,5–15» then «\u00a0°C» in its own span. The text stays «0,5–15\u00a0°C» (dt-3), but a narrow cell can drop the unit under the numbers instead of running into its neighbour (hata-30). */
+function dayTemp(d: Day | undefined): ComponentChildren {
+  if (!d || d.tmin === undefined || d.tmax === undefined) return DASH;
+  const whole = t('wx.temp', { min: tempNumber(d.tmin), max: tempNumber(d.tmax) });
+  const cut = whole.lastIndexOf('\u00a0');
+  if (cut < 0) return whole;
+  return <><span class="tr">{whole.slice(0, cut)}</span><span class="tu">{whole.slice(cut)}</span></>;
 }
 
 /** One line for a field card: today's weather of THAT parcel (information only). Nothing when there is no data. */
@@ -170,7 +185,7 @@ function CutTodaySection({ ct, rings, harvests }: { ct: CutToday; rings: Rings; 
   const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
   return (
     <section data-testid="cut-today" aria-label={t('cut.today')}>
-      <div class="cut-head">
+      <div class="cut-head" data-testid="cut-head" data-fab-yield>
         <h2>{t('ui.today.forCut')}</h2>
         <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><strong>{formatQty(free.length)}</strong><span>{tn('ui.today.plantings', free.length)}</span><span aria-hidden="true" class="chev" /></button>
       </div>
@@ -317,36 +332,36 @@ export function Today() {
         </div>
       )}
       {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} />}
-      {loaded && has && <h2>{t('tasks.title')}</h2>}
-      {loaded && has && tasksLine(hub.counts) !== '' && <button type="button" class="muted tasks-counts" data-testid="tasks-counts" onClick={() => openSheet('jobs', 'all')}>{tasksLine(hub.counts)}</button>}
+      {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
+      {loaded && has && (
+        <div class="cut-head jobs-head" data-testid="jobs-head">
+          <h2>{t('tasks.title')}</h2>
+          <button class="btn secondary jobs-add" data-testid="job-open" data-fab-yield aria-label={t('job.add.plus')} onClick={() => setPlanning(true)}>{t('job.assign.short')}</button>
+        </div>
+      )}
       {/* dt-8 (32): all four counts are 0 → no line of zeros; the one empty-state sentence is itself the way into the «Εργασίες» sheet (recurring jobs live there) */}
       {loaded && has && openJobs.length === 0 && (tasksLine(hub.counts) === ''
         ? <button type="button" class="muted tasks-counts" data-testid="jobs-none" onClick={() => openSheet('jobs', 'all')}>{t('today.jobs.none')}</button>
         : <p class="muted" data-testid="jobs-none">{t('today.jobs.none')}</p>)}
-      {JOB_GROUPS.map(([key, label]) => jobGroups[key].length > 0 && (
+      {CARD_GROUPS.map(([key, label]) => jobGroups[key].length > 0 && (
         <section key={key} data-testid={`jobs-${key}`}>
           <h3 class={key === 'overdue' ? 'late' : undefined}>{t(label)} <span class="count" data-testid={`jobs-count-${key}`}>{jobGroups[key].length}</span></h3>
           {jobGroups[key].map((j) => <div class="card" key={j.id} data-testid="job-planned">{jobLine(j)}{key === 'overdue' && <small class="late" data-testid="job-late">{lateLine(j)}</small>}</div>)}
         </section>
       ))}
-      {hub.doneToday.length > 0 && (
-        <section data-testid="jobs-done">
+      {loaded && has && tasksLine(hub.counts) !== '' && <button type="button" class="row tasks-counts" data-testid="tasks-counts" onClick={() => openSheet('jobs', 'all')}><span>{upcomingLine(hub.open.tomorrow.length, hub.open.later.length)}</span><span aria-hidden="true" class="chev" /></button>}
+      {loaded && has && (
+        <section data-testid="today-who">
           <h3>{t('jobs.group.done')}</h3>
-          {hub.doneToday.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}
+          {hub.doneToday.length > 0 && <div data-testid="jobs-done">{hub.doneToday.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
+          {doneToday.length > 0 && <div class="card"><TodayDone records={doneToday} /></div>}
+          {hub.doneToday.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
         </section>
       )}
-      {loaded && has && <button class="btn secondary" data-testid="job-open" data-fab-yield onClick={() => setPlanning(true)}>{t('job.add.plus')}</button>}
       {loaded && has && <TomorrowSection rows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] }} />}
       {loaded && has && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
-      {loaded && has && (
-        <section class="card" data-testid="today-who">
-          <strong>{t('today.who')}</strong>
-          {doneToday.length === 0 && <small data-testid="today-who-none">{t('today.who.none')}</small>}
-          <TodayDone records={doneToday} />
-        </section>
-      )}
       {/* «today-counts» is the marker ~100 specs wait for («Σήμερα is drawn with its data»); since dv-6 it wraps the last row, the planting count itself lives in the Φυτά header */}
-      {loaded && has && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.title')}</span><span aria-hidden="true" class="chev" /></button></div>}
+      {loaded && has && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.all')}</span><span aria-hidden="true" class="chev" /></button></div>}
     </section>
   );
 }

@@ -84,7 +84,9 @@ export function WorkerApp() {
   const [when, setWhen] = useState(athensLocalNow(new Date()) ?? ''); const [startWhen, setStartWhen] = useState(''); const [startError, setStartError] = useState(false);   // the start is REQUIRED (the server asks for it) and never pre-filled
   const [note, setNote] = useState('');
   const [takenMsg, setTakenMsg] = useState('');
+  const [obsFailed, setObsFailed] = useState(0);   // how many saves were refused for a missing field or kind: the message is focused each time
   const [parcel, setParcel] = useState(''); const [kind, setKind] = useState<ObservationKind | undefined>(undefined);
+  useEffect(() => { if (obsFailed > 0) document.querySelector<HTMLElement>('[data-testid="observe-error"]')?.focus(); }, [obsFailed]);
   if (!me || (real && !(AUTH_ENABLED && session.value))) return null;
 
   const mine = (jobs.rows ?? []).filter((j) => j.kind === 'spray' && j.worker_id === me.id && !held.includes(j.id));
@@ -148,7 +150,8 @@ export function WorkerApp() {
   };
   const saveObservation = () => {
     const row = buildObservation(parcel, kind, note, me, farm, new Date().toISOString(), crypto.randomUUID(), photoId);
-    if (!row) return undefined;
+    if (!row) { setObsFailed((n) => n + 1); return undefined; }   // hata-17: a missing field or kind is said out loud and focused, never a silent nothing
+    setObsFailed(0);
     const entry: Held = { id: crypto.randomUUID(), at: new Date().toISOString(), writes: [{ table: 'observations', row, op: 'insert' }] };
     setNote(''); setKind(undefined); setPhotoId(undefined); setPhotoAt('');           // the form is cleared AT ONCE: a second tap cannot save the same observation again
     return holdAction(db, entry).then(() => showHeldUndo(t('worker.committed'), () => cancelHeld(db, entry.id), async () => { try { await commitHeld(db, entry.id); dataVersion.value++; } catch { /* written at the next start */ } }, HOLD_MS));
@@ -254,6 +257,7 @@ export function WorkerApp() {
           <button class="btn shutter" data-testid="observe-photo" onClick={() => photoFile.current?.click()}><Icon name="camera" /><span>{t('worker.observe.photo')}</span></button>
           {photoId && <div class="photos" data-testid="observe-thumb"><MediaThumb id={photoId} /><Chip tone="info">{photoAt}</Chip></div>}
           {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
+          {obsFailed > 0 && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="observe-error">{t('ui.quick.observe.error')}</p>}
           <button class="btn big" data-testid="observe-save" onClick={() => void submit(() => saveObservation())} disabled={busy}>{t('worker.observe.save')}</button>
         </>
       )}

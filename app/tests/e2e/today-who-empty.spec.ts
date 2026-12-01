@@ -26,6 +26,6 @@ test('a late job and no record today: the done card says nothing was recorded', 
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('jobs-overdue')).toBeVisible();                                   // the job really is late
   const who = page.getByTestId('today-who');
-  await expect(who).toContainText('Σήμερα έγιναν');
+  await expect(who).toContainText('Έγιναν σήμερα');                                              // dv-9: one heading for the jobs done and the records made today
   await expect(who.getByTestId('today-who-none')).toHaveText('Δεν έχει καταγραφεί τίποτα σήμερα.');
 });
