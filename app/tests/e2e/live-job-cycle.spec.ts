@@ -1,9 +1,10 @@
 import { expect, test } from '@playwright/test';
 import { Server, mockFor, ownerInvitesWorker, signIn } from './helpers/mock-server';
+import { openWho } from './helpers/who';
 
 // Tasks cycle against the shared mock server (two phones): the owner plans and assigns a spray job on Σήμερα → «Εργασίες» ->
 // it reaches the worker's phone (her own job only) -> she taps «Έγινε», writes only when it started and ended (product, dose and crop are fixed by the owner and cannot be typed again) ->
-// the server writes the record -> the job leaves the owner's open list and appears under «Έγιναν σήμερα».
+// the server writes the record -> the job leaves the owner's open list and appears under «Τι έγινε σήμερα» (behind «Αναλυτικά»).
 test('the owner assigns a job, the worker does it without retyping anything, it lands in the owner\'s «done today»', async ({ browser }) => {
   test.setTimeout(120_000);
   const srv = new Server();
@@ -44,9 +45,11 @@ test('the owner assigns a job, the worker does it without retyping anything, it 
   await expect.poll(async () => { await worker.evaluate(() => window.dispatchEvent(new Event('online'))); return srv.all('jobs').filter((j) => j.status === 'done').length; }, { timeout: 60_000, intervals: [2_000] }).toBe(1);   // after the 10 s undo window the call reaches the server
   expect(srv.all('job_spray')).toHaveLength(1);
 
-  // 3. back on the owner's phone: no open job, one under «Έγιναν σήμερα»
+  // 3. back on the owner's phone: no open job, one under «Τι έγινε σήμερα»
   // a sync round already running swallows ONE «online» event (WebKit is slower than Chromium here): ask again until the owner's phone has pulled the finished job
-  await expect(async () => { await owner.evaluate(() => window.dispatchEvent(new Event('online'))); await expect(owner.getByTestId('jobs-done')).toBeVisible({ timeout: 3_000 }); }).toPass({ timeout: 45_000, intervals: [1_000] });
+  await expect(async () => { await owner.evaluate(() => window.dispatchEvent(new Event('online'))); await expect(owner.getByTestId('today-who-more')).toBeVisible({ timeout: 3_000 }); }).toPass({ timeout: 45_000, intervals: [1_000] });
+  await openWho(owner);
+  await expect(owner.getByTestId('jobs-done')).toBeVisible();
   await expect(owner.getByTestId('job-planned')).toHaveCount(0);
   await ownerCtx.close(); await workerCtx.close();
 });

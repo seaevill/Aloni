@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { openWho } from './helpers/who';
 
 // dv-9, Σήμερα 4/5: the Εργασίες block. Late and today's jobs are cards; tomorrow and later are ONE row «Αύριο N · Αργότερα N ›» that opens the jobs sheet; «+ Ανάθεση» sits in the block header;
 // the jobs done today and the records made today are ONE list under ONE heading; «Όλο το ιστορικό ›» is the last row. Nothing is lost: every open job opens from the jobs sheet with one tap.
@@ -43,13 +44,14 @@ test('«+ Ανάθεση» is in the block header, next to «Εργασίες»,
   await expect(page.getByTestId('job-save')).toBeVisible();
 });
 
-test('one «Έγιναν σήμερα» heading: the jobs done and the records made today share one list; «Σήμερα έγιναν» is gone', async ({ page }) => {
+test('one «Τι έγινε σήμερα» heading: the jobs done and the records made today share one list; «Σήμερα έγιναν» is gone', async ({ page }) => {
   await seasonDemo(page);
   const main = page.locator('main');
-  await expect(main.getByRole('heading', { name: 'Έγιναν σήμερα' })).toHaveCount(1);
+  await expect(main.getByRole('heading', { name: 'Τι έγινε σήμερα' })).toHaveCount(1);
   expect(await main.innerText()).not.toContain('Σήμερα έγιναν');
   const list = page.getByTestId('today-who');
-  await expect(list.getByRole('heading', { name: 'Έγιναν σήμερα' })).toHaveCount(1);
+  await expect(list.getByRole('heading', { name: 'Τι έγινε σήμερα' })).toHaveCount(1);
+  await openWho(page);   // dl-1: the rows sit behind «Αναλυτικά»
   expect(await list.getByTestId('job-done-today').count(), 'the done job is inside the one list').toBeGreaterThan(0);
   expect(await list.getByTestId('today-done-row').count(), 'the record made today is inside the one list').toBeGreaterThan(0);
   expect(await list.getByTestId('jobs-done').count(), 'the done jobs are one part of the same list, not a second list').toBe(1);

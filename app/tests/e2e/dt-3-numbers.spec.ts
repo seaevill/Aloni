@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { goTab, openOrders } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
+import { openWho } from './helpers/who';
 
 // dt-3: numbers and dates in one style (design council findings 15, 23-29, 34, 35), seen on the Demo farm at 375 px.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -28,6 +29,7 @@ test('days: «Δευ 23 Νοε» style with non-breaking spaces; no date at all 
   await expect(page.getByTestId('today-counts')).toBeVisible();
   const date = await page.getByTestId('today-date').innerText();
   expect(date).toMatch(new RegExp(`^[^\\s]+${NB}\\d+${NB}[^\\s]+$`));
+  if (await page.getByTestId('today-who-more').count()) await openWho(page);   // dl-1: the rows sit behind «Αναλυτικά»
   const done = page.getByTestId('job-done-today');
   if (await done.count()) for (const t of await done.allInnerTexts()) expect(t, 'a row done today shows the time only').not.toMatch(/\d{1,2} [Α-Ωα-ω]{3},/);
   await goTab(page, 'more');

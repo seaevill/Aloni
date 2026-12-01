@@ -203,6 +203,11 @@ details.cut-held > summary .badge { margin:0; padding-block:var(--sp-4); }   /* 
 details.cut-held[open] > summary .chev { transform:rotate(135deg); }
 .cutline .field-head .badge, .cutline .field-head .ds-chip { margin-inline-start:auto; }
 .cut-empty { margin:var(--sp-8) 0 0; font-size:var(--fs-14); }
+.what-happened { margin:0 0 var(--sp-4); }
+.what-happened p:last-child { margin-bottom:0; }   /* dl-1 (3/10) «Τι έγινε σήμερα»: the day in sentences, at the top of the day's records */
+.what-happened p { margin:0 0 var(--sp-4); font-size:var(--fs-14); line-height:1.3; overflow-wrap:anywhere; }
+details.who-more > summary { justify-content:space-between; }   /* the same chevron as the held-cut fold: it turns when the fold is open */
+details.who-more[open] > summary .chev { transform:rotate(135deg); }
 .wx[role="button"] { cursor:pointer; }
 button.tasks-counts, button.today-register { display:block; width:100%; text-align:start; border:0; background:none; font:inherit; padding:var(--sp-8) 0; min-height:var(--tap); }
 /* dv-9: «+ Ανάθεση» sits in the Εργασίες header; «Αύριο N · Αργότερα N ›» is one card-like row to the jobs sheet */

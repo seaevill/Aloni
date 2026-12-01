@@ -3,6 +3,7 @@ import { athensDateTime, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { setup } from './helpers/farm';
 import { Server, mockFor, ownerInvitesWorker, signIn } from './helpers/mock-server';
+import { openWho } from './helpers/who';
 
 // B7: the whole worker story against a MOCK server shared by TWO phones (the e2e build; nothing leaves the machine):
 // the owner invites a roster worker by e-mail -> the worker signs in with that e-mail and sees ONLY her own job -> she records a harvest ->
@@ -47,6 +48,7 @@ test('owner invites -> worker signs in and sees only her own job -> records a ha
   // 5. the owner's phone pulls it: «Ποιος έκανε τι» shows the crates
   await owner.evaluate(() => window.dispatchEvent(new Event('online')));
   await owner.locator('nav.tabs [data-tab="today"]').click();
+  await openWho(owner);
   await expect(owner.getByTestId('today-done-row').filter({ hasText: 'Συγκομιδή' })).toBeVisible({ timeout: 30_000 });
   await ownerCtx.close(); await workerCtx.close();
 });

@@ -752,5 +752,7 @@
   "ui.wh.item.one": "{n} crate of {crop} {from}",
   "ui.wh.item.other": "{n} crates of {crop} {from}",
   "ui.wh.cutby.item.one": "{who}, {n} crate of {crop} {at}",
-  "ui.wh.cutby.item.other": "{who}, {n} crates of {crop} {at}"
+  "ui.wh.cutby.item.other": "{who}, {n} crates of {crop} {at}",
+  "ui.wh.title": "What happened today",
+  "ui.wh.more": "Details ({n})"
 }
