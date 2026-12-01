@@ -35,7 +35,7 @@ test('the weather sheet shows Υγρασία (the humidity that used to live onl
   await expect(sheet.getByTestId('weather-humidity')).toContainText('61%');
 });
 
-test('Σήμερα (season Demo): the conditions card comes first, small, with every safety line inside it; no weather tiles in the body', async ({ page }) => {
+test('Σήμερα (season Demo): the conditions card comes first, small, with every safety line inside it; the weather tiles live inside it', async ({ page }) => {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
@@ -48,7 +48,7 @@ test('Σήμερα (season Demo): the conditions card comes first, small, with e
   expect(await top('weather-strip'), 'the weather line starts in the first 200 px').toBeLessThanOrEqual(200);
   const box = (await card.boundingBox())!;
   expect(box.y + box.height, 'the card ends within 520 px').toBeLessThanOrEqual(520);
-  await expect(page.locator('main')).not.toContainText('Υγρασία');
+  await expect(card.getByTestId('wx-tile'), 'dv-38a (Bora, 2026-12-01): the four tiles are back, inside the card (the sheet keeps its own copy of every value)').toHaveCount(4);
   await expect(card.getByTestId('wx-now-temp')).toHaveCount(1);                               // the temperature lives in the card (dt-3 reads it there)
   for (const id of ['weather-strip', 'rei-today', 'urgent', 'today-register']) await expect(card.getByTestId(id), id + ' sits inside the card').toBeVisible();
   await expect(page.getByTestId('wx-day')).toHaveCount(5);
