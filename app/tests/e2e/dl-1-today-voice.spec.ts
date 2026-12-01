@@ -1,0 +1,62 @@
+import { expect, test, type Page } from '@playwright/test';
+import { iphone } from './helpers/iphone';
+import { openSettings } from './helpers/tabs';
+import { fixClock } from './helpers/clock';
+
+// dl-1 (1/10), docs/i18n/VOICE.md §2 rows 1–6: Σήμερα speaks in sentences. The Κοπή block says what the app does NOT know («Αν είναι ώριμες, δεν το ξέρουμε»), the held count says what it counts,
+// the loads line is a sentence with a subject. el, tr and en together; the 7-day tile (on Παραγγελίες since dv-11) says «cut» and whose records it counts.
+type L = 'el' | 'tr' | 'en';
+const T = {
+  el: { head: 'Για κοπή σήμερα', note: 'Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.', held: /^\d+ φυτεύσεις σε αναμονή ή με άγνωστη αναμονή$/, loads: /^Για (σήμερα|αύριο) ((λείπουν [\d,½]+ κλούβες|λείπει 1 κλούβα) από τις παραγγελίες|οι παραγγελίες καλύπτονται)$/, cut7: 'Κλούβες που κόπηκαν, 7 ημέρες', logged: 'Μετράμε μόνο όσα γράψατε' },
+  tr: { head: 'Bekleme süresi olmayanlar', note: 'Olgun olup olmadığını bilmiyoruz.', held: /^\d+ ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor$/, loads: /^(Bugünkü|Yarınki) (siparişler için [\d,½]+ kasa eksik|siparişlerin hepsi karşılanıyor)$/, cut7: 'Son 7 günde kesilen kasa', logged: 'Yalnız sizin yazdıklarınız sayılır' },
+  en: { head: 'To cut today', note: 'No waiting period. We don’t know if they are ripe.', held: /^\d+ plantings waiting or with an unknown waiting period$/, loads: /^([\d,½]+ crates? (is|are) missing for (today’s|tomorrow’s) orders|All of (today’s|tomorrow’s) orders are covered)$/, cut7: 'Crates cut, 7 days', logged: 'We count only what you wrote down' },
+} as const;
+
+async function seasonDemo(page: Page, lang: L, width = 375): Promise<void> {
+  await page.setViewportSize({ width, height: 812 });
+  await page.addInitScript((l) => { try { localStorage.setItem('lang', l); } catch { /* ignore */ } }, lang);
+  await fixClock(page);
+  await iphone(page);
+  await openSettings(page);
+  await page.getByTestId('demo-season-load').click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await expect(page.getByTestId('cut-today')).toBeVisible();
+  await expect(page.getByTestId('loads-line')).toBeVisible();
+}
+
+for (const lang of ['el', 'tr', 'en'] as const) {
+  test(`Σήμερα (${lang}): the Κοπή heading, the «we do not know if they are ripe» line under it, the held count and the loads line are sentences`, async ({ page }) => {
+    await seasonDemo(page, lang);
+    const t = T[lang];
+    const head = page.locator('[data-testid="cut-today"] h2');
+    await expect(head).toHaveText(t.head);
+    const note = page.getByTestId('cut-note');
+    await expect(note).toHaveText(t.note);
+    const [h, n] = [(await head.boundingBox())!, (await note.boundingBox())!];
+    expect(n.y, 'the line sits UNDER the heading, not beside the count').toBeGreaterThanOrEqual(h.y + h.height - 1);
+    expect(await page.locator('[data-testid="cut-today"]').getByTestId('cut-note').count(), 'one line, inside the Κοπή block').toBe(1);
+    await expect(page.getByTestId('today-held').locator('.badge')).toHaveText(t.held);
+    await expect(page.getByTestId('loads-line')).toHaveText(t.loads);
+  });
+
+  test(`Παραγγελίες (${lang}): the 7-day tile says what was cut and whose records are counted`, async ({ page }) => {
+    await seasonDemo(page, lang);
+    await page.locator('nav.tabs [data-tab="orders"]').click();
+    const tile = page.getByTestId('today-cut7-big');
+    await expect(tile.locator('.ds-bignum-caption')).toHaveText(T[lang].cut7);
+    await expect(tile.locator('figcaption')).toHaveText(T[lang].logged);
+  });
+
+  test(`escape attempt (${lang}): the Κοπή block never says «ready» or «must be cut»; at 320 px nothing overflows and the loads line stays one line-block of 56–72 px`, async ({ page }) => {
+    await seasonDemo(page, lang, 320);
+    const text = (await page.getByTestId('cut-today').innerText()).toLowerCase();
+    expect(text, 'the app does not know ripeness').not.toMatch(/hazır|ready|έτοιμ|να κοπούν|must|gerek|lazım/);
+    const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, line: document.querySelector('[data-testid="loads-line"]')!.getBoundingClientRect().height }));
+    expect(m.sw, 'no horizontal scroll at 320 px').toBeLessThanOrEqual(m.cw);
+    expect(m.line).toBeGreaterThanOrEqual(56);
+    expect(m.line).toBeLessThanOrEqual(72);
+    const badge = (await page.getByTestId('today-held').locator('.badge').boundingBox())!;
+    expect(badge.x + badge.width, 'the held badge stays inside the screen').toBeLessThanOrEqual(320);
+  });
+}

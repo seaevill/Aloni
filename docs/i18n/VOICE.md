@@ -71,6 +71,8 @@ Greek is checked against `glossary-el.md` and its banned list (no «ασφαλ»
 
 **Already good, copy this tone:** `ui.dest.title` «Πού πήγαν οι κλούβες;» / «Kasalar nereye gitti?» (a question the grower would ask), `worker.queued` «Αποθηκεύτηκε στο τηλέφωνο. Θα σταλεί όταν συνδεθεί λογαριασμός.», `worker.fixed` «Το προϊόν και η δόση ορίζονται από τον υπεύθυνο. Δεν αλλάζουν εδώ.».
 
+Applied 2026-12-01 (dl-1, PR 1 of §6): rows 1–6 on Σήμερα and Παραγγελίες, el + tr + en. English follows the Greek meaning: `ui.today.forCut.note` «No waiting period. We don’t know if they are ripe.», `ui.today.cut7` «Crates cut, 7 days», `ui.today.loggedOnly` «We count only what you wrote down», loads line «{n} crates are missing for today’s orders» / «All of today’s orders are covered». Singular forms (principle 8): `ui.today.holdUnknown.one/.other`, `loads.line.missing.one/.other` («Για σήμερα λείπει 1 κλούβα από τις παραγγελίες»).
+
 Notes. Row 1: Greek heading stays («Για κοπή σήμερα» is the glossary's own safe wording); the confusion was the Turkish «kesime hazır». Rows 5–6 need the day word as a key (`loads.day.today/tomorrow`). Rows 2, 13, 21, 22, 36 need `one/other` forms for n = 1.
 
 ## 3. «Τι έγινε σήμερα» / «Bugün ne oldu»
@@ -154,7 +156,9 @@ Always running and must stay green: `unit/glossary.test.ts` (banned list over al
 
 ## Terms for Bora
 
-Not in `glossary-el.md`; none is used silently above. Please answer yes / change / no; «yes» adds the row to the glossary.
+**Accepted 2026-12-01 under delegation.** Bora answered the open voice-guide question with «tam yetkiye sahipsin» (full authority, chat, 2026-12-01); the sağ kol accepted the principles and every row below on that basis, and the rows are now in `glossary-el.md` (marked «revisable»: Bora can still change any of them). The table stays as the record of what was asked.
+
+Were not in `glossary-el.md`; none was used silently above. The question was yes / change / no; «yes» adds the row to the glossary.
 
 | Greek | Turkish meaning | Where | Note |
 |---|---|---|---|
