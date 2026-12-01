@@ -26,6 +26,20 @@ export function buildCustomerOrder(input: { customerId: string; cropId: string; 
   return { ok: true, row: { id, farm_id: farmId, customer_id: input.customerId, crop_id: input.cropId, crates_str: String(n.value), for_day: input.day, status: 'open', ...(blank(input.note) ? {} : { note: input.note!.trim() }), created_at: nowIso, updated_at: nowIso, deleted_at: null } };
 }
 
+/** hata-76: a correction REPLACES the crate count of an open order (100 → 3 is 3, never 103). Same row, same id; SQL 0037 already lets the owner update it. A sent or cancelled order is history and is not changed. */
+export function correctCustomerOrder(row: Row, crates: string, nowIso: string): Built {
+  if (row.status !== 'open') return { ok: false, reason: 'status' };
+  const n = parseWhole<'Crates'>(crates.trim());
+  if (!n.known || n.value < 1 || n.value > 999999) return { ok: false, reason: 'crates' };
+  return { ok: true, row: { ...row, crates_str: String(n.value), updated_at: nowIso } };
+}
+
+/** hata-76: a cancel sets the status; the row, its count and its day stay (nothing is deleted, `deleted_at` is not touched). */
+export function cancelCustomerOrder(row: Row, nowIso: string): Built {
+  if (row.status !== 'open') return { ok: false, reason: 'status' };
+  return { ok: true, row: { ...row, status: 'cancelled', updated_at: nowIso } };
+}
+
 /** The season target of SQL 0041: INSERT-ONLY (a change is a NEW row; the newest row of a crop wins). A whole number of crates above 0 and a real start day; nothing is guessed. */
 export function buildCropTarget(input: { cropId: string; crates: string; since: string }, farmId: string, nowIso: string, id: string): Built {
   const n = parseWhole<'Crates'>(input.crates.trim());
