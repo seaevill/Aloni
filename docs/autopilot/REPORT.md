@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 03:55 Atina — yönetici koşusu 20261201-0125
+1. **Uygulamada ne değişti:** Altı «Αποθήκευση» türü düğme artık basılınca kayıt bitene kadar kilitleniyor: bekleme girişi (Ψεκασμοί), yarın notları, sezon hedefi, etiket onayı ve arşivleme, Μητρώο'da kayıt numarası girişi. Görünüşte bir değişiklik yok; yeni Yunanca söz yok.
+2. **Senin için faydası:** Düğmeye yanlışlıkla iki kez dokunursan artık iki kayıt yazılmıyor, tek kayıt kalıyor. Önceden ikinci kayıt sunucuda kalıcı bir ret olarak takılabiliyordu.
+3. **Ne denendi, ne başarısız oldu:** Her düğme için çift dokunuş testi yazıldı. Eski kodla 5 akış kırmızıydı (2 kayıt yazılıyordu), düzeltmeyle 6/6 yeşil; bekçi bunu kendisi doğruladı. İşçi telefonundaki notlar zaten tek kayıt yazıyordu, test koruma olarak kaldı. Tüm birim testleri (1261), tür ve stil kontrolleri yeşil. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-13** (telefon saati şüpheli mi algılama), ardından hata-14, hata-15. Telefonda dene: Demo'da bir bekleme girişinde «Αποθήκευση»ya hızlıca iki kez dokun; listede tek satır görünmeli.
+5. **Senden gereken karar:** Yok. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#854](https://github.com/seaevill/aloni/pull/854) (hata-12, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 03:15 Atina — yönetici koşusu 20261201-0058
 1. **Uygulamada ne değişti:** Hesaptan çıkılmışken telefonda gönderilmemiş kayıt varsa, eşitleme çipi artık sakin «1 σε αναμονή» yerine uyarı renginde «Αποθηκεύτηκε στο τηλέφωνο. Θα σταλεί όταν συνδεθεί λογαριασμός.» yazıyor. «Αποσύνδεση» düğmesine basınca, gönderilmemiş kayıt varsa önce bir soru çıkıyor (iptal edebilirsin); hiç bekleyen kayıt yoksa soru çıkmıyor. Yeni Yunanca söz yok, mevcut metinler kullanıldı.
 2. **Senin için faydası:** Kayıtların sunucuya gitmeden hesaptan çıkarsan bunu fark edersin; kayıtların sessizce bekleyip sonra başka hesapla gitmesi önleniyor.
