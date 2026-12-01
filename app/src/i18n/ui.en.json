@@ -329,6 +329,7 @@
   "ui.notes.placeholder": "What should happen tomorrow?",
   "ui.notes.fromworker": "from a worker",
   "ui.notes.err": "Write the note.",
+  "ui.notes.visible": "All workers see this",
   "ui.done.spray": "Spraying",
   "ui.done.harvest": "Harvest",
   "ui.done.crates": "{n} crates",
