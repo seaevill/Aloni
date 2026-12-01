@@ -6,8 +6,9 @@
 .parcel-head-draw { min-width: 0; margin: calc(-1 * var(--sp-10)) calc(-1 * var(--sp-14)) var(--sp-4); background: var(--c-surface-2); }
 .parcel-head-draw .sketch { max-height: none; margin: 0; border-radius: 0; background: transparent; }
 .parcel-head-draw .sketch-note { margin: 0; padding: var(--sp-4) var(--sp-14); border-top: var(--bw-1) solid var(--line); background: var(--card); }
-.parcel-head-name { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-12); row-gap: var(--sp-2); align-items: baseline; }
-.parcel-head-name > small { grid-column: 1 / -1; }
+.parcel-head-name { min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: var(--sp-12); row-gap: var(--sp-2); }   /* the area drops under the name when both do not fit; the name never breaks inside a word */
+.parcel-head-name h1 { overflow-wrap: normal; }
+.parcel-head-name > small { flex: 1 0 100%; }
 .parcel-head-name h1 { margin: 0; }
 .parcel-head .row { border-top: var(--bw-1) solid var(--line); border-radius: 0; padding-inline: 0; }
 .parcel-head .badge.blocked { margin: 0; }

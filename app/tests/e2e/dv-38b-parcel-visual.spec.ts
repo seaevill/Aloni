@@ -19,6 +19,7 @@ for (const width of [320, 375]) {
       const s = (await sketch.boundingBox())!;
       expect(s.width, 'the drawing runs the full width of the page').toBeGreaterThanOrEqual(width - 36);
       const h1 = (await key.getByRole('heading', { level: 1 }).boundingBox())!;
+      expect(h1.height, 'the parcel name stays on one line (never broken inside a word); the area drops under it instead').toBeLessThan(48);
       expect(s.y + s.height, 'the name and the facts come under the drawing').toBeLessThanOrEqual(h1.y + 1);
       const labels = sketch.getByTestId('sketch-label');
       const markers = sketch.getByTestId('sketch-marker');
