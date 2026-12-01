@@ -3,8 +3,9 @@ import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { athensToday } from '../plantings/planting';
-import { addRule, dueToday, loadRules, nextOccurrence, removeRule, type Rule } from '../recurring/recurring';
+import { addRule, dueToday, loadRules, nextOccurrence, removeRule, restoreRule, type Rule } from '../recurring/recurring';
 import { Icon } from './icons/Icon';
+import { showUndo } from './Toast';
 
 // Εργασίες › «Επαναλαμβανόμενες»: a job written once («Κάθε Δευτέρα: έλεγχος χωραφιού») that comes back every week, in the owner's list and on the worker screen of the SAME phone.
 // Kept on this phone per farm; the screen says so. A line the owner wrote himself: no spray, no dose, no advice.
@@ -30,7 +31,7 @@ export function RecurringJobs() {
             <strong>{t('ui.rec.every', { day: weekdayName(r.weekday) })}</strong>
             <span>{r.title}</span>
             {next !== undefined && <small data-testid="rec-next">{t('ui.rec.next', { day: formatDate(next) })}</small>}
-            <button type="button" class="btn quiet" data-testid="rec-remove" onClick={() => void removeRule(db, farm, r.id).then(load)}>{t('ui.rec.remove')}</button>
+            <button type="button" class="btn quiet" data-testid="rec-remove" onClick={() => void removeRule(db, farm, r.id).then(load).then(() => showUndo(t('ui.removed'), async () => { await restoreRule(db, farm, r); void load(); }))}>{t('ui.rec.remove')}</button>
           </div>
         );
       })}

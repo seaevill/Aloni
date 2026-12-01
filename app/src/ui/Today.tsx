@@ -58,6 +58,8 @@ const BADGE = { unknown: { cls: 'badge blocked', mark: MARK.blocked }, from: { c
 const DASH = '\u2014';
 const DAY_MS = 86_400_000;
 /** «Πέμ 19»: weekday and day number only (the five days sit side by side on a phone). */
+/** dt-8 (32): a part of the task counts that says 0 is left out (same wording, same order as «tasks.counts»). */
+const tasksLine = (c: { overdue: number; today: number; upcoming: number; doneToday: number }): string => t('tasks.counts', { o: c.overdue, t: c.today, u: c.upcoming, d: c.doneToday }).split(' · ').filter((part) => !/^0\s/.test(part)).join(' · ');
 const dayLabel = (iso: string): string => formatDate(iso).split('\u00A0').slice(0, 2).join('\u00A0');
 
 interface FieldCard { weather: string; p: Row; state: 'free' | 'from' | 'unknown'; at: string; late: boolean; source: string; crops: string }
@@ -92,7 +94,7 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
             <div class={i === 0 ? 'd today' : 'd'} key={date} data-testid="wx-day">
               <span class="dn">{dayLabel(date)}</span>
               <span class="t" data-testid="wx-temp">{d && d.tmin !== undefined && d.tmax !== undefined ? t('wx.temp', { min: tempNumber(d.tmin), max: tempNumber(d.tmax) }) : DASH}</span>
-              <span class="r" data-testid="wx-rain">{d && d.rain !== undefined ? t('wx.rain', { mm: formatQty(d.rain) }) : DASH}</span>
+              <span class="r" data-testid="wx-rain">{d && d.rain !== undefined ? (d.rain === 0 ? '' : t('wx.rain', { mm: formatQty(d.rain) })) : DASH}</span>
             </div>
           );
         })}
@@ -322,8 +324,11 @@ export function Today() {
       )}
       {loaded && has && <CutTodaySection ct={ct} rings={rings} />}
       {loaded && has && <h2>{t('tasks.title')}</h2>}
-      {loaded && has && <button type="button" class="muted tasks-counts" data-testid="tasks-counts" onClick={() => openSheet('jobs', 'all')}>{t('tasks.counts', { o: hub.counts.overdue, t: hub.counts.today, u: hub.counts.upcoming, d: hub.counts.doneToday })}</button>}
-      {loaded && has && openJobs.length === 0 && <p class="muted" data-testid="jobs-none">{t('today.jobs.none')}</p>}
+      {loaded && has && tasksLine(hub.counts) !== '' && <button type="button" class="muted tasks-counts" data-testid="tasks-counts" onClick={() => openSheet('jobs', 'all')}>{tasksLine(hub.counts)}</button>}
+      {/* dt-8 (32): all four counts are 0 → no line of zeros; the one empty-state sentence is itself the way into the «Εργασίες» sheet (recurring jobs live there) */}
+      {loaded && has && openJobs.length === 0 && (tasksLine(hub.counts) === ''
+        ? <button type="button" class="muted tasks-counts" data-testid="jobs-none" onClick={() => openSheet('jobs', 'all')}>{t('today.jobs.none')}</button>
+        : <p class="muted" data-testid="jobs-none">{t('today.jobs.none')}</p>)}
       {JOB_GROUPS.map(([key, label]) => jobGroups[key].length > 0 && (
         <section key={key} data-testid={`jobs-${key}`}>
           <h3 class={key === 'overdue' ? 'late' : undefined}>{t(label)} <span class="count" data-testid={`jobs-count-${key}`}>{jobGroups[key].length}</span></h3>

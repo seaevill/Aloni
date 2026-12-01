@@ -15,6 +15,8 @@ import { setSun, sunMode } from './sunmode';
 /** Άλλα → «Ρυθμίσεις και σύνδεση»: everything that used to sit under the menu on the same page (screen, farm, Demo, sign-in, backup, notifications), moved here unchanged so Άλλα itself stays short (is-9). */
 export function MoreSettings({ onBack }: { onBack: () => void }) {
   const [msg, setMsg] = useState('');
+  const [busy, setBusy] = useState<'' | 'demo' | 'season'>('');
+  const load = async (kind: 'demo' | 'season', run: () => Promise<void>) => { setBusy(kind); setMsg(''); try { await run(); setMsg(t('more.demoLoaded')); } finally { setBusy(''); } };   // dt-8 (63): «Φόρτωση…» on the button while it works, the answer right under it
   const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
   const openedFrom = [t(standalone ? 'more.openedFrom.home' : 'more.openedFrom.safari'), t('more.openedFrom.note')].join(' ');
   const demoLabel = t(hasDemo.value ? 'more.resetDemo' : 'more.loadDemo');
@@ -38,13 +40,13 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
       </div>
 
       <h2>{t('ui.more.group.demo')}</h2>
-      <button class="btn secondary" data-testid="demo-load" onClick={async () => { await loadDemo(); setMsg(t('more.demoLoaded')); }}>{demoLabel}</button>
-      <button class="btn secondary" data-testid="demo-season-load" onClick={async () => { await loadDemoSeason(); setMsg(t('more.demoLoaded')); }}>{t('more.demoSeason')}</button>
+      <button class="btn" data-testid="demo-load" disabled={busy !== ''} aria-busy={busy === 'demo'} onClick={() => void load('demo', loadDemo)}>{busy === 'demo' ? t('ui.loading') : demoLabel}</button>
+      <button class="btn secondary" data-testid="demo-season-load" disabled={busy !== ''} aria-busy={busy === 'season'} onClick={() => void load('season', loadDemoSeason)}>{busy === 'season' ? t('ui.loading') : t('more.demoSeason')}</button>
+      {msg && <p class="msg" role="status" data-testid="demo-msg">{msg}</p>}
       {hasDemo.value && (
         <button class="btn danger" onClick={async () => { await deleteDemo(); showUndo(t('more.demoRemoved'), loadDemo); }}>{t('more.removeDemo')}</button>
       )}
       <p class="muted">{t('more.demoNote')}</p>
-      {msg && <p class="msg" role="status">{msg}</p>}
       <Readiness part="owner" />
       <GoLive />
       <p class="muted" data-testid="this-phone">{t('more.thisPhone')}</p>

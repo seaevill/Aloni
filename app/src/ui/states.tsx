@@ -40,7 +40,8 @@ export function SyncChip() {
   const where = savedWhereNow();
   if (whereOnScreen.value > 0 && where !== undefined && text === t(where)) return null;
   if (!text) return null;
-  return <p class={live ? `chip ${live.tone}` : SYNC_CONNECTED ? 'chip' : 'chip calm'} role="status" data-testid="sync-chip">{text}</p>;
+  const cls = live ? `chip ${live.tone}` : SYNC_CONNECTED ? 'chip' : 'chip calm';
+  return <p class={offline ? `${cls} offline-chip` : cls} role="status" data-testid="sync-chip">{offline && <Icon name="offline" size="var(--icon-sm)" />}<span>{text}</span></p>;   // dt-8 (64): offline = a floating chip with an icon, it does not push the page down
 }
 
 /** The wording under a saved worker record: with a live sync «saved, will be sent when there is signal»; without it the older, calmer line. */
