@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 06:38 Atina — yönetici koşusu 20261201-0419
+1. **Uygulamada ne değişti:** İşçi ekranında «Σημείωση» (gözlem) formunda tarla ya da gözlem türü seçilmeden kaydet düğmesine basınca ekran artık sessiz kalmıyor: kırmızı bir uyarı çıkıyor ve ekran odağı o uyarıya gidiyor. Yunanca uyarı uygulamada zaten vardı (yeni söz yok); yalnız Hintçe karşılığı eklendi.
+2. **Senin için faydası:** İşçi gözlemi kaydettiğini sanıp gitmiyor; neyin eksik olduğunu görüyor. Önceden düğme sessizce hiçbir şey yapmıyordu ve not kaybolabiliyordu.
+3. **Ne denendi, ne başarısız oldu:** Önce iki test yazıldı (tür var tarla yok; tarla var tür yok): eski kodla ikisi de kırmızı, düzeltmeyle yeşil; ikisinde de kayıt yazılmadığı kontrol ediliyor. Tüm birim testleri (1287), tür ve stil kontrolleri yeşil; bekçi bunları ve işçi ekranı testlerini kendisi koşturdu. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti.
+4. **Önerim:** Sıradaki onaylı iş **hata-29** (gece yarısından sonraki ilk dakikalarda düşen bir test), ardından tp-2. dv-9, dv-10, dt-4, hata-4 ve hata-30 ana oturumda yapılıyor. Telefonda dene: Demo → işçi görünümü → «Σημείωση» → yalnız tür seç, kaydet; uyarı çıkmalı ve kayıt eklenmemeli.
+5. **Senden gereken karar:** Hintçe uyarı cümlesi ekibin kendi çevirisi; Hintçe bilen biri bakarsa iyi olur. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#871](https://github.com/seaevill/Aloni/pull/871) (hata-17, birleşti). Kod işi: 1 Aralık 2/12. Birleşti ≠ canlıda.
+
 ## 2026-12-01 05:35 Atina — yönetici koşusu 20261201-0319
 1. **Uygulamada ne değişti:** Εργάτες ekranında bir işçiyi «Αρχειοθέτηση» ile listeden çıkarınca, işçi kartındaki soyadı ve telefon numarası artık siliniyor (telefonda ve sunucudaki kartta). İşçinin adı ve ilaçlama, hasat, iş kayıtları olduğu gibi kalıyor. Yanlışlıkla arşivlediysen 5 saniyelik «Αναίρεση» kartı da geri getiriyor. Gizlilik metni değişmedi; yeni Yunanca söz yok.
 2. **Senin için faydası:** Gizlilik metni «çalışma bitince diğer veriler silinir» diyordu ama bunu yapan kod yoktu; şimdi söz tutuluyor. Kayıtların 3 yıllık saklama kuralı bozulmadı.

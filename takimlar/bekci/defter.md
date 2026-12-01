@@ -117,3 +117,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#863): Metin kaldıran PR'da kırmızıyı `git checkout origin/main -- src/i18n` ile eski metne dönüp yeni testin yalnız beklenen anahtarlarda (el/tr/en) kırıldığını gör, sonra geri al; kaldırılan sorunun docs/compliance ve toplantı belgesinde durduğunu grep ile doğrula.
 
 - 2026-12-01 (#865): Yerel silme/anonimleştirme PR'ında sunucu tablosunun (0037) RLS, nullable ve «live» tekil indeks kurallarına bak (soft-delete + undo çakışması), kuyruktaki satırda kişisel veri olmadığını ve eski outbox/audit kopyalarının (sunucuda SQL gerektirir) kapsam dışı kaldığını not et.
+
+- 2026-12-01 (#871): Yeni test ekleyen hata PR'ında düzeltme dosyasını ana daldaki haline döndürüp testlerin kırmızı olduğunu kendin gör, sonra geri koy; mevcut çeviri anahtarı kullanılıyorsa tr/en/el/hi dört dilde varlığını grep ile doğrula.
