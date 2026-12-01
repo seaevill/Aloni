@@ -98,7 +98,7 @@ for (const lang of ['el', 'tr'] as const) {
   });
 }
 
-for (const [lang, head, more] of [['el', 'Τι έγινε σήμερα', 'Αναλυτικά (2)'], ['tr', 'Bugün ne oldu', 'Ayrıntılar (2)']] as const) {
+for (const [lang, head, more] of [['el', 'Τι έγινε σήμερα', 'Αναλυτικά (1)'], ['tr', 'Bugün ne oldu', 'Ayrıntılar (1)']] as const) {
   test(`the heading and the folded records (${lang}): the rows are one tap away, closed by default`, async ({ page }) => {
     await demo(page, lang);
     await expect(page.getByTestId('today-who').getByRole('heading', { name: head })).toHaveCount(1);
@@ -106,6 +106,6 @@ for (const [lang, head, more] of [['el', 'Τι έγινε σήμερα', 'Ανα
     await expect(page.getByTestId('today-done-row')).toBeHidden();
     await openWho(page);
     await expect(page.getByTestId('today-done-row')).toBeVisible();
-    await expect(page.getByTestId('job-done-today')).toBeVisible();
+    await expect(page.getByTestId('job-done-today'), 'hata-56: the closed job and its spray record are one event, one row').toHaveCount(0);
   });
 }

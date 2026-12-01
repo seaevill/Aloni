@@ -7,9 +7,9 @@ import { fixClock } from './helpers/clock';
 // the loads line is a sentence with a subject. el, tr and en together; the 7-day tile (on Παραγγελίες since dv-11) says «cut» and whose records it counts.
 type L = 'el' | 'tr' | 'en';
 const T = {
-  el: { head: 'Για κοπή σήμερα', note: 'Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.', held: /^\d+ φυτεύσεις σε αναμονή ή με άγνωστη αναμονή$/, loads: /^Για (σήμερα|αύριο) ((λείπουν [\d,½]+ κλούβες|λείπει 1 κλούβα) από τις παραγγελίες|οι παραγγελίες καλύπτονται)$/, cut7: 'Κλούβες που κόπηκαν, 7 ημέρες', logged: 'Μετράμε μόνο όσα γράψατε' },
-  tr: { head: 'Bekleme süresi olmayanlar', note: 'Olgun olup olmadığını bilmiyoruz.', held: /^\d+ ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor$/, loads: /^(Bugünkü|Yarınki) (siparişler için [\d,½]+ kasa eksik|siparişlerin hepsi karşılanıyor)$/, cut7: 'Son 7 günde kesilen kasa', logged: 'Yalnız sizin yazdıklarınız sayılır' },
-  en: { head: 'To cut today', note: 'No waiting period. We don’t know if they are ripe.', held: /^\d+ plantings waiting or with an unknown waiting period$/, loads: /^([\d,½]+ crates? (is|are) missing for (today’s|tomorrow’s) orders|All of (today’s|tomorrow’s) orders are covered)$/, cut7: 'Crates cut, 7 days', logged: 'We count only what you wrote down' },
+  el: { head: 'Για κοπή σήμερα', note: 'Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.', held: /^\d+ φυτεύσεις σε αναμονή ή με άγνωστη αναμονή$/, loads: /^Για (σήμερα|αύριο) παραγγέλθηκαν: [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · και \d+ ακόμα)?$/, cut7: 'Κλούβες που κόπηκαν, 7 ημέρες', logged: 'Μετράμε μόνο όσα γράψατε' },
+  tr: { head: 'Bekleme süresi olmayanlar', note: 'Olgun olup olmadığını bilmiyoruz.', held: /^\d+ ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor$/, loads: /^(Bugün|Yarın) için sipariş: [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · \+\d+ ürün daha)?$/, cut7: 'Son 7 günde kesilen kasa', logged: 'Yalnız sizin yazdıklarınız sayılır' },
+  en: { head: 'To cut today', note: 'No waiting period. We don’t know if they are ripe.', held: /^\d+ plantings waiting or with an unknown waiting period$/, loads: /^Ordered for (today|tomorrow): [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · and \d+ more)?$/, cut7: 'Crates cut, 7 days', logged: 'We count only what you wrote down' },
 } as const;
 
 async function seasonDemo(page: Page, lang: L, width = 375): Promise<void> {
