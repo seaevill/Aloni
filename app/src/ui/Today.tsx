@@ -100,8 +100,9 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
   const last = l.state === 'free' ? lastHarvestOf(l.id, harvests) : undefined;   // dv-8: the free row says when this planting was last cut and how many crates (only from the logged harvests)
   const lastLine = last === undefined ? '' : [t('cut.last', { d: formatDate(athensDayOfInstant(last.at)) }), last.crates === undefined ? '' : tn('harvest.count', last.crates)].filter((x) => x !== '').join(' · ');
   const badge = <span data-testid="cut-line">{l.rei ? <Chip tone={LINE.from.tone}>{reiWhen(l.rei, t)}</Chip> : <Chip tone={LINE[l.state].tone}>{lineText(l)}</Chip>}</span>;   // hata-50: a planting on a field with a re-entry line shows that wording, never «ελεύθερη»   // dv-38a: the same status chip as the lists (icon + word + fill)
+  // hata-77: a row held only by its field's re-entry line opens the wait sheet too (it shows that line), not the crop
   return (
-    <button type="button" class="card cutline" data-testid="cut" data-state={l.rei ? 'from' : l.state} onClick={() => (explain ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
+    <button type="button" class="card cutline" data-testid="cut" data-state={l.rei ? 'from' : l.state} onClick={() => (explain || l.rei !== undefined ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
       <span class="cut-art"><CropIcon slug={slug} size="var(--tile-sm)" /></span>
       <span class="cut-body">
         <span class="field-head"><strong>{l.crop}</strong><span class="muted">{l.parcel}</span>{ring && <WaitRing daysLeft={ring.daysLeft} percent={ring.percent} />}{!explain && badge}</span>
