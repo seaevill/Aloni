@@ -305,7 +305,7 @@ section.today .today-head.band { padding-block:var(--sp-12); }
 
 /* dt-7 (layout tidy, design council 2026-11-28): one surface per thing, one alignment per role */
 .card .card { background:transparent; box-shadow:none; border-radius:0; padding-inline:0; margin-inline:0; }   /* 40: a card inside a card (the plan cards in a crop's planting) is plain content */
-.card .row { background:transparent; box-shadow:none; border-radius:0; margin:0; padding-inline:0; }   /* 40: a row inside a card is not a second card (no double shadow) */
+.card .row { background:transparent; box-shadow:none; border-radius:0; margin:0; }   /* 40: a row inside a card is not a second card (no double shadow) */
 .seg button { text-align:start; text-wrap:balance; }   /* 44: multi-line chips start-align everywhere (the +5/+10 jumps and the big worker buttons stay centred) */
 .seg.jumps button, .seg.steps button, .seg.big button { text-align:center; }
 .btn { text-wrap:balance; }   /* 48: no single orphan word on the last line of a wide button */
