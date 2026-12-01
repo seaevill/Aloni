@@ -2,7 +2,7 @@ import { formatDate, formatDateTime, t } from '../i18n';
 import { formatQty, tempNumber } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import { farmDay, parseDays, provenance, type Day } from '../weather/strip';
-import { BigNum, WeatherStrip, type WeatherDay } from './ds/DataViz';
+import { StatTile, WeatherStrip, type WeatherDay } from './ds/DataViz';
 import { Chip } from './ds/Chip';
 import { DetailSheet, SheetFact } from './ds/DetailSheet';
 import { Icon } from './icons/Icon';
@@ -52,12 +52,12 @@ function WeatherSheet({ close }: SheetProps) {
       )}
       {any && (
         <>
-          <div class="ds-pair">
-            <BigNum caption={t('wx.wind')} value={now?.wind === undefined ? undefined : formatQty(now.wind)} unit={t('ui.weather.kmh')} size="small" />
-            <BigNum caption={t('ui.weather.gust')} value={now?.gust === undefined ? undefined : formatQty(now.gust)} unit={t('ui.weather.kmh')} size="small" />
-            <BigNum caption={t('wx.rain.today')} value={now?.rain === undefined ? undefined : formatQty(now.rain)} unit={t('ui.weather.mm')} size="small" />
+          <div class="ds-stat-grid">
+            <StatTile caption={t('wx.wind')} value={now?.wind === undefined ? undefined : formatQty(now.wind)} unit={t('ui.weather.kmh')} size="small" />
+            <StatTile testid="weather-gust" caption={t('ui.weather.gust')} value={now?.gust === undefined ? undefined : formatQty(now.gust)} unit={t('ui.weather.kmh')} size="small" />
+            <StatTile caption={t('wx.rain.today')} value={now?.rain === undefined ? undefined : formatQty(now.rain)} unit={t('ui.weather.mm')} size="small" />
+            <StatTile testid="weather-humidity" caption={t('wx.humidity')} value={DASH_FREE(now?.rh, 'wx.pct')} size="small" />
           </div>
-          <div data-testid="weather-humidity"><SheetFact name={t('wx.humidity')} value={DASH_FREE(now?.rh, 'wx.pct')} unknown={t('ui.unknown')} /></div>
           <p class="ds-muted">{t('ui.weather.legend')}</p>
           <WeatherStrip days={strip} />
           <SheetFact name={t('ui.weather.source')} value={src ? src.names.join(', ') : undefined} unknown={t('ui.weather.source.demo')} />
