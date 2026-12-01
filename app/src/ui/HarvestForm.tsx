@@ -15,6 +15,7 @@ import { Icon } from './icons/Icon';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
+import { useFormMode } from './useFormMode';
 
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
@@ -28,6 +29,7 @@ const MAIN = new Set(['growing', 'harvesting']);
 const MAX_CRATES = 9999;
 
 export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false }: { onDone: (saved: boolean) => void; farmId?: string; actorId?: string; big?: boolean }) {
+  useFormMode(true);
   const { busy, submit } = useSubmit();
   const labelRows = useRows('label_uses'); const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const workers = useRows('workers');
   const roster = (workers.rows ?? []).filter((w) => !w.deleted_at);

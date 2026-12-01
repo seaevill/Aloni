@@ -45,7 +45,8 @@ for (const width of [320, 375]) {
       if (place === 'more') await goTab(page, 'more');
       if (place === 'harvest') await page.getByTestId('harvest-open').click();
       await page.evaluate(() => window.__aloniTest?.offlineReady());
-      await expect(page.getByTestId('offline-ready')).toBeVisible();
+      if (place === 'harvest') await expect(page.getByTestId('offline-ready')).toBeHidden();   // dt-5 (71): a form has no tab bar to sit over, so the note waits until the form is closed instead of covering it
+      else await expect(page.getByTestId('offline-ready')).toBeVisible();
       expect(await overlaps(page)).toEqual([]);
       await expect(page.getByTestId('demo-banner')).toBeVisible();
       await page.evaluate(() => window.scrollTo(0, 300));                   // scrolled to the middle: still nothing under the note

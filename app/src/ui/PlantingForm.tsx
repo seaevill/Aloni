@@ -98,7 +98,7 @@ export function PlantingForm({ parcels, onDone, existing }: { parcels: Row[]; on
         <input class="input" value={variety} autoComplete="off" onInput={(e) => setVariety((e.target as HTMLInputElement).value)} />
       </label>
       <label class="field">{t('planting.lot')}
-        <input class="input" value={lot} autoComplete="off" onInput={(e) => setLot((e.target as HTMLInputElement).value)} />
+        <input class="input" data-kind="code" value={lot} autoComplete="off" onInput={(e) => setLot((e.target as HTMLInputElement).value)} />
       </label>
 
       {existing && <label class="field">{t('edit.reason')}<input class="input" value={why} autoComplete="off" data-testid="edit-reason" onInput={(e) => setWhy((e.target as HTMLInputElement).value)} /></label>}

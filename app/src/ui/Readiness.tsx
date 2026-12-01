@@ -41,7 +41,7 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
       </ul>
       {part === 'owner' && !ok('farm_name') && (
         <>
-          <label class="field">{t('ready.farm_name.input')}<input class="input" value={farmName} autoComplete="off" data-testid="ready-farm-input" onInput={(e) => setFarmName((e.target as HTMLInputElement).value)} /></label>
+          <label class="field">{t('ready.farm_name.input')}<input class="input" data-kind="name" value={farmName} autoComplete="off" data-testid="ready-farm-input" onInput={(e) => setFarmName((e.target as HTMLInputElement).value)} /></label>
           <button class="btn secondary" data-testid="ready-farm-set" onClick={() => void saveFarmName()}>{t('product.save')}</button>
         </>
       )}
