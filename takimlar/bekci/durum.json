@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-01",
   "son_denetim": {
-    "pr": "847",
-    "sha": "e3ace9dd640d98bbd0aa01dbe1813bff13c9daa5",
-    "takim": "aloni-gelistirme (hata-10 eşitleme zaman aşımı)",
-    "karar": "ONAY (tsc temiz; vitest 1252 geçti/18 skip önceden var; yeni test eski http.ts ile 3/3 kırmızı; not: fotoğraf 30 sn sınırı)"
+    "pr": "858",
+    "sha": "f8e01228c6243b19cec5af9307f8346949484d1c",
+    "takim": "aloni-gelistirme (hata-13 saat denetimi, yalnız algılama)",
+    "karar": "ONAY (eslint tam temiz; tsc temiz; vitest 1274 geçti/18 skip önceden var; pr-size 138/450; not: çekme zamanı sapması makul, localStorage.clear saat izini siler, CI e2e koşuyordu)"
   },
   "denetim_sayaci": {
-    "onay": 78,
+    "onay": 79,
     "red": 7
   }
 }

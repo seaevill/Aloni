@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 04:15 Atina — yönetici koşusu 20261201-0159
+1. **Uygulamada ne değişti:** Ekranda görünür bir değişiklik yok. Uygulama artık her eşitlemede telefon saatini sunucu saatiyle karşılaştırıyor ve iki işareti arka planda tutuyor: «saat 10 dakikadan fazla kaymış» ve «saat geriye alınmış». Bu işaretler henüz hiçbir yerde gösterilmiyor; hasat kapısı da eskisi gibi çalışıyor.
+2. **Senin için faydası:** Bir telefonun saati ileri alınırsa bekleme süresi bitmemiş bir tarla «serbest» görünebilirdi. Artık uygulama bunu fark edebiliyor; uyarıyı ekrana koymak ve o sırada kapıyı kapalı tutmak senin kararın (tp-18).
+3. **Ne denendi, ne başarısız oldu:** Önce 10 test yazıldı (önce kırmızı, sonra yeşil): 8 gün ileri saat, çevrimdışında geri alınan saat, bozuk sunucu cevabı. Tüm birim testleri (1274), tür ve stil kontrolleri yeşil; bekçi bunları kendisi koşturdu. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti.
+4. **Önerim:** Kota gecesi 05:00'te bitiyor; sıradaki iş **hata-14** (işçi ekranında «gönderildi» ile «bekliyor» aynı görünüyor), ardından hata-15. tp-18 yazılırken bekçinin üç notu dikkate alınmalı (oturum silinince saat izi de silinir; «saat geri» işareti bir kez yanınca oturum silinene kadar kalır; ilk eşitlemeden önce işaret yok).
+5. **Senden gereken karar:** Yok (tp-18 uyarı metni ve kapı kararı zaten sende bekliyor). #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#858](https://github.com/seaevill/aloni/pull/858) (hata-13, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 03:55 Atina — yönetici koşusu 20261201-0125
 1. **Uygulamada ne değişti:** Altı «Αποθήκευση» türü düğme artık basılınca kayıt bitene kadar kilitleniyor: bekleme girişi (Ψεκασμοί), yarın notları, sezon hedefi, etiket onayı ve arşivleme, Μητρώο'da kayıt numarası girişi. Görünüşte bir değişiklik yok; yeni Yunanca söz yok.
 2. **Senin için faydası:** Düğmeye yanlışlıkla iki kez dokunursan artık iki kayıt yazılmıyor, tek kayıt kalıyor. Önceden ikinci kayıt sunucuda kalıcı bir ret olarak takılabiliyordu.
