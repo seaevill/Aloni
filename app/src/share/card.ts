@@ -1,6 +1,7 @@
 import ring from '../ui/brand/ring.json';
 import { DRAWINGS } from '../ui/illustrations/crops/shapes';
 import { parseWhole } from '@aloni/rules-core';
+import { athensWindow, inWindow } from '../summary/today';
 import type { Row } from '../db/schema';
 
 // The share card (design sprint D13): ONE 1080 x 1350 picture the owner chooses to post. It is built from an input that has room for EXACTLY these things and nothing else:
@@ -68,12 +69,11 @@ export function shareCardSvg(i: ShareInput): string {
 
 /** The crops with the most crates LOGGED in the last 7 days (largest first, ties by name; a crop without a readable crate count is not listed). */
 export function topCropSlugs(harvests: readonly Row[], plantings: readonly Row[], crops: readonly Row[], nowIso: string, n: number): string[] {
-  const since = new Date(Date.parse(nowIso) - 7 * 86_400_000).toISOString();
+  const week = athensWindow(nowIso, 7);                       // hata-78: the same 7 Athens days as the Σήμερα number
   const sums = new Map<string, number>();
   for (const h of harvests) {
     const c = parseWhole<'Crates'>(typeof h.crates_str === 'string' ? h.crates_str : '');
-    const at = typeof h.harvested_at === 'string' ? h.harvested_at : '';
-    if (!c.known || at < since || at > nowIso || c.value <= 0) continue;
+    if (!c.known || !inWindow(h.harvested_at, week) || c.value <= 0) continue;
     const slug = crops.find((x) => x.id === plantings.find((p) => p.id === h.planting_id)?.crop_id)?.slug;
     if (typeof slug !== 'string') continue;
     const before = sums.get(slug);

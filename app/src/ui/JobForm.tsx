@@ -14,6 +14,7 @@ import { Lines, badgeText } from './LabelUses';
 import { UNIT_KEYS } from './LabelUseForm';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
+import { missingKeys, missingMessage } from './missing';
 import { useFormMode } from './useFormMode';
 import { BackBar } from './BackBar';
 
@@ -38,6 +39,7 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
     await putMany(db, [{ table: 'jobs', row: r.job, op: 'insert' }, ...r.jobPlantings.map((row) => ({ table: 'job_plantings', row, op: 'insert' as const }))]);
     dataVersion.value++; onDone(true);
   };
+  const missing = r.ok ? [] : missingKeys(r.errors, ['plantings', 'product', 'worker', 'plannedFor', 'dose', 'doseUnit']);
   const toggle = (id: string) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
   return (
@@ -64,7 +66,7 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
       <div class="seg two">{DOSE_UNITS.map((u) => <button key={u} aria-pressed={unit === u} onClick={() => setUnit(u)}>{t(UNIT_KEYS[u])}</button>)}</div>
       {r.ok && r.flags.length > 0 && <div class="card" data-testid="job-flags">{r.flags.map((f) => <span key={f} class={f === 'label_none' || f === 'label_blocked' ? 'badge blocked' : 'badge warn'}>{t(FLAG_KEYS[f])}</span>)}</div>}
       {failed && !r.ok && r.errors.label && !r.errors.plantings && !r.errors.product && <p class="msg error" role="alert" data-testid="job-nolabel">{t('job.error.nolabel')}</p>}
-      {failed && !r.ok && (r.errors.plantings || r.errors.product || r.errors.worker || r.errors.dose || r.errors.doseUnit || r.errors.plannedFor) && <p class="msg error" role="alert" data-testid="job-error">{t('job.error.fill')}</p>}
+      {failed && !r.ok && missing.length > 0 && <p class="msg error" role="alert" data-testid="job-error">{missingMessage(missing)}</p>}
       {failed && !r.ok && r.errors.doseUnit && <p class="msg error" role="alert">{t('job.error.unit')}</p>}
       <button class="btn" data-testid="job-save" onClick={() => void submit(save)} disabled={busy}>{t('job.save')}</button>
       <button class="btn secondary" onClick={() => onDone(false)}>{t('product.cancel')}</button>
