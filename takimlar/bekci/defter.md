@@ -111,3 +111,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#847): Zaman aşımı gibi sabit süre koyan düzeltmelerde, aynı süre başka bir yolu (fotoğraf yükleme) da kesiyorsa kodda yeniden deneme ve yerel kopyanın silinmediği (media_up bayrağı yalnız başarıda) görülmeli; kırmızı testin eski kodla neden kırıldığına bak (burada dışa aktarılmayan sabit yüzünden TypeError, davranış değil).
 
 - 2026-12-01 (#858): «Algılama only» işlerinde kapsamı madde metnine göre tek tek say (ekrana metin yok, kapı değişmedi, hiçbir tüketici bağlanmadı); yeni yerel depolama anahtarı için oturum silme (`localStorage.clear`) ve çakışma yollarını grep ile ara, tam eslint'i kökten koş (takım yalnız değişen dosyaları lint ediyor).
+
+- 2026-12-01 (#861): vitest`i her zaman app/ klasöründen koş (kökten koşunca Playwright spec`leri ve docs probe dosyaları 240 sahte hata verir); «koşulsuz satırı koşullu yap» işlerinde Demo/sunucusuz kolunun eski testlerde aynı metni verdiğini (worker-view.spec) ve hi.json anahtar kapsamını ayrıca doğrula.
