@@ -154,7 +154,7 @@ export function WorkerApp() {
       {lang.value === 'hi' && <p class="badge warn bi" data-testid="hi-review">{ts('lang.review')}</p>}
       <div class="worker-lang" data-testid="worker-lang">
         <button class="btn secondary big" data-testid="worker-lang-toggle" aria-expanded={langOpen} aria-label={t('worker.lang.change', { lang: LANG_META[lang.value].label })} onClick={() => setLangOpen(!langOpen)}>{LANG_META[lang.value].label}</button>
-        {langOpen && <div class="seg big">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => { setWorkerLang(l); setLangOpen(false); }}>{LANG_META[l].label}</button>)}</div>}
+        {langOpen && <div class="seg two big">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => { setWorkerLang(l); setLangOpen(false); }}>{LANG_META[l].label}</button>)}</div>}
       </div>
       <div class="worker-head"><h1>{t('worker.title')}</h1><Bell id={`worker-${text(me.id)}`} /></div>
       <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>

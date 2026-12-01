@@ -87,7 +87,7 @@ export function More() {
       </nav>
 
       <h2>{t('more.language')}</h2>
-      <div class="seg">
+      <div class="seg two">
         {LANGS.map((l) => (
           <button key={l} aria-pressed={lang.value === l} onClick={() => setLang(l)}>{LANG_META[l].label}</button>
         ))}
