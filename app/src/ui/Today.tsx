@@ -37,7 +37,7 @@ import { reiText as reiTextOf } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { nextDay } from '../orders/tomorrow';
 import { useWeather } from './useWeather';
-import { openCropSheet } from './TodaySheets';
+import { openCropSheet } from './TodaySheetsLazy';
 import './WaitSheet';
 import './WeatherSheet';
 import './JobsSheet';

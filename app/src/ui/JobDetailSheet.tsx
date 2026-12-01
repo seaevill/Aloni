@@ -10,6 +10,7 @@ import { DetailSheet, SheetFact } from './ds/DetailSheet';
 import { ListRow } from './ds/Surfaces';
 import { Icon } from './icons/Icon';
 import { nameOf } from './screens';
+import { openSheetFrom } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
 import { kindTitle } from './jobkind';
@@ -56,7 +57,7 @@ function JobDetailSheet({ id, close }: SheetProps) {
       {d.status !== 'done' && <div data-testid="job-why"><SheetFact name={t('ui.job.why')} value={reasonKey === undefined ? undefined : t(reasonKey)} unknown={t('ui.job.why.none')} /></div>}
       <h3>{t('ui.job.plantings')}</h3>
       {d.plantings.length === 0 && <p class="ds-muted" data-testid="job-plantings-none">{t('ui.jobs.where.none')}</p>}
-      {d.plantings.map((p) => <ListRow key={p.id} heading={crop(p.cropId) || t('ui.unknown')} meta={parcel(p.parcelId) || t('ui.unknown')} />)}
+      {d.plantings.map((p) => <ListRow key={p.id} heading={crop(p.cropId) || t('ui.unknown')} meta={parcel(p.parcelId) || t('ui.unknown')} onClick={() => openSheetFrom('planting', p.id, { kind: 'job', id })} />)}   {/* hata-47: a row you can tap opens the planting sheet; Close returns to this job */}
       <h3>{t('ui.job.how')}</h3>
       {spray && <SheetFact name={t('ui.job.product')} value={product || undefined} unknown={t('ui.unknown')} />}
       {spray && <div data-testid="job-dose"><SheetFact name={t('ui.spray.dose')} value={dose} unknown={t('ui.spray.dose.none')} /></div>}

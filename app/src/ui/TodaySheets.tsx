@@ -1,4 +1,3 @@
-import { activeFarm, realFarmId } from '../db';
 import { TargetBlock } from './TargetBlock';
 import { formatDate, t } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
@@ -12,20 +11,18 @@ import { Icon } from './icons/Icon';
 import { DetailSheet, SheetFact } from './ds/DetailSheet';
 import { ListRow } from './ds/Surfaces';
 import { nameOf } from './screens';
-import { PlantingSheet } from './PlantingSheet';
-import { openSheet, type Tab } from './nav';
-import { registerSheet, type SheetProps } from './sheets';
+import { openSheet, openSheetFrom } from './nav';
+import { openCropSheet } from './TodaySheetsLazy';
+import type { SheetProps } from './sheets';
 import { useRows } from './useRows';
 import type { Row } from '../db/schema';
 
 // Σήμερα drill-downs (docs/plan/bora-feedback-2026-11-21.md §1): every number or card opens a sheet that says where it comes from. Unknown is written WITH its reason, never blank and never 0.
 const live = (r: Row[] | null): Row[] => (r ?? []).filter((x) => !x.deleted_at);
 const cropRowOf = (crops: Row[] | null, slug: string | undefined): Row | undefined => (slug === undefined ? undefined : (crops ?? []).find((c) => c.slug === slug));
-export const openCropSheet = (cropId: unknown): void => { if (typeof cropId === 'string') openSheet('crop', cropId); };
-export const SHEET_TAB: Tab = 'today';
 
 /** «Κλούβες 7 / 28 ημ.»: the logged harvests that add up to the number, newest first; counts nobody can read are listed apart. */
-function CratesSheet({ id, close }: SheetProps) {
+export function CratesSheet({ id, close }: SheetProps) {
   const harvests = useRows('job_harvest'); const plantings = useRows('plantings'); const parcels = useRows('parcels'); const crops = useRows('crops');
   const days = id === '28' ? 28 : 7;
   const tbl = harvestTable(harvests.rows ?? [], plantings.rows ?? [], parcels.rows ?? [], crops.rows ?? [], new Date().toISOString(), days);
@@ -46,19 +43,19 @@ function CratesSheet({ id, close }: SheetProps) {
 }
 
 /** «Χωράφια N»: the parcels, with the area exactly as typed. */
-function ParcelsSheet({ close }: SheetProps) {
+export function ParcelsSheet({ close }: SheetProps) {
   const parcels = useRows('parcels');
   const list = live(parcels.rows);
   return (
     <DetailSheet heading={t('ui.sheet.parcels')} icon={<Icon name="parcels" />} onClose={close} testid="sheet-parcels">
       {list.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.parcels.none')}</p>}
-      {list.map((p) => <ListRow key={String(p.id)} heading={nameOf(p)} meta={typeof p.area_str === 'string' && p.area_str !== '' ? formatArea(p.area_str) : t('ui.sheet.area.unknown')} />)}
+      {list.map((p) => <ListRow key={String(p.id)} heading={nameOf(p)} meta={typeof p.area_str === 'string' && p.area_str !== '' ? formatArea(p.area_str) : t('ui.sheet.area.unknown')} onClick={() => openSheet('parcel', String(p.id))} />)}   {/* hata-47: a row you can tap opens the field's sheet */}
     </DetailSheet>
   );
 }
 
 /** «Καλλιέργειες N»: the crops with plantings (or, in the Demo, the crops of the farm), with how many plantings each has. */
-function CropsSheet({ close }: SheetProps) {
+export function CropsSheet({ close }: SheetProps) {
   const crops = useRows('crops'); const plantings = useRows('plantings');
   const list = live(crops.rows).filter((c) => live(plantings.rows).some((p) => p.crop_id === c.id) || live(plantings.rows).length === 0);
   return (
@@ -70,7 +67,7 @@ function CropsSheet({ close }: SheetProps) {
 }
 
 /** «Κοπή σήμερα» / «Χωράφια χωρίς αναμονή»: which plantings are free, which wait (until when) and which are unknown (why). Same rule as the harvest gate. */
-function CutSheet({ close }: SheetProps) {
+export function CutSheet({ close }: SheetProps) {
   const parcels = useRows('parcels'); const plantings = useRows('plantings'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
   const ct = cutToday(live(parcels.rows), live(plantings.rows), links.rows ?? [], sprays.rows ?? [], (id) => nameOf((crops.rows ?? []).find((c) => c.id === id) ?? {}), instantOf(new Date()) ?? '', labels.rows ?? []);
   const free = ct.lines.filter((l) => l.state === 'free'); const wait = ct.lines.filter((l) => l.state === 'from'); const unknown = ct.lines.filter((l) => l.state === 'unknown');
@@ -91,7 +88,7 @@ function CutSheet({ close }: SheetProps) {
 }
 
 /** One crop: its plantings with their parcels and typed areas, the crates logged today and in all, and the season target (only if the owner entered one; else the reason). */
-function CropSheet({ id, close }: SheetProps) {
+export function CropSheet({ id, close }: SheetProps) {
   const crops = useRows('crops'); const plantings = useRows('plantings'); const parcels = useRows('parcels'); const harvests = useRows('job_harvest');
   const crop = (crops.rows ?? []).find((c) => c.id === id);
   if (!crops.rows) return null;
@@ -104,24 +101,7 @@ function CropSheet({ id, close }: SheetProps) {
       <TargetBlock cropId={id} />
       <h3>{t('ui.sheet.crop.plantings')}</h3>
       {s.plantings.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crop.plantings.none')}</p>}
-      {s.plantings.map((p) => <ListRow key={p.id} heading={p.parcel === '' ? t('ui.unknown') : p.parcel} meta={p.area === '' ? t('ui.sheet.area.unknown') : formatArea(p.area)} onClick={() => openSheet('planting', p.id)} />)}   {/* hata-46: a row you can tap opens the planting sheet */}
+      {s.plantings.map((p) => <ListRow key={p.id} heading={p.parcel === '' ? t('ui.unknown') : p.parcel} meta={p.area === '' ? t('ui.sheet.area.unknown') : formatArea(p.area)} onClick={() => openSheetFrom('planting', p.id, { kind: 'crop', id })} />)}   {/* hata-46: a row you can tap opens the planting sheet */}
     </DetailSheet>
   );
 }
-
-registerSheet('crates', CratesSheet);
-registerSheet('parcels', ParcelsSheet);
-registerSheet('crops', CropsSheet);
-registerSheet('cut', CutSheet);
-
-/** hata-46: one planting from a crop's sheet: the SAME planting sheet the crop page opens. Close (or Back) returns to that crop's sheet; a planting that no longer exists says so. */
-function PlantingById({ id, close }: SheetProps) {
-  const plantings = useRows('plantings'); const parcels = useRows('parcels');
-  if (!plantings.rows || !parcels.rows) return null;
-  const p = plantings.rows.find((x) => x.id === id && !x.deleted_at);
-  if (!p) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
-  return <PlantingSheet p={p} plantings={plantings.rows} parcels={parcels.rows} demo={activeFarm.value !== realFarmId.value} onClose={typeof p.crop_id === 'string' ? () => openCropSheet(p.crop_id) : close} />;
-}
-
-registerSheet('crop', CropSheet);
-registerSheet('planting', PlantingById);
