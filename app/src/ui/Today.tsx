@@ -29,6 +29,7 @@ import { doneRecords, lastHarvestOf } from '../summary/today';
 import { lastCutDay, skippedToday, whatHappened } from '../summary/what-happened';
 import { TodayDone, usePhoneDestinationState } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
+import type { TodayB as TodayBType } from './TodayB';
 import { LoadsLine, type LoadRows } from './LoadsBoard';
 import { AppBar, BigNum, Chip, CropIcon, type Tone } from './ds';
 import { Icon } from './icons/Icon';
@@ -116,7 +117,7 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
 
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */
 /** The Κοπή block (dv-8, hata-18): the header carries the big «Για κοπή σήμερα» number (it opens the cut sheet); the free plantings come first and open; the waiting and the unknown ones sit behind ONE count row (open by itself when nothing is free) and keep their lock and text; fields without a planting are one muted line. Same rows, same states: presentation only. */
-function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows }) {
+function CutTodaySection({ ct, rings, harvests, loadRows, noLoads }: { ct: CutToday; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows; /** preview B: the orders row above already says it */ noLoads?: boolean }) {
   const attention = ct.lines.filter((l) => l.state !== 'free' || l.rei !== undefined);   // hata-50: a «free» planting on a field with a re-entry line sits in the fold with its re-entry wording (the big number counts the same rows as the sheet's «Χωρίς αναμονή»)
   const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
   const slugOf = (cropId: string): string => text(loadRows.crops.find((c) => c.id === cropId)?.slug);   // the crop's drawing (a slug without one gets the neutral leaf)
@@ -136,7 +137,7 @@ function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; ring
         </details>
       )}
       {ct.noPlanting.length > 0 && <p class="muted cut-empty" data-testid="cut-empty">{emptyLine}</p>}
-      <LoadsLine rows={loadRows} />
+      {!noLoads && <LoadsLine rows={loadRows} />}
     </section>
   );
 }
@@ -152,6 +153,10 @@ export function Today() {
   const [planning, setPlanning] = useState(false); const [plannedDay, setPlannedDay] = useState<string | undefined>(undefined); const [observing, setObserving] = useState(false); const [observed, setObserved] = useState(false);
   const [planned, setPlanned] = useState(false);
   const [history, setHistory] = useState(false);
+  // Önizleme B (?today=b): the new first screen is its own chunk, loaded only when asked for; the old layout below is untouched
+  const B = new URLSearchParams(location.search).get('today') === 'b';
+  const [BView, setBView] = useState<typeof TodayBType | undefined>(undefined); const [quickOpen, setQuickOpen] = useState(false);
+  useEffect(() => { if (B) void import('./TodayB').then((m) => setBView(() => m.TodayB)); }, [B]);
   useBack(spraying || harvesting || planning || observing || history || sharing, () => { setSpraying(false); setHarvesting(false); setPlanning(false); setHistory(false); setSharing(false); setObserving(false); }, spraying || harvesting || planning);
   const rows = [useRows('parcels'), useRows('plantings'), useRows('products'), useRows('stock_lots'), useRows('crops')];
   const [parcels, plantings, products, lots, crops] = rows;
@@ -161,7 +166,7 @@ export function Today() {
   const harvestRows = useRows('job_harvest');
   const phone = usePhoneDestinationState();
   const doneToday = doneRecords(athensToday(new Date()) ?? '', sprays.rows ?? [], harvestRows.rows ?? [], jobs.rows ?? [], links.rows ?? [], plantings.rows ?? [], (id) => nameOf(workers.rows?.find((w) => w.id === id) ?? {}), (id) => nameOf(products.rows?.find((p) => p.id === id) ?? {}), phone.dest);
-  const jobLineBase = (j: Row): string => [...new Set(links.rows?.filter((l) => l.job_id === j.id).map((l) => plantings.rows?.find((p) => p.id === l.planting_id)).filter((p): p is Row => !!p).map((p) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) })) ?? [])].concat(text(workers.rows?.find((w) => w.id === j.worker_id)?.name), typeof j.planned_for === 'string' && j.planned_for !== '' ? formatDate(j.planned_for) : '').filter(Boolean).join(' · ');
+  const jobLineBase = (j: Row, withDate = true): string => [...new Set(links.rows?.filter((l) => l.job_id === j.id).map((l) => plantings.rows?.find((p) => p.id === l.planting_id)).filter((p): p is Row => !!p).map((p) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) })) ?? [])].concat(text(workers.rows?.find((w) => w.id === j.worker_id)?.name), withDate && typeof j.planned_for === 'string' && j.planned_for !== '' ? formatDate(j.planned_for) : '').filter(Boolean).join(' · ');
   const jobLine = (j: Row): string => [kindTitle(j as { kind?: unknown }), jobLineBase(j)].filter((x) => x !== undefined && x !== '').join(' · ');
   const urgentPlanting = (p: Row): string | undefined => {          // the planting on that parcel whose waiting period is the reason (unknown first, then the earliest running one)
     const waits = live(plantings).filter((x) => x.parcel_id === p.id).map((x) => ({ id: String(x.id), w: plantingWait(String(x.id), now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []) }));
@@ -196,6 +201,8 @@ export function Today() {
   const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
   const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei));
   const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
+  const loadRows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] };
+  const registerData = { sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] };
   const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const showInstall = isIos(navigator.userAgent, navigator.maxTouchPoints) && !(matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true);      // iPhone Safari that is not on the Home Screen yet
   return (
@@ -218,7 +225,12 @@ export function Today() {
       {loaded && !has && (
         <EmptyState art="parcels" message={t('welcome.start')} actionLabel={t('parcel.add')} onAction={() => { openParcelForm.value = true; tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void loadDemo()} />
       )}
-      {loaded && has && (
+      {loaded && has && B && BView && (
+        <BView rei={rei} ct={ct} loadRows={loadRows} late={jobGroups.overdue} lateLine={(j) => jobLineBase(j, false)} perParcel={[...weatherOf.values()]} onAdd={() => setQuickOpen(true)}>
+          <TodayRegister data={registerData} />
+        </BView>
+      )}
+      {loaded && has && !B && (
         <section class="cond" data-testid="conditions" aria-label={t('today.weather')}>
           <button type="button" class="cond-title" data-testid="weather-open" onClick={() => openSheet('weather', 'farm')}><span class="sr-only">{t('today.weather')}</span><span aria-hidden="true" class="chev" /></button>
           <WeatherStrip perParcel={[...weatherOf.values()]} />
@@ -234,16 +246,16 @@ export function Today() {
               <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
             </div>
           )}
-          <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
+          <TodayRegister data={registerData} />
         </section>
       )}
-      {loaded && has && (
+      {loaded && has && !B && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
         </div>
       )}
-      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] }} />}
+      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={loadRows} noLoads={B} />}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">
@@ -276,7 +288,7 @@ export function Today() {
           {ready && hub.doneToday.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
         </section>
       )}
-      {loaded && has && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
+      {loaded && has && <QuickAdd sheet={B ? { open: quickOpen, set: setQuickOpen } : undefined} onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       {/* «today-counts» is the marker ~100 specs wait for («Σήμερα is drawn with its data»); since dv-6 it wraps the last row, the planting count itself lives in the Φυτά header */}
       {loaded && has && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.all')}</span><span aria-hidden="true" class="chev" /></button></div>}
     </section>

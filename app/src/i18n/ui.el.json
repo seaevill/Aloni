@@ -754,5 +754,20 @@
   "ui.wh.cutby.item.one": "{who}, {n} κλούβα {crop} {at}",
   "ui.wh.cutby.item.other": "{who}, {n} κλούβες {crop} {at}",
   "ui.wh.title": "Τι έγινε σήμερα",
-  "ui.wh.more": "Αναλυτικά ({n})"
+  "ui.wh.more": "Αναλυτικά ({n})",
+  "ui.todb.unknown": "{crop} · {parcel}: άγνωστη αναμονή",
+  "ui.todb.unknown.more": "Ακόμα {n} φυτεύσεις με άγνωστη αναμονή",
+  "ui.todb.day.today": "σήμερα",
+  "ui.todb.day.tomorrow": "αύριο",
+  "ui.todb.orders": "κλούβες για {day}",
+  "ui.todb.orders.facts": "στην αποθήκη {s} · κόπηκαν {c}",
+  "ui.todb.orders.noimport": "δεν έχουν φορτωθεί παραγγελίες",
+  "ui.todb.jobs.one": "δουλειά καθυστερεί",
+  "ui.todb.jobs.other": "δουλειές καθυστερούν",
+  "ui.todb.nowait": "χωρίς αναμονή",
+  "ui.todb.held": "{n} σε αναμονή",
+  "ui.todb.held.first": "{n} σε αναμονή · πρώτη λήγει {d}",
+  "ui.todb.loads": "Φόρτωση σήμερα",
+  "ui.todb.add": "Καταγραφή",
+  "ui.todb.wx": "{temp} · άνεμος {wind}, ριπές {gust} · βροχή {rain}"
 }

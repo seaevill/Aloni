@@ -17,7 +17,7 @@ import { useRows } from './useRows';
 
 // Αποθήκη → «Συγκομιδή στην αποθήκη»: per crop the crates that the records say went to the STORE, how long the oldest have been there, and what leaves tomorrow. A row opens the split store / direct dispatch / unknown.
 // Records without a destination are old: they are listed as «άγνωστο – παλιά καταγραφή» and never added to the store. Information only.
-function useHarvestData() {
+export function useHarvestData() {
   const harvests = useRows('job_harvest'); const plantings = useRows('plantings'); const crops = useRows('crops');
   const today = athensToday(new Date()) ?? '';
   const [dest, setDest] = useState<Awaited<ReturnType<typeof loadDestinations>>>({});
