@@ -58,24 +58,36 @@ function SketchMarks({ points, rotation, marks, highlight, clipKey }: { points: 
   </g>;
 }
 
-const CHAR_W = 8.5;   // an estimate of one bold 14 px Greek letter in the 340-wide drawing; a longer name is squeezed to its strip (textLength), never cut
-/** dv-38b: each planting's crop NAME in a pill on its strip (the mockup's parcel page). Placed at the strip's centre, turned with the outline but never upside down; a strip too narrow for its name squeezes it. */
-function SketchLabels({ points, rotation, marks, labels }: { points: string; rotation: number; marks: readonly PlantingMark[]; labels: Readonly<Record<string, string>> }) {
+const CHAR_W = 8.5;   // an estimate of one bold 14 px Greek letter in the 340-wide drawing
+const bounds = (points: string) => {
   const xy = points.split(' ').map((p) => p.split(',').map((n) => Number.parseFloat(n)));
   const xs = xy.map(([x]) => x as number); const ys = xy.map(([, y]) => y as number);
-  const x0 = Math.min(...xs); const y0 = Math.min(...ys); const w = Math.max(...xs) - x0; const h = Math.max(...ys) - y0;
+  const x0 = Math.min(...xs); const y0 = Math.min(...ys);
+  return { x0, y0, w: Math.max(...xs) - x0, h: Math.max(...ys) - y0 };
+};
+const fits = (m: PlantingMark, name: string, w: number): boolean => name.length * CHAR_W + 24 <= (m.to - m.from) * w;   // the name at its normal width inside its strip
+
+/** The ids whose crop name does NOT fit its strip at normal glyph width: no pill is drawn for them (never squeezed); the page lists them in a legend under the drawing. */
+export function unlabelled(boundary: unknown, sample: unknown, marks: readonly PlantingMark[], labels: Readonly<Record<string, string>>): string[] {
+  const shape = validBoundary(boundary) ? outline(boundary) : sampleOutline(sample);
+  if (!shape) return marks.map((m) => m.id);
+  const { w } = bounds(shape.points);
+  return marks.filter((m) => !fits(m, labels[m.id] ?? '', w)).map((m) => m.id);
+}
+
+/** dv-38b: each planting's crop NAME in a pill on its strip (the mockup's parcel page), placed at the strip's centre and turned with the outline. A name too wide for its strip gets no pill (see `unlabelled`). */
+function SketchLabels({ points, rotation, marks, labels }: { points: string; rotation: number; marks: readonly PlantingMark[]; labels: Readonly<Record<string, string>> }) {
+  const { x0, y0, w, h } = bounds(points);
   const rad = (rotation * Math.PI) / 180;
   return <g>{marks.map((m) => {
     const name = labels[m.id];
-    if (name === undefined || name === '') return null;
+    if (name === undefined || name === '' || !fits(m, name, w)) return null;
     const dx = x0 + ((m.from + m.to) / 2) * w - 170; const dy = y0 + h / 2 - 100;
     const cx = 170 + dx * Math.cos(rad) - dy * Math.sin(rad); const cy = 100 + dx * Math.sin(rad) + dy * Math.cos(rad);
-    const strip = (m.to - m.from) * w;
-    const room = Math.max(strip - 24, 24); const squeeze = name.length * CHAR_W > room;   // only a name too wide for its strip is squeezed
-    const text = squeeze ? room : name.length * CHAR_W;
+    const text = name.length * CHAR_W;
     return <g key={m.id}>
       <rect class="sketch-pill" x={cx - text / 2 - 10} y={cy - 13} width={text + 20} height={26} rx={13} />
-      <text class="sketch-label" data-testid="sketch-label" x={cx} y={cy} text-anchor="middle" dominant-baseline="central" textLength={squeeze ? room : undefined} lengthAdjust="spacingAndGlyphs">{name}</text>
+      <text class="sketch-label" data-testid="sketch-label" x={cx} y={cy} text-anchor="middle" dominant-baseline="central">{name}</text>
     </g>;
   })}</g>;
 }

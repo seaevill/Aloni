@@ -23,7 +23,9 @@ for (const width of [320, 375]) {
       const labels = sketch.getByTestId('sketch-label');
       const marks = await sketch.getByTestId('sketch-mark').count();
       expect(marks, 'the Demo field has plantings drawn').toBeGreaterThan(1);
-      await expect(labels, 'one name per planting on the drawing').toHaveCount(marks);
+      const legend = page.getByTestId('sketch-legend-item');
+      expect((await labels.count()) + (await legend.count()), 'every planting is named once: a pill on the drawing, or (name too wide for its strip) the legend under it').toBe(marks);
+      expect(await sketch.locator('text[textLength]').count(), 'no name is squeezed').toBe(0);
       const names = (await page.getByTestId('planting-sketch-label').allInnerTexts()).map((x) => x.trim());
       for (const l of await labels.all()) {
         const name = ((await l.textContent()) ?? '').trim();
@@ -32,6 +34,11 @@ for (const width of [320, 375]) {
         const b = (await l.boundingBox())!;
         expect(b.x, `«${name}» stays inside the drawing (left)`).toBeGreaterThanOrEqual(s.x - 1);
         expect(b.x + b.width, `«${name}» stays inside the drawing (right)`).toBeLessThanOrEqual(s.x + s.width + 1);
+      }
+      for (const l of await legend.all()) {
+        const name = ((await l.textContent()) ?? '').trim();
+        expect(names.some((n) => n.startsWith(name)), `legend «${name}» is one of the plantings below`).toBe(true);
+        await expect(l.locator('svg.ds-crop')).toHaveCount(1);
       }
       expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scroll').toBeLessThanOrEqual(width);
     });
