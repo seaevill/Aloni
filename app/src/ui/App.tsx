@@ -25,9 +25,12 @@ import { session } from '../auth/gotrue';
 import { deviceRole, deviceRoleLoaded, loadDeviceRole } from '../auth/role';
 import { SignIn } from './SignIn';
 import { useRows } from './useRows';
-import { useEffect } from 'preact/hooks';
+import { useEffect, useState } from 'preact/hooks';
+import { settled } from './settle';
 import { activeFarm, db } from '../db';
 import { putLocal } from '../repo';
+
+const WORKER_VIEW_READ_MS = 1500;      // how long the stored worker view may take to read before the owner screen shows anyway
 
 // Αποθήκη is not in the bar any more (is-7): it opens from Άλλα. It stays a routable tab («#/own/stock», saved state), shown under Άλλα.
 // Keys are spelled out as literals so the i18n key test can see them (no dynamic t(`tab.${id}`)).
@@ -46,7 +49,8 @@ export function App() {
   const screen = { today: Today, crops: Crops, parcels: Parcels, orders: OrdersTab, stock: Stock, more: More }[tab.value];
   const Screen = screen;
   // the worker view survives a reload: the roster worker being shown is kept on THIS phone (a device-local setting, never synced)
-  useEffect(() => { void db.settings.get('worker_view').then((r) => { const v = r?.value as { id?: unknown; farm?: unknown } | null | undefined; if (v && typeof v.id === 'string' && typeof v.farm === 'string' && workerView.value === undefined) { activeFarm.value = v.farm; workerView.value = v.id; } }); }, []);
+  const [workerViewRead, setWorkerViewRead] = useState(false);   // the stored worker view is read first: a reload on a worker phone never flashes an owner screen or an owner sheet from the address
+  useEffect(() => { void settled(db.settings.get('worker_view').then((r) => { const v = r?.value as { id?: unknown; farm?: unknown } | null | undefined; if (v && typeof v.id === 'string' && typeof v.farm === 'string' && workerView.value === undefined) { activeFarm.value = v.farm; workerView.value = v.id; } }), WORKER_VIEW_READ_MS).then(() => setWorkerViewRead(true)); }, []);   // a failed or never-settling read shows the owner screen after a short wait, as before
   useEffect(() => { void putLocal(db, 'worker_view', workerView.value === undefined ? null : { id: workerView.value, farm: activeFarm.value }); }, [workerView.value]);
   useEffect(() => {      // the address and the device-only «ui_state» follow the farm and the tab (T7)
     const farm: FarmKey = activeFarm.value === DEMO_FARM_ID ? 'demo' : 'own';
@@ -63,10 +67,10 @@ export function App() {
   const [onboarding, endOnboarding] = useOnboarding();
   const roster = useRows('workers');
   const isWorkerAccount = AUTH_ENABLED && !!session.value && !!roster.rows?.some((w) => !w.deleted_at && w.user_id === session.value?.user_id); // a roster worker's own account: no owner screens
-  if (AUTH_ENABLED && !deviceRoleLoaded.value) return null;      // the stored role is read first: a worker phone never flashes the owner screens
+  if (!workerViewRead || (AUTH_ENABLED && !deviceRoleLoaded.value)) return null;     // the stored role is read first: a worker phone never flashes the owner screens
   // a WORKER phone (it claimed an invitation) is never the owner app: signed in as a roster worker = her screens, anything else (session gone, removed from the roster) = the sign-in screen only
   if (AUTH_ENABLED && deviceRole.value === 'worker' && !isWorkerAccount) return <><UpdateBar /><main data-testid="worker-signedout"><SignIn /></main><Toast /></>;
-  if (isWorkerAccount || workerView.value !== undefined) return <><UpdateBar /><WorkerApp /><SheetHost /><Toast /></>;
+  if (isWorkerAccount || workerView.value !== undefined) return <><UpdateBar /><WorkerApp /><SheetHost forWorker /><Toast /></>;
   if (onboarding) return <main><Onboarding done={endOnboarding} /></main>;   // owner first run only: never reached by the worker route above
   return (
     <>

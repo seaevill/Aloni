@@ -6,6 +6,8 @@ export const tab = signal<Tab>('today');
 
 /** The worker view (Demo farm only, same phone): the id of the roster worker being shown, or undefined for the owner's own screens. */
 export const workerView = signal<string | undefined>(undefined);
+/** The roster id of the worker whose screen is shown (set by WorkerApp once her row is known): the only bell her address may open. */
+export const workerSelf = signal<string | undefined>(undefined);
 
 /** «Προσθήκη χωραφιού» on an empty Σήμερα opens the parcel form directly (one tap). */
 export const openParcelForm = signal(false);
