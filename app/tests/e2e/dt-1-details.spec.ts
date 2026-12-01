@@ -38,12 +38,13 @@ test('36: no automatic hyphenation of names, headings, cards, segmented buttons 
   expect(await page.locator('.seg button, .card').first().evaluate((e) => getComputedStyle(e).hyphens)).not.toBe('auto');
 });
 
-test('39: the Demo ribbon touches the top edge (no 16 px strip of page above it)', async ({ page }) => {
+test('39: the app bar touches the top edge (no 16 px strip of page above it) and the Demo ribbon sits directly under it', async ({ page }) => {
   await demo(page);
   for (const tab of ['today', 'crops', 'parcels']) {
     await goTab(page, tab);
     await page.evaluate(() => window.scrollTo(0, 0));
-    expect(await page.getByTestId('demo-banner').evaluate((e) => Math.round(e.getBoundingClientRect().top)), tab).toBe(0);
+    expect(await page.getByTestId('appbar').evaluate((e) => Math.round(e.getBoundingClientRect().top)), tab).toBe(0);
+    expect(await page.getByTestId('demo-banner').evaluate((e) => Math.round(e.getBoundingClientRect().top)), tab).toBe(52);
   }
 });
 

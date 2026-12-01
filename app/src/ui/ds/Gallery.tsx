@@ -1,5 +1,5 @@
 import { EMPTY_ARTS } from './index';
-import { BigNum, Card, CropIcon, Mark, Wordmark, Chip, HeroCard, IconTile, List, ListRow, Row, PageHead, SectionHead, Sparkline, Tag, TONES, WeatherStrip, WeekBars, type Tone, type WeatherDay, type WeekBar } from './index';
+import { BigNum, Card, CropIcon, Mark, Wordmark, Chip, HeroCard, IconTile, List, ListRow, Row, PageHead, SectionHead, StatTile, Tag, TONES, WeatherStrip, WeekBars, type Tone, type WeatherDay, type WeekBar } from './index';
 import { Icon } from '../icons/Icon';
 import { CATALOG } from '../../crops/catalog';
 import { EmptyState } from '../states';
@@ -61,8 +61,8 @@ export function Gallery() {
         <BigNum caption={CAP[0]!} value="12" unit="κλούβες" />
         <BigNum caption={CAP[1]!} value={undefined} />
         <BigNum caption={CAP[2]!} value="0" size="small" />
-        <Sparkline values={[3, null, 5]} caption={CAP[1]!} />
-        <Sparkline values={[2, 4, 3, 6]} caption={CAP[1]!} />
+        <StatTile caption={CAP[0]!} value="20" bars={[3, null, 5, 2, 4, 0, 6]} barsCaption={CAP[1]!} />
+        <StatTile caption={CAP[0]!} value={undefined} bars={[null, null, null, null, null, null, null]} barsCaption={CAP[1]!} />
         <WeekBars weeks={WEEKS} />
         <WeatherStrip days={DAYS} />
       </section>

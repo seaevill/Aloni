@@ -23,7 +23,7 @@ test('Σήμερα (Demo, 375 px): urgent card, numbers and both capture buttons
   expect(colors.card).toBe('rgb(255, 255, 255)');                                                    // --c-surface #FFFFFF (dv-3)
   const marker = await page.evaluate(() => { const b = document.querySelector('nav.tabs [aria-current="page"]')!; const s = getComputedStyle(b, '::before'); return [s.content, getComputedStyle(b.querySelector('.ico')!).backgroundColor]; });
   expect(['none', 'normal']).toContain(marker[0]);                                                   // dt-1 (61): the leaf bar on the top edge is gone, the lime pill is the one marker of the current tab
-  expect(marker[1]).toBe('rgb(213, 243, 107)');
+  expect(marker[1]).toBe('rgb(227, 239, 222)');                                                      // dv-14: the pill is the brand tint (was lime)
   await page.getByTestId('harvest-open').click();                                                     // harvest capture: one tap from here
   await expect(page.getByTestId('harvest-crates')).toBeVisible();
 });

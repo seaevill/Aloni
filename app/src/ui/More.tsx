@@ -5,7 +5,7 @@ import { APP_NAME_EL, DEMO_FARM_ID } from '../config';
 import { BUILD_DATE } from '../version';
 import { LANGS, LANG_META, formatDayYear, lang, setLang, t } from '../i18n';
 
-import { List, Row } from './ds';
+import { AppBar, List, Row } from './ds';
 import { Photos } from './Photos';
 import { MoreSettings } from './MoreSettings';
 import { lazyScreen } from './lazyScreen';
@@ -56,7 +56,7 @@ export function More() {
   if (view === 'photos') return <Photos onBack={() => setView('main')} />;
   return (
     <section class="more-v2">
-      <header class="today-head band"><h1>{t('more.title')}</h1></header>
+      <AppBar heading={t('more.title')} />
       <nav class="more-menu" data-testid="more-menu" aria-label={t('more.menu')}>
         <section class="more-group">
           <h2 class="menu-group">{t('ui.more.group.work')}</h2>

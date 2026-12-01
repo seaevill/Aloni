@@ -3,7 +3,7 @@ import { syncChip, type ChipInput } from '../../src/sync/chip';
 
 // B5: the sync chip says only what the code really knows: the last round that WORKED (its clock time), offline, how many records wait, and that the last round failed.
 const NOW = Date.parse('2026-11-21T14:33:00Z');
-const base: ChipInput = { connected: true, enabled: true, online: true, pending: 0, rejected: 0, failed: false, lastOk: undefined, now: NOW };
+const base: ChipInput = { connected: true, enabled: true, online: true, pending: 0, rejected: 0, failed: false, signedOut: false, lastOk: undefined, now: NOW };
 const say = (over: Partial<ChipInput>) => syncChip({ ...base, ...over }, (iso) => iso.slice(11, 16));
 
 describe('the sync chip', () => {
@@ -41,5 +41,30 @@ describe('the sync chip', () => {
     expect(old?.keys.map((k) => k.key)).toEqual(['sync.last']);
     expect(old?.tone).toBe('calm');
     expect(say({ lastOk: '2026-11-21T14:31:30Z' })?.keys.map((k) => k.key)).toEqual(['sync.ok', 'sync.last']);   // 90 s ago: still fresh
+  });
+});
+
+// hata-11: signed out with records waiting. The runner sends nothing without a session, so a calm «N waiting» would stay on for ever: the chip must say plainly that the records are only on this phone until an account is connected.
+describe('the sync chip while signed out (hata-11)', () => {
+  it('records waiting and no session: a WARN chip with the «saved on the phone, sent when an account connects» line, not a calm count', () => {
+    const r = say({ signedOut: true, pending: 1 });
+    expect(r).toEqual({ keys: [{ key: 'sync.local' }], tone: 'warn' });
+  });
+  it('offline and signed out: both are said, still warn', () => {
+    const r = say({ signedOut: true, pending: 2, online: false });
+    expect(r?.keys.map((k) => k.key)).toEqual(['sync.offline', 'sync.local']);
+    expect(r?.tone).toBe('warn');
+  });
+  it('escape attempt: a stale «last good round» never turns a signed-out chip into «works» or hides the warning', () => {
+    const r = say({ signedOut: true, pending: 1, lastOk: '2026-11-21T14:32:30Z' });
+    expect(r?.tone).toBe('warn');
+    expect(r?.keys.some((k) => k.key === 'sync.ok')).toBe(false);
+    expect(r?.keys[0]).toEqual({ key: 'sync.local' });
+  });
+  it('signed out with NOTHING waiting changes nothing: no false alarm', () => {
+    expect(say({ signedOut: true })).toEqual({ keys: [{ key: 'sync.waiting' }], tone: 'calm' });
+  });
+  it('signed in keeps the old behaviour exactly', () => {
+    expect(say({ signedOut: false, pending: 3 })?.tone).toBe('calm');
   });
 });

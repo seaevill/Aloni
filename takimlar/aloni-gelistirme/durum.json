@@ -423,9 +423,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "birleşti (#843, squash 46b7d91): işçi ekranında, işlerin üstünde «Επανείσοδος» satırı (sahibin Σήμερα satırıyla aynı metin, ortak ReiLines/reiText; yalnız imzalı etiket, imzasızda «άγνωστο»). İlk CI'da e2e shard 1 dt-1-details:59 zaman aşımı (kök neden kanıtlanmadı); main birleştirildi (dv-7 çakışması Today.tsx), yeniden bekçi ONAY 76b7333, tüm kapılar yeşil. İşçi ekran yükseklik bütçesi +103 px (DECISIONS satırı). Hintçe 3 anahtar hi-review.md'de, anadili kontrolü bekliyor. Birleşti ≠ canlıda.",
+        "pr": 843
+      }
     },
     {
       "id": "hata-10",
@@ -434,9 +438,13 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "birleşti (#847, squash ddf549c): eşitleme istekleri (call/rpc ve fotoğraf yükleme) 30 sn'de kesilir, hata syncError'a yazılır, sonraki tur çalışır. Yeni birim testleri; bekçi ONAY e3ace9d (not: kırmızı-önce kanıtı zayıf, eski kodda TypeError ile düşüyor; çok yavaş hatta büyük fotoğraf her turda baştan dener, kayıp yok). Tüm CI kapıları ilk denemede yeşil. Birleşti ≠ canlıda.",
+        "pr": 847
+      }
     },
     {
       "id": "hata-11",
@@ -445,9 +453,13 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR #851: bekçi ONAY 174bc60, tüm kontroller yeşil, birleşti 44af9a7.",
+        "pr": 851
+      }
     },
     {
       "id": "hata-12",
@@ -621,9 +633,13 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-11-30",
+        "sonuc": "GitHub'da birleşmiş bulundu (#815, 316ed22, 2026-11-30); kayıt 2026-12-01 yönetici koşusunda eşitlendi.",
+        "pr": 815
+      }
     },
     {
       "id": "hata-27",
@@ -643,9 +659,13 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-11-30",
+        "sonuc": "GitHub'da birleşmiş bulundu (#817, 4563f00, 2026-11-30); kayıt 2026-12-01 yönetici koşusunda eşitlendi.",
+        "pr": 817
+      }
     },
     {
       "id": "hata-29",
@@ -2284,8 +2304,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-01",
-    "is": "yönetici koşusu 20261130-2317 — hata-9",
-    "sonuc": "Kota gecesi (sınır yok; 05:00'ten önce başlayan iş 1 Aralık sayısına girmez). hata-9 yapıldı: PR #839, bekçi ONAY a129c28 (main birleşmesi sonrası yeniden), tüm kontroller yeşil, birleşti c944732. Zincir: evet (onaylı iş kaldı: tp-1 …)."
+    "is": "yönetici koşusu 20261201-0058 — hata-11",
+    "sonuc": "Kota gecesi (sınır yok). hata-11 yapıldı: PR #851, bekçi ONAY 174bc60, tüm kontroller yeşil, birleşti 44af9a7. Zincir: evet (onaylı iş kaldı: hata-12 …)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night»."
 }

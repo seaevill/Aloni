@@ -12,6 +12,33 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 03:15 Atina — yönetici koşusu 20261201-0058
+1. **Uygulamada ne değişti:** Hesaptan çıkılmışken telefonda gönderilmemiş kayıt varsa, eşitleme çipi artık sakin «1 σε αναμονή» yerine uyarı renginde «Αποθηκεύτηκε στο τηλέφωνο. Θα σταλεί όταν συνδεθεί λογαριασμός.» yazıyor. «Αποσύνδεση» düğmesine basınca, gönderilmemiş kayıt varsa önce bir soru çıkıyor (iptal edebilirsin); hiç bekleyen kayıt yoksa soru çıkmıyor. Yeni Yunanca söz yok, mevcut metinler kullanıldı.
+2. **Senin için faydası:** Kayıtların sunucuya gitmeden hesaptan çıkarsan bunu fark edersin; kayıtların sessizce bekleyip sonra başka hesapla gitmesi önleniyor.
+3. **Ne denendi, ne başarısız oldu:** Önce testler yazıldı, eski kodla 3 birim testi kırmızı, düzeltmeyle yeşil (bekçi bunu kendisi doğruladı). Tüm birim testleri (1261), tür ve stil kontrolleri yeşil. Yeni ekran testi (sor / iptal / onayla, uyarı çipi) GitHub'da yeşil. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti. Bilinen küçük boşluk: uygulama açılırken oturum yüklenmeden kısa bir an uyarı çipi görünebilir. «Önce» resmi alınamadı, yalnız «sonra» resimleri var.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-12**, ardından hata-13, hata-14. Bekçi notu: çıkış sorusundaki metin «gönderilmesini bekleyin» diyor ama oturum kapalıyken kayıt gitmez; ileride ayrı bir metin işi düşünülebilir. Telefonda dene: resimler docs/design/v2/shots/hata-11-after-chip.png ve hata-11-after-ask.png.
+5. **Senden gereken karar:** Yok. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#851](https://github.com/seaevill/Aloni/pull/851) (hata-11, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
+## 2026-12-01 02:50 Atina — yönetici koşusu 20261201-0036
+1. **Uygulamada ne değişti:** Ekranda görünen bir değişiklik yok. Arka planda: telefonla sunucu arasındaki eşitleme isteği (kayıt gönderme ve fotoğraf yükleme) hiç cevap gelmezse artık 30 saniye sonra bırakılıyor. Hata eşitleme çipine yazılıyor ve bir sonraki tur normal çalışıyor. Önceden cevapsız kalan tek bir istek sonraki bütün eşitlemeleri sessizce durdurabiliyordu.
+2. **Senin için faydası:** Tarlada zayıf ya da kopuk bağlantıda telefon «takılıp» kalmıyor; bağlantı dönünce kayıtlar kendiliğinden gidiyor. Fotoğraflar telefonda kalıyor, hiçbiri silinmiyor; yüklenemeyen fotoğraf her turda yeniden deneniyor.
+3. **Ne denendi, ne başarısız oldu:** Yeni birim testleri (cevapsız istek 30 sn'de bırakılıyor; yavaş ama cevap veren bağlantı kesilmiyor). Bekçi düzeltmeyi geri alınca testlerin kırmızı olduğunu gördü, ama kırmızı eski davranıştan değil teknik bir eksikten geliyordu (kanıt zayıf, RED sebebi sayılmadı). Tüm birim testleri (1252) yeşil. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti. Bekçi notu: çok yavaş hatta (kabaca saniyede 40–50 KB altı) büyük bir fotoğraf 30 sn'de bitmezse her turda baştan dener; veri kaybı yok ama ilerleme de olmaz.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-11**, ardından hata-12, hata-13. İstersen ileride fotoğraf için boyutuna göre uzayan bir süre önerilebilir.
+5. **Senden gereken karar:** Yok. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#847](https://github.com/seaevill/Aloni/pull/847) (hata-10, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
+## 2026-12-01 02:30 Atina — yönetici koşusu 20261130-2350
+1. **Uygulamada ne değişti:** İşçi ekranında, işlerin üstünde artık «Επανείσοδος» satırı var: bugün ilaçlanan ve yeniden giriş süresi henüz dolmamış her tarla için «Επανείσοδος έως …» ve tarla adı. Metin, senin Σήμερα ekranındaki satırla birebir aynı (ikisi de aynı yerden geliyor). Saat yalnız imzalı etiketten yazılıyor; etiket imzasızsa «Επανείσοδος: άγνωστο» yazıyor, saat yok. Hintçe ekranda Hintçe metnin altında Yunanca aslı da görünüyor.
+2. **Senin için faydası:** İşçi, ilaçlanmış bir tarlaya ne zamana kadar girmemesi gerektiğini kendi telefonunda, işlerine bakmadan önce görüyor; sana sormasına gerek kalmıyor.
+3. **Ne denendi, ne başarısız oldu:** Önce yeni ekran testi yazıldı, eski kodla 3/3 kırmızı, sonra yeşil (Demo, işçi Νίκος, Πευκάκια; imzasız etiket denemesinde saat çıkmıyor). Birim testleri (1249) ve tür kontrolü yeşil. GitHub'daki ilk denemede bu işle ilgisi görünmeyen bir ekran testi (liste son satırında çizgi yok, Σήμερα) zaman aşımına düştü; kök nedeni kanıtlanamadı. Bu arada ana dala Σήμερα'nın yeni düzeni (dv-7) girmişti; dal güncellendi, çakışma giderildi, bekçi yeniden onayladı ve ikinci denemede tüm kontroller yeşil çıktı, PR birleşti. İşçi ekranı 103 px uzadı; ekran yüksekliği sınırı buna göre yükseltildi ve kararlar dosyasına yazıldı. Kayıt düzeltmesi: hata-26 ve hata-28 daha önce birleşmişti ama listede «sırada» görünüyordu; «tamam» yapıldı.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-10**, ardından hata-11, hata-12. Telefonda dene: Demo'da işçi görünümünü (Νίκος) aç; işlerin üstünde «Επανείσοδος έως …» ve «Πευκάκια» görünmeli. Ekran resimleri: docs/design/v2/shots/tp-1-worker-before.png ve tp-1-worker-after.png.
+5. **Senden gereken karar:** Yok (bu iş için). Hintçe yeni üç satır (yeniden giriş) docs/i18n/hi-review.md listesine eklendi; Hintçe bilen biri okuyunca kontrol edilsin. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#843](https://github.com/seaevill/Aloni/pull/843) (tp-1, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 01:39 Atina — yönetici koşusu 20261130-2317
 1. **Uygulamada ne değişti:** Σήμερα → «Κοπή» sayfasında «Χωρίς αναμονή» başlığının altındaki açıklama cümlesi (imzalı etiket beklemenin bittiğini gösteriyor) artık yalnızca listedeki her tarla gerçekten ilaçlanmış ve beklemesi imzalı etiketle bitmişse görünüyor. Hiç ilaçlanmamış bir ekim de «serbest» sayıldığı için, önceden bu cümle ilaçlanmamış tarlalar için de yazılıyordu. Şimdi böyle bir durumda cümle hiç çıkmıyor. Yeni Yunanca söz yok.
 2. **Senin için faydası:** Ekran hiç olmamış bir ilaçlama ve imza için söz vermiyor; gördüğün açıklama tarlanın gerçek durumuyla uyuşuyor.
