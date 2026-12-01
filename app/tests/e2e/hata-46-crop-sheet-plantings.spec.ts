@@ -1,0 +1,63 @@
+import { expect, test, type Page } from '@playwright/test';
+import { iphone } from './helpers/iphone';
+import { openSettings } from './helpers/tabs';
+import { fixClock } from './helpers/clock';
+
+// hata-46: the plantings listed in a crop's sheet on Σήμερα used to look like rows and do nothing. A row is a real button (44 px) that opens the SAME planting sheet the crop page opens
+// (field, area, status); Back or close returns to the crop sheet, and one more close to Σήμερα. The plain Demo's plantings have a typed area (no «unknown»).
+type L = 'el' | 'tr' | 'en';
+const SPINACH = { el: 'Σπανάκι', tr: 'Ispanak', en: 'Spinach' } as const;
+const UNKNOWN = { el: 'έκταση: άγνωστη', tr: 'alan: bilinmiyor', en: 'area: unknown' } as const;
+const UNIT = { el: 'στρ.', tr: 'dönüm', en: 'str.' } as const;
+
+async function toToday(page: Page, lang: L, season: boolean): Promise<void> {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.addInitScript((l) => { try { localStorage.setItem('lang', l); } catch { /* ignore */ } }, lang);
+  await fixClock(page);
+  await iphone(page);
+  if (season) {
+    await openSettings(page);
+    await page.getByTestId('demo-season-load').click();
+    await expect(page.getByTestId('demo-banner')).toBeVisible();
+    await page.locator('nav.tabs [data-tab="today"]').click();
+  } else await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await page.getByTestId('cut').filter({ hasText: SPINACH[lang] }).first().click();
+  await expect(page.getByTestId('sheet-crop')).toBeVisible();
+}
+
+for (const season of [false, true]) {
+  for (const lang of ['el', 'tr', 'en'] as const) {
+    test(`${season ? 'season Demo' : 'plain Demo'} · ${lang}: a planting row in the crop sheet opens the planting sheet; Back returns to the crop sheet`, async ({ page }) => {
+      await toToday(page, lang, season);
+      const rows = page.getByTestId('sheet-crop').locator('button.ds-row');
+      await expect(rows.first()).toBeVisible();
+      const count = await rows.count();
+      expect(count).toBeGreaterThan(0);
+      for (let i = 0; i < count; i += 1) {
+        const box = await rows.nth(i).boundingBox();
+        expect(box?.height ?? 0, 'a tappable row is at least 44 px').toBeGreaterThanOrEqual(44);
+        await expect(rows.nth(i).locator('.ds-row-chevron'), 'chevron like other tappable rows').toHaveCount(1);
+        await expect(rows.nth(i), 'the Demo plantings have an area').not.toContainText(UNKNOWN[lang]);
+      }
+      const field = (await rows.first().locator('.ds-row-title').innerText()).trim();
+      await rows.first().click();
+      const planting = page.getByTestId('planting');
+      await expect(planting).toBeVisible();
+      await expect(page.getByTestId('sheet-crop')).toHaveCount(0);
+      await expect(planting.locator('h2')).toHaveText(field);                                   // the field name
+      await expect(planting.locator('p.muted').first()).toContainText(UNIT[lang]);               // the area
+      await expect(planting.locator('p.muted').first()).not.toContainText(UNKNOWN[lang]);
+      await expect(planting.getByTestId('crop-sketch')).toBeVisible();
+      await page.goBack();                                                                        // the browser's Back returns to where the user was: the crop sheet
+      await expect(page.getByTestId('sheet-crop')).toBeVisible();
+      await expect(page.getByTestId('planting')).toHaveCount(0);
+      await rows.first().click();
+      await expect(page.getByTestId('planting')).toBeVisible();
+      await page.getByTestId('sheet-close').click();                                              // the close button too
+      await expect(page.getByTestId('sheet-crop')).toBeVisible();
+      await page.getByTestId('sheet-close').click();                                              // and one more close leaves for Σήμερα
+      await expect(page.getByTestId('sheet-crop')).toHaveCount(0);
+      await expect(page.getByTestId('cut').first()).toBeVisible();
+    });
+  }
+}
