@@ -8,7 +8,7 @@ export function TodayRegister({ data }: { data: RegisterData }) {
   const n = fillInSplit(data).fixable.length;
   if (n === 0) return null;
   return (
-    <button type="button" class="muted today-register" data-testid="today-register" onClick={() => { openRegister.value = true; tab.value = 'more'; }}>
+    <button type="button" class="muted today-register" data-testid="today-register" data-fab-yield onClick={() => { openRegister.value = true; tab.value = 'more'; }}>
       {t('today.register', { screen: t('register.title'), count: tn('register.fillcount', n) })}
     </button>
   );
