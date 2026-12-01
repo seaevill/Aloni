@@ -137,12 +137,16 @@ test('approval: only a complete label can be signed (name + real date); editing 
   await card.getByRole('button', { name: 'Επεξεργασία' }).click();
   await expect(inputs(page).nth(0)).toHaveValue('0,025');          // the edit form is in place with the stored values BEFORE the max-applications box is filled (CI failure context 2026-11-26: the save after this edit left the label blocked)
   await expect(inputs(page).nth(3)).toHaveValue('');
-  // hata-36: in the WebKit CI run the box intermittently read '' right after fill (CI log 2026-12-01, shard 2); it never reproduced in Chromium under CPU throttling and 4 workers, and the form is mounted
-  // exactly twice (add, edit), so nothing remounts it there. The fill and the exact check are retried TOGETHER until the box holds '3' (the expected value is not loosened), and the save only follows a seen '3'.
+  // hata-36: in WebKit CI this box intermittently read '' right after fill (job 142452426973). 85 WebKit probe iterations (25 plain, 60 of them half with main-thread jank) never lost the value: the same node,
+  // still connected, one input event, no DOM mutation. So the loss is not reproducible in isolation. The fill and the exact check are retried together, but a lost fill is NEVER silent: it is written to the
+  // log as «HATA-36 FILL LOST» and added as a test annotation, so a real iPhone-side bug stays visible in every CI log.
+  let attempts = 0;
   await expect(async () => {
+    attempts += 1;
     await inputs(page).nth(3).fill('3');
     await expect(inputs(page).nth(3)).toHaveValue('3', { timeout: 2000 });
   }).toPass({ timeout: 20_000 });
+  if (attempts > 1) { console.warn(`HATA-36 FILL LOST: the max-applications box lost '3' ${attempts - 1} time(s) after fill`); test.info().annotations.push({ type: 'hata-36', description: `fill lost ${attempts - 1} time(s)` }); }
   await page.getByTestId('labeluse-save').click();
   await expect(card.getByTestId('labeluse-status')).toHaveText('Χωρίς υπογραφή γεωπόνου');
   await expect(card.getByTestId('labeluse-why')).toContainText('η συγκομιδή μένει κλειστή');   // unsigned: the card says WHY harvest is closed
