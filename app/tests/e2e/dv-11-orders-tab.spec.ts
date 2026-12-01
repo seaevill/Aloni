@@ -12,12 +12,8 @@ const data = { 'klv.db.cfg': { products: [{ id: 'sp', name: 'Σπανάκι' }, 
 const FILE = { name: 'k.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'klouves', at: TEST_NOW, data })) };
 
 async function seasonDemo(page: Page): Promise<void> {
-  await page.setViewportSize({ width: 375, height: 812 });
-  await fixClock(page);
-  await iphone(page);
-  await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
-  await expect(page.getByTestId('demo-banner')).toBeVisible();
+  await page.setViewportSize({ width: 375, height: 812 }); await fixClock(page); await iphone(page); await openSettings(page);
+  await page.getByTestId('demo-season-load').click(); await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 
 test('five tabs; Παραγγελίες opens the day in one tap: board, dispatch, store, crates, customers, in that order', async ({ page }) => {
