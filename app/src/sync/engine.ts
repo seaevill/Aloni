@@ -3,6 +3,7 @@
 // 0001–0017 migrations and a real account trial). Every call is safe to repeat: ops carry their op_id, pull is a cursor.
 import type { AppDB, OutboxRow, Row } from '../db/schema';
 import { RPC_PREFIX } from '../repo';
+import { noteSeen } from './clock';
 import { uploadMedia, type MediaPut } from './media';
 import { applyPulled, clearReset, getCursor, markAcked, markPullDone, markRejected, noteResetSeen, reconcileAfterReset, replaceWeather, resetOpen, setCursor, type ServerAnswer } from '../repo/sync-apply';
 
@@ -99,6 +100,7 @@ export async function pull(db: AppDB, tr: Transport, farmId: string): Promise<{ 
     reset = reset || a.reset;
     const rows = a.rows.map((r) => ({ table: r.table, row: r.row }));
     written += await applyPulled(db, farmId, rows);
+    noteSeen(Date.now());   // clock sanity (hata-13): the pull time is the newest moment this phone has seen
     if (a.reset || tracking) { await noteResetSeen(db, farmId, rows, a.reset); tracking = true; }   // a new `reset` starts the memory afresh
     cursor = a.cursor;
     worker = viewOf(cursor) === 'worker';
