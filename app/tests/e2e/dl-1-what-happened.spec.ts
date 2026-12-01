@@ -58,6 +58,21 @@ for (const lang of ['el', 'tr'] as const) {
   });
 }
 
+// dl-1 (3b): a farmer reads these sentences outdoors, so they are at the body size of the page (16 px), not the 14 px meta size, and the line height leaves room between lines.
+test('the sentences are drawn at the body text size, not the small meta size', async ({ page }) => {
+  await demo(page, 'el');
+  await expect(page.getByTestId('what-happened')).toBeVisible();
+  const sz = await page.evaluate(() => {
+    const px = (e: Element, k: 'fontSize' | 'lineHeight'): number => parseFloat(getComputedStyle(e)[k]);
+    const ps = [...document.querySelectorAll('[data-testid="what-happened"] p')];
+    return { body: px(document.body, 'fontSize'), sizes: ps.map((p) => px(p, 'fontSize')), tall: ps.every((p) => px(p, 'lineHeight') >= px(p, 'fontSize') * 1.25) };
+  });
+  expect(sz.sizes.length).toBeGreaterThan(0);
+  for (const s of sz.sizes) expect(s, 'every sentence is as big as the page text').toBe(sz.body);
+  expect(sz.body, 'the page text is not the 14 px meta size').toBeGreaterThanOrEqual(16);
+  expect(sz.tall, 'line height is at least 1.25 × the font size').toBe(true);
+});
+
 test('harvests: the total with crop and field, where the crates went, and the one with no destination is «we do not know where» (el)', async ({ page }) => {
   await demo(page, 'el');
   await harvest(page, [{ crop: 'Σπανάκι', parcel: 'Πευκάκια', crates: '2', dest: 'store' }, { crop: 'Ρόκα', parcel: 'Ράχη', crates: '4', dest: 'direct' }, { crop: 'Ρόκα', parcel: 'Ράχη', crates: '3' }]);
