@@ -310,5 +310,5 @@ section.today .today-head.band { padding-block:var(--sp-12); }
 
 /* hata-51: the worker's «saved» line is scrolled to the top of the view, clear of the sticky app bar */
 [data-testid="harvest-saved-line"] { scroll-margin-top:calc(var(--appbar-h) + var(--sp-8)); }
-/* hata-71: Daylight mode (text 112.5 %) at 320 px: the five tab labels need 332 px at 17.6 px, the bar has 320, so every label broke inside its word («Σήμερ/α»). Below 360 px the label keeps the normal 14 px (the icons and the 64 px bar stay big) and the side padding goes; the labels then fit whole on one line. Colours are not touched. */
-@media (max-width:359px) { html[data-sun] nav.tabs button { font-size:14px; padding-inline:var(--sp-2); } html[data-sun] nav.tabs .lbl { white-space:nowrap; } }
+/* hata-71: Daylight mode (text 112.5 %) at 320 px: the five tab labels need 332 px at 17.6 px, the bar has 320, so every label broke inside its word («Σήμερ/α»). Below 360 px the label keeps the normal 14 px (the 112.5 % taken back out) (the icons and the 64 px bar stay big) and the side padding goes; the labels then fit whole on one line. Colours are not touched. */
+@media (max-width:359px) { html[data-sun] nav.tabs button { font-size:calc(var(--fs-14) / 1.125); padding-inline:var(--sp-2); } html[data-sun] nav.tabs .lbl { white-space:nowrap; } }
