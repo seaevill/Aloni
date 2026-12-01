@@ -13,8 +13,13 @@ test('the block is never drawn from half-loaded data (slow phone): every version
   await page.getByTestId('demo-season-load').click();
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.addInitScript(() => {
-    const seen: string[] = []; (window as unknown as { __wh: string[] }).__wh = seen;
-    new MutationObserver(() => { const b = document.querySelector('[data-testid="what-happened"]'); const t = b ? (b as HTMLElement).innerText : ''; if (t !== '' && seen[seen.length - 1] !== t) seen.push(t); }).observe(document, { subtree: true, childList: true, characterData: true });
+    const seen: string[] = []; const w = window as unknown as { __wh: string[]; __none: number; __both: number; __counts: string[] }; w.__wh = seen; w.__none = 0; w.__both = 0; w.__counts = [];
+    new MutationObserver(() => {
+      const b = document.querySelector('[data-testid="what-happened"]'); const n = document.querySelector('[data-testid="today-who-none"]'); const m = document.querySelector('[data-testid="today-who-more"] summary');
+      const t = b ? (b as HTMLElement).innerText : ''; if (t !== '' && seen[seen.length - 1] !== t) seen.push(t);
+      if (n) w.__none++; if (n && b) w.__both++;
+      const c = m ? (m as HTMLElement).innerText.trim() : ''; if (c !== '' && w.__counts[w.__counts.length - 1] !== c) w.__counts.push(c);
+    }).observe(document, { subtree: true, childList: true, characterData: true });
   });
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 12 });
@@ -24,6 +29,10 @@ test('the block is never drawn from half-loaded data (slow phone): every version
   await expect(page.getByTestId('today-who-more')).toBeVisible();
   await page.waitForTimeout(1500);
   const seen = await page.evaluate(() => (window as unknown as { __wh: string[] }).__wh);
+  const more = await page.evaluate(() => { const w = window as unknown as { __none: number; __both: number; __counts: string[] }; return { none: w.__none, both: w.__both, counts: w.__counts }; });
+  expect(more.none, '«nothing recorded today» never shows on a day that has records, not even while loading').toBe(0);
+  expect(more.both, '«nothing recorded» and the sentences are never on screen together').toBe(0);
+  expect(more.counts, 'the count on the fold only ever has one value').toHaveLength(1);
   expect(seen, 'the block appeared in more than one version').toHaveLength(1);
   expect(seen[0]).toContain('Η τελευταία κοπή');
 });

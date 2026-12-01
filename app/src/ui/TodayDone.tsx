@@ -15,12 +15,13 @@ import { useRows } from './useRows';
 import './ProductSheet';
 import './CrateLabelSheet';
 
-/** The answers the harvest form saved on this phone (harvest id → where it went); reloaded after every save. */
-export function usePhoneDestinations(): Record<string, DestinationRecord> {
-  const [dest, setDest] = useState<Record<string, DestinationRecord>>({});
-  useEffect(() => { void loadDestinations(db, activeFarm.value).then(setDest); }, [activeFarm.value, dataVersion.value]);
-  return dest;
+/** The answers the harvest form saved on this phone (harvest id → where it went); reloaded after every save. `loaded` is false until the first read has finished (a record's destination may only be there). */
+export function usePhoneDestinationState(): { dest: Record<string, DestinationRecord>; loaded: boolean } {
+  const [state, setState] = useState<{ dest: Record<string, DestinationRecord>; loaded: boolean }>({ dest: {}, loaded: false });
+  useEffect(() => { void loadDestinations(db, activeFarm.value).then((dest) => setState({ dest, loaded: true })); }, [activeFarm.value, dataVersion.value]);
+  return state;
 }
+export const usePhoneDestinations = (): Record<string, DestinationRecord> => usePhoneDestinationState().dest;
 const where = (d: DoneRecord): string => (d.destination === 'store' ? t('ui.done.dest.store') : d.destination === 'dispatch' ? t('ui.done.dest.dispatch') : t('ui.done.dest.unknown'));
 const cratesOf = (d: DoneRecord): string => (d.crates === undefined ? t('ui.done.crates.unknown') : t('ui.done.crates', { n: d.crates }));
 const crop = (rows: readonly Row[] | null, id: string): Row | undefined => (rows ?? []).find((c) => c.id === id);
