@@ -2389,12 +2389,12 @@
       "onay": "Bora 1 Aralık 2026 (sohbet, Türkçe şablonu görünce): «Aslında bu. tasarım çok güzel modern ve şık duruyor istediğim şeyler»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-01",
-        "sonuc": "dv-38a birleşti (#893, bb955cd); dv-38b birleşti (#894, febc1be): tam genişlik tarla çizimi, ad sığarsa şeritte, sığmazsa numaralı daire + numaralı lejant, ekilmemiş kısım «Χωρίς φύτευση»; parcel bütçeleri ölçülerek yükseldi (DECISIONS satırı, anahtar başına işaret). Kalan (dv-38c): ürün sayfası satırlarında 32 px ürün çizimi + simgeli durum çipi (aynı bileşenler), önizleme ile. Takip (bekçi #894): spec'e aynı üründen iki ekim ve numaralı dalı zorlayan vaka; SketchLabels'taki ham SVG sayıları (r=14, hap 26, PILL_PAD 24) token'a.",
-        "pr": 894
+        "sonuc": "Tamamlandı: dv-38a Σήμερα (#893, bb955cd), dv-38b tarla sayfası (#894, febc1be), dv-38c ürün sayfası (#903, ce8d324; crop.* bütçeleri ölçülerek yükseldi, DECISIONS satırı). #894 takipleri #903 içinde yapıldı (aynı üründen iki ekim ve numaralı dal testleri; ParcelSketch adlı sabitler). Kalan küçük not: bilinmeyen ekim durumunda çip yok (önceden de yoktu).",
+        "pr": 903
       },
       "gosterim": true,
       "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»"
@@ -2442,8 +2442,8 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-01",
-        "sonuc": "Adım 2, PR 1/10 birleşti (PR #898, squash 6e98239): Σήμερα Κοπή başlığı + «Αν είναι ώριμες, δεν το ξέρουμε», «Son 7 günde kesilen kasa», «Bugünkü/Yarınki siparişler için N kasa eksik»; sözlüğe 7 terim (yetkiyle, değiştirilebilir). Sonraki PR'lara notlar: PR 2 — bekleme hapına küçük iç boşluk (bekçi SHOULD #898); PR 10 (Türkçe) — ui.job.cut «Şimdi ilaçlanırsa en erken kesim», Σήμερa'daki «5 ekim» / «Ekim yok» ay adı gibi okunuyor, alt çubuk «Parseller» → «Tarlalar».",
-        "pr": 898
+        "sonuc": "Adım 2 ve 3 sürüyor: VOICE.md §6 PR 1 (#898), PR 2 Σήμερα sayfaları (#905, 2fb7c5f), PR 3 «Τι έγινε σήμερα» işlevi (#908, 9059db8) ve ekranı (#909, 3310f82) birleşti. #909'da iki yükleme yarışı bulunup kapatıldı (blok, «hiçbir şey yazılmadı» satırı ve «Αναλυτικά» sayısı yalnız bütün kaynaklar yüklenince görünür; WebKit'te de çalışan yavaş telefon testi). Sırada: PR 3b — cümleleri gövde boyutuna büyütmek (ölçüm: today.height 2076, izin 2042; bütçe ölçülerek yükseltilir, DECISIONS satırı); PR 4 (Παραγγελίες ve depo, VOICE §2 satır 13–20). PR 10 notları: satır 8 birimli değer, «ελεύθερα»/«Beklemesi yok» → «χωρίς αναμονή»/«Bekleme süresi yok», tr sayfa başlıkları «Kasalar, 7 gün»/«Kasa, tüm kayıtlı», «5 ekim» ay adı gibi okunuyor, alt çubuk «Parseller» → «Tarlalar», ui.job.cut tr «en erken kesim». Takip: telefon hedefleri kayıttan/çiftlik değişiminden sonra yeniden okunurken kısa pencere; yükleme hatasında sebep satırı.",
+        "pr": 909
       },
       "gosterim": false,
       "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»"
@@ -2471,9 +2471,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #904, squash fa45153): işçi yolunda varsayılan ret (workerSheetAccess); işçi yalnız kendi zilini (notices/worker-<kendi>) açar; sahip zili ve başka işçinin zili adresle açılmaz, ayar anahtarı yazılmaz; her registerSheet türü sınıflandırılmak zorunda (sheet-audience testi); workerViewRead okuması 1,5 sn zaman aşımlı. RLS (0004, 0013) işçiyi sunucuda zaten sınırlıyor. NIT: WorkerApp kapanınca workerSelf sıfırlansın.",
+        "pr": 904
+      },
       "gosterim": false
     },
     {
@@ -2536,6 +2540,50 @@
       "id": "hata-45",
       "baslik": "[Hata] Aralıklı düşen test: app/tests/e2e/hata-35-wx-none-target.spec.ts:7 (2 dk zaman aşımı, yeniden denemede geçti; #899 ikinci CI koşusu). Kök neden bulunacak; gevşetme yok.",
       "kaynak": "CI bulgusu 2026-12-01 (#899 koşusu, sağ kol)",
+      "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #907, squash d55ace1): test yarışı. Demo yüklemesinin yeniden çizimi alt çubuğa dokunuşun mousedown/mouseup arasına düşünce WebKit tıklamayı kaçırıyordu (CI probu 10/240 → 0/240). helpers/demo.ts loadDemoAndSettle demo-msg'i bekler. dv-10:57'ye de hata-42 yardımcısı uygulandı.",
+        "pr": 907
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-46",
+      "baslik": "[Hata, Bora bildirdi] Σήμερα'dan açılan ürün sayfasındaki «Ekimler» satırları dokununca hiçbir şey açmıyor; düz Demo'da alan «bilinmiyor».",
+      "kaynak": "Bora sohbeti 2026-12-01",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «ıspanağa tıkladım ekimler kısmına girdim örnek yer yazıyor tarla mevcut ama o butona tıklayınca hiç bir info yok»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #906, squash e19d258): ekim sayfası PlantingSheet.tsx'e değişmeden çıkarıldı ve «planting» sayfa türü oldu (OWNER_SHEETS); ürün sayfası satırları ok işaretli düğme; geri/kapat ürün sayfasına döner; yeniden yükleme ve geçersiz kimlik testli. Alan: okuyucu sayı olarak yazılmış alanı da okur; eksikse yine «bilinmiyor».",
+        "pr": 906
+      },
+      "gosterim": true
+    },
+    {
+      "id": "hata-47",
+      "baslik": "[Hata] Dokunulabilir görünüp hiçbir şey açmayan diğer satırlar: (1) TodaySheets.tsx ParcelsSheet'teki tarla satırları; (2) JobDetailSheet.tsx'teki iş ekimi satırları. Her biri hata-46 kalıbıyla (kayıtlı sayfa türü, OWNER_SHEETS, geri ile dönüş) açılsın; kırmızı test önce. Kaynak: hata-46 araştırması (#906).",
+      "kaynak": "hata-46 bulgusu (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-48",
+      "baslik": "[Hata, düşük öncelik] (1) demo-load'a basıp beklemeden alt çubuğa dokunan diğer testler (demo-practice.spec.ts:17,65; demo-season-walk.spec.ts:28 ve benzerleri) loadDemoAndSettle'a geçsin; (2) Demo yüklenirken alt çubuk yeniden mi kuruluyor, bu gerekli mi (gerçek kullanıcıda dokunuş kaçabilir) incelensin. Kaynak: bekçi #907.",
+      "kaynak": "bekçi bulgusu #907 (sağ kol)",
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
