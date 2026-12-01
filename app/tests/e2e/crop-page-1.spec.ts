@@ -4,7 +4,6 @@ import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { setup, spray } from './helpers/farm';
 
-// dv-18 (crop page, part 1): small header, ONE status line, ONE «Φυτεύσεις» list whose row opens the planting sheet, the last spraying right under the list. Every moved item is opened from its new place.
 async function seasonCropPage(page: Page): Promise<void> {
   await page.setViewportSize({ width: 375, height: 812 });
   await fixClock(page);
