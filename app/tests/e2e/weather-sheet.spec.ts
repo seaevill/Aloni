@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { closeSheetAndSettle } from './helpers/sheet';
 import { setup } from './helpers/farm';
 
 // The weather tiles open a sheet: the five days in one table, wind / gusts / rain, WHERE the numbers come from and WHEN they were issued, and a reason for everything missing (hourly values, no stored weather).
@@ -44,7 +45,7 @@ test('stored weather: the table, the wind / gust / rain numbers, the source with
   await expect(sheet.locator('.ds-bignum')).toHaveCount(4);
   await expect(sheet).toContainText('MET Norway (CC BY 4.0)');
   await expect(sheet.locator('.ds-chip')).toHaveCount(0);                                            // fresh: no «old data» chip
-  await page.getByTestId('sheet-close').click();
+  await closeSheetAndSettle(page);
   await seed(page, 20);
   await page.reload();
   await page.locator('nav.tabs [data-tab="today"]').click();
