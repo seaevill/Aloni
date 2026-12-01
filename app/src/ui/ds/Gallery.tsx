@@ -31,8 +31,8 @@ const MOTION_BTN = 'Έγινε';
 const MOTION_NUM = '13';
 const SHEET_BTN = 'Άνοιγμα σελίδας';
 const SHEET_HEAD = 'Σπανάκι';
-const SHEET_NAME = 'Κλούβες σήμερα';
-const SHEET_WHY = 'άγνωστο: δεν έχει καταγραφεί συγκομιδή';
+const SHEET_NAME = 'Σήμερα κόπηκαν';
+const SHEET_WHY = 'άγνωστο: σήμερα δεν έχει γραφτεί κοπή';
 const FILL = Array.from({ length: 30 }, (_, i) => `γραμμή ${i + 1}`);
 
 export function Gallery() {

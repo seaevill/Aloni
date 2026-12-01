@@ -199,7 +199,7 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cut-count strong { font-size:var(--fs-hero); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
 .cut-count span:not(.chev) { font-size:var(--fs-14); font-weight:700; }
 details.cut-held > summary { justify-content:space-between; }
-details.cut-held > summary .badge { margin:0; }   /* dl-1: the held sentence is longer and wraps to two lines; without the pill's own margin the row stays one tap high (56 px) */
+details.cut-held > summary .badge { margin:0; padding-block:var(--sp-4); }   /* dl-1: the held sentence wraps to two lines; no outer margin and a thinner pill keep the row one tap high (56 px) and leave 5 px above and below the pill instead of touching the card edge */
 details.cut-held[open] > summary .chev { transform:rotate(135deg); }
 .cutline .field-head .badge, .cutline .field-head .ds-chip { margin-inline-start:auto; }
 .cut-empty { margin:var(--sp-8) 0 0; font-size:var(--fs-14); }

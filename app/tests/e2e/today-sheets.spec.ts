@@ -62,7 +62,7 @@ test('real farm with nothing logged: the sheet says WHY the total is unknown (no
   await page.getByTestId('today-cut7-big').click();
   const sheet = page.getByTestId('sheet-crates');
   await expect(sheet.locator('.ds-bignum-value')).toHaveText('άγνωστο');
-  await expect(sheet.getByTestId('sheet-why')).toContainText('Το σύνολο δεν είναι μηδέν');
+  await expect(sheet.getByTestId('sheet-why')).toContainText('Δεν είναι μηδέν');
   await page.getByTestId('sheet-close').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await page.getByTestId('cut').first().click();

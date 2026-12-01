@@ -73,6 +73,8 @@ Greek is checked against `glossary-el.md` and its banned list (no «ασφαλ»
 
 Applied 2026-12-01 (dl-1, PR 1 of §6): rows 1–6 on Σήμερα and Παραγγελίες, el + tr + en. English follows the Greek meaning: `ui.today.forCut.note` «No waiting period. We don’t know if they are ripe.», `ui.today.cut7` «Crates cut, 7 days», `ui.today.loggedOnly` «We count only what you wrote down», loads line «{n} crates are missing for today’s orders» / «All of today’s orders are covered». Singular forms (principle 8): `ui.today.holdUnknown.one/.other`, `loads.line.missing.one/.other` («Για σήμερα λείπει 1 κλούβα από τις παραγγελίες»).
 
+Applied 2026-12-01 (dl-1, PR 2 of §6): rows 7–12 (the empty «who» line and the Σήμερα sheets), el + tr + en, hi untouched. English: «Neither a cut nor a spraying has been written today.», «Crates cut today», «unknown: nothing cut has been written today», «No cut was written on these days, so we don’t know how many crates were cut. This is not zero.», «According to the signed label, the waiting period is over. We don’t know if they are ripe.», «We don’t know how long the wait is: a signed label is missing. That is why we don’t count it among those with no waiting period.» Row 8: only the fact name changed; the value stays the bare number. The held-count pill got a 4 px vertical padding instead of the 8 px, so it no longer touches the card edge and the row stays 56 px.
+
 Notes. Row 1: Greek heading stays («Για κοπή σήμερα» is the glossary's own safe wording); the confusion was the Turkish «kesime hazır». Rows 5–6 need the day word as a key (`loads.day.today/tomorrow`). Rows 2, 13, 21, 22, 36 need `one/other` forms for n = 1.
 
 ## 3. «Τι έγινε σήμερα» / «Bugün ne oldu»
