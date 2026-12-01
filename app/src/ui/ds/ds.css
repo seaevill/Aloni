@@ -134,7 +134,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-appbar::after { content:""; position:absolute; inset-inline:0; bottom:0; border-bottom:var(--bw-1) solid transparent; }
 @supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { .ds-appbar { background:var(--bar); -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 .ds-appbar[data-line="yes"]::after { border-bottom-color:var(--line); }
-main > section:first-child > .ds-appbar:first-child { margin-top:calc(-1 * var(--s-4)); }
+main:has(> section > .ds-appbar:first-child) { padding-top:0; }   /* the bar touches the top edge; :has, not :first-child, so a note or banner appearing above the screen moves nothing */
 .ds-appbar-back { display:inline-flex; align-items:center; gap:var(--s-1); min-height:var(--tap); margin-block:calc((var(--appbar-h) - var(--tap)) / 2); padding:0 var(--s-2) 0 0; border:0; background:none; color:var(--c-brand); font:inherit; font-size:var(--t-row); }
 .ds-appbar-small { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--t-row); font-weight:700; opacity:0; visibility:hidden; transition:opacity var(--dur-2) var(--ease); }
 .ds-appbar-small[data-shown="yes"] { opacity:1; visibility:visible; }
