@@ -9,7 +9,7 @@
   /* design sprint 2026-11-21 (D1): type scale, status tones, motion. The 14 px floor holds everywhere (docs/design/design-sprint-2026-11-21.md §1). */
   --fs-hero:2.125rem; --fs-title:1.75rem; --fs-h2:1.25rem; --fs-row:1.0625rem; --fs-body:1rem; --fs-meta:.875rem;
   --hold-bg:var(--c-hold-bg); --hold-fg:var(--c-hold-fg); --blocked-bg:var(--c-blocked-bg); --blocked-fg:var(--c-blocked-fg); --frost-bg:var(--c-frost-bg); --frost-fg:var(--c-frost-fg);
-  --lime-soft:#eaf8c4; --lime-soft-fg:#134a2b; --unknown-border:var(--c-line); --unknown-fg:var(--c-unknown-fg);
+  --lime-soft:#eaf8c4; --lime-soft-fg:#134a2b; --unknown-border:var(--c-unknown-border); --unknown-fg:var(--c-unknown-fg);
   --chip-h:32px; --tag-h:28px; --icon-sm:16px; --badge-icon:none; --icon-md:24px; --tile:56px; --invite-qr:280px; --qr-ink:#000000; --r-sheet:var(--r-4); --sheet-max:85vh; --handle-w:40px; --handle-h:4px; --empty-art:160px; --bar-h:56px;
   --tile-row:72px; --tile-sm:32px; --lh-tight:1.15; --lh-compact:1.25; --appbar-h:52px; --strip-h:36px;
   --dur-1:var(--d-1); --dur-2:var(--d-2); --dur-3:var(--d-3); --ease:var(--d-ease);
@@ -26,16 +26,16 @@
   /* design system v2 (dv-3, docs/design/v2/PLAN.md §3): the new names, light values. The old names above read these when the role is the same; the screens move to the new names slice by slice. */
   --c-bg:#f4f3ee; --c-surface:var(--white); --c-surface-2:#ecebe4; --c-ink:#14201a; --c-ink-2:#3a463f; --c-line:#dedcd2; --c-line-strong:#7d8379; --c-brand:#1e5236; --c-brand-tint:#e3efde; --c-accent:#d5f36b;
   --c-free-bg:#e4f2cc; --c-free-fg:#173f22; --c-hold-bg:#fbe4dc; --c-hold-fg:#6e1708; --c-blocked-bg:#7a1a0c; --c-blocked-fg:var(--white); --c-warn-bg:#ffedc2; --c-warn-fg:#432c00;
-  --c-frost-bg:#e1ecfa; --c-frost-fg:#0a2c52; --c-unknown-bg:var(--white); --c-unknown-fg:#2d3a32; --c-neutral-bg:#eeede6; --c-neutral-fg:var(--c-unknown-fg);
+  --c-frost-bg:#e1ecfa; --c-frost-fg:#0a2c52; --c-unknown-bg:var(--white); --c-unknown-fg:#2d3a32; --c-unknown-border:#7a4f00; --c-neutral-bg:#eeede6; --c-neutral-fg:var(--c-unknown-fg);
   --t-display:2.125rem; --t-display-lh:2.5rem; --t-title:1.75rem; --t-title-lh:2.125rem; --t-h2:1.25rem; --t-h2-lh:1.625rem; --t-row:1.0625rem; --t-row-lh:1.375rem; --t-body:1rem; --t-body-lh:1.375rem; --t-meta:.875rem; --t-meta-lh:1.25rem;
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px;
-  --b-unknown-border:#7a4f00; --b-icon-bar:20px; --b-cap-lh:1.125rem;   /* Σήμερα preview B (council 2 Dec): the amber unknown row's dark dashed border (7.1:1), the safety-bar icon, a caption line */
+  --b-icon-bar:20px; --b-cap-lh:1.125rem;   /* Σήμερα preview B (council 2 Dec): the safety-bar icon, a caption line */
   --r-1:8px; --r-2:12px; --r-3:16px; --r-4:24px; --d-1:120ms; --d-2:200ms; --d-3:280ms; --d-ease:cubic-bezier(.2,.8,.2,1);
 }
 
 /* dark values of the v2 palette: written down, switched OFF. Nothing sets data-theme and no prefers-color-scheme rule exists until Bora answers dt-11 (tests/unit/tokens-v2.test.ts keeps it that way). */
 html[data-theme="dark"] {
-  --c-bg:#0f1612; --c-surface:#18211b; --c-ink:#eef1ea; --c-ink-2:#bfc8be; --c-line:#2c362f; --c-accent:#cdeb6a; --c-hold-bg:#3a140c; --c-hold-fg:#ffd9cc; --c-warn-bg:#33260a; --c-warn-fg:#ffe7a8; --c-free-bg:#17301c; --c-free-fg:#d4f0b0;
+  --c-bg:#0f1612; --c-surface:#18211b; --c-ink:#eef1ea; --c-ink-2:#bfc8be; --c-line:#2c362f; --c-accent:#cdeb6a; --c-hold-bg:#3a140c; --c-hold-fg:#ffd9cc; --c-warn-bg:#33260a; --c-warn-fg:#ffe7a8; --c-unknown-border:var(--c-warn-fg); --c-free-bg:#17301c; --c-free-fg:#d4f0b0;
 }
 
 /* very narrow phones (≤300 px): buttons stack in one column. Lives here because tokens.css is the only file allowed to hold px values. */

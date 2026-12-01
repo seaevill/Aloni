@@ -52,9 +52,8 @@ test('one «Τι έγινε σήμερα» heading: the jobs done and the record
   const list = page.getByTestId('today-who');
   await expect(list.getByRole('heading', { name: 'Τι έγινε σήμερα' })).toHaveCount(1);
   await openWho(page);   // dl-1: the rows sit behind «Αναλυτικά»
-  expect(await list.getByTestId('job-done-today').count(), 'the done job is inside the one list').toBeGreaterThan(0);
   expect(await list.getByTestId('today-done-row').count(), 'the record made today is inside the one list').toBeGreaterThan(0);
-  expect(await list.getByTestId('jobs-done').count(), 'the done jobs are one part of the same list, not a second list').toBe(1);
+  expect(await list.getByTestId('job-done-today').count(), 'hata-56: the closed job and its record are one event: the job has no second row').toBe(0);   // a done job WITHOUT a record still gets its row (unit test)
 });
 
 test('«Όλο το ιστορικό ›» is the last row of the screen, below the jobs block', async ({ page }) => {

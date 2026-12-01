@@ -15,7 +15,7 @@ async function seasonDemoB(page: Page, width: number): Promise<void> {
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('b-ledger')).toBeVisible();
-  await expect(page.getByTestId('b-orders')).toContainText('κλούβες για αύριο');   // the loads have been read
+  await expect(page.getByTestId('b-orders')).toContainText('Δεν κόβονται:');   // the loads have been read
   await expect(page.getByTestId('cut-today')).toBeVisible();
 }
 type Box = { x: number; y: number; width: number; height: number };
@@ -49,7 +49,11 @@ test('B: a planting on Πευκάκια (re-entry line) is never «ελεύθε�
   const rows = page.getByTestId('cut').filter({ hasText: 'Πευκάκια' });
   expect(await rows.count()).toBeGreaterThan(0);
   expect(await rows.allInnerTexts()).not.toEqual(expect.arrayContaining([expect.stringMatching(/ελεύθερ/i)]));
-  expect(await page.getByTestId('b-orders').innerText()).toMatch(/^\d+\s+κλούβες για αύριο\s*στην αποθήκη \S+ · κόπηκαν \d+/);
+  // hata-67 / council Q2: per-crop facts, no crate sum across crops (no store total, no cut total, no shortfall)
+  const orders = await page.getByTestId('b-orders').innerText();
+  expect(orders).toMatch(/^\d+\s*Δεν κόβονται: .+\s*\S+ \d+.* · .+/s);
+  expect(orders).not.toMatch(/στην αποθήκη|κόπηκαν|λείπ/);
+  expect(orders).toContain('Ρόκα');   // a crop that cannot be cut is named, not netted away
 });
 
 test('B: «Φόρτωση σήμερα» opens the loads sheet, «Καταγραφή» the quick-add list, an unknown row the wait sheet', async ({ page }) => {

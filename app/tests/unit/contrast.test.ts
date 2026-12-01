@@ -48,12 +48,11 @@ describe('colour contrast', () => {
     expect(ratio(FIELD, CARD)).toBeGreaterThanOrEqual(3);
     expect(ratio(FIELD, BG)).toBeGreaterThanOrEqual(3);
     expect(ratio(GREEN, CARD)).toBeGreaterThanOrEqual(3);
-    expect(ratio(token('b-unknown-border'), AMBER_BG)).toBeGreaterThanOrEqual(3);   // Σήμερα preview B: the dashed border of an unknown row on its amber fill
     expect(ratio(token('leaf'), CARD)).toBeGreaterThanOrEqual(3);          // the leaf marker above the current tab (Field Atelier P0)
   });
-  it('the dashed border of an «unknown» chip is a hairline like the card line (decorative; the word and the icon carry the meaning)', () => expect(token('unknown-border')).toBe(LINE));
+  it('hata-70: the dashed border of an «unknown» chip is a real signal, not a hairline (the old #dedcd2 was 1.37:1 on white)', () => expect(token('unknown-border')).not.toBe(LINE));
   it('every colour in styles.css is covered by a pair above', () => {
-    const listed = new Set([...TEXT.flat(), LINE, FIELD, token('leaf'), token('b-unknown-border')].map((c) => c.toLowerCase().replace(/^#(\w)(\w)(\w)$/, '#$1$1$2$2$3$3')));
+    const listed = new Set([...TEXT.flat(), LINE, FIELD, token('leaf'), token('unknown-border')].map((c) => c.toLowerCase().replace(/^#(\w)(\w)(\w)$/, '#$1$1$2$2$3$3')));
     const used = [...css.matchAll(/#[0-9a-fA-F]{3,6}\b/g)].map((m) => m[0].toLowerCase().replace(/^#(\w)(\w)(\w)$/, '#$1$1$2$2$3$3'));
     expect(used.filter((c) => !listed.has(c))).toEqual([]);
   });
@@ -70,4 +69,29 @@ describe('translucent tab bar', () => {
     const hex = `#${mix.map((c) => c.toString(16).padStart(2, '0')).join('')}`;
     expect(ratio(TAB, hex), `tab text ${TAB} on the bar over the dark band = ${hex}`).toBeGreaterThanOrEqual(7);
   });
+});
+
+// hata-70 (graphic designer review F2/F4): status borders and icons are non-text signals, WCAG 1.4.11 asks >= 3:1 against what they sit on.
+// The same pairs are evaluated with the «Φως ημέρας» (Sun mode) tokens: html[data-sun] overrides some names and the rest fall through to :root.
+const sunBlock = /html\[data-sun\]\s*\{([^{}]*)\}/.exec(css)?.[1] ?? '';
+const sunToken = (name: string): string => {
+  const raw = new RegExp(`--${name}:\\s*([^;}]+)`).exec(sunBlock)?.[1]?.trim() ?? '';
+  return /^#[0-9a-fA-F]{3,6}$/.test(raw) ? raw : token(name);
+};
+describe('non-text status signals >= 3:1 (normal and Sun mode)', () => {
+  const sets: Array<[string, (n: string) => string]> = [['normal', token], ['Sun mode', sunToken]];
+  for (const [mode, t] of sets) {
+    const PAIRS: Array<[string, string, string]> = [
+      ['unknown border on a card (white)', t('unknown-border'), t('card')],
+      ['unknown border on the page', t('unknown-border'), t('bg')],
+      ['unknown border on the amber fill', t('unknown-border'), t('amber-bg')],
+      ['held (red) border on a card', t('danger'), t('card')],
+      ['held icon on its pale fill', t('hold-fg'), t('hold-bg')],
+      ['REI / blocked fill on a card', t('blocked-bg'), t('card')],
+      ['free icon on its pale fill', t('c-free-fg'), t('c-free-bg')],
+      ['free leaf marker on a card', t('leaf'), t('card')],
+    ];
+    for (const [name, fg, bg] of PAIRS) it(`${mode}: ${name} >= 3:1`, () => expect(ratio(fg, bg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(3));
+  }
+  it('Sun mode does not paint the unknown border lighter than normal mode', () => expect(ratio(sunToken('unknown-border'), sunToken('card'))).toBeGreaterThanOrEqual(ratio(token('unknown-border'), token('card'))));
 });

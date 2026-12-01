@@ -43,16 +43,13 @@ test('63: loading the Demo season: the answer sits right under the buttons (it u
   await expect(season).toBeEnabled();
 });
 
-test('64: offline: the chip floats over the page with an icon and does not push anything down', async ({ page, context }) => {
+test('64: offline: the chip has its own line in the flow with an icon (hata-57: it never floats over the title)', async ({ page, context }) => {
   await demo(page);
-  const head = page.locator('main .ds-appbar-sub').first();
-  const top = await head.evaluate((e) => Math.round(e.getBoundingClientRect().top));
   await context.setOffline(true);
   const chip = page.getByTestId('sync-chip');
   await expect(chip).toBeVisible();
-  expect(await chip.evaluate((e) => getComputedStyle(e).position)).toBe('fixed');
+  expect(await chip.evaluate((e) => getComputedStyle(e).position)).toBe('static');
   await expect(chip.locator('svg')).toBeVisible();
-  expect(await head.evaluate((e) => Math.round(e.getBoundingClientRect().top))).toBe(top);
   await context.setOffline(false);
 });
 

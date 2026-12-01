@@ -7,8 +7,7 @@ import { farmDay, provenance, type Day } from '../weather/strip';
 import type { CutToday } from '../summary/cutlist';
 import type { ReiLine } from '../summary/rei';
 import { reiText } from './ReiLines';
-import { useLoads, type LoadRows } from './LoadsBoard';
-import { useHarvestData } from './StoreStock';
+import { namesOf, orderedList, useLoads, type LoadRows } from './LoadsBoard';
 import { openSheet } from './nav';
 import { Icon } from './icons/Icon';
 import './today-b.css';
@@ -33,7 +32,6 @@ function LedgerRow({ num, heading, facts, testid, onClick }: { num: string; head
 
 export function TodayB({ rei, ct, loadRows, late, lateLine, perParcel, onAdd, children }: Props) {
   const loads = useLoads(loadRows);
-  const { lines: storeLines } = useHarvestData();
   const unknown = ct.lines.filter((l) => l.state === 'unknown');
   const shown = unknown.slice(0, MAX_UNKNOWN);
   const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
@@ -41,14 +39,15 @@ export function TodayB({ rei, ct, loadRows, late, lateLine, perParcel, onAdd, ch
   const ends = [...held.flatMap((l) => (l.state === 'from' ? [l.at] : l.rei?.state === 'running' ? [l.rei.until] : []))].sort();
   const heldText = held.length === 0 ? '' : ends[0] === undefined ? t('ui.todb.held', { n: held.length }) : t('ui.todb.held.first', { n: held.length, d: formatDateTime(ends[0]) });
   const day = loads?.kind === 'board' && !loads.isToday ? 'tomorrow' : 'today';
-  const storeSum = storeLines?.filter((l) => l.store > 0).reduce((a, l) => a + l.left, Number('0'));
-  const orders = ((): { num: string; label: string; facts?: string } => {
-    if (!loads) return { num: DASH, label: '' };
-    if (loads.kind === 'noimport') return { num: DASH, label: t('ui.todb.orders.noimport') };
+  const orders = ((): { num: string; heading: string; facts?: string } => {
+    if (!loads) return { num: DASH, heading: '' };
+    if (loads.kind === 'noimport') return { num: DASH, heading: t('ui.todb.orders.noimport') };
     const w = day === 'tomorrow' ? t('ui.todb.day.tomorrow') : t('ui.todb.day.today');
-    if (loads.board.rows.length === 0) return { num: '0', label: t('ui.todb.orders', { day: w }) };
-    const sum = (f: (r: { ordered: number; cut: number }) => number): number => loads.board.rows.reduce((a, r) => a + f(r), Number('0'));
-    return { num: formatCrates(sum((r) => r.ordered)), label: t('ui.todb.orders', { day: w }), facts: t('ui.todb.orders.facts', { s: storeSum === undefined || storeSum === 0 ? DASH : formatQty(storeSum), c: formatCrates(sum((r) => r.cut)) }) };
+    const ordered = loads.rows.filter((r) => r.ordered > Number('0'));
+    if (ordered.length === 0) return { num: '0', heading: t('ui.todb.orders', { day: w }) };
+    // hata-67 (council Q2): per-crop facts only, never a crate sum across crops. Crops that cannot be cut come first, by name.
+    const facts = [orderedList(loads.rows), loads.unmarked > 0 ? t('loads.unmarked', { n: loads.unmarked }) : ''].filter((x) => x !== '').join(' · ');
+    return loads.noCut.length > 0 ? { num: String(loads.noCut.length), heading: t('loads.nocut', { names: namesOf(loads.noCut) }), facts } : { num: String(ordered.length), heading: t('ui.todb.orders', { day: w }), facts };
   })();
   const wx = farmDay(perParcel, athensToday(new Date()) ?? '');
   const moreText = `+${unknown.length - shown.length}`;
@@ -76,7 +75,7 @@ export function TodayB({ rei, ct, loadRows, late, lateLine, perParcel, onAdd, ch
         </div>
       )}
       <div class="b-group" data-testid="b-ledger">
-        <LedgerRow testid="b-orders" num={orders.num} heading={orders.label} facts={orders.facts} onClick={() => openSheet('loads', 'all')} />
+        <LedgerRow testid="b-orders" num={orders.num} heading={orders.heading} facts={orders.facts} onClick={() => openSheet('loads', 'all')} />
         <LedgerRow testid="b-jobs" num={String(late.length)} heading={tn('ui.todb.jobs', late.length)} facts={late[0] ? lateLine(late[0]) : undefined} onClick={() => openSheet('jobs', 'all')} />
         <LedgerRow testid="b-nowait" num={formatQty(free.length)} heading={t('ui.todb.nowait')} facts={held.length === 0 ? undefined : <><Icon name="hourglass" size="var(--icon-sm)" /><span data-testid="b-held">{heldText}</span></>} onClick={() => openSheet('cut', 'today')} />
       </div>

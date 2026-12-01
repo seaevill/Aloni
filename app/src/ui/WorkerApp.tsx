@@ -169,6 +169,8 @@ export function WorkerApp() {
       </div>
       <div class="worker-head"><h1>{t('worker.title')}</h1><Bell id={`worker-${text(me.id)}`} /></div>
       {!online.value && <p class="chip offline-chip" role="status" data-testid="worker-offline"><Icon name="offline" size="var(--icon-sm)" /><span>{t('sync.offline')}</span></p>}
+      {/* hata-65: the re-entry lines sit at the top of EVERY tab, above the privacy card (a worker who is harvesting is the person exposed) */}
+      <ReiLines lines={reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [])} say={ts} id="worker-rei" lineId="worker-rei-line" />
       <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>
         <summary data-testid="worker-data-summary">{t('worker.data.title')}</summary>
         {DATA_LINES.map((k) => <p key={k}>{t(k)}</p>)}
@@ -181,7 +183,6 @@ export function WorkerApp() {
       {tabId === 'harvest' && harvestSaved && <p class="msg" role="status" data-testid="worker-status-harvest">{harvestText}</p>}
       {tabId === 'jobs' && (
         <>
-          <ReiLines lines={reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [])} say={ts} id="worker-rei" lineId="worker-rei-line" />
           <h2>{t('worker.jobs')}</h2>
           {open_.length === 0 && <p class="muted" data-testid="worker-nojobs">{t('worker.noJobs')}</p>}
           {JOB_GROUPS.map(([gk, glabel]) => groups[gk].length > 0 && (<section key={gk}><h3 class={gk === 'overdue' ? 'late' : undefined} data-testid={`worker-group-${gk}`}>{t(glabel)} <span class="count">{groups[gk].length}</span></h3>

@@ -33,7 +33,7 @@
     "stock.stock-filters": 187,
     "stock.product": 319,
     "worker.height": 3045,
-    "worker.worker-data": 186,
+    "worker.worker-data": 287,
     "worker.worker-job": 1111,
     "worker.worker-board": 1756,
     "worker.worker-exit": 2771
@@ -68,7 +68,7 @@
     "stock.stock-filters": 187,
     "stock.product": 319,
     "worker.height": 3148,
-    "worker.worker-data": 186,
+    "worker.worker-data": 287,
     "worker.worker-job": 1214,
     "worker.worker-board": 1859,
     "worker.worker-exit": 2874
@@ -105,7 +105,7 @@
     "stock.stock-filters": 165,
     "stock.product": 297,
     "worker.height": 3099,
-    "worker.worker-data": 186,
+    "worker.worker-data": 287,
     "worker.worker-job": 1141,
     "worker.worker-board": 1793,
     "worker.worker-exit": 2825
@@ -140,7 +140,7 @@
     "stock.stock-filters": 165,
     "stock.product": 297,
     "worker.height": 3202,
-    "worker.worker-data": 186,
+    "worker.worker-data": 287,
     "worker.worker-job": 1244,
     "worker.worker-board": 1896,
     "worker.worker-exit": 2928

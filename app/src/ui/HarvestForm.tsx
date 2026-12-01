@@ -18,7 +18,7 @@ import { Icon } from './icons/Icon';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
-import { useFormMode } from './useFormMode';
+import { useFormMode, leaveAtTop } from './useFormMode';
 import { BackBar } from './BackBar';
 
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
@@ -46,6 +46,8 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const [recvName, setRecvName] = useState(''); const [recvPhone, setRecvPhone] = useState('');
   const [failed, setFailed] = useState(0);        // how many times a save was refused: the first error is focused each time
   const [savedLine, setSavedLine] = useState('');
+  const [savedN, setSavedN] = useState(0);      // counts the saves: a second identical line must scroll into view again
+  useEffect(() => { if (savedN > 0) document.querySelector<HTMLElement>('[data-testid="harvest-saved-line"]')?.scrollIntoView({ block: 'start' }); }, [savedN]);   // the worker's form stays open and long: bring the line into view (hata-51)
   const at = athensInstant(when) ?? '';
   const gate = planting ? harvestGate(planting, instantOf(new Date()) ?? '', links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []) : undefined;
   const blocked = gate && !gate.ok ? gate : undefined;
@@ -91,9 +93,10 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     if (!r.ok || (big && dest === undefined)) { setFailed((n) => n + 1); return; }
     const where = dest !== undefined && await serverRecordsOn(db) ? { destination: serverDestination(dest) } : {};   // the server column exists (0036) once the owner confirmed it; before that the answer stays on this phone
     await put(db, 'job_harvest', { ...r.row, ...(actorId ? { actor_id: actorId } : {}), ...where }, 'insert');
-    if (dest !== undefined) await saveDestination(db, farmId, String(r.row.id), { d: dest, name: recvName, phone: recvPhone });
+    if (dest !== undefined) await saveDestination(db, farmId, String(r.row.id), { d: dest, name: recvName, phone: recvPhone }, big);   // big = the worker's screen: no receiver details are kept (hata-68)
     dataVersion.value++;
-    if (big) { setSavedLine(cratesN.known ? tn('harvest.saved.line', cratesN.value, { crop: chosen ? cropOf(chosen) : '' }) : ''); setPlanting(''); setCrates(''); setNote(''); setDest(undefined); setRecvName(''); setRecvPhone(''); setWhen(athensLocalNow(new Date()) ?? ''); setFailed(0); }
+    if (big) { setSavedN((n) => n + 1); setSavedLine(cratesN.known ? tn('harvest.saved.line', cratesN.value, { crop: chosen ? cropOf(chosen) : '' }) : ''); setPlanting(''); setCrates(''); setNote(''); setDest(undefined); setRecvName(''); setRecvPhone(''); setWhen(athensLocalNow(new Date()) ?? ''); setFailed(0); }
+    if (!big) leaveAtTop();      // Σήμερα shows «saved» at its top: open it there (hata-51)
     onDone(true);
   };
   const shown = parseWhole<'Crates'>(crates).known ? crates.trim() : '0'; // the counter shows 0 until a number is chosen
@@ -153,7 +156,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
         <button aria-pressed={dest === 'dispatch'} data-testid="harvest-dest-dispatch" onClick={() => setDest('dispatch')}>{t('ui.dest.dispatch')}</button>
       </div>
       {big && failed > 0 && dest === undefined && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="harvest-dest-error">{t('ui.dest.error')}</p>}
-      {dest === 'dispatch' && (
+      {dest === 'dispatch' && !big && (   // the receiver is the owner's: never asked, never kept on a worker screen (hata-68)
         <>
           <label class="field">{t('ui.dest.recv.name')}<input class="input" value={recvName} autoComplete="off" data-testid="harvest-recv-name" onInput={(e) => setRecvName((e.target as HTMLInputElement).value)} /></label>
           <label class="field">{t('ui.dest.recv.phone')}<input class="input" type="tel" value={recvPhone} autoComplete="off" data-testid="harvest-recv-phone" onInput={(e) => setRecvPhone((e.target as HTMLInputElement).value)} /></label>

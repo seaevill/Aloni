@@ -20,6 +20,7 @@ test('a worker writes a note for tomorrow; the owner sees it in Εργασίες
   const sheet = page.getByTestId('sheet-jobs');
   await expect(sheet.getByTestId('note')).toContainText('Να φέρουμε κλούβες');
   await expect(sheet.getByTestId('note-by-worker')).toBeVisible();
+  await expect(sheet.getByTestId('note-visibility')).toHaveCount(0);   // hata-69: without a server the notes stay on this phone, so «all workers see this» would be untrue and is not said
   await sheet.getByTestId('note-text').fill('Ποτίστε το σπανάκι');
   await sheet.getByTestId('note-add').click();
   await expect(sheet.getByTestId('note')).toHaveCount(2);

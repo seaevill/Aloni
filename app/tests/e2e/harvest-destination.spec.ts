@@ -3,7 +3,7 @@ import { iphone } from './helpers/iphone';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
-test('the worker says where the crates went: two big tiles, a direct dispatch may name the receiver; the answer stays on the phone and never on the synced row', async ({ page }) => {
+test('the worker says where the crates went: two big tiles, a direct dispatch asks for NO receiver name or phone (hata-68: owner only); the choice stays on the phone and never on the synced row', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await page.locator('nav.tabs [data-tab="more"]').click();
@@ -16,8 +16,10 @@ test('the worker says where the crates went: two big tiles, a direct dispatch ma
   }
   await expect(page.getByTestId('harvest-recv-name')).toHaveCount(0);
   await page.getByTestId('harvest-dest-dispatch').click();
-  await page.getByTestId('harvest-recv-name').fill('Δημήτρης');
-  await page.getByTestId('harvest-recv-phone').fill('6922222222');
+  await expect(page.getByTestId('harvest-dest-dispatch')).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByTestId('harvest-recv-name')).toHaveCount(0);   // hata-68: the receiver is the owner's, never asked on a worker screen
+  await expect(page.getByTestId('harvest-recv-phone')).toHaveCount(0);
+  await expect(page.getByTestId('worker-app').locator('input[type="tel"]')).toHaveCount(0);
   const read = () => page.evaluate(() => new Promise<{ settings: unknown; rowsWithField: number }>((res) => {
     const r = indexedDB.open('aloni');
     r.onsuccess = () => {
@@ -33,7 +35,7 @@ test('the worker says where the crates went: two big tiles, a direct dispatch ma
   await page.getByTestId('harvest-save').click();
   await expect(page.getByTestId('harvest-saved-line')).toBeVisible();
   const saved = await read();
-  expect(JSON.stringify(saved.settings)).toContain('6922222222');
-  expect(JSON.stringify(saved.settings)).toContain('dispatch');
+  expect(JSON.stringify(saved.settings)).toContain('dispatch');       // the choice itself is kept
+  expect(JSON.stringify(saved.settings)).not.toMatch(/"(name|phone)"/);  // no receiver name or phone on the worker's phone
   expect(saved.rowsWithField).toBe(before);           // the new row carries no destination column
 });

@@ -25,7 +25,7 @@ import { nameOf, retry } from './screens';
 import { useRows, type Rows } from './useRows';
 import { dayOf, parseDays, type Day } from '../weather/strip';
 import { WeatherStrip } from './WeatherCard';
-import { doneRecords, lastHarvestOf } from '../summary/today';
+import { doneRecords, jobsWithoutRecord, lastHarvestOf } from '../summary/today';
 import { lastCutDay, skippedToday, whatHappened } from '../summary/what-happened';
 import { TodayDone, usePhoneDestinationState } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
@@ -179,6 +179,7 @@ export function Today() {
   const lateDays = jobGroups.overdue.map((j) => daysLate(text(j.planned_for), athensToday(new Date()) ?? '')).filter((n): n is number => n !== undefined);
   const ready = phone.loaded && [harvestRows, sprays, jobs, links, workers].every((q) => q.rows !== null);   // dl-1: every table the sentences read has loaded (they load one by one: a half-loaded day would say «no cut» or leave the last-cut line out)
   const happened = whatHappened({ records: doneToday, name: named, skipped: skippedToday(hub.skippedToday, links.rows ?? [], plantings.rows ?? []), lateDays, lastCutDay: lastCutDay(harvestRows.rows ?? [], athensToday(new Date()) ?? '') });
+  const doneJobs = jobsWithoutRecord(hub.doneToday, sprays.rows ?? [], harvestRows.rows ?? [], athensToday(new Date()) ?? '');   // hata-56: a closed job and its record are one row
   const openJobs = [...jobGroups.overdue, ...jobGroups.today, ...jobGroups.tomorrow, ...jobGroups.later];
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const demo = activeFarm.value !== realFarmId.value;
@@ -278,14 +279,14 @@ export function Today() {
         <section data-testid="today-who">
           <h3>{t('ui.wh.title')}</h3>
           {happened.recorded && ready && <div class="what-happened" data-testid="what-happened">{happened.sentences.map((s) => <p key={s.id} data-sentence={s.id}>{s.text}</p>)}</div>}
-          {ready && hub.doneToday.length + doneToday.length > 0 && (
+          {ready && doneJobs.length + doneToday.length > 0 && (
             <details class="fold who-more" data-testid="today-who-more">
-              <summary><span>{t('ui.wh.more', { n: hub.doneToday.length + doneToday.length })}</span><span aria-hidden="true" class="chev" /></summary>
-              {hub.doneToday.length > 0 && <div data-testid="jobs-done">{hub.doneToday.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
+              <summary><span>{t('ui.wh.more', { n: doneJobs.length + doneToday.length })}</span><span aria-hidden="true" class="chev" /></summary>
+              {doneJobs.length > 0 && <div data-testid="jobs-done">{doneJobs.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
               {doneToday.length > 0 && <div class="card"><TodayDone records={doneToday} /></div>}
             </details>
           )}
-          {ready && hub.doneToday.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
+          {ready && doneJobs.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
         </section>
       )}
       {loaded && has && <QuickAdd sheet={B ? { open: quickOpen, set: setQuickOpen } : undefined} onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}

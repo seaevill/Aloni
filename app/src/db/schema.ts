@@ -10,6 +10,7 @@ export interface OutboxRow {
   /** The send order: a counter kept on the phone (settings.op_seq), one value per phone transaction. The phone's clock never decides the order; `at` is only the time written. Entries from before the counter have none. */
   seq?: number;
   status: 'pending' | 'acked' | 'rejected' | 'dismissed';
+  /** `row` is null once the server has accepted the op (ev-51: the stub keeps the identity, order and status the marks need, never the payload). */
   /** Ops written in ONE phone transaction share a group_id (and say how many they are): the server applies them all or none. */
   group_id?: string; group_size?: number;
   /** Why the server refused the op (its own words) and the error code; only on a rejected op (kept when the owner pressed «Το είδα»: then the status is 'dismissed' and the record stays marked «phone only»). */

@@ -4,7 +4,7 @@ import { activeFarm, dataVersion, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { formatCrates } from '../i18n/format';
 import { loadOrders, saveOrders } from '../orders/store';
-import { addCustomerOrder, clientIdOf, customerWeek, weekCratesByClient } from '../orders/customers';
+import { addCustomerOrder, customerWeek, ordersOfCustomer, weekCratesByClient } from '../orders/customers';
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { CATALOG } from '../crops/catalog';
@@ -85,9 +85,8 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
   const today = athensToday(new Date()) ?? '';
   const [slug, setSlug] = useState(''); const [crates, setCrates] = useState(''); const [day, setDay] = useState(nextDay(today));
   const [err, setErr] = useState<'crates' | 'day' | 'crop' | undefined>(undefined); const [saved, setSaved] = useState(false);
-  const cid = clientIdOf(customer.id);
   const cropName = (s: string): string => CATALOG.find((c) => c.slug === s)?.el ?? s;
-  const mine = Object.entries(orders.days ?? {}).flatMap(([d, byClient]) => Object.entries(byClient[cid] ?? {}).map(([product, n]) => ({ d, slug: map[product] ?? '', n }))).filter((x) => x.slug !== '').sort((a, b) => b.d.localeCompare(a.d));
+  const mine = ordersOfCustomer(orders, map, customer.id);
   const { busy, submit: guard } = useSubmit();
   const submit = async () => {
     setSaved(false);
@@ -113,7 +112,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       </Card>
       <h2>{t('ui.cust.orders')}</h2>
       {mine.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
-      {mine.map((o) => <div class="card" key={`${o.d}-${o.slug}`} data-testid="customer-order">{t('ui.cust.line', { day: formatDate(o.d), crop: cropName(o.slug), n: o.n })}</div>)}
+      {mine.map((o, i) => <div class="card" key={`${o.d}-${o.slug}-${i}`} data-testid="customer-order">{t('ui.cust.line', { day: formatDate(o.d), crop: cropName(o.slug), n: o.n })}</div>)}
       <h2>{t('ui.cust.neworder')}</h2>
       <div class="seg two" role="group" aria-label={t('ui.cust.crop')}>
         {CATALOG.filter((c) => !server || cropRows.some((r) => r.slug === c.slug && !r.deleted_at)).map((c) => <button key={c.slug} aria-pressed={slug === c.slug} data-testid={`order-crop-${c.slug}`} onClick={() => setSlug(c.slug)}>{c.el}</button>)}
