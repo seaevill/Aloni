@@ -976,7 +976,8 @@
       "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "gorsel_onay": "Bora 1 Aralık 2026 (sohbet, önce/sonra resimlerini gördükten sonra): «birleşsin kanka»"
     },
     {
       "id": "dt-1",
@@ -2330,22 +2331,100 @@
       "baslik": "[Hata] Tekrarlayan düşen test: app/tests/e2e/labeluse.spec.ts:119 (onay sayacı «3» beklenirken boş geliyor). Gece ve sabah birkaç PR'da CI shard 2'de düştü, yeniden koşunca geçti. Kök nedeni bulunacak (test beklemesi mi, sayaç geç mi doluyor); assertion gevşetilmeden düzeltilecek.",
       "kaynak": "sabah 2026-12-01 bulguları (sağ kol)",
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #889, squash b635c8f), sabah devamı: önce kırmızı test, bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil. Kök neden: BackBar kapanışındaki gecikmeli odak geri verme (requestAnimationFrame) yeni formda yazılan rakamı «Αποθήκευση» düğmesine kaydırıyordu (yavaş cihazda etiket değeri kaybı: Μέγιστες εφαρμογές boş, PHI eski değer). Düzeltme: odak yalnız kimse bir kutuda değilken geri verilir; labeluse testi değişmedi.",
+        "pr": 889
+      }
     },
     {
       "id": "hata-37",
       "baslik": "[Hata] Geri tuşu: Tarla sayfasında bir ekim satırından ürün sayfasına geçip «Πίσω» denince Φυτά listesine dönüyor; açıldığı tarla sayfasına dönmeli (sabah ekran turunda görüldü, dv-19/dv-20 sonrası). Önce kırmızı e2e testi (tarla → ekim satırı → ürün → geri = aynı tarla sayfası).",
       "kaynak": "sabah 2026-12-01 bulguları (sağ kol)",
       "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #888, squash 54d0acb), sabah devamı: önce kırmızı test, bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil. Kök neden: tarla sayfasındaki ekim satırı ürün sayfasını Φυτά sekmesine geçerek açıyordu, tarla sayfası düşüyordu.",
+        "pr": 888
+      }
+    },
+    {
+      "id": "dv-11b",
+      "baslik": "[Tasarım] dv-11'in ikinci parçası (450 satır sınırı yüzünden bölündü): Demo'daki «Προβολή εργάτη» satırı Άλλα'dan Ρυθμίσεις içine taşınır (PLAN.md §4); testlerde ortak openWorkerView yardımcısı (~45 dosyada birer satır, ~190 satır). dv-11a (#887) birleştikten sonra.",
+      "kaynak": "sabah 2026-12-01 (sağ kol)",
+      "onay": "Bora 29 Kasım 2026: dv-11 onaylı plan (PLAN.md §4); bölme dv-11 kapsamında.",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-38",
+      "baslik": "[Hata] dv-11 bekçi notu (#887): yeni quick-fab-away davranışının (sayfa düğmesini örterse «+» gizlenir) kendi testi yok; gözlem (Παρατήρηση) yalnız Σήμερα'daki «+» ile açılıyor. Test: «+» gizlendiği her durumda gözlem yine ulaşılabilir olmalı (kırmızı test önce); gerekiyorsa «+» gizlenmek yerine yukarı kayar. dv-11a (#887) birleştikten sonra.",
+      "kaynak": "sabah 2026-12-01 (sağ kol)",
+      "onay": "Bora 29 Kasım 2026: hata düzeltme izni («Evet, ikisine de»); dv-11 kapsamının takibi.",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "dv-38",
+      "baslik": "[Tasarım, Bora kararı] Görsellik turu, hedef şablona göre (docs/design/v2/mockup): Σήμερα Συνθήκες kartında 4 simgeli hava kutusu (sıcaklık, rüzgâr + hamle, nem, yağış) ve taşmayan 5 günlük şerit; ekim satırlarında (Σήμερα Κοπή, tarla sayfası Φυτεύσεις, ürün sayfası) 32 px ürün çizimi karesi; satırlarda simgeli durum çipi («Σε συγκομιδή», «Σε ανάπτυξη»; dv-30 ile aynı bileşen); tarla sayfasında çizim tam genişlik, ürün adları çizimin üstünde. Ekran başına bir PR; önce/sonra resmi Bora'ya gösterilir, onayıyla birleşir. Bütçeler yalnız iner; yükselmesi gerekirse DECISIONS satırı ve Bora'nın sözü.",
+      "kaynak": "Bora sohbeti 2026-12-01 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet, Türkçe şablonu görünce): «Aslında bu. tasarım çok güzel modern ve şık duruyor istediğim şeyler»",
       "sahip": "sag-kol",
       "tur": "ozellik",
       "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "ar-20",
+      "baslik": "[Özellik, Bora kararı] Gecikmiş iş detayı: gecikmiş (ve bugünkü) iş kartına dokununca detay sayfası: iş türü, tarla ve ürün, planlanan gün, kaç gün gecikti, kime verildi; işçi «Δεν έγινε» dediyse yazdığı sebep, yoksa «sebep yazılmadı»; nasıl yapılacaktı (ilaç, doz, iş notu; salt okunur, uydurma yok); o günün ve bugünün havası yan yana (rüzgâr, hamle, yağış); «bugün ilaçlanırsa en erken hasat: X» yalnız imzalı etiket PHI'sinden; «uygun/uygun değil» yalnız imzalı SPRAY-WIN eşikleriyle, imzasızsa yalnız ölçümler + «ziraat mühendisine sor». «Toprağa zarar verir mi» gibi tarımsal yargıyı uygulama vermez (CLAUDE.md kural 1–3). Önce kırmızı test; ekranlı iş, önizleme ile.",
+      "kaynak": "Bora sohbeti 2026-12-01 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «gecikmiş ekranlarına basınca detay görmek istiyorum o iş neden gecikmiş, nasıl yapılacaktı, hangi tarla idi hangi tarihte idi, gecikmesi toprak için bir sakınca yaratır mı, geciktiği için hava şartları da değişecek bu ilaçlamaya bir zarar da bulunur mu?»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "ar-21",
+      "baslik": "[Özellik, Bora kararı] Saatlik hava detayı: hava sayfasında bir saate dokununca o saatin detayı (sıcaklık, rüzgâr + yön, hamle, nem, yağış ihtimali ve mm; imzasız SPRAY-WIN eşikleriyle karar yok, yalnız ölçüm). Adım a: Demo'daki saatlik veriyle ekran (ön yüz). Adım b: gerçek çiftlik için sunucunun saatlik veriyi saklaması gerekir (şu an yalnız günlük; ui.weather.hourly.why) → ayrı SQL/Edge Function işi: ekip yazar, kırmızı test + bağımsız inceleme, Bora yükler (CLAUDE.md üretim kuralları). Önizleme ile.",
+      "kaynak": "Bora sohbeti 2026-12-01 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «Havaya bastım … saatlik veriler var gün için ancak o saatlere bastığımda ben detaylı veri görmek istiyorum»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "dl-1",
+      "baslik": "[Dil, Bora kararı] İnsan dili, adım 1 (yalnız belge): docs/i18n/VOICE.md — Yunanca ve Türkçe ses rehberi (kısa, konuşur gibi, «siz»; tablo başlığı yerine cümle; sayı + ne olduğu + nereden) ve gerçek ekranlardan 20 önce/sonra örnek («bugünkü kasa» → «Bugün kesilen kasa» ya da açıklamalı simge; «kesime hazır» ile «bugün kesilmeli» ayrımı); «Bugün ne oldu» özetinin örnek cümleleri (yalnız kayıtlardan: hangi tarladan kaç kasa hangi ürün kesildi, kaçı yola çıktı, kaçı depoda; eksik bilgi açıkça söylenir); sayıların yanında (i) açıklaması ve ilk açılış tanıtımı için öneri. Yunanca terimler sözlüğe (rule 5) uyar; sözlükte olmayan her terim bekleyen_kararlar'a. Bora onaylamadan ekranlara uygulanmaz (adım 2: ekran ekran, adım 3: «Bugün ne oldu» bloğu).",
+      "kaynak": "Bora sohbeti 2026-12-01 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «uygulamanın genel dili insan dili gibi değil çok yapay tüm uygulama için konuşuyorum … Bugün pachi shildeki tarlanızdan 2 kasa ıspanak megara bölgesinden 4 kasa roka hasat edildi … tüm alanlara entegre etmemiz lazım … eline bunu alan bir çiftçi bu ne bu nedir diye keşfedene kadar uygulamadan sıkılır»",
+      "sahip": "sag-kol",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
     }
   ],
   "biten": [
