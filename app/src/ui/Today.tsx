@@ -27,7 +27,7 @@ import { cratesLogged, cratesPerDay, doneRecords } from '../summary/today';
 import { TodayDone, usePhoneDestinations } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
 import './TomorrowSheet';
-import { BigNum, Sparkline } from './ds';
+import { BigNum, StatTile } from './ds';
 import { Icon } from './icons/Icon';
 import { reiToday } from '../summary/rei';
 import { reiText as reiTextOf } from './ReiLines';
@@ -163,8 +163,7 @@ function TodayNumbers({ ct, harvests }: { ct: CutToday; harvests: readonly Row[]
         {held !== '' && <small class="ds-muted" data-testid="today-held">{held}</small>}
       </button>
       <button type="button" class="today-num" data-testid="today-cut7-big" onClick={() => openSheet('crates', '7')}>
-        <BigNum caption={t('ui.today.cut7')} value={logged === undefined ? undefined : formatQty(logged)} />
-        <Sparkline values={cratesPerDay(harvests, nowIso, 7)} caption={t('ui.today.loggedOnly')} />
+        <StatTile caption={t('ui.today.cut7')} value={logged === undefined ? undefined : formatQty(logged)} bars={cratesPerDay(harvests, nowIso, 7)} barsCaption={t('ui.today.loggedOnly')} />
       </button>
     </section>
   );
