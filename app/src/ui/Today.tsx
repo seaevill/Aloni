@@ -32,8 +32,8 @@ import { TodayRegister } from './TodayRegister';
 import { LoadsLine, type LoadRows } from './LoadsBoard';
 import { AppBar, BigNum, Chip, CropIcon, type Tone } from './ds';
 import { Icon } from './icons/Icon';
-import { reiToday } from '../summary/rei';
-import { reiText as reiTextOf } from './ReiLines';
+import { reiByParcel, reiToday } from '../summary/rei';
+import { reiText as reiTextOf, reiWhen } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { nextDay } from '../orders/tomorrow';
 import { useWeather } from './useWeather';
@@ -99,9 +99,9 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
   const last = l.state === 'free' ? lastHarvestOf(l.id, harvests) : undefined;   // dv-8: the free row says when this planting was last cut and how many crates (only from the logged harvests)
   const lastLine = last === undefined ? '' : [t('cut.last', { d: formatDate(athensDayOfInstant(last.at)) }), last.crates === undefined ? '' : tn('harvest.count', last.crates)].filter((x) => x !== '').join(' · ');
-  const badge = <span data-testid="cut-line"><Chip tone={LINE[l.state].tone}>{lineText(l)}</Chip></span>;   // dv-38a: the same status chip as the lists (icon + word + fill)
+  const badge = <span data-testid="cut-line">{l.rei ? <Chip tone={LINE.from.tone}>{reiWhen(l.rei, t)}</Chip> : <Chip tone={LINE[l.state].tone}>{lineText(l)}</Chip>}</span>;   // hata-50: a planting on a field with a re-entry line shows that wording, never «ελεύθερη»   // dv-38a: the same status chip as the lists (icon + word + fill)
   return (
-    <button type="button" class="card cutline" data-testid="cut" data-state={l.state} onClick={() => (explain ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
+    <button type="button" class="card cutline" data-testid="cut" data-state={l.rei ? 'from' : l.state} onClick={() => (explain ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
       <span class="cut-art"><CropIcon slug={slug} size="var(--tile-sm)" /></span>
       <span class="cut-body">
         <span class="field-head"><strong>{l.crop}</strong><span class="muted">{l.parcel}</span>{ring && <WaitRing daysLeft={ring.daysLeft} percent={ring.percent} />}{!explain && badge}</span>
@@ -117,8 +117,8 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */
 /** The Κοπή block (dv-8, hata-18): the header carries the big «Για κοπή σήμερα» number (it opens the cut sheet); the free plantings come first and open; the waiting and the unknown ones sit behind ONE count row (open by itself when nothing is free) and keep their lock and text; fields without a planting are one muted line. Same rows, same states: presentation only. */
 function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows }) {
-  const attention = ct.lines.filter((l) => l.state !== 'free');
-  const free = ct.lines.filter((l) => l.state === 'free');
+  const attention = ct.lines.filter((l) => l.state !== 'free' || l.rei !== undefined);   // hata-50: a «free» planting on a field with a re-entry line sits in the fold with its re-entry wording (the big number counts the same rows as the sheet's «Χωρίς αναμονή»)
+  const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
   const slugOf = (cropId: string): string => text(loadRows.crops.find((c) => c.id === cropId)?.slug);   // the crop's drawing (a slug without one gets the neutral leaf)
   const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
   return (
@@ -130,7 +130,7 @@ function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; ring
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
       {attention.length > 0 && (
         <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
-          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from') ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
+          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
           {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
           {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
         </details>
@@ -192,11 +192,11 @@ export function Today() {
     const crops_ = [...new Set(live(plantings).filter((x) => x.parcel_id === p.id).map((x) => nameOf(crops.rows?.find((c2) => c2.id === x.crop_id) ?? {})))].join(', ');
     return { weather: fieldWeather(weatherOf.get(p.id) ?? [], athensToday(new Date()) ?? ''), p, state: c.state, at: c.state === 'from' ? c.at : '', late: c.state === 'from' && c.late === true, source: c.state === 'from' ? t(c.source === 'manual' ? 'cut.source.manual' : 'cut.source.label') : '', crops: crops_ };
   });
-  const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? []);
-  const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
-  const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const today = athensToday(new Date()) ?? '';
   const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
+  const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei));
+  const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
+  const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const showInstall = isIos(navigator.userAgent, navigator.maxTouchPoints) && !(matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true);      // iPhone Safari that is not on the Home Screen yet
   return (
     <section class="today">

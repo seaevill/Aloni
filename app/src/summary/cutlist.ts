@@ -1,4 +1,5 @@
 import type { Row } from '../db/schema';
+import type { ReiLine } from './rei';
 import { harvestGate, type Source } from '../spray/harvest';
 import { effectiveSprays } from '../spray/spray';
 
@@ -9,7 +10,9 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 export interface CutLine { id: string; parcelId: string; parcel: string; crop: string; cropId: string; state: 'free' | 'from' | 'unknown'; at: string; source: Source; late: boolean;
   /** True when at least one spray is recorded on this planting. A free line that was never sprayed has no label to speak of. */
-  sprayed: boolean }
+  sprayed: boolean;
+  /** hata-50: set on a FREE line whose field has a visible re-entry line; the row stays «free» for counting, but is never drawn as free. */
+  rei?: ReiLine }
 export interface CutToday {
   lines: CutLine[];
   /** Parcels with no growing planting: they say «Χωρίς φύτευση» and never count as «χωρίς αναμονή». */
@@ -22,7 +25,7 @@ export interface CutToday {
 /** The sheet may say «the signed label shows the waiting is over» only when every free line was sprayed (a free, sprayed planting is free only through a signed label); otherwise the sentence over-promises and stays off. */
 export const cutFreeWhy = (free: readonly CutLine[]): boolean => free.length > 0 && free.every((l) => l.state === 'free' && l.sprayed);
 
-export function cutToday(parcels: readonly Row[], plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], cropName: (id: unknown) => string, now: string, labels: readonly Row[]): CutToday {
+export function cutToday(parcels: readonly Row[], plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], cropName: (id: unknown) => string, now: string, labels: readonly Row[], rei: ReadonlyMap<string, ReiLine> = new Map()): CutToday {
   const lines: CutLine[] = [];
   const noPlanting: Row[] = [];
   let freeParcels = Number('0'); let heldParcels = Number('0');
@@ -35,7 +38,7 @@ export function cutToday(parcels: readonly Row[], plantings: readonly Row[], lin
       const sprayed = effectiveSprays(sprays).some((r) => jobs.has(r.job_id));
       const g = harvestGate(String(pl.id), now, links, sprays, plantings, labels);
       const base = { id: String(pl.id), parcelId: String(p.id), parcel: text(p.name), crop: cropName(pl.crop_id), cropId: text(pl.crop_id) };
-      if (g.ok) { if (GROWING.has(text(pl.status))) lines.push({ ...base, state: 'free', at: '', source: 'label', late: false, sprayed }); continue; }
+      if (g.ok) { if (GROWING.has(text(pl.status))) lines.push({ ...base, state: 'free', at: '', source: 'label', late: false, sprayed, ...(rei.has(base.parcelId) ? { rei: rei.get(base.parcelId) } : {}) }); continue; }
       held = true;      // EVERY planting is gated, whatever its status: a sprayed planting that is «planned» or «finished» but not yet cut is never hidden
       if (g.reason === 'running' && g.until) lines.push({ ...base, state: 'from', at: g.until, source: g.source ?? 'label', late: g.late === true, sprayed });
       else lines.push({ ...base, state: 'unknown', at: '', source: 'label', late: false, sprayed });
