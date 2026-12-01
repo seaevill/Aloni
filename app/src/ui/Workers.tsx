@@ -16,6 +16,7 @@ import { showUndo } from './Toast';
 import { useRows } from './useRows';
 import { BackBar } from './BackBar';
 import './WorkerCard';
+import { eraseWorkerCard, restoreWorkerCard } from '../workers/card-erase';
 
 /** More → Εργάτες: the roster used to say who sprayed. A name only. Add, archive with 5 s undo; real farm only. */
 /** The invitation of one roster worker: only with a live sign-in AND the data controller's details entered (the same gate the server keeps). */
@@ -71,9 +72,11 @@ export function Workers({ onBack }: { onBack: () => void }) {
     showUndo(t('workers.saved'), async () => { await put(db, 'workers', archived(r.row, new Date().toISOString())); dataVersion.value++; }, { where: true });
   };
   const archive = async (w: Row) => {
-    await put(db, 'workers', archived(w, new Date().toISOString()));
+    const now = new Date().toISOString();
+    await put(db, 'workers', archived(w, now));
+    const erased = await eraseWorkerCard(db, String(w.farm_id), String(w.id), now);   // the privacy notice: other data is deleted when the working relationship ends
     dataVersion.value++;
-    showUndo(t('workers.archived'), async () => { await put(db, 'workers', restored(w, new Date().toISOString())); dataVersion.value++; });
+    showUndo(t('workers.archived'), async () => { const back = new Date().toISOString(); await put(db, 'workers', restored(w, back)); await restoreWorkerCard(db, erased, back); dataVersion.value++; });
   };
   return (
     <section>
