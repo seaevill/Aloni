@@ -18,12 +18,14 @@ test('the owner assigns a job, the worker does it without retyping anything, it 
   await mockFor(owner, srv, 'owner', 'bora@example.org'); await mockFor(worker, srv, 'worker', 'worker@example.org');
   await ownerInvitesWorker(owner, srv);
 
-  // 1. the owner plans the job (nothing is typed twice: the label's own dose is one tap) and assigns it to Γιώργος
+  // 1. the owner plans the job (the unsigned label offers no copy button: the dose is typed by hand) and assigns it to Γιώργος
   await owner.locator('nav.tabs [data-tab="today"]').click();
   await owner.getByTestId('job-open').click();
   await owner.getByRole('button', { name: 'Σπανάκι · Κάτω Κάμπος' }).click();
   await owner.getByRole('button', { name: 'Kocide 2000' }).click();
-  await owner.getByTestId('job-dose-same').click();
+  await expect(owner.getByTestId('job-dose-same')).toHaveCount(0);              // hata-53: the label is unsigned, so there is no copy button; the same dose and unit are typed by hand
+  await owner.getByTestId('job-dose').fill('0,025');
+  await owner.getByRole('button', { name: 'ml/στρ.', exact: true }).click();
   await owner.getByRole('button', { name: 'Γιώργος' }).click();
   await owner.getByTestId('job-save').click();
   await expect(owner.getByTestId('job-planned')).toHaveCount(1);
