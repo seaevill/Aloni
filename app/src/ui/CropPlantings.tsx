@@ -33,28 +33,24 @@ export function CropPlantings({ mine, plantings, parcels, demo, waitOf, onEdit }
   const shown = mine.find((p) => p.id === openId);
   const archive = async (p: Row) => {
     setOpenId(undefined);
-    await put(db, 'plantings', archived(p, new Date().toISOString()));
-    dataVersion.value++;
+    await put(db, 'plantings', archived(p, new Date().toISOString())); dataVersion.value++;
     showUndo(t('planting.archived'), async () => { await put(db, 'plantings', restored(p, new Date().toISOString())); dataVersion.value++; });
   };
   const sketchOf = (p: Row) => {
     const parcel = parcels.find((x) => x.id === p.parcel_id);
-    if (!parcel) return null;
-    const onParcel = plantings.filter((x) => x.parcel_id === p.parcel_id && !x.deleted_at);
+    if (!parcel) return null; const onParcel = plantings.filter((x) => x.parcel_id === p.parcel_id && !x.deleted_at);
     const marks = plantingMarks(text(parcel.area_str), onParcel.map((x) => ({ id: text(x.id), area: text(x.area_str) })));
     return <><ParcelSketch boundary={parcel.boundary} sample={parcel.sketch} marks={marks} highlight={text(p.id)} clipKey={`cd-${text(p.id)}`} /><small class="sketch-note">{marks.length > 0 ? t('ui.sketch.note') : t('ui.sketch.unknown')}</small></>;
   };
   const sheetOf = (p: Row) => {
-    const days = parseDays(weather.find((record) => record.parcel_id === p.parcel_id)?.days);
-    const dates = today ? Array.from({ length: 14 }, (_, offset) => dateAfterDays(today, offset)) : [];
+    const days = parseDays(weather.find((record) => record.parcel_id === p.parcel_id)?.days); const dates = today ? Array.from({ length: 14 }, (_, offset) => dateAfterDays(today, offset)) : [];
     return (
       <DetailSheet heading={parcelName(p) || t('value.unknown')} onClose={() => setOpenId(undefined)} testid="planting">
         <p class="muted">{line(p)}</p>
         <div data-testid="crop-sketch">{sketchOf(p)}</div>
         <FertPlanCard plantingId={String(p.id)} sownOn={text(p.sown_on)} areaStr={text(p.area_str)} />
         <details class="crop-planting" data-testid="crop-weather">
-          <summary>{t('today.weather')}</summary>
-          {days.length === 0 && <p class="muted">{t('today.weather.none')}</p>}
+          <summary>{t('today.weather')}</summary>{days.length === 0 && <p class="muted">{t('today.weather.none')}</p>}
           <ul class="crop-weather-grid">
             {dates.map((date) => {
               if (!date.known) return null;
@@ -79,8 +75,7 @@ export function CropPlantings({ mine, plantings, parcels, demo, waitOf, onEdit }
       {mine.map((p) => (
         <div class="card crop-planting-row" key={p.id}>
           <button type="button" class="row" data-testid="detail-planting" onClick={() => setOpenId(String(p.id))}>
-            <span class="crop-planting-text"><strong>{parcelName(p) || t('value.unknown')}</strong><small>{line(p)}</small><small data-testid="planting-wait">{waitLine(waitOf(p))}</small></span>
-            <span aria-hidden="true" class="chev" />
+            <span class="crop-planting-text"><strong>{parcelName(p) || t('value.unknown')}</strong><small>{line(p)}</small><small data-testid="planting-wait">{waitLine(waitOf(p))}</small></span><span aria-hidden="true" class="chev" />
           </button>
           <UnsyncedMark id={String(p.id)} />
         </div>

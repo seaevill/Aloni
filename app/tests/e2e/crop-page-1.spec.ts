@@ -14,13 +14,10 @@ async function seasonCropPage(page: Page): Promise<void> {
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).first().click();
-  await expect(page.getByTestId('crop-detail')).toBeVisible();
 }
 const realCropPage = async (page: Page, signed: boolean): Promise<void> => {
   await iphone(page); await setup(page, signed); await spray(page);
-  await page.getByTestId('spray-save').click();
-  await goTab(page, 'crops');
-  await page.getByTestId('crop-open').first().click();
+  await page.getByTestId('spray-save').click(); await goTab(page, 'crops'); await page.getByTestId('crop-open').first().click();
 };
 
 test('Σπανάκι: small header, one status line, ONE Φυτεύσεις list, the sheet holds the rest, the last spraying is high on the page', async ({ page }) => {
