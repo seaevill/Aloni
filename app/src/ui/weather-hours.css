@@ -1,0 +1,9 @@
+/* ar-21a: an hour of the Demo weather is a button (a full-width card); its readings open under it */
+.hour-btn { display:flex; align-items:center; inline-size:100%; min-block-size:var(--tap); font:inherit; color:var(--fg); text-align:start; cursor:pointer; }
+.hour-btn strong { flex:1; }
+.hour-btn svg { flex:none; color:var(--muted); transition:transform .15s; }
+.hour-btn[aria-expanded="true"] svg { transform:rotate(90deg); }
+.hour-btn:focus-visible { outline:var(--bw-2) solid var(--fg); outline-offset:var(--sp-2); }
+.hour-detail { margin-block-start:calc(-1 * var(--sp-6)); }
+.hour-detail .ds-fact:last-of-type { border-bottom:0; }
+@media (prefers-reduced-motion: reduce) { .hour-btn svg { transition:none; } }
