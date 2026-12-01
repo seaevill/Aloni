@@ -14,7 +14,6 @@ import { LabelUses } from './LabelUses';
 import { StockLots } from './StockLots';
 import { ProductSheet } from './ProductSheet';
 import { Icon } from './icons/Icon';
-import { StoreStock } from './StoreStock';
 import { ProductForm, TYPE_KEYS } from './ProductForm';
 import { AppBar } from './ds';
 import { nameOf, Status } from './screens';
@@ -63,7 +62,6 @@ export function Stock() {
   return (
     <section class="stock-v2">
       <AppBar heading={t('stock.title')} />
-      <StoreStock />
       {demo ? <p class="muted" data-testid="product-demo-note">{t('product.demoActive')}</p> : live.length > 0 && <button class="btn" data-testid="product-add" onClick={() => setAdding(true)}>{t('product.add')}</button>}
       <Status q={{ ...q, rows: q.rows && live.length === 0 ? [] : q.rows }} message={t('list.empty')} action={demo ? undefined : { label: t('product.add'), run: () => setAdding(true) }} />
       {types.length > 1 && (

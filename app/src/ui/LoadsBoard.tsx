@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { lang, t } from '../i18n';
@@ -68,7 +69,11 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
   );
 }
 
-function LoadsSheet({ close }: SheetProps) {
+/** The same board without the sheet around it: a heading and the cards (the Παραγγελίες tab shows it inline, dv-11). */
+const InlineFrame = ({ heading, children }: { heading: string; children?: ComponentChildren; icon?: unknown; onClose?: unknown; testid?: string }) => <section data-testid="loads-panel"><h2>{heading}</h2>{children}</section>;
+
+/** The board of the day's loads: the sheet the Σήμερα line opens, or (inline) the first block of the Παραγγελίες tab. */
+export function LoadsSheet({ close, inline = false }: Pick<SheetProps, 'close'> & { inline?: boolean }) {
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const ready = crops.rows && plantings.rows && links.rows && sprays.rows && harvests.rows && labels.rows;
   const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [] };
@@ -78,8 +83,9 @@ function LoadsSheet({ close }: SheetProps) {
   const noneText = t(isToday ? 'loads.none.today' : 'tomorrow.none');
   const day = loads.kind === 'board' ? loads.board.date : '';
   const cropSheetId = (slug: string): string => (isToday ? [slug, day].join('|') : slug);   // a crop opened from today's loads says its day; tomorrow's keeps the plain slug
+  const Frame = inline ? (InlineFrame as unknown as typeof DetailSheet) : DetailSheet;
   return (
-    <DetailSheet heading={t(isToday ? 'loads.title.today' : 'tomorrow.title')} icon={<Icon name="crate" />} onClose={close} testid="sheet-loads">
+    <Frame heading={t(isToday ? 'loads.title.today' : 'tomorrow.title')} icon={<Icon name="crate" />} onClose={close} testid="sheet-loads">
       <section data-testid="tomorrow">
         {loads.kind === 'noimport' && <p class="muted" data-testid="tomorrow-noimport-sheet">{t('tomorrow.noimport')}</p>}
         {loads.kind === 'board' && loads.board.rows.length === 0 && <p class="muted" data-testid="tomorrow-none">{noneText}</p>}
@@ -92,7 +98,7 @@ function LoadsSheet({ close }: SheetProps) {
         ))}
         {loads.kind === 'board' && loads.board.unmapped > 0 && <p class="muted" data-testid="tomorrow-unmapped">{t('tomorrow.unmapped', { n: loads.board.unmapped })}</p>}
       </section>
-    </DetailSheet>
+    </Frame>
   );
 }
 registerSheet('loads', LoadsSheet);

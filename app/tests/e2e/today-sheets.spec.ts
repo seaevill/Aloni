@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { openOrders } from './helpers/tabs';
 
 // Σήμερα: every number and card opens a sheet that says where it comes from. Unknown is written with its reason (never blank, never 0); the sheets add up to the numbers.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -8,6 +9,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 test('demo: the 7-day number opens the table that adds up to it; the same numbers as the screen', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await openOrders(page);                                                                  // dv-11: the 7-day number sits on Παραγγελίες
   await expect(page.getByTestId('today-cut7-big')).toBeVisible();
   await expect(page.getByTestId('today-cut7-big').locator('.ds-bignum-value')).toHaveText(/\d/);          // the harvest rows load after the tile first shows: wait for the number (the Demo always has crates in the last 7 days)
   const kpi = Number((await page.getByTestId('today-cut7-big').locator('.ds-bignum-value').innerText()).replace(/\D/g, ''));
@@ -48,6 +50,7 @@ test('Χωράφια / Καλλιέργειες / the two big numbers each open 
   await expect(page.getByTestId('sheet-cut')).toBeVisible();
   await expect(page.getByTestId('sheet-cut').locator('h3').first()).toBeVisible();
   await page.getByTestId('sheet-close').click();
+  await openOrders(page);
   await page.getByTestId('today-cut7-big').click();
   await expect(page.getByTestId('sheet-crates')).toBeVisible();
 });
@@ -55,12 +58,13 @@ test('Χωράφια / Καλλιέργειες / the two big numbers each open 
 test('real farm with nothing logged: the sheet says WHY the total is unknown (not zero); a cut card opens its crop', async ({ page }) => {
   await iphone(page);
   await setup(page, true);
-  await page.locator('nav.tabs [data-tab="today"]').click();
+  await page.locator('nav.tabs [data-tab="orders"]').click();
   await page.getByTestId('today-cut7-big').click();
   const sheet = page.getByTestId('sheet-crates');
   await expect(sheet.locator('.ds-bignum-value')).toHaveText('άγνωστο');
   await expect(sheet.getByTestId('sheet-why')).toContainText('Το σύνολο δεν είναι μηδέν');
   await page.getByTestId('sheet-close').click();
+  await page.locator('nav.tabs [data-tab="today"]').click();
   await page.getByTestId('cut').first().click();
   await expect(page.getByTestId('sheet-crop')).toBeVisible();
   await expect(page.getByTestId('sheet-crop')).toContainText('δεν έχει καταγραφεί');

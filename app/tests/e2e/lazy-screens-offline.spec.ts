@@ -9,8 +9,6 @@ test.use({ serviceWorkers: 'block' });
 
 const SCREENS: { open: string; shows: string }[] = [
   { open: 'open-register', shows: 'register' },
-  { open: 'open-orders', shows: 'orders' },
-  { open: 'open-customers', shows: 'customers' },
   { open: 'open-weekly-report', shows: 'weekly-report' },
   { open: 'open-info', shows: 'invite-status' },
   { open: 'open-workers', shows: '' },
@@ -32,6 +30,12 @@ test('first session, then no signal: every Άλλα screen kept out of the first
     await page.getByRole('button', { name: 'Επιστροφή', exact: true }).first().click();
     await expect(page.getByTestId('more-menu')).toBeVisible();
   }
+  // dv-11: Παραγγελίες is a tab now (its screen is still its own chunk): it and its Πελάτες row open offline too
+  await page.locator('nav.tabs [data-tab="orders"]').click();
+  await expect(page.getByTestId('lazy-screen-failed')).toHaveCount(0);
+  await expect(page.getByTestId('orders-tab')).toBeVisible();
+  await page.getByTestId('open-customers').click();
+  await expect(page.getByTestId('customers')).toBeVisible();
   await context.setOffline(false);
   expect(errors.filter((e) => !e.includes('icon-192'))).toEqual([]);
 });

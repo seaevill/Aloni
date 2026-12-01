@@ -5,6 +5,7 @@ import { ListRow, IconTile } from './ds/Surfaces';
 import { Icon } from './icons/Icon';
 
 const GAP = 8;
+const PAD = 6;
 const hits = (a: { left: number; right: number; top: number; bottom: number }, r: { left: number; right: number; top: number; bottom: number }, d: number) => r.left < a.right && a.left < r.right && r.top < a.bottom + d && a.top + d < r.bottom;
 
 /** How far (px, up is negative) the «＋» must move so it meets none of `rects`: 0 when it is already clear; the nearest free spot that stays on screen and above the tab bar; 0 again if there is none. `a` is the «＋» where CSS puts it (before any shift). */
@@ -28,8 +29,11 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       queued = false;
       const f = fab.current; const nav = document.querySelector('nav.tabs'); if (gone || !f || !nav) return;
       f.style.removeProperty('--fab-dy');   // measure where CSS puts it, then hop
-      const dy = fabShift(f.getBoundingClientRect(), [...document.querySelectorAll('[data-fab-yield]')].map((e) => e.getBoundingClientRect()), nav.getBoundingClientRect().top);
+      const own = f.getBoundingClientRect(); const rects = [...document.querySelectorAll('[data-fab-yield]')].map((e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }; });      // a little room: WebKit lets a wrapped line run past its button
+      const dy = fabShift(own, rects, nav.getBoundingClientRect().top);
       if (dy !== undefined) f.style.setProperty('--fab-dy', dy + 'px');
+      f.classList.remove('quick-fab-away');
+      f.classList.toggle('quick-fab-away', rects.some((r) => hits(f.getBoundingClientRect(), r, 0)));      // still on one of those buttons after the hop (no free spot): the «＋» steps out of the way until the page moves on
     };
     const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
     soon();

@@ -3,14 +3,14 @@ import { fixClock } from './helpers/clock';
 
 // Field Atelier P0 (2026-11-24): ivory canvas and warm-white cards from the tokens, the bottom bar's leaf marker on the current tab, and Σήμερα in the order the handoff asks for:
 // what needs attention first (urgent card, the numbers, the two capture buttons), the day's work next, the weather as a quiet card after it. Nothing is removed: every test id stays.
-test('Σήμερα (Demo, 375 px): urgent card, numbers and both capture buttons are on the first screen; the weather comes after the day\'s work; nothing overflows sideways', async ({ page }) => {
+test('Σήμερα (Demo, 375 px): urgent card, the cut number and both capture buttons are on the first screen; the weather comes after the day\'s work; nothing overflows sideways', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
   await fixClock(page);
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   const first = (id: string) => page.getByTestId(id).first();
-  for (const id of ['urgent', 'today-numbers', 'spray-open', 'harvest-open']) {
+  for (const id of ['urgent', 'num-cut', 'spray-open', 'harvest-open']) {      // dv-11: the 7-day number moved to Παραγγελίες; the cut number is the header of the Κοπή block
     const box = await first(id).boundingBox();
     expect(box, id).not.toBeNull();
     expect(box!.y + box!.height, `${id} is inside the first screen`).toBeLessThanOrEqual(812 - 72);   // above the 72 px bottom bar

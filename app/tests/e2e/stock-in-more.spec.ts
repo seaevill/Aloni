@@ -5,7 +5,7 @@ import { iphone } from './helpers/iphone';
 test('Αποθήκη is not in the bottom bar; Άλλα has a row that opens it, and Άλλα stays the current tab', async ({ page }) => {
   const errors = await iphone(page);
   await expect(page.locator('nav.tabs [data-tab="stock"]')).toHaveCount(0);
-  await expect(page.locator('nav.tabs button')).toHaveCount(4);
+  await expect(page.locator('nav.tabs button')).toHaveCount(5);
   await page.locator('nav.tabs [data-tab="more"]').click();
   const row = page.getByTestId('open-stock');
   await expect(row).toBeVisible();

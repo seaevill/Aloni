@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { openCustomers } from './helpers/tabs';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -14,7 +15,7 @@ test('once the owner confirmed 0037: customers, orders and the worker card are s
   await page.evaluate(() => new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction('settings', 'readwrite'); tx.objectStore('settings').put({ key: 'readiness', value: { migration: '0037' } }); tx.oncomplete = () => ok(); }; }));
   await page.reload();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-customers').click();
+  await openCustomers(page);
   await expect(page.getByTestId('customers')).toBeVisible();
   await expect(page.getByText('Αποθηκεύεται μόνο σε αυτό το τηλέφωνο')).toHaveCount(0);
   await page.getByTestId('customer-add').click();

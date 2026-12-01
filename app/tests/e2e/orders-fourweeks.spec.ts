@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openCustomers, openOrders } from './helpers/tabs';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -8,16 +9,13 @@ test('Orders: a four-week comparison per crop next to the dispatch (ordered crat
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   const cell = async (): Promise<number> => {
-    await page.locator('nav.tabs [data-tab="more"]').click();
-    await page.getByTestId('open-orders').click();
+    await openOrders(page);
     const row = page.getByTestId('fourweeks-row').filter({ hasText: 'Μαϊντανός' });
     const text = (await row.getByTestId('fourweeks-cell').nth(1).innerText().catch(() => '—')).replace(',', '.');
-    await page.getByTestId('orders').getByRole('button').first().click().catch(() => undefined);
     return text === '—' ? 0 : Number.parseFloat(text);
   };
   const before = await cell();
-  await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-customers').click();
+  await openCustomers(page);
   await page.getByTestId('customer-add').click();
   await page.getByTestId('customer-name').fill('Μαρία Παπά');
   await page.getByTestId('customer-save').click();
@@ -29,7 +27,7 @@ test('Orders: a four-week comparison per crop next to the dispatch (ordered crat
   await expect(page.getByTestId('order-saved')).toBeVisible();
   await page.getByTestId('customer-back').click();
   await page.getByTestId('customers-back').click();
-  await page.getByTestId('open-orders').click();
+  await openOrders(page);
   const table = page.getByTestId('fourweeks');
   await expect(table).toBeVisible();
   await expect(table.getByTestId('fourweeks-head')).toHaveCount(4);

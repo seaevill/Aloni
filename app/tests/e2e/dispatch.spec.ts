@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
+import { openOrders } from './helpers/tabs';
 
 // T10: the dispatch list per client for tomorrow, and the copy text (clipboard) in the agreed Greek form.
 const tomorrow = athensDateTime(Date.parse(TEST_NOW) + DAY_MS).slice(0, 10);
@@ -17,7 +18,7 @@ test('dispatch tomorrow: one card per client, quarters as ½, copy puts the text
   await fixClock(page);
   const errors = await iphone(page);
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-orders').click();
+  await openOrders(page);
   await page.getByTestId('orders-file').setInputFiles({ name: 'k.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'klouves', at: TEST_NOW, data })) });
   await page.getByTestId('dispatch-tomorrow').click();
   await expect(page.getByTestId('dispatch-client')).toHaveCount(2);

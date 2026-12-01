@@ -1,6 +1,6 @@
 import { signal } from '@preact/signals';
 
-export type Tab = 'today' | 'crops' | 'parcels' | 'stock' | 'more';
+export type Tab = 'today' | 'crops' | 'parcels' | 'orders' | 'stock' | 'more';
 /** The open tab; screens may send the farmer to another one (e.g. «add a field» from an empty screen). */
 export const tab = signal<Tab>('today');
 
@@ -25,13 +25,13 @@ export const openBackup = signal(false);
 
 // The address says where you are: #/<own|demo>/<tab>. A reload (or a cold start) comes back to the same farm and tab; the same is kept in the device-only setting `ui_state` when the address is empty.
 export type FarmKey = 'own' | 'demo';
-export const TABS_IN_ORDER: readonly Tab[] = ['today', 'crops', 'parcels', 'stock', 'more'];
+export const TABS_IN_ORDER: readonly Tab[] = ['today', 'crops', 'parcels', 'orders', 'stock', 'more'];
 /** A detail sheet that is open (kind = what it explains, id = which one). It rides on the address, so a reload or a shared link comes back to the same sheet. */
 export interface SheetRef { kind: string; id: string }
 /** The open detail sheet, or undefined. */
 export const sheet = signal<SheetRef | undefined>(undefined);
 export function parseHash(hash: string): { farm: FarmKey; tab: Tab; sheet?: SheetRef } | undefined {
-  const m = /^#\/(own|demo)\/(today|crops|parcels|stock|more)(?:\/sheet\/([a-z][a-z-]*)\/([A-Za-z0-9_-]+))?$/.exec(hash);
+  const m = /^#\/(own|demo)\/(today|crops|parcels|orders|stock|more)(?:\/sheet\/([a-z][a-z-]*)\/([A-Za-z0-9_-]+))?$/.exec(hash);
   if (!m) return undefined;
   const base = { farm: m[1] as FarmKey, tab: m[2] as Tab };
   return m[3] !== undefined && m[4] !== undefined ? { ...base, sheet: { kind: m[3], id: m[4] } } : base;

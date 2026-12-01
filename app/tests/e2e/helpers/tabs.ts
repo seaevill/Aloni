@@ -14,3 +14,12 @@ export async function openSettings(page: Page): Promise<void> {
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-settings').click();
 }
+
+/** Παραγγελίες is the fifth tab of the owner's bar (dv-11): the loads, the dispatch, the store and the crates of the week are on it. */
+export const openOrders = (page: Page): Promise<void> => page.locator('nav.tabs [data-tab="orders"]').click();
+
+/** Πελάτες is a row on the Παραγγελίες tab (dv-11). */
+export async function openCustomers(page: Page): Promise<void> {
+  await openOrders(page);
+  await page.getByTestId('open-customers').click();
+}

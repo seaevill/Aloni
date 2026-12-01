@@ -12,7 +12,7 @@ const stages = [
   ['lot history', 'stock', 'stock-open', 'lot'],
   ['register', 'more', 'open-register', 'register-line'],
   ['More', 'more', undefined, 'more-menu'],
-  ['orders', 'more', 'open-orders', 'orders'],
+  ['orders', 'orders', undefined, 'orders'],
   ['spray', 'today', 'spray-open', 'spray-dose'],
 ] as const;
 

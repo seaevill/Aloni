@@ -19,12 +19,12 @@ test('gallery: seven slots, a gap is no bar, no line chart is left', async ({ pa
   await expect(page.locator('polyline, .ds-spark')).toHaveCount(0);
 });
 
-test('Σήμερα (season Demo): the 7-day tile is a stat tile with seven bars, its caption and no line', async ({ page }) => {
+test('Παραγγελίες (season Demo): the 7-day tile is a stat tile with seven bars, its caption and no line', async ({ page }) => {
   await iphone(page);
   await openSettings(page);
   await page.getByTestId('demo-season-load').click();
   await expect(page.getByTestId('demo-banner')).toBeVisible();
-  await page.locator('nav.tabs [data-tab="today"]').click();
+  await page.locator('nav.tabs [data-tab="orders"]').click();
   const tile = page.getByTestId('today-cut7-big');
   await expect(tile.locator('.ds-bignum-value')).toHaveText(/\d/);
   await expect(tile.locator('.ds-stat-slot')).toHaveCount(7);
@@ -33,10 +33,10 @@ test('Σήμερα (season Demo): the 7-day tile is a stat tile with seven bars,
   await expect(tile.locator('figcaption')).not.toBeEmpty();
 });
 
-test('Σήμερα, no harvest logged: «άγνωστο», no bars, not 0 and not a dash', async ({ page }) => {
+test('Παραγγελίες, no harvest logged: «άγνωστο», no bars, not 0 and not a dash', async ({ page }) => {
   await iphone(page);
   await setup(page, true);
-  await page.locator('nav.tabs [data-tab="today"]').click();
+  await page.locator('nav.tabs [data-tab="orders"]').click();
   const tile = page.getByTestId('today-cut7-big');
   await expect(tile.locator('.ds-bignum-value')).toHaveText('άγνωστο');
   await expect(tile.locator('rect.ds-stat-bar')).toHaveCount(0);

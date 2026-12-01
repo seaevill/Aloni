@@ -2,16 +2,16 @@ import { expect, test } from '@playwright/test';
 import { goTab, openSettings } from './helpers/tabs';
 import { APP_NAME } from '../../src/config';
 
-test('shell: four tabs in Greek (Αποθήκη opens from Άλλα), 375 px, no horizontal scroll', async ({ page }) => {
+test('shell: five tabs in Greek (Αποθήκη opens from Άλλα), 375 px, no horizontal scroll', async ({ page }) => {
   await page.goto('/');
   const tabs = page.locator('nav.tabs button');
-  await expect(tabs).toHaveCount(4);
+  await expect(tabs).toHaveCount(5);
   // one short word per tab, drawn with line icons (no emoji), and every label stays on ONE line
   const labels = (await tabs.allInnerTexts()).map((s) => s.replace(/[\u00ad\s]/g, ''));
-  expect(labels).toEqual(['Σήμερα', 'Φυτά', 'Χωράφια', 'Άλλα']);
+  expect(labels).toEqual(['Σήμερα', 'Φυτά', 'Χωράφια', 'Παραγγελίες', 'Άλλα']);
   // every label is ONE line (the crops tab is «Φυτά» since 2026-11-21: «Καλλιέρ-γειες» broke in the 75 px column)
   for (const l of await page.locator('nav.tabs .lbl').all()) { const text = (await l.innerText()).replace(/\u00ad/g, ''); expect((await l.boundingBox())!.height).toBeLessThanOrEqual(20); }
-  await expect(page.locator('nav.tabs svg')).toHaveCount(4);
+  await expect(page.locator('nav.tabs svg')).toHaveCount(5);
   const vw = page.viewportSize()!.width;
   expect(vw).toBe(375);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);

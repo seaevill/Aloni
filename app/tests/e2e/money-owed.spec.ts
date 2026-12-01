@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openCustomers } from './helpers/tabs';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -9,11 +10,12 @@ test('Ταμείο: unpaid sale for a customer shows in the unpaid card; paying 
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-customers').click();
+  await openCustomers(page);
   await page.getByTestId('customer-add').click();
   await page.getByTestId('customer-name').fill('Μαρία Παπά');
   await page.getByTestId('customer-save').click();
   await page.getByTestId('customers-back').click();
+  await page.locator('nav.tabs [data-tab="more"]').click();      // dv-11: Πελάτες is a row of Παραγγελίες, Ταμείο one of Άλλα
   await page.getByTestId('open-money').click();
   await expect(page.getByTestId('money-owed')).toHaveCount(0);
   const net = page.getByTestId('money-total').locator('.ds-bignum-value');
@@ -44,11 +46,12 @@ test('Ταμείο: last price per crate is offered for the same customer and cr
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-customers').click();
+  await openCustomers(page);
   await page.getByTestId('customer-add').click();
   await page.getByTestId('customer-name').fill('Μαρία Παπά');
   await page.getByTestId('customer-save').click();
   await page.getByTestId('customers-back').click();
+  await page.locator('nav.tabs [data-tab="more"]').click();      // dv-11: Πελάτες is a row of Παραγγελίες, Ταμείο one of Άλλα
   await page.getByTestId('open-money').click();
   const sell = async (crates: string, amount: string) => {
     await page.getByTestId('money-add-in').click();

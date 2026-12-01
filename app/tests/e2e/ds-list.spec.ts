@@ -21,7 +21,7 @@ test('Άλλα: three grouped lists, no card inside a card, every row >= 56 px, 
   await expect(menu.locator('.ds-list')).toHaveCount(3);
   expect(await page.locator(NEST_SEL).count()).toBe(0);
   const rows = menu.locator('.ds-lrow');
-  await expect(rows).toHaveCount(11);
+  await expect(rows).toHaveCount(9);      // dv-11: Παραγγελίες and Πελάτες left Άλλα
   const facts = await rows.evaluateAll((els) => els.map((e) => {
     const cs = getComputedStyle(e); const before = getComputedStyle(e, '::before'); const after = getComputedStyle(e, '::after');
     return { id: e.getAttribute('data-testid'), h: e.getBoundingClientRect().height, bottom: cs.borderBottomWidth, shadow: cs.boxShadow, first: e.previousElementSibling === null, lineBefore: before.content !== 'none' && before.borderTopWidth === '1px', insetLeft: parseFloat(before.left), padLeft: parseFloat(cs.paddingLeft), after: after.content };

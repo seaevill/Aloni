@@ -5,6 +5,8 @@ import { Parcels, Today } from './screens';
 import { Stock } from './Stock';
 import { BackupBanner } from './Backup';
 import { More } from './More';
+import { lazyScreen } from './lazyScreen';
+import './StoreStock';      // registers the «store» sheet: an address that reloads on it must find it before the lazy tab has loaded
 import { RejectedList } from './Rejected';
 import { SyncChip } from './states';
 import { hashOf, sheet, tab, workerView, type FarmKey, type Tab } from './nav';
@@ -33,11 +35,15 @@ const TABS: Array<{ id: Tab; icon: IconName; label: I18nKey }> = [
   { id: 'today', icon: 'today', label: 'tab.today' },
   { id: 'crops', icon: 'crops', label: 'ui.tab.crops' },
   { id: 'parcels', icon: 'parcels', label: 'tab.parcels' },
+  { id: 'orders', icon: 'crate', label: 'ui.tab.orders' },
   { id: 'more', icon: 'more', label: 'tab.more' },
 ];
 
+// Παραγγελίες is the fifth owner tab (dv-11); its screen is a separate chunk, imported right after the first screen like the other lazy screens.
+const OrdersTab = lazyScreen(() => import('./OrdersTab').then((m) => m.OrdersTab));
+
 export function App() {
-  const screen = { today: Today, crops: Crops, parcels: Parcels, stock: Stock, more: More }[tab.value];
+  const screen = { today: Today, crops: Crops, parcels: Parcels, orders: OrdersTab, stock: Stock, more: More }[tab.value];
   const Screen = screen;
   // the worker view survives a reload: the roster worker being shown is kept on THIS phone (a device-local setting, never synced)
   useEffect(() => { void db.settings.get('worker_view').then((r) => { const v = r?.value as { id?: unknown; farm?: unknown } | null | undefined; if (v && typeof v.id === 'string' && typeof v.farm === 'string' && workerView.value === undefined) { activeFarm.value = v.farm; workerView.value = v.id; } }); }, []);
