@@ -329,6 +329,7 @@
   "ui.notes.placeholder": "Yarın ne yapılacak?",
   "ui.notes.fromworker": "işçiden",
   "ui.notes.err": "Notu yazın.",
+  "ui.notes.visible": "Tüm işçiler görür",
   "ui.done.spray": "İlaçlama",
   "ui.done.harvest": "Hasat",
   "ui.done.crates": "{n} kasa",

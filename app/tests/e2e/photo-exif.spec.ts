@@ -33,8 +33,8 @@ test('photo with GPS EXIF: the stored bytes have no Exif segment', async ({ page
   expect(found.gps).toBe(false);
 });
 
-test('backup screen shows the warning about workers’ names', async ({ page }) => {
+test('backup screen warns that the file holds client and worker names and phones (hata-75)', async ({ page }) => {
   await iphone(page);
   await openSettings(page);
-  await expect(page.getByTestId('backup-sensitive')).toContainText('Περιέχει ονόματα εργατών');
+  await expect(page.getByTestId('backup-sensitive')).toContainText('ονόματα και τηλέφωνα πελατών και εργατών');   // hata-75: the warning lists clients and phones too (it used to say only «workers’ names»)
 });
