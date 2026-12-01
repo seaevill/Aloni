@@ -28,3 +28,6 @@ export function seasonMonths(farm: string, crop: string, plantings: readonly Row
   }
   return { months: [...months.values()], undated };
 }
+
+/** dt-8 (62): a crop with nothing on record at all gets ONE line, not twelve empty month cards. */
+export const isEmptySeason = (m: { months: ReadonlyArray<{ sown: number; harvested: number }>; undated: number }): boolean => m.undated === 0 && m.months.every((x) => x.sown === 0 && x.harvested === 0);

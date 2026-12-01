@@ -94,3 +94,37 @@ test('escape attempt: the probe catches a second primary button, a 40 px button 
   expect(p.low.some((x) => x.includes('low'))).toBe(true);
   expect(p.nameless).toBeGreaterThanOrEqual(1);
 });
+
+// dv-15b: richer buttons. Secondary = soft brand-tinted fill (never plain white), a 1 px line, a very faint shadow, dark-green label and a leading icon where the action has one; Σήμερα's two buttons stay equal in rank.
+// Primary = deep green with a gentle top-to-bottom gradient and a soft shadow. Sun mode keeps the flat black-on-white version.
+test('richer buttons: tinted secondary with icon, deep-green gradient primary, flat in Sun mode', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await fixClock(page);
+  await iphone(page);
+  await openSettings(page);
+  await page.getByTestId('demo-season-load').click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();
+  await goTab(page, 'today');
+  const look = (id: string) => page.getByTestId(id).first().evaluate((b) => { const cs = getComputedStyle(b); const ico = b.querySelector('.btn-ico svg'); return { cls: b.className, bg: cs.backgroundColor, image: cs.backgroundImage, shadow: cs.boxShadow, border: cs.borderTopWidth, color: cs.color, icon: !!ico, rank: b.classList.contains('secondary') }; });
+  const spray = await look('spray-open'); const harvest = await look('harvest-open');
+  for (const b of [spray, harvest]) {
+    expect(b.icon, 'a leading icon').toBe(true);
+    expect(b.bg).not.toBe('rgb(255, 255, 255)');                 // tinted, not plain white
+    expect(b.bg).toBe('rgb(227, 239, 222)');                      // --c-brand-tint
+    expect(b.shadow).not.toBe('none');                            // a very faint shadow
+    expect(parseFloat(b.border)).toBeGreaterThanOrEqual(1);
+  }
+  expect(spray.cls).toBe(harvest.cls);                            // equal in rank (PLAN)
+  await page.getByTestId('harvest-open').click();
+  const save = await look('harvest-save');
+  expect(save.rank).toBe(false);
+  expect(save.image).toContain('linear-gradient');                // gentle top-to-bottom gradient
+  expect(save.shadow).not.toBe('none');
+  expect(save.bg).toBe('rgb(18, 61, 41)');                        // deep green --btn-deep
+  await page.getByTestId('harvest-cancel').click();
+  await page.evaluate(() => document.documentElement.setAttribute('data-sun', ''));
+  const sun = await look('spray-open');
+  expect(sun.bg).toBe('rgb(255, 255, 255)');                      // Sun mode: flat, high contrast
+  expect(sun.shadow).toBe('none');
+  expect(sun.color).toBe('rgb(0, 0, 0)');
+});

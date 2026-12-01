@@ -34,6 +34,10 @@ export async function addRule(db: AppDB, farm: string, input: Omit<Rule, 'id'>, 
   if (!Number.isInteger(input.weekday) || input.weekday < 1 || input.weekday > 7) throw new Error('bad weekday');
   await putLocal(db, key(farm), [...(await loadRules(db, farm)), { id, weekday: input.weekday, title, scope: input.scope }]);
 }
+/** Put a removed rule back (the undo of «Διαγραφή»). */
+export async function restoreRule(db: AppDB, farm: string, rule: Rule): Promise<void> {
+  await putLocal(db, key(farm), [...(await loadRules(db, farm)).filter((r) => r.id !== rule.id), rule]);
+}
 export async function removeRule(db: AppDB, farm: string, id: string): Promise<void> {
   await putLocal(db, key(farm), (await loadRules(db, farm)).filter((r) => r.id !== id));
 }

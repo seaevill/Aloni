@@ -675,7 +675,6 @@
   "startchip.h2": "2 hours before",
   "startchip.h3": "3 hours before",
   "worker.start.error": "Write when the spraying started. The start cannot be after the end.",
-  "wx.maxmin": "Today max / min",
   "wx.wind": "Wind",
   "wx.humidity": "Humidity",
   "wx.rain.today": "Rain today",

@@ -14,8 +14,13 @@ test('the detail offers a 14-day parcel weather panel', async ({ page }) => {
   const detail = page.getByTestId('crop-detail');
   await expect(detail.getByTestId('detail-planting')).toHaveCount(2);
   const weather = detail.getByTestId('crop-weather').first();
-  await expect(weather.getByTestId('crop-weather-day')).toHaveCount(14);
-  await expect(weather.getByTestId('crop-weather-day').first()).toContainText('°');
-  await expect(weather.getByTestId('crop-weather-day').last()).toContainText('—');
+  // dt-8 (31): the panel covers 14 days but lists only the days that HAVE a forecast (no rows of «—»); the Demo forecast has 7 days, and none of them may be dropped
+  const rows = weather.getByTestId('crop-weather-day');
+  await expect(rows).toHaveCount(7);
+  const texts = await rows.evaluateAll((els) => els.map((e) => e.textContent ?? ''));
+  for (const text of texts) { expect(text, text).toContain('°'); expect(text, text).not.toContain('—'); }
+  const dates = await rows.locator('time').evaluateAll((els) => els.map((e) => e.getAttribute('dateTime') ?? ''));
+  expect(dates[0], 'the first listed day is today').toBe('2026-11-16');
+  expect(dates, 'the days are consecutive from today: no day with data was skipped').toEqual(Array.from({ length: 7 }, (_, i) => `2026-11-${16 + i}`));
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

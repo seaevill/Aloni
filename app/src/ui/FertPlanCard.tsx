@@ -2,11 +2,13 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { formatDate, t } from '../i18n';
 import { storePhoto } from '../media/photo';
-import { addItem, dueDay, loadPlans, removeItem, setPhoto, type FertPlan } from '../fert/plan';
+import { addItem, dueDay, loadPlans, removeItem, restoreItem, setPhoto, type FertPlan } from '../fert/plan';
+import { showUndo } from './Toast';
 import { fertCalc, type FertCalc } from '../fert/calc';
 import { formatQty } from '../i18n/format';
 import { MediaThumb } from './Photos';
 import './fert.css';
+import { Icon } from './icons/Icon';
 
 // Φυτά › a planting › «Πρόγραμμα λίπανσης»: the agronomist's plan typed IN HIS WORDS (day after sowing + his line) and a photo of his paper. The app proposes no fertiliser and no quantity,
 // and sends no reminder («Υπενθυμίσεις κλειστές»: they stay closed until an agronomist has signed). Kept on this phone. Information only.
@@ -51,11 +53,11 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
             <p class="fert-quote">{i.text}</p>
             {due !== undefined && <small data-testid="fert-date">{formatDate(due)}</small>}
             {calcText(fertCalc(i, areaStr)) !== '' && <small data-testid="fert-calc">{calcText(fertCalc(i, areaStr))}</small>}
-            <button type="button" class="btn quiet" data-testid="fert-remove" onClick={() => void removeItem(db, farm, plantingId, i.id).then(reload)}>{t('ui.fert.remove')}</button>
+            <button type="button" class="btn quiet" data-testid="fert-remove" onClick={() => void removeItem(db, farm, plantingId, i.id).then(reload).then(() => showUndo(t('ui.removed'), async () => { await restoreItem(db, farm, plantingId, i); void reload(); }))}>{t('ui.fert.remove')}</button>
           </div>
         );
       })}
-      {!adding && <button type="button" class="btn secondary" data-testid="fert-add" onClick={() => setAdding(true)}>{t('ui.fert.add')}</button>}
+      {!adding && <button type="button" class="btn secondary" data-testid="fert-add" onClick={() => setAdding(true)}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-md)" /></span>{t('ui.fert.add')}</button>}
       {adding && <div class="fert-form" data-testid="fert-form">
         <label class="field"><span class="ds-muted">{t('ui.fert.day.label')}</span><input class="input" inputMode="numeric" value={day} autoComplete="off" data-testid="fert-day" onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>
         <label class="field"><span class="ds-muted">{t('ui.fert.text.label')}</span><textarea class="input" value={text} data-testid="fert-text" onInput={(e) => setText((e.target as HTMLTextAreaElement).value)} /></label>

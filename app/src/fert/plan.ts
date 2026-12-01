@@ -35,6 +35,12 @@ export async function removeItem(db: AppDB, farm: string, plantingId: string, id
   if (!plan) return;
   await putLocal(db, key(farm), { ...plans, [plantingId]: { ...plan, items: plan.items.filter((i) => i.id !== id) } });
 }
+/** Put a removed line back (the undo of «Διαγραφή»). */
+export async function restoreItem(db: AppDB, farm: string, plantingId: string, item: PlanItem): Promise<void> {
+  const plans = await loadPlans(db, farm);
+  const items = [...(plans[plantingId]?.items ?? []).filter((i) => i.id !== item.id), item].sort((a, b) => parseFloat(a.day) - parseFloat(b.day));
+  await putLocal(db, key(farm), { ...plans, [plantingId]: { ...plans[plantingId], items } });
+}
 export async function setPhoto(db: AppDB, farm: string, plantingId: string, photoId: string): Promise<void> {
   const plans = await loadPlans(db, farm);
   await putLocal(db, key(farm), { ...plans, [plantingId]: { items: plans[plantingId]?.items ?? [], photoId } });
