@@ -19,16 +19,17 @@ h1 { font-size:var(--fs-30); font-weight:700; line-height:1.05; letter-spacing:v
 .card { overflow-wrap:break-word; hyphens:manual; background:var(--card); border:0; box-shadow:var(--shadow-card); border-radius:var(--r-card); padding:var(--sp-12) var(--sp-14); margin:0 0 var(--sp-10); }
 small { font-size:var(--fs-14); } /* base floor: unclassed <small> was 13.3 px (evaluation 2026-11-28 UI-05) */
 .card small { display:block; font-size:var(--fs-14); color:var(--muted); }
-nav.tabs { position:fixed; left:0; right:0; bottom:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); background:var(--card); border-top:var(--bw-1) solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
-nav.tabs button { min-width:0; padding:0 var(--sp-2); line-height:1.15; text-align:center; overflow-wrap:anywhere; min-height:var(--tap); border:0; background:none; font:inherit; font-size:var(--fs-14); color:var(--tab); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-2); }
-nav.tabs button[aria-current="page"] { color:var(--forest-2); font-weight:700; }
-nav.tabs button { min-width:0; padding:0 var(--sp-2); line-height:1.15; text-align:center; overflow-wrap:break-word; hyphens:manual; min-height:var(--tap); border:0; background:none; font:inherit; font-size:var(--fs-14); color:var(--tab); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-2); }
-nav.tabs button[aria-current="page"] { color:var(--forest-2); font-weight:700; }
-nav.tabs button { overflow-wrap:anywhere; overflow:hidden; }
-nav.tabs button > * { min-width:0; max-width:100%; }   /* 200 % text: a long label breaks inside its own cell instead of pushing the page sideways (D15) */
-nav.tabs button[aria-current="page"] .ico { background:var(--lime); color:var(--on-lime); border-radius:var(--r-pill); padding:var(--sp-2) var(--sp-14); }
+/* dv-14 tab bar (design v2 PLAN §3): 64 px + safe area; ONE selection signal = a brand-tint pill 56×32 behind the icon, with the icon and the label in brand; a 24 px icon above a one-line 14/600 label, never hyphenated;
+   columns are sized by their label (flex 1 1 auto) so «Χωράφια» never gets cut. At 200 % text a long label breaks inside its own cell instead of pushing the page sideways (D15). */
+nav.tabs { position:fixed; left:0; right:0; bottom:0; display:flex; box-sizing:border-box; min-height:calc(var(--tabbar-h) + env(safe-area-inset-bottom)); background:var(--card); border-top:var(--bw-1) solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
+nav.tabs button { flex:1 1 auto; min-width:0; min-height:var(--tabbar-h); padding:var(--sp-4) var(--sp-4); border:0; background:none; font:inherit; font-size:var(--fs-14); font-weight:600; line-height:1.2; text-align:center; color:var(--tab); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-2); overflow:hidden; }
+nav.tabs button[aria-current="page"] { color:var(--c-brand); }
+nav.tabs button > * { min-width:0; max-width:100%; }
+nav.tabs .ico { display:flex; align-items:center; justify-content:center; width:var(--pill-w); height:var(--pill-h); border-radius:var(--r-pill); }
+nav.tabs button[aria-current="page"] .ico { background:var(--c-brand-tint); color:var(--c-brand); }
+nav.tabs .ico svg { display:block; width:var(--icon); height:var(--icon); }
+nav.tabs .lbl { white-space:normal; overflow-wrap:anywhere; hyphens:manual; text-align:center; }
 @supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { nav.tabs { background:var(--bar); -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
-nav.tabs .ico { font-size:var(--fs-20); line-height:1; }
 /* dv-15 buttons (design v2 PLAN §3): primary = brand fill with a faint top light and a 1 px shadow (no gloss, none in Sun mode); secondary = surface + 1.5 px strong line; tertiary (.quiet) = brand text; destructive (.danger) = secondary in the warn colour.
    Radius 12, label 17/600, 56 px high, icon and label centred on one line. One primary per view (tests/e2e/buttons-v2.spec.ts). */
 .btn { display:inline-flex; align-items:center; justify-content:center; gap:var(--sp-8); box-sizing:border-box; min-height:var(--tap); padding:0 var(--sp-16); width:100%; font:inherit; font-size:var(--fs-row); font-weight:600; line-height:1.2; text-align:center; border-radius:var(--r-btn); border:var(--bw-15) solid var(--c-brand); background-color:var(--c-brand); background-image:var(--sheen-btn); box-shadow:var(--shadow-btn); color:var(--white); margin:0 0 var(--sp-10); }
@@ -77,8 +78,6 @@ html[data-sun] .btn { background-image:none; box-shadow:none; }
 .card .seg.big { margin:var(--sp-12) 0 0; }
 .card .badge.blocked { font-weight:700; }
 /* the tab bar: line icons, ONE line per label */
-nav.tabs .ico svg { display:block; width:var(--icon); height:var(--icon); }
-nav.tabs .lbl { white-space:normal; overflow-wrap:anywhere; hyphens:manual; text-align:center; line-height:1.15; }
 .wx-row .d span { white-space:nowrap; }
 .filters .tag-btn { flex:0 0 auto; white-space:nowrap; }
 /* a closed button LOOKS closed (grey, no green fill) and still answers a press (the worker is told why) */
@@ -206,7 +205,6 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 
 /* Worker screen (theme B): the three actions sit in a tray that stays at the bottom of the screen on a blurred bar; the buttons are 72 px */
 .worker-tray { width:calc(100% + 2 * var(--sp-16)); max-width:none; position:sticky; bottom:0; z-index:3; margin:var(--sp-16) calc(-1 * var(--sp-16)) 0; padding:var(--sp-8) var(--sp-16) calc(var(--sp-8) + env(safe-area-inset-bottom)); background:var(--bar); }
-@supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { .worker-tray { -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 /* kurallar 7 (ev-12): inside the worker app EVERY button, chip, summary and input is at least 72 px tall (gloves, sun). worker-layout.spec.ts holds the line. */
 [data-testid="worker-app"] :is(button, summary, input:not([type="hidden"], [type="checkbox"], [type="radio"]), select, textarea) { min-height:var(--tap-big); }
 .worker-head .bell-btn { width:var(--tap-big); height:var(--tap-big); }
