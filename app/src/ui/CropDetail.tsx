@@ -60,11 +60,14 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
           {waitLine(last, 'rei_hours') && <small>{waitLine(last, 'rei_hours')}</small>}
         </div>
       )}
-      <button type="button" class="btn secondary crop-tips-open" data-testid="crop-tips-open" onClick={() => setShowTips(true)}><Icon name="bulb" /><span>{t('ui.crop.tips')}</span></button>
-      <CropPace crop={crop} plantings={plantings.rows ?? []} harvests={harvests.rows ?? []} />
-      <SeedCard crop={crop} plantings={mine} parcels={parcels.rows ?? []} />
-      <YearCompare cropId={String(crop.id)} plantings={plantings.rows ?? []} harvests={harvests.rows ?? []} />
-      <button type="button" class="btn secondary" data-testid="crop-guide-open" onClick={() => setShowGuide(true)}><Icon name="info" /><span>{t('ui.guide.open')}</span></button>
+      <details class="card crop-planting" data-testid="crop-history">
+        <summary>{t('ui.crop.history')}</summary>
+        <CropPace crop={crop} plantings={plantings.rows ?? []} harvests={harvests.rows ?? []} />
+        <SeedCard crop={crop} plantings={mine} parcels={parcels.rows ?? []} />
+        <YearCompare cropId={String(crop.id)} plantings={plantings.rows ?? []} harvests={harvests.rows ?? []} />
+      </details>
+      <button type="button" class="row" data-testid="crop-tips-open" onClick={() => setShowTips(true)}><span class="crop-row-label"><Icon name="bulb" /><span>{t('ui.crop.tips')}</span></span><span aria-hidden="true" class="chev" /></button>
+      <button type="button" class="row" data-testid="crop-guide-open" onClick={() => setShowGuide(true)}><span class="crop-row-label"><Icon name="info" /><span>{t('ui.guide.open')}</span></span><span aria-hidden="true" class="chev" /></button>
       {showGuide && <CropGuide crop={crop} onClose={() => setShowGuide(false)} />}
       {showTips && <CropTips slug={text(crop.slug)} onClose={() => setShowTips(false)} />}
     </section>
