@@ -59,7 +59,10 @@ test('«Έγινε» without signal waits in the outbox and says so; with signal
   await page.getByTestId('sign-in').locator('input').nth(1).fill('123456');
   await page.getByTestId('signin-verify').click();
   await expect(page.getByTestId('worker-job')).toHaveCount(1);
+  await expect(page.getByTestId('worker-offline')).toHaveCount(0);   // hata-14: with signal the worker header says nothing about it
   await context.setOffline(true);
+  await page.evaluate(() => window.dispatchEvent(new Event('offline')));
+  await expect(page.getByTestId('worker-offline')).toContainText('Εκτός σύνδεσης');   // hata-14: no signal is said at the top, as on the owner's screens
   await page.getByTestId('job-done').click();
   await page.getByTestId('worker-start').fill(await athensInput(page, -3_600_000));
   await page.getByTestId('job-confirm').click();
@@ -70,6 +73,8 @@ test('«Έγινε» without signal waits in the outbox and says so; with signal
   await context.setOffline(false);
   await page.evaluate(() => window.dispatchEvent(new Event('online')));
   await expect(page.getByTestId('worker-finished')).toHaveCount(1, { timeout: 20000 });
+  await expect(page.getByTestId('worker-offline')).toHaveCount(0);
+  await expect(page.getByTestId('worker-status')).toHaveCount(0);   // hata-14: the server has it: «will be sent when there is signal» must be gone (it was shown for ever)
   expect(state.completions).toHaveLength(1);
   expect(Object.keys(state.completions[0]!).sort()).toEqual(['p_job', 'p_late_reason', 'p_ended_at', 'p_started_at', 'p_note'].sort());
   expect(state.completions[0]).toMatchObject({ p_job: 'job1', p_note: null, p_late_reason: null });

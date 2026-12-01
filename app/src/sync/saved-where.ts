@@ -11,3 +11,9 @@ export function savedWhere(i: SavedWhereInput): I18nKey | undefined {
   if (i.pending > 0) return 'sync.queuedSignal';
   return undefined;
 }
+
+/** The worker screens (hata-14): with a live sync the «will be sent when there is signal» line shows only while THIS record still waits in the outbox; once the server has it, no line. Without a server the calm «on this phone» line stays. */
+export function workerSentLine(i: { connected: boolean; waiting: boolean }): I18nKey | undefined {
+  if (!i.connected) return 'worker.queued';
+  return i.waiting ? 'sync.queuedSignal' : undefined;
+}
