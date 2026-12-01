@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { fixClock } from './helpers/clock';
 
-test('the crop detail shows its illustration and opens the recorded planting source', async ({ page, baseURL }) => {
+test('the crop detail shows its illustration and lists its recorded plantings', async ({ page, baseURL }) => {
   const origin = new URL(baseURL!).origin;
   await page.setViewportSize({ width: 375, height: 812 });
   await page.route('**/*', (route) => new URL(route.request().url()).origin === origin ? route.continue() : route.abort());
@@ -14,15 +14,13 @@ test('the crop detail shows its illustration and opens the recorded planting sou
   const detail = page.getByTestId('crop-detail');
   await expect(detail.locator('svg[data-crop="spinach"]')).toBeVisible();
   await expect(detail.locator('[lang="la"]')).toHaveText('Spinacia oleracea');
-  const tally = detail.getByTestId('tap-number');
-  expect((await tally.boundingBox())?.height).toBeGreaterThanOrEqual(56);
-  await tally.click();
-  const source = detail.getByTestId('crop-planting-source');
-  await expect(source.getByRole('dialog')).toBeVisible();
-  await expect(source).toContainText('Κάτω Κάμπος');
-  await expect(source).toContainText('Πάχη Παραλιακό');
-  await source.getByTestId('sheet-close').click();
-  await expect(source).toHaveCount(0);
+  // dv-18: the number tile is gone; the recorded plantings are the rows of the one list, 56 px or more each
+  await expect(detail.getByTestId('tap-number')).toHaveCount(0);
+  const rows = detail.getByTestId('detail-planting');
+  await expect(rows).toHaveCount(2);
+  await expect(detail.getByTestId('crop-plantings-list')).toContainText('Κάτω Κάμπος');
+  await expect(detail.getByTestId('crop-plantings-list')).toContainText('Πάχη Παραλιακό');
+  for (const i of [0, 1]) expect((await rows.nth(i).boundingBox())?.height).toBeGreaterThanOrEqual(56);
   await page.setViewportSize({ width: 320, height: 812 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

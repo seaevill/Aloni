@@ -19,18 +19,6 @@
   border-top: var(--bw-1) solid var(--line);
   padding-top: var(--rs-10);
 }
-.crop-planting summary {
-  align-content: center;
-  color: var(--fg);
-  cursor: pointer;
-  min-height: var(--tile);
-  overflow-wrap: anywhere;
-}
-.crop-planting summary small {
-  color: var(--muted);
-  display: block;
-  margin-top: var(--rs-4);
-}
 .crop-weather-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(var(--col-min-7), 1fr));
@@ -54,11 +42,10 @@
 }
 
 .crop-detail-hero {
-  display: grid;
-  gap: var(--sp-8);
-  justify-items: center;
-  padding-block: var(--sp-16) var(--sp-24);
-  text-align: center;
+  align-items: center;
+  display: flex;
+  gap: var(--sp-12);
+  padding-block: var(--sp-8);
 }
 
 .crop-detail-art {
@@ -66,9 +53,14 @@
   background: var(--lime-soft);
   border-radius: 50%;
   display: flex;
+  flex: none;
   justify-content: center;
-  margin-block-end: var(--sp-4);
-  padding: var(--sp-16);
+  padding: var(--sp-4);
+}
+
+.crop-detail-art .ds-crop {
+  height: calc(var(--tile) - var(--sp-12));
+  width: calc(var(--tile) - var(--sp-12));
 }
 
 .crop-detail-hero .ds-title,
@@ -82,10 +74,6 @@
   font-style: italic;
 }
 
-.crop-detail-source {
-  display: grid;
-  margin-block-end: var(--sp-16);
-}
 .crop-tile { gap:var(--sp-12); }
 .crop-tile .crop-tile-name { flex:1; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-4); }
 .crop-tile .crop-tile-name strong { font-size:var(--fs-row); }
@@ -132,3 +120,14 @@
 .list-count { background: var(--card); border: var(--bw-1) solid var(--line); border-radius: var(--r-card); color: var(--fg); display: flex; flex: 0 0 auto; flex-direction: column; font: inherit; gap: var(--sp-2); min-height: var(--tap); padding: var(--sp-4) var(--sp-12); text-align: start; }
 .list-count small { color: var(--muted); font-size: var(--fs-14); }
 .list-count strong { font-size: var(--fs-18); font-variant-numeric: tabular-nums; }
+
+/* dv-18: small header (44 px drawing beside the name), the status line, the ONE Φυτεύσεις list */
+.crop-detail-name { min-width: 0; }
+.crop-detail-hero .ds-title { font-size: var(--fs-title); overflow-wrap: anywhere; }
+.crop-detail-hero .latin { font-size: var(--fs-meta); }
+.crop-status { color: var(--fg); font-weight: 600; margin: 0 0 var(--sp-8); }
+.crop-planting-row { margin: 0 0 var(--sp-8); padding: 0; }
+.crop-planting-row .row { box-shadow: none; margin: 0; min-height: var(--tile-row); padding-block: var(--sp-8); }
+.crop-planting-text { display: grid; gap: var(--sp-2); min-width: 0; }
+.crop-planting-text small { color: var(--muted); font-weight: 500; overflow-wrap: anywhere; }
+.crop-weather-fold summary { align-content: center; cursor: pointer; display: grid; font-weight: 700; min-height: var(--tile); }

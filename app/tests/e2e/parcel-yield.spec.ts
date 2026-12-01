@@ -44,8 +44,9 @@ test('real farm: 0,8 στρ. and two harvest records (30 + 20 crates) show 62,5 
   // archiving the planting hides it from the lists but the harvests happened: they still count, tagged
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').first().click();
+  await page.getByTestId('detail-planting').first().click();
   await page.getByTestId('planting').getByRole('button', { name: 'Αρχειοθέτηση' }).click();
-  await expect(page.getByTestId('planting')).toHaveCount(0);
+  await expect(page.getByTestId('detail-planting')).toHaveCount(0);
   await openParcel(page);
   await expect(page.getByTestId('yield-value')).toContainText('62,5 κλούβες/στρ.');
   await expect(page.getByTestId('yield-archived')).toContainText('Περιλαμβάνει 50 κλούβες από αρχειοθετημένες φυτείες');

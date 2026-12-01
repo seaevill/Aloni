@@ -42,9 +42,10 @@ test('add a planting offline: area kept as typed, bigger-than-parcel only warns,
   await page.getByTestId('planting-save').click(); // the warning did not block saving
 
   await expect(page.getByTestId('toast')).toContainText('Η φύτευση αποθηκεύτηκε');
-  const line = page.getByTestId('planting');
+  const line = page.getByTestId('detail-planting');
   await page.getByTestId('crop-open').first().click();                                   // the plantings are on the crop page
-  await expect(line).toContainText('Κάτω Κάμπος · 0,75 στρ.');
+  await expect(line).toContainText('Κάτω Κάμπος');
+  await expect(line).toContainText('0,75 στρ.');
   await expect(line).toContainText('Σε συγκομιδή');
   await expect(page.getByTestId('sync-chip')).toContainText('Θα σταλεί όταν συνδεθεί λογαριασμός');
 
@@ -53,7 +54,8 @@ test('add a planting offline: area kept as typed, bigger-than-parcel only warns,
   await page.getByTestId('crop-open').first().click();
   await expect(line).toContainText('0,75 στρ.');
 
-  await line.getByRole('button', { name: 'Αρχειοθέτηση' }).click();
+  await line.click();                                                                    // the row opens the planting sheet
+  await page.getByTestId('planting').getByRole('button', { name: 'Αρχειοθέτηση' }).click();
   await expect(line).toHaveCount(0);
   await page.getByTestId('toast').getByRole('button', { name: 'Αναίρεση' }).click();
   await expect(line).toContainText('Κάτω Κάμπος');
@@ -98,5 +100,5 @@ test('while the demo farm is active no planting can be added, and the demo shows
   await expect(page.getByTestId('planting-add')).toHaveCount(0);
   await expect(page.locator('main .card')).toHaveCount(10);
   await page.getByTestId('crop-open').first().click();
-  await expect(page.getByTestId('planting').first()).not.toContainText('harvesting');
+  await expect(page.getByTestId('detail-planting').first()).not.toContainText('harvesting');
 });

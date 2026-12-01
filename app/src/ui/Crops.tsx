@@ -1,38 +1,26 @@
 import { useState } from 'preact/hooks';
 import { useBack } from './backstack';
-import { activeFarm, dataVersion, db, loadDemo, realFarmId } from '../db';
+import { activeFarm, loadDemo, realFarmId } from '../db';
 import { t } from '../i18n';
-import { formatArea, formatQty } from '../i18n/format';
-import { formatDate } from '../i18n';
+import { formatQty } from '../i18n/format';
 import { plantingWait } from '../summary/wait';
-import { waitLine } from './waitLine';
 import { instantOf } from '../spray/time';
-import { archived, restored } from '../parcels/parcel'; // generic: set / clear deleted_at
-import { validDate } from '../plantings/planting';
-import { put } from '../repo';
 import type { Row } from '../db/schema';
 import { SeasonCalendar } from './SeasonCalendar';
 import { CropDetail } from './CropDetail';
 import { AppBar, Chip, CropIcon, type Tone } from './ds';
-import { EditTrail } from './EditTrail';
-import { PlantingForm, STATUS_KEYS } from './PlantingForm';
+import { PlantingForm } from './PlantingForm';
 import { openSheet, tab } from './nav';
 import { cropsInUse } from '../summary/counts';
 import { nameOf, Status } from './screens';
-import { EmptyState, UnsyncedMark } from './states';
-import { showUndo } from './Toast';
+import { EmptyState } from './states';
 import { useRows } from './useRows';
 import { matchesRecord, RecordSearch } from './cx/RecordSearch';
 import './crops-v2.css';
 
-const dot = (...xs: string[]): string => xs.filter(Boolean).join(' · ');
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
-const statusText = (v: unknown): string => {
-  const key = typeof v === 'string' ? (STATUS_KEYS as Record<string, (typeof STATUS_KEYS)[keyof typeof STATUS_KEYS]>)[v] : undefined;
-  return key ? t(key) : t('value.unknown'); // the prototype's own words («harvesting») never leak to the screen
-};
 
-/** Crops in use, each with its plantings (parcel · area · sowing date · status). Adding is only for the real farm. */
+/** Crops in use; a tap opens the crop page with its ONE list of plantings. Adding is only for the real farm. */
 export function Crops() {
   const [calendar, setCalendar] = useState(false);
   const [query, setQuery] = useState('');
@@ -49,13 +37,6 @@ export function Crops() {
   const shownCrop = crops.rows?.find((c0) => c0.id === shownId);
   const demo = activeFarm.value !== realFarmId.value;
   const live = plantings.rows?.filter((p) => !p.deleted_at) ?? [];
-  const parcelName = (id: unknown) => { const p = parcels.rows?.find((r) => r.id === id); return p ? String(p.name) : t('value.unknown'); };
-  const archive = async (r: Row) => {
-    await put(db, 'plantings', archived(r, new Date().toISOString()));
-    dataVersion.value++;
-    showUndo(t('planting.archived'), async () => { await put(db, 'plantings', restored(r, new Date().toISOString())); dataVersion.value++; });
-  };
-  const sown = (r: Row) => { const d = text(r.sown_on) || text(r.sown); return validDate(d) ? formatDate(d) : t('value.unknown'); };
   const now = instantOf(new Date()) ?? '';
   const canAdd = !demo && liveParcels.length > 0;
   const waitOf = (p: Row) => plantingWait(String(p.id), now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? []);
@@ -68,28 +49,7 @@ export function Crops() {
     if (ws.every((w) => w.state === 'planned')) return { tone: 'info', key: 'ui.crops.chip.planned' };      // only planned (not sown yet): not «ready to cut»
     return { tone: 'ready', key: 'ui.crops.chip.free' };
   };
-  if (shownCrop) {
-    const mineOf = live.filter((p) => p.crop_id === shownCrop.id);
-    return (
-      <>
-        <CropDetail crop={shownCrop} onBack={() => setShownId(undefined)} />
-        <section class="crop-plantings" data-testid="crop-plantings">
-          <h2>{t('ui.crops.plantings')}</h2>
-          {mineOf.map((p) => (
-            <div class="line" key={p.id} data-testid="planting">
-              <span>{dot(parcelName(p.parcel_id), formatArea(p.area_str as string | number))}</span>
-              <small>{dot(sown(p), statusText(p.status), text(p.variety), text(p.lot_label))}</small>
-              <small data-testid="planting-wait">{waitLine(waitOf(p))}</small>
-              <UnsyncedMark id={p.id} />
-              {!demo && <button class="row" data-testid="planting-edit" onClick={() => setEditing(p)}><span>{t('edit.open')}</span><span aria-hidden="true" class="chev" /></button>}
-              <EditTrail row={p} />
-              {!demo && <button class="btn quiet" onClick={() => void archive(p)}>{t('planting.archive')}</button>}
-            </div>
-          ))}
-        </section>
-      </>
-    );
-  }
+  if (shownCrop) return <CropDetail crop={shownCrop} onBack={() => setShownId(undefined)} onEdit={setEditing} />;
   // Only crops that are really planted are listed (label details for a crop do not make it «grown»); the demo shows its whole list.
   const shown = demo ? crops.rows : crops.rows?.filter((c) => live.some((p) => p.crop_id === c.id));
   const filtered = shown?.filter((r) => matchesRecord(query, nameOf(r)));

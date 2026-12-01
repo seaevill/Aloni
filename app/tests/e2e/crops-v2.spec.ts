@@ -13,7 +13,9 @@ test('the detail offers a 14-day parcel weather panel', async ({ page }) => {
   await spinach.click();
   const detail = page.getByTestId('crop-detail');
   await expect(detail.getByTestId('detail-planting')).toHaveCount(2);
-  const weather = detail.getByTestId('crop-weather').first();
+  await detail.getByTestId('detail-planting').first().click();                         // dv-18: the weather is in the planting sheet, folded
+  const weather = page.getByTestId('planting').getByTestId('crop-weather');
+  await weather.locator('summary').click();
   // dt-8 (31): the panel covers 14 days but lists only the days that HAVE a forecast (no rows of «—»); the Demo forecast has 7 days, and none of them may be dropped
   const rows = weather.getByTestId('crop-weather-day');
   await expect(rows).toHaveCount(7);
