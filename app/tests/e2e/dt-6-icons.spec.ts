@@ -1,10 +1,12 @@
 import { expect, test, type Page } from '@playwright/test';
 import { goTab, openSettings } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
+import { fixClock } from './helpers/clock';
 
 // dt-6: one icon, one meaning (design council findings 56, 57, 58, 65, 67), Demo farm, 375 px.
 test.use({ viewport: { width: 375, height: 812 } });
 async function demo(page: Page): Promise<void> {
+  await fixClock(page);   // dv-10: after 12:00 in Athens the loads line is about tomorrow
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
@@ -27,7 +29,10 @@ test('56: no colour emoji anywhere: the lock on a harvest chip and on the worker
 
 test('57: a shortage of crates and a setup to-do are not a red lock: red is for «do not harvest» only', async ({ page }) => {
   await demo(page);
+  await page.getByTestId('loads-line').click();
+  await expect(page.getByTestId('tomorrow-chip').first()).toBeVisible();
   for (const chip of await page.getByTestId('tomorrow-chip').all()) expect(await chip.evaluate((e) => e.classList.contains('blocked')), await chip.innerText()).toBe(false);
+  await page.getByTestId('sheet-close').click();
   await openSettings(page);
   const missing = page.locator('[data-testid="readiness"] li[data-ok="no"] .badge');
   expect(await missing.count()).toBeGreaterThan(0);
