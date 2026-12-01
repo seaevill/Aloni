@@ -175,6 +175,7 @@ body.ds-sheet-open { overflow:hidden; }
 .today-num { display:block; text-align:start; padding:0; border:0; background:none; font:inherit; color:inherit; min-width:0; }
 .kpi { border:0; font:inherit; color:inherit; text-align:start; }
 button.card.cutline { display:block; width:100%; text-align:start; border:0; font:inherit; color:inherit; }
+html[data-sun] button.card.cutline { min-height:var(--tap); }   /* Daylight mode: a one-line free row is still a 56 px+ target */
 
 /* Waiting-period ring: forest fill on lime-soft; the number in the middle */
 .ds-ring { position:relative; display:inline-flex; flex-direction:column; align-items:center; flex:none; }

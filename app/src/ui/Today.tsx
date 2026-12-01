@@ -177,7 +177,7 @@ function CutTodaySection({ ct, rings, harvests }: { ct: CutToday; rings: Rings; 
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} />)}
       {attention.length > 0 && (
         <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
-          <summary data-testid="today-held"><span>{t('ui.today.holdUnknown', { n: formatQty(attention.length) })}</span><span aria-hidden="true" class="chev" /></summary>
+          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from') ? 'badge blocked' : 'badge unsigned'}>{t('ui.today.holdUnknown', { n: formatQty(attention.length) })}</span><span aria-hidden="true" class="chev" /></summary>
           {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
           {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} />)}
         </details>
