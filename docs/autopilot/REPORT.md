@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 03:15 Atina — yönetici koşusu 20261201-0058
+1. **Uygulamada ne değişti:** Hesaptan çıkılmışken telefonda gönderilmemiş kayıt varsa, eşitleme çipi artık sakin «1 σε αναμονή» yerine uyarı renginde «Αποθηκεύτηκε στο τηλέφωνο. Θα σταλεί όταν συνδεθεί λογαριασμός.» yazıyor. «Αποσύνδεση» düğmesine basınca, gönderilmemiş kayıt varsa önce bir soru çıkıyor (iptal edebilirsin); hiç bekleyen kayıt yoksa soru çıkmıyor. Yeni Yunanca söz yok, mevcut metinler kullanıldı.
+2. **Senin için faydası:** Kayıtların sunucuya gitmeden hesaptan çıkarsan bunu fark edersin; kayıtların sessizce bekleyip sonra başka hesapla gitmesi önleniyor.
+3. **Ne denendi, ne başarısız oldu:** Önce testler yazıldı, eski kodla 3 birim testi kırmızı, düzeltmeyle yeşil (bekçi bunu kendisi doğruladı). Tüm birim testleri (1261), tür ve stil kontrolleri yeşil. Yeni ekran testi (sor / iptal / onayla, uyarı çipi) GitHub'da yeşil. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti. Bilinen küçük boşluk: uygulama açılırken oturum yüklenmeden kısa bir an uyarı çipi görünebilir. «Önce» resmi alınamadı, yalnız «sonra» resimleri var.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-12**, ardından hata-13, hata-14. Bekçi notu: çıkış sorusundaki metin «gönderilmesini bekleyin» diyor ama oturum kapalıyken kayıt gitmez; ileride ayrı bir metin işi düşünülebilir. Telefonda dene: resimler docs/design/v2/shots/hata-11-after-chip.png ve hata-11-after-ask.png.
+5. **Senden gereken karar:** Yok. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#851](https://github.com/seaevill/Aloni/pull/851) (hata-11, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 02:50 Atina — yönetici koşusu 20261201-0036
 1. **Uygulamada ne değişti:** Ekranda görünen bir değişiklik yok. Arka planda: telefonla sunucu arasındaki eşitleme isteği (kayıt gönderme ve fotoğraf yükleme) hiç cevap gelmezse artık 30 saniye sonra bırakılıyor. Hata eşitleme çipine yazılıyor ve bir sonraki tur normal çalışıyor. Önceden cevapsız kalan tek bir istek sonraki bütün eşitlemeleri sessizce durdurabiliyordu.
 2. **Senin için faydası:** Tarlada zayıf ya da kopuk bağlantıda telefon «takılıp» kalmıyor; bağlantı dönünce kayıtlar kendiliğinden gidiyor. Fotoğraflar telefonda kalıyor, hiçbiri silinmiyor; yüklenemeyen fotoğraf her turda yeniden deneniyor.
