@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { AUTH_ENABLED, SYNC_CONNECTED } from '../config';
 import { session } from '../auth/gotrue';
 import { backupStale } from '../backup/warnings';
-import { exportBackupNow } from '../backup/export';
+import { useBackupExport } from './BackupConfirm';
 import { dataVersion, db, lastBackupAt, realFarmId } from '../db';
 import { t, type I18nKey } from '../i18n';
 import { loadController } from '../legal/controller';
@@ -19,6 +19,7 @@ const GAP = ' ';
 export function GoLive() {
   const [items, setItems] = useState<Array<{ key: GoLiveKey; ok: boolean }>>([]);
   const [busy, setBusy] = useState(false); const [result, setResult] = useState<GoLiveResult | undefined>(undefined);
+  const exp = useBackupExport();
   const ver = dataVersion.value; const signedIn = session.value !== undefined; const last = lastBackupAt.value;
   useEffect(() => {
     void (async () => {
@@ -47,7 +48,8 @@ export function GoLive() {
       <ul class="checklist">
         {items.map((i) => { const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge todo', word: t('ready.missing') }; return <li key={i.key} data-testid={`golive-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>; })}
       </ul>
-      {items.some((i) => i.key === 'backup' && !i.ok) && <button class="btn secondary" data-testid="golive-backup-now" onClick={() => void exportBackupNow()}>{t('golive.backup.now')}</button>}
+      {items.some((i) => i.key === 'backup' && !i.ok) && <button class="btn secondary" data-testid="golive-backup-now" onClick={() => void exp.start()}>{t('golive.backup.now')}</button>}
+      {exp.panel}
       <button class="btn" data-testid="golive-start" disabled={!ready || busy} onClick={() => void run()}>{t('golive.start')}</button>
       {busy && <p class="muted" role="status" data-testid="golive-busy">{t('golive.busy')}</p>}
       {result?.ok === false && <p class="msg error" role="alert" data-testid="golive-failed">{t('golive.failed')}<small>{result.message}</small></p>}

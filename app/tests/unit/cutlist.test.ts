@@ -82,3 +82,21 @@ describe('cutFreeWhy (hata-9)', () => {
     expect(cutFreeWhy(r.lines.filter((l) => l.state === 'free'))).toBe(false);
   });
 });
+
+// hata-50 (display only): a planting the per-planting gate calls free keeps state «free» (the gate and the counts are unchanged) but carries its field's re-entry line, so no screen draws it as free.
+import { reiByParcel, reiToday } from '../../src/summary/rei';
+describe('cutToday with a field re-entry line (hata-50)', () => {
+  const links: Row[] = [{ id: 'l1', farm_id: 'f', job_id: 'j1', planting_id: 'a' }];
+  const spray: Row[] = [{ id: 's1', farm_id: 'f', job_id: 'j1', product_id: 'pq', sprayed_at: '2026-11-19T07:00:00Z', phi_days: '7', rei_hours: '48' }];
+  const rei = reiToday(parcels, NOW, '2026-11-19', plantings, links, spray, LABS);
+  it('the sibling planting (not sprayed) stays state free but carries the field line; the sprayed one is held and carries none', () => {
+    const r = cutToday(parcels, plantings, links, spray, name, NOW, LABS, reiByParcel(rei));
+    const b = r.lines.find((l) => l.id === 'b')!; const a = r.lines.find((l) => l.id === 'a')!;
+    expect(b.state).toBe('free'); expect(b.rei).toMatchObject({ parcelId: 'p1', state: 'running' });
+    expect(a.state).not.toBe('free'); expect(a.rei).toBeUndefined();
+  });
+  it('escape attempt: without the line map nothing changes (the gate itself is untouched), and an unsprayed field has no line', () => {
+    expect(cutToday(parcels, plantings, links, spray, name, NOW, LABS).lines.every((l) => l.rei === undefined)).toBe(true);
+    expect(reiByParcel(reiToday(parcels, NOW, '2026-11-19', plantings, [], [], LABS)).size).toBe(0);
+  });
+});
