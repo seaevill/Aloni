@@ -2,6 +2,7 @@ import { isIos } from '../backup/warnings';
 import './InstallSheet';
 import { ListRow } from './ds/Surfaces';
 import { Bell } from './Bell';
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { useBack } from './backstack';
 import { APP_NAME_EL } from '../config';
@@ -90,7 +91,7 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
           return (
             <div class={i === 0 ? 'd today' : 'd'} key={date} data-testid="wx-day">
               <span class="dn">{dayLabel(date)}</span>
-              <span class="t" data-testid="wx-temp">{d && d.tmin !== undefined && d.tmax !== undefined ? t('wx.temp', { min: tempNumber(d.tmin), max: tempNumber(d.tmax) }) : DASH}</span>
+              <span class="t" data-testid="wx-temp">{dayTemp(d)}</span>
               <span class="r" data-testid="wx-rain">{d && d.rain !== undefined ? (d.rain === 0 ? '' : t('wx.rain', { mm: formatQty(d.rain) })) : DASH}</span>
             </div>
           );
@@ -101,6 +102,15 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
       )}
     </div>
   );
+}
+
+/** The temperature of one day in the 5-day strip: «0,5–15» then «\u00a0°C» in its own span. The text stays «0,5–15\u00a0°C» (dt-3), but a narrow cell can drop the unit under the numbers instead of running into its neighbour (hata-30). */
+function dayTemp(d: Day | undefined): ComponentChildren {
+  if (!d || d.tmin === undefined || d.tmax === undefined) return DASH;
+  const whole = t('wx.temp', { min: tempNumber(d.tmin), max: tempNumber(d.tmax) });
+  const cut = whole.lastIndexOf('\u00a0');
+  if (cut < 0) return whole;
+  return <><span class="tr">{whole.slice(0, cut)}</span><span class="tu">{whole.slice(cut)}</span></>;
 }
 
 /** One line for a field card: today's weather of THAT parcel (information only). Nothing when there is no data. */
