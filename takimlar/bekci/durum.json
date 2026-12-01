@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-01",
   "son_denetim": {
-    "pr": "865",
-    "sha": "3c20a3b15df789938015e51d3a02c6115fa7830b",
-    "takim": "aloni-gelistirme (hata-16 işçi kartı silme)",
-    "karar": "ONAY (app vitest 1287 geçti/18 skip önceden var; tsc ve eslint temiz; worker-card e2e chromium 2/2 yeşil; 133 satır; sunucu SQL yok, 0037 RLS/şeması ile uyumlu; not: sunucu audit logu eski değeri tutar, gizlilik metni değişmedi)"
+    "pr": "871",
+    "sha": "83d37ec9d93769540cd375831f03b8d66a865f9b",
+    "takim": "aloni-gelistirme (hata-17 işçi gözlem formu eksik alan)",
+    "karar": "ONAY (vitest 1287 geçti/18 skip önceden var; tsc ve eslint temiz; worker-view e2e chromium 7/7 yeşil; WorkerApp eski haline dönünce iki yeni test kırmızı; 52 satır; ui.quick.observe.error el/tr/en'de vardı, hi eklendi)"
   },
   "denetim_sayaci": {
-    "onay": 82,
+    "onay": 83,
     "red": 7
   }
 }
