@@ -642,7 +642,7 @@
   "golive.busy": "Veriler yükleniyor… uygulamayı kapatmayın.",
   "golive.failed": "Senkron AÇILMADI. Telefonda hiçbir şey değişmedi; verileriniz güvende, yeniden deneyebilirsiniz.",
   "golive.on": "Senkron açık.",
-  "today.who.none": "Bugün henüz kayıt yok.",
+  "today.who.none": "Bugün henüz ne kesim ne ilaçlama yazıldı.",
   "map.title": "Tarla sınırları (harita)",
   "map.help": "Tarlanın köşelerine dokunun, şekli çift dokunuşla kapatın. Sonra köşeleri sürükleyebilirsiniz.",
   "map.nowebgl": "Harita bu telefonda ya da tarayıcıda açılamıyor.",
