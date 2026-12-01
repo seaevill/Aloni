@@ -1063,13 +1063,13 @@
       "baslik": "[Detay] Telefona yakışan formlar (bulgular 68, 69, 70, 71, 73, 74, 76, 78, 79): yeni ekran en üstten açılır (geri dönüşte yer korunur), iOS dokunma parlaması kalkar, yapışkan düğme ve artı düğmesi içeriği örtmez, formlarda alt sekmeler gizli, ad alanlarında büyük harfle başlama, kodlarda otomatik düzeltme kapalı, 39 alanda klavye «ileri/bitti» ipucu, doz birimi dozun altında çip, müşteri telefonu tel:, sayfa kaydırması alt sayfadan taşmaz. Bitti sayılır: her bulgu için e2e ya da birim testi, mevcut form testleri değişmeden yeşil. ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-5-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 20; council/3-details.md toplu iş 5",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-01",
-        "sonuc": "PR #850 açık: bekçi ONAY 22e05bc; CI kendi testinde (dt-5-forms:71, bir kutuda enterkeyhint yok) düştü, düzeltme yolda.",
+        "sonuc": "Birleşti (PR #850, squash 0418f99), gece koşusu: bekçi ONAY ed6ed02 = PR başı, tüm CI kapıları yeşil; test 74 CI WebKit enterKeyHint özelliğini tanımadığı için öznitelikten okuyor.",
         "pr": 850
       },
       "gosterim": true
