@@ -15,7 +15,7 @@ test('gallery sheet: look, facts with their reasons, and every way to close it',
   expect(await sheet.locator('h2').evaluate((e) => [parseFloat(getComputedStyle(e).fontSize), getComputedStyle(e).fontWeight])).toEqual([20, '700']);
   await expect(sheet.locator('.ds-sheet-icon svg[data-crop="spinach"]')).toBeVisible();
   expect((await page.getByTestId('sheet-close').boundingBox())!.height).toBeGreaterThanOrEqual(56);
-  await expect(sheet.locator('.ds-fact[data-known="no"]')).toContainText('δεν έχει καταγραφεί');   // unknown is written with its reason
+  await expect(sheet.locator('.ds-fact[data-known="no"]')).toContainText('δεν έχει γραφτεί κοπή');   // unknown is written with its reason
   await expect(sheet.locator('h2')).toBeFocused();
   await expect.poll(() => page.evaluate(() => document.body.classList.contains('ds-sheet-open'))).toBe(true);
   await page.keyboard.press('Escape');                                                      // 1. Escape
