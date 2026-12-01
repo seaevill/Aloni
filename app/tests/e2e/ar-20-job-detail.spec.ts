@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { closeSheetAndSettle } from './helpers/sheet';
 
 // ar-20: tapping an overdue (or today's) job card on Σήμερα opens its detail: why it is late (the worker's reason, or that none was written), how it was to be done (as stored), the stored weather of its day next to today's,
 // «if sprayed now, cut from» ONLY from a signed label, and NO verdict on soil or spraying (that is the agronomist's call). The clock is fixed: today is 2026-11-20 in Athens.
@@ -92,7 +93,7 @@ test('the weather of the planned day sits next to today; a day that is not store
   await expect(wx).toContainText('Άνεμος 12 km/h · ριπές 31 km/h · βροχή 0 mm');
   await expect(wx).toContainText('Άνεμος 7 km/h · ριπές 15 km/h · βροχή —');
   // the planned day is removed from the stored weather: it is said, not filled in from today or a neighbour
-  await page.getByTestId('sheet-close').click();
+  await closeSheetAndSettle(page);
   await writeRow(page, 'weather', undefined, { ...weather, days: [{ date: '2026-11-20', wind_kmh: 7, gust_kmh: 15, rain_mm: 0 }, { date: '2026-11-19', wind_kmh: 40, gust_kmh: 60, rain_mm: 9 }] });
   await page.reload();
   await page.getByTestId('jobs-overdue').getByTestId('job-planned').first().click();
