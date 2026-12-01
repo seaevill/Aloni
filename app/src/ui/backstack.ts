@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'preact/hooks';
 import { signal } from '@preact/signals';
 import { dirty } from '../pwa/update';
+import { pushEntry, writeSheet } from './nav';
 
 // The Back gesture closes the open sub-screen instead of leaving the app (T7, 2026-11-19). A screen that opens a sub-screen or a form calls `useBack(active, close)`: opening pushes a history entry,
 // Back (popstate) calls `close`, and closing from the screen's own button removes the entry again. A form with something typed (`askIfDirty`) first ASKS «Να φύγω χωρίς αποθήκευση;».
@@ -19,7 +20,7 @@ function listen(): void {
   if (listening) return;
   listening = true;
   window.addEventListener('popstate', () => {
-    if (skip > 0) { skip -= 1; return; }
+    if (skip > 0) { skip -= 1; writeSheet(); return; }      // a screen's own entry went away: the entry under it may still name the sheet that just closed (hata-44)
     stack.pop()?.handle();
   });
 }
@@ -31,7 +32,7 @@ function leave(entry: Entry): void {
   if (isAloni()) { skip += 1; history.back(); }
 }
 
-export function useBack(active: boolean, close: () => void, askIfDirty = false): void {
+export function useBack(active: boolean, close: () => void, askIfDirty = false, isSheet = false): void {
   const pushed = useRef(false);
   const closeRef = useRef(close); closeRef.current = close;
   const dirtyRef = useRef(askIfDirty); dirtyRef.current = askIfDirty;
@@ -48,7 +49,7 @@ export function useBack(active: boolean, close: () => void, askIfDirty = false):
   };
   useEffect(() => {
     listen();
-    if (active && !pushed.current) { history.pushState({ aloni: 1 }, '', location.href); pushed.current = true; stack.push(entry.current); }
+    if (active && !pushed.current) { pushEntry(isSheet); pushed.current = true; stack.push(entry.current); }
     if (!active && pushed.current) { pushed.current = false; leave(entry.current); }
   }, [active]);
   useEffect(() => () => {      // the screen goes away (another tab, another farm): its history entry and a pending question go with it
