@@ -25,7 +25,7 @@ export function DetailSheet({ heading, icon, onClose, children, testid, history 
       <section class="ds-sheet m-sheet" role="dialog" aria-modal="true" aria-labelledby="ds-sheet-title">
         <div class="ds-sheet-grab" data-testid="sheet-handle" onPointerDown={(e) => { drag.current = e.clientY; e.currentTarget.setPointerCapture(e.pointerId); }} onPointerUp={(e) => { if (drag.current !== undefined && e.clientY - drag.current > 60) onClose(); drag.current = undefined; }}><span class="ds-sheet-handle" aria-hidden="true" /></div>
         <header class="ds-sheet-head">
-          {icon !== undefined && <span class="ds-sheet-icon" aria-hidden="true">{icon}</span>}
+          <span class="ds-sheet-icon" aria-hidden="true">{icon ?? <Icon name="info" />}</span>   {/* one rule (dt-4, finding 50): the slot is always there; a sheet with no picture of its own shows the info icon */}
           <h2 id="ds-sheet-title" tabIndex={-1} ref={head}>{heading}</h2>
           <button type="button" class="ds-sheet-close" data-testid="sheet-close" aria-label={t('ui.sheet.close')} onClick={onClose}><Icon name="x-mark" /></button>
         </header>

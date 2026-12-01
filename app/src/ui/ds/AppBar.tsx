@@ -15,16 +15,17 @@ import { Icon } from '../icons/Icon';
 /** How many app bars are mounted: while one is, it draws the Demo strip itself and the shell's own (sticky) strip stays away. */
 export const appBars = signal(0);
 
-export type AppBarBack = { label: string; onClick: () => void };
+export type AppBarBack = { label: string; onClick: () => void; testid?: string };
 
+// dt-4: a screen that draws its own <h1> (a form, a detail) passes no `heading`: the bar then shows that h1's text small once it has scrolled away.
 export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
-  heading: string; subtitle?: ComponentChildren; back?: AppBarBack;
+  heading?: string; subtitle?: ComponentChildren; back?: AppBarBack;
   actions?: ComponentChildren; aside?: ComponentChildren; testid?: string;
 }) {
   const bar = useRef<HTMLDivElement>(null);
   const title = useRef<HTMLHeadingElement>(null);
   const strip = useRef<HTMLDivElement>(null);
-  const [state, setState] = useState({ line: false, title: false, strip: false });
+  const [state, setState] = useState({ line: false, title: false, strip: false, own: '' });
   const demo = activeFarm.value === DEMO_FARM_ID;
   const inBar = back === undefined;
   useLayoutEffect(() => { appBars.value += 1; return () => { appBars.value -= 1; }; }, []);
@@ -34,24 +35,25 @@ export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
       if (barEl === null) return;
       const barBottom = barEl.getBoundingClientRect().bottom;
       const gone = (el: HTMLElement | null): boolean => el !== null && el.getBoundingClientRect().bottom <= barBottom;   // scrolled up under the bar
-      const next = { line: window.scrollY >= 8, title: gone(title.current), strip: gone(strip.current) };
-      setState((s) => (s.line === next.line && s.title === next.title && s.strip === next.strip ? s : next));
+      const own = title.current === null ? barEl.parentElement?.querySelector('h1') ?? null : null;      // the screen's own title (no `heading` given)
+      const next = { line: window.scrollY >= 8, title: gone(title.current ?? own), strip: gone(strip.current), own: own?.textContent ?? '' };
+      setState((s) => (s.line === next.line && s.title === next.title && s.strip === next.strip && s.own === next.own ? s : next));
     };
     on(); window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
-  const h1 = <h1 class="ds-appbar-title" tabIndex={-1} ref={title}>{heading}</h1>;
+  const h1 = heading === undefined ? null : <h1 class="ds-appbar-title" tabIndex={-1} ref={title}>{heading}</h1>;
   return (
     <>
       <div class="ds-appbar" ref={bar} data-testid={testid ?? 'appbar'} data-mode={inBar ? 'title' : 'back'} data-line={state.line ? 'yes' : 'no'}>
-        {back !== undefined && <button type="button" class="ds-appbar-back" data-testid="appbar-back" onClick={back.onClick}><Icon name="back" /><span>{back.label}</span></button>}
-        {inBar ? h1 : <span class="ds-appbar-small" data-shown={state.title ? 'yes' : 'no'} aria-hidden="true" data-testid="appbar-small">{heading}</span>}
+        {back !== undefined && <button type="button" class="ds-appbar-back back" data-testid={back.testid ?? 'appbar-back'} onClick={back.onClick}><Icon name="back" /><span>{back.label}</span></button>}
+        {inBar ? h1 : <span class="ds-appbar-small" data-shown={state.title ? 'yes' : 'no'} aria-hidden="true" data-testid="appbar-small">{heading ?? state.own}</span>}
         {demo && <span class="ds-appbar-chip" data-shown={state.strip ? 'yes' : 'no'} data-testid="demo-chip" aria-hidden={state.strip ? undefined : 'true'}>{t('badge.demo')}</span>}
         {inBar && aside}
         {actions !== undefined && <span class="ds-appbar-actions" data-testid="appbar-actions">{actions}</span>}
       </div>
       <div class="ds-appbar-strip" ref={strip}><DemoRibbon /></div>
-      {!inBar && <div class="ds-appbar-titlerow">{h1}{aside}</div>}
+      {!inBar && h1 !== null && <div class="ds-appbar-titlerow">{h1}{aside}</div>}
       {subtitle !== undefined && <p class="ds-appbar-sub">{subtitle}</p>}
     </>
   );

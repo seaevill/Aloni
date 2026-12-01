@@ -12,6 +12,7 @@ import { useSubmit } from './useSubmit';
 import type { Row } from '../db/schema';
 import { showUndo } from './Toast';
 import { applyEdit, commaText } from '../records/edits';
+import { BackBar } from './BackBar';
 
 export const STATUS_KEYS: Record<Status, I18nKey> = {
   planned: 'planting.status.planned', growing: 'planting.status.growing', harvesting: 'planting.status.harvesting', finished: 'planting.status.finished',
@@ -58,6 +59,7 @@ export function PlantingForm({ parcels, onDone, existing }: { parcels: Row[]; on
 
   return (
     <section>
+      <BackBar onBack={onDone} />
       <h1>{t(titleKey)}</h1>
       {/* TODO(B2): Preview only until planting geometry is persisted. Never replaces typed area. */}
       {import.meta.env.DEV && import.meta.env.VITE_DS_GALLERY === 'true' && validBoundary(parcel?.boundary) && <PlantingSketchDraw key={parcelId} parcel={parcel.boundary} />}

@@ -18,6 +18,7 @@ test('a «Αύριο φεύγουν» row opens who orders it (per customer), wh
   await page.getByTestId('order-save').click();
   await expect(page.getByTestId('order-saved')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
+  await page.getByTestId('loads-line').click();                                                  // dv-10: line → board → crop
   await page.getByTestId('tomorrow-open').filter({ hasText: 'Μαϊντανός' }).click();
   const sheet = page.getByTestId('tomorrow-sheet');
   const mine = sheet.getByTestId('tomorrow-customer').filter({ hasText: 'Μαρία Παπά' });
@@ -32,6 +33,7 @@ test('a «Αύριο φεύγουν» row opens who orders it (per customer), wh
   await expect(loaded).toContainText('Φορτώθηκε');
   await expect(loaded.locator('svg[data-icon="check"]')).toHaveCount(1);   // dv-5: the check is drawn by the icon set, not typed into the string
   await sheet.getByTestId('sheet-close').click();
+  await page.getByTestId('loads-line').click();
   await page.getByTestId('tomorrow-open').filter({ hasText: 'Μαϊντανός' }).click();
   await expect(page.getByTestId('tomorrow-sheet').getByTestId('tomorrow-customer').filter({ hasText: 'Μαρία Παπά' }).locator('xpath=..').getByTestId('tomorrow-loaded')).toContainText('Φορτώθηκε');
   await page.getByTestId('tomorrow-sheet').getByTestId('tomorrow-customer').filter({ hasText: 'Μαρία Παπά' }).locator('xpath=..').getByTestId('tomorrow-loaded').click();

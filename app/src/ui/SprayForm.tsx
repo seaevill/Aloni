@@ -103,10 +103,8 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
 
   return (
     <section class="detail spray-v2">
-      <header class="band">
-        <BackBar onBack={() => onDone(false)} testId="spray-back" form />
-        <h1 tabIndex={-1}>{t('spray.add')}</h1>
-      </header>
+      <BackBar onBack={() => onDone(false)} testId="spray-back" form />
+      <h1 tabIndex={-1}>{t('spray.add')}</h1>
       {inMix > 0 && <p class="msg" role="status" data-testid="spray-mix-note">{t('spray.mix.note', { n: inMix })}</p>}
       {needs && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-needs">{t('spray.needs')}</p>}
       <h2 class="step" data-done={sel.length > 0 ? 'yes' : 'no'}>{t('spray.plantings')}</h2>

@@ -1,3 +1,4 @@
+.weekly-report-controls { display: contents; }   /* dt-4: the app bar inside it must stick to the page, not to this wrapper */
 .weekly-report-print-title { display: none; }
 .weekly-report summary { align-content: center; min-height: var(--tap); cursor: pointer; }
 .weekly-report ul { padding-inline-start: var(--sp-24); }

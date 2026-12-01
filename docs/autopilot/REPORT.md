@@ -12,6 +12,24 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 07:50 Atina — yönetici koşusu 20261201-0511
+1. **Uygulamada ne değişti:** Ekranın üstündeki «yedek alınmadı» uyarısı artık daha akıllı. Gerçek çiftlikte telefonda kayıt varken son yedek hiç yoksa ya da 7 günden eskiyse çıkıyor. Uyarıya dokununca doğrudan yedek sayfası («Αντίγραφο δεδομένων») açılıyor. Demo çiftlikte hiç görünmüyor. Yeni Yunanca söz yok, uygulamadaki mevcut sözler kullanıldı.
+2. **Senin için faydası:** Telefon bozulur ya da kaybolursa ilaçlama ve hasat kayıtların gitmesin diye yedeği unuttuğunda uygulama haber veriyor ve yedeğe tek dokunuşla götürüyor. Önceden uyarı yalnız gönderilmemiş kayıt varken çıkıyordu ve Demo'da da gereksiz görünüyordu.
+3. **Ne denendi, ne başarısız oldu:** Önce testler yazıldı: eski kodla kırmızı, yeni kodla yeşil. Testler şunları sınıyor: uyarı görünüyor, yedek sayfasını açıyor, yedekten sonra kayboluyor, saat 8 gün ileri alınınca geri geliyor ve Demo'da hiç çıkmıyor. Tüm birim testleri (1299), tür ve stil kontrolleri yeşil. Bekçi hepsini kendisi koşturdu ve eski uyarının hiçbir işinin kaybolmadığını kontrol etti. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti.
+4. **Önerim:** Telefonda dene: gerçek çiftlikte, yedek almadan bir kayıt gir; üstte uyarı çıkmalı, dokununca yedek sayfası açılmalı, yedek alınca kaybolmalı. Sıradaki onaylı iş **dv-11** (Παραγγελίες sekmesi). Bu bir tasarım işi; önce sana resim gösterilecek, sen onaylamadan birleşmeyecek.
+5. **Senden gereken karar:** Uyarı eskisi gibi her sekmede görünüyor, yalnız Σήμερα'da değil. Böyle kalsın mı? Ayrıca ekip, «yeniden açınca Demo ve sekme kalır» testinin ara sıra düştüğünü fark etti; bu PR'dan değil, ayrı bir hata işi olarak sıraya girebilir. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#879](https://github.com/seaevill/Aloni/pull/879) (tp-2, birleşti; önce/sonra resimleri PR'da). Kod işi: 1 Aralık 4/12. Birleşti ≠ canlıda.
+
+## 2026-12-01 07:05 Atina — yönetici koşusu 20261201-0446
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Yalnız bir otomatik test düzeltildi: «sahip iş verir, işçi yapar, iş sahibin «Έγιναν σήμερα» listesine düşer» testi gece yarısından sonraki ilk 5 dakikada yanlışlıkla kırmızı oluyordu. Test artık iki telefonun saatini aynı günün öğlesine sabitliyor.
+2. **Senin için faydası:** Gece koşularında bu test sebepsiz kırmızı çıkıp işleri durdurmuyor; kırmızı görünce gerçekten bir sorun var demek.
+3. **Ne denendi, ne başarısız oldu:** Takım ve bekçi ayrı ayrı saati gece 00:02'ye sabitleyince eski testin düştüğünü gösterdi (sorunun kaynağı bu). Düzeltmeyle test yeşil. Bekçi uygulamanın «bugün» kararının işin bitiş saatine bağlı kaldığını, sabitlemenin gerçek bir hatayı gizlemediğini kontrol etti. GitHub'da tüm kontroller (iPhone motoru dahil) ilk denemede yeşil, PR birleşti.
+4. **Önerim:** Sıradaki onaylı iş **tp-2** (Σήμερα'da yedeğin kaç günlük olduğunu gösteren satır). dv-9, dv-10, dt-4, hata-4 ve hata-30 ana oturumda; tasarım işleri 05:00'ten beri yine senin görsel onayını bekleyecek.
+5. **Senden gereken karar:** Bu iş için yok. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#874](https://github.com/seaevill/Aloni/pull/874) (hata-29, birleşti). Kod işi: 1 Aralık 3/12. Birleşti ≠ canlıda.
+
 ## 2026-12-01 06:38 Atina — yönetici koşusu 20261201-0419
 1. **Uygulamada ne değişti:** İşçi ekranında «Σημείωση» (gözlem) formunda tarla ya da gözlem türü seçilmeden kaydet düğmesine basınca ekran artık sessiz kalmıyor: kırmızı bir uyarı çıkıyor ve ekran odağı o uyarıya gidiyor. Yunanca uyarı uygulamada zaten vardı (yeni söz yok); yalnız Hintçe karşılığı eklendi.
 2. **Senin için faydası:** İşçi gözlemi kaydettiğini sanıp gitmiyor; neyin eksik olduğunu görüyor. Önceden düğme sessizce hiçbir şey yapmıyordu ve not kaybolabiliyordu.

@@ -7,6 +7,7 @@ import { buildAdjustment, buildReceipt, type Direction } from '../stock/stock';
 import { useSubmit } from './useSubmit';
 import type { Row } from '../db/schema';
 import { MediaThumb } from './Photos';
+import { BackBar } from './BackBar';
 
 const qtyKey = 'stock.error.qty';
 
@@ -34,6 +35,7 @@ export function ReceiveForm({ product, onDone }: { product: Row; onDone: () => v
   };
   return (
     <section>
+      <BackBar onBack={onDone} />
       <h1>{t('stock.receive')}</h1>
       <label class="field">{t('stock.field.batch')}
         <input class="input" data-kind="code" value={batch} autoComplete="off" onInput={(e) => setBatch((e.target as HTMLInputElement).value)} />
@@ -71,6 +73,7 @@ export function AdjustForm({ lot, onDone }: { lot: Row; onDone: () => void }) {
   };
   return (
     <section>
+      <BackBar onBack={onDone} />
       <h1>{t('stock.adjust')}</h1>
       <h2>{t('stock.dir.title')}</h2>
       <div class="seg two">

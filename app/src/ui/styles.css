@@ -69,6 +69,7 @@ html[data-sun] .btn.secondary { background-color:var(--white); border:var(--bw-2
 .badge.unsigned, .badge.changed, .badge.warn { background:var(--amber-bg); color:var(--amber-fg); }
 .badge.blocked { background:var(--danger); color:var(--white); display:flex; border-radius:var(--r-sm); padding:var(--sp-8) var(--sp-10); margin:var(--sp-6) 0; }
 .card.blocked { border:var(--bw-2) solid var(--danger); }
+.chip.backup-row { display:flex; flex-direction:column; align-items:flex-start; gap:var(--sp-4); }
 .chip.calm, .chip.ok { background:var(--calm-bg); color:var(--calm-fg); }
 .btn.big, .seg.big button { min-height:var(--tap-big); font-size:var(--fs-18); }
 .badge.calm { background:var(--calm-bg); color:var(--calm-fg); }
@@ -112,9 +113,6 @@ h3 { font-size:var(--fs-18); font-weight:700; margin:var(--sp-12) 0 var(--sp-6);
 .row { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:var(--tap); padding:0 var(--sp-14); font:inherit; font-weight:700; background:var(--card); color:var(--fg); border:0; border-radius:var(--r-card); box-shadow:var(--shadow-card); margin:0 0 var(--sp-10); text-align:start; }
 .chev { display:inline-block; width:var(--sp-10); height:var(--sp-10); border-top:var(--bw-2) solid currentColor; border-right:var(--bw-2) solid currentColor; transform:rotate(45deg); }
 .chev.back-chev { transform:rotate(-135deg); }
-.topbar { position:sticky; top:0; z-index:2; display:flex; align-items:center; gap:var(--sp-8); background:var(--bar); backdrop-filter:blur(var(--sp-12)); padding:var(--sp-8) 0; margin:0 0 var(--sp-8); }
-.topbar h1 { margin:0; font-size:var(--fs-20); }
-.topbar .back { display:inline-flex; align-items:center; gap:var(--sp-6); min-height:var(--tap); background:none; border:0; font:inherit; font-weight:700; color:var(--green); }
 .card.field .badge { display:flex; border-radius:var(--r-sm); padding:var(--sp-8) var(--sp-10); margin:var(--sp-6) 0 0; }
 
 /* One badge system: signed = green/lime, unsigned = amber, blocked = red, info = grey. Every badge has an icon AND a word (colour is never the only signal). */
@@ -182,13 +180,7 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 /* parcel detail: a long value (product · date) goes under its label instead of squeezing into the right column */
 .fact.stack { flex-direction:column; gap:var(--sp-2); }
 
-/* a dark header band on a detail screen (prototype) */
-.detail .band { background:var(--forest-2); color:var(--white); margin:0 calc(-1 * var(--sp-16)) var(--sp-12); padding:var(--sp-4) var(--sp-16) var(--sp-14); border-radius:0 0 var(--r-card) var(--r-card); }
-.detail .band h1 { color:var(--white); margin:0; }
-.detail .band .topbar { background:none; backdrop-filter:none; position:static; margin:0; padding:0; }
-.detail .band .back { color:var(--white); }
 
-.detail .band .latin { margin:0; font-style:italic; color:var(--white); }
 /* Αποθήκη, prototype layout: dark band, type filters, product cards with tags */
 .filters { display:flex; flex-wrap:nowrap; overflow-x:auto; gap:var(--sp-8); margin:0 0 var(--sp-12); }
 .tag-btn { flex:0 0 auto; min-height:var(--tap); padding:0 var(--sp-12); font:inherit; border-radius:var(--r-btn); border:var(--bw-2) solid var(--line); background:var(--card); color:var(--fg); }
@@ -202,7 +194,6 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 .wx.dark .wx-source { color:var(--white); margin:var(--sp-8) 0 0; font-size:var(--fs-14); }
 .wx.dark .wx-source strong { text-decoration:underline; }
 
-@media print { .detail .band { background:none; color:inherit; margin:0 0 var(--sp-8); padding:0; } .detail .band h1 { color:inherit; } }
 
 /* Worker screen (theme B): the three actions sit in a tray that stays at the bottom of the screen on a blurred bar; the buttons are 72 px */
 .worker-tray { width:calc(100% + 2 * var(--sp-16)); max-width:none; position:sticky; bottom:0; z-index:3; margin:var(--sp-16) calc(-1 * var(--sp-16)) 0; padding:var(--sp-8) var(--sp-16) calc(var(--sp-8) + env(safe-area-inset-bottom)); background:var(--bar); }
@@ -293,6 +284,7 @@ section.today .today-head.band { padding-block:var(--sp-12); }
 .cond { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-8) var(--sp-14); margin:0 0 var(--sp-12); }
 .cond-title { position:absolute; top:var(--sp-8); inset-inline-end:var(--sp-14); z-index:1; display:flex; align-items:center; gap:var(--sp-4); min-height:var(--tap); background:none; border:0; padding:0; font:inherit; font-weight:700; color:var(--fg); text-align:start; }
 .wx-card { margin:0; }
+.wx-card .wx-none { margin:0; min-height:var(--tap); box-sizing:border-box; display:flex; align-items:center; padding-inline-end:calc(var(--tap) + var(--sp-24)); }   /* hata-35: the no-location prompt is a tap target (the whole card opens the weather sheet): never under the tap minimum, in any language, while the stored weather has not arrived */
 .wx-now { margin:0; min-height:var(--tap); display:flex; align-items:center; padding-inline-end:calc(var(--tap) + var(--sp-24)); }
 .wx-card .wx-source { margin:var(--sp-6) 0 0; font-size:var(--fs-14); color:var(--muted); }
 .cond-line { display:flex; align-items:center; gap:var(--sp-8); flex-wrap:nowrap; margin:var(--sp-8) 0 0; }

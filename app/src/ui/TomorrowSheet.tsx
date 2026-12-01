@@ -18,7 +18,8 @@ import { Icon } from './icons/Icon';
 
 // «Αύριο φεύγουν» → one crop: who ordered it tomorrow (per customer), what the STORE holds against the total (only crates whose record says «store»; old records without a destination are listed apart, never added),
 // and a text to copy for the driver. Information only: nothing is decided and no stock is moved here.
-function TomorrowSheet({ id, close }: SheetProps) {
+function TomorrowSheet({ id: rawId, close }: SheetProps) {
+  const [id, forDay] = rawId.split('|') as [string, string | undefined];   // «slug» = tomorrow's customers; «slug|YYYY-MM-DD» = the day the loads line named (today, before 12:00)
   const farm = activeFarm.value;
   const crops = useRows('crops'); const plantings = useRows('plantings'); const harvests = useRows('job_harvest');
   const [data, setData] = useState<{ orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>> } | undefined>(undefined);
@@ -28,7 +29,7 @@ function TomorrowSheet({ id, close }: SheetProps) {
   if (!data || !crops.rows || !plantings.rows || !harvests.rows) return null;
   const crop = crops.rows.find((c) => c.slug === id);
   const today = athensToday(new Date()) ?? '';
-  const day = nextDay(today);
+  const day = forDay !== undefined && /^\d{4}-\d{2}-\d{2}$/.test(forDay) ? forDay : nextDay(today);
   const clients = dispatchDay(data.orders, data.map, day).map((c) => ({ ...c, items: c.items.filter((i) => i.slug === id) })).map((c) => ({ ...c, total: c.items.reduce((a, i) => a + i.qty, 0) })).filter((c) => c.items.length > 0);
   const ordered = clients.reduce((a, c) => a + c.total, 0);
   const line = storeStock(today, harvests.rows, plantings.rows, crops.rows, data.dest, outBySlug(outs)).find((l) => l.slug === id);

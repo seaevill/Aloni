@@ -27,17 +27,13 @@ import { dayOf, farmDay, parseDays, provenance, type Day } from '../weather/stri
 import { cratesLogged, cratesPerDay, doneRecords, lastHarvestOf } from '../summary/today';
 import { TodayDone, usePhoneDestinations } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
-import './TomorrowSheet';
+import { LoadsLine, type LoadRows } from './LoadsBoard';
 import { AppBar, BigNum, StatTile } from './ds';
 import { Icon } from './icons/Icon';
 import { reiToday } from '../summary/rei';
 import { reiText as reiTextOf } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
-import { loadOrders } from '../orders/store';
-import { supplyByCrop } from '../orders/available';
-import { cutTodayBySlug, nextDay, tomorrowBoard, type BoardRow } from '../orders/tomorrow';
-import { CATALOG, cropName } from '../crops/catalog';
-import type { KlouvesOrders } from '../orders/klouves';
+import { nextDay } from '../orders/tomorrow';
 import { useWeather } from './useWeather';
 import { openCropSheet } from './TodaySheets';
 import './WaitSheet';
@@ -179,7 +175,7 @@ function TodayNumbers({ harvests }: { harvests: readonly Row[] }) {
 }
 
 /** The Κοπή block (dv-8, hata-18): the header carries the big «Για κοπή σήμερα» number (it opens the cut sheet); the free plantings come first and open; the waiting and the unknown ones sit behind ONE count row (open by itself when nothing is free) and keep their lock and text; fields without a planting are one muted line. Same rows, same states: presentation only. */
-function CutTodaySection({ ct, rings, harvests }: { ct: CutToday; rings: Rings; harvests: readonly Row[] }) {
+function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows }) {
   const attention = ct.lines.filter((l) => l.state !== 'free');
   const free = ct.lines.filter((l) => l.state === 'free');
   const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
@@ -198,37 +194,7 @@ function CutTodaySection({ ct, rings, harvests }: { ct: CutToday; rings: Rings; 
         </details>
       )}
       {ct.noPlanting.length > 0 && <p class="muted cut-empty" data-testid="cut-empty">{emptyLine}</p>}
-    </section>
-  );
-}
-
-const cropLabel = (slug: string): string => { const c = CATALOG.find((x) => x.slug === slug); return c ? cropName(c, lang.value) : slug; };
-const CHIP = { missing: { cls: 'badge warn', key: 'tomorrow.missing' }, covered: { cls: 'badge neutral', key: 'tomorrow.covered' }, surplus: { cls: 'badge unsigned', key: 'tomorrow.surplus' } } as const;
-
-/** «Αύριο φεύγουν»: tomorrow's orders (crop × crates, from the Κλούβες import of THIS farm) against the crates actually cut today, with ONE status chip per crop. A planting held by a waiting period never counts as supply. Information only. */
-function TomorrowSection({ rows }: { rows: { crops: readonly Row[]; plantings: readonly Row[]; links: readonly Row[]; sprays: readonly Row[]; harvests: readonly Row[]; labels: readonly Row[] } }) {
-  const [data, setData] = useState<{ orders: KlouvesOrders | undefined; map: Record<string, string> } | undefined>(undefined);
-  const [tick, setTick] = useState(Date.now());
-  const farm = activeFarm.value;
-  useEffect(() => { let live = true; void loadOrders(db, farm).then((r) => { if (live) setData(r); }); return () => { live = false; }; }, [farm, dataVersion.value]);
-  useEffect(() => { const id = setInterval(() => setTick(Date.now()), 60_000); return () => clearInterval(id); }, []);   // the Athens midnight moves «tomorrow» on by itself
-  if (!data) return null;
-  const today = athensToday(new Date(tick)) ?? '';
-  if (!data.orders?.days) return <section data-testid="tomorrow"><h2>{t('tomorrow.title')}</h2><p class="muted" data-testid="tomorrow-noimport">{t('tomorrow.noimport')}</p></section>;
-  const supply = supplyByCrop(new Date(tick).toISOString(), rows.crops, rows.plantings, rows.links, rows.sprays, rows.harvests, rows.labels);
-  const board = tomorrowBoard(data.orders, data.map, supply, cutTodayBySlug(today, rows.harvests, rows.plantings, rows.crops), nextDay(today));
-  return (
-    <section data-testid="tomorrow">
-      <h2>{t('tomorrow.title')}</h2>
-      {board.rows.length === 0 && <p class="muted" data-testid="tomorrow-none">{t('tomorrow.none')}</p>}
-      {board.rows.map((r: BoardRow) => (
-        <div class="card" key={r.slug} data-testid="tomorrow-row" data-state={r.state}>
-          <div class="field-head"><button type="button" class="row" data-testid="tomorrow-open" onClick={() => openSheet('tomorrow', r.slug)}><strong>{cropLabel(r.slug)}</strong></button><span class={CHIP[r.state].cls} data-testid="tomorrow-chip">{t(CHIP[r.state].key, { n: formatCrates(Math.abs(r.gap)) })}</span></div>
-          <small data-testid="tomorrow-ordered">{t('tomorrow.line', { o: formatCrates(r.ordered), c: formatCrates(r.cut) })}</small>
-          <small data-testid="tomorrow-supply">{t('tomorrow.supply', { free: r.free, held: r.held, unknown: r.unknown })}</small>
-        </div>
-      ))}
-      {board.unmapped > 0 && <p class="muted" data-testid="tomorrow-unmapped">{t('tomorrow.unmapped', { n: board.unmapped })}</p>}
+      <LoadsLine rows={loadRows} />
     </section>
   );
 }
@@ -331,7 +297,7 @@ export function Today() {
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
         </div>
       )}
-      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} />}
+      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] }} />}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">
@@ -358,7 +324,6 @@ export function Today() {
           {hub.doneToday.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
         </section>
       )}
-      {loaded && has && <TomorrowSection rows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] }} />}
       {loaded && has && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       {/* «today-counts» is the marker ~100 specs wait for («Σήμερα is drawn with its data»); since dv-6 it wraps the last row, the planting count itself lives in the Φυτά header */}
       {loaded && has && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.all')}</span><span aria-hidden="true" class="chev" /></button></div>}

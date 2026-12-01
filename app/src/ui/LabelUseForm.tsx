@@ -11,6 +11,7 @@ import { useSubmit } from './useSubmit';
 import type { Row } from '../db/schema';
 import type { DoseKind, DoseUnit } from '@aloni/rules-core';
 import { showUndo } from './Toast';
+import { BackBar } from './BackBar';
 
 export const UNIT_KEYS: Record<DoseUnit, I18nKey> = {
   'ml/str': 'labeluse.unit.ml_str', 'g/str': 'labeluse.unit.g_str', 'l/str': 'labeluse.unit.l_str', 'kg/str': 'labeluse.unit.kg_str', 'ml/100l': 'labeluse.unit.ml_100l', 'g/100l': 'labeluse.unit.g_100l',
@@ -74,6 +75,7 @@ export function LabelUseForm({ productId, taken, existing, onDone }: { productId
   const noteKey: I18nKey = existing?.sign_off ? 'labeluse.signed.note' : 'labeluse.used.note';
   return (
     <section>
+      <BackBar onBack={onDone} />
       <h1>{t(titleKey)}</h1>
       {wasSigned && (
         <div class="card" data-testid="labeluse-signed-note">
