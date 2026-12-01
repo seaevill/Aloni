@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
-import { loadOrders, saveMap, saveOrders } from '../orders/store';
+import { importOrders, loadOrders, saveMap } from '../orders/store';
 import { CATALOG, cropName } from '../crops/catalog';
 import { fmtDay, lang, t, tn } from '../i18n';
 import { formatCrates, formatQty } from '../i18n/format';
@@ -40,8 +40,9 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
     if (!parsed.ok) { setBad(true); return; }
     if (activeFarm.value !== farm) return;      // the farm was switched while the file was read: nothing is shown or saved under the wrong farm
     const next = { ...suggestCropMap(parsed.orders.products), ...map };
-    setBad(false); setOrders(parsed.orders); setMap(next); setNote(parsed.orders.skipped);
-    await saveOrders(db, farm, parsed.orders, next); dataVersion.value++;
+    const kept = await importOrders(db, farm, parsed.orders, next);      // the phone's own lines and cancelled list are carried over (hata-80)
+    setBad(false); setOrders(kept); setMap(next); setNote(parsed.orders.skipped);
+    dataVersion.value++;
   };
   const choose = async (productId: string, slug: string) => {
     const next = { ...map }; if (slug) next[productId] = slug; else delete next[productId];
