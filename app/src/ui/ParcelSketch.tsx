@@ -32,14 +32,15 @@ function sampleOutline(sketch: unknown): Shape | undefined {
 }
 
 /** Recorded geometry takes precedence. Prototype sketches are illustrative and only rendered in Demo. */
-export function ParcelSketch({ boundary, sample, decorative = false, marks = [], highlight, clipKey = 'sk' }: { boundary: unknown; sample?: unknown; decorative?: boolean; marks?: readonly PlantingMark[]; highlight?: string; clipKey?: string }) {
+export function ParcelSketch({ boundary, sample, decorative = false, marks = [], highlight, clipKey = 'sk', labels, band = false }: { boundary: unknown; sample?: unknown; decorative?: boolean; marks?: readonly PlantingMark[]; highlight?: string; clipKey?: string; labels?: Readonly<Record<string, string>>; band?: boolean }) {
   const shape = validBoundary(boundary) ? outline(boundary) : sampleOutline(sample);
   if (!shape) return <span class="muted" data-testid="parcel-nosketch">{t('detail.nosketch')}</span>;
-  return <svg class="sketch parcel-sketch" viewBox="0 0 340 200" role={decorative ? undefined : 'img'}
+  return <svg class="sketch parcel-sketch" viewBox={band ? '0 20 340 160' : '0 0 340 200'} role={decorative ? undefined : 'img'}
     aria-hidden={decorative ? 'true' : undefined} aria-label={decorative ? undefined : t('detail.sketch')}
     data-testid="parcel-sketch" data-shape={shape.kind}>
     <polygon points={shape.points} transform={`rotate(${shape.rotation} 170 100)`} />
     {marks.length > 0 && <SketchMarks points={shape.points} rotation={shape.rotation} marks={marks} highlight={highlight} clipKey={clipKey} />}
+    {marks.length > 0 && labels && <SketchLabels points={shape.points} rotation={shape.rotation} marks={marks} labels={labels} />}
   </svg>;
 }
 
@@ -55,4 +56,26 @@ function SketchMarks({ points, rotation, marks, highlight, clipKey }: { points: 
       {marks.map((m) => <rect key={m.id} class={m.id === highlight ? 'sketch-mark on' : 'sketch-mark'} data-testid="sketch-mark" data-id={m.id} x={x0 + m.from * w} y={y0} width={(m.to - m.from) * w} height={h} />)}
     </g>
   </g>;
+}
+
+const CHAR_W = 8.5;   // an estimate of one bold 14 px Greek letter in the 340-wide drawing; a longer name is squeezed to its strip (textLength), never cut
+/** dv-38b: each planting's crop NAME in a pill on its strip (the mockup's parcel page). Placed at the strip's centre, turned with the outline but never upside down; a strip too narrow for its name squeezes it. */
+function SketchLabels({ points, rotation, marks, labels }: { points: string; rotation: number; marks: readonly PlantingMark[]; labels: Readonly<Record<string, string>> }) {
+  const xy = points.split(' ').map((p) => p.split(',').map((n) => Number.parseFloat(n)));
+  const xs = xy.map(([x]) => x as number); const ys = xy.map(([, y]) => y as number);
+  const x0 = Math.min(...xs); const y0 = Math.min(...ys); const w = Math.max(...xs) - x0; const h = Math.max(...ys) - y0;
+  const rad = (rotation * Math.PI) / 180;
+  return <g>{marks.map((m) => {
+    const name = labels[m.id];
+    if (name === undefined || name === '') return null;
+    const dx = x0 + ((m.from + m.to) / 2) * w - 170; const dy = y0 + h / 2 - 100;
+    const cx = 170 + dx * Math.cos(rad) - dy * Math.sin(rad); const cy = 100 + dx * Math.sin(rad) + dy * Math.cos(rad);
+    const strip = (m.to - m.from) * w;
+    const room = Math.max(strip - 24, 24); const squeeze = name.length * CHAR_W > room;   // only a name too wide for its strip is squeezed
+    const text = squeeze ? room : name.length * CHAR_W;
+    return <g key={m.id}>
+      <rect class="sketch-pill" x={cx - text / 2 - 10} y={cy - 13} width={text + 20} height={26} rx={13} />
+      <text class="sketch-label" data-testid="sketch-label" x={cx} y={cy} text-anchor="middle" dominant-baseline="central" textLength={squeeze ? room : undefined} lengthAdjust="spacingAndGlyphs">{name}</text>
+    </g>;
+  })}</g>;
 }
