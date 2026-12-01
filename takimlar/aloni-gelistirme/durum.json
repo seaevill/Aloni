@@ -7,18 +7,226 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "pe-1",
-      "baslik": "[Program, Bora kararı] Ürün mükemmelliği: önce kanıta dayalı durum raporu (ekranlar, dokunma sayısı ve süre ölçümü, tekrar eden bilgi, sipariş → iş → hasat → depo → sevkiyat bağlantıları, el/tr/en dil, çevrimdışı ve eşitleme testi), altı bakış açısı (UX, ürün yöneticisi, çiftçi, ziraat mühendisi, geliştirici, kalite), sonra öncelikli liste (her öneride fayda, maliyet, risk, başarı ölçütü) ve alternatif Σήμερα tasarımları. Testler gevşemez; ilaçlama/hasat güvenlik kuralları değişmez; üretime dokunulmaz.",
-      "kaynak": "Bora sohbeti 2026-12-01",
-      "onay": "Bora 1 Aralık 2026 (sohbet), «ALONI — Product Excellence Program»: «Bundan sonraki temel amacımız daha fazla özellik eklemek değil, çiftçinin daha az zaman ve enerji harcayarak günlük operasyonlarını yönetmesini sağlamaktır.» … «Yeni özelliklerden önce mevcut fonksiyonların kullanılabilirliğini değerlendirin.» … «İlk olarak mevcut durumun kanıta dayalı raporunu, ardından önceliklendirilmiş geliştirme listesini ve alternatif ana ekran tasarımlarını hazırlayın.» … «Mevcut testleri gevşetmeyin. İlaçlama ve hasat güvenliği kurallarını değiştirmeyin. Üretim ortamına doğrudan müdahale etmeyin.» … «Mevcut tasarım kimliğini, güvenlik kurallarını, veri mimarisini ve yetkilendirme sistemini koruyun.»",
+      "id": "pe-2",
+      "baslik": "[Program, Bora kararı] Gece otonom ürün mükemmelliği: ChatGPT denetimi madde madde (6 kategori), 11 uzmanlı kurul + ortak eleştiri oturumu, 15 senaryo ölçümü, üç ana ekran (A mevcudun gelişmişi, B operasyon merkezi, C kurulun özgün tasarımı) 320/375/390/430 px önizleme, dil, kapalı sipariş döngüsü, rakip/mevzuat araştırması, güvenli geliştirme döngüsü, sabah Türkçe yönetici raporu (15 başlık, ÖLÇTÜK/DOĞRULADIK/GELİŞTİRDİK/TAHMİN/ÖNERİYORUZ/TAMAMLAYAMADIK).",
+      "kaynak": "Bora sohbeti 2026-12-01 gece",
+      "onay": "Bora 1 Aralık 2026 gece (sohbet), «ALONI — OVERNIGHT AUTONOMOUS PRODUCT EXCELLENCE PROGRAM»: «Geri alınabilir geliştirme ve tasarım kararları için sürekli olarak onayımı beklemeyin. Mevcut yetki sınırlarınız içerisinde ilerleyin. Ancak ücretli işlemler, gerçek çiftlik verilerinin değiştirilmesi, veri silinmesi, üretim veritabanına müdahale edilmesi ve mevcut yayın onay süreçlerinin aşılması bu yetkinin dışında kalmaktadır.» … «Bu geliştirme çiftçinin hayatını gerçekten kolaylaştırıyor mu? Cevap hayır ise o geliştirmeyi yapmayın.»",
       "sahip": "sag-kol",
       "tur": "ozellik",
       "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "Rapor hazır (docs/urun/2026-12-01-urun-mukemmelligi.md): kanıt paketi (94 ekran, 21 görev ölçümü, 21 zincir bağlantısı, 70 metin), altı bakış açısı, öncelikli liste, üç alternatif Σήμερα tasarımı. Öncelikli liste ve ana ekran seçimi Bora'nın onayını bekliyor; o zamana dek erteleme_pe1 sürer. Kanıtta bulunan hatalar hata-50…hata-62 olarak sıraya girdi.",
+        "sonuc": "Uzman kurulu ve ortak oturum tamam; geliştirme döngüsü sürüyor (hata-50 birleşti).",
         "pr": null
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-63",
+      "baslik": "[Hata, SQL, güvenlik] Arşivlenen işçinin hesabı sunucuda çalışmaya devam ediyor: farm_members.active hiç false olmuyor; eski işçi tarlaları, notları, açık ilaçlama işlerini okuyabiliyor ve kendisine atanmış eski ilaçlamayı tamamlayıp kayıt defterine satır yazdırabiliyor (0032:59). Yeni SQL dosyası (0043+) + gerçek authenticated rollerle kırmızı test; Bora yükler. Kaynak: veri güvenliği uzmanı F3.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-64",
+      "baslik": "[Hata] Depoya giden hasat Ιστορικό'da «άγνωστο – παλιά καταγραφή» görünüyor (depo sayısı arttığı halde). Seçilen varış yeri gösterilmeli; gerçekten yoksa «άγνωστο». Kaynak: kanıt 2. tur.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-65",
+      "baslik": "[Hata, güvenlik görünürlüğü] İşçi ekranında REI bloğu yalnız «Δουλειές» sekmesinde; «Συγκομιδή» ve «Σημείωση» sekmelerinde yok. Mevcut satırlar ve anahtarlar her sekmede (el, hi). Kaynak: ziraat F5, işçi bakışı.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-66",
+      "baslik": "[Hata] Bugünün yüklemesi 12:00'den sonra işaretlenemiyor (pano ve ürün sayfası yarına geçiyor; depo sayısı şişiyor). Sayfa Σήμερα/Αύριο seçimini izlesin. Kaynak: O8-noon, kurul Q11.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-67",
+      "baslik": "[Hata] Aynı ürün için iki «eksik» cevabı (pano «Λείπουν 20», sayfa «Καλύπτεται»): tek saf fonksiyon (orders/gap.ts) pano, ürün sayfası ve Σήμερα'yı besler; Bora formülü seçene dek ürün başına olgular gösterilir (sipariş · depoda · bugün kesilen), ürünler arası toplam yok, «δεν κόβονται» (tüm ekimleri bekleyen/bilinmeyen), işaretlenmemiş yükleme satırı. «λείπουν» kelimesi formül seçilene dek yok. Kaynak: B8, kurul Q2.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-68",
+      "baslik": "[Hata, gizlilik] İşçi hasat formunda «Απευθείας φόρτωση» seçilince alıcı adı ve telefonu soruluyor ve işçi telefonunda saklanıyor (destination.ts «işçi ekranında asla gösterilmez» diyor). İşçi yolunda bu alanlar gizlensin. Kaynak: işçi bakışı, güvenlik.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-69",
+      "baslik": "[Hata, gizlilik] Günlük not kutusu notun bütün işçilere (eski işçiler dahil, hata-63'e dek) gittiğini söylemiyor: «Το βλέπουν όλοι οι εργάτες» satırı (el/tr/en). Kaynak: güvenlik F7.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-70",
+      "baslik": "[Hata, görünürlük] «Bilinmeyen» kesik kenarı #dedcd2 = 1,37:1 (en az 3:1) ve Güneş modunda da değişmiyor; kırmızı Σήμερa'da 3 anlamda (REI, bekleyen özeti, sipariş açığı saati). Kenar #7a4f00 (7,1:1) Güneş modu dahil; sipariş simgesi mürekkep renginde kasa; kontrast koruması metin dışı çiftlere (≥3:1) ve Güneş moduna genişler. Kaynak: grafik tasarımcı F2/F4.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-71",
+      "baslik": "[Hata] Güneş modunda 320 px'te sekme etiketleri kelime ortasından kırılıyor («Σήμερ/α») ve yağmur kutusu 3 px yatay kaydırma yapıyor. Kaynak: grafik tasarımcı F6.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-72",
+      "baslik": "[Hata, veri] iPhone'da uygulama kurulu değilse ya da depolama kalıcı değilse uyarı yalnız yedek sayfasında; Σήμερα'da tek satır + yedek sayfasına bağlantı. Kaynak: kalite F3.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-73",
+      "baslik": "[Hata] Eşitleme çipi teknik adımları sayıyor (5 kayıt → «9 μη συγχρονισμένα») ve terim ağır: kayıt sayısı + «{n} δεν έχουν σταλεί ακόμα» (Yunanca kontrol). Kaynak: kalite F4, Yunanca uzmanı.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-74",
+      "baslik": "[Hata, güvenlik] Çıkış sunucuda oturumu kapatmıyor (/logout çağrılmıyor) ve çıkış yapılmış sahip telefonu sahip ekranlarını göstermeye devam ediyor; RUNBOOK'ta kayıp telefon sayfası yok. Kaynak: güvenlik F4.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-75",
+      "baslik": "[Hata, gizlilik] Yedek uyarısı yalnız «işçi adları» diyor; dosyada müşteri adı/telefonu, işçi soyadı/telefonu, alıcılar, para defteri, ΚΑΕΚ ve fotoğraflar var; RUNBOOK e-posta/iCloud diyor. Uyarı hepsini saysın; RUNBOOK güvenli yer (iPhone'da «Dosyalar») desin. Kaynak: güvenlik F6.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-76",
+      "baslik": "[Hata] Yanlış sipariş düzeltilemiyor: düzenleme/silme yok, «3» yazmak üstüne ekliyor (100 → 103). Kendi siparişini düzelt/iptal (status cancelled, sahip güncelleme politikası 0037'de var). Kaynak: S12, yazılım L7.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-77",
+      "baslik": "[Hata, küçük] REI nedeniyle bekleyen katlamasına geçen satıra dokununca bekleme sayfası değil ürün sayfası açılıyor. Kaynak: bekçi NIT #916.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "pe-3",
+      "baslik": "[Test] Görev bütçeleri (dokunma/kaydırma/ekran) mandalı: O2, O4, O5, O7, O8, W1, W2 için commit'li JSON, sayılar yalnız düşer (screen-heights gibi); aylık 20 dk kronometreli oturum Bora ile. tp-9 ve ev-53 bunun içine. Kaynak: ürün yöneticisi P1, kurul madde 5.",
+      "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "pe-1",
+      "baslik": "[Program, Bora kararı] Ürün mükemmelliği: önce kanıta dayalı durum raporu (ekranlar, dokunma sayısı ve süre ölçümü, tekrar eden bilgi, sipariş → iş → hasat → depo → sevkiyat bağlantıları, el/tr/en dil, çevrimdışı ve eşitleme testi), altı bakış açısı (UX, ürün yöneticisi, çiftçi, ziraat mühendisi, geliştirici, kalite), sonra öncelikli liste (her öneride fayda, maliyet, risk, başarı ölçütü) ve alternatif Σήμερα tasarımları. Testler gevşemez; ilaçlama/hasat güvenlik kuralları değişmez; üretime dokunulmaz.",
+      "kaynak": "Bora sohbeti 2026-12-01",
+      "onay": "Bora 1 Aralık 2026 (sohbet), «ALONI — Product Excellence Program»: «Bundan sonraki temel amacımız daha fazla özellik eklemek değil, çiftçinin daha az zaman ve enerji harcayarak günlük operasyonlarını yönetmesini sağlamaktır.» … «Yeni özelliklerden önce mevcut fonksiyonların kullanılabilirliğini değerlendirin.» … «İlk olarak mevcut durumun kanıta dayalı raporunu, ardından önceliklendirilmiş geliştirme listesini ve alternatif ana ekran tasarımlarını hazırlayın.» … «Mevcut testleri gevşetmeyin. İlaçlama ve hasat güvenliği kurallarını değiştirmeyin. Üretim ortamına doğrudan müdahale etmeyin.» … «Mevcut tasarım kimliğini, güvenlik kurallarını, veri mimarisini ve yetkilendirme sistemini koruyun.»",
+      "sahip": "sag-kol",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Rapor birleşti (docs/urun/2026-12-01-urun-mukemmelligi.md, PR #919; ChatGPT denetimi #918). Devamı pe-2 (gece programı).",
+        "pr": 919
       },
       "gosterim": false
     },
@@ -29,9 +237,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (PR #916, squash 92d013a): REI satırı olan tarlada hiçbir ekim «ελεύθερη» çizilmez; Σήμερα satırı bekleyen katlamasına geçer, «Κοπή σήμερα» sayfasında «Επανείσοδος στα χωράφια» başlığı, sahip/işçi hasat çipinde kilit + REI metni. Yalnız görünüm: harvestGate, 0032, arz sayımı değişmedi; kapsam ev-37. Bütçeler yalnız düştü (today.height 2079→2013). Takip hata-77.",
+        "pr": 916
+      },
       "gosterim": false
     },
     {
@@ -41,9 +253,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Sağ kolun ajanı çalışıyor (gece programı).",
+        "pr": null
+      },
       "gosterim": false
     },
     {
@@ -53,9 +269,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "PR açık (#920), bekçi ve CI bekleniyor.",
+        "pr": 920
+      },
       "gosterim": false
     },
     {
@@ -65,9 +285,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Sağ kolun ajanı çalışıyor (gece programı).",
+        "pr": null
+      },
       "gosterim": false
     },
     {
@@ -77,9 +301,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Sağ kolun ajanı çalışıyor (gece programı).",
+        "pr": null
+      },
       "gosterim": false
     },
     {
@@ -113,9 +341,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Sağ kolun ajanı çalışıyor (gece programı).",
+        "pr": null
+      },
       "gosterim": false
     },
     {
@@ -1551,9 +1783,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "ertelendi",
+      "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "pe-2 ile bekletmeden çıktı: İlk ekran sözleşmesi (kurul madde 6): 320/375/390/430 · el/tr/en · 07:00/12:30/18:00; bilinen ihlal listesi yalnız küçülür.",
+        "pr": null
+      }
     },
     {
       "id": "dv-30",
@@ -1959,9 +2195,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "ertelendi",
+      "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "pe-2 ile bekletmeden çıktı: Gönderim kutusu temizliği gizlilik için öne alındı (güvenlik F5): onaylanan op'ta satır yükü silinir, silinen kart verisi kutuda kalmaz.",
+        "pr": null
+      }
     },
     {
       "id": "ev-52",
@@ -2663,11 +2903,11 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-01",
-        "sonuc": "PR açık (#913), sağ kolun ajanı çalışıyor; bekçi ve CI bekleniyor.",
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (PR #913, squash 43bef01): ortak sayfa kapanınca odak açan öğeye döner (sheetFocus.ts, tembel yükleme); hata-36 koruması iki testle; bilinen boşluk: tembel parça gelmeden kapanan sayfa.",
         "pr": 913
       },
       "gosterim": false
@@ -2711,11 +2951,11 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-01",
-        "sonuc": "PR açık (#914), sağ kolun ajanı çalışıyor; bekçi ve CI bekleniyor.",
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (PR #914, squash f1b0638): adres sayfa açılıp kapanırken aynı anda yazılır (writeSheet, pushEntry); hata-42 test 1 yeni davranışı sınar. Takip hata-61 (useBack boyamadan sonra itiyor).",
         "pr": 914
       },
       "gosterim": false
@@ -3078,7 +3318,6 @@
       "dv-26": "sirada",
       "dv-27": "sirada",
       "dv-28": "sirada",
-      "dv-29": "sirada",
       "dv-30": "sirada",
       "dv-31": "sirada",
       "dv-32": "sirada",
@@ -3123,7 +3362,6 @@
       "ev-17": "sirada",
       "ev-18": "sirada",
       "ev-21": "sirada",
-      "ev-51": "sirada",
       "ev-53": "sirada",
       "ev-54": "sirada"
     }
