@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 
-// hata-11: signed out with a record still on the phone. The chip must be a WARN chip with the «saved on the phone, sent when an account connects» line (never a calm «1 μη συγχρονισμένο» for ever),
+// hata-11: signed out with a record still on the phone. The chip must be a WARN chip with the «saved on the phone, sent when an account connects» line (never a calm «1 δεν έχει σταλεί ακόμα» for ever),
 // and «Αποσύνδεση» with an unsent record asks first. Against the MOCK backend (nothing leaves the machine).
 test.use({ viewport: { width: 375, height: 812 } });
 const GRANT = { access_token: 'a-owner', refresh_token: 'r-owner', expires_in: 3600, user: { id: 'u-owner', email: 'bora@example.org' } };
@@ -60,7 +60,7 @@ test('«Αποσύνδεση» with an unsent record asks first; cancel keeps th
   const chip = page.getByTestId('sync-chip');
   await expect(chip).toContainText('Θα σταλεί όταν συνδεθεί λογαριασμός');            // the existing «saved on the phone» line, not a calm count
   await expect(chip).toHaveClass(/warn/);
-  await expect(chip).not.toContainText('μη συγχρονισμένο');
+  await expect(chip).not.toContainText('δεν έχει σταλεί ακόμα');   // hata-73: the chip's own words for a waiting record changed («μη συγχρονισμένο» → «δεν έχει σταλεί ακόμα»); the guard keeps the same meaning
 });
 
 test('«Αποσύνδεση» with nothing waiting signs out at once (no needless question)', async ({ page }) => {
