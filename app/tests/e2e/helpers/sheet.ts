@@ -1,9 +1,8 @@
 import { expect, type Page } from '@playwright/test';
 
 /**
- * Closes the open detail sheet and waits until the ADDRESS has caught up. The address (`#/demo/today/sheet/job/<id>`) is rewritten by an effect after the render, a frame or more
- * after the tap, so a reload (or a page.reload() after a quick IndexedDB write) inside that window reopens the sheet that was just closed (hata-42). A test that closes a sheet
- * and then reloads must wait for the settled state the app exposes: the sheet is gone AND the address no longer names it.
+ * Closes the open detail sheet and waits until the sheet is gone AND the address no longer names it. Since hata-44 the address is written at the moment of the close (nav.ts), so the second wait is
+ * normally already true when the first one is; it stays as the check that a reload right after cannot bring the sheet back (hata-42 found that it could, when an effect wrote the address a frame later).
  */
 export async function closeSheetAndSettle(page: Page): Promise<void> {
   await page.getByTestId('sheet-close').click();
