@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { AUTH_ENABLED, DEMO_FARM_ID, SYNC_CONNECTED } from '../config';
 import { session } from '../auth/gotrue';
-import { pendingOps, putRpc, rejectedOps } from '../repo';
+import { pendingOps, putRpc, rejectedOps, unsyncedIds } from '../repo';
 import { groupJobs } from '../summary/jobs';
 import { athensToday } from '../plantings/planting';
 import { COMPLETE } from '../worker/remote';
@@ -32,7 +32,8 @@ import { DemoRibbon } from './DemoRibbon';
 import { newestFirst } from '../worker/newest-first';
 import { HarvestForm } from './HarvestForm';
 import { nameOf } from './screens';
-import { queuedKey } from './states';
+import { workerSentLine } from '../sync/saved-where';
+import { online } from './sync';
 import { showHeldUndo } from './Toast';
 import { useRows } from './useRows';
 import { workerView } from './nav';
@@ -73,11 +74,13 @@ export function WorkerApp() {
   const [held, setHeld] = useState<string[]>([]);
   const [photoId, setPhotoId] = useState<string | undefined>(undefined); const [photoAt, setPhotoAt] = useState(''); const [photoFailed, setPhotoFailed] = useState(false); const photoFile = useRef<HTMLInputElement>(null);
   const [lockMsg, setLockMsg] = useState<{ job: string; text: string } | undefined>(undefined); // what a press on a CLOSED «Έγινε» answers
+  const [harvestWaiting, setHarvestWaiting] = useState(false); // a harvest record of this phone still waits in the outbox
   const [queued, setQueued] = useState<string[]>([]); // jobs whose «Έγινε» waits in the outbox for the signal
   const [claiming, setClaiming] = useState<string[]>([]); // open jobs whose «Το αναλαμβάνω» waits in the outbox for the signal (the SERVER decides who is first)
   useEffect(() => { void db.outbox.where('status').equals('pending').toArray().then((r) => setClaiming(r.filter((o) => o.table === `${RPC_PREFIX}claim_job`).map((o) => o.row_id))); }, [pendingOps.value, dataVersion.value]);
   const lostClaims = new Set(rejectedOps.value.filter((o) => o.table === `${RPC_PREFIX}claim_job` && o.reason === 'taken').map((o) => o.row_id));   // the server said «taken»: someone else was first
   useEffect(() => { void db.outbox.where('status').equals('pending').toArray().then((r) => setQueued(r.filter((o) => o.table === `${RPC_PREFIX}${COMPLETE}`).map((o) => o.row_id))); }, [pendingOps.value, dataVersion.value]);
+  useEffect(() => { void db.outbox.where('status').equals('pending').toArray().then((r) => setHarvestWaiting(r.some((o) => o.table === 'job_harvest'))); }, [pendingOps.value, dataVersion.value]);
   const [when, setWhen] = useState(athensLocalNow(new Date()) ?? ''); const [startWhen, setStartWhen] = useState(''); const [startError, setStartError] = useState(false);   // the start is REQUIRED (the server asks for it) and never pre-filled
   const [note, setNote] = useState('');
   const [takenMsg, setTakenMsg] = useState('');
@@ -98,6 +101,10 @@ export function WorkerApp() {
   const groups = groupJobs(open_, athensToday(new Date()) ?? '');
   const waiting = mine.filter((j) => j.status === 'planned' && queued.includes(j.id));
   const finished = newestFirst(mine.filter((j) => j.status !== 'planned'));
+  const harvestLine = workerSentLine({ connected: SYNC_CONNECTED, waiting: harvestWaiting });   // hata-14: «will be sent» only while the outbox still holds it
+  const waitingKey: I18nKey = workerSentLine({ connected: SYNC_CONNECTED, waiting: true }) ?? 'worker.queued';
+  const harvestText = [t('harvest.saved'), harvestLine ? t(harvestLine) : ''].filter(Boolean).join(' ');
+  const doneLine = finished.some((j) => j.status === 'done') ? workerSentLine({ connected: SYNC_CONNECTED, waiting: finished.some((j) => j.status === 'done' && unsyncedIds.value.has(j.id)) }) : undefined;
   const plantingsOf = (job: Row) => (links.rows ?? []).filter((l) => l.job_id === job.id).map((l) => plantings.rows?.find((p) => p.id === l.planting_id)).filter((p): p is Row => !!p);
   const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) });
   const lockOf = (job: Row): Lock => reiLockJob([...new Set(plantingsOf(job).map((p) => text(p.parcel_id)))], instantOf(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []); // ANY field of the job locks it
@@ -157,6 +164,7 @@ export function WorkerApp() {
         {langOpen && <div class="seg two big">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => { setWorkerLang(l); setLangOpen(false); }}>{LANG_META[l].label}</button>)}</div>}
       </div>
       <div class="worker-head"><h1>{t('worker.title')}</h1><Bell id={`worker-${text(me.id)}`} /></div>
+      {!online.value && <p class="chip offline-chip" role="status" data-testid="worker-offline"><Icon name="offline" size="var(--icon-sm)" /><span>{t('sync.offline')}</span></p>}
       <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>
         <summary data-testid="worker-data-summary">{t('worker.data.title')}</summary>
         {DATA_LINES.map((k) => <p key={k}>{t(k)}</p>)}
@@ -166,7 +174,7 @@ export function WorkerApp() {
       {!real && <h2>{t('worker.choose')}</h2>}
       {!real && <div class="seg two big">{people.map((w) => <button key={w.id} aria-pressed={w.id === me.id} onClick={() => workerView.value = w.id}>{text(w.name)}</button>)}</div>}
 
-      {tabId === 'harvest' && harvestSaved && <p class="msg" role="status" data-testid="worker-status-harvest">{t('harvest.saved')} {t(queuedKey(SYNC_CONNECTED))}</p>}
+      {tabId === 'harvest' && harvestSaved && <p class="msg" role="status" data-testid="worker-status-harvest">{harvestText}</p>}
       {tabId === 'jobs' && (
         <>
           <ReiLines lines={reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [])} say={ts} id="worker-rei" lineId="worker-rei-line" />
@@ -213,10 +221,10 @@ export function WorkerApp() {
           {(finished.length > 0 || waiting.length > 0) && <h2>{t('worker.doneList')}</h2>}
           {waiting.map((j) => (
             <div class="card" key={j.id} data-testid="worker-waiting">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}
-              <small class="status-line">{t(queuedKey(SYNC_CONNECTED))}</small>
+              <small class="status-line">{t(waitingKey)}</small>
             </div>
           ))}
-          {finished.some((j) => j.status === 'done') && <small class="status-line" data-testid="worker-status">{t(queuedKey(SYNC_CONNECTED))}</small>}
+          {doneLine && <small class="status-line" data-testid="worker-status">{t(doneLine)}</small>}
           {finished.map((j) => (
             <div class="card" key={j.id} data-testid="worker-finished">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}
               <small class="worker-finished-line">{j.status === 'done' && <CheckDraw />}{finishedLine(j)}</small>
