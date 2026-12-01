@@ -49,8 +49,7 @@ export function ParcelSketch({ boundary, sample, decorative = false, marks = [],
     data-testid="parcel-sketch" data-shape={shape.kind}>
     <polygon points={shape.points} transform={`rotate(${shape.rotation} 170 100)`} />
     {marks.length > 0 && <SketchMarks points={shape.points} rotation={shape.rotation} marks={marks} highlight={highlight} clipKey={clipKey} />}
-    {marks.length > 0 && labels && <SketchLabels points={shape.points} rotation={shape.rotation} marks={marks} labels={labels} onUnfit={onUnfit} />}
-  </svg>;
+    {marks.length > 0 && labels && <SketchLabels points={shape.points} rotation={shape.rotation} marks={marks} labels={labels} onUnfit={onUnfit} />}  </svg>;
 }
 
 /** The plantings as strips inside the parcel outline (clipped to it). Illustrative: the caption under the sketch says so. */
@@ -67,7 +66,12 @@ function SketchMarks({ points, rotation, marks, highlight, clipKey }: { points: 
   </g>;
 }
 
-const PILL_PAD = 24;   // room left and right of a name inside its pill
+// The drawing's own units: the SVG's viewBox is 340 wide and scales with the screen, so these are drawing units, not CSS pixels (a token cannot hold them). One block, named, and every shape below derives from it.
+const PILL_H = 26;                  // a name pill's height
+const PILL_R = PILL_H / 2;          // its corner radius: the pill ends are half circles
+const PILL_INSET = 10;              // room left and right of the name INSIDE the drawn pill
+const PILL_PAD = 24;                // room a name needs to count as «fits» (a little more than the drawn inset, so the pill never touches the strip's edge)
+const MARKER_R = 14;                // the numbered circle's radius (a touch over the pill's half height, so one digit sits comfortably)
 const bounds = (points: string) => {
   const xy = points.split(' ').map((p) => p.split(',').map((n) => Number.parseFloat(n)));
   const xs = xy.map(([x]) => x as number); const ys = xy.map(([, y]) => y as number);
@@ -107,13 +111,13 @@ function SketchLabels({ points, rotation, marks, labels, onUnfit }: { points: st
       if (wd !== undefined && fit(m)) {
         const text = wd;
         return <g key={m.id}>
-          <rect class="sketch-pill" x={cx - text / 2 - 10} y={cy - 13} width={text + 20} height={26} rx={13} />
+          <rect class="sketch-pill" x={cx - text / 2 - PILL_INSET} y={cy - PILL_R} width={text + 2 * PILL_INSET} height={PILL_H} rx={PILL_R} />
           <text class="sketch-label" data-testid="sketch-label" x={cx} y={cy} text-anchor="middle" dominant-baseline="central">{labels[m.id]}</text>
         </g>;
       }
       const n = unfit.indexOf(m.id) + 1;
       return <g key={m.id}>
-        <circle class="sketch-pill" cx={cx} cy={cy} r={14} />
+        <circle class="sketch-pill" cx={cx} cy={cy} r={MARKER_R} />
         <text class="sketch-label" data-testid="sketch-marker" x={cx} y={cy} text-anchor="middle" dominant-baseline="central">{n}</text>
       </g>;
     })}

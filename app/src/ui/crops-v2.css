@@ -149,5 +149,10 @@
 .crop-status { color: var(--fg); font-weight: 600; margin: 0 0 var(--sp-8); }
 .crop-planting-row { margin: 0 0 var(--sp-8); padding: 0; }
 .crop-planting-row .row { box-shadow: none; margin: 0; min-height: var(--tile-row); padding-block: var(--sp-8); }
-.crop-planting-text { display: grid; gap: var(--sp-2); min-width: 0; }
+/* dv-38c: the crop's drawing (32 px) at the start of the row, the field and its status chip on the first line, the area and date under them; the wait runs the full width under the drawing */
+.crop-planting-text { display: grid; grid-template-columns: var(--tile-sm) minmax(0, 1fr); column-gap: var(--sp-10); row-gap: var(--sp-2); min-width: 0; align-items: center; flex: 1 1 auto; }
+.crop-planting-text .planting-art { grid-row: 1 / span 2; display: flex; }
+.crop-planting-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--sp-8); row-gap: var(--sp-2); min-width: 0; }
+.crop-planting-head .ds-chip { flex: none; }
+.crop-planting-wait { grid-column: 1 / -1; }
 .crop-planting-text small { color: var(--muted); font-weight: 500; overflow-wrap: anywhere; }
