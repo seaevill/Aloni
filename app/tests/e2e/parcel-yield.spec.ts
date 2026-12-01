@@ -32,6 +32,9 @@ test('real farm: 0,8 στρ. and two harvest records (30 + 20 crates) show 62,5 
   await openParcel(page);
   await expect(page.getByTestId('yield-value')).toContainText('62,5 κλούβες/στρ.');
   await expect(page.getByTestId('yield-value')).toContainText('50 κλούβες σε 0,8');
+  await expect(page.getByTestId('yield-headline')).toBeVisible();                 // Απόδοση is closed until tapped (dv-20): its headline is the value
+  await expect(page.getByTestId('yield-headline')).toContainText('62,5 κλούβες/στρ.');
+  await page.getByTestId('parcel-yield').locator(':scope > summary').click();
   await page.getByTestId('yield-sources').locator('summary').click();
   await expect(page.getByTestId('yield-source')).toHaveCount(2);
   await expect(page.getByTestId('yield-value')).toContainText('όλες οι καλλιέργειες και όλες οι εποχές');   // the scope is on the screen
@@ -49,6 +52,7 @@ test('real farm: 0,8 στρ. and two harvest records (30 + 20 crates) show 62,5 
   await openParcel(page);
   await expect(page.getByTestId('yield-value')).toContainText('62,5 κλούβες/στρ.');
   await expect(page.getByTestId('yield-archived')).toContainText('Περιλαμβάνει 50 κλούβες από αρχειοθετημένες φυτείες');
+  await page.getByTestId('parcel-yield').locator(':scope > summary').click();
   await page.getByTestId('yield-bycrop').locator('summary').click();
   await expect(page.getByTestId('yield-crop')).toContainText('Σπανάκι: 62,5 κλούβες/στρ. (50 κλούβες)');
   await page.getByTestId('parcel-yield').scrollIntoViewIfNeeded();

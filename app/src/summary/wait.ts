@@ -30,6 +30,16 @@ export function parcelWait(parcelId: string, now: string, plantings: readonly Ro
   return until === undefined ? { lastSprayAt, state: 'free' } : { lastSprayAt, state: 'running', until };
 }
 
+/**
+ * «1 από 2 ελεύθερες»: of the live plantings of a field that could be cut at all (not planned, not finished), how many have no waiting period running. The very same gate decides, planting by planting:
+ * a planting that waits, or whose wait is unknown, is never counted as free. Only a count; nothing is decided here.
+ */
+export function parcelFreeCount(parcelId: string, now: string, plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], labels: readonly Row[]): { free: number; total: number } {
+  const cuttable = plantings.filter((p) => p.parcel_id === parcelId && !p.deleted_at && p.status !== 'planned' && p.status !== 'finished');
+  const free = cuttable.filter((p) => plantingWait(text(p.id), now, links, sprays, plantings, labels).state === 'free').length;
+  return { free, total: cuttable.length };
+}
+
 const DAY_MS = 86_400_000n;
 const msOf = (iso: string): bigint | undefined => { const n = Date.parse(iso); return Number.isNaN(n) ? undefined : BigInt(n); };
 /**

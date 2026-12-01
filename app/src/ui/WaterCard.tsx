@@ -33,9 +33,8 @@ export function WaterCard({ days, crops }: { days: readonly Day[]; crops: Readon
   const rainOnly = weekWater(days, today, undefined).rain;
   const saveFlow = async () => { const v = flowDraft.trim(); setFlow(v); await putLocal(db, flowKey(farm), v); setFlowEdit(false); };
   return (
-    <section class="card water" data-testid="water-card">
-      <h3>{t('ui.water.title')}</h3>
-      <p data-testid="water-rain">{line('ui.water.rain', rainOnly)}</p>
+    <details class="card water" data-testid="water-card">
+      <summary><strong>{t('ui.water.title')}</strong><small data-testid="water-rain">{line('ui.water.rain', rainOnly)}</small></summary>
       {crops.map(({ crop: c, areas }) => {
         const id = String(c.id); const kc = kcOf(kcs, id, demo);
         const w = weekWater(days, today, kc);
@@ -64,6 +63,6 @@ export function WaterCard({ days, crops }: { days: readonly Day[]; crops: Readon
         <button type="button" class="btn" data-testid="water-flow-save" onClick={() => void saveFlow()}>{t('ui.water.kc.save')}</button>
       </div>}
       <small data-testid="water-note">{t('ui.water.note')}</small>
-    </section>
+    </details>
   );
 }
