@@ -206,7 +206,9 @@
   "ui.crops.chip.none": "Ekim yok",
   "ui.crops.chip.unknown": "Bekleme bilinmiyor",
   "ui.crops.chip.wait": "Beklemede",
-  "ui.crops.chip.free": "Kesime hazır",
+  "ui.crops.chip.free": "Beklemesi yok",
+  "ui.crops.cut7.short": "7 gün",
+  "ui.parcels.free": "Beklemesi yok: {n}",
   "ui.crops.chip.planned": "Planlandı",
   "ui.crops.plantings": "Ekimler",
   "ui.crop.tips": "İpuçları",
@@ -669,5 +671,9 @@
   "ui.removed": "Silindi.",
   "ui.loading": "Yükleniyor…",
   "ui.agsheet.title": "Ziraat mühendisi için sayfa",
-  "ui.agsheet.open": "Ziraat mühendisi için sayfa"
+  "ui.agsheet.open": "Ziraat mühendisi için sayfa",
+  "ui.crop.status.cut": "Kesime hazır: {m} ekimden {n}",
+  "ui.crop.status.next": "sıradaki serbest gün {d}",
+  "ui.crop.status.unknown": "Bekleme süresi bilinmiyor: {n}",
+  "ui.crop.history": "Yetiştirme geçmişi"
 }

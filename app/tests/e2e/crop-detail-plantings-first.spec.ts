@@ -17,11 +17,11 @@ test('the crop detail shows its plantings above the tips, pace and seed cards', 
   await page.screenshot({ fullPage: true, path: process.env.SHOT ?? 'test-results/crop-detail.png' });
   const top = async (id: string) => (await detail.getByTestId(id).first().boundingBox())!.y;
   const firstPlanting = await top('detail-planting');
-  for (const id of ['crop-tips-open', 'crop-pace', 'crop-guide-open']) {
+  for (const id of ['crop-tips-open', 'crop-history', 'crop-guide-open']) {
     expect(firstPlanting, `plantings must start above ${id}`).toBeLessThan(await top(id));
   }
-  // the planting count is the heading of that same group, so it comes first of all
-  expect(await top('tap-number')).toBeLessThan(firstPlanting);
+  // the «Φυτεύσεις» heading of that same group comes first of all (dv-18: the number tile is gone)
+  expect(await detail.getByRole('heading', { name: 'Φυτεύσεις', exact: true }).evaluate((el) => el.getBoundingClientRect().top + window.scrollY)).toBeLessThan(firstPlanting);
   // nothing was lost: every old control is still on the page
   await expect(detail.getByTestId('crop-tips-open')).toBeVisible();
   await expect(detail.getByTestId('crop-guide-open')).toBeVisible();

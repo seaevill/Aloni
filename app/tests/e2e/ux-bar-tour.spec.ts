@@ -9,8 +9,6 @@ import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 // Anything still failing is listed in KNOWN with its ticket and goes away when that ticket lands; a listed entry that no longer fails fails the test.
 // key = start of the failure text; browsers = where it is expected to fail (an entry is only active in those browsers); why = ticket and reason.
 const KNOWN: Record<string, { browsers: string[]; why: string }> = {
-  'parcel-detail: font strong:': { browsers: ['chromium'], why: 'no ticket yet (reported by ev-13): a <strong> inside the planting button keeps the browser button size; only Chromium makes it 13.33 px, WebKit (the iPhone) does not (ParcelDetail.tsx planting-open)' },
-  'parcel-weather-sheet: font strong:': { browsers: ['chromium'], why: 'same as parcel-detail: the parcel page stays visible behind the weather sheet' },
 };
 
 const TARGETS = 'button, a, input, select, summary, [role=button], [role=tab], [role=switch]';

@@ -76,6 +76,7 @@ test('53: link buttons (.btn.quiet) are start-aligned: «Παροχή άρδευ
   await demo(page);
   await goTab(page, 'parcels');
   await page.getByTestId('parcel-open').first().click();
+  await page.getByTestId('water-card').locator('summary').click();                       // Νερό is closed until tapped (dv-20)
   const q = page.getByTestId('water-flow-edit');
   await expect(q).toBeVisible();
   const st = await q.evaluate((e) => { const cs = getComputedStyle(e); return { ta: cs.textAlign, jc: cs.justifyContent }; });

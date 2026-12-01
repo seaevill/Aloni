@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { Row } from '../../src/db/schema';
-import { parcelWait, plantingWait } from '../../src/summary/wait';
+import { parcelFreeCount, parcelWait, plantingWait } from '../../src/summary/wait';
 import { signedLabelFor } from '../helpers/labels';
 
 // C10: the Καλλιέργειες and Χωράφια cards show the last spraying and the waiting state FROM THE RECORDS, by the same rule as the harvest gate (harvestGate = the server's planting_gate): the SIGNED label of the planting's
@@ -37,5 +37,28 @@ describe('parcelWait', () => {
     expect(parcelWait('P', NOW, pls, l, s, labels)).toEqual({ lastSprayAt: '2026-11-10T08:00:00Z', state: 'running', until: '2026-11-17T08:00:00Z' });
     expect(parcelWait('P', NOW, pls, l, s, [])).toMatchObject({ state: 'unknown' });
     expect(parcelWait('Q', NOW, pls, l, s, labels)).toEqual({ lastSprayAt: undefined, state: 'free' });
+  });
+});
+
+// dv-20 / dv-21: «1 από 2 ελεύθερες» – how many plantings of a field can be cut today, out of those that could be cut at all. A held or unknown planting is never counted as free; a planned or finished one is not counted.
+describe('parcelFreeCount', () => {
+  const labels = [signedLabelFor('pq', 'cx', '7', '24')];
+  const l = [link('j1', 'x1')]; const s = [spray('s1', 'j1', '2026-11-10T08:00:00Z')];
+  const growing: Row[] = [{ ...pls[0]!, status: 'growing' }, { ...pls[1]!, status: 'growing' }];
+  it('one of two is held by a signed label: 1 of 2 free', () => {
+    expect(parcelFreeCount('P', NOW, growing, l, s, labels)).toEqual({ free: 1, total: 2 });
+  });
+  it('an unknown waiting period is not free (no signed label for the crop)', () => {
+    expect(parcelFreeCount('P', NOW, growing, l, s, [])).toEqual({ free: 1, total: 2 });
+  });
+  it('nothing sprayed: every growing planting is free; a planned, a finished and an archived planting are not counted', () => {
+    const more: Row[] = [...growing, { id: 'x3', farm_id: 'f', parcel_id: 'P', crop_id: 'cx', status: 'planned' }, { id: 'x4', farm_id: 'f', parcel_id: 'P', crop_id: 'cx', status: 'finished' }, { id: 'x5', farm_id: 'f', parcel_id: 'P', crop_id: 'cx', status: 'growing', deleted_at: '2026-11-01T00:00:00Z' }];
+    expect(parcelFreeCount('P', NOW, more, [], [], [])).toEqual({ free: 2, total: 2 });
+  });
+  it('escape attempt: when every planting is held by the wait, none counts as free', () => {
+    expect(parcelFreeCount('P', NOW, growing, [link('j1', 'x1'), link('j1', 'x2')], s, labels)).toEqual({ free: 0, total: 2 });
+  });
+  it('a field with no growing planting counts nothing', () => {
+    expect(parcelFreeCount('Z', NOW, growing, l, s, labels)).toEqual({ free: 0, total: 0 });
   });
 });

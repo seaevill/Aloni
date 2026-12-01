@@ -39,11 +39,15 @@ test('a harvest without a date is listed in the parcel history, last, with its d
   expect(errors).toEqual([]);
 });
 
-test('a long parcel history shows the newest 20 records and says so on screen', async ({ page }) => {
+test('a long parcel history shows ten lines, then the newest 20 records after «Όλο το ιστορικό ›», and says so on screen', async ({ page }) => {
   const errors = await iphone(page);
   await setup(page, true);
   await seedHarvests(page, Array.from({ length: 25 }, (_, i) => `2026-10-${String(1 + i).padStart(2, '0')}T06:00:00.000Z`));
   await openParcel(page);
+  await expect(page.getByTestId('timeline').getByTestId('timeline-event')).toHaveCount(10);   // dv-20: ten lines first, «Όλο το ιστορικό ›» for the rest
+  await expect(page.getByTestId('timeline-cap')).toHaveCount(0);
+  await page.getByTestId('timeline-all').click();
+  await expect(page.getByTestId('timeline-all')).toHaveCount(0);
   await expect(page.getByTestId('timeline').getByTestId('timeline-event')).toHaveCount(20);
   await expect(page.getByTestId('timeline-cap')).toHaveText('Εμφανίζονται οι 20 πιο πρόσφατες καταγραφές.');
   await page.getByTestId('timeline-cap').scrollIntoViewIfNeeded();

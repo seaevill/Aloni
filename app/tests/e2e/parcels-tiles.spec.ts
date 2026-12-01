@@ -19,7 +19,7 @@ test('Demo Χωράφια (375 px): one card per field with sketch, state chip, 
   const crops = await tiles.getByTestId('parcel-crops').allInnerTexts();
   expect(crops.length).toBeGreaterThan(0);
   for (const text of crops) expect(text.trim()).not.toBe('');
-  for (const text of await tiles.getByTestId('parcel-sketch-status').allInnerTexts()) expect(text).toMatch(/^(Έτοιμο για κοπή|Σε αναμονή|Άγνωστη αναμονή)$/);
+  for (const text of await tiles.getByTestId('parcel-sketch-status').allInnerTexts()) expect(text).toMatch(/^(Χωρίς αναμονή|Σε αναμονή|Άγνωστη αναμονή|\d+ από \d+ ελεύθερες)$/);   // dv-21: «Έτοιμο για κοπή» is now «Χωρίς αναμονή»; a mixed field says «1 από 2 ελεύθερες»
   for (const text of await rows.allInnerTexts()) expect(text).toMatch(/^(Τελευταίος ψεκασμός|Χωρίς ψεκασμό)/);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await tiles.first().evaluate((el) => (el as HTMLElement).click());

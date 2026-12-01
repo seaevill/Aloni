@@ -3,3 +3,8 @@
 .kaek small { display: block; }
 .kaek-num { margin: 0; font-variant-numeric: tabular-nums; letter-spacing: var(--ls-caps-4); font-weight: 700; }
 .kaek-form { display: grid; gap: var(--sp-2); }
+/* the title and the number on one row (dv-20) */
+.kaek { grid-template-columns: auto minmax(0, 1fr); column-gap: var(--sp-12); align-items: center; margin-block: var(--sp-6); }
+.kaek > * { grid-column: 1 / -1; }
+.kaek > h3 { grid-column: 1; margin: 0; }
+.kaek > .kaek-num, .kaek > [data-testid="kaek-none"] { grid-column: 2; text-align: end; }

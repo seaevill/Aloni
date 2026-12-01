@@ -25,6 +25,6 @@ test('Demo Φυτά: picture + name + one chip per row, six rows in the first sc
   expect((await first.boundingBox())!.height).toBeGreaterThanOrEqual(56);
   await expect(page.getByTestId('planting')).toHaveCount(0);                                  // no planting lines in the list
   await first.click();
-  await expect(page.getByTestId('planting').first()).toBeVisible();                           // they are on the crop page
+  await expect(page.getByTestId('detail-planting').first()).toBeVisible();                    // they are on the crop page
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });

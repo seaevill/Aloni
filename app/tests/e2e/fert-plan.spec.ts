@@ -9,6 +9,7 @@ test('the agronomist\'s line is kept exactly as written, with its day; reminders
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
+  await page.getByTestId('detail-planting').first().click();                      // dv-18: the plan is in the planting sheet
   const card = page.getByTestId('fert-plan').first();
   await expect(card.getByTestId('fert-none')).toBeVisible();
   await expect(card.getByTestId('fert-reminders')).toContainText('κλειστές');
@@ -33,6 +34,7 @@ test('the agronomist\'s line is kept exactly as written, with its day; reminders
   await page.reload();
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
+  await page.getByTestId('detail-planting').first().click();                      // dv-18: the plan is in the planting sheet
   await expect(page.getByTestId('fert-plan').first().getByTestId('fert-item')).toHaveCount(1);
   await expect(page.getByTestId('fert-plan').first()).not.toContainText(/ασφαλ/i);
   await page.getByTestId('fert-plan').first().getByTestId('fert-remove').click();

@@ -33,8 +33,11 @@ test('axe: no serious finding on the tabs, the weather sheet, a product sheet an
   await page.getByTestId('sheet-close').click();
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).first().click();
-  await expect(page.getByTestId('fert-plan').first()).toBeVisible();
+  await expect(page.getByTestId('crop-status')).toBeVisible();
   bad.push(...await serious(page, 'crop page'));
+  await page.getByTestId('detail-planting').first().click();                 // dv-18: the planting sheet holds the fertiliser plan
+  await expect(page.getByTestId('fert-plan').first()).toBeVisible();
+  bad.push(...await serious(page, 'planting sheet'));
   expect(bad).toEqual([]);
 });
 

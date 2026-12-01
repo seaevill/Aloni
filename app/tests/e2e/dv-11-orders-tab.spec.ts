@@ -24,49 +24,35 @@ test('five tabs; Παραγγελίες opens the day in one tap: board, dispatc
   await seasonDemo(page);
   expect(await page.locator('nav.tabs button').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.tab))).toEqual(['today', 'crops', 'parcels', 'orders', 'more']);
   await expect(page.locator('nav.tabs [data-tab="orders"] .lbl')).toHaveText('Παραγγελίες');
-  await openOrders(page);
-  await expect(page.locator('nav.tabs [data-tab="orders"]')).toHaveAttribute('aria-current', 'page');
-  await expect(page).toHaveURL(/#\/demo\/orders/);
+  await openOrders(page); await expect(page.locator('nav.tabs [data-tab="orders"]')).toHaveAttribute('aria-current', 'page'); await expect(page).toHaveURL(/#\/demo\/orders/);
   await page.getByTestId('orders-file').setInputFiles(FILE);
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();           // the board is on the tab itself: no second tap
-  await page.getByTestId('dispatch-tomorrow').click();
-  await expect(page.getByTestId('dispatch-client')).toHaveCount(2);
+  await page.getByTestId('dispatch-tomorrow').click(); await expect(page.getByTestId('dispatch-client')).toHaveCount(2);
   const ids = ['loads-panel', 'dispatch', 'store-stock', 'today-numbers', 'open-customers'];
   const tops = await page.evaluate((list) => list.map((id) => { const r = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect(); return r ? r.top + window.scrollY : -1; }), ids);
   expect(tops.every((x) => x >= 0) && [...tops].sort((a, b) => a - b).join() === tops.join(), `${ids.join(' < ')}: ${tops.join(', ')}`).toBe(true);
-  await page.getByTestId('open-customers').click();                               // Πελάτες › opens and comes back to the tab
-  await page.getByTestId('customers-back').click();
-  await page.getByTestId('today-cut7-big').click();                                // the 7-day number opens the sheet, the 28-day one opens from it
-  await page.getByTestId('crates-28-open').click();
+  await page.getByTestId('open-customers').click(); await page.getByTestId('customers-back').click();      // Πελάτες › opens and comes back to the tab
+  await page.getByTestId('today-cut7-big').click(); await page.getByTestId('crates-28-open').click();      // the 7-day number opens the sheet, the 28-day one opens from it
   await expect(page.getByTestId('sheet-crates')).toBeVisible();
 });
 
 test('Σήμερα keeps one loads line (it opens the board as a sheet) and no 7-day number; Αποθήκη has no store block; Άλλα has no Παραγγελίες and Πελάτες rows', async ({ page }) => {
   await seasonDemo(page);
-  await page.locator('nav.tabs [data-tab="today"]').click();
-  await expect(page.getByTestId('cut-today')).toBeVisible();
+  await page.locator('nav.tabs [data-tab="today"]').click(); await expect(page.getByTestId('cut-today')).toBeVisible();
   await expect(page.getByTestId('today-numbers')).toHaveCount(0);
-  await page.getByTestId('loads-line').click();
-  await expect(page.getByTestId('sheet-loads')).toBeVisible();
-  await page.getByTestId('sheet-close').first().click();
-  await page.locator('nav.tabs [data-tab="more"]').click();
-  await expect(page.getByTestId('more-menu')).toBeVisible();
+  await page.getByTestId('loads-line').click(); await expect(page.getByTestId('sheet-loads')).toBeVisible(); await page.getByTestId('sheet-close').first().click();
+  await page.locator('nav.tabs [data-tab="more"]').click(); await expect(page.getByTestId('more-menu')).toBeVisible();
   for (const gone of ['open-orders', 'open-customers']) await expect(page.getByTestId(gone), gone).toHaveCount(0);
-  await page.getByTestId('open-stock').click();
-  await expect(page.getByTestId('store-stock')).toHaveCount(0);
-  await openOrders(page);
-  await page.getByTestId('store-row').first().click();                             // moved, not dropped: the same rows open the same sheet
+  await page.getByTestId('open-stock').click(); await expect(page.getByTestId('store-stock')).toHaveCount(0);
+  await openOrders(page); await page.getByTestId('store-row').first().click();                             // moved, not dropped: the same rows open the same sheet
   await expect(page.getByTestId('store-sheet')).toBeVisible();
 });
 
 test('old and new addresses: #/own/more, #/own/stock and #/own/orders open their screens; a reload comes back to the tab', async ({ page }) => {
   await iphone(page);
-  await page.goto('/#/own/more'); await page.reload();
-  await expect(page.getByTestId('more-menu')).toBeVisible();
-  await page.goto('/#/own/stock'); await page.reload();
-  await expect(page.locator('h1')).toContainText('Αποθήκη');
-  await page.goto('/#/own/orders'); await page.reload();
-  await expect(page.getByTestId('orders-tab')).toBeVisible();
+  await page.goto('/#/own/more'); await page.reload(); await expect(page.getByTestId('more-menu')).toBeVisible();
+  await page.goto('/#/own/stock'); await page.reload(); await expect(page.locator('h1')).toContainText('Αποθήκη');
+  await page.goto('/#/own/orders'); await page.reload(); await expect(page.getByTestId('orders-tab')).toBeVisible();
   await expect(page.locator('nav.tabs [data-tab="orders"]')).toHaveAttribute('aria-current', 'page');
 });
 
@@ -76,13 +62,24 @@ test('a worker never sees the owner bar, the Παραγγελίες tab or a cus
   await page.getByTestId('orders-file').setInputFiles(FILE);
   await expect(page.getByTestId('dispatch')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
-  await page.getByRole('button', { name: 'Νίκος' }).click();
+  await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await page.evaluate(() => { location.hash = '#/demo/orders'; });                 // typing the owner's address does not open the owner's screens
-  await page.waitForTimeout(300);
-  await expect(page.getByTestId('worker-app')).toBeVisible();
+  await page.waitForTimeout(300); await expect(page.getByTestId('worker-app')).toBeVisible();
   for (const owner of ['nav.tabs', '[data-tab="orders"]', '[data-testid="orders-tab"]']) await expect(page.locator(owner), owner).toHaveCount(0);
   const body = await page.locator('body').innerText();
   for (const secret of ['Λαϊκή Νίκαιας', 'Μανάβικο', '€']) expect(body, `the worker screen must not show «${secret}»`).not.toContain(secret);
 });
+
+for (const width of [320, 375]) {
+  test(`the dispatch day picker is one row at ${width} px: four controls on the same top, none overflows, arrows are at least 44 px`, async ({ page }) => {
+    await seasonDemo(page);
+    await page.setViewportSize({ width, height: 812 });
+    await openOrders(page);
+    await page.getByTestId('orders-file').setInputFiles(FILE);
+    const boxes = await page.getByTestId('dispatch-days').locator('button').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, w: r.width, h: r.height }; }));
+    expect(boxes).toHaveLength(4);
+    expect(Math.max(...boxes.map((b) => b.top)) - Math.min(...boxes.map((b) => b.top)), 'all four on one row').toBeLessThanOrEqual(2);
+    for (const b of boxes) { expect(b.left).toBeGreaterThanOrEqual(0); expect(b.right).toBeLessThanOrEqual(width); expect(Math.min(b.w, b.h)).toBeGreaterThanOrEqual(44); }
+  });
+}

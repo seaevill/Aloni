@@ -11,6 +11,7 @@ test('this year against last year: sums from his own records, like with like, an
   await setup(page, true);
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
+  await page.getByTestId('crop-history').locator('summary').click();                  // dv-19: the pace, the seed and the year compare are in the folded history section
   await expect(page.getByTestId('year-nolast')).toBeVisible();                       // nothing recorded yet
   await expect(page.getByTestId('year-last-total')).toHaveText('άγνωστο');
 
@@ -31,6 +32,7 @@ test('this year against last year: sums from his own records, like with like, an
   await page.reload();
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
+  await page.getByTestId('crop-history').locator('summary').click();                  // dv-19: the pace, the seed and the year compare are in the folded history section
   await expect(page.getByTestId('year-this')).toHaveText('15 κλούβες');
   await expect(page.getByTestId('year-last-same')).toHaveText('28 κλούβες');          // 8 + 20: the 30 Nov harvest of last year is after the same day
   await expect(page.getByTestId('year-last-total')).toHaveText('32 κλούβες');

@@ -70,7 +70,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
       {orders?.days && (
         <section data-testid="dispatch">
           <h2>{t('dispatch.title')}</h2>
-          <div class="seg" data-testid="dispatch-days">
+          <div class="seg dispatch-days" data-testid="dispatch-days">
             <button aria-label={t('dispatch.prev')} data-testid="dispatch-prev" onClick={() => { setOffset(offset - 1); setCopied(''); }}>{t('dispatch.prev.mark')}</button>
             <button aria-pressed={offset === 0} data-testid="dispatch-today" onClick={() => { setOffset(0); setCopied(''); }}>{t('dispatch.today')}</button>
             <button aria-pressed={offset === 1} data-testid="dispatch-tomorrow" onClick={() => { setOffset(1); setCopied(''); }}>{t('dispatch.tomorrow')}</button>

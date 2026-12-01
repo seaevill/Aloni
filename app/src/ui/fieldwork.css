@@ -4,3 +4,9 @@
 .fieldwork-buttons { display: grid; gap: var(--sp-2); }
 .fieldwork-form { display: grid; gap: var(--sp-2); }
 .work-item { display: grid; gap: var(--sp-2); }
+/* a record on one block: its text on the left, the delete button on the right (dv-20) */
+.work-item { grid-template-columns: minmax(0, 1fr) auto; column-gap: var(--sp-8); }
+.work-item > :not(.btn) { grid-column: 1; }
+.work-item > .btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.work-item + .work-item { border-top: var(--bw-1) solid var(--line); padding-top: var(--sp-6); }
+.fieldwork-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); }

@@ -206,7 +206,9 @@
   "ui.crops.chip.none": "Χωρίς φύτευση",
   "ui.crops.chip.unknown": "Άγνωστη αναμονή",
   "ui.crops.chip.wait": "Σε αναμονή",
-  "ui.crops.chip.free": "Έτοιμο για κοπή",
+  "ui.crops.chip.free": "Χωρίς αναμονή",
+  "ui.crops.cut7.short": "7 ημ.",
+  "ui.parcels.free": "Χωρίς αναμονή: {n}",
   "ui.crops.chip.planned": "Προγραμματισμένη",
   "ui.crops.plantings": "Φυτεύσεις",
   "ui.crop.tips": "Συμβουλές",
@@ -669,5 +671,9 @@
   "ui.removed": "Διαγράφηκε.",
   "ui.loading": "Φόρτωση…",
   "ui.agsheet.title": "Φύλλο για τον γεωπόνο",
-  "ui.agsheet.open": "Φύλλο για τον γεωπόνο"
+  "ui.agsheet.open": "Φύλλο για τον γεωπόνο",
+  "ui.crop.status.cut": "Για κοπή: {n} από {m} φυτεύσεις",
+  "ui.crop.status.next": "επόμενη ελεύθερη {d}",
+  "ui.crop.status.unknown": "Άγνωστη αναμονή: {n}",
+  "ui.crop.history": "Ιστορικό καλλιέργειας"
 }

@@ -18,12 +18,14 @@ test('Demo: the parcel sketch shows its plantings (illustrative), a planting row
   await expect(detail.getByTestId('sketch-note')).toContainText('Ενδεικτικό σχέδιο');
   const marks = await detail.getByTestId('sketch-mark').count();
   expect(marks).toBe(await detail.getByTestId('detail-planting').count());
+  // dv-20: a planting row opens the page of its crop (it used to open the crop-tips sheet; the tips are one tap away on the crop page)
   await detail.getByTestId('detail-planting').first().click();
-  await expect(page.getByTestId('crop-tips')).toBeVisible();
-  await page.getByTestId('sheet-close').click();
+  await expect(page.getByTestId('crop-detail')).toBeVisible();
+  await expect(page.getByTestId('crop-tips-open')).toBeVisible();
 
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
+  await page.getByTestId('crop-detail').getByTestId('detail-planting').first().click();       // dv-18: the strip is in the planting sheet
   const sketch = page.getByTestId('crop-detail').getByTestId('crop-sketch').first();
   await expect(sketch.locator('.sketch-mark.on')).toHaveCount(1);
 });

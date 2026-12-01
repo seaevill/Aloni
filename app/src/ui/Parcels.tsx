@@ -8,7 +8,7 @@ import { formatArea, formatQty } from '../i18n/format';
 import { archived, restored } from '../parcels/parcel';
 import { put } from '../repo';
 import { Analyses } from './Analyses';
-import { parcelWait } from '../summary/wait';
+import { parcelFreeCount, parcelWait } from '../summary/wait';
 import { instantOf } from '../spray/time';
 import { waitLine } from './waitLine';
 import { EditTrail } from './EditTrail';
@@ -41,6 +41,10 @@ export function Parcels() {
   if (analysing) return <Analyses parcel={analysing} readOnly={demo} onBack={() => setAnalysing(undefined)} />;
   const live = q.rows?.filter((r) => !r.deleted_at) ?? [];
   const filtered = live.filter((r) => matchesRecord(query, String(r.name)));
+  const nowIso = instantOf(new Date()) ?? '';
+  const freeOf = (r: Row) => parcelFreeCount(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);
+  /** fields where every plantable planting is free to cut: the same count as the header line «Χωρίς αναμονή: N» */
+  const freeParcels = live.filter((r) => { const f = freeOf(r); return f.total > 0 && f.free === f.total; }).length;
   const archive = async (r: Row) => {
     await put(db, 'parcels', archived(r, new Date().toISOString()));
     dataVersion.value++;
@@ -48,19 +52,26 @@ export function Parcels() {
   };
   return (
     <section>
-      <AppBar heading={t('parcels.title')} />
-      {q.rows && <section class="kpis" data-testid="parcels-counts"><button type="button" class="kpi" data-testid="kpi-parcels" onClick={() => openSheet('parcels', 'all')}><small>{t('today.kpi.parcels')}</small><strong>{formatQty(live.length)}</strong></button></section>}
+      <AppBar heading={t('parcels.title')} aside={q.rows ? (
+        <button type="button" class="list-count" data-testid="kpi-parcels" onClick={() => openSheet('parcels', 'all')}>
+          <span><small>{t('today.kpi.parcels')}</small> <strong>{formatQty(live.length)}</strong></span>
+          <small data-testid="parcels-free">{t('ui.parcels.free', { n: formatQty(freeParcels) })}</small>
+        </button>
+      ) : undefined} />
       {demo ? <p class="muted" data-testid="parcel-demo-note">{t('parcel.demoActive')}</p> : live.length > 0 && <button class="btn" data-testid="parcel-add" onClick={() => setAdding(true)}>{t('parcel.add')}</button>}
       <Status q={{ ...q, rows: q.rows && live.length === 0 ? [] : q.rows }} message={t('list.empty')} action={demo ? undefined : { label: t('parcel.add'), run: () => setAdding(true) }} />
       {live.length > 0 && <RecordSearch query={query} onQuery={setQuery} empty={filtered.length === 0} />}
       {filtered.map((r) => {
-        const wait = parcelWait(String(r.id), instantOf(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);
+        const wait = parcelWait(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);
         const short = SHORT[wait.state];
+        const fc = freeOf(r);
+        const mixed = fc.free > 0 && fc.free < fc.total;     // «1 από 2 ελεύθερες»: some plantings are free, the field as a whole still waits (its tone and the line below say how)
+        const chipText = mixed ? t('detail.cut.mixed', { n: formatQty(fc.free), m: formatQty(fc.total) }) : t(short.key);
         const cropLine = cropLineOf(String(r.id), plantings.rows ?? [], crops.rows ?? []);
         return <div class="card" key={r.id}>
           <button class="row parcel-card-open" data-testid="parcel-open" data-wait={wait.state} onClick={() => setShownId(String(r.id))}>
             <ParcelSketch boundary={r.boundary} sample={demo ? r.sketch : undefined} decorative />
-            <span class="parcel-card-text"><strong>{String(r.name)}</strong>{typeof r.area_str !== 'undefined' && <small>{formatArea(r.area_str as number | string)}</small>}{cropLine !== '' && <small data-testid="parcel-crops">{cropLine}</small>}<span class="parcel-sketch-state" data-testid="parcel-sketch-status"><Chip tone={short.tone}>{t(short.key)}</Chip></span></span>
+            <span class="parcel-card-text"><strong>{String(r.name)}</strong>{typeof r.area_str !== 'undefined' && <small>{formatArea(r.area_str as number | string)}</small>}{cropLine !== '' && <small data-testid="parcel-crops">{cropLine}</small>}<span class="parcel-sketch-state" data-testid="parcel-sketch-status"><Chip tone={short.tone}>{chipText}</Chip></span></span>
             <span aria-hidden="true" class="chev" />
           </button>
           <small data-testid="parcel-wait">{waitLine(wait)}</small>
