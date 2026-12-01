@@ -126,12 +126,32 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .worker-finished-line { display:flex; align-items:center; gap:var(--sp-6); }
 
 /* Share (D13) */
-.today-head { position:relative; }
 .share-btn { position:absolute; top:var(--sp-8); right:var(--sp-8); width:var(--tap); height:var(--tap); display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:var(--r-pill); background:var(--card-on-dark); color:var(--white); }
 .share-preview { display:block; width:100%; height:auto; border-radius:var(--r-card); box-shadow:var(--shadow-card); margin:0 0 var(--sp-12); }
 
 /* The one demo ribbon (D14) */
 .demo-ribbon { position:sticky; top:0; z-index:4; display:flex; align-items:center; justify-content:center; gap:var(--sp-6); margin:0 calc(-1 * var(--sp-16)) var(--sp-12); padding:var(--sp-6) var(--sp-16); background:var(--amber-bg); color:var(--amber-fg); font-size:var(--fs-meta); font-weight:700; text-align:center; }
+/* App bar (dv-13): a sticky 52 px bar, the Demo strip under it (it leaves with the page; the bar then shows a chip), the big title below. The icon buttons are 56 px to hit inside the 52 px bar. */
+.ds-appbar { position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:var(--s-2); min-height:var(--appbar-h); margin:0 calc(-1 * var(--s-4)); padding:0 var(--s-4); background:var(--c-bg); box-sizing:border-box; }
+.ds-appbar::after { content:""; position:absolute; inset-inline:0; bottom:0; border-bottom:var(--bw-1) solid transparent; }
+@supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { .ds-appbar { background:var(--bar); -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
+.ds-appbar[data-line="yes"]::after { border-bottom-color:var(--line); }
+main:has(> section > .ds-appbar:first-child) { padding-top:0; }   /* the bar touches the top edge; :has, not :first-child, so a note or banner appearing above the screen moves nothing */
+.ds-appbar-back { display:inline-flex; align-items:center; gap:var(--s-1); min-height:var(--tap); margin-block:calc((var(--appbar-h) - var(--tap)) / 2); padding:0 var(--s-2) 0 0; border:0; background:none; color:var(--c-brand); font:inherit; font-size:var(--t-row); }
+.ds-appbar-small { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--t-row); font-weight:700; opacity:0; visibility:hidden; transition:opacity var(--dur-2) var(--ease); }
+.ds-appbar-small[data-shown="yes"] { opacity:1; visibility:visible; }
+.ds-appbar-chip { display:none; flex:none; align-items:center; min-height:var(--tag-h); padding:0 var(--s-2); border-radius:var(--r-pill); background:var(--amber-bg); color:var(--amber-fg); font-size:var(--t-meta); font-weight:700; }
+.ds-appbar-chip[data-shown="yes"] { display:inline-flex; }
+.ds-appbar-actions { display:inline-flex; align-items:center; margin-inline-start:auto; }
+.ds-appbar-actions :is(.bell-btn, .share-btn) { position:relative; top:auto; right:auto; margin-block:calc((var(--appbar-h) - var(--tap)) / 2); background:transparent; color:var(--fg); }
+.ds-appbar-strip { margin-bottom:var(--s-2); }
+.ds-appbar-strip .demo-ribbon { position:static; display:flex; box-sizing:border-box; min-height:var(--strip-h); margin:0 calc(-1 * var(--s-4)); }
+.ds-appbar-titlerow { display:flex; align-items:center; justify-content:space-between; gap:var(--s-2); margin:var(--s-2) 0 var(--s-1); }   /* the screens with a back button keep the big title below the bar */
+.ds-appbar-title { display:block; flex:1; min-width:0; margin:0; font-size:var(--t-title); line-height:var(--t-title-lh); font-weight:700; letter-spacing:var(--ls-title); overflow-wrap:anywhere; transition:font-size var(--dur-2) var(--ease), line-height var(--dur-2) var(--ease); }
+.ds-appbar[data-mode="title"][data-line="yes"] .ds-appbar-title { font-size:var(--t-row); line-height:var(--t-row-lh); letter-spacing:0; }
+.ds-appbar > .list-count { margin-block:calc((var(--appbar-h) - var(--tap)) / 2); padding-inline:var(--s-2); border-color:transparent; background:transparent; align-items:flex-end; text-align:end; }   /* a 56 px target whose box is not drawn: it must not poke out of the 52 px bar */
+.ds-appbar-sub { margin:0 0 var(--s-3); font-size:var(--t-meta); line-height:var(--t-meta-lh); font-weight:500; color:var(--c-ink-2); }
+@media (prefers-reduced-motion:reduce) { .ds-appbar-small, .ds-appbar-title { transition:none; } }
 /* DetailSheet (the shared bottom sheet) */
 body.ds-sheet-open { overflow:hidden; }
 .ds-sheet-layer { position:fixed; inset:0; z-index:20; display:flex; flex-direction:column; justify-content:flex-end; }

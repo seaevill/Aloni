@@ -19,9 +19,9 @@ import { showUndo } from './Toast';
 import type { Row } from '../db/schema';
 import { useRows } from './useRows';
 import { matchesRecord, RecordSearch } from './cx/RecordSearch';
-import { nameOf, Status, Title } from './screens';
+import { nameOf, Status } from './screens';
 import type { I18nKey } from '../i18n';
-import { Chip } from './ds';
+import { AppBar, Chip } from './ds';
 
 export function Parcels() {
   const [query, setQuery] = useState('');
@@ -48,7 +48,7 @@ export function Parcels() {
   };
   return (
     <section>
-      <header class="today-head band"><Title k="parcels.title" /></header>
+      <AppBar heading={t('parcels.title')} />
       {q.rows && <section class="kpis" data-testid="parcels-counts"><button type="button" class="kpi" data-testid="kpi-parcels" onClick={() => openSheet('parcels', 'all')}><small>{t('today.kpi.parcels')}</small><strong>{formatQty(live.length)}</strong></button></section>}
       {demo ? <p class="muted" data-testid="parcel-demo-note">{t('parcel.demoActive')}</p> : live.length > 0 && <button class="btn" data-testid="parcel-add" onClick={() => setAdding(true)}>{t('parcel.add')}</button>}
       <Status q={{ ...q, rows: q.rows && live.length === 0 ? [] : q.rows }} message={t('list.empty')} action={demo ? undefined : { label: t('parcel.add'), run: () => setAdding(true) }} />

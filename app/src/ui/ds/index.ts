@@ -2,6 +2,7 @@
 import './ds.css';
 export { Chip, TONES, TONE_ICON, type Tone } from './Chip';
 export { Tag } from './Tag';
+export { AppBar, appBars, type AppBarBack } from './AppBar';
 export { Card, List, Row, HeroCard, ListRow, IconTile, PageHead, SectionHead } from './Surfaces';
 export { BigNum, StatTile, WeekBars, WeatherStrip, type WeekBar, type WeatherDay } from './DataViz';
 export { Mark, Wordmark } from '../brand/Brand';
