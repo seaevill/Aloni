@@ -10,6 +10,10 @@ test('the owner assigns a job, the worker does it without retyping anything, it 
   const ownerCtx = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true });
   const workerCtx = await browser.newContext({ viewport: { width: 375, height: 812 }, hasTouch: true });
   const owner = await ownerCtx.newPage(); const worker = await workerCtx.newPage();
+  // Pin «now» to midday Athens on both phones: with the real clock, the first ~5 minutes after Athens midnight make «now − 5 min» yesterday and the owner's «done today» stays empty
+  const athensDate = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Athens', dateStyle: 'short' }).format(new Date());
+  const pinned = new Date(`${athensDate}T12:00:00Z`);                          // 14:00 or 15:00 in Athens: always the same Athens day
+  await owner.clock.setFixedTime(pinned); await worker.clock.setFixedTime(pinned);
   await mockFor(owner, srv, 'owner', 'bora@example.org'); await mockFor(worker, srv, 'worker', 'worker@example.org');
   await ownerInvitesWorker(owner, srv);
 
@@ -33,7 +37,7 @@ test('the owner assigns a job, the worker does it without retyping anything, it 
   await expect(worker.getByTestId('worker-job')).toContainText('Kocide 2000');
   await expect(worker.getByTestId('worker-dose')).toContainText('0,025');
   await worker.getByTestId('job-done').click();
-  const athens = (offsetMin: number) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Athens', dateStyle: 'short', timeStyle: 'short' }).format(new Date(Date.now() + offsetMin * 60_000)).replace(' ', 'T');
+  const athens = (offsetMin: number) => new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Athens', dateStyle: 'short', timeStyle: 'short' }).format(new Date(pinned.getTime() + offsetMin * 60_000)).replace(' ', 'T');
   await worker.getByTestId('worker-start').fill(athens(-40));                // the start is never filled in for her: she writes when it began
   await worker.locator('input[type="datetime-local"]').nth(1).fill(athens(-5));
   await worker.getByTestId('job-confirm').click();
