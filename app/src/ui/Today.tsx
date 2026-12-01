@@ -252,7 +252,7 @@ export function Today() {
       {CARD_GROUPS.map(([key, label]) => jobGroups[key].length > 0 && (
         <section key={key} data-testid={`jobs-${key}`}>
           <h3 class={key === 'overdue' ? 'late' : undefined}>{t(label)} <span class="count" data-testid={`jobs-count-${key}`}>{jobGroups[key].length}</span></h3>
-          {jobGroups[key].map((j) => <div class="card" key={j.id} data-testid="job-planned">{jobLine(j)}{key === 'overdue' && <small class="late" data-testid="job-late">{lateLine(j)}</small>}</div>)}
+          {jobGroups[key].map((j) => <div class="card" key={j.id} data-testid="job-planned" role="button" tabIndex={0} onClick={() => openSheet('job', j.id)} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('job', j.id); } }}>{jobLine(j)}{key === 'overdue' && <small class="late" data-testid="job-late">{lateLine(j)}</small>}</div>)}
         </section>
       ))}
       {loaded && has && tasksLine(hub.counts) !== '' && <button type="button" class="row tasks-counts" data-testid="tasks-counts" onClick={() => openSheet('jobs', 'all')}><span>{upcomingLine(hub.open.tomorrow.length, hub.open.later.length)}</span><span aria-hidden="true" class="chev" /></button>}
