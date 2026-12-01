@@ -35,8 +35,11 @@ async function workerStart(page: Page): Promise<Count> {
   await tid(page, 'open-worker-view').click();
   await expect(tid(page, 'worker-app')).toBeVisible();
   await expect(tid(page, 'worker-job').first()).toBeAttached();
-  const ack = tid(page, 'worker-data-ack');
-  if (await ack.count()) await ack.click();
+  const ack = tid(page, 'worker-data-ack');   // a fresh phone has not seen the privacy card: acknowledge it and wait until it has folded, or the page is 500 px taller for a moment (WebKit, CI)
+  await expect(ack).toBeVisible();
+  await ack.click();
+  await expect(ack).toHaveCount(0);
+  await expect(tid(page, 'worker-data')).not.toHaveAttribute('open', '');
   await page.evaluate(() => window.scrollTo(0, 0)); await settled(page);
   return new Count(page);
 }
