@@ -51,7 +51,8 @@ test('the owner assigns a job, the worker does it without retyping anything, it 
   // a sync round already running swallows ONE «online» event (WebKit is slower than Chromium here): ask again until the owner's phone has pulled the finished job
   await expect(async () => { await owner.evaluate(() => window.dispatchEvent(new Event('online'))); await expect(owner.getByTestId('today-who-more')).toBeVisible({ timeout: 3_000 }); }).toPass({ timeout: 45_000, intervals: [1_000] });
   await openWho(owner);
-  await expect(owner.getByTestId('jobs-done')).toBeVisible();
+  await expect(owner.getByTestId('today-done-row'), 'hata-56: the closed job and its spray record are one row').toHaveCount(1);
+  await expect(owner.getByTestId('jobs-done')).toHaveCount(0);
   await expect(owner.getByTestId('job-planned')).toHaveCount(0);
   await ownerCtx.close(); await workerCtx.close();
 });

@@ -76,6 +76,14 @@ export interface DoneRecord {
   /** only what the record itself says; no `destination` on the record = unknown (old record) */ destination: 'store' | 'dispatch' | undefined;
 }
 
+/** The jobs closed today that have NO record of their own today: a closed job and its spray or harvest record are one event, and the record row is the one that says what was done. A spray and a harvest are two records, so both stay. */
+export function jobsWithoutRecord(doneJobs: readonly Row[], sprays: readonly Row[], harvests: readonly Row[], today: string): Row[] {
+  const withRecord = new Set<string>();
+  for (const s of effectiveSprays([...sprays])) if (dayOf(s.sprayed_at) === today && typeof s.job_id === 'string') withRecord.add(s.job_id);
+  for (const h of harvests) if (!h.deleted_at && dayOf(h.harvested_at) === today && typeof h.job_id === 'string') withRecord.add(h.job_id);
+  return doneJobs.filter((j) => !withRecord.has(String(j.id)));
+}
+
 const destinationOf = (h: Row, phoneDest: Readonly<Record<string, { d?: unknown }>>): 'store' | 'dispatch' | undefined => {
   const word = (v: unknown): 'store' | 'dispatch' | undefined => (v === 'store' ? 'store' : isDispatch(v) ? 'dispatch' : undefined);
   return word(h.destination) ?? word(Object.prototype.hasOwnProperty.call(phoneDest, String(h.id)) ? phoneDest[String(h.id)]?.d : undefined);
