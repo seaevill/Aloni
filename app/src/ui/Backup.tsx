@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm, lastBackupAt, realFarmId } from '../db';
 import { formatDate, t, type I18nKey } from '../i18n';
-import { backupStale, isIos, storageWarnings } from '../backup/warnings';
+import { backupRowShown, isIos, storageWarnings } from '../backup/warnings';
+import { hasRealRecords } from '../backup/records';
+import { openBackup, tab } from './nav';
 import { exportBackupNow } from '../backup/export';
 import { pendingOps } from '../repo';
 import { BackupError, makeBackup, markBackupDone, parseBackup, restoreBackup, type BackupErrorCode } from '../repo/backup';
@@ -12,9 +14,19 @@ const ERROR_KEYS: Record<BackupErrorCode, I18nKey> = {
   format: 'backup.error.format', version: 'backup.error.version', sha256: 'backup.error.sha256', demo: 'backup.error.demo', conflict: 'backup.error.conflict', sync_pending: 'backup.error.sync_pending',
 };
 
-/** Global strong warning: there is data on the phone and no backup newer than 7 days. */
+/** The backup-age row (Σήμερα and every other screen): real farm with records or unsent changes, last backup missing or older than 7 days, one tap to the backup page. Never on the Demo farm. */
 export function BackupBanner() {
-  return backupStale(lastBackupAt.value, Date.now(), pendingOps.value > 0) ? <p class="chip" role="alert" data-testid="backup-stale">{t('backup.stale')}</p> : null;
+  const [hasRecords, setHasRecords] = useState(false);
+  const farm = realFarmId.value;
+  useEffect(() => { let live = true; if (farm) void hasRealRecords(db, farm).then((r) => { if (live) setHasRecords(r); }); return () => { live = false; }; }, [farm, dataVersion.value]);
+  const demo = activeFarm.value !== farm;
+  if (!backupRowShown({ demo, hasRecords, pending: pendingOps.value, last: lastBackupAt.value, now: Date.now() })) return null;
+  return (
+    <p class="chip backup-row" role="alert" data-testid="backup-stale">
+      <span>{t('backup.stale')}</span>
+      <button type="button" class="btn quiet" data-testid="backup-stale-go" onClick={() => { openBackup.value = true; tab.value = 'more'; }}>{t('backup.title')}</button>
+    </p>
+  );
 }
 
 /** More → backup: «Μόνο σε αυτό το τηλέφωνο · τελευταίο αντίγραφο: …», export, restore, and the Home-Screen / storage warnings. */
