@@ -8,6 +8,8 @@ import { claimInvitations, requestCode, session, tokenFor, verifyCode, type Sess
 import { loadSession, saveSession } from '../auth/store';
 import { rememberWorkerPhone } from '../auth/role';
 import { setSyncFlag } from '../sync/golive';
+import { unsentOps } from '../repo';
+import { syncEnabled } from '../sync/golive';
 import { CreateFarm } from './CreateFarm';
 
 const save = saveSession;
@@ -16,6 +18,7 @@ const ERR_KEY: Record<CodeError, I18nKey> = { wrong: 'signin.err.wrong', expired
 /** More → sign-in with an e-mail code (owner and worker alike). Shown only when AUTH_ENABLED. After the first sign-in an open invitation for the address is claimed. */
 export function SignIn() {
   const [email, setEmail] = useState(''); const [code, setCode] = useState(''); const [sent, setSent] = useState(false); const [failed, setFailed] = useState<CodeError | undefined>(undefined);
+  const [asking, setAsking] = useState(false);                  // «Αποσύνδεση» with records not yet sent asks once before it signs out
   const [elapsed, setElapsed] = useState(RESEND_WAIT_S);          // whole seconds since the last send; the button is free at 60
   useEffect(() => {
     if (!AUTH_ENABLED) return;
@@ -36,11 +39,18 @@ export function SignIn() {
       if (farms[0] && (await adoptFarm(db, farms[0])) === 'adopted') { realFarmId.value = farms[0]; activeFarm.value = farms[0]; dataVersion.value++; await setSyncFlag(db, true); } // a worker's fresh phone takes the farm's id
       setFailed(undefined); setSent(false); setElapsed(RESEND_WAIT_S); setCode(''); } catch (e) { setFailed(codeError(e)); }
   };
+  const unsent = syncEnabled.value ? unsentOps.value : 0;       // same count as «delete the data on this phone»: waiting, refused, refused-then-seen
   if (session.value) return (
     <section class="card" data-testid="signed-in">{t('signin.as', { email: session.value.email })}
       <small data-testid="farm-id">{t('signin.farmId', { id: realFarmId.value })}</small>
       <CreateFarm />
-      <button class="btn secondary" onClick={() => void save(undefined)}>{t('signin.out')}</button>
+      {asking && unsent > 0 ? (
+        <>
+          <p class="msg" role="alert" data-testid="signout-warn">{t('ui.account.why.unsent', { n: unsent })}</p>
+          <button class="btn danger" data-testid="signout-confirm" onClick={() => { setAsking(false); void save(undefined); }}>{t('signin.out')}</button>
+          <button class="btn secondary" data-testid="signout-cancel" onClick={() => setAsking(false)}>{t('ui.work.cancel')}</button>
+        </>
+      ) : <button class="btn secondary" data-testid="signout" onClick={() => { if (unsent > 0) setAsking(true); else void save(undefined); }}>{t('signin.out')}</button>}
     </section>
   );
   const wait = resendLeft(elapsed);
