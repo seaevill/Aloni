@@ -32,7 +32,8 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       const own = f.getBoundingClientRect(); const rects = [...document.querySelectorAll('[data-fab-yield]')].map((e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }; });      // a little room: WebKit lets a wrapped line run past its button
       const dy = fabShift(own, rects, nav.getBoundingClientRect().top);
       if (dy !== undefined) f.style.setProperty('--fab-dy', dy + 'px');
-      f.classList.toggle('quick-fab-away', dy === undefined && rects.some((r) => hits(own, r, 0)));      // no free spot between those buttons: the «＋» steps out of the way until the page moves on
+      f.classList.remove('quick-fab-away');
+      f.classList.toggle('quick-fab-away', rects.some((r) => hits(f.getBoundingClientRect(), r, 0)));      // still on one of those buttons after the hop (no free spot): the «＋» steps out of the way until the page moves on
     };
     const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
     soon();

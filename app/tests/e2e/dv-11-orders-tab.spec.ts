@@ -46,9 +46,9 @@ test('Σήμερα keeps one loads line (it opens the board as a sheet) and no 7
 
 test('old and new addresses: #/own/more, #/own/stock and #/own/orders open their screens; a reload comes back to the tab', async ({ page }) => {
   await iphone(page);
-  await page.goto('/#/own/more'); await page.reload(); await expect(page.getByTestId('more-menu')).toBeVisible();
-  await page.goto('/#/own/stock'); await page.reload(); await expect(page.locator('h1')).toContainText('Αποθήκη');
-  await page.goto('/#/own/orders'); await page.reload(); await expect(page.getByTestId('orders-tab')).toBeVisible();
+  await page.goto('about:blank'); await page.goto('/#/own/more'); await expect(page.getByTestId('more-menu')).toBeVisible();
+  await page.goto('about:blank'); await page.goto('/#/own/stock'); await expect(page.locator('h1')).toContainText('Αποθήκη');
+  await page.goto('about:blank'); await page.goto('/#/own/orders'); await expect(page.getByTestId('orders-tab')).toBeVisible();
   await expect(page.locator('nav.tabs [data-tab="orders"]')).toHaveAttribute('aria-current', 'page');
 });
 
