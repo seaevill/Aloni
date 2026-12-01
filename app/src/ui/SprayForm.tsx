@@ -102,6 +102,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const unitText = text(product?.unit);
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
 
+  const missing = r.ok ? [] : missingKeys({ ...r.errors, dose: r.errors.dose && dose.trim() === '' }, ['plantings', 'product', 'applicator', 'time', 'dose', 'doseUnit'] as const);
   return (
     <section class="detail spray-v2">
       <BackBar onBack={() => onDone(false)} testId="spray-back" form />
@@ -183,7 +184,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
           {r.spray.phi_until === undefined && <small>{t('spray.phi.unknown')}</small>}
         </div>
       )}
-      {failed && !r.ok && (r.errors.plantings || r.errors.product || r.errors.applicator) && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-error">{missingMessage(missingKeys({ ...r.errors, dose: r.errors.dose && dose.trim() === '' }, ['plantings', 'product', 'applicator', 'time', 'dose', 'doseUnit']))}</p>}
+      {failed && !r.ok && (r.errors.plantings || r.errors.product || r.errors.applicator) && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-error">{missingMessage(missing)}</p>}
       {failed && !r.ok && r.errors.dose && dose.trim() !== '' && <p class="msg error" role="alert" tabIndex={-1}>{t('spray.error.dose')}</p>}
       {failed && !r.ok && r.errors.mixedCrops && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-mixed-error">{t('spray.error.mixed')}</p>}
       {failed && !r.ok && r.errors.bbch && <p class="msg error" role="alert" tabIndex={-1}>{t('spray.bbch.error')}</p>}
