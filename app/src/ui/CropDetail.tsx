@@ -50,7 +50,7 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
         </div>
       </header>
       {mine.length > 0 && <p class="crop-status" data-testid="crop-status">{status}</p>}
-      <CropPlantings mine={mine} plantings={plantings.rows ?? []} parcels={parcels.rows ?? []} demo={demo} waitOf={waitOf} onEdit={onEdit} />
+      <CropPlantings slug={text(crop.slug)} mine={mine} plantings={plantings.rows ?? []} parcels={parcels.rows ?? []} demo={demo} waitOf={waitOf} onEdit={onEdit} />
       <h2>{t('detail.lastspray')}</h2>
       {!last && <p class="muted" data-testid="detail-nospray">{t('spray.empty')}</p>}
       {last && (

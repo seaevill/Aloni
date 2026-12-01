@@ -22,7 +22,7 @@ const realCropPage = async (page: Page, signed: boolean): Promise<void> => {
 test('Σπανάκι: small header, one status line, ONE Φυτεύσεις list, the sheet holds the rest, the last spraying is high on the page', async ({ page }) => {
   await seasonCropPage(page);
   const detail = page.getByTestId('crop-detail');
-  expect(Math.round((await detail.locator('svg[data-crop="spinach"]').boundingBox())!.height)).toBe(44);
+  expect(Math.round((await detail.locator('header svg[data-crop="spinach"]').boundingBox())!.height)).toBe(44);
   expect(await detail.locator('[lang="la"]').evaluate((el) => `${getComputedStyle(el).fontSize} ${getComputedStyle(el).fontStyle}`)).toBe('14px italic');
   await expect(detail.getByRole('heading', { name: 'Φυτεύσεις', exact: true })).toHaveCount(1);
   await expect(detail.getByRole('heading', { name: 'Φυτείες' })).toHaveCount(0);

@@ -10,7 +10,7 @@ import { put } from '../repo';
 import type { Row } from '../db/schema';
 import type { Wait } from '../summary/wait';
 import { dayOf, parseDays } from '../weather/strip';
-import { DetailSheet } from './ds';
+import { Chip, CropIcon, DetailSheet } from './ds';
 import { EditTrail } from './EditTrail';
 import { FertPlanCard } from './FertPlanCard';
 import { ParcelSketch } from './ParcelSketch';
@@ -24,12 +24,13 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === '
 const DASH = '—';
 
 /** dv-18: the ONE «Φυτεύσεις» list of a crop. A row says where, how much, since when, the status and the wait; it opens the planting sheet (sketch, fertiliser plan, folded 14-day weather, edit, archive, trail). */
-export function CropPlantings({ mine, plantings, parcels, demo, waitOf, onEdit }: { mine: Row[]; plantings: Row[]; parcels: Row[]; demo: boolean; waitOf: (p: Row) => Wait; onEdit: (p: Row) => void }) {
+export function CropPlantings({ slug, mine, plantings, parcels, demo, waitOf, onEdit }: { slug: string; mine: Row[]; plantings: Row[]; parcels: Row[]; demo: boolean; waitOf: (p: Row) => Wait; onEdit: (p: Row) => void }) {
   const [openId, setOpenId] = useState<string | undefined>(undefined);
   const weather = useWeather();
   const today = athensToday(new Date());
   const parcelName = (p: Row): string => text(parcels.find((x) => x.id === p.parcel_id)?.name);
-  const line = (p: Row): string => { const d = text(p.sown_on); const sk = (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)]; return [formatArea(p.area_str as string | number), validDate(d) ? formatDate(d) : '', sk ? t(sk) : '', text(p.variety), text(p.lot_label)].filter((x) => x !== '').join(' · '); };
+  const statusKey = (p: Row): I18nKey | undefined => (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)];   // the app's own status words; a status it does not know gets no chip
+  const line = (p: Row, withStatus: boolean): string => { const d = text(p.sown_on); const sk = withStatus ? statusKey(p) : undefined; return [formatArea(p.area_str as string | number), validDate(d) ? formatDate(d) : '', sk ? t(sk) : '', text(p.variety), text(p.lot_label)].filter((x) => x !== '').join(' · '); };
   const shown = mine.find((p) => p.id === openId);
   const archive = async (p: Row) => {
     setOpenId(undefined);
@@ -46,7 +47,7 @@ export function CropPlantings({ mine, plantings, parcels, demo, waitOf, onEdit }
     const days = parseDays(weather.find((record) => record.parcel_id === p.parcel_id)?.days); const dates = today ? Array.from({ length: 14 }, (_, offset) => dateAfterDays(today, offset)) : [];
     return (
       <DetailSheet heading={parcelName(p) || t('value.unknown')} onClose={() => setOpenId(undefined)} testid="planting">
-        <p class="muted">{line(p)}</p>
+        <p class="muted">{line(p, true)}</p>
         <div data-testid="crop-sketch">{sketchOf(p)}</div>
         <FertPlanCard plantingId={String(p.id)} sownOn={text(p.sown_on)} areaStr={text(p.area_str)} />
         <details class="crop-planting" data-testid="crop-weather">
@@ -75,7 +76,12 @@ export function CropPlantings({ mine, plantings, parcels, demo, waitOf, onEdit }
       {mine.map((p) => (
         <div class="card crop-planting-row" key={p.id}>
           <button type="button" class="row" data-testid="detail-planting" onClick={() => setOpenId(String(p.id))}>
-            <span class="crop-planting-text"><strong>{parcelName(p) || t('value.unknown')}</strong><small>{line(p)}</small><small data-testid="planting-wait">{waitLine(waitOf(p))}</small></span><span aria-hidden="true" class="chev" />
+            <span class="crop-planting-text">
+              <span class="planting-art"><CropIcon slug={slug} size="var(--tile-sm)" /></span>
+              <span class="crop-planting-head"><strong>{parcelName(p) || t('value.unknown')}</strong>{statusKey(p) && <Chip tone="info">{t(statusKey(p)!)}</Chip>}</span>
+              <small class="crop-planting-line">{line(p, false)}</small>
+              <small class="crop-planting-wait" data-testid="planting-wait">{waitLine(waitOf(p))}</small>
+            </span><span aria-hidden="true" class="chev" />
           </button>
           <UnsyncedMark id={String(p.id)} />
         </div>
