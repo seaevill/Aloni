@@ -75,11 +75,11 @@
     "stock.height": 7329,
     "stock.stock-filters": 652,
     "stock.product": 784,
-    "worker.height": 3045,
+    "worker.height": 3148,
     "worker.worker-data": 186,
-    "worker.worker-job": 1111,
-    "worker.worker-board": 1756,
-    "worker.worker-exit": 2771
+    "worker.worker-job": 1214,
+    "worker.worker-board": 1859,
+    "worker.worker-exit": 2874
    }
   },
   "webkit": {
@@ -155,11 +155,11 @@
     "stock.height": 7329,
     "stock.stock-filters": 655,
     "stock.product": 787,
-    "worker.height": 3099,
+    "worker.height": 3202,
     "worker.worker-data": 186,
-    "worker.worker-job": 1141,
-    "worker.worker-board": 1793,
-    "worker.worker-exit": 2825
+    "worker.worker-job": 1244,
+    "worker.worker-board": 1896,
+    "worker.worker-exit": 2928
    }
   }
  }

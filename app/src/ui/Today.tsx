@@ -29,7 +29,8 @@ import { TodayRegister } from './TodayRegister';
 import './TomorrowSheet';
 import { AppBar, BigNum, Sparkline } from './ds';
 import { Icon } from './icons/Icon';
-import { reiToday, type ReiLine } from '../summary/rei';
+import { reiToday } from '../summary/rei';
+import { reiText as reiTextOf } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { loadOrders } from '../orders/store';
 import { supplyByCrop } from '../orders/available';
@@ -133,7 +134,6 @@ const lineText = (l: CutLine): string => (l.state === 'from' ? t(LINE.from.key, 
 const FOLD_FREE_FROM = 4;   // from this many «free to cut» rows on, they fold into one line (fewer stay as they are)
 
 type Rings = ReadonlyMap<string, { daysLeft: number; percent: number } | undefined>;
-const reiText = (l: ReiLine): string => [l.parcel, l.state === 'running' ? t('rei.today.running', { d: formatDateTime(l.until) }) : t('rei.today.unknown')].filter((x) => x !== '').join(' · ');
 function CutRow({ l, rings }: { l: CutToday['lines'][number]; rings: Rings }) {
   const ring = rings.get(l.id);
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
@@ -299,7 +299,7 @@ export function Today() {
           <WeatherStrip perParcel={[...weatherOf.values()]} />
           {rei.length > 0 && (
             <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiText(l)}</span></div>)}
+              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
             </div>
           )}
           {urgent && (
