@@ -8,6 +8,9 @@ const GAP = 8;
 const PAD = 6;
 const hits = (a: { left: number; right: number; top: number; bottom: number }, r: { left: number; right: number; top: number; bottom: number }, d: number) => r.left < a.right && a.left < r.right && r.top < a.bottom + d && a.top + d < r.bottom;
 
+/** What the page looked like when the «＋» was last placed (scroll position and page height), written on the button as data-fab-for. A test can tell «placed for the page as it is now» from «still waiting for the scroll event» (in CI WebKit it came 1-3 frames after window.scrollTo); at rest the two always agree. */
+const placedFor = () => `${scrollY}:${document.documentElement.scrollHeight}`;
+
 /** How far (px, up is negative) the «＋» must move so it meets none of `rects`: 0 when it is already clear; the nearest free spot that stays on screen and above the tab bar; 0 again if there is none. `a` is the «＋» where CSS puts it (before any shift). */
 export function fabShift(a: { left: number; right: number; top: number; bottom: number }, rects: { left: number; right: number; top: number; bottom: number }[], tabTop: number): number | undefined {
   if (!rects.some((r) => hits(a, r, 0))) return undefined;
@@ -34,6 +37,7 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       if (dy !== undefined) f.style.setProperty('--fab-dy', dy + 'px');
       f.classList.remove('quick-fab-away');
       f.classList.toggle('quick-fab-away', rects.some((r) => hits(f.getBoundingClientRect(), r, 0)));      // still on one of those buttons after the hop (no free spot): the «＋» steps out of the way until the page moves on
+      f.dataset.fabFor = placedFor();
     };
     const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
     const onScroll = () => { check(); soon(); };   // dv-38a: the hop is recomputed AT the scroll event (a page that scrolls again before the next frame no longer keeps the «＋» where the page WAS: WebKit left it 1-3 steps behind), then once more after the frame
