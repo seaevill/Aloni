@@ -39,9 +39,16 @@ export function parseHash(hash: string): { farm: FarmKey; tab: Tab; sheet?: Shee
   return m[3] !== undefined && m[4] !== undefined ? { ...base, sheet: { kind: m[3], id: m[4] } } : base;
 }
 export const hashOf = (farm: FarmKey, t: Tab, s?: SheetRef): string => (s ? `#/${farm}/${t}/sheet/${s.kind}/${s.id}` : `#/${farm}/${t}`);
+// hata-44: the address names the sheet from the moment it opens to the moment it closes. It is written right here, in openSheet and closeSheet, and not only by the effect in App.tsx a render later: a reload or a PWA restart
+// inside that gap used to bring back a sheet that was just closed. Only the sheet part is rewritten (the farm and the tab of the address stay as they are; the effect in App.tsx still writes those, and stays as the fallback).
+// A sheet's own history entry going away (backstack.ts `leave`) lands on the entry below it, which was given the sheet's address when the sheet opened: backstack calls this again right then.
+export const writeSheet = (): void => {
+  const at = parseHash(location.hash);
+  if (at) history.replaceState(history.state, '', hashOf(at.farm, at.tab, sheet.value));
+};
 /** Opens a detail sheet (the address changes with it). */
-export const openSheet = (kind: string, id: string): void => { sheet.value = { kind, id }; };
-export const closeSheet = (): void => { sheet.value = undefined; };
+export const openSheet = (kind: string, id: string): void => { sheet.value = { kind, id }; writeSheet(); };
+export const closeSheet = (): void => { sheet.value = undefined; writeSheet(); };
 /** hata-47: the sheet a planting sheet was opened from (a crop, a job or a field), kept with the planting it was opened for: Close and Back return THERE. A reload loses it (the planting then falls back to its crop's sheet). */
 export const sheetFrom = signal<{ planting: string; from: SheetRef } | undefined>(undefined);
 export const openSheetFrom = (kind: string, id: string, from: SheetRef): void => { sheetFrom.value = { planting: id, from }; openSheet(kind, id); };
