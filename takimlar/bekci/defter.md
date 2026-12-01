@@ -123,3 +123,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#874): Saat sabitleyen test düzeltmesinde eski testi kopyalayıp saati sorunlu ana (00:02 Atina) sabitleyerek kırmızıyı kendin üret; ekranın «bugün» kararı sunucu saatine değil kayıttaki bitiş saatine dayanıyorsa sabitleme hatayı gizlemez, ama sınırın ayrı bir unit testte kapalı olduğunu doğrula.
 
 - 2026-12-01 (#879): Var olan bir uyarıyı değiştiren PR'da eski davranışın hangi koşulda göründüğünü (burada yalnızca bekleyen kayıt, her çiftlikte) yeni koşulla karşılaştır; kapsam madde metniyle uyuşuyorsa özellik kaybı sayma, genişleme/daralmayı not et. Kaynağı ana dalın birleşim tabanına döndürürken origin/main değil merge-base kullan, yoksa başkasının değişiklikleri karışır.
+
+- 2026-12-01 (#896): Yeni bir güvenlik sınırı (gerçek çiftlikte sahte veri yok) için yalnız kapıdaki koşulu okumak yetmez; o yolu kilitleyen bir test var mı diye `git grep` ile ara, yoksa SHOULD yaz. Ortak node_modules repo kökündedir: kazı çalışma ağacına hem kök hem app/ için bağlantı koy.
