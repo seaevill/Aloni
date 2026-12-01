@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-01",
   "son_denetim": {
-    "pr": "843",
-    "sha": "76b7333dc2338bfbfb49b602eb9b713c0db12e4d",
-    "takim": "aloni-gelistirme (tp-1 işçi Επανείσοδος)",
-    "karar": "ONAY (yeniden; main birleşmesi + hi-review satırları; tsc temiz, vitest 1249 geçti/18 skip önceden var, e2e 23/23 Chromium'da yeşil; WebKit CI'da)"
+    "pr": "847",
+    "sha": "e3ace9dd640d98bbd0aa01dbe1813bff13c9daa5",
+    "takim": "aloni-gelistirme (hata-10 eşitleme zaman aşımı)",
+    "karar": "ONAY (tsc temiz; vitest 1252 geçti/18 skip önceden var; yeni test eski http.ts ile 3/3 kırmızı; not: fotoğraf 30 sn sınırı)"
   },
   "denetim_sayaci": {
-    "onay": 77,
+    "onay": 78,
     "red": 7
   }
 }

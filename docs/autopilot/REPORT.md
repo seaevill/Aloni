@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 02:50 Atina — yönetici koşusu 20261201-0036
+1. **Uygulamada ne değişti:** Ekranda görünen bir değişiklik yok. Arka planda: telefonla sunucu arasındaki eşitleme isteği (kayıt gönderme ve fotoğraf yükleme) hiç cevap gelmezse artık 30 saniye sonra bırakılıyor. Hata eşitleme çipine yazılıyor ve bir sonraki tur normal çalışıyor. Önceden cevapsız kalan tek bir istek sonraki bütün eşitlemeleri sessizce durdurabiliyordu.
+2. **Senin için faydası:** Tarlada zayıf ya da kopuk bağlantıda telefon «takılıp» kalmıyor; bağlantı dönünce kayıtlar kendiliğinden gidiyor. Fotoğraflar telefonda kalıyor, hiçbiri silinmiyor; yüklenemeyen fotoğraf her turda yeniden deneniyor.
+3. **Ne denendi, ne başarısız oldu:** Yeni birim testleri (cevapsız istek 30 sn'de bırakılıyor; yavaş ama cevap veren bağlantı kesilmiyor). Bekçi düzeltmeyi geri alınca testlerin kırmızı olduğunu gördü, ama kırmızı eski davranıştan değil teknik bir eksikten geliyordu (kanıt zayıf, RED sebebi sayılmadı). Tüm birim testleri (1252) yeşil. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti. Bekçi notu: çok yavaş hatta (kabaca saniyede 40–50 KB altı) büyük bir fotoğraf 30 sn'de bitmezse her turda baştan dener; veri kaybı yok ama ilerleme de olmaz.
+4. **Önerim:** Kota gecesi sürüyor; sıradaki iş **hata-11**, ardından hata-12, hata-13. İstersen ileride fotoğraf için boyutuna göre uzayan bir süre önerilebilir.
+5. **Senden gereken karar:** Yok. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#847](https://github.com/seaevill/Aloni/pull/847) (hata-10, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 02:30 Atina — yönetici koşusu 20261130-2350
 1. **Uygulamada ne değişti:** İşçi ekranında, işlerin üstünde artık «Επανείσοδος» satırı var: bugün ilaçlanan ve yeniden giriş süresi henüz dolmamış her tarla için «Επανείσοδος έως …» ve tarla adı. Metin, senin Σήμερα ekranındaki satırla birebir aynı (ikisi de aynı yerden geliyor). Saat yalnız imzalı etiketten yazılıyor; etiket imzasızsa «Επανείσοδος: άγνωστο» yazıyor, saat yok. Hintçe ekranda Hintçe metnin altında Yunanca aslı da görünüyor.
 2. **Senin için faydası:** İşçi, ilaçlanmış bir tarlaya ne zamana kadar girmemesi gerektiğini kendi telefonunda, işlerine bakmadan önce görüyor; sana sormasına gerek kalmıyor.

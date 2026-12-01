@@ -107,3 +107,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#843): Yerel e2e için WebKit yoksa `PW_BROWSER=chromium PW_CHROMIUM_PATH=/opt/pw-browsers/chromium-1243/chrome-linux64/chrome` ile koş (git worktree için kök ve app node_modules symlink); ekran-yükseklik bütçesi PR`larında fixture farkını baseline/budget ayrı ayrı karşılaştır (yalnız budget yükselmeli, DECISIONS «screen-heights: <anahtar>» satırı her anahtar için olmalı).
 
 - 2026-12-01 (#843 yeniden): Main birleşmesinden sonra çakışması çözülen dosyada sahibin ekranının hâlâ aynı sınıfı/testid`yi ve aynı metni verdiğini komşu spec`i (rei-today.spec) koşarak doğrula; yalnız PR`ın kendi testine güvenme.
+
+- 2026-12-01 (#847): Zaman aşımı gibi sabit süre koyan düzeltmelerde, aynı süre başka bir yolu (fotoğraf yükleme) da kesiyorsa kodda yeniden deneme ve yerel kopyanın silinmediği (media_up bayrağı yalnız başarıda) görülmeli; kırmızı testin eski kodla neden kırıldığına bak (burada dışa aktarılmayan sabit yüzünden TypeError, davranış değil).
