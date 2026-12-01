@@ -12,7 +12,7 @@ test('the crop detail shows its illustration and lists its recorded plantings', 
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
 
   const detail = page.getByTestId('crop-detail');
-  await expect(detail.locator('svg[data-crop="spinach"]')).toBeVisible();
+  await expect(detail.locator('header svg[data-crop="spinach"]')).toBeVisible();
   await expect(detail.locator('[lang="la"]')).toHaveText('Spinacia oleracea');
   // dv-18: the number tile is gone; the recorded plantings are the rows of the one list, 56 px or more each
   await expect(detail.getByTestId('tap-number')).toHaveCount(0);

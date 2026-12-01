@@ -79,6 +79,63 @@ test('reachability: a planting row still opens its crop page', async ({ page }) 
   await expect(page.getByTestId('crop-detail')).toBeVisible();
 });
 
+// dv-38c follow-up (bekçi on #894): a REAL field with TWO plantings of the SAME crop. Each planting is drawn once (a double drawing would show 3 or 4 names or circles), and the two branches of the labels
+// are forced on purpose: strips too narrow for the name give numbered circles + a numbered legend; strips wide enough give name pills and no legend.
+const BOUNDARY = { type: 'Polygon', coordinates: [[[23.35, 38], [23.352, 38], [23.352, 38.001], [23.35, 38.001], [23.35, 38]]] };
+
+for (const [title, areas, circles] of [['too narrow for the name: numbered circles and a numbered legend', ['0,05', '0,06'], true], ['wide enough for the name: pills, no legend', ['0,5', '0,4'], false]] as const) {
+  test(`two plantings of the same crop, each drawn once; strips ${title}`, async ({ page }) => {
+    await realField(page, areas);
+    const sketch = page.getByTestId('detail-key').getByTestId('parcel-sketch');
+    await expect(sketch).toBeVisible();
+    await expect(sketch.getByTestId('sketch-mark'), 'two plantings, two strips').toHaveCount(2);
+    await expect.poll(async () => (await sketch.getByTestId('sketch-label').count()) + (await sketch.getByTestId('sketch-marker').count()), 'each planting is named once on the drawing, never twice').toBe(2);
+    await expect(sketch.getByTestId('sketch-marker')).toHaveCount(circles ? 2 : 0);
+    await expect(sketch.getByTestId('sketch-label')).toHaveCount(circles ? 0 : 2);
+    await expect(page.getByTestId('sketch-legend-item')).toHaveCount(circles ? 2 : 0);
+    if (circles) {
+      await expect(sketch.getByTestId('sketch-marker')).toHaveText(['1', '2']);
+      await expect(page.getByTestId('sketch-legend-num')).toHaveText(['1', '2']);
+      for (const item of await page.getByTestId('sketch-legend-item').all()) await expect(item).toContainText('Σπανάκι');
+    }
+    await expect(page.getByTestId('planting-sketch-label'), 'both plantings are still listed below').toHaveCount(2);
+  });
+}
+
+async function realField(page: Page, areas: readonly string[]): Promise<void> {
+  const input = page.locator('main input.input');
+  await fixClock(page);
+  await iphone(page);
+  await goTab(page, 'parcels');
+  await page.getByTestId('empty-state').locator('button').click();
+  await input.nth(0).fill('Κάτω Κάμπος'); await input.nth(1).fill('1');
+  await page.getByTestId('parcel-save').click();
+  await expect(page.getByTestId('toast')).toContainText('αποθηκεύτηκε');
+  for (const [i, area] of areas.entries()) {
+    await goTab(page, 'crops');
+    await (i === 0 ? page.getByTestId('empty-state').locator('button') : page.getByTestId('planting-add')).click();
+    await page.getByRole('button', { name: 'Κάτω Κάμπος' }).click(); await page.getByRole('button', { name: 'Σπανάκι' }).click();
+    await input.nth(0).fill(area);
+    await page.getByTestId('planting-save').click();
+    await expect(page.getByTestId('planting-save')).toBeHidden();
+  }
+  await page.evaluate((boundary) => new Promise<void>((resolve, reject) => {   // the field's outline is drawn on the map in the app; here it is written straight into the stored row
+    const open = indexedDB.open('aloni');
+    open.onerror = () => reject(open.error);
+    open.onsuccess = () => {
+      const tx = open.result.transaction('parcels', 'readwrite'); const store = tx.objectStore('parcels');
+      const all = store.getAll();
+      all.onsuccess = () => { for (const row of all.result) store.put({ ...row, boundary }); };
+      tx.oncomplete = () => { open.result.close(); resolve(); };
+      tx.onerror = () => reject(tx.error);
+    };
+  }), BOUNDARY);
+  await page.reload();
+  await goTab(page, 'parcels');
+  await page.getByTestId('parcel-open').filter({ hasText: 'Κάτω Κάμπος' }).first().click();
+  await expect(page.getByTestId('parcel-detail')).toBeVisible();
+}
+
 async function seasonParcel(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
