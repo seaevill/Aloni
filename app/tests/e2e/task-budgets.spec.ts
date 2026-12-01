@@ -129,7 +129,7 @@ for (const [id, task] of Object.entries(TASKS)) {
     test.setTimeout(90_000);
     const count = await task.start(page);
     await task.run(count, page);
-    const measured: Measured = Object.fromEntries(Object.entries(count.cost()).map(([k, v]) => [`${id}.${k}`, v]));
+    const measured: Measured = Object.fromEntries(Object.entries(await count.cost()).map(([k, v]) => [`${id}.${k}`, v]));
     if (PRINT) console.log(`TASK_BUDGETS ${browserName} ${JSON.stringify(measured)}`);
     const entry = FILE.browsers[browserName];
     expect(entry, `no budget for ${browserName}: run with TASK_BUDGETS_PRINT=1 and commit the printed numbers as baseline and budget\n${JSON.stringify(measured)}`).toBeTruthy();

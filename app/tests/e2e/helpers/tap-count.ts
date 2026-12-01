@@ -55,9 +55,10 @@ export class Count {
 
   /** Reading counts what the scrolling costs, not a tap. Returns the text. */
   async see(loc: Locator): Promise<string> { await this.reveal(loc); await this.here(); return (await loc.innerText()).replace(/\s+/g, ' ').trim(); }
-  async tap(loc: Locator, choice = false): Promise<void> { await this.reveal(loc); await loc.click(); this.taps += 1; if (choice) this.choices += 1; await this.here(); }
-  async type(loc: Locator, text: string): Promise<void> { await this.reveal(loc); await loc.click(); this.taps += 1; await loc.fill(text); this.chars += [...text].length; await this.here(); }
-  async pick(loc: Locator, value: string): Promise<void> { await this.reveal(loc); await loc.click(); await loc.fill(value); this.taps += 2; this.choices += 1; await this.here(); }
+  async tap(loc: Locator, choice = false): Promise<void> { await this.reveal(loc); await this.here(); await loc.click(); this.taps += 1; if (choice) this.choices += 1; }
+  async type(loc: Locator, text: string): Promise<void> { await this.reveal(loc); await this.here(); await loc.click(); this.taps += 1; await loc.fill(text); this.chars += [...text].length; }
+  async pick(loc: Locator, value: string): Promise<void> { await this.reveal(loc); await this.here(); await loc.click(); await loc.fill(value); this.taps += 2; this.choices += 1; }
 
-  cost(): Cost { return { taps: this.taps, chars: this.chars, choices: this.choices, scrollPx: Math.round(this.scrollPx), screens: this.where.length }; }
+  /** The screen is named when its target is in view, before the action (right after a tap the old screen may still be on show: WebKit), and once more at the end. */
+  async cost(): Promise<Cost> { await this.here(); return { taps: this.taps, chars: this.chars, choices: this.choices, scrollPx: Math.round(this.scrollPx), screens: this.where.length }; }
 }
