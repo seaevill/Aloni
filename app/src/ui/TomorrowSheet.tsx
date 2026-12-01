@@ -4,7 +4,8 @@ import { t } from '../i18n';
 import { formatCrates, formatQty } from '../i18n/format';
 import { copyText, dispatchDay, dispatchText } from '../orders/dispatch';
 import { loadOrders } from '../orders/store';
-import { nextDay } from '../orders/tomorrow';
+import { cropFacts, cratesOf } from '../orders/gap';
+import { cutTodayBySlug, nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { loadDestinations } from '../stock/destination';
 import { loadOuts, markLoaded, outBySlug, outKey, undoLoaded, type OutRecord } from '../stock/store-out';
@@ -15,6 +16,7 @@ import { nameOf } from './screens';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
 import { Icon } from './icons/Icon';
+import { FactsLine } from './LoadFacts';
 
 // «Αύριο φεύγουν» → one crop: who ordered it tomorrow (per customer), what the STORE holds against the total (only crates whose record says «store»; old records without a destination are listed apart, never added),
 // and a text to copy for the driver. Information only: nothing is decided and no stock is moved here.
@@ -33,7 +35,8 @@ function TomorrowSheet({ id: rawId, close }: SheetProps) {
   const clients = dispatchDay(data.orders, data.map, day).map((c) => ({ ...c, items: c.items.filter((i) => i.slug === id) })).map((c) => ({ ...c, total: c.items.reduce((a, i) => a + i.qty, 0) })).filter((c) => c.items.length > 0);
   const ordered = clients.reduce((a, c) => a + c.total, 0);
   const line = storeStock(today, harvests.rows, plantings.rows, crops.rows, data.dest, outBySlug(outs)).find((l) => l.slug === id);
-  const inStore = line !== undefined && line.store > 0 ? line.left : undefined;       // what the store holds after the loads already confirmed
+  const facts = cropFacts(id, ordered, cratesOf(cutTodayBySlug(today, harvests.rows, plantings.rows, crops.rows), id), line, undefined);   // hata-67: the SAME function the board uses; the sheet has no shortfall verdict of its own
+  const inStore = facts.inStore;                                                       // what the store holds after the loads already confirmed
   const toggleLoaded = async (client: string, crates: number) => {
     if (Object.hasOwn(outs, outKey(day, client, id))) await undoLoaded(db, farm, day, client, id);
     else await markLoaded(db, farm, { day, client, slug: id, crates, at: new Date().toISOString() });
@@ -46,8 +49,7 @@ function TomorrowSheet({ id: rawId, close }: SheetProps) {
       <h3>{t('ui.tom.customers')}</h3>
       {clients.map((c) => <div key={c.clientId}><ListRow testid="tomorrow-customer" heading={c.name} meta={t('ui.store.crates', { n: formatCrates(c.total) })} /><LoadButton done={Object.hasOwn(outs, outKey(day, c.clientId, id))} onToggle={() => void toggleLoaded(c.clientId, c.total)} /></div>)}
       <span data-testid="tomorrow-store"><SheetFact name={t('ui.store.title')} value={inStore === undefined ? undefined : t('ui.tom.store', { n: formatQty(inStore) })} unknown={t('ui.tom.store.none')} /></span>
-      {inStore !== undefined && <p data-testid="tomorrow-gap">{inStore >= ordered ? t('ui.tom.gap.enough') : t('ui.tom.gap.short', { n: formatCrates(ordered - inStore) })}</p>}
-      {inStore === undefined && <p class="ds-muted">{t('ui.tom.gap.unknown')}</p>}
+      <p><FactsLine facts={facts} /></p>
       {line !== undefined && line.unknown > 0 && <p class="ds-muted">{t('ui.tom.old', { n: formatQty(line.unknown) })}</p>}
       <button class="btn" data-testid="tomorrow-copy" onClick={() => void copy()}>{t('ui.tom.copy')}</button>
       {msg !== '' && <p class="msg" role="status">{msg}</p>}
