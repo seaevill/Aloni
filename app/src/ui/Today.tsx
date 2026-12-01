@@ -123,13 +123,13 @@ function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; ring
   return (
     <section data-testid="cut-today" aria-label={t('cut.today')}>
       <div class="cut-head" data-testid="cut-head" data-fab-yield>
-        <h2>{t('ui.today.forCut')}</h2>
+        <div class="cut-title"><h2>{t('ui.today.forCut')}</h2><p class="muted cut-note" data-testid="cut-note">{t('ui.today.forCut.note')}</p></div>
         <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><strong>{formatQty(free.length)}</strong><span>{tn('ui.today.plantings', free.length)}</span><span aria-hidden="true" class="chev" /></button>
       </div>
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
       {attention.length > 0 && (
         <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
-          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from') ? 'badge blocked' : 'badge unsigned'}>{t('ui.today.holdUnknown', { n: formatQty(attention.length) })}</span><span aria-hidden="true" class="chev" /></summary>
+          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from') ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
           {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
           {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
         </details>

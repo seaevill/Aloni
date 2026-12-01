@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 
-// dv-10, Σήμερα 5/5: the loads. ONE line closes the Κοπή block («Φεύγουν αύριο: λείπουν N ›», before 12:00 Athens «Φεύγουν σήμερα: …»); the board «Αύριο φεύγουν» is no longer in the body of Σήμερα,
+// dv-10, Σήμερα 5/5: the loads. ONE line closes the Κοπή block («Για αύριο λείπουν N κλούβες από τις παραγγελίες ›», before 12:00 Athens «Για σήμερα …» (dl-1: a sentence, not «Φεύγουν αύριο: λείπουν N»)); the board «Αύριο φεύγουν» is no longer in the body of Σήμερα,
 // it is one tap behind the line. The numbers are the ones the board always had.
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -22,7 +22,7 @@ test('one line in the Κοπή block (56–72 px) says what is missing; the boar
   await seasonDemo(page, AFTERNOON);
   const line = page.locator('[data-testid="cut-today"] [data-testid="loads-line"]');
   await expect(line).toHaveCount(1);
-  await expect(line).toHaveText(/^Φεύγουν αύριο: (λείπουν \d+(,\d)?|καλύπτεται)$/);
+  await expect(line).toHaveText(/^Για αύριο ((λείπουν \d+(,\d)? κλούβες|λείπει 1 κλούβα) από τις παραγγελίες|οι παραγγελίες καλύπτονται)$/);
   await expect(line.locator('.chev')).toHaveCount(1);
   const h = (await line.boundingBox())!.height;
   expect(h, `the line is ${h} px`).toBeGreaterThanOrEqual(56);
@@ -50,13 +50,13 @@ test('the number in the line is the sum of the «Λείπουν» chips of the b
   const chips = await page.getByTestId('tomorrow-chip').allInnerTexts();
   const parse = (s: string): number => Number(s.replace('½', '.5').replace(',', '.').replace(/[^\d.]/g, ''));
   const missing = chips.filter((c) => c.includes('Λείπουν')).map(parse).reduce((a, b) => a + b, 0);
-  if (missing > 0) expect(parse(line.replace('Φεύγουν αύριο', ''))).toBe(missing);
-  else expect(line).toContain('καλύπτεται');
+  if (missing > 0) expect(parse(line.replace('Για αύριο', ''))).toBe(missing);
+  else expect(line).toContain('καλύπτονται');
 });
 
 test('12:00 switch: at 11:59 in Athens the line and the board are about TODAY, at 12:00 about TOMORROW', async ({ page }) => {
   await seasonDemo(page, '2026-11-20T09:59:00Z');   // 11:59 in Athens (winter time)
-  await expect(page.getByTestId('loads-line')).toContainText('Φεύγουν σήμερα');
+  await expect(page.getByTestId('loads-line')).toContainText('Για σήμερα');
   await page.getByTestId('loads-line').click();
   await expect(page.getByTestId('sheet-loads').getByRole('heading', { name: 'Σήμερα φεύγουν' })).toBeVisible();
   await page.getByTestId('sheet-close').click();
@@ -64,7 +64,7 @@ test('12:00 switch: at 11:59 in Athens the line and the board are about TODAY, a
   await page.clock.setFixedTime(new Date('2026-11-20T10:00:00Z'));   // 12:00 in Athens
   await page.reload();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await expect(page.getByTestId('loads-line')).toContainText('Φεύγουν αύριο');
+  await expect(page.getByTestId('loads-line')).toContainText('Για αύριο');
 });
 
 test('before noon every crop of the board opens the customers of TODAY, not of tomorrow', async ({ page }) => {
