@@ -61,7 +61,12 @@ export async function spray(page: Page) {
   await page.getByRole('button', { name: 'Γιώργος' }).click();
   await fillStart(page);
   await expect(page.getByTestId('spray-dose')).toHaveValue('');           // nothing is filled in for the owner
-  await page.getByTestId('spray-dose-same').click();                       // «Ίδια με την ετικέτα»: a tap copies the label's own single dose and unit
+  if (/Υπογραφή γεωπόνου:/.test(await page.getByTestId('spray-label').innerText())) await page.getByTestId('spray-dose-same').click();   // signed: «Ίδια με την ετικέτα» copies the label's own single dose and unit
+  else {                                                                                // hata-53: an unsigned label offers no copy button; the same dose and unit are typed by hand
+    await expect(page.getByTestId('spray-dose-same')).toHaveCount(0);
+    await page.getByTestId('spray-dose').fill('0,025');
+    await page.getByTestId('spray-units').getByRole('button', { name: 'ml/στρ.', exact: true }).click();
+  }
   await expect(page.getByTestId('spray-dose')).toHaveValue('0,025');
   await page.locator('.seg button[aria-pressed="true"]', { hasText: 'ml/στρ.' }).waitFor();
   // the only lot is preselected (exactly one lot that is not expired)
