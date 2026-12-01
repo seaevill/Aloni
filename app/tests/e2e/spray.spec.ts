@@ -3,6 +3,7 @@ import { goTab } from './helpers/tabs';
 import { athensInput, fixClock } from './helpers/clock';
 import { setup, spray, openHistory, closeHistory, fillStart } from './helpers/farm';
 import { iphone } from './helpers/iphone';
+import { openWho } from './helpers/who';
 
 const tab = (page: Page, id: string) => goTab(page, id);
 const inputs = (page: Page) => page.locator('main input.input');
@@ -29,6 +30,7 @@ test('a spray with a SIGNED label: recorded with «Ψέκασε», the exact wai
   await page.getByTestId('spray-save').click();
   await expect(page.getByTestId('spray-saved')).toHaveText('Ο ψεκασμός καταγράφηκε.');
   await expect(page.getByTestId('spray-saved-where')).toHaveText('Αποθηκεύτηκε στο τηλέφωνο. Θα σταλεί όταν συνδεθεί λογαριασμός.');   // offline: it says where the record is (queue item 6)
+  await openWho(page);
   await expect(page.getByTestId('today-done-row')).toContainText('Ψεκασμός · Σπανάκι · Kocide 2000');   // «who did what today» for the owner
   await openHistory(page);
   const card = page.getByTestId('spray');

@@ -26,6 +26,7 @@ import { useRows, type Rows } from './useRows';
 import { dayOf, parseDays, type Day } from '../weather/strip';
 import { WeatherStrip } from './WeatherCard';
 import { doneRecords, lastHarvestOf } from '../summary/today';
+import { lastCutDay, skippedToday, whatHappened } from '../summary/what-happened';
 import { TodayDone, usePhoneDestinations } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
 import { LoadsLine, type LoadRows } from './LoadsBoard';
@@ -168,6 +169,9 @@ export function Today() {
   const hub = jobHub(jobs.rows ?? [], athensToday(new Date()) ?? '');
   const jobGroups = hub.open;
   const lateLine = (j: Row): string => { const n = daysLate(text(j.planned_for), athensToday(new Date()) ?? ''); return n === undefined ? '' : t('ui.job.late', { n }); };
+  const named = (id: string): string => nameOf(crops.rows?.find((c) => c.id === id) ?? parcels.rows?.find((x) => x.id === id) ?? {});
+  const lateDays = jobGroups.overdue.map((j) => daysLate(text(j.planned_for), athensToday(new Date()) ?? '')).filter((n): n is number => n !== undefined);
+  const happened = whatHappened({ records: doneToday, name: named, skipped: skippedToday(hub.skippedToday, links.rows ?? [], plantings.rows ?? []), lateDays, lastCutDay: lastCutDay(harvestRows.rows ?? [], athensToday(new Date()) ?? '') });
   const openJobs = [...jobGroups.overdue, ...jobGroups.today, ...jobGroups.tomorrow, ...jobGroups.later];
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const demo = activeFarm.value !== realFarmId.value;
@@ -258,9 +262,15 @@ export function Today() {
       {loaded && has && tasksLine(hub.counts) !== '' && <button type="button" class="row tasks-counts" data-testid="tasks-counts" onClick={() => openSheet('jobs', 'all')}><span>{upcomingLine(hub.open.tomorrow.length, hub.open.later.length)}</span><span aria-hidden="true" class="chev" /></button>}
       {loaded && has && (
         <section data-testid="today-who">
-          <h3>{t('jobs.group.done')}</h3>
-          {hub.doneToday.length > 0 && <div data-testid="jobs-done">{hub.doneToday.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
-          {doneToday.length > 0 && <div class="card"><TodayDone records={doneToday} /></div>}
+          <h3>{t('ui.wh.title')}</h3>
+          {happened.recorded && <div class="what-happened" data-testid="what-happened">{happened.sentences.map((s) => <p key={s.id} data-sentence={s.id}>{s.text}</p>)}</div>}
+          {hub.doneToday.length + doneToday.length > 0 && (
+            <details class="fold" data-testid="today-who-more">
+              <summary>{t('ui.wh.more', { n: hub.doneToday.length + doneToday.length })}</summary>
+              {hub.doneToday.length > 0 && <div data-testid="jobs-done">{hub.doneToday.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
+              {doneToday.length > 0 && <div class="card"><TodayDone records={doneToday} /></div>}
+            </details>
+          )}
           {hub.doneToday.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
         </section>
       )}

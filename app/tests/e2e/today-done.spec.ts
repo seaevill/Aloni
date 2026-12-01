@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { closeHistory, setup, spray } from './helpers/farm';
+import { openWho } from './helpers/who';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -23,6 +24,7 @@ test('«Σήμερα έγιναν» lists each record as a row (type · crop · 
     };
   }));
   await page.reload();
+  await openWho(page);
   const rows = page.getByTestId('today-done-row');
   await expect(rows).toHaveCount(2);
   const sprayRow = rows.filter({ hasText: 'Ψεκασμός' });
@@ -52,6 +54,7 @@ test('a harvest saved a second ago says where it went (the answer kept on this p
   await page.getByTestId('harvest-cutby-option').first().click();
   await page.getByTestId('harvest-save').click();
   await expect(page.getByTestId('harvest-saved')).toBeVisible();
+  await openWho(page);
   const row = page.getByTestId('today-done-row').filter({ hasText: 'Συγκομιδή' });
   await expect(row).toContainText('Αποθήκη');
   await expect(row).not.toContainText('άγνωστο');

@@ -752,5 +752,7 @@
   "ui.wh.item.one": "{from} {n} kasa {crop}",
   "ui.wh.item.other": "{from} {n} kasa {crop}",
   "ui.wh.cutby.item.one": "{who}: {at} {n} kasa {crop}",
-  "ui.wh.cutby.item.other": "{who}: {at} {n} kasa {crop}"
+  "ui.wh.cutby.item.other": "{who}: {at} {n} kasa {crop}",
+  "ui.wh.title": "Bugün ne oldu",
+  "ui.wh.more": "Ayrıntılar ({n})"
 }
