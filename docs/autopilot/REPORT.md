@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-01 04:50 Atina — yönetici koşusu 20261201-0223
+1. **Uygulamada ne değişti:** İşçi ekranında «Αποθηκεύτηκε · θα σταλεί όταν έχει σήμα» satırı artık yalnızca kayıt gerçekten telefonda bekliyorsa görünüyor («Έχουν γίνει» listesinde ve hasat kaydından sonra). Sunucu kaydı aldıysa satır kalkıyor. İnternet yokken işçi ekranının üstünde, sahip ekranlarındaki gibi çevrimdışı işareti çıkıyor. Yeni Yunanca söz yok.
+2. **Senin için faydası:** İşçi artık kaydının gidip gitmediğini görebiliyor. Önceden gönderilmiş kayıt da «bekliyor» gibi görünüyordu, bu da gereksiz endişeye ya da kaydın ikinci kez girilmesine yol açabilirdi.
+3. **Ne denendi, ne başarısız oldu:** Önce ekran testi genişletildi (eski kodla kırmızı, düzeltmeyle yeşil); yeni birim testi eklendi. Tüm birim testleri (1277), tür ve stil kontrolleri yeşil; bekçi bunları ve işçi ekranı testlerini kendisi koşturdu. GitHub'da tüm kontroller ilk denemede yeşil, PR birleşti. Bilinen küçük eksik: aynı anda iki hasat kaydı varsa biri gitmiş olsa da satır, ikincisi gidene kadar kalabilir (fazla uyarı, eksik değil).
+4. **Önerim:** Sıradaki iş **hata-15** (işçi gizlilik metninde avukat notu görünüyor), ardından hata-16, hata-17. Telefonda dene: işçi görünümünde uçak modunu aç, ekranın üstünde çevrimdışı işaretini gör; bir işi bitir, uçak modunu kapat, «θα σταλεί» satırının kaybolduğunu gör.
+5. **Senden gereken karar:** Yok. #779 hâlâ senin birleştirmeni bekliyor.
+
+PR'lar: [#861](https://github.com/seaevill/aloni/pull/861) (hata-14, birleşti). Kod işi: kota gecesi, 05:00'ten önce başladığı için 1 Aralık sayısına girmedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 04:15 Atina — yönetici koşusu 20261201-0159
 1. **Uygulamada ne değişti:** Ekranda görünür bir değişiklik yok. Uygulama artık her eşitlemede telefon saatini sunucu saatiyle karşılaştırıyor ve iki işareti arka planda tutuyor: «saat 10 dakikadan fazla kaymış» ve «saat geriye alınmış». Bu işaretler henüz hiçbir yerde gösterilmiyor; hasat kapısı da eskisi gibi çalışıyor.
 2. **Senin için faydası:** Bir telefonun saati ileri alınırsa bekleme süresi bitmemiş bir tarla «serbest» görünebilirdi. Artık uygulama bunu fark edebiliyor; uyarıyı ekrana koymak ve o sırada kapıyı kapalı tutmak senin kararın (tp-18).

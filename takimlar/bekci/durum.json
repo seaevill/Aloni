@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-01",
   "son_denetim": {
-    "pr": "858",
-    "sha": "f8e01228c6243b19cec5af9307f8346949484d1c",
-    "takim": "aloni-gelistirme (hata-13 saat denetimi, yalnız algılama)",
-    "karar": "ONAY (eslint tam temiz; tsc temiz; vitest 1274 geçti/18 skip önceden var; pr-size 138/450; not: çekme zamanı sapması makul, localStorage.clear saat izini siler, CI e2e koşuyordu)"
+    "pr": "861",
+    "sha": "68e4f9d7274d5d0be4aeb0ba50d3f8337525e9d8",
+    "takim": "aloni-gelistirme (hata-14 gönderildi/bekliyor)",
+    "karar": "ONAY (eslint tam temiz; tsc temiz; app vitest 1277 geçti/18 skip önceden var; live-worker+worker-view 10/10 chromium; pr-size 45/450; yeni Yunanca söz yok; not: harvest satırı kayıt başına değil «herhangi bir job_harvest bekliyor» ile, Demo'da eski satır koşulsuz)"
   },
   "denetim_sayaci": {
-    "onay": 79,
+    "onay": 80,
     "red": 7
   }
 }
