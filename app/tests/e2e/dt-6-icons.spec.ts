@@ -18,6 +18,7 @@ test('56: no colour emoji anywhere: the lock on a harvest chip and on the worker
   expect(await page.locator('main').innerText()).not.toContain('🔒');
   expect(await chips.locator('svg[data-icon="lock"]').count(), 'a locked chip shows the drawn lock').toBeGreaterThan(0);
   await page.goBack();
+  await page.getByRole('alertdialog').getByRole('button').nth(1).click();   // dt-5 (71): the form hides the tabs, so it is left through its own «leave?» question
   await goTab(page, 'more');
   await page.getByTestId('open-worker-view').click();
   await expect(page.getByTestId('worker-app')).toBeVisible();

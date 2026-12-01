@@ -61,6 +61,9 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   );
 }
 
+/** dt-5 (78): the number as typed is shown; the link keeps only digits and a leading «+». */
+export const telHref = (phone: string): string => 'tel:' + phone.replace(/(?!^\+)[^\d]/g, '');
+
 function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Customer) => Promise<void> }) {
   const [name, setName] = useState(''); const [phone, setPhone] = useState(''); const [note, setNote] = useState(''); const [bad, setBad] = useState(false);
   const { busy, submit: guard } = useSubmit();
@@ -69,7 +72,7 @@ function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Custo
     <section data-testid="customer-new">
       <BackBar onBack={onBack} testId="customer-new-back" />
       <h1 tabIndex={-1}>{t('ui.cust.add')}</h1>
-      <label class="field">{t('ui.cust.name')}<input class="input" value={name} autoComplete="off" data-testid="customer-name" onInput={(e) => setName((e.target as HTMLInputElement).value)} /></label>
+      <label class="field">{t('ui.cust.name')}<input class="input" data-kind="name" value={name} autoComplete="off" data-testid="customer-name" onInput={(e) => setName((e.target as HTMLInputElement).value)} /></label>
       {bad && <p class="msg error" role="alert" data-testid="customer-name-error">{t('ui.cust.err.name')}</p>}
       <label class="field">{t('ui.cust.phone')}<input class="input" type="tel" value={phone} autoComplete="off" data-testid="customer-phone" onInput={(e) => setPhone((e.target as HTMLInputElement).value)} /></label>
       <label class="field">{t('ui.cust.note')}<input class="input" value={note} autoComplete="off" data-testid="customer-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
@@ -105,7 +108,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       <BackBar onBack={onBack} testId="customer-back" />
       <h1 tabIndex={-1}>{customer.name}</h1>
       <Card>
-        <p data-testid="customer-phone-line">{customer.phone === '' ? t('ui.cust.phone.none') : customer.phone}</p>
+        <p data-testid="customer-phone-line">{customer.phone === '' ? t('ui.cust.phone.none') : <a href={telHref(customer.phone)}>{customer.phone}</a>}</p>
         {customer.note !== '' && <p>{customer.note}</p>}
       </Card>
       <h2>{t('ui.cust.orders')}</h2>

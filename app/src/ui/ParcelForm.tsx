@@ -60,7 +60,7 @@ export function ParcelForm({ onDone, existing }: { onDone: () => void; existing?
       <h1>{t(titleKey)}</h1>
       {existing && <p class="muted">{t('edit.note')}</p>}
       <label class="field">{t('parcel.name')}
-        <input class="input" value={name} autoComplete="off" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
+        <input class="input" data-kind="name" value={name} autoComplete="off" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
       </label>
       {errors.name && <p class="msg error" role="alert">{t('parcel.error.name')}</p>}
       <label class="field">{t('parcel.area')}
@@ -71,7 +71,7 @@ export function ParcelForm({ onDone, existing }: { onDone: () => void; existing?
       {errors.area === 'implausible' && <p class="msg error" role="alert">{t('parcel.error.area.big')}</p>}
 
       <label class="field">{t('parcel.osde')}
-        <input class="input" value={osde} autoComplete="off" data-testid="parcel-osde" onInput={(e) => setOsde((e.target as HTMLInputElement).value)} />
+        <input class="input" data-kind="code" value={osde} autoComplete="off" data-testid="parcel-osde" onInput={(e) => setOsde((e.target as HTMLInputElement).value)} />
       </label>
 
       <h2>{t('parcel.topo.title')}</h2>

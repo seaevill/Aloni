@@ -84,7 +84,7 @@ export function Workers({ onBack }: { onBack: () => void }) {
       {!demo && (
         <>
           <label class="field">{t('workers.name')}
-            <input class="input" value={name} autoComplete="off" data-testid="worker-name" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
+            <input class="input" data-kind="name" value={name} autoComplete="off" data-testid="worker-name" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
           </label>
           {bad && <p class="msg error" role="alert">{t('workers.error.name')}</p>}
           <button class="btn" data-testid="worker-add" onClick={() => void submit(add)} disabled={busy}>{t('workers.add')}</button>
