@@ -757,7 +757,7 @@
   "ui.todb.unknown.more": "{n} more plantings with an unknown waiting period",
   "ui.todb.day.today": "today",
   "ui.todb.day.tomorrow": "tomorrow",
-  "ui.todb.orders": "crop types for {day}",
+  "ui.todb.orders": "crops ordered for {day}",
   "ui.todb.orders.noimport": "orders are not loaded",
   "ui.todb.jobs.one": "job is late",
   "ui.todb.jobs.other": "jobs are late",

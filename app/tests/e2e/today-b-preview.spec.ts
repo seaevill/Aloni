@@ -15,7 +15,7 @@ async function seasonDemoB(page: Page, width: number): Promise<void> {
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('b-ledger')).toBeVisible();
-  await expect(page.getByTestId('b-orders')).toContainText('Δεν κόβονται:');   // the loads have been read
+  await expect(page.getByTestId('b-orders')).toContainText('είδη με παραγγελία για αύριο');   // the loads have been read
   await expect(page.getByTestId('cut-today')).toBeVisible();
 }
 type Box = { x: number; y: number; width: number; height: number };
@@ -49,11 +49,18 @@ test('B: a planting on Πευκάκια (re-entry line) is never «ελεύθε�
   const rows = page.getByTestId('cut').filter({ hasText: 'Πευκάκια' });
   expect(await rows.count()).toBeGreaterThan(0);
   expect(await rows.allInnerTexts()).not.toEqual(expect.arrayContaining([expect.stringMatching(/ελεύθερ/i)]));
-  // hata-67 / council Q2: per-crop facts, no crate sum across crops (no store total, no cut total, no shortfall)
+  // hata-67 / council Q2: the number is the count of ordered crop types; the line under it is names only
   const orders = await page.getByTestId('b-orders').innerText();
-  expect(orders).toMatch(/^\d+\s*Δεν κόβονται: .+\s*\S+ \d+.* · .+/s);
+  expect(orders).toMatch(/^\d+\s*είδη με παραγγελία για αύριο/);
   expect(orders).not.toMatch(/στην αποθήκη|κόπηκαν|λείπ/);
-  expect(orders).toContain('Ρόκα');   // a crop that cannot be cut is named, not netted away
+  const sub = (await page.getByTestId('b-orders').locator('.b-m').innerText()).replace(/Φορτώσεις σήμερα που δεν έχουν σημειωθεί: \d+/, '').replace(/και \d+ ακόμα/, '');
+  expect(sub, 'names only: no digit outside «και N ακόμα» and the unmarked-loads count').not.toMatch(/\d/);
+  expect(orders).toContain('Δεν κόβονται:');   // Demo has crops that cannot be cut: they are named
+  expect(orders).toContain('Ρόκα');
+  // the number keeps ONE meaning: the same ordered crop types, with or without a noCut crop, as the board's rows
+  const n = Number(orders.match(/^\d+/)![0]);
+  await page.getByTestId('b-orders').click();
+  await expect(page.getByTestId('tomorrow-row')).toHaveCount(n);
 });
 
 test('B: «Φόρτωση σήμερα» opens the loads sheet, «Καταγραφή» the quick-add list, an unknown row the wait sheet', async ({ page }) => {

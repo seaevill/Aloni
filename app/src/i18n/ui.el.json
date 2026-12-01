@@ -757,7 +757,7 @@
   "ui.todb.unknown.more": "Ακόμα {n} φυτεύσεις με άγνωστη αναμονή",
   "ui.todb.day.today": "σήμερα",
   "ui.todb.day.tomorrow": "αύριο",
-  "ui.todb.orders": "είδη για {day}",
+  "ui.todb.orders": "είδη με παραγγελία για {day}",
   "ui.todb.orders.noimport": "δεν έχουν φορτωθεί παραγγελίες",
   "ui.todb.jobs.one": "δουλειά καθυστερεί",
   "ui.todb.jobs.other": "δουλειές καθυστερούν",

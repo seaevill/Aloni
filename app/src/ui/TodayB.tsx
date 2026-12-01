@@ -7,7 +7,7 @@ import { farmDay, provenance, type Day } from '../weather/strip';
 import type { CutToday } from '../summary/cutlist';
 import type { ReiLine } from '../summary/rei';
 import { reiText } from './ReiLines';
-import { namesOf, orderedList, useLoads, type LoadRows } from './LoadsBoard';
+import { namesOf, orderedNames, useLoads, type LoadRows } from './LoadsBoard';
 import { openSheet } from './nav';
 import { Icon } from './icons/Icon';
 import './today-b.css';
@@ -45,9 +45,9 @@ export function TodayB({ rei, ct, loadRows, late, lateLine, perParcel, onAdd, ch
     const w = day === 'tomorrow' ? t('ui.todb.day.tomorrow') : t('ui.todb.day.today');
     const ordered = loads.rows.filter((r) => r.ordered > Number('0'));
     if (ordered.length === 0) return { num: '0', heading: t('ui.todb.orders', { day: w }) };
-    // hata-67 (council Q2): per-crop facts only, never a crate sum across crops. Crops that cannot be cut come first, by name.
-    const facts = [orderedList(loads.rows), loads.unmarked > 0 ? t('loads.unmarked', { n: loads.unmarked }) : ''].filter((x) => x !== '').join(' · ');
-    return loads.noCut.length > 0 ? { num: String(loads.noCut.length), heading: t('loads.nocut', { names: namesOf(loads.noCut) }), facts } : { num: String(ordered.length), heading: t('ui.todb.orders', { day: w }), facts };
+    // hata-67 (council Q2): the number is ALWAYS how many crop types are ordered for the day; the line under it is names only (no unlabelled counts, no crate sum across crops). The labelled per-crop facts are behind the row, on the loads board.
+    const facts = [loads.noCut.length > 0 ? t('loads.nocut', { names: namesOf(loads.noCut) }) : orderedNames(loads.rows), loads.unmarked > 0 ? t('loads.unmarked', { n: loads.unmarked }) : ''].filter((x) => x !== '').join(' · ');
+    return { num: String(ordered.length), heading: t('ui.todb.orders', { day: w }), facts };
   })();
   const wx = farmDay(perParcel, athensToday(new Date()) ?? '');
   const moreText = `+${unknown.length - shown.length}`;

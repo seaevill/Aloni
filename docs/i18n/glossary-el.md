@@ -98,3 +98,5 @@ Hindi replaces Albanian (Bora, 2026-11-19). Safety texts (re-entry lock, waiting
 | μόνο στο τηλέφωνο | सिर्फ़ फ़ोन में | state mark |
 | Επαναλαμβανόμενες | दोहराए जाने वाले काम | heading |
 | Επαναλαμβανόμενες σήμερα | आज के दोहराए जाने वाले काम | worker screen heading |
+
+*Σήμερα preview B (PR #934, 2026-12-02), «προς έλεγχο» by Bora: «είδη με παραγγελία για {day}» (crops ordered for the day; tr «{day} için siparişli ürün», en «crops ordered for {day}»).*

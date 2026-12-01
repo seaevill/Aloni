@@ -67,13 +67,19 @@ export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
 const cropLabel = (slug: string): string => { const c = CATALOG.find((x) => x.slug === slug); return c ? cropName(c, lang.value) : slug; };
 /** The crops of the day in the order a farmer reads them (A–Z by the name on screen). */
 const byName = <T extends { slug: string }>(xs: readonly T[]): T[] => [...xs].sort((a, b) => cropLabel(a.slug).localeCompare(cropLabel(b.slug), lang.value));
-/** «Άνηθος 1½ · Αντίδια 2 · και 3 ακόμα»: the first two ordered crops with their counts. Never a total across crops (hata-67). */
+/** «Άνηθος 1½ · Αντίδια 2 · και 3 ακόμα»: the first two ordered crops, each with ITS OWN ordered count (never a sum across crops, hata-67). It is only ever shown inside the labelled sentence «Για αύριο παραγγέλθηκαν: …». */
 export function orderedList(rows: readonly BoardRow[]): string {
   const named = byName(rows.filter((r) => r.ordered > Number('0')));
   const more = named.length > LINE_CROPS ? [t('loads.line.more', { n: named.length - LINE_CROPS })] : [];
   return [...named.slice(0, LINE_CROPS).map((r) => [cropLabel(r.slug), formatCrates(r.ordered)].join(' ')), ...more].join(' · ');
 }
 const LINE_CROPS = 2;
+/** «Άνηθος, Αντίδια και 3 ακόμα»: the same first two ordered crops as NAMES only, no numbers (the Σήμερα B row has no room for the label that the counts need). */
+export function orderedNames(rows: readonly BoardRow[]): string {
+  const named = byName(rows.filter((r) => r.ordered > Number('0')));
+  const names = named.slice(0, LINE_CROPS).map((r) => cropLabel(r.slug)).join(', ');
+  return named.length > LINE_CROPS ? [names, t('loads.line.more', { n: named.length - LINE_CROPS })].join(' ') : names;
+}
 /** «Αντίδια, Ρόκα»: crop names, A–Z. */
 export const namesOf = (slugs: readonly string[]): string => slugs.map((slug) => cropLabel(slug)).sort((a, b) => a.localeCompare(b, lang.value)).join(', ');
 
