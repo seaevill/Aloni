@@ -4,7 +4,7 @@ import { openWho } from './helpers/who';
 
 // Tasks cycle against the shared mock server (two phones): the owner plans and assigns a spray job on Σήμερα → «Εργασίες» ->
 // it reaches the worker's phone (her own job only) -> she taps «Έγινε», writes only when it started and ended (product, dose and crop are fixed by the owner and cannot be typed again) ->
-// the server writes the record -> the job leaves the owner's open list and appears under «Έγιναν σήμερα».
+// the server writes the record -> the job leaves the owner's open list and appears under «Τι έγινε σήμερα» (behind «Αναλυτικά»).
 test('the owner assigns a job, the worker does it without retyping anything, it lands in the owner\'s «done today»', async ({ browser }) => {
   test.setTimeout(120_000);
   const srv = new Server();

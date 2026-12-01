@@ -265,8 +265,8 @@ export function Today() {
           <h3>{t('ui.wh.title')}</h3>
           {happened.recorded && <div class="what-happened" data-testid="what-happened">{happened.sentences.map((s) => <p key={s.id} data-sentence={s.id}>{s.text}</p>)}</div>}
           {hub.doneToday.length + doneToday.length > 0 && (
-            <details class="fold" data-testid="today-who-more">
-              <summary>{t('ui.wh.more', { n: hub.doneToday.length + doneToday.length })}</summary>
+            <details class="fold who-more" data-testid="today-who-more">
+              <summary><span>{t('ui.wh.more', { n: hub.doneToday.length + doneToday.length })}</span><span aria-hidden="true" class="chev" /></summary>
               {hub.doneToday.length > 0 && <div data-testid="jobs-done">{hub.doneToday.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
               {doneToday.length > 0 && <div class="card"><TodayDone records={doneToday} /></div>}
             </details>

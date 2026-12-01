@@ -5,7 +5,7 @@ import { openWho } from './helpers/who';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
-test('«Σήμερα έγιναν» lists each record as a row (type · crop · place · product or crates → destination) and a tap opens its detail', async ({ page }) => {
+test('«Τι έγινε σήμερα» → «Αναλυτικά» lists each record as a row (type · crop · place · product or crates → destination) and a tap opens its detail', async ({ page }) => {
   await iphone(page);
   await setup(page, true);
   await spray(page);

@@ -39,6 +39,7 @@ Source: `docs/team-reviews/2026-11-17/greek-editor.md` (inputs, adopted by Bora'
 | ripe (plantings); only to say the app does NOT know it | ώριμες (φυτεύσεις) – «Αν είναι ώριμες, δεν το ξέρουμε»; never to claim ripeness | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
 | needed today / «to be cut today» | χρειάζονται / «Να κοπούν σήμερα» – only from orders (VOICE.md §1 principle 4), never from the plant | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
 | free (no waiting period running) | ελεύθερες (φυτεύσεις) – means «Χωρίς αναμονή», not ripe | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
+| details (a fold that opens the records behind the sentences) | Αναλυτικά (N) | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted for dl-1 PR 3; revisable)* |
 | job | δουλειά / δουλειές | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
 | destination of a harvest; direct loading; Loaded | προορισμός / απευθείας φόρτωση / Φορτώθηκε | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
 | was written / you wrote (spoken «καταγράφηκε») | γράφτηκε / γράψατε – buttons keep «Καταγραφή» | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |

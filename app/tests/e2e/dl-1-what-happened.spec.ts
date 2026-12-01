@@ -11,7 +11,7 @@ const NB = ' ';
 const DEMO: Record<L, string[]> = {
   el: ['Σήμερα δεν έχει γραφτεί καμία κοπή. Δεν ξέρουμε αν δεν κόπηκε τίποτα ή αν απλώς δεν το γράψατε.', `Η τελευταία κοπή που έχετε γράψει είναι από την Πέμ${NB}19${NB}Νοε.`,
     'Σήμερα έγινε 1 δουλειά: Ψεκασμός στο χωράφι Πευκάκια με «Αζοξυστροβίνη 25% SC» (Θεόδωρος).', 'Καθυστερούν 2 δουλειές.'],
-  tr: ['Bugün hiç kesim yazılmadı. Hiçbir şey kesilmediğini mi, yoksa yazılmadığını mı bilmiyoruz.', `Yazdığınız son kesim 19${NB}Kas${NB}Per.`,
+  tr: ['Bugün hiç kesim yazılmadı. Hiçbir şey kesilmediğini mi, yoksa yazılmadığını mı bilmiyoruz.', `Yazdığınız son kesim 19${NB}Kas${NB}Per günü.`,
     'Bugün 1 iş yapıldı: Θεόδωρος Πευκάκια adlı tarlada «Azoksistrobin %25 SC» ile ilaçlama yaptı.', '2 iş gecikmiş.'],
 };
 
