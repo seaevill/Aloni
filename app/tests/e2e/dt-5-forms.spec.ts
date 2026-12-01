@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openCustomers } from './helpers/tabs';
 import { iphone, goTo } from './helpers/iphone';
 
 // dt-5: forms that feel native on a phone (design council 2026-11-28, findings 68, 69, 70, 71, 73, 74, 76, 78, 79). One test per finding, 375 px.
@@ -16,10 +16,11 @@ test('68: a form opens at the top and Back puts the page where it was', async ({
   await page.setViewportSize({ width: 375, height: 560 });   // short screen: Today is long enough to scroll
   await demo(page);
   await page.getByTestId('spray-open').scrollIntoViewIfNeeded();
-  const y0 = await page.evaluate(() => Math.round(window.scrollY));
-  expect(y0).toBeGreaterThan(150);
+  expect(await page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(150);      // the page really is scrolled
+  await page.evaluate(() => { window.addEventListener('pointerdown', () => { (window as unknown as { __tapY: number }).__tapY = Math.round(window.scrollY); }, { capture: true, once: true }); });   // the click may still scroll the button clear of the bar: the place that counts is the one at the tap
   await page.getByTestId('spray-open').click();
   await expect(page.getByTestId('spray-save')).toBeVisible();
+  const y0 = await page.evaluate(() => (window as unknown as { __tapY: number }).__tapY);
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBe(0);
   await page.getByTestId('spray-back').click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
@@ -63,7 +64,7 @@ test('73: a parcel name starts with a capital letter, the ΟΣΔΕ code is never
 test('73: the new-customer name asks for capitals', async ({ page }) => {
   await demo(page);
   await goTab(page, 'more');
-  await page.getByTestId('open-customers').click();
+  await openCustomers(page);
   await page.getByTestId('customer-add').click();
   await expect(page.getByTestId('customer-name')).toHaveAttribute('autocapitalize', 'words');
 });
@@ -93,7 +94,7 @@ test('76: the dose unit chips sit right under the dose box', async ({ page }) =>
 test('78: a customer phone number is a tap-to-call link', async ({ page }) => {
   await demo(page);
   await goTab(page, 'more');
-  await page.getByTestId('open-customers').click();
+  await openCustomers(page);
   await page.getByTestId('customer-add').click();
   await page.getByTestId('customer-name').fill('Μαρία Παπά');
   await page.getByTestId('customer-phone').fill('690 000 0000');

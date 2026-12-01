@@ -23,7 +23,7 @@ test('Σήμερα has no KPI tiles, no «Φυτεύσεις: N» line and not t
   for (const id of ['kpi-parcels', 'kpi-crops', 'today-cut28', 'today-canharvest']) await expect(page.getByTestId(id), id).toHaveCount(0);
   await expect(page.locator('main')).not.toContainText('Χωράφια χωρίς αναμονή');
   await expect(page.locator('main')).not.toContainText('Φυτεύσεις:');
-  await expect(page.getByTestId('today-cut7-big')).toBeVisible();            // the 7-day number stays
+  await expect(page.getByTestId('today-cut7-big')).toHaveCount(0);           // dv-11: the 7-day number moved to Παραγγελίες (dv-11-orders-tab.spec.ts)
   await expect(page.getByTestId('num-cut')).toBeVisible();                   // and so does the cut number
 });
 
@@ -43,6 +43,7 @@ test('the field count opens the fields sheet from the Χωράφια list; the c
 
 test('the 28-day crates sheet opens from the 7-day sheet, which opens from the 7-day number', async ({ page }) => {
   await seasonDemo(page);
+  await page.locator('nav.tabs [data-tab="orders"]').click();
   await page.getByTestId('today-cut7-big').click();
   await expect(page.getByTestId('sheet-crates')).toBeVisible();
   await page.getByTestId('crates-28-open').click();

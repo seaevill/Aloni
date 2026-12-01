@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { fixClock } from './helpers/clock';
 import { Server, mockFor, ownerInvitesWorker, signIn } from './helpers/mock-server';
+import { openCustomers } from './helpers/tabs';
 
 // Owner-only records (customers, their orders) reach the SERVER once the owner confirmed 0037, and a worker's phone never receives them (against a MOCK server; nothing leaves the machine).
 const idbCount = (page: import('@playwright/test').Page, store: string) => page.evaluate((s) => new Promise<number>((res) => {
@@ -20,7 +21,7 @@ test('owner adds a customer and an order -> both reach the server -> the worker 
   await owner.evaluate(() => new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction('settings', 'readwrite'); tx.objectStore('settings').put({ key: 'readiness', value: { migration: '0037', advisor: true } }); tx.oncomplete = () => ok(); }; }));
   await owner.reload();
   await owner.locator('nav.tabs [data-tab="more"]').click();
-  await owner.getByTestId('open-customers').click();
+  await openCustomers(owner);
   await expect(owner.getByText('Αποθηκεύεται μόνο σε αυτό το τηλέφωνο')).toHaveCount(0);
   await owner.getByTestId('customer-add').click();
   await owner.getByTestId('customer-name').fill('Μαρία Παπά');

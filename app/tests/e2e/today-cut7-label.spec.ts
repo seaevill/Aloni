@@ -11,7 +11,7 @@ for (const [lang, perDay] of [['el', /ανά ημέρα/], ['en', /per day/i], [
     await openSettings(page);
     await page.getByTestId('demo-season-load').click();
     await expect(page.getByTestId('demo-banner')).toBeVisible();
-    await page.locator('nav.tabs [data-tab="today"]').click();
+    await page.locator('nav.tabs [data-tab="orders"]').click();
     const tile = page.getByTestId('today-cut7-big');
     await expect(tile.locator('.ds-bignum-value')).toHaveText(/\d/);
     expect(Number((await tile.locator('.ds-bignum-value').innerText()).replace(/\D/g, '')), 'the tile shows a 7-day total').toBeGreaterThan(0);

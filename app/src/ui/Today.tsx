@@ -24,11 +24,11 @@ import { EmptyState, ErrorState, SavedWhere } from './states';
 import { nameOf, retry } from './screens';
 import { useRows, type Rows } from './useRows';
 import { dayOf, farmDay, parseDays, provenance, type Day } from '../weather/strip';
-import { cratesLogged, cratesPerDay, doneRecords, lastHarvestOf } from '../summary/today';
+import { doneRecords, lastHarvestOf } from '../summary/today';
 import { TodayDone, usePhoneDestinations } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
 import { LoadsLine, type LoadRows } from './LoadsBoard';
-import { AppBar, BigNum, StatTile } from './ds';
+import { AppBar, BigNum } from './ds';
 import { Icon } from './icons/Icon';
 import { reiToday } from '../summary/rei';
 import { reiText as reiTextOf } from './ReiLines';
@@ -161,19 +161,6 @@ function CutRow({ l, rings, harvests }: { l: CutToday['lines'][number]; rings: R
 }
 
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */
-/** The crates LOGGED in 7 days with a small line of the logged days (it moves to Παραγγελίες in dv-11). Nothing here is estimated. The «για κοπή» number is the header of the Κοπή block since dv-8. */
-function TodayNumbers({ harvests }: { harvests: readonly Row[] }) {
-  const nowIso = new Date().toISOString();
-  const logged = cratesLogged(harvests, nowIso, 7);
-  return (
-    <section class="today-numbers" data-testid="today-numbers">
-      <button type="button" class="today-num" data-testid="today-cut7-big" onClick={() => openSheet('crates', '7')}>
-        <StatTile caption={t('ui.today.cut7')} value={logged === undefined ? undefined : formatQty(logged)} bars={cratesPerDay(harvests, nowIso, 7)} barsCaption={t('ui.today.loggedOnly')} />
-      </button>
-    </section>
-  );
-}
-
 /** The Κοπή block (dv-8, hata-18): the header carries the big «Για κοπή σήμερα» number (it opens the cut sheet); the free plantings come first and open; the waiting and the unknown ones sit behind ONE count row (open by itself when nothing is free) and keep their lock and text; fields without a planting are one muted line. Same rows, same states: presentation only. */
 function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows }) {
   const attention = ct.lines.filter((l) => l.state !== 'free');
@@ -290,7 +277,6 @@ export function Today() {
           <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
         </section>
       )}
-      {loaded && has && <TodayNumbers harvests={harvestRows.rows ?? []} />}
       {loaded && has && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>

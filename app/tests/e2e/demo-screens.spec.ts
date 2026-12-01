@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openOrders } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { openHistory, closeHistory } from './helpers/farm';
@@ -12,7 +12,8 @@ test('the demo farm fills every screen, read-only, in Greek at 375 px without ov
   const noSideways = async (at: string) => expect(await page.evaluate(() => document.documentElement.scrollWidth), at).toBeLessThanOrEqual(375);
 
   await expect(page.getByTestId('today-counts')).toBeVisible();
-  await expect(page.getByTestId('today-cut7-big')).toBeVisible(); await expect(page.getByTestId('today-kpis')).toHaveCount(0);
+  await expect(page.getByTestId('today-cut7-big')).toHaveCount(0); await expect(page.getByTestId('today-kpis')).toHaveCount(0);      // dv-11: the 7-day number lives on Παραγγελίες
+  await openOrders(page); await expect(page.getByTestId('today-cut7-big')).toBeVisible(); await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('weather-strip')).toBeVisible();   // the strip is there; its values depend on the date, so they are checked in the unit test
   await expect(page.getByTestId('demo-banner')).toHaveText('Επίδειξη – φανταστικά στοιχεία');
   await openHistory(page);

@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openOrders } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 
@@ -57,9 +57,9 @@ test('UX bar on detail screens, sheets, forms and worker tabs with the season De
   // tomorrow's orders (a Κλούβες file for the Demo farm's crops) so that «Αύριο φεύγουν» has rows to open
   const tomorrow = athensDateTime(Date.parse(TEST_NOW) + DAY_MS).slice(0, 10);
   const data = { 'klv.db.cfg': { products: [{ id: 'sp', name: 'Σπανάκι' }, { id: 'ro', name: 'Ρόκα' }], clients: [{ id: 'c1', name: 'Demo πελάτης' }] }, [`klv.db.day.${tomorrow}`]: { orders: { c1: { sp: 6, ro: 4 } } } };
-  await goTab(page, 'more'); await page.getByTestId('open-orders').click();
+  await openOrders(page);
   await page.getByTestId('orders-file').setInputFiles({ name: 'k.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'klouves', at: new Date().toISOString(), data })) });
-  await leave(page);
+  await expect(page.getByTestId('tomorrow-row').first()).toBeVisible(); await at('orders');      // dv-11: the Παραγγελίες tab with its board, dispatch, store and tile
   await goTab(page, 'today'); await at('today');
   await page.getByTestId('weather-strip').click(); await at('weather-sheet'); await closeSheet(page);
   await page.getByTestId('loads-line').click(); await at('loads-sheet');
@@ -79,7 +79,7 @@ test('UX bar on detail screens, sheets, forms and worker tabs with the season De
   for (const tab of ['jobs', 'harvest', 'observe']) { await page.getByTestId(`worker-tab-${tab}`).click(); await at(`worker-${tab}`); }
 
   // every screen in the tour was reached; an unreachable one fails here instead of passing silently
-  expect(visited).toEqual(['today', 'weather-sheet', 'loads-sheet', 'tomorrow-sheet', 'spray-form', 'harvest-form', 'quick-add', 'observe-form', 'crop-detail', 'crop-guide', 'parcel-detail', 'parcel-weather-sheet', 'product-sheet', 'worker-jobs', 'worker-harvest', 'worker-observe']);
+  expect(visited).toEqual(['orders', 'today', 'weather-sheet', 'loads-sheet', 'tomorrow-sheet', 'spray-form', 'harvest-form', 'quick-add', 'observe-form', 'crop-detail', 'crop-guide', 'parcel-detail', 'parcel-weather-sheet', 'product-sheet', 'worker-jobs', 'worker-harvest', 'worker-observe']);
   const active = Object.keys(KNOWN).filter((k) => KNOWN[k]!.browsers.includes(browserName));   // the exceptions of THIS browser: in the other one the list is empty for them and they must not fail
   const unlisted = seen.filter((f) => !active.some((k) => f.startsWith(k)));
   const stale = active.filter((k) => !seen.some((f) => f.startsWith(k)));

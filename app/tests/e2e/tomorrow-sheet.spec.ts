@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openCustomers } from './helpers/tabs';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -8,7 +9,7 @@ test('a «Αύριο φεύγουν» row opens who orders it (per customer), wh
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-customers').click();
+  await openCustomers(page);
   await page.getByTestId('customer-add').click();
   await page.getByTestId('customer-name').fill('Μαρία Παπά');
   await page.getByTestId('customer-save').click();

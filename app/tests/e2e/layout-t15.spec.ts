@@ -7,9 +7,9 @@ for (const width of [375, 320]) {
   test(`tab labels do not overlap at ${width} px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 700 });
     const errors = await iphone(page);
-    await expect(page.locator('nav.tabs .lbl')).toHaveCount(4);
+    await expect(page.locator('nav.tabs .lbl')).toHaveCount(5);
     const boxes = await page.locator('nav.tabs .lbl').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.right, e.scrollWidth, e.clientWidth]; }));
-    expect(boxes.length).toBe(4);
+    expect(boxes.length).toBe(5);
     for (let i = 1; i < boxes.length; i += 1) expect(boxes[i][0]).toBeGreaterThanOrEqual(boxes[i - 1][1]);
     for (const b of boxes) expect(b[2]).toBeLessThanOrEqual(b[3] + 1); // the label fits its box (long words break at their soft hyphen)
     expect(errors).toEqual([]);
