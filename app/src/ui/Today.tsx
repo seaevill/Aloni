@@ -27,9 +27,10 @@ import { cratesLogged, cratesPerDay, doneRecords, lastHarvestOf } from '../summa
 import { TodayDone, usePhoneDestinations } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
 import './TomorrowSheet';
-import { BigNum, Sparkline } from './ds';
+import { BigNum, StatTile } from './ds';
 import { Icon } from './icons/Icon';
-import { reiToday, type ReiLine } from '../summary/rei';
+import { reiToday } from '../summary/rei';
+import { reiText as reiTextOf } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { loadOrders } from '../orders/store';
 import { supplyByCrop } from '../orders/available';
@@ -131,7 +132,6 @@ const lineText = (l: CutLine): string => (l.state === 'from' ? t(LINE.from.key, 
 
 /** «Κοπή σήμερα»: one line per growing planting (green free, red waiting until a date, amber waiting period missing); a parcel with nothing growing says so. */
 type Rings = ReadonlyMap<string, { daysLeft: number; percent: number } | undefined>;
-const reiText = (l: ReiLine): string => [l.parcel, l.state === 'running' ? t('rei.today.running', { d: formatDateTime(l.until) }) : t('rei.today.unknown')].filter((x) => x !== '').join(' · ');
 function CutRow({ l, rings, harvests }: { l: CutToday['lines'][number]; rings: Rings; harvests: readonly Row[] }) {
   const ring = rings.get(l.id);
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
@@ -157,8 +157,7 @@ function TodayNumbers({ harvests }: { harvests: readonly Row[] }) {
   return (
     <section class="today-numbers" data-testid="today-numbers">
       <button type="button" class="today-num" data-testid="today-cut7-big" onClick={() => openSheet('crates', '7')}>
-        <BigNum caption={t('ui.today.cut7')} value={logged === undefined ? undefined : formatQty(logged)} />
-        <Sparkline values={cratesPerDay(harvests, nowIso, 7)} caption={t('ui.today.loggedOnly')} />
+        <StatTile caption={t('ui.today.cut7')} value={logged === undefined ? undefined : formatQty(logged)} bars={cratesPerDay(harvests, nowIso, 7)} barsCaption={t('ui.today.loggedOnly')} />
       </button>
     </section>
   );
@@ -300,7 +299,7 @@ export function Today() {
           <WeatherStrip perParcel={[...weatherOf.values()]} />
           {rei.length > 0 && (
             <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiText(l)}</span></div>)}
+              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
             </div>
           )}
           {urgent && (

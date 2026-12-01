@@ -61,11 +61,13 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-bignum-unit { font-size:var(--fs-row); font-weight:700; }
 .ds-bignum[data-size="small"] .ds-bignum-value { font-size:var(--fs-h2); }
 .ds-bignum[data-known="no"] .ds-bignum-value { font-size:var(--fs-h2); font-weight:700; color:var(--muted); }
-.ds-spark { margin:0; display:flex; flex-direction:column; gap:var(--sp-4); }
-.ds-spark figcaption { font-size:var(--fs-meta); color:var(--muted); overflow-wrap:anywhere; }
-.ds-spark-line { fill:none; stroke:var(--green); stroke-width:var(--bw-2); stroke-linecap:round; stroke-linejoin:round; }
-.ds-spark-solo { fill:var(--green); }
-.ds-spark-end { fill:var(--lime); stroke:var(--green); stroke-width:var(--bw-2); }
+.ds-stat { margin:0; display:flex; flex-direction:column; gap:var(--sp-4); min-width:0; }
+.ds-stat svg { display:block; max-width:100%; }
+.ds-stat figcaption { font-size:var(--fs-meta); color:var(--muted); overflow-wrap:anywhere; }
+.ds-stat-bar { fill:var(--green); }
+.ds-stat-gap { fill:var(--line); }
+.ds-stat-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-8); margin:0 0 var(--sp-8); }
+.ds-stat-grid > * { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-md); padding:var(--sp-12); min-width:0; }
 .ds-weeks { display:flex; flex-direction:column; gap:var(--sp-12); }
 .ds-week { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-4); }
 .ds-week-caption { font-size:var(--fs-meta); font-weight:700; }
@@ -115,7 +117,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-onboarding-body { margin:0 0 var(--sp-12); font-size:var(--fs-body); color:var(--muted); }
 
 /* Σήμερα numbers (D11) */
-.today-numbers { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-12); margin:var(--sp-12) 0; }
+.today-numbers { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-12); margin:var(--sp-8) 0; }
 
 /* Worker screen (D12): the blocked chip is full width above the big buttons; the 72 px shutter; the done check */
 .ds-chip-block { margin:var(--sp-8) 0; }
@@ -177,7 +179,6 @@ details.cut-held > summary { justify-content:space-between; }
 details.cut-held[open] > summary .chev { transform:rotate(135deg); }
 .cutline .field-head .badge { margin-inline-start:auto; }
 .cut-empty { margin:var(--sp-8) 0 0; font-size:var(--fs-14); }
-.ds-pair { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-8); margin:0 0 var(--sp-8); }
 .wx[role="button"] { cursor:pointer; }
 button.tasks-counts, button.today-register { display:block; width:100%; text-align:start; border:0; background:none; font:inherit; padding:var(--sp-8) 0; min-height:var(--tap); }
 

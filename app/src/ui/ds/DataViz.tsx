@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { formatQty } from '../../i18n/format';
-import { sparklineSegments, weekDelta, weekScale, type Week } from './dataviz';
+import { barSlots, weekDelta, weekScale, type Week } from './dataviz';
 
 const NBSP = ' ';
 
@@ -16,17 +16,25 @@ export function BigNum({ value, unit, caption, size = 'big' }: { value: string |
   );
 }
 
-/** 120×32, a 2 px line, no axes, no fill; the last known point is a lime dot with a forest ring. The text label is REQUIRED (the line never stands alone). Logged values only; null = a gap. */
-export function Sparkline({ values, caption }: { values: ReadonlyArray<number | null>; caption: string }) {
-  const { segments, last } = sparklineSegments(values, 120, 32);
+const BARS_W = 120; const BARS_H = 32;
+/** The stat tile (dv-16): the label on top, the big value (unit joined to it), and, only when `bars` is given, seven bars of the last seven days with a REQUIRED text line under them (the bars never stand alone). A missing value is «άγνωστο», never 0 and never a dash; a day nobody logged has a slot but no bar. */
+export function StatTile({ caption, value, unit, size, bars, barsCaption, testid }: { caption: string; value: string | undefined; unit?: string; size?: 'big' | 'small'; bars?: ReadonlyArray<number | null>; barsCaption?: string; testid?: string }) {
+  const slots = bars === undefined ? undefined : barSlots(bars, BARS_W, BARS_H);
   return (
-    <figure class="ds-spark">
-      <svg viewBox="0 0 120 32" width="120" height="32" aria-hidden="true" focusable="false">
-        {segments.filter((s) => s.length > 1).map((s, i) => <polyline key={i} points={s.map((p) => p.join(',')).join(' ')} class="ds-spark-line" />)}
-        {segments.filter((s) => s.length === 1).map((s, i) => <circle key={`d${i}`} cx={s[0]![0]} cy={s[0]![1]} r="1.5" class="ds-spark-solo" />)}
-        {last !== undefined && <circle cx={last[0]} cy={last[1]} r="3" class="ds-spark-end" />}
-      </svg>
-      <figcaption>{caption}</figcaption>
+    <figure class="ds-stat" data-testid={testid}>
+      <BigNum caption={caption} value={value} {...(unit === undefined ? {} : { unit })} {...(size === undefined ? {} : { size })} />
+      {slots !== undefined && (
+        <svg viewBox={`0 0 ${BARS_W} ${BARS_H}`} width={BARS_W} height={BARS_H} aria-hidden="true" focusable="false">
+          {slots.map((b, i) => (
+            <g key={i} class="ds-stat-slot" data-known={b === undefined ? 'no' : 'yes'}>
+              {b === undefined
+                ? <rect x={i * (BARS_W / slots.length)} y={BARS_H - 1} width={BARS_W / slots.length - 4} height="1" class="ds-stat-gap" />
+                : <rect x={b.x} y={b.y} width={b.w} height={b.h} rx="2" class="ds-stat-bar" />}
+            </g>
+          ))}
+        </svg>
+      )}
+      {slots !== undefined && barsCaption !== undefined && <figcaption>{barsCaption}</figcaption>}
     </figure>
   );
 }
