@@ -1,6 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { Icon, type IconName } from '../icons/Icon';
+import { AppBar } from './AppBar';
 
 // Surfaces (design sprint §1.1–1.2, D3; design system v2, dv-12). Two elevations only: the page and the white Card. Rows inside a card are FLAT (56 px minimum height). Cards never nest.
 
@@ -63,6 +64,7 @@ export function IconTile({ name }: { name: IconName }) {
 
 /** Page title on the sage page (30/800), an optional subtitle and a back row. After the page scrolls 8 px a glass bar with the small title appears (never on top of the big one). */
 export function PageHead({ heading, subtitle, back, backText }: { heading: string; subtitle?: string; back?: () => void; backText?: string }) {
+  if (back !== undefined) return <AppBar heading={heading} subtitle={subtitle} back={{ label: backText ?? '', onClick: back }} />;   // dt-4: a page with a back button gets the one app bar; the sage page title below is for the screens with none (the gallery)
   const [scrolled, setScrolled] = useState(false);
   useEffect(() => {
     const on = () => setScrolled(window.scrollY >= 8);

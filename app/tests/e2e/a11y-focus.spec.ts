@@ -9,7 +9,7 @@ test('Άλλα → Εργάτες: the heading has the focus, and Back returns i
   await page.getByTestId('open-workers').focus();
   await page.getByTestId('open-workers').click();
   await expect.poll(() => page.evaluate(() => document.activeElement?.tagName)).toBe('H1');
-  await page.locator('.topbar .back').click();
+  await page.locator('.ds-appbar .back').click();
   await expect.poll(() => page.evaluate(() => (document.activeElement as HTMLElement | null)?.dataset?.testid)).toBe('open-workers');
   expect(errors).toEqual([]);
 });

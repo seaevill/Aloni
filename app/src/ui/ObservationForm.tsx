@@ -10,6 +10,7 @@ import { nameOf } from './screens';
 import { useRows } from './useRows';
 import { useSubmit } from './useSubmit';
 import { Icon } from './icons/Icon';
+import { BackBar } from './BackBar';
 
 const KIND_KEYS: Record<ObservationKind, I18nKey> = { dew: 'worker.kind.dew', frost_damage: 'worker.kind.frost_damage', disease: 'worker.kind.disease', pest: 'worker.kind.pest', other: 'worker.kind.other' };
 
@@ -35,6 +36,7 @@ export function ObservationForm({ onDone }: { onDone: (saved: boolean) => void }
   };
   return (
     <section data-testid="observation-form">
+      <BackBar onBack={() => onDone(false)} />
       <h1>{t('ui.quick.observe')}</h1>
       <h2>{t('worker.observe.parcel')}</h2>
       <div class="seg two">{(parcels.rows ?? []).filter((p) => !p.deleted_at).map((p) => <button key={String(p.id)} aria-pressed={parcel === p.id} onClick={() => setParcel(String(p.id))}>{nameOf(p)}</button>)}</div>

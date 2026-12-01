@@ -15,6 +15,7 @@ import { UNIT_KEYS } from './LabelUseForm';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
 import { useFormMode } from './useFormMode';
+import { BackBar } from './BackBar';
 
 /** The owner plans a spray for a worker: plantings, product (and its label use), dose, unit, worker, day. Saved as a PLANNED job the worker sees; the worker cannot change any of it. */
 export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void; startDay?: string }) {
@@ -41,6 +42,7 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
   return (
     <section>
+      <BackBar onBack={() => onDone(false)} />
       <h1>{t('job.add')}</h1>
       {needs && <p class="msg error" role="alert" data-testid="job-needs">{t('spray.needs')}</p>}
       <h2>{t('job.plantings')}</h2>

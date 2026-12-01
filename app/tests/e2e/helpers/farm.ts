@@ -32,6 +32,7 @@ export async function setup(page: Page, signed: boolean) {
   await page.getByRole('button', { name: 'ml/στρ.', exact: true }).click();
   await inputs(page).nth(0).fill('0,025'); await inputs(page).nth(1).fill('7'); await inputs(page).nth(2).fill('24'); await inputs(page).nth(3).fill('3');
   await page.getByTestId('labeluse-save').click();
+  await expect(page.getByTestId('labeluse-save')).toBeHidden();      // the form has its own back button now (dt-4): wait until it has closed, or «Επιστροφή» below would hit the form, not the list
   if (signed) {
     await page.getByTestId('signoff-open').click();
     await page.locator('input.input').nth(0).fill('Test Agronomist');

@@ -9,6 +9,7 @@ import { HANDLE_MAX, readShareColors, shareCardSvg, topCropSlugs } from '../shar
 import { sharePng, svgToPng } from '../share/render';
 import { cratesLogged } from '../summary/today';
 import { useRows } from './useRows';
+import { BackBar } from './BackBar';
 
 // Owner only (Σήμερα → share icon): a preview of ONE picture, then the phone's share sheet or a download. Nothing is posted or sent by the app; the owner taps share himself. See share/card.ts for what the picture can hold.
 const HANDLE_KEY = 'share_handle';
@@ -35,6 +36,7 @@ export function ShareCard({ onClose }: { onClose: () => void }) {
   const send = async () => { if (png) await sharePng(png, 'aloni.png', navigator as unknown as Parameters<typeof sharePng>[2]); };
   return (
     <section data-testid="share-card">
+      <BackBar onBack={onClose} />
       <h1>{t('ui.share.title')}</h1>
       <p class="muted" data-testid="share-privacy">{t('ui.share.privacy')}</p>
       {preview !== '' && <img src={preview} class="share-preview" data-testid="share-preview" alt="" />}

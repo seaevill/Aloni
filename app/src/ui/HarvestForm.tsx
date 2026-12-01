@@ -16,6 +16,7 @@ import type { Row } from '../db/schema';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
 import { useFormMode } from './useFormMode';
+import { BackBar } from './BackBar';
 
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
@@ -94,6 +95,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const reason = blocked ? (blocked.reason === 'unknown' ? ts('harvest.blocked.unknown') : blocked.reason === 'running' ? ts(blocked.by === 'rei' ? 'harvest.blocked.rei' : 'harvest.blocked.running', { d: formatDateTime(blocked.until ?? '') }) : ts('harvest.blocked.time')) : '';
   return (
     <section>
+      {!big && <BackBar onBack={() => onDone(false)} />}
       <h1>{t('harvest.add')}</h1>
       <h2>{t('harvest.planting')}</h2>
       {savedLine && <p class="msg" role="status" data-testid="harvest-saved-line">{savedLine}</p>}

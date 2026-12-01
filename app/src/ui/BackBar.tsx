@@ -1,8 +1,8 @@
 import { useLayoutEffect } from 'preact/hooks';
 import { t } from '../i18n';
+import { AppBar } from './ds/AppBar';
 import { useFormMode } from './useFormMode';
 
-/** The fixed bar at the top of a screen that was opened from a list: a back chevron (‹) and one word. Replaces the full-width «Επιστροφή» button at the bottom. */
 /**
  * A screen opened from a list: its heading takes the focus when it opens (a screen-reader user hears where she is), and when it closes the focus goes back to the
  * row that opened it. The opener is found again by its test id and its text, because the list is drawn anew after the screen closes.
@@ -26,12 +26,9 @@ function useFocusHeading(): void {
   }, []);
 }
 
+/** The header of every screen that is not a tab (dt-4): the ONE app bar with a back button, the Demo strip under it and the chip in the bar once it leaves. The screen keeps its own <h1> (its heading takes the focus when it opens). */
 export function BackBar({ onBack, testId, form = false }: { onBack: () => void; testId?: string; form?: boolean }) {
   useFocusHeading();
   useFormMode(form);   // form: the bottom tabs are hidden while it is open
-  return (
-    <div class="topbar">
-      <button class="back" data-testid={testId} onClick={onBack}><span aria-hidden="true" class="chev back-chev" /><span>{t('info.back')}</span></button>
-    </div>
-  );
+  return <AppBar back={{ label: t('info.back'), onClick: onBack, testid: testId }} />;
 }
