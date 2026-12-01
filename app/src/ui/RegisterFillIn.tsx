@@ -8,6 +8,7 @@ import { put } from '../repo';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
 import { SprayCorrection } from './SprayCorrection';
+import { useSubmit } from './useSubmit';
 
 const FILL_KEYS: Record<(typeof FILL_IN)[number], I18nKey> = { missing_product_name: 'register.fill.name', missing_treated_area: 'register.fill.area', missing_authorisation_number: 'register.fill.auth', missing_start_time: 'register.fill.start', missing_iacs_parcel_id: 'register.fill.iacs', missing_eppo_code: 'register.fill.eppo', missing_bbch_stage: 'register.fill.bbch', dose_not_per_area: 'register.fill.dose', missing_holder: 'info.controller.name' };
 const joinDot = (parts: readonly string[]): string => parts.filter((x) => x !== '').join(' · ');
@@ -18,13 +19,14 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 export function RegisterFillIn({ data, readOnly, onParcel }: { data: RegisterData; readOnly: boolean; onParcel: (parcel: Row) => void }) {
   const [open, setOpen] = useState('');
   const [reg, setReg] = useState('');
+  const { busy, submit } = useSubmit();
   const { fixable, needsSource } = fillInSplit(data);
   if (fixable.length === 0 && needsSource.length === 0) return null;
-  const saveReg = async (product: Row) => {
+  const saveReg = (product: Row) => submit(async () => {
     if (reg.trim() === '') return;
     await put(db, 'products', { ...product, reg_no: reg.trim() });
     dataVersion.value++; setOpen(''); setReg('');
-  };
+  });
   // two lists (tp-3): what the owner types in here / what waits for the agronomist or a source (nothing to type: the EPPO code is empty on purpose). Both keep every record; no record is hidden.
   const list = (recs: FillRecord[], box: string, heading: string) => recs.length === 0 ? null : (
     <section class="card register-fillin" data-testid={box}>
@@ -50,7 +52,7 @@ export function RegisterFillIn({ data, readOnly, onParcel }: { data: RegisterDat
                   {open === id && i.target === 'product-reg' && product && (
                     <div class="register-fill-edit">
                       <input class="input" value={reg} autoComplete="off" aria-label={t('register.fill.auth')} data-testid="register-fill-reg" onInput={(e) => setReg((e.target as HTMLInputElement).value)} />
-                      <button class="btn" data-testid="register-fill-reg-save" disabled={reg.trim() === ''} onClick={() => void saveReg(product)}>{t('product.save')}</button>
+                      <button class="btn" data-testid="register-fill-reg-save" disabled={busy || reg.trim() === ''} onClick={() => void saveReg(product)}>{t('product.save')}</button>
                     </div>
                   )}
                 </div>
