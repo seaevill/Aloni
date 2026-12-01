@@ -19,6 +19,10 @@ function useFocusHeading(): void {
     h1?.focus({ preventScroll: true });      // the heading of such a screen has tabIndex={-1}: focusable by a script, not a tab stop
     return () => {
       requestAnimationFrame(() => {
+        // hata-36: this frame can come late (a loaded runner, a slow phone), when the next screen is already open and the user is typing or has tapped something. Focus is only returned while nothing
+        // the user chose has it: the page itself (the closing screen's focused element is gone) or a heading (the screen that opens next focuses its own heading). Never taken from a box, a button or a list.
+        const now = document.activeElement;
+        if (now && now !== document.body && now !== document.documentElement && !/^H[1-6]$/.test(now.tagName)) return;
         const rows = [...document.querySelectorAll<HTMLElement>('main button')];
         (rows.find((b) => b.dataset.testid === id && b.textContent === label) ?? rows.find((b) => b.textContent === label))?.focus({ preventScroll: true });
       });
