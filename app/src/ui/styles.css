@@ -19,10 +19,10 @@ h1 { font-size:var(--fs-30); font-weight:700; line-height:1.05; letter-spacing:v
 .card { overflow-wrap:break-word; hyphens:manual; background:var(--card); border:0; box-shadow:var(--shadow-card); border-radius:var(--r-card); padding:var(--sp-12) var(--sp-14); margin:0 0 var(--sp-10); }
 small { font-size:var(--fs-14); } /* base floor: unclassed <small> was 13.3 px (evaluation 2026-11-28 UI-05) */
 .card small { display:block; font-size:var(--fs-14); color:var(--muted); }
-/* dv-14 tab bar (design v2 PLAN §3): 64 px + safe area; ONE selection signal = a brand-tint pill 56×32 behind the icon, with the icon and the label in brand; a 24 px icon above a one-line 14/600 label, never hyphenated;
+/* dv-14 tab bar (design v2 PLAN §3): 56 px (the height it had before, so the first screens keep their rows) + safe area; ONE selection signal = a brand-tint pill 56×32 behind the icon, with the icon and the label in brand; a 24 px icon above a one-line 14/600 label, never hyphenated;
    columns are sized by their label (flex 1 1 auto) so «Χωράφια» never gets cut. At 200 % text a long label breaks inside its own cell instead of pushing the page sideways (D15). */
 nav.tabs { position:fixed; left:0; right:0; bottom:0; display:flex; box-sizing:border-box; min-height:calc(var(--tabbar-h) + env(safe-area-inset-bottom)); background:var(--card); border-top:var(--bw-1) solid var(--line); padding-bottom:env(safe-area-inset-bottom); }
-nav.tabs button { flex:1 1 auto; min-width:0; min-height:var(--tabbar-h); padding:var(--sp-4) var(--sp-4); border:0; background:none; font:inherit; font-size:var(--fs-14); font-weight:600; line-height:1.2; text-align:center; color:var(--tab); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-2); overflow:hidden; }
+nav.tabs button { flex:1 1 auto; min-width:0; min-height:var(--tabbar-h); padding:var(--sp-2) var(--sp-4); border:0; background:none; font:inherit; font-size:var(--fs-14); font-weight:600; line-height:1.2; text-align:center; color:var(--tab); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--sp-2); overflow:hidden; }
 nav.tabs button[aria-current="page"] { color:var(--c-brand); }
 nav.tabs button > * { min-width:0; max-width:100%; }
 nav.tabs .ico { display:flex; align-items:center; justify-content:center; width:var(--pill-w); height:var(--pill-h); border-radius:var(--r-pill); }

@@ -3,7 +3,7 @@ import { iphone } from './helpers/iphone';
 import { goTab } from './helpers/tabs';
 
 // dv-14 (design v2): the bottom tab bar has ONE selection signal (the brand-tint pill behind the icon, brand icon and label), a 24 px icon above a one-line 14/600 label, no hyphenation, columns sized by their label,
-// a bar of 64 px plus the safe area, every tab >= 56 px. At 320 and 375 px, in el/tr/en, no label wraps or is cut. If one ever does, this slice stops and asks for a shorter label (docs/design/v2/PLAN.md §4).
+// a bar of 56 px plus the safe area (as before dv-14, so no first screen loses a row), every tab >= 56 px. At 320 and 375 px, in el/tr/en, no label wraps or is cut. If one ever does, this slice stops and asks for a shorter label (docs/design/v2/PLAN.md §4).
 const BRAND = 'rgb(30, 82, 54)', TINT = 'rgb(227, 239, 222)', INK2 = 'rgb(58, 70, 63)';
 
 async function audit(page: Page) {
@@ -28,7 +28,7 @@ async function audit(page: Page) {
 }
 
 for (const width of [320, 375]) {
-  test(`tab bar at ${width} px, el/tr/en: one signal, one-line 14/600 labels, no cut label, 64 px bar, tabs >= 56 px`, async ({ page }) => {
+  test(`tab bar at ${width} px, el/tr/en: one signal, one-line 14/600 labels, no cut label, 56-60 px bar, tabs >= 56 px`, async ({ page }) => {
     test.setTimeout(90_000);
     await page.setViewportSize({ width, height: 812 });
     await iphone(page);
@@ -41,7 +41,7 @@ for (const width of [320, 375]) {
         await page.waitForTimeout(150);
         const a = await audit(page);
         const at = `${lang}/${tab}@${width}`;
-        expect(a.barHeight, `${at}: bar height`).toBeGreaterThanOrEqual(64);
+        expect(a.barHeight, `${at}: bar height`).toBeGreaterThanOrEqual(56); expect(a.barHeight, `${at}: bar height`).toBeLessThanOrEqual(60);
         expect(a.cols.length).toBe(4);
         expect(a.cols.filter((c) => c.current).length, `${at}: exactly one selected tab`).toBe(1);
         for (const c of a.cols) {
