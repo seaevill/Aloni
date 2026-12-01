@@ -15,6 +15,7 @@ test('owner and worker share notes for tomorrow; the worker one is tagged by the
   await owner.evaluate(() => { location.hash = '#/own/today/sheet/jobs/all'; });
   await owner.reload();
   const sheet = owner.getByTestId('sheet-jobs');
+  await expect(sheet.getByTestId('note-visibility')).toHaveText('Το βλέπουν όλοι οι εργάτες');   // hata-69: the owner is told, under the box, who reads the note
   await sheet.getByTestId('note-text').fill('Ποτίστε το σπανάκι');
   await sheet.getByTestId('note-add').click();
   await expect.poll(() => srv.all('day_notes').length, { timeout: 30_000 }).toBe(1);

@@ -329,6 +329,7 @@
   "ui.notes.placeholder": "Τι να γίνει αύριο;",
   "ui.notes.fromworker": "από εργάτη",
   "ui.notes.err": "Γράψτε τη σημείωση.",
+  "ui.notes.visible": "Το βλέπουν όλοι οι εργάτες",
   "ui.done.spray": "Ψεκασμός",
   "ui.done.harvest": "Συγκομιδή",
   "ui.done.crates": "{n} κλούβες",

@@ -46,11 +46,13 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
     : local;
   const shown = notes.filter((n) => n.day >= today).sort((a, b) => a.day.localeCompare(b.day));
   if (server === null) return null;
+  const showVisible = server && !byWorker;   // hata-69: the owner is told who reads his note. Only on the server: before that the notes stay on this phone and «all workers see this» would be untrue
   return (
     <section data-testid="notes">
       <h3>{t('ui.notes.title')}</h3>
       {shown.map((n) => <div class="card" key={n.id} data-testid="note"><span>{n.text}</span><small>{formatDate(n.day)}</small>{n.byWorker && <small><b data-testid="note-by-worker">{t('ui.notes.fromworker')}</b></small>}</div>)}
       <label class="field"><span class="ds-muted">{t('ui.notes.placeholder')}</span><input class="input" value={text} maxLength={280} autoComplete="off" data-testid="note-text" onInput={(e) => setText((e.target as HTMLInputElement).value)} /></label>
+      {showVisible && <small class="muted" data-testid="note-visibility">{t('ui.notes.visible')}</small>}
       {bad && <p class="msg error" role="alert" data-testid="note-error">{t('ui.notes.err')}</p>}
       <button class="btn secondary" data-testid="note-add" disabled={busy} onClick={() => void add()}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.notes.add')}</button>
     </section>
