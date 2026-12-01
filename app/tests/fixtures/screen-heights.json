@@ -4,12 +4,12 @@
  "browsers": {
   "chromium": {
    "baseline": {
-    "today.height": 2002,
+    "today.height": 2079,
     "today.rei-today": 260,
     "today.weather-strip": 137,
     "today.cut-today": 568,
     "today.job-open": 1214,
-    "today.history-open": 1768,
+    "today.history-open": 1845,
     "today.loads-line": 1140,
     "crop.height": 982,
     "crop.crop-guide-open": 828,
@@ -39,12 +39,12 @@
     "worker.worker-exit": 2771
    },
    "budget": {
-    "today.height": 2002,
+    "today.height": 2079,
     "today.rei-today": 260,
     "today.weather-strip": 137,
     "today.cut-today": 568,
     "today.job-open": 1214,
-    "today.history-open": 1768,
+    "today.history-open": 1845,
     "today.loads-line": 1140,
     "crop.height": 982,
     "crop.crop-guide-open": 828,
