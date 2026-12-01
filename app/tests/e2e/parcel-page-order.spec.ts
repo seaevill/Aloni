@@ -32,9 +32,9 @@ test('Πευκάκια: the sections come in the planned order and the page is s
   for (const id of order) tops.push(await top(page, id));
   expect(tops.every((x) => x >= 0), `every section is on the page: ${JSON.stringify(Object.fromEntries(order.map((id, i) => [id, tops[i]])))}`).toBe(true);
   expect([...tops].sort((a, b) => a - b), `order ${order.join(' → ')}`).toEqual(tops);
-  expect(tops[1]!, 'Φυτεύσεις top').toBeLessThanOrEqual(450 * room);
+  expect(tops[1]!, 'Φυτεύσεις top').toBeLessThanOrEqual(655 * room);
   expect(tops[2]!, 'Χρονολόγιο top').toBeLessThanOrEqual(1200 * room);
-  expect(await page.evaluate(() => document.documentElement.scrollHeight), 'page height').toBeLessThanOrEqual(2800 * room);
+  expect(await page.evaluate(() => document.documentElement.scrollHeight), 'page height').toBeLessThanOrEqual(3005 * room);
   // ΚΑΕΚ is the last card before Αναλύσεις (only the Αναλύσεις row follows it)
   expect(await page.getByTestId('kaek-card').evaluate((el) => (el.nextElementSibling as HTMLElement | null)?.dataset.testid)).toBe('analysis-open');
   for (const w of [320, 375]) {

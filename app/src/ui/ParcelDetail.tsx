@@ -21,7 +21,7 @@ import { KaekCard } from './KaekCard';
 import { ParcelYield } from './ParcelYield';
 import { FieldWorkCard } from './FieldWorkCard';
 import { plantingMarks } from '../plantings/marks';
-import { DetailSheet, SheetFact } from './ds';
+import { Chip, CropIcon, DetailSheet, SheetFact } from './ds';
 import { EditTrail } from './EditTrail';
 import { TOPO_KEYS } from './ParcelForm';
 import { STATUS_KEYS } from './PlantingForm';
@@ -51,6 +51,9 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
   const free = parcelFreeCount(String(parcel.id), now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
   const rei = reiToday([parcel], now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [])[0];
   const marks = plantingMarks(text(parcel.area_str), mine.map((p) => ({ id: text(p.id), area: text(p.area_str) })));
+  const labels = Object.fromEntries(mine.map((p) => [text(p.id), nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}) || t('value.unknown')]));   // dv-38b: the crops' names go ON the drawing
+  const [unfit, setUnfit] = useState<string[]>([]);   // the plantings whose name does not fit their strip: a numbered circle on the drawing + the same number in the legend under it
+  const rest = marks.length > 0 && marks[marks.length - 1]!.to < 0.995;   // the part of the field no planting covers
   const jobIds = new Set((links.rows ?? []).filter((l) => mine.some((p) => p.id === l.planting_id)).map((l) => l.job_id));
   const last = effectiveSprays((sprays.rows ?? []).filter((s) => jobIds.has(s.job_id))).sort((a, b) => text(b.sprayed_at).localeCompare(text(a.sprayed_at)));
   const stream = parcelTimeline(parcel.id, plantings.rows ?? [], links.rows ?? [], effectiveSprays(sprays.rows ?? []), harvests.rows ?? [],
@@ -70,7 +73,8 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
   const weatherSource = provenance([days], Date.now());
   const wxLine = wx && wx.tmin !== undefined && wx.tmax !== undefined ? [t('wx.temp', { min: tempNumber(wx.tmin), max: tempNumber(wx.tmax) }), wx.rain !== undefined ? t('wx.rain', { mm: formatQty(wx.rain) }) : '', wx.gust !== undefined ? t('wx.gust', { kmh: formatQty(wx.gust) }) : ''].filter((x) => x !== '').join(' · ') : t('today.weather.none');
   const cropOf = (planting: Row) => crops.rows?.find((crop) => crop.id === planting.crop_id);
-  const plantingLine = (p: Row): string => { const d = text(p.sown_on); const sk = (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)]; return [validDate(d) ? formatDate(d) : '', sk ? t(sk) : ''].filter((x) => x !== '').join(' · '); };
+  const plantingLine = (p: Row): string => { const d = text(p.sown_on); return validDate(d) ? formatDate(d) : ''; };
+  const statusKey = (p: Row): I18nKey | undefined => (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)];   // the app's own status words; a status it does not know gets no chip
   const cutLine = cut.state === 'free' ? t('cut.free') : cut.state === 'unknown' ? t('cut.unknown') : t('cut.from', { d: formatDateTime(cut.at) });
   const lastSpray = last[0];
   const lastSprayLine = lastSpray ? [nameOf(products.rows?.find((p) => p.id === lastSpray.product_id) ?? {}) || t('value.unknown'), formatDateTime(text(lastSpray.sprayed_at))].join(' · ') : t('spray.empty');
@@ -87,18 +91,20 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
       <BackBar onBack={onBack} testId="detail-back" />
       {/* The page header: the drawing, the name and the facts that decide the day (area, how many plantings can be cut, re-entry, last spray, today's weather). The same records feed the sections below. */}
       <div class={cut.state === 'unknown' ? 'card facts key-facts parcel-head field blocked' : 'card facts key-facts parcel-head'} data-testid="detail-key">
-        <div class="parcel-head-top">
-          <div class="parcel-head-draw">
-            <ParcelSketch boundary={parcel.boundary} sample={readOnly ? parcel.sketch : undefined} marks={marks} clipKey={`pd-${text(parcel.id)}`} />
-            {marks.length > 0 && <small class="sketch-note" data-testid="sketch-note">{t('ui.sketch.note')}</small>}
-            {mine.length > 0 && marks.length === 0 && <small class="sketch-note" data-testid="sketch-unknown">{t('ui.sketch.unknown')}</small>}
-          </div>
-          <div class="parcel-head-name">
-            <h1 tabIndex={-1}>{text(parcel.name)}</h1>
-            <div class="fact"><span>{t('detail.area')}</span><strong>{formatArea(parcel.area_str as string | number)}</strong></div>
-            {free.free > 0 && free.free < free.total && <small data-testid="detail-cut-mixed">{t('detail.cut.mixed', { n: formatQty(free.free), m: formatQty(free.total) })}</small>}
-            <small data-testid="detail-cut">{cutLine}</small>
-          </div>
+        <div class="parcel-head-draw">
+          <ParcelSketch boundary={parcel.boundary} sample={readOnly ? parcel.sketch : undefined} marks={marks} labels={labels} onUnfit={setUnfit} band clipKey={`pd-${text(parcel.id)}`} />
+          {(unfit.length > 0 || rest) && <ul class="sketch-legend" data-testid="sketch-legend">
+            {unfit.map((id, k) => { const pl = mine.find((x) => text(x.id) === id); return <li key={id} data-testid="sketch-legend-item"><span class="sketch-num" data-testid="sketch-legend-num">{k + 1}</span><CropIcon slug={text(crops.rows?.find((c) => c.id === pl?.crop_id)?.slug)} size="var(--icon-md)" />{labels[id]}</li>; })}
+            {rest && <li data-testid="sketch-rest"><span class="sketch-swatch" aria-hidden="true" />{t('cut.none')}</li>}
+          </ul>}
+          {marks.length > 0 && <small class="sketch-note" data-testid="sketch-note">{t('ui.sketch.note')}</small>}
+          {mine.length > 0 && marks.length === 0 && <small class="sketch-note" data-testid="sketch-unknown">{t('ui.sketch.unknown')}</small>}
+        </div>
+        <div class="parcel-head-name">
+          <h1 tabIndex={-1}>{text(parcel.name)}</h1>
+          <div class="fact"><span>{t('detail.area')}</span><strong>{formatArea(parcel.area_str as string | number)}</strong></div>
+          {free.free > 0 && free.free < free.total && <small data-testid="detail-cut-mixed">{t('detail.cut.mixed', { n: formatQty(free.free), m: formatQty(free.total) })}</small>}
+          <small data-testid="detail-cut">{cutLine}</small>
         </div>
         {rei && <div class="badge blocked bi" data-testid="detail-rei" data-state={rei.state}>{rei.state === 'running' ? t('rei.today.running', { d: formatDateTime(rei.until) }) : t('rei.today.unknown')}</div>}
         <div class="fact stack"><span>{t('detail.lastspray')}</span><strong data-testid="detail-key-spray">{lastSprayLine}</strong></div>
@@ -120,8 +126,11 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
       {mine.map((p) => {
         const crop = cropOf(p);
         const label = nameOf(crop ?? {}) || t('value.unknown');
+        const sk = statusKey(p);
         return <button type="button" class="card planting-open" key={p.id} data-testid="detail-planting" disabled={!crop} onClick={() => openCrop(crop)}>
+          <span class="planting-art"><CropIcon slug={text(crop?.slug)} size="var(--tile-sm)" /></span>
           <span class="planting-text"><strong data-testid="planting-sketch-label">{label} {formatArea(p.area_str as string | number)}</strong><small>{plantingLine(p)}</small></span>
+          {sk && <Chip tone="info">{t(sk)}</Chip>}
           <span class="chev" aria-hidden="true" />
         </button>;
       })}

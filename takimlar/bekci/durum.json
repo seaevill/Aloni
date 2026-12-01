@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-01",
   "son_denetim": {
-    "pr": "879",
-    "sha": "1f1bb96fdd0ca6519266bf7321f27e2e65716c0c",
-    "takim": "aloni-gelistirme (tp-2 yedek yaşı satırı)",
-    "karar": "ONAY (vitest 1299 geçti, tsc+eslint temiz, chromium backup-row/backup/screen-heights/fab-overlap/quick-add/widths-scan yeşil; eski src dönünce unit ve e2e kırmızı; test silinmedi)"
+    "pr": "896",
+    "sha": "ae4faa34628f7c7b0013036bef5b8ac6c4299283",
+    "takim": "aloni-gelistirme (ar-21a)",
+    "karar": "ONAY (tsc + vitest 1309 yeşil, 5 e2e dosyası Chromium'da yeşil; sır yok; mevcut test gevşetilmedi; defter birleştirmesi iki satırı da korudu)"
   },
   "denetim_sayaci": {
-    "onay": 85,
+    "onay": 86,
     "red": 7
   }
 }

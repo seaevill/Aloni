@@ -1,16 +1,21 @@
 /* dv-20: the parcel page. The drawing and the name are the page header; the plantings are rows that open the crop page; the Χρονολόγιο lines are compact. Tokens only. */
 .parcel-page h2 { margin: var(--sp-8) 0 var(--sp-6); }
 .parcel-head { display: grid; gap: var(--sp-4); padding-block: var(--sp-10); margin-block-end: var(--sp-4); }
-.parcel-head-top { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: var(--sp-12); align-items: center; }
-.parcel-head-draw { min-width: 0; }
-.parcel-head-draw .sketch { margin: 0; }
-.parcel-head-draw .sketch-note { margin: var(--sp-2) 0 0; }
-.parcel-head-name { min-width: 0; display: grid; gap: var(--sp-2); }
+/* dv-38b: the drawing is the page header, edge to edge inside the card, with the crops' names on it (the mockup's parcel page); the name and the facts come under it */
+.parcel-head { overflow: hidden; }
+.parcel-head-draw { min-width: 0; margin: calc(-1 * var(--sp-10)) calc(-1 * var(--sp-14)) var(--sp-4); background: var(--c-surface-2); }
+.parcel-head-draw .sketch { max-height: none; margin: 0; border-radius: 0; background: transparent; }
+.parcel-head-draw .sketch-note { margin: 0; padding: var(--sp-4) var(--sp-14); border-top: var(--bw-1) solid var(--line); background: var(--card); }
+.parcel-head-name { min-width: 0; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; column-gap: var(--sp-12); row-gap: var(--sp-2); }   /* the area drops under the name when both do not fit; the name never breaks inside a word */
+.parcel-head-name h1 { overflow-wrap: normal; }
+.parcel-head-name > small { flex: 1 0 100%; }
 .parcel-head-name h1 { margin: 0; }
 .parcel-head .row { border-top: var(--bw-1) solid var(--line); border-radius: 0; padding-inline: 0; }
 .parcel-head .badge.blocked { margin: 0; }
 .planting-open { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-8); width: 100%; font: inherit; color: var(--fg); text-align: start; border: 0; margin: 0 0 var(--sp-6); }
-.planting-text { display: grid; gap: var(--sp-2); min-width: 0; }
+.planting-art { flex: none; display: flex; }
+.planting-open .ds-chip { flex: none; }
+.planting-text { flex: 1 1 auto; display: grid; gap: var(--sp-2); min-width: 0; }
 .parcel-timeline .card { padding: var(--sp-6) var(--sp-14); margin: 0 0 var(--sp-4); }
 /* Νερό: closed by default; the summary keeps the title and the week's rain on one tap target (dv-20) */
 .water > summary { min-height: var(--tap); cursor: pointer; }
@@ -21,3 +26,7 @@
 .yield > summary h2 { display: inline; margin: 0; font-size: var(--fs-18); }
 .yield[open] > summary { margin-block-end: var(--sp-8); }
 .yield[open] > summary .headline { display: none; }
+.sketch-legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-12); margin: 0; padding: var(--sp-4) var(--sp-14); list-style: none; background: var(--card); border-top: var(--bw-1) solid var(--line); }
+.sketch-legend li { display: inline-flex; align-items: center; gap: var(--sp-4); font-weight: 700; }
+.sketch-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--icon-md); height: var(--icon-md); border-radius: var(--r-pill); background: var(--card); border: var(--bw-1) solid var(--forest-2); font-size: var(--fs-meta); }
+.sketch-swatch { flex: none; width: var(--icon-md); height: var(--icon-sm); border-radius: var(--r-pill); background: var(--lime); border: var(--bw-1) solid var(--forest-2); }

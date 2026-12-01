@@ -4,6 +4,9 @@ import { fixClock } from './helpers/clock';
 
 // hata-2: the floating «＋» on Σήμερα must never sit on top of the page's own buttons (spray, harvest, plan a job) while it can be tapped.
 // Walk the whole page from top to bottom: at every scroll step the «＋» is either out of the way hops clear of them; its rectangle never meets any of those buttons.
+// hata-39: in CI WebKit the page is not always placed for the new scroll position two animation frames after window.scrollTo (the plus was still where the page WAS, two steps back, and right 300 ms later; the scroll event arrives late, the page can also still grow: the loads line comes in late).
+// The app says what it placed the plus for (data-fab-for = scroll position:page height); a step is measured only once that matches the page as it is in the same instant, within the expect timeout.
+// Nothing is loosened: every step still has to show no overlap. At rest the plus always matches the page; the only gap is the frame(s) between a scroll and the app's reaction to it.
 const OWN = ['spray-open', 'harvest-open', 'job-open'];
 for (const width of [320, 375, 390]) {
   test(`the plus never covers the spray / harvest / job buttons while visible (${width} px)`, async ({ page }) => {
@@ -15,6 +18,7 @@ for (const width of [320, 375, 390]) {
     await page.locator('nav.tabs [data-tab="today"]').click();
     await expect(page.getByTestId('harvest-open')).toBeAttached();
     const state = () => page.evaluate((ids) => {
+      const settled = document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight;   // hata-39: the app has placed the plus for the page as it is right now
       const box = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
       const fab = document.querySelector('[data-testid=quick-open]')!;
       const cs = getComputedStyle(fab);
@@ -23,14 +27,15 @@ for (const width of [320, 375, 390]) {
       const hit = ids.filter((id) => { const e = document.querySelector(`[data-testid=${id}]`); if (!e) return false; const r = box(e); return r.l < f.r && f.l < r.r && r.t < f.b && f.t < r.b; });
       const tab = document.querySelector('nav.tabs')!.getBoundingClientRect();
       const placed = f.t >= 0 && f.b <= tab.top && f.r <= innerWidth;   // on screen and never under the tab bar
-      return { live, placed, hit, at: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight };
+      return { settled, live, placed, hit, at: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight };
     }, OWN);
     const first = await state();
     expect(first.live, 'the plus is there when the page opens').toBe(true);
     let sawLive = 0;
     for (let y = 0; ; y += 24) {
       await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), y);   // two frames: the page reacts to the scroll
-      const s = await state();
+      let s = await state();
+      await expect.poll(async () => { s = await state(); return s.settled; }, `scroll ${y}: the plus is placed for the page as it is now`).toBe(true);
       expect(s.live && s.hit.length > 0 ? s.hit : [], `scroll ${s.at}: the visible plus covers`).toEqual([]);
       expect(s.placed, `scroll ${s.at}: the plus is on screen above the tab bar`).toBe(true);
       if (s.live) sawLive++;
@@ -53,6 +58,7 @@ for (const width of [320, 375, 390]) {
     await page.locator('nav.tabs [data-tab="today"]').click();
     for (const id of TEXT) await expect(page.getByTestId(id), `${id} is on the page`).toBeAttached();
     const state = () => page.evaluate((ids) => {
+      const settled = document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight;   // hata-39: the app has placed the plus for the page as it is right now
       const fab = document.querySelector('[data-testid=quick-open]')!;
       const cs = getComputedStyle(fab);
       const live = cs.visibility !== 'hidden' && cs.display !== 'none' && cs.pointerEvents !== 'none' && Number(cs.opacity) > 0;
@@ -70,12 +76,13 @@ for (const width of [320, 375, 390]) {
         }
       }
       const tab = document.querySelector('nav.tabs')!.getBoundingClientRect();
-      return { live, hit, placed: f.top >= 0 && f.bottom <= tab.top, at: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight };
+      return { settled, live, hit, placed: f.top >= 0 && f.bottom <= tab.top, at: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight };
     }, TEXT);
     let sawLive = 0;
     for (let y = 0; ; y += 24) {
       await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), y);
-      const s = await state();
+      let s = await state();
+      await expect.poll(async () => { s = await state(); return s.settled; }, `scroll ${y}: the plus is placed for the page as it is now`).toBe(true);
       expect(s.live && s.hit.length > 0 ? s.hit : [], `scroll ${s.at}: the visible plus covers text`).toEqual([]);
       expect(s.placed, `scroll ${s.at}: the plus is on screen above the tab bar`).toBe(true);
       if (s.live) sawLive++;

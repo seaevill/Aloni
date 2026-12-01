@@ -973,9 +973,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #887, squash ae36b1e): Παραγγελίες beşinci sahip sekmesi; Άλλα'dan Παραγγελίες ve Πελάτες çıktı. Bora önce/sonra resimlerini gördü («birleşsin kanka»); bekçi ONAY baş SHA üzerinde, tüm CI kapıları yeşil; iki çakışma (nav.ts, DECISIONS.md) iki tarafı koruyarak çözüldü, yeniden bekçi ONAY.",
+        "pr": 887
+      },
       "gosterim": true,
       "gorsel_onay": "Bora 1 Aralık 2026 (sohbet, önce/sonra resimlerini gördükten sonra): «birleşsin kanka»"
     },
@@ -2387,19 +2391,28 @@
       "tur": "ozellik",
       "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
-      "gosterim": true
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "dv-38a birleşti (PR #893, squash bb955cd). dv-38b (#894): (a) seçeneği; numaralı şerit işaretleri + lejant + «Χωρίς φύτευση», ölçülmüş bütçe artışı; bekçi RED (DECISIONS satırında anahtar başına ayrı screen-heights işareti yok) düzeltiliyor; 320 px başlık kelime ortasından kırılmasın.",
+        "pr": 894
+      },
+      "gosterim": true,
+      "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»"
     },
     {
       "id": "ar-20",
       "baslik": "[Özellik, Bora kararı] Gecikmiş iş detayı: gecikmiş (ve bugünkü) iş kartına dokununca detay sayfası: iş türü, tarla ve ürün, planlanan gün, kaç gün gecikti, kime verildi; işçi «Δεν έγινε» dediyse yazdığı sebep, yoksa «sebep yazılmadı»; nasıl yapılacaktı (ilaç, doz, iş notu; salt okunur, uydurma yok); o günün ve bugünün havası yan yana (rüzgâr, hamle, yağış); «bugün ilaçlanırsa en erken hasat: X» yalnız imzalı etiket PHI'sinden; «uygun/uygun değil» yalnız imzalı SPRAY-WIN eşikleriyle, imzasızsa yalnız ölçümler + «ziraat mühendisine sor». «Toprağa zarar verir mi» gibi tarımsal yargıyı uygulama vermez (CLAUDE.md kural 1–3). Önce kırmızı test; ekranlı iş, önizleme ile.",
       "kaynak": "Bora sohbeti 2026-12-01 (sağ kol)",
       "onay": "Bora 1 Aralık 2026 (sohbet): «gecikmiş ekranlarına basınca detay görmek istiyorum o iş neden gecikmiş, nasıl yapılacaktı, hangi tarla idi hangi tarihte idi, gecikmesi toprak için bir sakınca yaratır mı, geciktiği için hava şartları da değişecek bu ilaçlamaya bir zarar da bulunur mu?»",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #897, squash 8be43fd): gecikmiş/bugünkü iş kartı JobDetailSheet'i açar; yalnız kayıtlar (sebep, ilaç/doz/not olduğu gibi, planlanan gün ve bugünün havası yalnız o tarlanın kaydından, eksikse «—»); «Αν ψεκαστεί τώρα, κοπή από» yalnız imzalı etiket PHI'sinden; uygunluk/toprak/ilaçlama zararı yargısı yok, «γεωπόνο» yönlendirmesi. Ek: «Δεν έγιναν σήμερα» grubu (aynı Atina günü; Σήμερα sayılarına girmez). Bekçi ONAY (iki kez: b2c7bb7, ana dal birleşmesi sonrası 1776c70); önizleme resmi Bora'ya gönderildi; Bora'nın yetkisiyle birleşti. Takip: hata-40, hata-41.",
+        "pr": 897
+      },
       "gosterim": true
     },
     {
@@ -2411,7 +2424,11 @@
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Adım a birleşti (PR #896, squash 3e1eaef): Demo hava sayfasında saate dokununca o saatin ölçümleri; eksik değer «—»; ilaçlama kararı yok; gerçek çiftlikte sahte saat yok. Kalan: (1) gerçek çiftlikte saatlik satır olmadığını kilitleyen e2e (bekçi SHOULD #896); (2) adım b: sunucunun saatlik veriyi saklaması (SQL/Edge; ekip yazar, kırmızı test + bağımsız inceleme, Bora yükler). Not: migrations 0003–0005 ve weatherjob.test.ts bir weather_hourly tablosundan söz ediyor; adım b planı önce bunu incelesin.",
+        "pr": 896
+      },
       "gosterim": true
     },
     {
@@ -2422,6 +2439,47 @@
       "sahip": "sag-kol",
       "tur": "ozellik",
       "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Adım 2, PR 1/10 birleşti (PR #898, squash 6e98239): Σήμερα Κοπή başlığı + «Αν είναι ώριμες, δεν το ξέρουμε», «Son 7 günde kesilen kasa», «Bugünkü/Yarınki siparişler için N kasa eksik»; sözlüğe 7 terim (yetkiyle, değiştirilebilir). Sonraki PR'lara notlar: PR 2 — bekleme hapına küçük iç boşluk (bekçi SHOULD #898); PR 10 (Türkçe) — ui.job.cut «Şimdi ilaçlanırsa en erken kesim», Σήμερa'daki «5 ekim» / «Ekim yok» ay adı gibi okunuyor, alt çubuk «Parseller» → «Tarlalar».",
+        "pr": 898
+      },
+      "gosterim": false,
+      "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»"
+    },
+    {
+      "id": "hata-39",
+      "baslik": "[Hata] fab-overlap.spec.ts:46 (320 px, yalnız CI WebKit) aralıklı kırmızı: «scroll 24/48/72/120: the visible plus covers text»; #893'ün QuickAdd düzeltmesinden sonra da sürüyor; kayıt PR'ı #895 ve #897 bu yüzden birkaç kez yeniden koşturuldu. Kök neden bulunacak (kullanıcı gerçekten görüyor mu, yoksa test ölçümü uygulamanın yerleşmesinden önce mi); test gevşetilmez. Ek (bekçi SHOULD #898): yükleme satırına data-fab-yield ve testte TEXT listesine ekle.",
+      "kaynak": "sabah/öğleden sonra 2026-12-01 CI bulguları (sağ kol)",
+      "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "sag-kol",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-40",
+      "baslik": "[Hata] İşçi yolunda da SheetHost bağlı (app/src/ui/App.tsx:69): işçi cihazı sahip adresini (#/own/today/sheet/job/<id>) yazarsa JobDetailSheet açılabilir (doz, etiket kesim tarihi, hava). Kırmızı test önce: işçi görünümünde sahip sayfaları açılmaz; gerekirse sayfada koruma. Kaynak: bekçi SHOULD-1 #897.",
+      "kaynak": "bekçi bulgusu #897 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-41",
+      "baslik": "[Hata] Ortak DetailSheet kapanınca odağı açan öğeye geri vermiyor (klavye ve ekran okuyucu); iş kartı artık klavye düğmesi olduğu için önemli. Kırmızı test önce (açan kart/satır kapanınca odakta). Kaynak: bekçi SHOULD-2 #897.",
+      "kaynak": "bekçi bulgusu #897 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2684,7 +2742,8 @@
     "Gece 1 Aralık (sağ kol): dt-6 — «σε αναμονή» tonu hâlâ kum saati (tasarım galerisi testi 8 ton = 8 simge istiyor); kilit mi olsun? dt-7 — dil düğmeleri «EL/TR/EN/HI» mi, «Ελληνικά · Türkçe · English · हिन्दी» mi?",
     "2026-12-01 (hata-16, bekçi notu): işçi arşivlenince telefonda ve worker_cards satırında soyad/telefon artık siliniyor, ama sunucunun denetim günlüğü (write_audit) eski soyad/telefonu tutuyor. Gizlilik metnindeki «çalışma bitince silinir» sözü bunu da kapsıyor mu? Kapsıyorsa sunucu SQL işi gerekir (avukat sorusu tp-20 ile birlikte; Bora onayı).",
     "1 Aralık (sağ kol): dt-4 bulgu 88 — işçi ekranında Demo şeridi en üste alınsın mı? Bunun için worker.worker-data ekran bütçesi 186 → ~206 px yükselmeli (bütçeler yalnız senin onayınla yükselir).",
-    "1 Aralık (sağ kol): sözlük kontrolü — yeni Yunanca metinler: «Χωρίς αναμονή» (Φυτά listesinde ürün çipi, dv-21), «N από M ελεύθερες» (Χωράφια listesinde tarla çipi, dv-21), ürün sayfası durum cümlesi «Για κοπή: n από m φυτεύσεις · επόμενη ελεύθερη … · Άγνωστη αναμονή: k» (dv-18, PLAN.md'den alındı). Sözlükte yoklar; uygun mu, başka söz mü?"
+    "1 Aralık (sağ kol): sözlük kontrolü — yeni Yunanca metinler: «Χωρίς αναμονή» (Φυτά listesinde ürün çipi, dv-21), «N από M ελεύθερες» (Χωράφια listesinde tarla çipi, dv-21), ürün sayfası durum cümlesi «Για κοπή: n από m φυτεύσεις · επόμενη ελεύθερη … · Άγνωστη αναμονή: k» (dv-18, PLAN.md'den alındı). Sözlükte yoklar; uygun mu, başka söz mü?",
+    "1 Aralık (sağ kol): ar-20 — işçinin «Δεν έγινε» dediği işler Εργασίες altında «Δεν έγιναν σήμερα» başlığıyla yalnız o gün görünüyor (sonra kayboluyor; yeniden planlama akışı yok). Birkaç gün daha görünsün mü? Cevap gelene kadar yalnız o gün."
   ],
   "gunluk": {
     "tarih": "2026-12-01",

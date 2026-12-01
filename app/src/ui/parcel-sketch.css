@@ -31,3 +31,5 @@
 .sketch-note { color:var(--unknown-fg); display:block; margin:0 0 var(--sp-12); }
 
 .parcel-sketch-state { display:flex; justify-content:flex-start; }
+.sketch-pill { fill:var(--card); stroke:var(--forest-2); stroke-width:var(--bw-1); }
+.sketch-label { font-size:var(--fs-meta); font-weight:700; fill:var(--fg); }
