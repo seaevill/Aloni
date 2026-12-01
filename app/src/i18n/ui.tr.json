@@ -18,7 +18,7 @@
   "ui.today.forCut": "Bugün kesime hazır",
   "ui.today.plantings.one": "ekim",
   "ui.today.plantings.other": "ekim",
-  "ui.today.holdUnknown": "+{n} beklemede veya bilinmiyor",
+  "ui.today.holdUnknown": "{n} beklemede veya bilinmiyor",
   "ui.today.cut7": "Kasa, 7 gün",
   "ui.today.loggedOnly": "yalnız kaydedilenler",
   "ui.share.title": "Paylaşım görseli",

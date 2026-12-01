@@ -18,7 +18,7 @@
   "ui.today.forCut": "To cut today",
   "ui.today.plantings.one": "planting",
   "ui.today.plantings.other": "plantings",
-  "ui.today.holdUnknown": "+{n} waiting or unknown",
+  "ui.today.holdUnknown": "{n} waiting or unknown",
   "ui.today.cut7": "Crates, 7 days",
   "ui.today.loggedOnly": "logged only",
   "ui.share.title": "Picture to share",
