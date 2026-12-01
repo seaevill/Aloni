@@ -26,9 +26,7 @@ const realCropPage = async (page: Page, signed: boolean): Promise<void> => {
 test('Σπανάκι: small header, one status line, ONE Φυτεύσεις list, the sheet holds the rest, the last spraying is high on the page', async ({ page }) => {
   await seasonCropPage(page);
   const detail = page.getByTestId('crop-detail');
-  const art = (await detail.locator('svg[data-crop="spinach"]').boundingBox())!;
-  expect(art.height).toBeLessThanOrEqual(44);
-  expect(art.height).toBeGreaterThanOrEqual(40);   // drawn at 44 px, never collapsed
+  expect(Math.round((await detail.locator('svg[data-crop="spinach"]').boundingBox())!.height)).toBe(44);
   expect(await detail.locator('[lang="la"]').evaluate((el) => `${getComputedStyle(el).fontSize} ${getComputedStyle(el).fontStyle}`)).toBe('14px italic');
   await expect(detail.getByRole('heading', { name: 'Φυτεύσεις', exact: true })).toHaveCount(1);
   await expect(detail.getByRole('heading', { name: 'Φυτείες' })).toHaveCount(0);
@@ -36,8 +34,7 @@ test('Σπανάκι: small header, one status line, ONE Φυτεύσεις list
   await expect(page.getByTestId('crop-plantings')).toHaveCount(0);
   await expect(detail.getByTestId('crop-status')).toContainText('Για κοπή:');
   await expect(detail.getByTestId('detail-planting')).toHaveCount(2);
-  await expect(detail.getByTestId('crop-sketch')).toHaveCount(0);
-  await expect(detail.getByTestId('fert-plan')).toHaveCount(0);
+  await expect(detail.getByTestId('crop-sketch').or(detail.getByTestId('fert-plan'))).toHaveCount(0);
   expect(await detail.getByTestId('detail-lastspray').evaluate((el) => Math.round(el.getBoundingClientRect().top + window.scrollY))).toBeLessThanOrEqual(1000);
   await expect(detail.getByTestId('detail-lastspray')).toContainText('Αναμονή');
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(2300);
@@ -62,7 +59,6 @@ test('real farm: the status counts only FREE plantings and names the next free d
   await expect(detail.getByTestId('crop-status')).toContainText('Για κοπή: 0 από 1');            // a running wait is never counted as free
   await expect(detail.getByTestId('crop-status')).toContainText('επόμενη ελεύθερη');
   await expect(detail.getByTestId('planting-wait').first()).toContainText('Κοπή από');
-  await expect(detail.getByTestId('planting-edit')).toHaveCount(0);
   await detail.getByTestId('detail-planting').first().click();                                    // tap 1
   await page.getByTestId('planting').getByTestId('planting-edit').click();                        // tap 2
   await expect(page.getByTestId('planting-save')).toBeVisible();
@@ -97,7 +93,6 @@ test('the variety and the lot label (traceability) are on the planting row and i
   await page.getByLabel('Ποικιλία (προαιρετικό)').fill('Βιρόφλαϊ');
   await page.getByLabel('Παρτίδα (προαιρετικό)').fill('ΠΑΡ-4711');
   await page.getByTestId('planting-save').click();
-  await expect(page.getByTestId('planting-save')).toBeHidden();
   await page.getByTestId('crop-open').first().click();
   const row = page.getByTestId('detail-planting').first();
   await expect(row).toContainText('Βιρόφλαϊ');

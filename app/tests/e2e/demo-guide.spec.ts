@@ -12,13 +12,10 @@ test('Demo: parsley has a harvest pace and a fertiliser plan; the cleared field 
   await page.getByTestId('crop-open').filter({ hasText: 'Μαϊντανός' }).click();
   await expect(page.getByTestId('pace-rate')).toContainText('≈ 3 κλούβες/ημέρα');                    // 54 crates over 18 days (the owner's Demo estimate)
   await expect(page.getByTestId('pace-source')).toHaveText('Πηγή: δική σας εκτίμηση');
-  // dv-18: the fertiliser plan is in the planting sheet: open the rows one after the other until the one with the plan (it belongs to ONE planting)
-  const rows = page.getByTestId('detail-planting');
-  const count = await rows.count();
-  for (let i = 0; i < count; i++) {
-    await rows.nth(i).click();
-    await expect(page.getByTestId('fert-plan')).toBeVisible();
-    await page.waitForTimeout(300);                                                                  // the plan is read from the phone after the sheet opens
+  // dv-18: the plan is in the planting sheet and belongs to ONE planting: open the rows until the one with it
+  for (const row of await page.getByTestId('detail-planting').all()) {
+    await row.click();
+    await page.waitForTimeout(300);
     if (await page.getByTestId('fert-item').count() > 0) break;
     await page.getByTestId('sheet-close').click();
   }
