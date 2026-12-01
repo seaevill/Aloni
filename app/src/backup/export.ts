@@ -14,7 +14,8 @@ export async function exportBackupNow(): Promise<PendingBackup> {
   const name = `aloni-backup-${at.slice(0, 10)}.json`;
   const text = JSON.stringify(b);
   downloadText(name, text);
-  return { name, kb: Math.max(1, Math.round(new TextEncoder().encode(text).length / 1024)), records: Object.values(b.tables).flat().length + b.settings.length, at };
+  const bytes = new TextEncoder().encode(text).length;   // whole KB (cut, not rounded), only so the owner can recognise the file
+  return { name, kb: Math.max(1, (bytes - (bytes % 1024)) / 1024), records: Object.values(b.tables).flat().length + b.settings.length, at };
 }
 
 /** The owner confirmed the file was saved: only now the backup counts (the Σήμερα reminder, the go-live «fresh backup» check, the delete-this-phone check). */
