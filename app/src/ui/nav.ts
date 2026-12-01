@@ -42,6 +42,9 @@ export const hashOf = (farm: FarmKey, t: Tab, s?: SheetRef): string => (s ? `#/$
 /** Opens a detail sheet (the address changes with it). */
 export const openSheet = (kind: string, id: string): void => { sheet.value = { kind, id }; };
 export const closeSheet = (): void => { sheet.value = undefined; };
+/** hata-47: the sheet a planting sheet was opened from (a crop, a job or a field), kept with the planting it was opened for: Close and Back return THERE. A reload loses it (the planting then falls back to its crop's sheet). */
+export const sheetFrom = signal<{ planting: string; from: SheetRef } | undefined>(undefined);
+export const openSheetFrom = (kind: string, id: string, from: SheetRef): void => { sheetFrom.value = { planting: id, from }; openSheet(kind, id); };
 export function savedState(v: unknown): { farm: FarmKey; tab: Tab } | undefined {
   const o = v as { farm?: unknown; tab?: unknown } | null | undefined;
   return o && (o.farm === 'own' || o.farm === 'demo') && TABS_IN_ORDER.includes(o.tab as Tab) ? { farm: o.farm, tab: o.tab as Tab } : undefined;

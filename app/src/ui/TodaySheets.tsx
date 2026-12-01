@@ -13,7 +13,8 @@ import { DetailSheet, SheetFact } from './ds/DetailSheet';
 import { ListRow } from './ds/Surfaces';
 import { nameOf } from './screens';
 import { PlantingSheet } from './PlantingSheet';
-import { openSheet, type Tab } from './nav';
+import { openSheet, openSheetFrom, sheetFrom, type Tab } from './nav';
+import './ParcelSheet';   // hata-47: registers the 'parcel' sheet kind
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
 import type { Row } from '../db/schema';
@@ -52,7 +53,7 @@ function ParcelsSheet({ close }: SheetProps) {
   return (
     <DetailSheet heading={t('ui.sheet.parcels')} icon={<Icon name="parcels" />} onClose={close} testid="sheet-parcels">
       {list.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.parcels.none')}</p>}
-      {list.map((p) => <ListRow key={String(p.id)} heading={nameOf(p)} meta={typeof p.area_str === 'string' && p.area_str !== '' ? formatArea(p.area_str) : t('ui.sheet.area.unknown')} />)}
+      {list.map((p) => <ListRow key={String(p.id)} heading={nameOf(p)} meta={typeof p.area_str === 'string' && p.area_str !== '' ? formatArea(p.area_str) : t('ui.sheet.area.unknown')} onClick={() => openSheet('parcel', String(p.id))} />)}   {/* hata-47: a row you can tap opens the field's sheet */}
     </DetailSheet>
   );
 }
@@ -104,7 +105,7 @@ function CropSheet({ id, close }: SheetProps) {
       <TargetBlock cropId={id} />
       <h3>{t('ui.sheet.crop.plantings')}</h3>
       {s.plantings.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crop.plantings.none')}</p>}
-      {s.plantings.map((p) => <ListRow key={p.id} heading={p.parcel === '' ? t('ui.unknown') : p.parcel} meta={p.area === '' ? t('ui.sheet.area.unknown') : formatArea(p.area)} onClick={() => openSheet('planting', p.id)} />)}   {/* hata-46: a row you can tap opens the planting sheet */}
+      {s.plantings.map((p) => <ListRow key={p.id} heading={p.parcel === '' ? t('ui.unknown') : p.parcel} meta={p.area === '' ? t('ui.sheet.area.unknown') : formatArea(p.area)} onClick={() => openSheetFrom('planting', p.id, { kind: 'crop', id })} />)}   {/* hata-46: a row you can tap opens the planting sheet */}
     </DetailSheet>
   );
 }
@@ -114,13 +115,14 @@ registerSheet('parcels', ParcelsSheet);
 registerSheet('crops', CropsSheet);
 registerSheet('cut', CutSheet);
 
-/** hata-46: one planting from a crop's sheet: the SAME planting sheet the crop page opens. Close (or Back) returns to that crop's sheet; a planting that no longer exists says so. */
+/** hata-46: one planting from a crop's sheet: the SAME planting sheet the crop page opens. Close (or Back) returns to the sheet that opened it (the crop's, a job's or a field's; the crop's after a reload); a planting that no longer exists says so. */
 function PlantingById({ id, close }: SheetProps) {
   const plantings = useRows('plantings'); const parcels = useRows('parcels');
   if (!plantings.rows || !parcels.rows) return null;
   const p = plantings.rows.find((x) => x.id === id && !x.deleted_at);
   if (!p) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
-  return <PlantingSheet p={p} plantings={plantings.rows} parcels={parcels.rows} demo={activeFarm.value !== realFarmId.value} onClose={typeof p.crop_id === 'string' ? () => openCropSheet(p.crop_id) : close} />;
+  const back = sheetFrom.value?.planting === id ? sheetFrom.value.from : undefined;   // hata-47: Close returns to the sheet that opened it (crop, job or field)
+  return <PlantingSheet p={p} plantings={plantings.rows} parcels={parcels.rows} demo={activeFarm.value !== realFarmId.value} onClose={back ? () => openSheet(back.kind, back.id) : typeof p.crop_id === 'string' ? () => openCropSheet(p.crop_id) : close} />;
 }
 
 registerSheet('crop', CropSheet);
