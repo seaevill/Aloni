@@ -72,7 +72,7 @@ test('74: every text box of the spray form tells the keyboard «next» or «done
   await demo(page);
   await openSpray(page);
   await page.getByTestId('spray-more').locator('summary').click();
-  const hints = await page.locator('main input.input:not([type="datetime-local"])').evaluateAll((els) => els.map((e) => (e as HTMLInputElement).enterKeyHint));
+  const hints = await page.locator('main input.input:not([type="datetime-local"])').evaluateAll((els) => els.map((e) => e.getAttribute('enterkeyhint')));
   expect(hints.length).toBeGreaterThan(4);
   for (const h of hints) expect(['next', 'done']).toContain(h);
   expect(hints[hints.length - 1]).toBe('done');

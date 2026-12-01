@@ -6,11 +6,6 @@
 const TEXT_TYPES = new Set(['text', 'search', 'tel', 'email', 'url', 'number', 'password']);
 const isText = (e: HTMLInputElement): boolean => TEXT_TYPES.has(e.type) && !e.hidden && !e.disabled;
 
-// Some WebKit builds (the Linux one the CI runs) set the attribute fine but have no `enterKeyHint` property on elements; give them the standard reflecting one so the page (and the tests) can read it.
-if (typeof HTMLElement !== 'undefined' && !('enterKeyHint' in HTMLElement.prototype)) {
-  Object.defineProperty(HTMLElement.prototype, 'enterKeyHint', { configurable: true, get(this: HTMLElement) { return this.getAttribute('enterkeyhint') ?? ''; }, set(this: HTMLElement, v: string) { this.setAttribute('enterkeyhint', v); } });
-}
-
 export function applyHints(root: ParentNode = document): void {
   for (const e of root.querySelectorAll<HTMLInputElement>('input[data-kind]')) {
     if (e.dataset.kind === 'name') { e.setAttribute('autocapitalize', 'words'); e.setAttribute('spellcheck', 'false'); }
