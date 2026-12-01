@@ -226,3 +226,6 @@ button.refused-mark { min-height:var(--tap); padding:0 var(--sp-12); border:0; b
 
 /* dt-1 (39): first in the page, the ribbon rides over main's top padding: no strip of page above it */
 main > .demo-ribbon:first-child, main > .offline-note:first-child + .demo-ribbon { margin-block-start:calc(-1 * var(--sp-16)); }
+/* dt-4: the header of a screen that is not a tab. The screen keeps its own <h1>, drawn like the big title of the tab screens; the bar and the strip do not print. */
+main .ds-appbar-strip + h1 { margin:var(--s-2) 0 var(--s-2); font-size:var(--t-title); line-height:var(--t-title-lh); font-weight:700; letter-spacing:var(--ls-title); overflow-wrap:anywhere; }
+@media print { .ds-appbar, .ds-appbar-strip { display:none; } }

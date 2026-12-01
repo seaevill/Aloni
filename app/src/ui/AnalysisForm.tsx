@@ -9,6 +9,7 @@ import { useSubmit } from './useSubmit';
 import type { Row } from '../db/schema';
 import { MediaThumb } from './Photos';
 import { showUndo } from './Toast';
+import { BackBar } from './BackBar';
 
 export const EC_UNIT_KEYS: Record<EcUnit, I18nKey> = { 'dS/m': 'analysis.ecUnit.ds', 'mS/cm': 'analysis.ecUnit.ms', 'uS/cm': 'analysis.ecUnit.us' };
 const NONE = { date: false, ph: false, ec: false, ecUnit: false };
@@ -39,6 +40,7 @@ export function AnalysisForm({ parcel, kind, onDone }: { parcel: Row; kind: Kind
   const titleKey: I18nKey = kind === 'soil' ? 'analysis.add.soil' : 'analysis.add.water';
   return (
     <section>
+      <BackBar onBack={onDone} />
       <h1>{t(titleKey)}</h1>
       <label class="field">{t('analysis.date')}
         <input class="input" type="date" value={v.sampledOn} onInput={set('sampledOn')} />

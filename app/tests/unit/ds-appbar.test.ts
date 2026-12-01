@@ -16,7 +16,7 @@ describe('app bar', () => {
   it('the bar has a back button (arrow icon + the parent name), an actions slot, and ONE h1: in the bar on a tab root, below it when there is a back button', () => {
     const bar = read('ds/AppBar.tsx');
     expect(bar).toMatch(/<Icon name="back" \/><span>\{back\.label\}<\/span>/);
-    expect(bar).toMatch(/data-testid="appbar-back"/);
+    expect(bar).toMatch(/data-testid={back\.testid \?\? 'appbar-back'\}/);   // dt-4: a screen may keep its own test id
     expect(bar).toMatch(/<h1 class="ds-appbar-title"/);
     expect(bar).toMatch(/const inBar = back === undefined;/);
     expect(read('ds/ds.css')).toMatch(/\.ds-appbar\[data-mode="title"\]\[data-line="yes"\] \.ds-appbar-title \{ font-size:var\(--t-row\)/);
@@ -32,5 +32,15 @@ describe('app bar', () => {
     expect(read('App.tsx')).toMatch(/<DemoRibbon unlessBar \/>/);
     expect(read('DemoRibbon.tsx')).toMatch(/unlessBar && appBars\.value > 0/);
     expect(read('WorkerApp.tsx')).toMatch(/<DemoRibbon \/>/);
+  });
+  // dt-4: the same bar on every screen that is not a tab
+  it('every screen that is not a tab draws the one bar through BackBar (no topbar, no forest band), and each form that had no back button now has one', () => {
+    expect(read('BackBar.tsx')).toMatch(/<AppBar\b/);
+    expect(read('BackBar.tsx')).not.toMatch(/class="topbar"/);
+    for (const f of ['ParcelDetail.tsx', 'Register.tsx', 'SprayForm.tsx', 'ParcelMap.tsx']) expect(read(f), f).not.toMatch(/class="band"|class="topbar"/);
+    for (const f of ['HarvestForm.tsx', 'JobForm.tsx', 'ShareCard.tsx', 'StockForms.tsx', 'ProductForm.tsx', 'ParcelForm.tsx', 'PlantingForm.tsx', 'ObservationForm.tsx', 'LabelUseForm.tsx', 'AnalysisForm.tsx', 'ParcelMap.tsx']) expect(read(f), f).toMatch(/<BackBar\b/);
+  });
+  it('every sheet header has an icon slot (dt-4, finding 50)', () => {
+    expect(read('ds/DetailSheet.tsx')).toMatch(/<span class="ds-sheet-icon" aria-hidden="true">\{icon \?\? <Icon name="info" \/>\}<\/span>/);
   });
 });

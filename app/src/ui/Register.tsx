@@ -70,10 +70,8 @@ export function Register({ onBack }: { onBack: () => void }) {
   const csv = () => downloadText(`aloni-${demo ? 'demo-' : ''}psekasmoi-prosxedio${suffix}-${stamp.split(' ')[0]}.csv`, toCsv(`${t('register.draft')} — ${holderLine}`, COLUMNS.map((c) => t(COL_KEYS[c])), csvLines), 'text/csv;charset=utf-8');
   return (
     <section class="register detail" data-testid="register">
-      <header class="band">
-        <div class="noprint"><BackBar onBack={onBack} /></div>
-        <h1 tabIndex={-1}>{t('register.title')}{demo && <span class="badge">{t('badge.demo')}</span>}</h1>
-      </header>
+      <BackBar onBack={onBack} />
+      <h1 tabIndex={-1}>{t('register.title')}{demo && <span class="badge">{t('badge.demo')}</span>}</h1>
       <p class="badge blocked" data-testid="register-draft">{t('register.draft')}</p>
       {all.some((q) => q.failed) && <ErrorState onRetry={retry} />}
       {ready && <RegisterFillByCause data={data} readOnly={demo} onParcel={setEditParcel} />}

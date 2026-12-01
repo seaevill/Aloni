@@ -77,10 +77,8 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
   ];
   return (
     <section class="detail" data-testid="parcel-detail">
-      <header class="band">
-        <BackBar onBack={onBack} testId="detail-back" />
-        <h1 tabIndex={-1}>{text(parcel.name)}</h1>
-      </header>
+      <BackBar onBack={onBack} testId="detail-back" />
+      <h1 tabIndex={-1}>{text(parcel.name)}</h1>
       {/* The three key facts first (area, harvest wait, last spray); the same records feed the cards below. */}
       <div class={cut.state === 'unknown' ? 'card facts key-facts field blocked' : 'card facts key-facts'} data-testid="detail-key">
         <div class="fact"><span>{t('detail.area')}</span><strong>{formatArea(parcel.area_str as string | number)}</strong></div>

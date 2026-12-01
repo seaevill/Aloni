@@ -12,6 +12,7 @@ import { ParcelMap } from './ParcelMap';
 import { useSubmit } from './useSubmit';
 import type { Row } from '../db/schema';
 import { showUndo } from './Toast';
+import { BackBar } from './BackBar';
 
 export const TOPO_KEYS: Record<Topo, I18nKey> = { plain: 'parcel.topo.plain', slope: 'parcel.topo.slope', coast: 'parcel.topo.coast' };
 
@@ -57,6 +58,7 @@ export function ParcelForm({ onDone, existing }: { onDone: () => void; existing?
 
   return (
     <section>
+      <BackBar onBack={onDone} />
       <h1>{t(titleKey)}</h1>
       {existing && <p class="muted">{t('edit.note')}</p>}
       <label class="field">{t('parcel.name')}

@@ -3,6 +3,7 @@ import { MAP } from '../config';
 import { t } from '../i18n';
 import { areaM2, differencePct, toStremma, typedStremma, validBoundary, type Boundary } from '../map/geo';
 import { formatDerived } from '../i18n/format';
+import { BackBar } from './BackBar';
 
 type Draw = { start: () => void; setMode: (m: string) => void; clear: () => void; getSnapshot: () => Array<{ geometry: { type: string; coordinates: unknown } }>; addFeatures: (f: unknown[]) => unknown; on: (e: string, cb: () => void) => void; stop: () => void };
 
@@ -49,7 +50,7 @@ export function ParcelMap({ initial, typedArea, onDone, onCancel }: { initial: B
   const clear = () => { drawRef.current?.clear(); drawRef.current?.setMode('polygon'); setShape(undefined); };
   return (
     <section data-testid="parcel-map">
-      <div class="topbar"><button class="back" data-testid="map-cancel" onClick={onCancel}><span aria-hidden="true" class="chev back-chev" /><span>{t('info.back')}</span></button></div>
+      <BackBar onBack={onCancel} testId="map-cancel" />
       <h1>{t('map.title')}</h1>
       <p class="muted">{t('map.help')}</p>
       {state === 'nowebgl' && <p class="msg error" role="alert" data-testid="map-nowebgl">{t('map.nowebgl')}</p>}

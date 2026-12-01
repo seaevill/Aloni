@@ -8,6 +8,7 @@ import { buildProduct, TYPES, UNITS, type ProductType, type ProductUnit } from '
 import { put } from '../repo';
 import { MediaThumb } from './Photos';
 import { showUndo } from './Toast';
+import { BackBar } from './BackBar';
 
 export const TYPE_KEYS: Record<ProductType, I18nKey> = {
   fungicide: 'product.type.fungicide', insecticide: 'product.type.insecticide', herbicide: 'product.type.herbicide', fertiliser: 'product.type.fertiliser', other: 'product.type.other',
@@ -46,6 +47,7 @@ export function ProductForm({ onDone }: { onDone: () => void }) {
 
   return (
     <section>
+      <BackBar onBack={onDone} />
       <h1>{t('product.add')}</h1>
       <label class="field">{t('product.name')}
         <input class="input" data-kind="name" value={name} autoComplete="off" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
