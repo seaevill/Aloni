@@ -62,7 +62,7 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
     : loads.missing > 0 ? t(loads.missing === 1 ? 'loads.line.missing.one' : 'loads.line.missing.other', { day, n: formatCrates(loads.missing) }) : t('loads.line.ok', { day });
   const state = loads.board.rows.length === 0 ? 'none' : loads.missing > 0 ? 'missing' : 'covered';
   return (
-    <button type="button" class="row loads-line" data-testid="loads-line" data-state={state} onClick={() => openSheet('loads', 'all')}>
+    <button type="button" class="row loads-line" data-testid="loads-line" data-fab-yield="text" data-state={state} onClick={() => openSheet('loads', 'all')}>
       <span class="loads-text">{loads.missing > 0 && <span aria-hidden="true" class="loads-ico"><Icon name="clock" size="var(--icon-sm)" /></span>}<span>{text}</span></span>
       <span aria-hidden="true" class="chev" />
     </button>

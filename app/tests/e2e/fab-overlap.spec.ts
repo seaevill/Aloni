@@ -4,7 +4,7 @@ import { fixClock } from './helpers/clock';
 
 // hata-2: the floating «＋» on Σήμερα must never sit on top of the page's own buttons (spray, harvest, plan a job) while it can be tapped.
 // Walk the whole page from top to bottom: at every scroll step the «＋» is either out of the way hops clear of them; its rectangle never meets any of those buttons.
-// hata-39: in CI WebKit the page is not always placed for the new scroll position two animation frames after window.scrollTo (the plus was still where the page WAS, two steps back, and right 300 ms later; the scroll event arrives late, the page can also still grow: the loads line comes in late).
+// hata-39: in CI WebKit the page is not always placed for the new scroll position two animation frames after window.scrollTo (measured only as «not placed after the scroll, placed 300 ms later»; the cause was not isolated, the page height changing during the walk, 2134 vs 2200, may also play a part).
 // The app says what it placed the plus for (data-fab-for = scroll position:page height); a step is measured only once that matches the page as it is in the same instant, within the expect timeout.
 // Nothing is loosened: every step still has to show no overlap. At rest the plus always matches the page; the only gap is the frame(s) between a scroll and the app's reaction to it.
 const OWN = ['spray-open', 'harvest-open', 'job-open'];
@@ -45,8 +45,8 @@ for (const width of [320, 375, 390]) {
   });
 }
 
-// hata-4: the same walk for the TEXT of the page's own «Αρχείο ψεκασμών …» line (ar-2b) and the «Για κοπή σήμερα · N φυτεύσεις» header (dv-8): the visible plus never meets a text box of either (season Demo, fixed clock).
-const TEXT = ['today-register', 'cut-head'];
+// hata-4 / hata-43: the same walk for the TEXT of the page's own «Αρχείο ψεκασμών …» line (ar-2b), the «Για κοπή σήμερα · N φυτεύσεις» header (dv-8) and the loads sentence «Για αύριο λείπουν N κλούβες …» (dl-1): the visible plus never meets a text box of any of them (season Demo, fixed clock).
+const TEXT = ['today-register', 'cut-head', 'loads-line'];
 for (const width of [320, 375, 390]) {
   test(`the plus never covers the register line or the «Για κοπή σήμερα» header text while visible (${width} px)`, async ({ page }) => {
     await fixClock(page);
