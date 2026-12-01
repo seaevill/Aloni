@@ -20,6 +20,7 @@ import { UNIT_KEYS } from './LabelUseForm';
 import { BackBar } from './BackBar';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
+import { missingKeys, missingMessage } from './missing';
 import './spray-v2.css';
 
 export const FLAG_KEYS: Record<Flag, I18nKey> = {
@@ -182,7 +183,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
           {r.spray.phi_until === undefined && <small>{t('spray.phi.unknown')}</small>}
         </div>
       )}
-      {failed && !r.ok && (r.errors.plantings || r.errors.product || r.errors.applicator) && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-error">{t('spray.error.fill')}</p>}
+      {failed && !r.ok && (r.errors.plantings || r.errors.product || r.errors.applicator) && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-error">{missingMessage(missingKeys({ ...r.errors, dose: r.errors.dose && dose.trim() === '' }, ['plantings', 'product', 'applicator', 'time', 'dose', 'doseUnit']))}</p>}
       {failed && !r.ok && r.errors.dose && dose.trim() !== '' && <p class="msg error" role="alert" tabIndex={-1}>{t('spray.error.dose')}</p>}
       {failed && !r.ok && r.errors.mixedCrops && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-mixed-error">{t('spray.error.mixed')}</p>}
       {failed && !r.ok && r.errors.bbch && <p class="msg error" role="alert" tabIndex={-1}>{t('spray.bbch.error')}</p>}

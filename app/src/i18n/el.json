@@ -301,7 +301,6 @@
   "spray.label.title": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργεια",
   "spray.by": "Ψέκασε: {name}",
   "spray.planting": "{crop} · {parcel}",
-  "spray.error.fill": "Συμπληρώστε ό,τι λείπει: φυτείες, προϊόν, εργάτη, ώρα, δόση και μονάδα.",
   "spray.error.dose": "Η δόση πρέπει να είναι μεγαλύτερη από 0, π.χ. 0,025.",
   "spray.error.qty": "Γράψτε την ποσότητα που πήρατε από την παρτίδα, π.χ. 0,25.",
   "spray.error.water": "Μη έγκυρο νερό. Γράψτε π.χ. 100.",
@@ -526,7 +525,6 @@
   "job.date": "Ημερομηνία",
   "job.save": "Ανάθεση",
   "job.saved": "Η εργασία ανατέθηκε στον εργάτη.",
-  "job.error.fill": "Συμπληρώστε ό,τι λείπει: φυτείες, προϊόν, εργάτη, ημερομηνία, δόση και μονάδα.",
   "job.error.unit": "Επιλέξτε μονάδα δόσης.",
   "spray.flag.max_apps_exceeded": "Πάνω από το όριο εφαρμογών της ετικέτας",
   "spray.over.reason": "Λόγος υπέρβασης ορίου εφαρμογών",
@@ -818,5 +816,14 @@
   "timeline.irrigate.m3": "{n} m³",
   "timeline.irrigate.min": "{n} λεπτά",
   "timeline.observation": "Παρατήρηση: {what}",
-  "timeline.cap": "Εμφανίζονται οι {n} πιο πρόσφατες καταγραφές."
+  "timeline.cap": "Εμφανίζονται οι {n} πιο πρόσφατες καταγραφές.",
+  "form.missing": "Συμπληρώστε: {fields}.",
+  "form.missing.plantings": "φυτεύσεις",
+  "form.missing.product": "προϊόν",
+  "form.missing.worker": "εργάτη",
+  "form.missing.applicator": "εργάτη",
+  "form.missing.plannedFor": "ημερομηνία",
+  "form.missing.time": "ώρα",
+  "form.missing.dose": "δόση",
+  "form.missing.doseUnit": "μονάδα δόσης"
 }
