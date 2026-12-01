@@ -3,7 +3,7 @@ import { iphone, LANGS } from './helpers/iphone';
 import { goTab } from './helpers/tabs';
 
 // TEMPORARY probe for hata-45 (removed before merge): the steps of hata-35-wx-none-target many times over, with a timeline of what the page did.
-for (let i = 0; i < 120; i++) {
+for (let i = 0; i < 240; i++) {
   test(`probe45 #${i}`, async ({ page }) => {
     test.setTimeout(60_000);
     await page.addInitScript(() => {
@@ -14,6 +14,11 @@ for (let i = 0; i < 120; i++) {
       for (const op of ['pushState', 'replaceState'] as const) { const o = history[op].bind(history); history[op] = (s: unknown, t: string, u?: string | URL | null) => { log(`${op} ${String(u)}`); return o(s, t, u); }; }
       for (const op of ['back', 'forward'] as const) { const o = history[op].bind(history); history[op] = () => { log(op); return o(); }; }
       for (const ev of ['popstate', 'hashchange', 'beforeunload', 'pagehide', 'pageshow', 'visibilitychange']) addEventListener(ev, () => log(`event ${ev} ${location.hash}`));
+      const desc = (n: EventTarget | null) => { const el = n as HTMLElement | null; return el && el.tagName ? `${el.tagName.toLowerCase()}.${String(el.className).slice(0, 30)}[${el.getAttribute('data-testid') ?? el.getAttribute('data-tab') ?? ''}]` : String(n); };
+      for (const ev of ['pointerdown', 'mousedown', 'mouseup', 'click'] as const) addEventListener(ev, (e) => { const m = e as MouseEvent; if (m.clientY > 560) log(`${ev} target=${desc(e.target)} atPoint=${desc(document.elementFromPoint(m.clientX, m.clientY))} y=${Math.round(m.clientY)}`); }, true);
+      let todayBtn: Element | null = null;
+      const nodes = () => { const b = document.querySelector('nav.tabs [data-tab=today]'); if (b && b !== todayBtn) { log(todayBtn ? 'NAV TODAY BUTTON REPLACED' : 'nav today button first seen'); todayBtn = b; } };
+      addEventListener('DOMContentLoaded', () => { new MutationObserver(nodes).observe(document.documentElement, { subtree: true, childList: true }); });
       addEventListener('click', (e) => { const b = (e.target as HTMLElement).closest?.('nav.tabs button, [data-testid=demo-load], .seg button'); if (b) log(`click ${b.getAttribute('data-tab') ?? b.getAttribute('data-testid') ?? b.textContent} trusted=${e.isTrusted}`); }, true);
       addEventListener('error', (e) => log(`error ${e.message}`));
       addEventListener('unhandledrejection', (e) => log(`rejection ${String(e.reason).slice(0, 200)}`));
