@@ -673,5 +673,6 @@
   "ui.agsheet.open": "Ziraat mühendisi için sayfa",
   "ui.crop.status.cut": "Kesime hazır: {m} ekimden {n}",
   "ui.crop.status.next": "sıradaki serbest gün {d}",
-  "ui.crop.status.unknown": "Bekleme süresi bilinmiyor: {n}"
+  "ui.crop.status.unknown": "Bekleme süresi bilinmiyor: {n}",
+  "ui.crop.history": "Yetiştirme geçmişi"
 }

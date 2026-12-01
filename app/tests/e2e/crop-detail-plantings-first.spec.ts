@@ -17,7 +17,7 @@ test('the crop detail shows its plantings above the tips, pace and seed cards', 
   await page.screenshot({ fullPage: true, path: process.env.SHOT ?? 'test-results/crop-detail.png' });
   const top = async (id: string) => (await detail.getByTestId(id).first().boundingBox())!.y;
   const firstPlanting = await top('detail-planting');
-  for (const id of ['crop-tips-open', 'crop-pace', 'crop-guide-open']) {
+  for (const id of ['crop-tips-open', 'crop-history', 'crop-guide-open']) {
     expect(firstPlanting, `plantings must start above ${id}`).toBeLessThan(await top(id));
   }
   // the «Φυτεύσεις» heading of that same group comes first of all (dv-18: the number tile is gone)

@@ -9,6 +9,7 @@ test('harvest pace: unknown until the owner enters an estimate, then crates ÷ d
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
+  await page.getByTestId('crop-history').locator('summary').click();                  // dv-19: the pace, the seed and the year compare are in the folded history section
 
   await expect(page.getByTestId('pace-unknown')).toHaveText('άγνωστο – βάλτε εκτίμηση');
   await page.getByTestId('pace-edit').click();
@@ -24,6 +25,7 @@ test('harvest pace: unknown until the owner enters an estimate, then crates ÷ d
   await page.reload();
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
+  await page.getByTestId('crop-history').locator('summary').click();                  // dv-19: the pace, the seed and the year compare are in the folded history section
   await expect(page.getByTestId('pace-rate')).toContainText('≈ 3 κλούβες/ημέρα');
 
   // own records: the numbers always say how many records stand behind them (or that there are too few); nothing «safe», nothing advised

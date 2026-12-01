@@ -673,5 +673,6 @@
   "ui.agsheet.open": "Sheet for the agronomist",
   "ui.crop.status.cut": "Ready to cut: {n} of {m} plantings",
   "ui.crop.status.next": "next free {d}",
-  "ui.crop.status.unknown": "Unknown wait: {n}"
+  "ui.crop.status.unknown": "Unknown wait: {n}",
+  "ui.crop.history": "Crop history"
 }

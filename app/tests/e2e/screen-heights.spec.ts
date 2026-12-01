@@ -13,7 +13,7 @@ const PRINT = process.env.SCREEN_HEIGHTS_PRINT === '1';   // prints the measured
 
 const SECTIONS: Record<string, string[]> = {
   today: ['rei-today', 'weather-strip', 'cut-today', 'loads-line', 'job-open', 'history-open'],
-  crop: ['crop-plantings-list', 'detail-lastspray', 'crop-pace-wrap', 'year-compare', 'crop-guide-open'],
+  crop: ['crop-plantings-list', 'detail-lastspray', 'crop-history', 'crop-tips-open', 'crop-guide-open'],
   parcel: ['detail-key', 'detail-planting', 'fieldwork', 'parcel-yield', 'timeline', 'analysis-open'],
   more: ['open-register', 'open-stock', 'open-settings', 'open-info'],
   stock: ['stock-filters', 'product', 'product-add'],

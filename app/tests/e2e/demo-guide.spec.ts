@@ -10,6 +10,7 @@ test('Demo: parsley has a harvest pace and a fertiliser plan; the cleared field 
 
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Μαϊντανός' }).click();
+  await page.getByTestId('crop-history').locator('summary').click();                  // dv-19: the pace, the seed and the year compare are in the folded history section
   await expect(page.getByTestId('pace-rate')).toContainText('≈ 3 κλούβες/ημέρα');                    // 54 crates over 18 days (the owner's Demo estimate)
   await expect(page.getByTestId('pace-source')).toHaveText('Πηγή: δική σας εκτίμηση');
   // dv-18: the plan is in the planting sheet and belongs to ONE planting: open the rows until the one with it
