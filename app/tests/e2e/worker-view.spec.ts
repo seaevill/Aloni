@@ -69,6 +69,51 @@ test('worker view (demo only): assigned sprays «Έγινε / Δεν έγινε�
   expect(errors).toEqual([]);
 });
 
+/** hata-17: the worker's «Σημείωση» tab with the demo farm, the clock frozen so the 10 s hold can be run out. */
+async function openObserveTab(page: Page): Promise<string[]> {
+  await installClock(page);
+  const errors = await iphone(page);
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-worker-view').click();
+  await page.getByTestId('worker-tab-observe').click();
+  return errors;
+}
+const pressSave = async (page: Page) => { await page.getByTestId('observe-save').click(); await page.clock.fastForward(10500); };
+
+test('worker observation (hata-17): save with nothing chosen, or a kind but no field, says what is missing, focuses it and writes nothing', async ({ page }) => {
+  const errors = await openObserveTab(page);
+  const obs = await count(page, 'observations');
+  await pressSave(page);                                                                 // nothing chosen
+  await expect(page.getByTestId('observe-error')).toBeVisible();
+  await expect(page.getByTestId('observe-error')).toBeFocused();
+  await expect(page.getByTestId('toast')).toHaveCount(0);
+  await page.getByTestId('kind-pest').click();                                           // a kind but no field: still refused (the escape attempt)
+  await pressSave(page);
+  await expect(page.getByTestId('observe-error')).toBeFocused();
+  await expect(page.getByTestId('toast')).toHaveCount(0);
+  expect(await count(page, 'observations')).toBe(obs);                                   // no refused press wrote a record
+  await page.getByRole('button', { name: 'Κάτω Κάμπος' }).click();                        // now complete: it saves and the message goes away
+  await page.getByTestId('observe-save').click();
+  await expect(page.getByTestId('toast')).toBeVisible();
+  await page.clock.fastForward(10500);
+  await expect.poll(() => count(page, 'observations')).toBe(obs + 1);
+  await expect(page.getByTestId('observe-error')).toHaveCount(0);
+  expect(errors).toEqual([]);
+});
+
+test('worker observation (hata-17): a field but no kind is refused the same way', async ({ page }) => {
+  const errors = await openObserveTab(page);
+  const obs = await count(page, 'observations');
+  await page.getByRole('button', { name: 'Κάτω Κάμπος' }).click();
+  await pressSave(page);
+  await expect(page.getByTestId('observe-error')).toBeVisible();
+  await expect(page.getByTestId('observe-error')).toBeFocused();
+  expect(await count(page, 'observations')).toBe(obs);
+  expect(errors).toEqual([]);
+});
+
 test('worker view: a field that was just sprayed shows a red re-entry warning and the «Έγινε» button is locked', async ({ page }) => {
   await fixClock(page);
   await iphone(page);
