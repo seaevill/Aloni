@@ -78,6 +78,7 @@
   "backup.error.sync_pending": "Sync is on but the first sync has not finished. Sign in, wait for it to finish, then restore. Nothing was changed.",
   "warn.homescreen": "Add the app to the Home Screen: otherwise the iPhone may delete its data.",
   "warn.persist": "The browser does not guarantee the data will stay. Export a backup often.",
+  "today.storage": "The data is only on this phone and may be lost: add the app to the Home Screen and keep a backup.",
   "parcel.add": "Add a parcel",
   "parcel.name": "Parcel name",
   "parcel.area": "Area",

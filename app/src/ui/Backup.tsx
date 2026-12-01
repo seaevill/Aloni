@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm, lastBackupAt, realFarmId } from '../db';
 import { formatDate, t, type I18nKey } from '../i18n';
-import { backupRowShown, isIos, storageWarnings } from '../backup/warnings';
+import { backupRowShown, isIos, storageLineShown, storageWarnings } from '../backup/warnings';
 import { hasRealRecords } from '../backup/records';
 import { openBackup, tab } from './nav';
 import { useBackupExport } from './BackupConfirm';
@@ -29,14 +29,34 @@ export function BackupBanner() {
   );
 }
 
+/** The storage warnings of this phone (not on the Home Screen on iOS; storage not persistent): ONE source for the backup page and the line on Σήμερα. */
+function useStorageWarnings() {
+  const [persisted, setPersisted] = useState<boolean | undefined>(undefined);
+  useEffect(() => { void navigator.storage?.persisted?.().then(setPersisted); }, []);
+  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+  return storageWarnings({ standalone, ios: isIos(navigator.userAgent, navigator.maxTouchPoints), persisted });
+}
+
+/** Σήμερα, below the safety lines: ONE quiet line (muted, not red) saying the data may be lost on this phone, with one tap to the backup page. Never on the Demo farm. */
+export function StorageLine() {
+  const warnings = useStorageWarnings();
+  const [hasRecords, setHasRecords] = useState(false);
+  const farm = realFarmId.value;
+  useEffect(() => { let live = true; if (farm) void hasRealRecords(db, farm).then((r) => { if (live) setHasRecords(r); }); return () => { live = false; }; }, [farm, dataVersion.value]);
+  if (!storageLineShown({ demo: activeFarm.value !== farm, hasRecords, pending: pendingOps.value, warnings })) return null;
+  return (
+    <p class="muted storage-line" data-testid="storage-line">
+      <span>{t('today.storage')}</span>{' '}
+      <button type="button" class="btn quiet" data-testid="storage-line-go" onClick={() => { openBackup.value = true; tab.value = 'more'; }}>{t('backup.title')}</button>
+    </p>
+  );
+}
+
 /** More → backup: «Μόνο σε αυτό το τηλέφωνο · τελευταίο αντίγραφο: …», export, restore, and the Home-Screen / storage warnings. */
 export function Backup() {
   const [msg, setMsg] = useState('');
-  const [persisted, setPersisted] = useState<boolean | undefined>(undefined);
   const file = useRef<HTMLInputElement>(null);
-  useEffect(() => { void navigator.storage?.persisted?.().then(setPersisted); }, []);
-  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
-  const warnings = storageWarnings({ standalone, ios: isIos(navigator.userAgent, navigator.maxTouchPoints), persisted });
+  const warnings = useStorageWarnings();
   const last = lastBackupAt.value;
 
   const exp = useBackupExport((p) => setMsg(t('backup.exported', { n: p.records })));

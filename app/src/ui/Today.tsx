@@ -1,4 +1,5 @@
 import { isIos } from '../backup/warnings';
+import { StorageLine } from './Backup';
 import './InstallSheet';
 import { ListRow } from './ds/Surfaces';
 import { Bell } from './Bell';
@@ -238,6 +239,7 @@ export function Today() {
           <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
         </section>
       )}
+      {loaded && <StorageLine />}
       {loaded && has && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>

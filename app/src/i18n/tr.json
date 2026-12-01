@@ -78,6 +78,7 @@
   "backup.error.sync_pending": "Eşitleme açık ama ilk eşitleme henüz bitmedi. Önce giriş yap, eşitlemenin bitmesini bekle, sonra yedeği yükle. Hiçbir değişiklik yapılmadı.",
   "warn.homescreen": "Uygulamayı Ana Ekrana ekleyin: yoksa iPhone verilerini silebilir.",
   "warn.persist": "Tarayıcı verilerin kalacağını garanti etmiyor. Sık sık yedek alın.",
+  "today.storage": "Veriler yalnızca bu telefonda duruyor ve silinebilir: uygulamayı Ana Ekrana ekleyin ve yedek alın.",
   "parcel.add": "Parsel ekle",
   "parcel.name": "Parsel adı",
   "parcel.area": "Alan",

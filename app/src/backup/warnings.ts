@@ -26,3 +26,8 @@ export function isIos(ua: string, touchPoints: number): boolean {
 export function backupRowShown(a: { demo: boolean; hasRecords: boolean; pending: number; last: string | undefined; now: number }): boolean {
   return !a.demo && backupStale(a.last, a.now, a.hasRecords || a.pending > 0);
 }
+
+/** The one quiet line on Σήμερα (hata-72): the same storage warnings as the backup page, real farm only, and only when there is something to lose. */
+export function storageLineShown(a: { demo: boolean; hasRecords: boolean; pending: number; warnings: readonly string[] }): boolean {
+  return !a.demo && (a.hasRecords || a.pending > 0) && a.warnings.length > 0;
+}
