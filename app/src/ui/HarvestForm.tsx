@@ -8,6 +8,9 @@ import { saveDestination, type Destination } from '../stock/destination';
 import { serverDestination } from '../stock/destination-words';
 import { serverRecordsOn } from '../owner-records/mode';
 import { buildHarvest, harvestGate, isPlanned } from '../spray/harvest';
+import { athensToday } from '../plantings/planting';
+import { reiByParcel, reiToday } from '../summary/rei';
+import { reiWhen } from './ReiLines';
 import { athensInstant, athensLocalNow, instantOf } from '../spray/time';
 import { useSubmit } from './useSubmit';
 import { CropIcon } from './ds';
@@ -46,6 +49,8 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const at = athensInstant(when) ?? '';
   const gate = planting ? harvestGate(planting, instantOf(new Date()) ?? '', links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []) : undefined;
   const blocked = gate && !gate.ok ? gate : undefined;
+  // hata-50 (display only): the field's re-entry line, the same rows as Σήμερα. A planting the per-planting gate calls free is still never drawn as free while its field has such a line; nothing is blocked.
+  const reiOf = reiByParcel(reiToday((parcels.rows ?? []).filter((x) => !x.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []));
   const live = plantings.rows?.filter((p) => !p.deleted_at) ?? [];
   const name = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) });
   const parcelOf = (p: Row): string => text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name);
@@ -64,7 +69,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const markOf = (p: Row): string => {
     if (isPlanned(p)) return t('planting.status.planned');      // planned, not sown yet: nothing to cut
     const g = harvestGate(String(p.id), instantOf(new Date()) ?? '', links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []);
-    if (g.ok) return '';
+    if (g.ok) { const r = reiOf.get(text(p.parcel_id)); return r ? reiWhen(r, t) : ''; }
     return g.reason === 'running' && g.until ? t('harvest.chip.until', { d: formatDateTime(g.until) }) : t('harvest.chip.unknown');
   };
   const chipText = (p: Row): string => [planting === p.id ? MARK.ok : '', labelOf(p), markOf(p)].filter(Boolean).join(' ');
@@ -93,6 +98,8 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   };
   const shown = parseWhole<'Crates'>(crates).known ? crates.trim() : '0'; // the counter shows 0 until a number is chosen
   const reason = blocked ? (blocked.reason === 'unknown' ? ts('harvest.blocked.unknown') : blocked.reason === 'running' ? ts(blocked.by === 'rei' ? 'harvest.blocked.rei' : 'harvest.blocked.running', { d: formatDateTime(blocked.until ?? '') }) : ts('harvest.blocked.time')) : '';
+  const chosenRei = chosen ? reiOf.get(text(chosen.parcel_id)) : undefined;
+  const reiNote = chosenRei === undefined ? '' : chosenRei.state === 'running' ? ts('worker.lock.running', { d: formatDateTime(chosenRei.until) }) : ts('worker.lock.unknown');
   return (
     <section>
       {!big && <BackBar onBack={() => onDone(false)} />}
@@ -103,6 +110,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       {others.length > 0 && <h2>{t('harvest.others')}</h2>}
       {picker(others)}
       {failed > 0 && !planting && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="harvest-planting-error">{t('harvest.error.planting')}</p>}
+      {!blocked && chosen && reiOf.has(text(chosen.parcel_id)) && <p class="badge blocked bi" role="status" data-testid="harvest-rei"><Icon name="lock" size="var(--icon-sm)" /> {reiNote}</p>}
       {blocked && <p class="badge blocked bi" role="alert" data-testid="harvest-blocked"><Icon name="lock" size="var(--icon-sm)" /> {reason}</p>}
       {chosen && <p class="caption" data-testid="harvest-chosen"><strong>{labelOf(chosen)}</strong><small>{parcelOf(chosen)}</small></p>}
       {big ? (

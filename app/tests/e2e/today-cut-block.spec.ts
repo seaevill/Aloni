@@ -59,7 +59,7 @@ test('escape attempt: a waiting or unknown planting is never drawn among the fre
   await expect(held).toHaveCount(nHeld);
   for (let i = 0; i < nHeld; i += 1) {
     await expect(held.nth(i)).toBeVisible();
-    await expect(held.nth(i).getByTestId('cut-line'), 'the drawn lock + the waiting text stay').toContainText(/αναμονή/);
+    await expect(held.nth(i).getByTestId('cut-line'), 'the drawn lock + the waiting text stay').toContainText(/αναμονή|Επανείσοδος/);   // hata-50: a free planting on a field with a re-entry line also sits here, with the field's re-entry wording
     expect(await held.nth(i).locator('.badge.calm').count(), 'a held planting never carries the calm «free» badge').toBe(0);
     expect(['from', 'unknown']).toContain(await held.nth(i).getAttribute('data-state'));
   }
