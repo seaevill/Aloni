@@ -670,5 +670,8 @@
   "ui.removed": "Deleted.",
   "ui.loading": "Loading…",
   "ui.agsheet.title": "Sheet for the agronomist",
-  "ui.agsheet.open": "Sheet for the agronomist"
+  "ui.agsheet.open": "Sheet for the agronomist",
+  "ui.crop.status.cut": "Ready to cut: {n} of {m} plantings",
+  "ui.crop.status.next": "next free {d}",
+  "ui.crop.status.unknown": "Unknown wait: {n}"
 }

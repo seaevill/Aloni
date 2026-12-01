@@ -25,6 +25,7 @@ test('Demo: the parcel sketch shows its plantings (illustrative), a planting row
 
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
+  await page.getByTestId('crop-detail').getByTestId('detail-planting').first().click();       // dv-18: the strip is in the planting sheet
   const sketch = page.getByTestId('crop-detail').getByTestId('crop-sketch').first();
   await expect(sketch.locator('.sketch-mark.on')).toHaveCount(1);
 });

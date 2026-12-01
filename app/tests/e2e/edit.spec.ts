@@ -34,6 +34,7 @@ test('edit a parcel and a planting append-only: a reason is required, the new va
   await page.locator('input.input').nth(0).fill('0,25');
   await page.getByTestId('planting-save').click();
   await page.getByTestId('crop-open').first().click();
+  await page.getByTestId('detail-planting').first().click();                              // the row opens the planting sheet, where «Επεξεργασία» is
   await page.getByTestId('planting-edit').click();
   await expect(page.getByRole('button', { name: 'Σπανάκι' })).toHaveCount(0);           // the crop and the parcel do not change: a different one is a new planting
   await page.locator('input.input').nth(0).fill('0,3');
@@ -41,9 +42,11 @@ test('edit a parcel and a planting append-only: a reason is required, the new va
   await expect(page.getByTestId('edit-reason-error')).toBeVisible();
   await page.getByTestId('edit-reason').fill('διόρθωση εμβαδού');
   await page.getByTestId('planting-save').click();
-  await expect(page.getByTestId('planting')).toContainText('0,3 στρ.');
+  await expect(page.getByTestId('detail-planting')).toContainText('0,3 στρ.');
+  await page.getByTestId('detail-planting').click();
   await page.getByTestId('planting').getByText('Αλλαγές (1)').click();
   await expect(page.getByTestId('edit-entry')).toContainText('εμβαδόν: 0,25 στρ.');
+  await page.getByTestId('sheet-close').click();                                         // the sheet covers the tab bar
   await page.locator('nav.tabs [data-tab="today"]').click();
   await page.getByTestId('history-open').click();
   await expect(page.getByTestId('history-edited')).toHaveCount(2);                      // the parcel and the planting, with their histories

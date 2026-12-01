@@ -14,7 +14,10 @@ test('31: the crop weather grid lists only days that have data (no rows of «—
   await demo(page);
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').first().click();
+  await page.getByTestId('detail-planting').first().click();                          // dv-18: the 14-day weather is folded in the planting sheet
+  await page.getByTestId('crop-weather').locator('summary').click();
   const days = page.getByTestId('crop-weather-day');
+  await expect(days.first()).toBeVisible();
   const texts = await days.evaluateAll((els) => els.map((e) => e.textContent ?? ''));
   for (const text of texts) expect(text, text).not.toContain('—');
 });
