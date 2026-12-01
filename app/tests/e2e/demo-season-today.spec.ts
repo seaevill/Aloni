@@ -17,7 +17,7 @@ test('season Demo: each Σήμερα count opens its source, and the totals agre
     if (id === 'kpi-parcels') await page.locator('nav.tabs [data-tab="parcels"]').click();
     if (id === 'kpi-crops') await page.locator('nav.tabs [data-tab="crops"]').click();
     if (id === 'today-cut7-big') await page.locator('nav.tabs [data-tab="orders"]').click();      // dv-11: the 7-day number sits on Παραγγελίες
-    if (id === 'num-cut') await page.locator('nav.tabs [data-tab="today"]').click();
+    if (id === 'num-cut') { await page.locator('nav.tabs [data-tab="today"]').click(); await page.waitForTimeout(800); }      // the counts are read from the rows after the tab opens
     const tile = page.getByTestId(id); await expect(tile, id).toBeVisible();
     const number = (await tile.locator('strong, .ds-bignum-value').first().innerText()).replace(/\D+/g, ' ').trim().split(' ')[0]!;
     await tile.click();

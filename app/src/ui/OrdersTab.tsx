@@ -6,15 +6,12 @@ import type { Row as DbRow } from '../db/schema';
 import { useBack } from './backstack';
 import { AppBar, List, Row, StatTile } from './ds';
 import { Icon } from './icons/Icon';
-import { lazyScreen } from './lazyScreen';
+import { Customers } from './Customers';
 import { LoadsSheet } from './LoadsBoard';
 import { openSheet } from './nav';
 import { Orders } from './Orders';
 import { StoreStock } from './StoreStock';
 import { useRows } from './useRows';
-
-// Opened from the Παραγγελίες tab only; kept out of the first-load JavaScript like the other lazy screens (see lazyScreen.tsx).
-const Customers = lazyScreen(() => import('./Customers').then((m) => m.Customers));
 
 /** The crates LOGGED in 7 days with a small line of the logged days (moved here from Σήμερα). Nothing here is estimated; the 28-day sheet opens from the 7-day one. */
 function CratesTile({ harvests }: { harvests: readonly DbRow[] }) {

@@ -28,8 +28,10 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       queued = false;
       const f = fab.current; const nav = document.querySelector('nav.tabs'); if (gone || !f || !nav) return;
       f.style.removeProperty('--fab-dy');   // measure where CSS puts it, then hop
-      const dy = fabShift(f.getBoundingClientRect(), [...document.querySelectorAll('[data-fab-yield]')].map((e) => e.getBoundingClientRect()), nav.getBoundingClientRect().top);
+      const own = f.getBoundingClientRect(); const rects = [...document.querySelectorAll('[data-fab-yield]')].map((e) => e.getBoundingClientRect());
+      const dy = fabShift(own, rects, nav.getBoundingClientRect().top);
       if (dy !== undefined) f.style.setProperty('--fab-dy', dy + 'px');
+      f.classList.toggle('quick-fab-away', dy === undefined && rects.some((r) => hits(own, r, 0)));      // no free spot between those buttons: the «＋» steps out of the way until the page moves on
     };
     const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };
     soon();
