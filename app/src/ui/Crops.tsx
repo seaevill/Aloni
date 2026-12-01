@@ -8,7 +8,8 @@ import { plantingWait } from '../summary/wait';
 import { waitLine } from './waitLine';
 import { instantOf } from '../spray/time';
 import { archived, restored } from '../parcels/parcel'; // generic: set / clear deleted_at
-import { validDate } from '../plantings/planting';
+import { athensToday, validDate } from '../plantings/planting';
+import { recentPace } from '../summary/crop-stats';
 import { put } from '../repo';
 import type { Row } from '../db/schema';
 import { SeasonCalendar } from './SeasonCalendar';
@@ -20,6 +21,7 @@ import { openCropId, openSheet, tab } from './nav';
 import { cropsInUse } from '../summary/counts';
 import { nameOf, Status } from './screens';
 import { EmptyState, UnsyncedMark } from './states';
+import { Icon } from './icons/Icon';
 import { showUndo } from './Toast';
 import { useRows } from './useRows';
 import { matchesRecord, RecordSearch } from './cx/RecordSearch';
@@ -40,7 +42,7 @@ export function Crops() {
   const crops = useRows('crops');
   const plantings = useRows('plantings');
   const parcels = useRows('parcels');
-  const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
+  const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses'); const harvests = useRows('job_harvest');
   const liveParcels = parcels.rows?.filter((p) => !p.deleted_at) ?? [];
   useEffect(() => { if (openCropId.value !== undefined) { setShownId(openCropId.value); openCropId.value = undefined; } }, [openCropId.value]);   // a planting row on a field's page opened this crop (dv-20)
   useBack(calendar || adding || !!editing || !!shownId, () => { setCalendar(false); setAdding(false); setEditing(undefined); setShownId(undefined); }, adding || !!editing);
@@ -60,6 +62,11 @@ export function Crops() {
   const now = instantOf(new Date()) ?? '';
   const canAdd = !demo && liveParcels.length > 0;
   const waitOf = (p: Row) => plantingWait(String(p.id), now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? []);
+  const today = athensToday(new Date()) ?? '';
+  /** The crates logged in the last 7 days for one crop: only a readable logged number counts; nothing logged = no number at all (never a zero). */
+  const cratesOf = (c: Row): number | undefined => recentPace(String(c.id), plantings.rows ?? [], harvests.rows ?? [], today, 7)?.crates;
+  /** The names of the fields the crop grows on (live plantings), once each. */
+  const fieldsOf = (c: Row): string => [...new Set(live.filter((p) => p.crop_id === c.id).map((p) => parcels.rows?.find((r) => r.id === p.parcel_id)).filter((r): r is Row => r !== undefined && !r.deleted_at).map((r) => String(r.name)))].join(', ');
   /** ONE chip per crop: no planting, an unknown waiting period, a running one, or ready to cut (the worst case wins; unknown is never «ready»). */
   const chipOf = (c: Row): { tone: Tone; key: 'ui.crops.chip.none' | 'ui.crops.chip.unknown' | 'ui.crops.chip.wait' | 'ui.crops.chip.free' | 'ui.crops.chip.planned' } => {
     const ws = live.filter((p) => p.crop_id === c.id).map(waitOf);
@@ -113,7 +120,6 @@ export function Crops() {
           <small data-testid="plantings-count">{t('today.counts', { plantings: formatQty(live.length) })}</small>
         </button>
       ) : undefined} />
-      {demo && <p class="muted" data-testid="planting-demo-note">{t('planting.demoActive')}</p>}
       {canAdd && live.length > 0 && <button class="btn" data-testid="planting-add" onClick={() => setAdding(true)}>{t('planting.add')}</button>}
       <Status q={{ ...crops, rows: shown && shown.length === 0 ? [] : shown ?? null }} message={t('list.empty')}
         action={canAdd ? { label: t('planting.add'), run: () => setAdding(true) } : undefined} />
@@ -122,15 +128,18 @@ export function Crops() {
       </div>}
       {filtered?.map((c) => {
         const chip = chipOf(c);
+        const crates = cratesOf(c); const fields = fieldsOf(c);
         return <div class="card crop-card" key={c.id}>
           <button class="row crop-open crop-tile" data-testid="crop-open" onClick={() => setShownId(String(c.id))}>
-            <span class="crop-list-tile"><CropIcon slug={text(c.slug)} size="calc(var(--tile) - var(--sp-8))" /></span>
-            <span class="crop-tile-name"><strong>{nameOf(c)}</strong><Chip tone={chip.tone}>{t(chip.key)}</Chip></span>
+            <span class="crop-list-tile"><CropIcon slug={text(c.slug)} size="calc(var(--tile) - var(--sp-16))" /></span>
+            <span class="crop-tile-name"><strong>{nameOf(c)}</strong><Chip tone={chip.tone}>{t(chip.key)}</Chip>{fields !== '' && <small class="crop-fields" data-testid="crop-fields">{fields}</small>}</span>
+            {crates !== undefined && <span class="crop-stat" data-testid="crop-crates7"><span class="sr-only">{t('ui.today.cut7')}</span><span class="crop-stat-num"><Icon name="crate" size="var(--icon-sm)" /><strong>{formatQty(crates)}</strong></span><small>{t('ui.crops.cut7.short')}</small></span>}
             <span aria-hidden="true" class="chev" />
           </button>
         </div>;
       })}
       {shown && <div class="season-list-foot">{calendarButton}</div>}
+      {demo && <p class="muted" data-testid="planting-demo-note">{t('planting.demoActive')}</p>}
     </section>
   );
 }

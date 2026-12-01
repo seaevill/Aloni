@@ -4,12 +4,12 @@
  "browsers": {
   "chromium": {
    "baseline": {
-    "today.height": 2215,
+    "today.height": 2127,
     "today.rei-today": 260,
     "today.weather-strip": 137,
     "today.cut-today": 688,
-    "today.job-open": 1356,
-    "today.history-open": 1981,
+    "today.job-open": 1339,
+    "today.history-open": 1893,
     "crop.height": 3685,
     "crop.crop-sketch": 557,
     "crop.fert-plan": 806,
@@ -39,15 +39,15 @@
     "worker.worker-job": 1111,
     "worker.worker-board": 1756,
     "worker.worker-exit": 2771,
-    "today.loads-line": 1353
+    "today.loads-line": 1265
    },
    "budget": {
-    "today.height": 2215,
+    "today.height": 2127,
     "today.rei-today": 260,
     "today.weather-strip": 137,
     "today.cut-today": 688,
-    "today.job-open": 1427,
-    "today.history-open": 1981,
+    "today.job-open": 1339,
+    "today.history-open": 1893,
     "crop.height": 3685,
     "crop.crop-sketch": 557,
     "crop.fert-plan": 806,
@@ -77,17 +77,17 @@
     "worker.worker-job": 1214,
     "worker.worker-board": 1859,
     "worker.worker-exit": 2874,
-    "today.loads-line": 1353
+    "today.loads-line": 1265
    }
   },
   "webkit": {
    "baseline": {
-    "today.height": 2184,
+    "today.height": 2096,
     "today.rei-today": 260,
     "today.weather-strip": 135,
     "today.cut-today": 688,
-    "today.job-open": 1331,
-    "today.history-open": 1950,
+    "today.job-open": 1309,
+    "today.history-open": 1862,
     "crop.height": 3685,
     "crop.crop-sketch": 564,
     "crop.fert-plan": 806,
@@ -117,15 +117,15 @@
     "worker.worker-job": 1141,
     "worker.worker-board": 1793,
     "worker.worker-exit": 2825,
-    "today.loads-line": 1323
+    "today.loads-line": 1235
    },
    "budget": {
-    "today.height": 2184,
+    "today.height": 2096,
     "today.rei-today": 260,
     "today.weather-strip": 135,
     "today.cut-today": 688,
-    "today.job-open": 1397,
-    "today.history-open": 1950,
+    "today.job-open": 1309,
+    "today.history-open": 1862,
     "crop.height": 3685,
     "crop.crop-sketch": 564,
     "crop.fert-plan": 806,
@@ -155,7 +155,7 @@
     "worker.worker-job": 1244,
     "worker.worker-board": 1896,
     "worker.worker-exit": 2928,
-    "today.loads-line": 1323
+    "today.loads-line": 1235
    }
   }
  }

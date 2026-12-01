@@ -20,10 +20,10 @@ test('a planned-only planting says «Προγραμματισμένη» on both 
   await goTab(page, 'parcels');
   await expect(page.getByTestId('parcel-wait').first()).toContainText('Προγραμματισμένη');
   await expect(page.getByTestId('parcel-sketch-status').first()).toContainText('Προγραμματισμένη');
-  await expect(page.getByTestId('parcel-sketch-status').first()).not.toContainText('Έτοιμο για κοπή');
+  await expect(page.getByTestId('parcel-sketch-status').first()).not.toContainText('Χωρίς αναμονή');   // a planned planting is never «free» (dv-21: the chip word is «Χωρίς αναμονή»)
   await goTab(page, 'crops');
   await expect(page.getByTestId('crop-open').first().locator('.ds-chip')).toContainText('Προγραμματισμένη');
-  await expect(page.getByTestId('crop-open').first().locator('.ds-chip')).not.toContainText('Έτοιμο για κοπή');
+  await expect(page.getByTestId('crop-open').first().locator('.ds-chip')).not.toContainText('Χωρίς αναμονή');   // a planned planting is never «free» (dv-21: the chip word is «Χωρίς αναμονή»)
   await goTab(page, 'today');
   await page.getByTestId('harvest-open').click();
   const chip = page.getByTestId('harvest-chip').first();

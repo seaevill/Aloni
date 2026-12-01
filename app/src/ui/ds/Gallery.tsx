@@ -10,7 +10,7 @@ import { DetailSheet, SheetFact } from './DetailSheet';
 // Every design-system component with fixed sample texts (Greek, Demo data only: nothing here is a record). Used for screenshots and for the gallery e2e. Reached by `?ds-gallery` in a build with VITE_DS_GALLERY=true.
 const SAMPLE: Record<Tone, string> = {
   hold: 'Αναμονή λήγει Δευ 23 Νοε', blocked: 'ΑΠΟΚΛΕΙΣΜΕΝΟ', warn: 'Κοπή από Πέμ 3 Δεκ', unsigned: 'Χωρίς υπογραφή γεωπόνου',
-  frost: 'Παγετός απόψε', ready: 'Έτοιμο για κοπή', unknown: 'Αναμονή: άγνωστο', info: 'Πληροφοριακό',
+  frost: 'Παγετός απόψε', ready: 'Χωρίς αναμονή', unknown: 'Αναμονή: άγνωστο', info: 'Πληροφοριακό',
 };
 const TAGS = ['FRAC 28', 'Λίπασμα', 'Μυκητοκτόνο'];
 const TITLE = 'ds gallery (Demo)';
