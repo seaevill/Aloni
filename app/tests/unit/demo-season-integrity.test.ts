@@ -8,6 +8,7 @@ import { importDemo, removeDemo, type PrototypeData } from '../../src/db/import-
 import { FARM_TABLES } from '../../src/db/schema';
 import { supplyByCrop } from '../../src/orders/available';
 import { cutTodayBySlug, tomorrowBoard } from '../../src/orders/tomorrow';
+import { loadFacts } from '../../src/orders/gap';
 import type { KlouvesOrders } from '../../src/orders/klouves';
 import { putLocal, putSetting } from '../../src/repo';
 import { mapKey, ordersKey } from '../../src/orders/store';
@@ -29,15 +30,15 @@ describe('Demo season integrity (queue item 34)', () => {
     for (const t of FARM_TABLES) for (const r of await db[t].toArray()) expect(r.farm_id === TEST_FARM_ID ? String(r.id) : DEMO_FARM_ID, t).toBe(r.farm_id === TEST_FARM_ID ? String(real.id) : r.farm_id);
     expect((await db.settings.toArray()).filter((s) => s.key.endsWith(`:${TEST_FARM_ID}`) || s.key.includes(`:${TEST_FARM_ID}:`)).length).toBe(1);   // only the real customers key
   });
-  it('(b) plantings in a waiting period are HELD, never supply: rocket has nothing to cut and the «Αύριο φεύγουν» gap row says so', async () => {
+  it('(b) plantings in a waiting period are HELD, never supply: rocket has nothing to cut and the «Αύριο φεύγουν» facts row says so (hata-67: «noCut», no gap verdict)', async () => {
     const db = await load();
     const [crops, plantings, links, sprays, harvests, labels] = await Promise.all([db.crops.toArray(), db.plantings.toArray(), db.job_plantings.toArray(), db.job_spray.toArray(), db.job_harvest.toArray(), db.label_uses.toArray()]);
     const supply = supplyByCrop(NOW, crops, plantings, links, sprays, harvests, labels);
     expect(supply.rocket).toMatchObject({ free: 0 }); expect(supply.rocket!.held + supply.rocket!.unknown).toBeGreaterThanOrEqual(2);   // pl5 in PHI, pl11 unsigned label
     expect(supply.spinach!.held).toBeGreaterThanOrEqual(1);                                                                              // pl7 sprayed today, PHI 14 days
     const orders = (await db.settings.get(ordersKey(DEMO_FARM_ID)))!.value as KlouvesOrders; const map = (await db.settings.get(mapKey(DEMO_FARM_ID)))!.value as Record<string, string>;
-    const board = tomorrowBoard(orders, map, supply, cutTodayBySlug(TODAY, harvests, plantings, crops), '2026-11-27');
-    const rocket = board.rows.find((r) => r.slug === 'rocket'); expect(rocket?.state).toBe('missing'); expect(rocket?.free).toBe(0);
+    const board = tomorrowBoard(orders, map, '2026-11-27');
+    const rocket = loadFacts({ ordered: board.ordered, cutToday: cutTodayBySlug(TODAY, harvests, plantings, crops), store: [], supply }).find((r) => r.slug === 'rocket'); expect(rocket?.noCut).toBe(true); expect(supply.rocket!.free).toBe(0);
   });
   it('(c) every dose is the label record\'s own text, and every label record\'s dose is the sample product file\'s text one to one (nothing rounded, nothing converted)', async () => {
     const db = await load();

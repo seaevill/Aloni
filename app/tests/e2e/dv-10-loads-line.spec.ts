@@ -3,8 +3,8 @@ import { iphone } from './helpers/iphone';
 import { closeSheetAndSettle } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
 
-// dv-10, Σήμερα 5/5: the loads. ONE line closes the Κοπή block («Για αύριο λείπουν N κλούβες από τις παραγγελίες ›», before 12:00 Athens «Για σήμερα …» (dl-1: a sentence, not «Φεύγουν αύριο: λείπουν N»)); the board «Αύριο φεύγουν» is no longer in the body of Σήμερα,
-// it is one tap behind the line. The numbers are the ones the board always had.
+// dv-10, Σήμερα 5/5: the loads. ONE line closes the Κοπή block («Για αύριο παραγγέλθηκαν: Άνηθος 1½ · … ›» since hata-67; it used to say «λείπουν N κλούβες», two formulas, B8), before 12:00 Athens «Για σήμερα …»); the board «Αύριο φεύγουν» is no longer in the body of Σήμερα,
+// it is one tap behind the line. The numbers are the ordered counts of the board (hata-67: facts, no shortfall).
 test.use({ viewport: { width: 375, height: 812 } });
 
 async function seasonDemo(page: Page, instant: string): Promise<void> {
@@ -19,11 +19,11 @@ async function seasonDemo(page: Page, instant: string): Promise<void> {
 const AFTERNOON = '2026-11-20T10:30:00Z';   // 12:30 in Athens
 const MORNING = '2026-11-20T08:00:00Z';     // 10:00 in Athens
 
-test('one line in the Κοπή block (56–72 px) says what is missing; the board is no longer in the body of Σήμερα', async ({ page }) => {
+test('one line in the Κοπή block (56–72 px) names the ordered crops; the board is no longer in the body of Σήμερα', async ({ page }) => {
   await seasonDemo(page, AFTERNOON);
   const line = page.locator('[data-testid="cut-today"] [data-testid="loads-line"]');
   await expect(line).toHaveCount(1);
-  await expect(line).toHaveText(/^Για αύριο ((λείπουν \d+(,\d)? κλούβες|λείπει 1 κλούβα) από τις παραγγελίες|οι παραγγελίες καλύπτονται)$/);
+  await expect(line).toHaveText(/^Για αύριο παραγγέλθηκαν: \S+ [\d,½¼¾]+( · \S+ [\d,½¼¾]+)?( · και \d+ ακόμα)?$/);
   await expect(line.locator('.chev')).toHaveCount(1);
   const h = (await line.boundingBox())!.height;
   expect(h, `the line is ${h} px`).toBeGreaterThanOrEqual(56);
@@ -43,16 +43,17 @@ test('one tap on the line opens the board; a crop of the board opens its custome
   await expect(page.getByTestId('tomorrow-sheet')).toBeVisible();
 });
 
-test('the number in the line is the sum of the «Λείπουν» chips of the board', async ({ page }) => {
+test('the crops named in the line carry the same ordered counts as their board rows (one source, hata-67)', async ({ page }) => {
   await seasonDemo(page, AFTERNOON);
-  const line = (await page.getByTestId('loads-line').innerText()).trim();
+  const line = (await page.getByTestId('loads-line').innerText()).trim().replace('Για αύριο παραγγέλθηκαν: ', '');
   await page.getByTestId('loads-line').click();
-  await expect(page.getByTestId('tomorrow-chip').first()).toBeVisible();
-  const chips = await page.getByTestId('tomorrow-chip').allInnerTexts();
-  const parse = (s: string): number => Number(s.replace('½', '.5').replace(',', '.').replace(/[^\d.]/g, ''));
-  const missing = chips.filter((c) => c.includes('Λείπουν')).map(parse).reduce((a, b) => a + b, 0);
-  if (missing > 0) expect(parse(line.replace('Για αύριο', ''))).toBe(missing);
-  else expect(line).toContain('καλύπτονται');
+  await expect(page.getByTestId('tomorrow-facts').first()).toBeVisible();
+  const named = line.split(' · ').filter((x) => !x.startsWith('και '));
+  expect(named.length).toBeGreaterThan(0);
+  for (const item of named) {
+    const [name, count] = [item.slice(0, item.lastIndexOf(' ')), item.slice(item.lastIndexOf(' ') + 1)];
+    await expect(page.getByTestId('tomorrow-row').filter({ hasText: name }).getByTestId('tomorrow-facts')).toContainText(`Παραγγέλθηκαν ${count} ·`);
+  }
 });
 
 test('12:00 switch: at 11:59 in Athens the line and the board are about TODAY, at 12:00 about TOMORROW', async ({ page }) => {
