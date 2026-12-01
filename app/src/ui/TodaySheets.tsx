@@ -28,6 +28,7 @@ const cropRowOf = (crops: Row[] | null, slug: string | undefined): Row | undefin
 export function CratesSheet({ id, close }: SheetProps) {
   const harvests = useRows('job_harvest'); const plantings = useRows('plantings'); const parcels = useRows('parcels'); const crops = useRows('crops');
   const days = id === '28' ? 28 : 7;
+  const loaded = [harvests, plantings, parcels, crops].every((r) => r.rows !== null || r.failed);   // hata-78: until the rows are in, the sheet says nothing about them (it used to claim «unknown, not zero» for a frame)
   const tbl = harvestTable(harvests.rows ?? [], plantings.rows ?? [], parcels.rows ?? [], crops.rows ?? [], new Date().toISOString(), days);
   const line = (l: HarvestLine) => {
     const crop = cropRowOf(crops.rows, l.crop);
@@ -35,11 +36,11 @@ export function CratesSheet({ id, close }: SheetProps) {
   };
   return (
     <DetailSheet heading={t(days === 28 ? 'ui.sheet.crates28' : 'ui.sheet.crates7')} icon={<Icon name="crate" />} onClose={close} testid="sheet-crates">
-      <StatTile caption={t('ui.sheet.crates.total')} value={tbl.total === undefined ? undefined : formatQty(tbl.total)} />
-      {tbl.total === undefined && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crates.none')}</p>}
-      {tbl.rows.map(line)}
-      {tbl.unreadable.length > 0 && <p class="ds-muted" data-testid="sheet-unreadable">{t('ui.sheet.crates.unreadable', { n: formatQty(tbl.unreadable.length) })}</p>}
-      {tbl.unreadable.map(line)}
+      {loaded && <StatTile caption={t('ui.sheet.crates.total')} value={tbl.total === undefined ? undefined : formatQty(tbl.total)} />}
+      {loaded && tbl.total === undefined && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crates.none')}</p>}
+      {loaded && tbl.rows.map(line)}
+      {loaded && tbl.unreadable.length > 0 && <p class="ds-muted" data-testid="sheet-unreadable">{t('ui.sheet.crates.unreadable', { n: formatQty(tbl.unreadable.length) })}</p>}
+      {loaded && tbl.unreadable.map(line)}
       {days === 7 && <ListRow heading={t('ui.sheet.crates28')} onClick={() => openSheet('crates', '28')} testid="crates-28-open" />}
     </DetailSheet>
   );
