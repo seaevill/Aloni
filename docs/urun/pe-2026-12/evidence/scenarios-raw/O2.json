@@ -1,0 +1,232 @@
+{
+ "id": "O2",
+ "title": "Which orders for today/tomorrow cannot be covered, by how many crates, per client",
+ "completed": "partly",
+ "blocker": "The shortfall is given PER CROP for one day only (tomorrow after 12:00, today before 12:00); the per-client list gives quantities and a «σε αναμονή» mark but no shortfall per client. Today's per-crop shortfall is not shown after 12:00.",
+ "taps": 2,
+ "chars": 0,
+ "choices": 1,
+ "pickers": 0,
+ "scrollCount": 12,
+ "scrollPx": 1798,
+ "scrolls": [
+  {
+   "px": 122,
+   "dir": "down",
+   "container": "page",
+   "why": "read board row"
+  },
+  {
+   "px": 141,
+   "dir": "down",
+   "container": "page",
+   "why": "read dispatch date"
+  },
+  {
+   "px": 169,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 115,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 163,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 163,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 115,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 182,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 314,
+   "dir": "up",
+   "container": "page",
+   "why": "tap Αύριο (dispatch day)"
+  },
+  {
+   "px": 17,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 115,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 182,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Παραγγελίες» #/demo/orders"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "tab Παραγγελίες"
+  },
+  {
+   "act": "read",
+   "label": "board heading",
+   "text": "Αύριο φεύγουν"
+  },
+  {
+   "act": "read",
+   "label": "board row",
+   "text": "Άνηθος Λείπουν 1½ Παραγγελία: 1½ · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0"
+  },
+  {
+   "act": "read",
+   "label": "board row",
+   "text": "Αντίδια Λείπουν 2 Παραγγελία: 2 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0"
+  },
+  {
+   "act": "read",
+   "label": "board row",
+   "text": "Μαϊντανός Λείπουν 14 Παραγγελία: 14 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0"
+  },
+  {
+   "act": "read",
+   "label": "board row",
+   "text": "Ρόκα Λείπουν 10½ Παραγγελία: 10½ · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 1"
+  },
+  {
+   "act": "read",
+   "label": "board row",
+   "text": "Σπανάκι Λείπουν 20 Παραγγελία: 20 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0"
+  },
+  {
+   "act": "read",
+   "label": "dispatch date",
+   "text": "Παρ 20 Νοε"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "Αύριο (dispatch day)"
+  },
+  {
+   "act": "read",
+   "label": "dispatch date",
+   "text": "Σάβ 21 Νοε"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες"
+  }
+ ],
+ "facts": [
+  "Board heading: Αύριο φεύγουν",
+  "Per-crop: Άνηθος Λείπουν 1½ Παραγγελία: 1½ · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0",
+  "Per-crop: Αντίδια Λείπουν 2 Παραγγελία: 2 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0",
+  "Per-crop: Μαϊντανός Λείπουν 14 Παραγγελία: 14 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0",
+  "Per-crop: Ρόκα Λείπουν 10½ Παραγγελία: 10½ · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 1",
+  "Per-crop: Σπανάκι Λείπουν 20 Παραγγελία: 20 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0",
+  "Dispatch (default day): Παρ 20 Νοε",
+  "Client (today): Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες",
+  "Client (today): Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες",
+  "Client (today): Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες",
+  "Client (today): Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες",
+  "Client (today): Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες",
+  "Client (today): Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες",
+  "Dispatch day now: Σάβ 21 Νοε",
+  "Client (tomorrow): Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες",
+  "Client (tomorrow): Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες",
+  "Client (tomorrow): Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες",
+  "Client (tomorrow): Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες",
+  "Client (tomorrow): Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες",
+  "Client (tomorrow): Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες",
+  "Any shortfall word in the per-client list: no («Λείπ…» does not occur in the dispatch section)"
+ ],
+ "wallMs": 5028,
+ "klm": {
+  "taps": 2.2,
+  "choices": 1.35,
+  "typing": 0,
+  "scrolling": 2.21
+ },
+ "klmTotal": 5.8,
+ "errors": []
+}

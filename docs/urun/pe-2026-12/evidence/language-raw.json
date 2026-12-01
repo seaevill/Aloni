@@ -1,0 +1,541 @@
+[
+ {
+  "screen": "today",
+  "label": "Screen title",
+  "el": "Σήμερα",
+  "tr": "Bugün",
+  "en": "Today"
+ },
+ {
+  "screen": "today",
+  "label": "Demo ribbon",
+  "el": "Επίδειξη – φανταστικά στοιχεία",
+  "tr": "Demo – hayali veriler",
+  "en": "Demo – fictional data"
+ },
+ {
+  "screen": "today",
+  "label": "Subtitle",
+  "el": "Αλώνι · Παρ 20 Νοε · Κτήμα επίδειξης",
+  "tr": "Αλώνι · 20 Kas Cum · Demo çiftlik",
+  "en": "Αλώνι · Fri 20 Nov · Demo farm"
+ },
+ {
+  "screen": "today",
+  "label": "Weather tile: temperature",
+  "el": "3–17 °C Σήμερα",
+  "tr": "3–17 °C Bugün",
+  "en": "3–17 °C Today"
+ },
+ {
+  "screen": "today",
+  "label": "Weather tile: wind",
+  "el": "6 km/h Ριπές 14",
+  "tr": "6 km/sa Hamle 14",
+  "en": "6 km/h Gusts 14"
+ },
+ {
+  "screen": "today",
+  "label": "Weather tile: rain",
+  "el": "0 mm Βροχή",
+  "tr": "0 mm Yağış",
+  "en": "0 mm Rain"
+ },
+ {
+  "screen": "today",
+  "label": "REI line",
+  "el": "Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00",
+  "tr": "Πευκάκια · Tarlaya giriş: 21 Kas Cmt, 09:00 sonrası",
+  "en": "Πευκάκια · Re-entry until Sat 21 Nov, 09:00"
+ },
+ {
+  "screen": "today",
+  "label": "Urgent line",
+  "el": "Άγνωστη αναμονή · Ράχη",
+  "tr": "Bekleme süresi bilinmiyor · Ράχη",
+  "en": "Unknown waiting period · Ράχη"
+ },
+ {
+  "screen": "today",
+  "label": "Urgent action",
+  "el": "Δείτε γιατί",
+  "tr": "Nedenine bak",
+  "en": "See why"
+ },
+ {
+  "screen": "today",
+  "label": "Spray-register line",
+  "el": "Αρχείο ψεκασμών: 10 εγγραφές χρειάζονται συμπλήρωση",
+  "tr": "İlaçlama kaydı: 10 kayıt tamamlanmalı",
+  "en": "Spray register: 10 records need completing"
+ },
+ {
+  "screen": "today",
+  "label": "Spray button",
+  "el": "Νέος ψεκασμός",
+  "tr": "Yeni ilaçlama",
+  "en": "New spray"
+ },
+ {
+  "screen": "today",
+  "label": "Harvest button",
+  "el": "Καταγραφή συγκομιδής",
+  "tr": "Hasat kaydet",
+  "en": "Record harvest"
+ },
+ {
+  "screen": "today",
+  "label": "Cut block heading",
+  "el": "Για κοπή σήμερα",
+  "tr": "Bekleme süresi olmayanlar",
+  "en": "To cut today"
+ },
+ {
+  "screen": "today",
+  "label": "Cut block note",
+  "el": "Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.",
+  "tr": "Olgun olup olmadığını bilmiyoruz.",
+  "en": "No waiting period. We don’t know if they are ripe."
+ },
+ {
+  "screen": "today",
+  "label": "Cut count",
+  "el": "5 φυτεύσεις",
+  "tr": "5 ekim",
+  "en": "5 plantings"
+ },
+ {
+  "screen": "today",
+  "label": "Cut row status chip",
+  "el": "ελεύθερη",
+  "tr": "serbest",
+  "en": "free"
+ },
+ {
+  "screen": "today",
+  "label": "Cut row last-cut line",
+  "el": "Τελευταία κοπή Κυρ 15 Νοε · 19 κλούβες",
+  "tr": "Son hasat 15 Kas Paz · 19 kasa",
+  "en": "Last cut Sun 15 Nov · 19 crates"
+ },
+ {
+  "screen": "today",
+  "label": "Held fold",
+  "el": "6 φυτεύσεις σε αναμονή ή με άγνωστη αναμονή",
+  "tr": "6 ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor",
+  "en": "6 plantings waiting or with an unknown waiting period"
+ },
+ {
+  "screen": "today",
+  "label": "Field without planting",
+  "el": "Μικρό Περιβόλι: Χωρίς φύτευση",
+  "tr": "Μικρό Περιβόλι: Ekim yok",
+  "en": "Μικρό Περιβόλι: No planting"
+ },
+ {
+  "screen": "today",
+  "label": "Loads line",
+  "el": "Για αύριο λείπουν 48 κλούβες από τις παραγγελίες",
+  "tr": "Yarınki siparişler için 48 kasa eksik",
+  "en": "48 crates are missing for tomorrow’s orders"
+ },
+ {
+  "screen": "today",
+  "label": "Jobs heading",
+  "el": "Εργασίες",
+  "tr": "İşler",
+  "en": "Tasks"
+ },
+ {
+  "screen": "today",
+  "label": "Assign button",
+  "el": "+ Ανάθεση",
+  "tr": "+ Ata",
+  "en": "+ Assign"
+ },
+ {
+  "screen": "today",
+  "label": "Overdue heading",
+  "el": "Καθυστερημένες 2",
+  "tr": "Gecikmiş 2",
+  "en": "Overdue 2"
+ },
+ {
+  "screen": "today",
+  "label": "Overdue job card",
+  "el": "Πράσο · Ανατολικό · Ελένη · Κυρ 15 Νοε Καθυστερεί 5 ημ.",
+  "tr": "Pırasa · Ανατολικό · Ελένη · 15 Kas Paz 5 gün gecikmiş",
+  "en": "Leek · Ανατολικό · Ελένη · Sun 15 Nov 5 days late"
+ },
+ {
+  "screen": "today",
+  "label": "Upcoming jobs row",
+  "el": "Αύριο 2 · Αργότερα 2",
+  "tr": "Yarın 2 · Daha sonra 2",
+  "en": "Tomorrow 2 · Later 2"
+ },
+ {
+  "screen": "today",
+  "label": "What happened heading",
+  "el": "Τι έγινε σήμερα",
+  "tr": "Bugün ne oldu",
+  "en": "What happened today"
+ },
+ {
+  "screen": "today",
+  "label": "What happened 1",
+  "el": "Σήμερα δεν έχει γραφτεί καμία κοπή. Δεν ξέρουμε αν δεν κόπηκε τίποτα ή αν απλώς δεν το γράψατε.",
+  "tr": "Bugün hiç kesim yazılmadı. Hiçbir şey kesilmediğini mi, yoksa yazılmadığını mı bilmiyoruz.",
+  "en": "No cut has been written today. We don’t know if nothing was cut or if it just wasn’t written."
+ },
+ {
+  "screen": "today",
+  "label": "What happened 2",
+  "el": "Η τελευταία κοπή που έχετε γράψει είναι από την Πέμ 19 Νοε.",
+  "tr": "Yazdığınız son kesim 19 Kas Per günü.",
+  "en": "The last cut you wrote was on Thu 19 Nov."
+ },
+ {
+  "screen": "today",
+  "label": "What happened 3",
+  "el": "Σήμερα έγινε 1 δουλειά: Ψεκασμός στο χωράφι Πευκάκια με «Αζοξυστροβίνη 25% SC» (Θεόδωρος).",
+  "tr": "Bugün 1 iş yapıldı: Θεόδωρος Πευκάκια adlı tarlada «Azoksistrobin %25 SC» ile ilaçlama yaptı.",
+  "en": "Today 1 job was done: Θεόδωρος sprayed in the field Πευκάκια with “Azoxystrobin 25% SC”."
+ },
+ {
+  "screen": "today",
+  "label": "Details fold",
+  "el": "Αναλυτικά (2)",
+  "tr": "Ayrıntılar (2)",
+  "en": "Details (2)"
+ },
+ {
+  "screen": "today",
+  "label": "History row",
+  "el": "Όλο το ιστορικό",
+  "tr": "Tüm geçmiş",
+  "en": "All history"
+ },
+ {
+  "screen": "today",
+  "label": "Tab 1",
+  "el": "Σήμερα",
+  "tr": "Bugün",
+  "en": "Today"
+ },
+ {
+  "screen": "today",
+  "label": "Tab 2",
+  "el": "Φυτά",
+  "tr": "Ürünler",
+  "en": "Crops"
+ },
+ {
+  "screen": "today",
+  "label": "Tab 3",
+  "el": "Χωράφια",
+  "tr": "Parseller",
+  "en": "Parcels"
+ },
+ {
+  "screen": "today",
+  "label": "Tab 4",
+  "el": "Παραγγελίες",
+  "tr": "Siparişler",
+  "en": "Orders"
+ },
+ {
+  "screen": "today",
+  "label": "Tab 5",
+  "el": "Άλλα",
+  "tr": "Diğer",
+  "en": "More"
+ },
+ {
+  "screen": "orders",
+  "label": "Board heading",
+  "el": "Αύριο φεύγουν",
+  "tr": "Yarın çıkacaklar",
+  "en": "Leaving tomorrow"
+ },
+ {
+  "screen": "orders",
+  "label": "Board chip",
+  "el": "Λείπουν 1½",
+  "tr": "1½ eksik",
+  "en": "1½ short"
+ },
+ {
+  "screen": "orders",
+  "label": "Board ordered line",
+  "el": "Παραγγελία: 1½ · κομμένες σήμερα: 0",
+  "tr": "Sipariş: 1½ · bugün kesilen: 0",
+  "en": "Ordered: 1½ · cut today: 0"
+ },
+ {
+  "screen": "orders",
+  "label": "Board supply line",
+  "el": "Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0",
+  "tr": "Hazır ekim: 1 · beklemede (sayılmaz): 0 · bilinmeyen (sayılmaz): 0",
+  "en": "Ready plantings: 1 · on hold (not counted): 0 · unknown (not counted): 0"
+ },
+ {
+  "screen": "orders",
+  "label": "Dispatch heading",
+  "el": "Αποστολή ανά πελάτη",
+  "tr": "Müşteri bazında sevkiyat",
+  "en": "Dispatch per client"
+ },
+ {
+  "screen": "orders",
+  "label": "Dispatch held mark",
+  "el": "σε αναμονή",
+  "tr": "beklemede",
+  "en": "on hold"
+ },
+ {
+  "screen": "orders",
+  "label": "Dispatch client total",
+  "el": "= 10½ κλούβες",
+  "tr": "= 10½ kasa",
+  "en": "= 10½ crates"
+ },
+ {
+  "screen": "orders",
+  "label": "Dispatch copy button",
+  "el": "Αντιγραφή για οδηγό",
+  "tr": "Şoför için kopyala",
+  "en": "Copy for the driver"
+ },
+ {
+  "screen": "orders",
+  "label": "Store heading",
+  "el": "Συγκομιδή στην αποθήκη",
+  "tr": "Depodaki hasat",
+  "en": "Harvest in store"
+ },
+ {
+  "screen": "orders",
+  "label": "Store age",
+  "el": "6 ημ. στην αποθήκη",
+  "tr": "depoda 6 gün",
+  "en": "6 days in store"
+ },
+ {
+  "screen": "orders",
+  "label": "Store note",
+  "el": "Μετρούνται μόνο εγγραφές με προορισμό. Οι παλιές εγγραφές δεν προστίθενται στην αποθήκη.",
+  "tr": "Yalnızca gideceği yer yazılı kayıtlar sayılır. Eski kayıtlar depoya eklenmez.",
+  "en": "Only records with a destination are counted. Old records are not added to the store."
+ },
+ {
+  "screen": "orders",
+  "label": "7-day number label",
+  "el": "Κλούβες που κόπηκαν, 7 ημέρες 77 Μετράμε μόνο όσα γράψατε",
+  "tr": "Son 7 günde kesilen kasa 77 Yalnız sizin yazdıklarınız sayılır",
+  "en": "Crates cut, 7 days 77 We count only what you wrote down"
+ },
+ {
+  "screen": "orders",
+  "label": "Customers row",
+  "el": "Πελάτες",
+  "tr": "Müşteriler",
+  "en": "Customers"
+ },
+ {
+  "screen": "more",
+  "label": "More: register row",
+  "el": "Αρχείο ψεκασμών (προσχέδιο)",
+  "tr": "İlaçlama kaydı (taslak)",
+  "en": "Spray register (draft)"
+ },
+ {
+  "screen": "more",
+  "label": "More: stock row",
+  "el": "Αποθήκη",
+  "tr": "Depo",
+  "en": "Stock"
+ },
+ {
+  "screen": "more",
+  "label": "More: worker view row",
+  "el": "Προβολή εργάτη (επίδειξη)",
+  "tr": "Çalışan görünümü (demo)",
+  "en": "Worker view (demo)"
+ },
+ {
+  "screen": "more",
+  "label": "More: money row",
+  "el": "Ταμείο",
+  "tr": "Kasa",
+  "en": "Money"
+ },
+ {
+  "screen": "harvest",
+  "label": "Harvest form: title",
+  "el": "Καταγραφή συγκομιδής",
+  "tr": "Hasat kaydet",
+  "en": "Record harvest"
+ },
+ {
+  "screen": "harvest",
+  "label": "Harvest form: crates label",
+  "el": "Κλούβες",
+  "tr": "Kasa",
+  "en": "Crates"
+ },
+ {
+  "screen": "harvest",
+  "label": "Harvest form: who cut",
+  "el": "Ποιος έκοψε",
+  "tr": "Kim kesti",
+  "en": "Who cut it"
+ },
+ {
+  "screen": "harvest",
+  "label": "Harvest form: destination heading",
+  "el": "Πού πήγαν οι κλούβες;",
+  "tr": "Kasalar nereye gitti?",
+  "en": "Where did the crates go?"
+ },
+ {
+  "screen": "harvest",
+  "label": "Harvest form: to store",
+  "el": "Αποθήκη",
+  "tr": "Depo",
+  "en": "Store"
+ },
+ {
+  "screen": "harvest",
+  "label": "Harvest form: direct load",
+  "el": "Απευθείας φόρτωση",
+  "tr": "Doğrudan yükleme",
+  "en": "Direct dispatch"
+ },
+ {
+  "screen": "harvest",
+  "label": "Harvest form: held chip",
+  "el": "Σέσκουλα έως Τετ 25 Νοε, 09:00",
+  "tr": "Pazı 25 Kas Çar, 09:00 tarihine kadar",
+  "en": "Swiss chard until Wed 25 Nov, 09:00"
+ },
+ {
+  "screen": "spray",
+  "label": "Spray form: start label",
+  "el": "Ημερομηνία και ώρα έναρξης του ψεκασμού",
+  "tr": "İlaçlamanın başlangıç tarihi ve saati",
+  "en": "Start date and time of the spraying"
+ },
+ {
+  "screen": "spray",
+  "label": "Spray form: save",
+  "el": "Καταγραφή ψεκασμού",
+  "tr": "İlaçlamayı kaydet",
+  "en": "Record spray"
+ },
+ {
+  "screen": "spray",
+  "label": "Spray form: save + another product",
+  "el": "Αποθήκευση και άλλο προϊόν στο ίδιο μείγμα",
+  "tr": "Kaydet ve aynı karışıma başka ilaç ekle",
+  "en": "Save and add another product to the same mix"
+ },
+ {
+  "screen": "parcel",
+  "label": "Parcel page: REI fact",
+  "el": "Επανείσοδος έως Σάβ 21 Νοε, 09:00",
+  "tr": "Tarlaya giriş: 21 Kas Cmt, 09:00 sonrası",
+  "en": "Re-entry until Sat 21 Nov, 09:00"
+ },
+ {
+  "screen": "parcel",
+  "label": "Parcel page: timeline spray event",
+  "el": "Ψεκασμός: Αζοξυστροβίνη 25% SC · Σπανάκι · είσοδος μετά τις Σάβ 21 Νοε, 09:00 · συγκομιδή μετά τις Παρ 4 Δεκ, 09:00 09:00",
+  "tr": "İlaçlama: Azoksistrobin %25 SC · Ispanak · giriş şundan sonra: 21 Kas Cmt, 09:00 · hasat şundan sonra: 4 Ara Cum, 09:00 09:00",
+  "en": "Spraying: Azoxystrobin 25% SC · Spinach · re-entry after Sat 21 Nov, 09:00 · harvest after Fri 4 Dec, 09:00 09:00"
+ },
+ {
+  "screen": "parcel",
+  "label": "Parcel page: field-cut block heading",
+  "el": "Κοπή / καθαρισμός",
+  "tr": "Kesim / temizlik",
+  "en": "Cut / clearing"
+ },
+ {
+  "screen": "history",
+  "label": "History: spray card (first)",
+  "el": "Αζοξυστροβίνη 25% SC Λεπτομέρειες ψεκασμού Πληροφορίες προϊόντος Σπανάκι Ψέκασε: Θεόδωρος 09:00 Αναμονή λήγει Παρ 4 Δεκ, 09:00 Επανείσοδος από Σάβ 21 Νοε, 09:00",
+  "tr": "Azoksistrobin %25 SC İlaçlama ayrıntısı Ürün bilgisi Ispanak İlaçlayan: Θεόδωρος 09:00 Bekleme süresi bitişi: 4 Ara Cum, 09:00 Tarlaya giriş: 21 Kas Cmt, 09:00 sonrası",
+  "en": "Azoxystrobin 25% SC Spray details Product information Spinach Sprayed by: Θεόδωρος 09:00 Waiting period ends Fri 4 Dec, 09:00 Re-entry from Sat 21 Nov, 09:00"
+ },
+ {
+  "screen": "cropsheet",
+  "label": "Board crop sheet: «loaded» button",
+  "el": "Φορτώθηκε",
+  "tr": "Yüklendi",
+  "en": "Loaded"
+ },
+ {
+  "screen": "cropsheet",
+  "label": "Board crop sheet: store gap line",
+  "el": "Καλύπτεται από την αποθήκη",
+  "tr": "Depodan karşılanıyor",
+  "en": "Covered by the store"
+ },
+ {
+  "screen": "weather",
+  "label": "Weather sheet: table header",
+  "el": "Ημέρα · μέγιστη · ελάχιστη · βροχή · άνεμος",
+  "tr": "Gün · en yüksek · en düşük · yağış · rüzgâr",
+  "en": "Day · high · low · rain · wind"
+ },
+ {
+  "screen": "weather",
+  "label": "Weather sheet: hourly note",
+  "el": "Ενδεικτικές ώρες – δεδομένα επίδειξης, όχι πραγματική πρόγνωση",
+  "tr": "Gösterim saatleri – demo verisi, gerçek tahmin değil",
+  "en": "Illustrative hours – demo data, not a real forecast"
+ },
+ {
+  "screen": "worker",
+  "label": "Worker: today heading",
+  "el": "Σημερινές δουλειές",
+  "tr": "Bugünkü işler",
+  "en": "Today's jobs"
+ },
+ {
+  "screen": "worker",
+  "label": "Worker: done button",
+  "el": "✓ Έγινε",
+  "tr": "✓ Yapıldı",
+  "en": "✓ Done"
+ },
+ {
+  "screen": "worker",
+  "label": "Worker: not done button",
+  "el": "✗ Δεν έγινε",
+  "tr": "✗ Yapılmadı",
+  "en": "✗ Not done"
+ },
+ {
+  "screen": "worker",
+  "label": "Worker: tray 1",
+  "el": "Δουλειές",
+  "tr": "İşler",
+  "en": "Jobs"
+ },
+ {
+  "screen": "worker",
+  "label": "Worker: tray 3",
+  "el": "Σημείωση",
+  "tr": "Gözlem",
+  "en": "Observation"
+ },
+ {
+  "screen": "worker",
+  "label": "Worker: take free job",
+  "el": "Το αναλαμβάνω",
+  "tr": "Ben alıyorum",
+  "en": "I take it"
+ }
+]

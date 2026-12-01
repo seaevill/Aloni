@@ -1,0 +1,63 @@
+{
+ "id": "O6-unsigned",
+ "title": "Spray record with a product whose label use for the crop is NOT signed (Ρόκα · Ράχη + Δελταμεθρίνη 2,5% EC)",
+ "completed": "stopped",
+ "blocker": "A dose would have to be typed by hand; not done, by rule.",
+ "taps": 3,
+ "chars": 0,
+ "choices": 2,
+ "pickers": 0,
+ "scrollCount": 2,
+ "scrollPx": 499,
+ "scrolls": [
+  {
+   "px": 418,
+   "dir": "down",
+   "container": "page",
+   "why": "tap product Δελταμεθρίνη 2,5% EC"
+  },
+  {
+   "px": 81,
+   "dir": "down",
+   "container": "page",
+   "why": "read label card"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Νέος ψεκασμός» #/demo/today"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "Νέος ψεκασμός"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "planting Ρόκα · Ράχη"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "product Δελταμεθρίνη 2,5% EC"
+  },
+  {
+   "act": "read",
+   "label": "label card",
+   "text": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΧωρίς υπογραφή γεωπόνου Δόση: 0,05 L/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3"
+  }
+ ],
+ "facts": [
+  "Label card: Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΧωρίς υπογραφή γεωπόνου Δόση: 0,05 L/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3",
+  "«Ίδια με την ετικέτα» button present: true",
+  "Visible alerts/badges: Λείπει ο αριθμός έγκρισης του προϊόντος (χρειάζεται για τον έλεγχο) | Χωρίς υπογραφή γεωπόνου"
+ ],
+ "wallMs": 2490,
+ "klm": {
+  "taps": 3.3,
+  "choices": 2.7,
+  "typing": 0,
+  "scrolling": 0.61
+ },
+ "klmTotal": 6.6,
+ "errors": []
+}

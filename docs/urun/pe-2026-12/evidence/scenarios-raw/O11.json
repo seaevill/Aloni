@@ -1,0 +1,75 @@
+{
+ "id": "O11",
+ "title": "Can I spray this afternoon? (wind / gust / rain, what the app shows)",
+ "completed": "yes (information only)",
+ "blocker": "The app shows numbers; it gives no verdict (correct while thresholds are unsigned).",
+ "taps": 3,
+ "chars": 0,
+ "choices": 2,
+ "pickers": 0,
+ "scrollCount": 2,
+ "scrollPx": 643,
+ "scrolls": [
+  {
+   "px": 252,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "tap hour 15:00"
+  },
+  {
+   "px": 391,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "tap hour 18:00"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "sheet «Καιρός»"
+ ],
+ "steps": [
+  {
+   "act": "read",
+   "label": "weather tiles",
+   "text": "3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή"
+  },
+  {
+   "act": "tap",
+   "label": "weather card"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "hour 15:00"
+  },
+  {
+   "act": "read",
+   "label": "hour 15:00 detail",
+   "text": "15:00 17 °C"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "hour 18:00"
+  },
+  {
+   "act": "read",
+   "label": "hour 18:00 detail",
+   "text": "18:00 11 °C"
+  }
+ ],
+ "facts": [
+  "Σήμερα tiles: 3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή",
+  "Hour 15:00: 17 °C Θερμοκρασία 17 °C Άνεμος 22 km/h Άνεμος από Ν · 180° Ριπές 34 km/h Υγρασία 48% Πιθανότητα βροχής 30% Βροχή αυτή την ώρα 0,2 mm",
+  "Hour 18:00: 11 °C Θερμοκρασία 11 °C Άνεμος 14 km/h Άνεμος από ΝΔ · 225° Ριπές 22 km/h Υγρασία 60% Πιθανότητα βροχής 40% Βροχή αυτή την ώρα 0,4 mm",
+  "Verdict words in the sheet (κατάλληλ/ακατάλληλ/μην ψεκάσετε/ok): none",
+  "Source/issue lines: Πηγή: δεδομένα επίδειξης (χωρίς πηγή) · Εκδόθηκε: άγνωστο: δεν αναγράφεται ώρα έκδοσης"
+ ],
+ "wallMs": 2755,
+ "klm": {
+  "taps": 3.3,
+  "choices": 2.7,
+  "typing": 0,
+  "scrolling": 0.79
+ },
+ "klmTotal": 6.8,
+ "errors": []
+}

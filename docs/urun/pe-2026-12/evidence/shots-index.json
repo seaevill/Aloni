@@ -1,0 +1,246 @@
+[
+ {
+  "file": "today-tr-noon-first.png",
+  "state": "Σήμερα, tr, owner, season Demo, 12:30 Athens, first viewport 375x812 @2x"
+ },
+ {
+  "file": "today-tr-noon-full.png",
+  "state": "Σήμερα, tr, full page @2x"
+ },
+ {
+  "file": "today-en-noon-first.png",
+  "state": "Σήμερα, en, owner, season Demo, 12:30 Athens, first viewport 375x812 @2x"
+ },
+ {
+  "file": "today-en-noon-full.png",
+  "state": "Σήμερα, en, full page @2x"
+ },
+ {
+  "file": "form-spray-el-first@2x.png",
+  "state": "Spray form «Νέος ψεκασμός» (Σήμερα → Νέος ψεκασμός), first view @2x"
+ },
+ {
+  "file": "form-spray-el-full@2x.png",
+  "state": "Spray form «Νέος ψεκασμός» (Σήμερα → Νέος ψεκασμός), full page @2x"
+ },
+ {
+  "file": "form-harvest-el-first@2x.png",
+  "state": "Harvest form «Καταγραφή συγκομιδής» (Σήμερα → Καταγραφή συγκομιδής), first view @2x"
+ },
+ {
+  "file": "form-harvest-el-full@2x.png",
+  "state": "Harvest form «Καταγραφή συγκομιδής» (Σήμερα → Καταγραφή συγκομιδής), full page @2x"
+ },
+ {
+  "file": "form-job-el-first@2x.png",
+  "state": "Job form «Ανάθεση εργασίας» (Σήμερα → + Ανάθεση), first view @2x"
+ },
+ {
+  "file": "form-job-el-full@2x.png",
+  "state": "Job form «Ανάθεση εργασίας» (Σήμερα → + Ανάθεση), full page @2x"
+ },
+ {
+  "file": "customers-el-first@2x.png",
+  "state": "Πελάτες list (Παραγγελίες → Πελάτες), first view @2x"
+ },
+ {
+  "file": "form-order-el-first@2x.png",
+  "state": "Order form: customer page «Πελάτης Α» (Παραγγελίες → Πελάτες → Πελάτης Α), first view @2x"
+ },
+ {
+  "file": "form-order-el-full@2x.png",
+  "state": "Order form: customer page «Πελάτης Α», full page @2x (the new-order part is below the first view)"
+ },
+ {
+  "file": "tab-crops-el-first.png",
+  "state": "Φυτά tab, el, first viewport"
+ },
+ {
+  "file": "tab-crops-el-full.png",
+  "state": "Φυτά tab, el, full page"
+ },
+ {
+  "file": "tab-parcels-el-first.png",
+  "state": "Χωράφια tab, el, first viewport"
+ },
+ {
+  "file": "tab-parcels-el-full.png",
+  "state": "Χωράφια tab, el, full page"
+ },
+ {
+  "file": "tab-orders-el-first.png",
+  "state": "Παραγγελίες tab, el, first viewport"
+ },
+ {
+  "file": "tab-orders-el-full.png",
+  "state": "Παραγγελίες tab, el, full page"
+ },
+ {
+  "file": "tab-more-el-first.png",
+  "state": "Άλλα tab, el, first viewport"
+ },
+ {
+  "file": "tab-more-el-full.png",
+  "state": "Άλλα tab, el, full page"
+ },
+ {
+  "file": "tab-stock-el-first.png",
+  "state": "Αποθήκη (products/inputs) screen, Άλλα → Αποθήκη (not a bottom tab), el, first viewport"
+ },
+ {
+  "file": "tab-stock-el-full.png",
+  "state": "Αποθήκη (products/inputs) screen, Άλλα → Αποθήκη (not a bottom tab), el, full page"
+ },
+ {
+  "file": "tab-today-el-first@1x.png",
+  "state": "Σήμερα tab, el, first viewport @1x (same state as today-el-noon-first.png)"
+ },
+ {
+  "file": "sheet-bell-first.png",
+  "state": "Σήμερα → bell: sheet «Τι νέο υπάρχει» (first view, 375x812)"
+ },
+ {
+  "file": "screen-share-first.png",
+  "state": "Σήμερα → share icon: screen «Εικόνα για κοινοποίηση» (first view, 375x812)"
+ },
+ {
+  "file": "screen-share-full.png",
+  "state": "Σήμερα → share icon: screen «Εικόνα για κοινοποίηση» (full page)"
+ },
+ {
+  "file": "sheet-weather-first.png",
+  "state": "Σήμερα → weather card: sheet «Καιρός» (first view, 375x812)"
+ },
+ {
+  "file": "sheet-weather-all.png",
+  "state": "Σήμερα → weather card: sheet «Καιρός» (whole sheet content: viewport stretched to 375x1295 so nothing is cut; layout otherwise unchanged)"
+ },
+ {
+  "file": "sheet-wait-urgent-first.png",
+  "state": "Σήμερα → «Δείτε γιατί» (urgent line): wait sheet «Ρόκα» (Ράχη) (first view, 375x812)"
+ },
+ {
+  "file": "screen-register-first.png",
+  "state": "Σήμερα → «Αρχείο ψεκασμών: 10 εγγραφές…»: register screen (switches to Άλλα) (first view, 375x812)"
+ },
+ {
+  "file": "screen-register-full.png",
+  "state": "Σήμερα → «Αρχείο ψεκασμών: 10 εγγραφές…»: register screen (switches to Άλλα) (full page)"
+ },
+ {
+  "file": "sheet-cut-first.png",
+  "state": "Σήμερα → big number «5 φυτεύσεις»: sheet «Κοπή σήμερα» (first view, 375x812)"
+ },
+ {
+  "file": "sheet-cut-all.png",
+  "state": "Σήμερα → big number «5 φυτεύσεις»: sheet «Κοπή σήμερα» (whole sheet content: viewport stretched to 375x1305 so nothing is cut; layout otherwise unchanged)"
+ },
+ {
+  "file": "sheet-crop-spinach-first.png",
+  "state": "Σήμερα → cut row «Σπανάκι · Μεγάλος Κάμπος»: crop sheet «Σπανάκι» (each free cut row opens its crop sheet) (first view, 375x812)"
+ },
+ {
+  "file": "sheet-crop-spinach-all.png",
+  "state": "Σήμερα → cut row «Σπανάκι · Μεγάλος Κάμπος»: crop sheet «Σπανάκι» (each free cut row opens its crop sheet) (whole sheet content: viewport stretched to 375x1089 so nothing is cut; layout otherwise unchanged)"
+ },
+ {
+  "file": "sheet-quickadd-first.png",
+  "state": "Σήμερα → floating «+»: sheet «Γρήγορη προσθήκη» (first view, 375x812)"
+ },
+ {
+  "file": "today-held-open-view.png",
+  "state": "Σήμερα → «6 φυτεύσεις σε αναμονή…»: the fold opens in place (viewport scrolled to the fold)"
+ },
+ {
+  "file": "today-held-open-full.png",
+  "state": "Σήμερα → «6 φυτεύσεις σε αναμονή…»: the fold opens in place (full page with the fold open)"
+ },
+ {
+  "file": "sheet-loads-first.png",
+  "state": "Σήμερα → «Για αύριο λείπουν 48 κλούβες…»: sheet «Αύριο φεύγουν» (first view, 375x812)"
+ },
+ {
+  "file": "sheet-loads-all.png",
+  "state": "Σήμερα → «Για αύριο λείπουν 48 κλούβες…»: sheet «Αύριο φεύγουν» (whole sheet content: viewport stretched to 375x1007 so nothing is cut; layout otherwise unchanged)"
+ },
+ {
+  "file": "sheet-job-overdue-first.png",
+  "state": "Σήμερα → overdue job card «Πράσο · Ανατολικό · Ελένη»: job sheet (first view, 375x812)"
+ },
+ {
+  "file": "sheet-job-overdue-all.png",
+  "state": "Σήμερα → overdue job card «Πράσο · Ανατολικό · Ελένη»: job sheet (whole sheet content: viewport stretched to 375x1553 so nothing is cut; layout otherwise unchanged)"
+ },
+ {
+  "file": "sheet-jobs-first.png",
+  "state": "Σήμερα → «Αύριο 2 · Αργότερα 2»: sheet «Εργασίες» (first view, 375x812)"
+ },
+ {
+  "file": "sheet-jobs-all.png",
+  "state": "Σήμερα → «Αύριο 2 · Αργότερα 2»: sheet «Εργασίες» (whole sheet content: viewport stretched to 375x2424 so nothing is cut; layout otherwise unchanged)"
+ },
+ {
+  "file": "today-who-open-view.png",
+  "state": "Σήμερα → «Αναλυτικά (2)»: the fold opens in place (viewport scrolled to the fold)"
+ },
+ {
+  "file": "today-who-open-full.png",
+  "state": "Σήμερα → «Αναλυτικά (2)»: the fold opens in place (full page with the fold open)"
+ },
+ {
+  "file": "screen-history-first.png",
+  "state": "Σήμερα → «Όλο το ιστορικό»: screen «Ιστορικό» (first view, 375x812)"
+ },
+ {
+  "file": "screen-history-full.png",
+  "state": "Σήμερα → «Όλο το ιστορικό»: screen «Ιστορικό» (full page)"
+ },
+ {
+  "file": "worker-jobs-el-first.png",
+  "state": "Worker view (Άλλα → Προβολή εργάτη (επίδειξη)), tab jobs, el, first viewport (privacy card «Τα δεδομένα σας» not yet acknowledged)"
+ },
+ {
+  "file": "worker-jobs-el-full.png",
+  "state": "Worker view, tab jobs, el, full page"
+ },
+ {
+  "file": "worker-harvest-el-first.png",
+  "state": "Worker view (Άλλα → Προβολή εργάτη (επίδειξη)), tab harvest, el, first viewport (privacy card «Τα δεδομένα σας» not yet acknowledged)"
+ },
+ {
+  "file": "worker-harvest-el-full.png",
+  "state": "Worker view, tab harvest, el, full page"
+ },
+ {
+  "file": "worker-observe-el-first.png",
+  "state": "Worker view (Άλλα → Προβολή εργάτη (επίδειξη)), tab observe, el, first viewport (privacy card «Τα δεδομένα σας» not yet acknowledged)"
+ },
+ {
+  "file": "worker-observe-el-full.png",
+  "state": "Worker view, tab observe, el, full page"
+ },
+ {
+  "file": "worker-jobs-hi-first.png",
+  "state": "Worker view (Άλλα → Προβολή εργάτη (επίδειξη)), tab jobs, hi, first viewport (privacy card «Τα δεδομένα σας» not yet acknowledged)"
+ },
+ {
+  "file": "worker-jobs-hi-full.png",
+  "state": "Worker view, tab jobs, hi, full page"
+ },
+ {
+  "file": "worker-harvest-hi-first.png",
+  "state": "Worker view (Άλλα → Προβολή εργάτη (επίδειξη)), tab harvest, hi, first viewport (privacy card «Τα δεδομένα σας» not yet acknowledged)"
+ },
+ {
+  "file": "worker-harvest-hi-full.png",
+  "state": "Worker view, tab harvest, hi, full page"
+ },
+ {
+  "file": "worker-observe-hi-first.png",
+  "state": "Worker view (Άλλα → Προβολή εργάτη (επίδειξη)), tab observe, hi, first viewport (privacy card «Τα δεδομένα σας» not yet acknowledged)"
+ },
+ {
+  "file": "worker-observe-hi-full.png",
+  "state": "Worker view, tab observe, hi, full page"
+ }
+]

@@ -1,0 +1,53 @@
+{
+ "id": "O3-A",
+ "title": "Can I cut Σπανάκι in Πευκάκια (PHI hold) / Σπανάκι in Μεγάλος Κάμπος (free) today? - route: «Κοπή σήμερα» sheet",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 1,
+ "chars": 0,
+ "choices": 0,
+ "pickers": 0,
+ "scrollCount": 1,
+ "scrollPx": 10,
+ "scrolls": [
+  {
+   "px": 10,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "read Σπανάκι Πευκάκια"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "sheet «Κοπή σήμερα»"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "«5 φυτεύσεις»"
+  },
+  {
+   "act": "read",
+   "label": "Σπανάκι Μεγάλος Κάμπος",
+   "text": "Σπανάκι Μεγάλος Κάμπος"
+  },
+  {
+   "act": "read",
+   "label": "Σπανάκι Πευκάκια",
+   "text": "Σπανάκι Πευκάκια Παρ 4 Δεκ"
+  }
+ ],
+ "facts": [
+  "Free: Σπανάκι Μεγάλος Κάμπος",
+  "Held: Σπανάκι Πευκάκια Παρ 4 Δεκ"
+ ],
+ "wallMs": 804,
+ "klm": {
+  "taps": 1.1,
+  "choices": 0,
+  "typing": 0,
+  "scrolling": 0.01
+ },
+ "klmTotal": 1.1,
+ "errors": []
+}

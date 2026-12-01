@@ -1,0 +1,83 @@
+{
+ "id": "O5-spray",
+ "title": "Plan a SPRAY job for tomorrow for Νίκος via «+» → «Εργασία για αύριο» (dose left empty: never typed)",
+ "completed": "no",
+ "blocker": "Stopped at the dose: the job cannot be saved without a dose and unit (Συμπληρώστε ό,τι λείπει: φυτείες, προϊόν, εργάτη, ημερομηνία, δόση και μονάδα. | Επιλέξτε μονάδα δόσης.).",
+ "taps": 6,
+ "chars": 0,
+ "choices": 3,
+ "pickers": 0,
+ "scrollCount": 2,
+ "scrollPx": 368,
+ "scrolls": [
+  {
+   "px": 265,
+   "dir": "down",
+   "container": "page",
+   "why": "read label card"
+  },
+  {
+   "px": 103,
+   "dir": "down",
+   "container": "page",
+   "why": "tap worker Νίκος"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "sheet «Γρήγορη προσθήκη»",
+  "screen «Ανάθεση εργασίας» #/demo/today"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "floating «+»"
+  },
+  {
+   "act": "tap",
+   "label": "«Εργασία για αύριο»"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "planting Μαϊντανός · Λάκκα"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "product Υδροξείδιο του χαλκού 35% WG"
+  },
+  {
+   "act": "read",
+   "label": "label card",
+   "text": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΥπογραφή γεωπόνου: Γεωπόνος επίδειξης (φανταστικός) · Κυρ 1 Νοε Δόση: 0,2 kg/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "worker Νίκος"
+  },
+  {
+   "act": "read",
+   "label": "label dose line",
+   "text": "Ετικέτα: 0,2 kg/στρ."
+  },
+  {
+   "act": "tap",
+   "label": "Ανάθεση (save)"
+  }
+ ],
+ "facts": [
+  "Label card: Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΥπογραφή γεωπόνου: Γεωπόνος επίδειξης (φανταστικός) · Κυρ 1 Νοε Δόση: 0,2 kg/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3",
+  "Date pre-filled: 2026-11-21",
+  "Label dose line: Ετικέτα: 0,2 kg/στρ.",
+  "Dose field left empty on purpose (label data is never typed by this test).",
+  "After save: Συμπληρώστε ό,τι λείπει: φυτείες, προϊόν, εργάτη, ημερομηνία, δόση και μονάδα. | Επιλέξτε μονάδα δόσης."
+ ],
+ "wallMs": 4434,
+ "klm": {
+  "taps": 6.6,
+  "choices": 4.05,
+  "typing": 0,
+  "scrolling": 0.45
+ },
+ "klmTotal": 11.1,
+ "errors": []
+}

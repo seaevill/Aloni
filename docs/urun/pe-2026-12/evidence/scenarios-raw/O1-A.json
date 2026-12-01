@@ -1,0 +1,120 @@
+{
+ "id": "O1-A",
+ "title": "Is anything dangerous today? (REI, PHI, spray window) - route: Σήμερα top block + the «Κοπή σήμερα» sheet",
+ "completed": "partly",
+ "blocker": "REI and PHI lists reached; no spray-window status exists anywhere on this route (thresholds are unsigned; only raw wind/gust/rain numbers are shown).",
+ "taps": 1,
+ "chars": 0,
+ "choices": 0,
+ "pickers": 0,
+ "scrollCount": 5,
+ "scrollPx": 403,
+ "scrolls": [
+  {
+   "px": 10,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "read Σε αναμονή row"
+  },
+  {
+   "px": 65,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "read Σε αναμονή row"
+  },
+  {
+   "px": 64,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "read Σε αναμονή row"
+  },
+  {
+   "px": 200,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "read Άγνωστη αναμονή row"
+  },
+  {
+   "px": 64,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "read Άγνωστη αναμονή row"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "sheet «Κοπή σήμερα»"
+ ],
+ "steps": [
+  {
+   "act": "read",
+   "label": "REI line",
+   "text": "Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00"
+  },
+  {
+   "act": "read",
+   "label": "urgent line",
+   "text": "Άγνωστη αναμονή · Ράχη Δείτε γιατί"
+  },
+  {
+   "act": "read",
+   "label": "weather tiles",
+   "text": "3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή"
+  },
+  {
+   "act": "tap",
+   "label": "«5 φυτεύσεις» (Για κοπή σήμερα)"
+  },
+  {
+   "act": "read",
+   "label": "Σε αναμονή row",
+   "text": "Σέσκουλα Μεγάλος Κάμπος Τετ 25 Νοε"
+  },
+  {
+   "act": "read",
+   "label": "Σε αναμονή row",
+   "text": "Σπανάκι Πευκάκια Παρ 4 Δεκ"
+  },
+  {
+   "act": "read",
+   "label": "Σε αναμονή row",
+   "text": "Ρόκα Πευκάκια Κυρ 22 Νοε"
+  },
+  {
+   "act": "read",
+   "label": "Σε αναμονή row",
+   "text": "Αντίδια Κοντά στο Ρέμα Τρί 29 Δεκ"
+  },
+  {
+   "act": "read",
+   "label": "Άγνωστη αναμονή row",
+   "text": "Ρόκα Ράχη άγνωστο"
+  },
+  {
+   "act": "read",
+   "label": "Άγνωστη αναμονή row",
+   "text": "Πράσο Ανατολικό άγνωστο"
+  }
+ ],
+ "facts": [
+  "REI line 1: Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00",
+  "Urgent line: Άγνωστη αναμονή · Ράχη Δείτε γιατί",
+  "Weather tiles: 3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή",
+  "Cut sheet, Σε αναμονή: Σέσκουλα Μεγάλος Κάμπος Τετ 25 Νοε",
+  "Cut sheet, Σε αναμονή: Σπανάκι Πευκάκια Παρ 4 Δεκ",
+  "Cut sheet, Σε αναμονή: Ρόκα Πευκάκια Κυρ 22 Νοε",
+  "Cut sheet, Σε αναμονή: Αντίδια Κοντά στο Ρέμα Τρί 29 Δεκ",
+  "Cut sheet, Άγνωστη αναμονή: Ρόκα Ράχη άγνωστο",
+  "Cut sheet, Άγνωστη αναμονή: Πράσο Ανατολικό άγνωστο",
+  "Spray-window status: no status, verdict or threshold line exists on Σήμερα or in the «Κοπή σήμερα» sheet (only the raw weather tiles above)."
+ ],
+ "wallMs": 1923,
+ "klm": {
+  "taps": 1.1,
+  "choices": 0,
+  "typing": 0,
+  "scrolling": 0.5
+ },
+ "klmTotal": 1.6,
+ "errors": []
+}

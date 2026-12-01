@@ -1,0 +1,58 @@
+{
+ "id": "O3-B",
+ "title": "Same question - route: rows on Σήμερα (free row in the list, held row inside the fold)",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 1,
+ "chars": 0,
+ "choices": 0,
+ "pickers": 0,
+ "scrollCount": 2,
+ "scrollPx": 355,
+ "scrolls": [
+  {
+   "px": 119,
+   "dir": "down",
+   "container": "page",
+   "why": "read Σπανάκι Μεγάλος Κάμπος row"
+  },
+  {
+   "px": 236,
+   "dir": "down",
+   "container": "page",
+   "why": "tap fold «6 φυτεύσεις σε αναμονή…»"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today"
+ ],
+ "steps": [
+  {
+   "act": "read",
+   "label": "Σπανάκι Μεγάλος Κάμπος row",
+   "text": "Σπανάκι Μεγάλος Κάμπος ελεύθερη Τελευταία κοπή Πέμ 19 Νοε · 24 κλούβες"
+  },
+  {
+   "act": "tap",
+   "label": "fold «6 φυτεύσεις σε αναμονή…»"
+  },
+  {
+   "act": "read",
+   "label": "Σπανάκι Πευκάκια row",
+   "text": "Σπανάκι Πευκάκια 14 αναμονή έως Παρ 4 Δεκ, 09:00"
+  }
+ ],
+ "facts": [
+  "Free: Σπανάκι Μεγάλος Κάμπος ελεύθερη Τελευταία κοπή Πέμ 19 Νοε · 24 κλούβες",
+  "Held: Σπανάκι Πευκάκια 14 αναμονή έως Παρ 4 Δεκ, 09:00"
+ ],
+ "wallMs": 1046,
+ "klm": {
+  "taps": 1.1,
+  "choices": 0,
+  "typing": 0,
+  "scrolling": 0.44
+ },
+ "klmTotal": 1.5,
+ "errors": []
+}

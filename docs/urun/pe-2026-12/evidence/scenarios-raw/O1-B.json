@@ -1,0 +1,111 @@
+{
+ "id": "O1-B",
+ "title": "Is anything dangerous today? - route: Σήμερα top block + the «σε αναμονή» fold on Σήμερα",
+ "completed": "partly",
+ "blocker": "Same as O1-A: no spray-window status exists.",
+ "taps": 1,
+ "chars": 0,
+ "choices": 0,
+ "pickers": 0,
+ "scrollCount": 4,
+ "scrollPx": 618,
+ "scrolls": [
+  {
+   "px": 355,
+   "dir": "down",
+   "container": "page",
+   "why": "tap «6 φυτεύσεις σε αναμονή…» fold"
+  },
+  {
+   "px": 63,
+   "dir": "down",
+   "container": "page",
+   "why": "read held row"
+  },
+  {
+   "px": 112,
+   "dir": "down",
+   "container": "page",
+   "why": "read held row"
+  },
+  {
+   "px": 88,
+   "dir": "down",
+   "container": "page",
+   "why": "read held row"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today"
+ ],
+ "steps": [
+  {
+   "act": "read",
+   "label": "REI line",
+   "text": "Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00"
+  },
+  {
+   "act": "read",
+   "label": "urgent line",
+   "text": "Άγνωστη αναμονή · Ράχη Δείτε γιατί"
+  },
+  {
+   "act": "read",
+   "label": "weather tiles",
+   "text": "3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή"
+  },
+  {
+   "act": "tap",
+   "label": "«6 φυτεύσεις σε αναμονή…» fold"
+  },
+  {
+   "act": "read",
+   "label": "held row",
+   "text": "Σέσκουλα Μεγάλος Κάμπος 5 αναμονή έως Τετ 25 Νοε, 09:00"
+  },
+  {
+   "act": "read",
+   "label": "held row",
+   "text": "Σπανάκι Πευκάκια 14 αναμονή έως Παρ 4 Δεκ, 09:00"
+  },
+  {
+   "act": "read",
+   "label": "held row",
+   "text": "Ρόκα Πευκάκια 2 αναμονή έως Κυρ 22 Νοε, 09:00"
+  },
+  {
+   "act": "read",
+   "label": "held row",
+   "text": "Ρόκα Ράχη Λείπει αναμονή"
+  },
+  {
+   "act": "read",
+   "label": "held row",
+   "text": "Αντίδια Κοντά στο Ρέμα 39 αναμονή έως Τρί 29 Δεκ, 09:00"
+  },
+  {
+   "act": "read",
+   "label": "held row",
+   "text": "Πράσο Ανατολικό Λείπει αναμονή"
+  }
+ ],
+ "facts": [
+  "REI: Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00",
+  "Urgent: Άγνωστη αναμονή · Ράχη Δείτε γιατί",
+  "Held row: Σέσκουλα Μεγάλος Κάμπος 5 αναμονή έως Τετ 25 Νοε, 09:00",
+  "Held row: Σπανάκι Πευκάκια 14 αναμονή έως Παρ 4 Δεκ, 09:00",
+  "Held row: Ρόκα Πευκάκια 2 αναμονή έως Κυρ 22 Νοε, 09:00",
+  "Held row: Ρόκα Ράχη Λείπει αναμονή",
+  "Held row: Αντίδια Κοντά στο Ρέμα 39 αναμονή έως Τρί 29 Δεκ, 09:00",
+  "Held row: Πράσο Ανατολικό Λείπει αναμονή"
+ ],
+ "wallMs": 1669,
+ "klm": {
+  "taps": 1.1,
+  "choices": 0,
+  "typing": 0,
+  "scrolling": 0.76
+ },
+ "klmTotal": 1.9,
+ "errors": []
+}

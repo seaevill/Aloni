@@ -1,0 +1,83 @@
+{
+ "id": "O9",
+ "title": "How many crates of each crop are in store now, and how old",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 1,
+ "chars": 0,
+ "choices": 0,
+ "pickers": 0,
+ "scrollCount": 4,
+ "scrollPx": 1711,
+ "scrolls": [
+  {
+   "px": 1392,
+   "dir": "down",
+   "container": "page",
+   "why": "read store row"
+  },
+  {
+   "px": 99,
+   "dir": "down",
+   "container": "page",
+   "why": "read store row"
+  },
+  {
+   "px": 99,
+   "dir": "down",
+   "container": "page",
+   "why": "read store row"
+  },
+  {
+   "px": 121,
+   "dir": "down",
+   "container": "page",
+   "why": "read store note"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Παραγγελίες» #/demo/orders"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "tab Παραγγελίες"
+  },
+  {
+   "act": "read",
+   "label": "store row",
+   "text": "Ρόκα 12 κλούβες 6 ημ. στην αποθήκη"
+  },
+  {
+   "act": "read",
+   "label": "store row",
+   "text": "Μαϊντανός 19 κλούβες 5 ημ. στην αποθήκη"
+  },
+  {
+   "act": "read",
+   "label": "store row",
+   "text": "Σπανάκι 46 κλούβες 4 ημ. στην αποθήκη"
+  },
+  {
+   "act": "read",
+   "label": "store note",
+   "text": "Μετρούνται μόνο εγγραφές με προορισμό. Οι παλιές εγγραφές δεν προστίθενται στην αποθήκη."
+  }
+ ],
+ "facts": [
+  "Store: Ρόκα 12 κλούβες 6 ημ. στην αποθήκη",
+  "Store: Μαϊντανός 19 κλούβες 5 ημ. στην αποθήκη",
+  "Store: Σπανάκι 46 κλούβες 4 ημ. στην αποθήκη",
+  "Store notes: Μετρούνται μόνο εγγραφές με προορισμό. Οι παλιές εγγραφές δεν προστίθενται στην αποθήκη."
+ ],
+ "wallMs": 2330,
+ "klm": {
+  "taps": 1.1,
+  "choices": 0,
+  "typing": 0,
+  "scrolling": 2.11
+ },
+ "klmTotal": 3.2,
+ "errors": []
+}

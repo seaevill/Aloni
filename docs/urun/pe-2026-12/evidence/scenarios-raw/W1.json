@@ -1,0 +1,77 @@
+{
+ "id": "W1",
+ "title": "Worker (Νίκος): see own jobs today and mark one done",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 4,
+ "chars": 0,
+ "choices": 1,
+ "pickers": 1,
+ "scrollCount": 3,
+ "scrollPx": 1487,
+ "scrolls": [
+  {
+   "px": 261,
+   "dir": "down",
+   "container": "page",
+   "why": "read job card"
+  },
+  {
+   "px": 908,
+   "dir": "down",
+   "container": "page",
+   "why": "read recurring today"
+  },
+  {
+   "px": 318,
+   "dir": "up",
+   "container": "page",
+   "why": "tap ✓ Έγινε"
+  }
+ ],
+ "screens": [
+  "worker screen · Δουλειές"
+ ],
+ "steps": [
+  {
+   "act": "read",
+   "label": "job card",
+   "text": "Bacillus thuringiensis υποείδος kurstaki WG Τετ 18 Νοε Μαϊντανός · Λάκκα Δόση: 0,1 kg/στρ. Το προϊόν και η δόση ορίζονται από τον υπεύθυνο. Δεν αλλάζουν εδώ. ✓ Έγινε ✗ Δεν έγινε"
+  },
+  {
+   "act": "read",
+   "label": "recurring today",
+   "text": "Επαναλαμβανόμενες σήμερα Καθαρισμός αποθήκης"
+  },
+  {
+   "act": "tap",
+   "label": "✓ Έγινε"
+  },
+  {
+   "act": "picker",
+   "label": "Έναρξη ψεκασμού (picker)",
+   "text": "2026-11-20T11:30"
+  },
+  {
+   "act": "tap",
+   "label": "confirm"
+  }
+ ],
+ "facts": [
+  "Job card: Bacillus thuringiensis υποείδος kurstaki WG Τετ 18 Νοε Μαϊντανός · Λάκκα Δόση: 0,1 kg/στρ. Το προϊόν και η δόση ορίζονται από τον υπεύθυνο. Δεν αλλάζουν εδώ. ✓ Έγινε ✗ Δεν έγινε",
+  "Recurring today: Επαναλαμβανόμενες σήμερα Καθαρισμός αποθήκης",
+  "Start field value before: «» · end field: «2026-11-20T12:30»",
+  "Toast right after confirm: Θα καταγραφεί σε 10″. Αναίρεση",
+  "Job still listed under today right after confirm: false",
+  "«Έχουν γίνει» after the 10 s hold: Bacillus thuringiensis υποείδος kurstaki WG Έγινε · 12:30 | Προπυζαμίδη 40% SC Έγινε · Τρί 17 Νοε, 09:00 | Μανδιπροπαμίδη 25% SC Έγινε · Πέμ 5 Νοε, 09:00 | Bacillus amyloliquefaciens QST 713, 1,34% SC Έγινε · Σάβ 31 Οκτ, 09:00"
+ ],
+ "wallMs": 2667,
+ "klm": {
+  "taps": 4.4,
+  "choices": 1.35,
+  "typing": 0,
+  "scrolling": 1.83
+ },
+ "klmTotal": 7.6,
+ "errors": []
+}

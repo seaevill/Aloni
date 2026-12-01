@@ -1,0 +1,106 @@
+{
+ "id": "O6",
+ "title": "Fill a spray record up to the point where it could be saved (Σπανάκι · Μεγάλος Κάμπος, Υδροξείδιο του χαλκού 35% WG, Νίκος)",
+ "completed": "yes (save not pressed)",
+ "blocker": "Reached the save button with every required field visibly filled; save was not pressed by design, so validation of the last step was not exercised.",
+ "taps": 7,
+ "chars": 0,
+ "choices": 5,
+ "pickers": 0,
+ "scrollCount": 5,
+ "scrollPx": 909,
+ "scrolls": [
+  {
+   "px": 127,
+   "dir": "down",
+   "container": "page",
+   "why": "tap product Υδροξείδιο του χαλκού 35% WG"
+  },
+  {
+   "px": 413,
+   "dir": "down",
+   "container": "page",
+   "why": "read label card"
+  },
+  {
+   "px": 125,
+   "dir": "down",
+   "container": "page",
+   "why": "tap Ποιος ψέκασε: Νίκος"
+  },
+  {
+   "px": 75,
+   "dir": "down",
+   "container": "page",
+   "why": "tap «Ίδια με την ετικέτα» (copies the stored label dose; nothing typed)"
+  },
+  {
+   "px": 169,
+   "dir": "down",
+   "container": "page",
+   "why": "tap checkbox «Δεν ξέρω (δεν καταγράφεται κίνηση αποθήκης)» under the lot quantity (no amount invented)"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Νέος ψεκασμός» #/demo/today"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "Νέος ψεκασμός"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "planting Σπανάκι · Μεγάλος Κάμπος"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "product Υδροξείδιο του χαλκού 35% WG"
+  },
+  {
+   "act": "read",
+   "label": "label card",
+   "text": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΥπογραφή γεωπόνου: Γεωπόνος επίδειξης (φανταστικός) · Κυρ 1 Νοε Δόση: 0,2 kg/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "Ποιος ψέκασε: Νίκος"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "start: «πριν από 1 ώρα»"
+  },
+  {
+   "act": "read",
+   "label": "label dose line",
+   "text": "Ετικέτα: 0,2 kg/στρ."
+  },
+  {
+   "act": "tap",
+   "label": "«Ίδια με την ετικέτα» (copies the stored label dose; nothing typed)"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "checkbox «Δεν ξέρω (δεν καταγράφεται κίνηση αποθήκης)» under the lot quantity (no amount invented)"
+  }
+ ],
+ "facts": [
+  "Label card: Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΥπογραφή γεωπόνου: Γεωπόνος επίδειξης (φανταστικός) · Κυρ 1 Νοε Δόση: 0,2 kg/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3",
+  "Start now: 2026-11-20T11:30 · end pre-filled: 2026-11-20T12:30",
+  "Label dose line: Ετικέτα: 0,2 kg/στρ.",
+  "Dose after the copy button: 0,2",
+  "Pressed choices now: Σπανάκι · Μεγάλος Κάμπος | Υδροξείδιο του χαλκού 35% WG | Νίκος | πριν από 1 ώρα | kg/στρ. | PR01-A",
+  "Quantity-used field present; lot area text: Παρτίδα (προαιρετικό)",
+  "Save button: «Καταγραφή ψεκασμού», enabled=true (NOT pressed)"
+ ],
+ "wallMs": 5227,
+ "klm": {
+  "taps": 7.7,
+  "choices": 6.75,
+  "typing": 0,
+  "scrolling": 1.12
+ },
+ "klmTotal": 15.6,
+ "errors": []
+}

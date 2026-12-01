@@ -1,0 +1,463 @@
+{
+  "config": {
+    "argv": [
+      "/opt/node22/bin/node",
+      "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/scripts/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "playwright.repo-chromium.config.ts",
+      "--trace",
+      "off",
+      "--workers",
+      "1",
+      "live-golive"
+    ],
+    "configFile": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/scripts/playwright.repo-chromium.config.ts",
+    "rootDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "app",
+        "name": "app",
+        "testDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e",
+        "testIgnore": [
+          "/live-.*\\.spec\\.ts/"
+        ],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 30000
+      },
+      {
+        "outputDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "live",
+        "name": "live",
+        "testDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "/live-.*\\.spec\\.ts/"
+        ],
+        "timeout": 30000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "app",
+        "testDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e",
+        "snapshotDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e",
+        "testIgnore": {},
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 30000,
+        "use": {
+          "browserName": "chromium",
+          "launchOptions": {
+            "executablePath": "/usr/bin/google-chrome"
+          },
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "hasTouch": true,
+          "locale": "el-GR",
+          "baseURL": "http://localhost:4816",
+          "storageState": {
+            "cookies": [],
+            "origins": [
+              {
+                "origin": "http://localhost:4816",
+                "localStorage": [
+                  {
+                    "name": "onboarding_seen",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          },
+          "trace": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "app"
+      },
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "live",
+        "testDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e",
+        "snapshotDir": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e",
+        "testIgnore": [],
+        "testMatch": {},
+        "timeout": 30000,
+        "use": {
+          "browserName": "chromium",
+          "launchOptions": {
+            "executablePath": "/usr/bin/google-chrome"
+          },
+          "viewport": {
+            "width": 375,
+            "height": 667
+          },
+          "hasTouch": true,
+          "locale": "el-GR",
+          "baseURL": "http://localhost:4174",
+          "serviceWorkers": "block",
+          "storageState": {
+            "cookies": [],
+            "origins": [
+              {
+                "origin": "http://localhost:4174",
+                "localStorage": [
+                  {
+                    "name": "onboarding_seen",
+                    "value": "1"
+                  }
+                ]
+              }
+            ]
+          },
+          "trace": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "live"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-e2e.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "live-golive.spec.ts",
+      "file": "live-golive.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the button is closed until everything is ok; signing in sends nothing; pressing it sends an empty call, then the records, then pulls; the switch stays on after a reload",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live",
+              "projectName": "live",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 966,
+                  "error": {
+                    "message": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n    at prepare (/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:41:14)\n    at /tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:58:3",
+                    "location": {
+                      "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                      "column": 14,
+                      "line": 41
+                    },
+                    "snippet": " \u001b[90m 39 |\u001b[39m     }\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m   }))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m }\n \u001b[90m 43 |\u001b[39m\n \u001b[90m 44 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m signIn(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                        "column": 14,
+                        "line": 41
+                      },
+                      "message": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n\n  39 |     };\n  40 |   }));\n> 41 |   await page.reload();\n     |              ^\n  42 | }\n  43 |\n  44 | async function signIn(page: Page) {\n    at prepare (/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:41:14)\n    at /tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:58:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T20:22:43.180Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-results/live-golive-the-button-is--3dd15-tch-stays-on-after-a-reload-live/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                    "column": 14,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d61c629648f341b7b1be-ba7b79ab83d5c760ceff",
+          "file": "live-golive.spec.ts",
+          "line": 53,
+          "column": 1
+        },
+        {
+          "title": "a server error switches nothing on, says so in plain words, and keeps the data",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live",
+              "projectName": "live",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 692,
+                  "error": {
+                    "message": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n    at prepare (/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:41:14)\n    at /tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:79:3",
+                    "location": {
+                      "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                      "column": 14,
+                      "line": 41
+                    },
+                    "snippet": " \u001b[90m 39 |\u001b[39m     }\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m   }))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m }\n \u001b[90m 43 |\u001b[39m\n \u001b[90m 44 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m signIn(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                        "column": 14,
+                        "line": 41
+                      },
+                      "message": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n\n  39 |     };\n  40 |   }));\n> 41 |   await page.reload();\n     |              ^\n  42 | }\n  43 |\n  44 | async function signIn(page: Page) {\n    at prepare (/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:41:14)\n    at /tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:79:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T20:22:44.763Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-results/live-golive-a-server-error-d5f55-in-words-and-keeps-the-data-live/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                    "column": 14,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d61c629648f341b7b1be-2b8bf37b172cd1c85535",
+          "file": "live-golive.spec.ts",
+          "line": 77,
+          "column": 1
+        },
+        {
+          "title": "without a fresh backup the wizard offers «Αντίγραφο τώρα»: one tap downloads the backup and opens the button",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live",
+              "projectName": "live",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 980,
+                  "error": {
+                    "message": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n    at prepare (/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:41:14)\n    at /tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:91:3",
+                    "location": {
+                      "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                      "column": 14,
+                      "line": 41
+                    },
+                    "snippet": " \u001b[90m 39 |\u001b[39m     }\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m   }))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m }\n \u001b[90m 43 |\u001b[39m\n \u001b[90m 44 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m signIn(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                        "column": 14,
+                        "line": 41
+                      },
+                      "message": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n\n  39 |     };\n  40 |   }));\n> 41 |   await page.reload();\n     |              ^\n  42 | }\n  43 |\n  44 | async function signIn(page: Page) {\n    at prepare (/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:41:14)\n    at /tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:91:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T20:22:46.154Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-results/live-golive-without-a-fres-b6628-backup-and-opens-the-button-live/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                    "column": 14,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d61c629648f341b7b1be-6b870ea95cf32fb461cb",
+          "file": "live-golive.spec.ts",
+          "line": 89,
+          "column": 1
+        },
+        {
+          "title": "a refused record is explained, never lost; «Το είδα» removes the line but not the record",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 30000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "live",
+              "projectName": "live",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 668,
+                  "error": {
+                    "message": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n",
+                    "stack": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n    at prepare (/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:41:14)\n    at /tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:108:3",
+                    "location": {
+                      "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                      "column": 14,
+                      "line": 41
+                    },
+                    "snippet": " \u001b[90m 39 |\u001b[39m     }\u001b[33m;\u001b[39m\n \u001b[90m 40 |\u001b[39m   }))\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 41 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mreload()\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m              \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 42 |\u001b[39m }\n \u001b[90m 43 |\u001b[39m\n \u001b[90m 44 |\u001b[39m \u001b[36masync\u001b[39m \u001b[36mfunction\u001b[39m signIn(page\u001b[33m:\u001b[39m \u001b[33mPage\u001b[39m) {"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                        "column": 14,
+                        "line": 41
+                      },
+                      "message": "Error: page.reload: net::ERR_ABORTED; maybe frame was detached?\nCall log:\n\u001b[2m  - waiting for navigation until \"load\"\u001b[22m\n\n\n  39 |     };\n  40 |   }));\n> 41 |   await page.reload();\n     |              ^\n  42 | }\n  43 |\n  44 | async function signIn(page: Page) {\n    at prepare (/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:41:14)\n    at /tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts:108:3"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-01T20:22:47.867Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/qa/out/repo-results/live-golive-a-refused-reco-18bb8-the-line-but-not-the-record-live/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/tmp/claude-0/-home-user-aloni/12a47fa6-139c-5f71-a98a-0df4dbd0866e/scratchpad/pe/wt-qa/app/tests/e2e/live-golive.spec.ts",
+                    "column": 14,
+                    "line": 41
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "d61c629648f341b7b1be-5c3db1750502c7f3c1f4",
+          "file": "live-golive.spec.ts",
+          "line": 106,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-01T20:22:40.898Z",
+    "duration": 7906.628000000001,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

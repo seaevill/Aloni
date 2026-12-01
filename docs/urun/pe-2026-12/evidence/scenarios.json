@@ -1,0 +1,1864 @@
+[
+ {
+  "id": "O1-A",
+  "title": "Is anything dangerous today? (REI, PHI, spray window) - route: Σήμερα top block + the «Κοπή σήμερα» sheet",
+  "completed": "partly",
+  "blocker": "REI and PHI lists reached; no spray-window status exists anywhere on this route (thresholds are unsigned; only raw wind/gust/rain numbers are shown).",
+  "taps": 1,
+  "chars": 0,
+  "choices": 0,
+  "pickers": 0,
+  "scrollCount": 5,
+  "scrollPx": 403,
+  "scrolls": [
+   {
+    "px": 10,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "read Σε αναμονή row"
+   },
+   {
+    "px": 65,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "read Σε αναμονή row"
+   },
+   {
+    "px": 64,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "read Σε αναμονή row"
+   },
+   {
+    "px": 200,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "read Άγνωστη αναμονή row"
+   },
+   {
+    "px": 64,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "read Άγνωστη αναμονή row"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "sheet «Κοπή σήμερα»"
+  ],
+  "steps": [
+   {
+    "act": "read",
+    "label": "REI line",
+    "text": "Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00"
+   },
+   {
+    "act": "read",
+    "label": "urgent line",
+    "text": "Άγνωστη αναμονή · Ράχη Δείτε γιατί"
+   },
+   {
+    "act": "read",
+    "label": "weather tiles",
+    "text": "3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή"
+   },
+   {
+    "act": "tap",
+    "label": "«5 φυτεύσεις» (Για κοπή σήμερα)"
+   },
+   {
+    "act": "read",
+    "label": "Σε αναμονή row",
+    "text": "Σέσκουλα Μεγάλος Κάμπος Τετ 25 Νοε"
+   },
+   {
+    "act": "read",
+    "label": "Σε αναμονή row",
+    "text": "Σπανάκι Πευκάκια Παρ 4 Δεκ"
+   },
+   {
+    "act": "read",
+    "label": "Σε αναμονή row",
+    "text": "Ρόκα Πευκάκια Κυρ 22 Νοε"
+   },
+   {
+    "act": "read",
+    "label": "Σε αναμονή row",
+    "text": "Αντίδια Κοντά στο Ρέμα Τρί 29 Δεκ"
+   },
+   {
+    "act": "read",
+    "label": "Άγνωστη αναμονή row",
+    "text": "Ρόκα Ράχη άγνωστο"
+   },
+   {
+    "act": "read",
+    "label": "Άγνωστη αναμονή row",
+    "text": "Πράσο Ανατολικό άγνωστο"
+   }
+  ],
+  "facts": [
+   "REI line 1: Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00",
+   "Urgent line: Άγνωστη αναμονή · Ράχη Δείτε γιατί",
+   "Weather tiles: 3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή",
+   "Cut sheet, Σε αναμονή: Σέσκουλα Μεγάλος Κάμπος Τετ 25 Νοε",
+   "Cut sheet, Σε αναμονή: Σπανάκι Πευκάκια Παρ 4 Δεκ",
+   "Cut sheet, Σε αναμονή: Ρόκα Πευκάκια Κυρ 22 Νοε",
+   "Cut sheet, Σε αναμονή: Αντίδια Κοντά στο Ρέμα Τρί 29 Δεκ",
+   "Cut sheet, Άγνωστη αναμονή: Ρόκα Ράχη άγνωστο",
+   "Cut sheet, Άγνωστη αναμονή: Πράσο Ανατολικό άγνωστο",
+   "Spray-window status: no status, verdict or threshold line exists on Σήμερα or in the «Κοπή σήμερα» sheet (only the raw weather tiles above)."
+  ],
+  "wallMs": 1923,
+  "klm": {
+   "taps": 1.1,
+   "choices": 0,
+   "typing": 0,
+   "scrolling": 0.5
+  },
+  "klmTotal": 1.6,
+  "errors": []
+ },
+ {
+  "id": "O1-B",
+  "title": "Is anything dangerous today? - route: Σήμερα top block + the «σε αναμονή» fold on Σήμερα",
+  "completed": "partly",
+  "blocker": "Same as O1-A: no spray-window status exists.",
+  "taps": 1,
+  "chars": 0,
+  "choices": 0,
+  "pickers": 0,
+  "scrollCount": 4,
+  "scrollPx": 618,
+  "scrolls": [
+   {
+    "px": 355,
+    "dir": "down",
+    "container": "page",
+    "why": "tap «6 φυτεύσεις σε αναμονή…» fold"
+   },
+   {
+    "px": 63,
+    "dir": "down",
+    "container": "page",
+    "why": "read held row"
+   },
+   {
+    "px": 112,
+    "dir": "down",
+    "container": "page",
+    "why": "read held row"
+   },
+   {
+    "px": 88,
+    "dir": "down",
+    "container": "page",
+    "why": "read held row"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today"
+  ],
+  "steps": [
+   {
+    "act": "read",
+    "label": "REI line",
+    "text": "Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00"
+   },
+   {
+    "act": "read",
+    "label": "urgent line",
+    "text": "Άγνωστη αναμονή · Ράχη Δείτε γιατί"
+   },
+   {
+    "act": "read",
+    "label": "weather tiles",
+    "text": "3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή"
+   },
+   {
+    "act": "tap",
+    "label": "«6 φυτεύσεις σε αναμονή…» fold"
+   },
+   {
+    "act": "read",
+    "label": "held row",
+    "text": "Σέσκουλα Μεγάλος Κάμπος 5 αναμονή έως Τετ 25 Νοε, 09:00"
+   },
+   {
+    "act": "read",
+    "label": "held row",
+    "text": "Σπανάκι Πευκάκια 14 αναμονή έως Παρ 4 Δεκ, 09:00"
+   },
+   {
+    "act": "read",
+    "label": "held row",
+    "text": "Ρόκα Πευκάκια 2 αναμονή έως Κυρ 22 Νοε, 09:00"
+   },
+   {
+    "act": "read",
+    "label": "held row",
+    "text": "Ρόκα Ράχη Λείπει αναμονή"
+   },
+   {
+    "act": "read",
+    "label": "held row",
+    "text": "Αντίδια Κοντά στο Ρέμα 39 αναμονή έως Τρί 29 Δεκ, 09:00"
+   },
+   {
+    "act": "read",
+    "label": "held row",
+    "text": "Πράσο Ανατολικό Λείπει αναμονή"
+   }
+  ],
+  "facts": [
+   "REI: Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00",
+   "Urgent: Άγνωστη αναμονή · Ράχη Δείτε γιατί",
+   "Held row: Σέσκουλα Μεγάλος Κάμπος 5 αναμονή έως Τετ 25 Νοε, 09:00",
+   "Held row: Σπανάκι Πευκάκια 14 αναμονή έως Παρ 4 Δεκ, 09:00",
+   "Held row: Ρόκα Πευκάκια 2 αναμονή έως Κυρ 22 Νοε, 09:00",
+   "Held row: Ρόκα Ράχη Λείπει αναμονή",
+   "Held row: Αντίδια Κοντά στο Ρέμα 39 αναμονή έως Τρί 29 Δεκ, 09:00",
+   "Held row: Πράσο Ανατολικό Λείπει αναμονή"
+  ],
+  "wallMs": 1669,
+  "klm": {
+   "taps": 1.1,
+   "choices": 0,
+   "typing": 0,
+   "scrolling": 0.76
+  },
+  "klmTotal": 1.9,
+  "errors": []
+ },
+ {
+  "id": "O2",
+  "title": "Which orders for today/tomorrow cannot be covered, by how many crates, per client",
+  "completed": "partly",
+  "blocker": "The shortfall is given PER CROP for one day only (tomorrow after 12:00, today before 12:00); the per-client list gives quantities and a «σε αναμονή» mark but no shortfall per client. Today's per-crop shortfall is not shown after 12:00.",
+  "taps": 2,
+  "chars": 0,
+  "choices": 1,
+  "pickers": 0,
+  "scrollCount": 12,
+  "scrollPx": 1798,
+  "scrolls": [
+   {
+    "px": 122,
+    "dir": "down",
+    "container": "page",
+    "why": "read board row"
+   },
+   {
+    "px": 141,
+    "dir": "down",
+    "container": "page",
+    "why": "read dispatch date"
+   },
+   {
+    "px": 169,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 115,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 163,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 163,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 115,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 182,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 314,
+    "dir": "up",
+    "container": "page",
+    "why": "tap Αύριο (dispatch day)"
+   },
+   {
+    "px": 17,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 115,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 182,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Παραγγελίες» #/demo/orders"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "tab Παραγγελίες"
+   },
+   {
+    "act": "read",
+    "label": "board heading",
+    "text": "Αύριο φεύγουν"
+   },
+   {
+    "act": "read",
+    "label": "board row",
+    "text": "Άνηθος Λείπουν 1½ Παραγγελία: 1½ · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0"
+   },
+   {
+    "act": "read",
+    "label": "board row",
+    "text": "Αντίδια Λείπουν 2 Παραγγελία: 2 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0"
+   },
+   {
+    "act": "read",
+    "label": "board row",
+    "text": "Μαϊντανός Λείπουν 14 Παραγγελία: 14 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0"
+   },
+   {
+    "act": "read",
+    "label": "board row",
+    "text": "Ρόκα Λείπουν 10½ Παραγγελία: 10½ · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 1"
+   },
+   {
+    "act": "read",
+    "label": "board row",
+    "text": "Σπανάκι Λείπουν 20 Παραγγελία: 20 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0"
+   },
+   {
+    "act": "read",
+    "label": "dispatch date",
+    "text": "Παρ 20 Νοε"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "Αύριο (dispatch day)"
+   },
+   {
+    "act": "read",
+    "label": "dispatch date",
+    "text": "Σάβ 21 Νοε"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες"
+   }
+  ],
+  "facts": [
+   "Board heading: Αύριο φεύγουν",
+   "Per-crop: Άνηθος Λείπουν 1½ Παραγγελία: 1½ · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0",
+   "Per-crop: Αντίδια Λείπουν 2 Παραγγελία: 2 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0",
+   "Per-crop: Μαϊντανός Λείπουν 14 Παραγγελία: 14 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0",
+   "Per-crop: Ρόκα Λείπουν 10½ Παραγγελία: 10½ · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 1",
+   "Per-crop: Σπανάκι Λείπουν 20 Παραγγελία: 20 · κομμένες σήμερα: 0 Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0",
+   "Dispatch (default day): Παρ 20 Νοε",
+   "Client (today): Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες",
+   "Client (today): Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες",
+   "Client (today): Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες",
+   "Client (today): Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες",
+   "Client (today): Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες",
+   "Client (today): Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες",
+   "Dispatch day now: Σάβ 21 Νοε",
+   "Client (tomorrow): Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες",
+   "Client (tomorrow): Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες",
+   "Client (tomorrow): Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες",
+   "Client (tomorrow): Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες",
+   "Client (tomorrow): Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες",
+   "Client (tomorrow): Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες",
+   "Any shortfall word in the per-client list: no («Λείπ…» does not occur in the dispatch section)"
+  ],
+  "wallMs": 5028,
+  "klm": {
+   "taps": 2.2,
+   "choices": 1.35,
+   "typing": 0,
+   "scrolling": 2.21
+  },
+  "klmTotal": 5.8,
+  "errors": []
+ },
+ {
+  "id": "O3-A",
+  "title": "Can I cut Σπανάκι in Πευκάκια (PHI hold) / Σπανάκι in Μεγάλος Κάμπος (free) today? - route: «Κοπή σήμερα» sheet",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 1,
+  "chars": 0,
+  "choices": 0,
+  "pickers": 0,
+  "scrollCount": 1,
+  "scrollPx": 10,
+  "scrolls": [
+   {
+    "px": 10,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "read Σπανάκι Πευκάκια"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "sheet «Κοπή σήμερα»"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "«5 φυτεύσεις»"
+   },
+   {
+    "act": "read",
+    "label": "Σπανάκι Μεγάλος Κάμπος",
+    "text": "Σπανάκι Μεγάλος Κάμπος"
+   },
+   {
+    "act": "read",
+    "label": "Σπανάκι Πευκάκια",
+    "text": "Σπανάκι Πευκάκια Παρ 4 Δεκ"
+   }
+  ],
+  "facts": [
+   "Free: Σπανάκι Μεγάλος Κάμπος",
+   "Held: Σπανάκι Πευκάκια Παρ 4 Δεκ"
+  ],
+  "wallMs": 804,
+  "klm": {
+   "taps": 1.1,
+   "choices": 0,
+   "typing": 0,
+   "scrolling": 0.01
+  },
+  "klmTotal": 1.1,
+  "errors": []
+ },
+ {
+  "id": "O3-B",
+  "title": "Same question - route: rows on Σήμερα (free row in the list, held row inside the fold)",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 1,
+  "chars": 0,
+  "choices": 0,
+  "pickers": 0,
+  "scrollCount": 2,
+  "scrollPx": 355,
+  "scrolls": [
+   {
+    "px": 119,
+    "dir": "down",
+    "container": "page",
+    "why": "read Σπανάκι Μεγάλος Κάμπος row"
+   },
+   {
+    "px": 236,
+    "dir": "down",
+    "container": "page",
+    "why": "tap fold «6 φυτεύσεις σε αναμονή…»"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today"
+  ],
+  "steps": [
+   {
+    "act": "read",
+    "label": "Σπανάκι Μεγάλος Κάμπος row",
+    "text": "Σπανάκι Μεγάλος Κάμπος ελεύθερη Τελευταία κοπή Πέμ 19 Νοε · 24 κλούβες"
+   },
+   {
+    "act": "tap",
+    "label": "fold «6 φυτεύσεις σε αναμονή…»"
+   },
+   {
+    "act": "read",
+    "label": "Σπανάκι Πευκάκια row",
+    "text": "Σπανάκι Πευκάκια 14 αναμονή έως Παρ 4 Δεκ, 09:00"
+   }
+  ],
+  "facts": [
+   "Free: Σπανάκι Μεγάλος Κάμπος ελεύθερη Τελευταία κοπή Πέμ 19 Νοε · 24 κλούβες",
+   "Held: Σπανάκι Πευκάκια 14 αναμονή έως Παρ 4 Δεκ, 09:00"
+  ],
+  "wallMs": 1046,
+  "klm": {
+   "taps": 1.1,
+   "choices": 0,
+   "typing": 0,
+   "scrolling": 0.44
+  },
+  "klmTotal": 1.5,
+  "errors": []
+ },
+ {
+  "id": "O4",
+  "title": "Record a harvest: 12 crates of Σπανάκι from Μεγάλος Κάμπος, cut by Νίκος, to the store",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 6,
+  "chars": 2,
+  "choices": 3,
+  "pickers": 0,
+  "scrollCount": 1,
+  "scrollPx": 364,
+  "scrolls": [
+   {
+    "px": 364,
+    "dir": "down",
+    "container": "page",
+    "why": "type Κλούβες"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Καταγραφή συγκομιδής» #/demo/today",
+   "screen «Σήμερα» #/demo/today"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "Καταγραφή συγκομιδής"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "chip Σπανάκι (Μεγάλος Κάμπος)"
+   },
+   {
+    "act": "type",
+    "label": "Κλούβες",
+    "text": "12"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "Ποιος έκοψε: Νίκος"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "Πού πήγαν: Αποθήκη"
+   },
+   {
+    "act": "tap",
+    "label": "Καταγραφή (save)"
+   }
+  ],
+  "facts": [
+   "Date/time field pre-filled: 2026-11-20T12:30",
+   "Confirmation after save: «Η συγκομιδή καταγράφηκε.» is OUT of view (its top is at -983 px of the viewport; a scroll of 991 px would be needed to see it)",
+   "Where-saved line: not present",
+   "Screen after save: screen «Σήμερα» #/demo/today, scrollY=1115"
+  ],
+  "wallMs": 4067,
+  "klm": {
+   "taps": 6.6,
+   "choices": 4.05,
+   "typing": 0.56,
+   "scrolling": 0.45
+  },
+  "klmTotal": 11.7,
+  "errors": []
+ },
+ {
+  "id": "O5",
+  "title": "Create a job for tomorrow (weeding Λάκκα) and assign it to Νίκος",
+  "completed": "no",
+  "blocker": "The job form («+ Ανάθεση», also «+» → «Εργασία για αύριο») plans a SPRAY only: plantings, product, worker, date, dose, unit. There is no job kind such as weeding. See O5-note for the closest substitute and O5-spray for a spray job.",
+  "taps": 1,
+  "chars": 0,
+  "choices": 0,
+  "pickers": 0,
+  "scrollCount": 1,
+  "scrollPx": 520,
+  "scrolls": [
+   {
+    "px": 520,
+    "dir": "down",
+    "container": "page",
+    "why": "tap + Ανάθεση"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Ανάθεση εργασίας» #/demo/today"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "+ Ανάθεση"
+   }
+  ],
+  "facts": [
+   "Job form sections: Φυτεύσεις για ψεκασμό | Προϊόν | Ποιος θα ψεκάσει | Μονάδα δόσης",
+   "A job-kind choice (weeding/other) on the form: absent: the form is for a spray only (plantings, product, dose, unit)"
+  ],
+  "wallMs": 1230,
+  "klm": {
+   "taps": 1.1,
+   "choices": 0,
+   "typing": 0,
+   "scrolling": 0.64
+  },
+  "klmTotal": 1.7,
+  "errors": [],
+  "clock": "2026-11-20T10:30:00Z"
+ },
+ {
+  "id": "O5-note",
+  "title": "Closest substitute for O5: a note for tomorrow «Βοτάνισμα Λάκκα - Νίκος» in the «Εργασίες» sheet",
+  "completed": "partly",
+  "blocker": "No job kind other than spraying can be created (the job form has no kind choice and requires product, dose and unit). Substitute executed: a free-text note for tomorrow, which is not assigned to anyone.",
+  "taps": 3,
+  "chars": 23,
+  "choices": 0,
+  "pickers": 0,
+  "scrollCount": 3,
+  "scrollPx": 2117,
+  "scrolls": [
+   {
+    "px": 778,
+    "dir": "down",
+    "container": "page",
+    "why": "tap «Αύριο 2 · Αργότερα 2» (Εργασίες sheet)"
+   },
+   {
+    "px": 1271,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "type Τι να γίνει αύριο;"
+   },
+   {
+    "px": 68,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "tap Σημείωση για αύριο (add)"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "sheet «Εργασίες»"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "«Αύριο 2 · Αργότερα 2» (Εργασίες sheet)"
+   },
+   {
+    "act": "type",
+    "label": "Τι να γίνει αύριο;",
+    "text": "Βοτάνισμα Λάκκα - Νίκος"
+   },
+   {
+    "act": "tap",
+    "label": "Σημείωση για αύριο (add)"
+   }
+  ],
+  "facts": [
+   "Saved note: «Βοτάνισμα Λάκκα - Νίκος Σάβ 21 Νοε» is in view",
+   "The note has no worker field and no parcel field; the worker's name exists only inside the free text."
+  ],
+  "wallMs": 2961,
+  "klm": {
+   "taps": 3.3,
+   "choices": 0,
+   "typing": 6.44,
+   "scrolling": 2.61
+  },
+  "klmTotal": 12.3,
+  "errors": [],
+  "clock": "2026-11-20T10:30:00Z"
+ },
+ {
+  "id": "O5-spray",
+  "title": "Plan a SPRAY job for tomorrow for Νίκος via «+» → «Εργασία για αύριο» (dose left empty: never typed)",
+  "completed": "no",
+  "blocker": "Stopped at the dose: the job cannot be saved without a dose and unit (Συμπληρώστε ό,τι λείπει: φυτείες, προϊόν, εργάτη, ημερομηνία, δόση και μονάδα. | Επιλέξτε μονάδα δόσης.).",
+  "taps": 6,
+  "chars": 0,
+  "choices": 3,
+  "pickers": 0,
+  "scrollCount": 2,
+  "scrollPx": 368,
+  "scrolls": [
+   {
+    "px": 265,
+    "dir": "down",
+    "container": "page",
+    "why": "read label card"
+   },
+   {
+    "px": 103,
+    "dir": "down",
+    "container": "page",
+    "why": "tap worker Νίκος"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "sheet «Γρήγορη προσθήκη»",
+   "screen «Ανάθεση εργασίας» #/demo/today"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "floating «+»"
+   },
+   {
+    "act": "tap",
+    "label": "«Εργασία για αύριο»"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "planting Μαϊντανός · Λάκκα"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "product Υδροξείδιο του χαλκού 35% WG"
+   },
+   {
+    "act": "read",
+    "label": "label card",
+    "text": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΥπογραφή γεωπόνου: Γεωπόνος επίδειξης (φανταστικός) · Κυρ 1 Νοε Δόση: 0,2 kg/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "worker Νίκος"
+   },
+   {
+    "act": "read",
+    "label": "label dose line",
+    "text": "Ετικέτα: 0,2 kg/στρ."
+   },
+   {
+    "act": "tap",
+    "label": "Ανάθεση (save)"
+   }
+  ],
+  "facts": [
+   "Label card: Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΥπογραφή γεωπόνου: Γεωπόνος επίδειξης (φανταστικός) · Κυρ 1 Νοε Δόση: 0,2 kg/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3",
+   "Date pre-filled: 2026-11-21",
+   "Label dose line: Ετικέτα: 0,2 kg/στρ.",
+   "Dose field left empty on purpose (label data is never typed by this test).",
+   "After save: Συμπληρώστε ό,τι λείπει: φυτείες, προϊόν, εργάτη, ημερομηνία, δόση και μονάδα. | Επιλέξτε μονάδα δόσης."
+  ],
+  "wallMs": 4434,
+  "klm": {
+   "taps": 6.6,
+   "choices": 4.05,
+   "typing": 0,
+   "scrolling": 0.45
+  },
+  "klmTotal": 11.1,
+  "errors": []
+ },
+ {
+  "id": "O6",
+  "title": "Fill a spray record up to the point where it could be saved (Σπανάκι · Μεγάλος Κάμπος, Υδροξείδιο του χαλκού 35% WG, Νίκος)",
+  "completed": "yes (save not pressed)",
+  "blocker": "Reached the save button with every required field visibly filled; save was not pressed by design, so validation of the last step was not exercised.",
+  "taps": 7,
+  "chars": 0,
+  "choices": 5,
+  "pickers": 0,
+  "scrollCount": 5,
+  "scrollPx": 909,
+  "scrolls": [
+   {
+    "px": 127,
+    "dir": "down",
+    "container": "page",
+    "why": "tap product Υδροξείδιο του χαλκού 35% WG"
+   },
+   {
+    "px": 413,
+    "dir": "down",
+    "container": "page",
+    "why": "read label card"
+   },
+   {
+    "px": 125,
+    "dir": "down",
+    "container": "page",
+    "why": "tap Ποιος ψέκασε: Νίκος"
+   },
+   {
+    "px": 75,
+    "dir": "down",
+    "container": "page",
+    "why": "tap «Ίδια με την ετικέτα» (copies the stored label dose; nothing typed)"
+   },
+   {
+    "px": 169,
+    "dir": "down",
+    "container": "page",
+    "why": "tap checkbox «Δεν ξέρω (δεν καταγράφεται κίνηση αποθήκης)» under the lot quantity (no amount invented)"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Νέος ψεκασμός» #/demo/today"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "Νέος ψεκασμός"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "planting Σπανάκι · Μεγάλος Κάμπος"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "product Υδροξείδιο του χαλκού 35% WG"
+   },
+   {
+    "act": "read",
+    "label": "label card",
+    "text": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΥπογραφή γεωπόνου: Γεωπόνος επίδειξης (φανταστικός) · Κυρ 1 Νοε Δόση: 0,2 kg/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "Ποιος ψέκασε: Νίκος"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "start: «πριν από 1 ώρα»"
+   },
+   {
+    "act": "read",
+    "label": "label dose line",
+    "text": "Ετικέτα: 0,2 kg/στρ."
+   },
+   {
+    "act": "tap",
+    "label": "«Ίδια με την ετικέτα» (copies the stored label dose; nothing typed)"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "checkbox «Δεν ξέρω (δεν καταγράφεται κίνηση αποθήκης)» under the lot quantity (no amount invented)"
+   }
+  ],
+  "facts": [
+   "Label card: Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΥπογραφή γεωπόνου: Γεωπόνος επίδειξης (φανταστικός) · Κυρ 1 Νοε Δόση: 0,2 kg/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3",
+   "Start now: 2026-11-20T11:30 · end pre-filled: 2026-11-20T12:30",
+   "Label dose line: Ετικέτα: 0,2 kg/στρ.",
+   "Dose after the copy button: 0,2",
+   "Pressed choices now: Σπανάκι · Μεγάλος Κάμπος | Υδροξείδιο του χαλκού 35% WG | Νίκος | πριν από 1 ώρα | kg/στρ. | PR01-A",
+   "Quantity-used field present; lot area text: Παρτίδα (προαιρετικό)",
+   "Save button: «Καταγραφή ψεκασμού», enabled=true (NOT pressed)"
+  ],
+  "wallMs": 5227,
+  "klm": {
+   "taps": 7.7,
+   "choices": 6.75,
+   "typing": 0,
+   "scrolling": 1.12
+  },
+  "klmTotal": 15.6,
+  "errors": []
+ },
+ {
+  "id": "O6-unsigned",
+  "title": "Spray record with a product whose label use for the crop is NOT signed (Ρόκα · Ράχη + Δελταμεθρίνη 2,5% EC)",
+  "completed": "stopped",
+  "blocker": "A dose would have to be typed by hand; not done, by rule.",
+  "taps": 3,
+  "chars": 0,
+  "choices": 2,
+  "pickers": 0,
+  "scrollCount": 2,
+  "scrollPx": 499,
+  "scrolls": [
+   {
+    "px": 418,
+    "dir": "down",
+    "container": "page",
+    "why": "tap product Δελταμεθρίνη 2,5% EC"
+   },
+   {
+    "px": 81,
+    "dir": "down",
+    "container": "page",
+    "why": "read label card"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Νέος ψεκασμός» #/demo/today"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "Νέος ψεκασμός"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "planting Ρόκα · Ράχη"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "product Δελταμεθρίνη 2,5% EC"
+   },
+   {
+    "act": "read",
+    "label": "label card",
+    "text": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΧωρίς υπογραφή γεωπόνου Δόση: 0,05 L/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3"
+   }
+  ],
+  "facts": [
+   "Label card: Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργειαΧωρίς υπογραφή γεωπόνου Δόση: 0,05 L/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 24 ώρες Μέγιστες εφαρμογές: 3",
+   "«Ίδια με την ετικέτα» button present: true",
+   "Visible alerts/badges: Λείπει ο αριθμός έγκρισης του προϊόντος (χρειάζεται για τον έλεγχο) | Χωρίς υπογραφή γεωπόνου"
+  ],
+  "wallMs": 2490,
+  "klm": {
+   "taps": 3.3,
+   "choices": 2.7,
+   "typing": 0,
+   "scrolling": 0.61
+  },
+  "klmTotal": 6.6,
+  "errors": []
+ },
+ {
+  "id": "O6-incomplete",
+  "title": "Spray record with a product whose label data is incomplete (Πράσο · Ανατολικό + Σπινοσάντ 48% SC)",
+  "completed": "stopped",
+  "blocker": "Dose would have to be typed by hand (no label dose to copy); not done, by rule.",
+  "taps": 3,
+  "chars": 0,
+  "choices": 2,
+  "pickers": 0,
+  "scrollCount": 2,
+  "scrollPx": 561,
+  "scrolls": [
+   {
+    "px": 273,
+    "dir": "down",
+    "container": "page",
+    "why": "tap product Σπινοσάντ 48% SC"
+   },
+   {
+    "px": 288,
+    "dir": "down",
+    "container": "page",
+    "why": "read label card"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Νέος ψεκασμός» #/demo/today"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "Νέος ψεκασμός"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "planting Πράσο · Ανατολικό"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "product Σπινοσάντ 48% SC"
+   },
+   {
+    "act": "read",
+    "label": "label card",
+    "text": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργεια ΑΠΟΚΛΕΙΣΜΕΝΟ: λείπουν στοιχεία ετικέτας, δεν μπορεί να χρησιμοποιηθεί Δόση: 0,025 L/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 12 ώρες Μέγιστες εφαρμογές: Δεν έχει συμπληρωθεί"
+   }
+  ],
+  "facts": [
+   "Label card: Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργεια ΑΠΟΚΛΕΙΣΜΕΝΟ: λείπουν στοιχεία ετικέτας, δεν μπορεί να χρησιμοποιηθεί Δόση: 0,025 L/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 12 ώρες Μέγιστες εφαρμογές: Δεν έχει συμπληρωθεί",
+   "«Ίδια με την ετικέτα» button present: true",
+   "Visible alerts/badges: Λείπει ο αριθμός έγκρισης του προϊόντος (χρειάζεται για τον έλεγχο) | ΑΠΟΚΛΕΙΣΜΕΝΟ: λείπουν στοιχεία ετικέτας, δεν μπορεί να χρησιμοποιηθεί"
+  ],
+  "wallMs": 2493,
+  "klm": {
+   "taps": 3.3,
+   "choices": 2.7,
+   "typing": 0,
+   "scrolling": 0.69
+  },
+  "klmTotal": 6.7,
+  "errors": []
+ },
+ {
+  "id": "O7",
+  "title": "Add an order: a client wants 10 crates of spinach tomorrow (Πελάτης Α)",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 6,
+  "chars": 2,
+  "choices": 2,
+  "pickers": 0,
+  "scrollCount": 2,
+  "scrollPx": 2214,
+  "scrolls": [
+   {
+    "px": 1909,
+    "dir": "down",
+    "container": "page",
+    "why": "tap Πελάτες"
+   },
+   {
+    "px": 305,
+    "dir": "down",
+    "container": "page",
+    "why": "type Κλούβες"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Παραγγελίες» #/demo/orders",
+   "screen «Πελάτες» #/demo/orders",
+   "screen «Πελάτης Α» #/demo/orders"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "tab Παραγγελίες"
+   },
+   {
+    "act": "tap",
+    "label": "Πελάτες"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "Πελάτης Α"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "crop Σπανάκι"
+   },
+   {
+    "act": "type",
+    "label": "Κλούβες",
+    "text": "10"
+   },
+   {
+    "act": "tap",
+    "label": "Αποθήκευση"
+   }
+  ],
+  "facts": [
+   "Crop chips offered: 17",
+   "Day pre-filled: 2026-11-21",
+   "Confirmation after save: «Η παραγγελία καταχωρίστηκε.» is in view",
+   "Order list on the page after save: Σάβ 21 Νοε · Σπανάκι · 10 κλούβες"
+  ],
+  "wallMs": 5213,
+  "klm": {
+   "taps": 6.6,
+   "choices": 2.7,
+   "typing": 0.56,
+   "scrolling": 2.73
+  },
+  "klmTotal": 12.6,
+  "errors": []
+ },
+ {
+  "id": "O8",
+  "title": "What leaves TODAY for each client, is it ready, and mark one load as loaded (clock 07:00, before the 12:00 switch)",
+  "completed": "partly",
+  "blocker": "A load can be marked «Φορτώθηκε» per client AND per crop, only from the crop sheet of the board (one crop at a time); the per-client dispatch list has no such action and no ready/not-ready state; there is no «delivered» state.",
+  "taps": 4,
+  "chars": 0,
+  "choices": 1,
+  "pickers": 0,
+  "scrollCount": 8,
+  "scrollPx": 1658,
+  "scrolls": [
+   {
+    "px": 263,
+    "dir": "down",
+    "container": "page",
+    "why": "read dispatch date"
+   },
+   {
+    "px": 169,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 115,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 163,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 163,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 115,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 182,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 488,
+    "dir": "up",
+    "container": "page",
+    "why": "tap board crop «Σπανάκι»"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Παραγγελίες» #/demo/orders",
+   "sheet «Σπανάκι»",
+   "screen «Παραγγελίες» #/demo/orders"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "tab Παραγγελίες"
+   },
+   {
+    "act": "read",
+    "label": "board heading",
+    "text": "Σήμερα φεύγουν"
+   },
+   {
+    "act": "read",
+    "label": "dispatch date",
+    "text": "Παρ 20 Νοε"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "board crop «Σπανάκι»"
+   },
+   {
+    "act": "tap",
+    "label": "«Φορτώθηκε» for the first client"
+   },
+   {
+    "act": "tap",
+    "label": "close sheet"
+   }
+  ],
+  "facts": [
+   "Board heading: Σήμερα φεύγουν",
+   "Dispatch day: Παρ 20 Νοε",
+   "Client: Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες",
+   "Client: Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες",
+   "Client: Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες",
+   "Client: Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες",
+   "Client: Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες",
+   "Client: Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες",
+   "Buttons in the dispatch section: «‹» «Σήμερα» «Αύριο» «›» «Αντιγραφή για οδηγό»",
+   "Crop sheet: Ποιος παραγγέλνει / Πελάτης Α / 8 κλούβες / Φορτώθηκε / Πελάτης Β / 4 κλούβες / Φορτώθηκε / Πελάτης Δ / 5 κλούβες / Φορτώθηκε / Πελάτης ΣΤ / 3 κλούβες / Φορτώθηκε / Συγκομιδή στην αποθήκη / Στην αποθήκη: 46 / Καλύπτεται από την αποθήκη / Αντιγραφή κειμένου",
+   "Button now: «Φορτώθηκε · αναίρεση»",
+   "Store row Σπανάκι before: «Σπανάκι 46 κλούβες 4 ημ. στην αποθήκη» · after: «Σπανάκι 38 κλούβες · φορτώθηκαν 8 4 ημ. στην αποθήκη»",
+   "Dispatch card of that client after marking: Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+  ],
+  "wallMs": 5967,
+  "klm": {
+   "taps": 4.4,
+   "choices": 1.35,
+   "typing": 0,
+   "scrolling": 2.04
+  },
+  "klmTotal": 7.8,
+  "errors": [],
+  "clock": "2026-11-20T05:00:00Z"
+ },
+ {
+  "id": "O8-noon",
+  "title": "Same at 12:30: what leaves TODAY per client, and can today's load be marked?",
+  "completed": "partly",
+  "blocker": "After 12:00 the board and its crop sheets are for TOMORROW; today's loads are only in the per-client dispatch list, which has no «Φορτώθηκε» action.",
+  "taps": 2,
+  "chars": 0,
+  "choices": 1,
+  "pickers": 0,
+  "scrollCount": 8,
+  "scrollPx": 1658,
+  "scrolls": [
+   {
+    "px": 263,
+    "dir": "down",
+    "container": "page",
+    "why": "read dispatch date"
+   },
+   {
+    "px": 169,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 115,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 163,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 163,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 115,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 182,
+    "dir": "down",
+    "container": "page",
+    "why": "read client card"
+   },
+   {
+    "px": 488,
+    "dir": "up",
+    "container": "page",
+    "why": "tap board crop «Σπανάκι»"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Παραγγελίες» #/demo/orders",
+   "sheet «Σπανάκι»"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "tab Παραγγελίες"
+   },
+   {
+    "act": "read",
+    "label": "board heading",
+    "text": "Αύριο φεύγουν"
+   },
+   {
+    "act": "read",
+    "label": "dispatch date",
+    "text": "Παρ 20 Νοε"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες"
+   },
+   {
+    "act": "read",
+    "label": "client card",
+    "text": "Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "board crop «Σπανάκι»"
+   }
+  ],
+  "facts": [
+   "Board heading: Αύριο φεύγουν",
+   "Dispatch day: Παρ 20 Νοε",
+   "Client: Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες",
+   "Client: Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες",
+   "Client: Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες",
+   "Client: Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες",
+   "Client: Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες",
+   "Client: Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες",
+   "Crop sheet (which day?): Ποιος παραγγέλνει / Πελάτης Α / 8 κλούβες / Φορτώθηκε / Πελάτης Β / 4 κλούβες / Φορτώθηκε / Πελάτης Δ / 5 κλούβες / Φορτώθηκε / Πελάτης ΣΤ / 3 κλούβες / Φορτώθηκε / Συγκομιδή στην αποθήκη / Στην αποθήκη: 46 / Καλύπτεται από την αποθήκη / Αντιγραφή κειμένου"
+  ],
+  "wallMs": 4467,
+  "klm": {
+   "taps": 2.2,
+   "choices": 1.35,
+   "typing": 0,
+   "scrolling": 2.04
+  },
+  "klmTotal": 5.6,
+  "errors": [],
+  "clock": "2026-11-20T10:30:00Z"
+ },
+ {
+  "id": "O9",
+  "title": "How many crates of each crop are in store now, and how old",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 1,
+  "chars": 0,
+  "choices": 0,
+  "pickers": 0,
+  "scrollCount": 4,
+  "scrollPx": 1711,
+  "scrolls": [
+   {
+    "px": 1392,
+    "dir": "down",
+    "container": "page",
+    "why": "read store row"
+   },
+   {
+    "px": 99,
+    "dir": "down",
+    "container": "page",
+    "why": "read store row"
+   },
+   {
+    "px": 99,
+    "dir": "down",
+    "container": "page",
+    "why": "read store row"
+   },
+   {
+    "px": 121,
+    "dir": "down",
+    "container": "page",
+    "why": "read store note"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Παραγγελίες» #/demo/orders"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "tab Παραγγελίες"
+   },
+   {
+    "act": "read",
+    "label": "store row",
+    "text": "Ρόκα 12 κλούβες 6 ημ. στην αποθήκη"
+   },
+   {
+    "act": "read",
+    "label": "store row",
+    "text": "Μαϊντανός 19 κλούβες 5 ημ. στην αποθήκη"
+   },
+   {
+    "act": "read",
+    "label": "store row",
+    "text": "Σπανάκι 46 κλούβες 4 ημ. στην αποθήκη"
+   },
+   {
+    "act": "read",
+    "label": "store note",
+    "text": "Μετρούνται μόνο εγγραφές με προορισμό. Οι παλιές εγγραφές δεν προστίθενται στην αποθήκη."
+   }
+  ],
+  "facts": [
+   "Store: Ρόκα 12 κλούβες 6 ημ. στην αποθήκη",
+   "Store: Μαϊντανός 19 κλούβες 5 ημ. στην αποθήκη",
+   "Store: Σπανάκι 46 κλούβες 4 ημ. στην αποθήκη",
+   "Store notes: Μετρούνται μόνο εγγραφές με προορισμό. Οι παλιές εγγραφές δεν προστίθενται στην αποθήκη."
+  ],
+  "wallMs": 2330,
+  "klm": {
+   "taps": 1.1,
+   "choices": 0,
+   "typing": 0,
+   "scrolling": 2.11
+  },
+  "klmTotal": 3.2,
+  "errors": []
+ },
+ {
+  "id": "O10",
+  "title": "What was sprayed on parcel Πευκάκια in the last 30 days",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 2,
+  "chars": 0,
+  "choices": 1,
+  "pickers": 0,
+  "scrollCount": 4,
+  "scrollPx": 984,
+  "scrolls": [
+   {
+    "px": 70,
+    "dir": "down",
+    "container": "page",
+    "why": "tap parcel Πευκάκια"
+   },
+   {
+    "px": 325,
+    "dir": "down",
+    "container": "page",
+    "why": "read timeline spray event"
+   },
+   {
+    "px": 102,
+    "dir": "down",
+    "container": "page",
+    "why": "read timeline spray event"
+   },
+   {
+    "px": 487,
+    "dir": "down",
+    "container": "page",
+    "why": "read oldest event (to be sure nothing older inside 30 days is cut)"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "screen «Χωράφια» #/demo/parcels",
+   "screen «Πευκάκια» #/demo/parcels"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "tab Χωράφια"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "parcel Πευκάκια"
+   },
+   {
+    "act": "read",
+    "label": "timeline spray event",
+    "text": "Ψεκασμός: Αζοξυστροβίνη 25% SC · Σπανάκι · είσοδος μετά τις Σάβ 21 Νοε, 09:00 · συγκομιδή μετά τις Παρ 4 Δεκ, 09:00 09:00"
+   },
+   {
+    "act": "read",
+    "label": "timeline spray event",
+    "text": "Ψεκασμός: Σπινοσάντ 48% SC · Ρόκα · είσοδος μετά τις Πέμ 19 Νοε, 21:00 · συγκομιδή μετά τις Κυρ 22 Νοε, 09:00 Πέμ 19 Νοε, 09:00"
+   },
+   {
+    "act": "read",
+    "label": "oldest event (to be sure nothing older inside 30 days is cut)",
+    "text": "Σπορά: Ρόκα Δευ 19 Οκτ"
+   }
+  ],
+  "facts": [
+   "Timeline events shown: 10",
+   "Spray event: Ψεκασμός: Αζοξυστροβίνη 25% SC · Σπανάκι · είσοδος μετά τις Σάβ 21 Νοε, 09:00 · συγκομιδή μετά τις Παρ 4 Δεκ, 09:00 09:00",
+   "Spray event: Ψεκασμός: Σπινοσάντ 48% SC · Ρόκα · είσοδος μετά τις Πέμ 19 Νοε, 21:00 · συγκομιδή μετά τις Κυρ 22 Νοε, 09:00 Πέμ 19 Νοε, 09:00",
+   "Oldest event shown: Σπορά: Ρόκα Δευ 19 Οκτ"
+  ],
+  "wallMs": 3429,
+  "klm": {
+   "taps": 2.2,
+   "choices": 1.35,
+   "typing": 0,
+   "scrolling": 1.21
+  },
+  "klmTotal": 4.8,
+  "errors": []
+ },
+ {
+  "id": "O11",
+  "title": "Can I spray this afternoon? (wind / gust / rain, what the app shows)",
+  "completed": "yes (information only)",
+  "blocker": "The app shows numbers; it gives no verdict (correct while thresholds are unsigned).",
+  "taps": 3,
+  "chars": 0,
+  "choices": 2,
+  "pickers": 0,
+  "scrollCount": 2,
+  "scrollPx": 643,
+  "scrolls": [
+   {
+    "px": 252,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "tap hour 15:00"
+   },
+   {
+    "px": 391,
+    "dir": "down",
+    "container": "ds-sheet-body",
+    "why": "tap hour 18:00"
+   }
+  ],
+  "screens": [
+   "screen «Σήμερα» #/demo/today",
+   "sheet «Καιρός»"
+  ],
+  "steps": [
+   {
+    "act": "read",
+    "label": "weather tiles",
+    "text": "3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή"
+   },
+   {
+    "act": "tap",
+    "label": "weather card"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "hour 15:00"
+   },
+   {
+    "act": "read",
+    "label": "hour 15:00 detail",
+    "text": "15:00 17 °C"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "hour 18:00"
+   },
+   {
+    "act": "read",
+    "label": "hour 18:00 detail",
+    "text": "18:00 11 °C"
+   }
+  ],
+  "facts": [
+   "Σήμερα tiles: 3–17 °C Σήμερα 6 km/h Ριπές 14 74% Υγρασία 0 mm Βροχή",
+   "Hour 15:00: 17 °C Θερμοκρασία 17 °C Άνεμος 22 km/h Άνεμος από Ν · 180° Ριπές 34 km/h Υγρασία 48% Πιθανότητα βροχής 30% Βροχή αυτή την ώρα 0,2 mm",
+   "Hour 18:00: 11 °C Θερμοκρασία 11 °C Άνεμος 14 km/h Άνεμος από ΝΔ · 225° Ριπές 22 km/h Υγρασία 60% Πιθανότητα βροχής 40% Βροχή αυτή την ώρα 0,4 mm",
+   "Verdict words in the sheet (κατάλληλ/ακατάλληλ/μην ψεκάσετε/ok): none",
+   "Source/issue lines: Πηγή: δεδομένα επίδειξης (χωρίς πηγή) · Εκδόθηκε: άγνωστο: δεν αναγράφεται ώρα έκδοσης"
+  ],
+  "wallMs": 2755,
+  "klm": {
+   "taps": 3.3,
+   "choices": 2.7,
+   "typing": 0,
+   "scrolling": 0.79
+  },
+  "klmTotal": 6.8,
+  "errors": []
+ },
+ {
+  "id": "W1",
+  "title": "Worker (Νίκος): see own jobs today and mark one done",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 4,
+  "chars": 0,
+  "choices": 1,
+  "pickers": 1,
+  "scrollCount": 3,
+  "scrollPx": 1487,
+  "scrolls": [
+   {
+    "px": 261,
+    "dir": "down",
+    "container": "page",
+    "why": "read job card"
+   },
+   {
+    "px": 908,
+    "dir": "down",
+    "container": "page",
+    "why": "read recurring today"
+   },
+   {
+    "px": 318,
+    "dir": "up",
+    "container": "page",
+    "why": "tap ✓ Έγινε"
+   }
+  ],
+  "screens": [
+   "worker screen · Δουλειές"
+  ],
+  "steps": [
+   {
+    "act": "read",
+    "label": "job card",
+    "text": "Bacillus thuringiensis υποείδος kurstaki WG Τετ 18 Νοε Μαϊντανός · Λάκκα Δόση: 0,1 kg/στρ. Το προϊόν και η δόση ορίζονται από τον υπεύθυνο. Δεν αλλάζουν εδώ. ✓ Έγινε ✗ Δεν έγινε"
+   },
+   {
+    "act": "read",
+    "label": "recurring today",
+    "text": "Επαναλαμβανόμενες σήμερα Καθαρισμός αποθήκης"
+   },
+   {
+    "act": "tap",
+    "label": "✓ Έγινε"
+   },
+   {
+    "act": "picker",
+    "label": "Έναρξη ψεκασμού (picker)",
+    "text": "2026-11-20T11:30"
+   },
+   {
+    "act": "tap",
+    "label": "confirm"
+   }
+  ],
+  "facts": [
+   "Job card: Bacillus thuringiensis υποείδος kurstaki WG Τετ 18 Νοε Μαϊντανός · Λάκκα Δόση: 0,1 kg/στρ. Το προϊόν και η δόση ορίζονται από τον υπεύθυνο. Δεν αλλάζουν εδώ. ✓ Έγινε ✗ Δεν έγινε",
+   "Recurring today: Επαναλαμβανόμενες σήμερα Καθαρισμός αποθήκης",
+   "Start field value before: «» · end field: «2026-11-20T12:30»",
+   "Toast right after confirm: Θα καταγραφεί σε 10″. Αναίρεση",
+   "Job still listed under today right after confirm: false",
+   "«Έχουν γίνει» after the 10 s hold: Bacillus thuringiensis υποείδος kurstaki WG Έγινε · 12:30 | Προπυζαμίδη 40% SC Έγινε · Τρί 17 Νοε, 09:00 | Μανδιπροπαμίδη 25% SC Έγινε · Πέμ 5 Νοε, 09:00 | Bacillus amyloliquefaciens QST 713, 1,34% SC Έγινε · Σάβ 31 Οκτ, 09:00"
+  ],
+  "wallMs": 2667,
+  "klm": {
+   "taps": 4.4,
+   "choices": 1.35,
+   "typing": 0,
+   "scrolling": 1.83
+  },
+  "klmTotal": 7.6,
+  "errors": []
+ },
+ {
+  "id": "W2",
+  "title": "Worker (Νίκος): record a harvest of 12 crates of Σπανάκι (Μεγάλος Κάμπος) to the store",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 7,
+  "chars": 0,
+  "choices": 2,
+  "pickers": 0,
+  "scrollCount": 3,
+  "scrollPx": 1076,
+  "scrolls": [
+   {
+    "px": 136,
+    "dir": "down",
+    "container": "page",
+    "why": "tap chip Σπανάκι"
+   },
+   {
+    "px": 835,
+    "dir": "down",
+    "container": "page",
+    "why": "tap +10"
+   },
+   {
+    "px": 105,
+    "dir": "down",
+    "container": "page",
+    "why": "tap Αποθήκη"
+   }
+  ],
+  "screens": [
+   "worker screen · Δουλειές",
+   "worker screen · Συγκομιδή"
+  ],
+  "steps": [
+   {
+    "act": "tap",
+    "label": "tab Συγκομιδή"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "chip Σπανάκι"
+   },
+   {
+    "act": "tap",
+    "label": "+10"
+   },
+   {
+    "act": "tap",
+    "label": "+"
+   },
+   {
+    "act": "tap",
+    "label": "+"
+   },
+   {
+    "act": "tap (choice)",
+    "label": "Αποθήκη"
+   },
+   {
+    "act": "tap",
+    "label": "Καταγραφή (save)"
+   }
+  ],
+  "facts": [
+   "Counter shows: 12",
+   "Confirmation after save: «Καταγράφηκαν 12 κλούβες – Σπανάκι» is OUT of view (its top is at -691 px of the viewport; a scroll of 699 px would be needed to see it)"
+  ],
+  "wallMs": 5121,
+  "klm": {
+   "taps": 7.7,
+   "choices": 2.7,
+   "typing": 0,
+   "scrolling": 1.33
+  },
+  "klmTotal": 11.7,
+  "errors": []
+ },
+ {
+  "id": "W3",
+  "title": "Worker: is parcel Πευκάκια safe to enter? and Λάκκα?",
+  "completed": "yes",
+  "blocker": "",
+  "taps": 0,
+  "chars": 0,
+  "choices": 0,
+  "pickers": 0,
+  "scrollCount": 0,
+  "scrollPx": 0,
+  "scrolls": [],
+  "screens": [
+   "worker screen · Δουλειές"
+  ],
+  "steps": [
+   {
+    "act": "read",
+    "label": "REI line",
+    "text": "Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00"
+   }
+  ],
+  "facts": [
+   "REI/blocked lines on the worker jobs screen: 1",
+   "Line: Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00",
+   "Λάκκα: no line names it, so the screen says nothing about it (safe is shown only as the absence of a line)."
+  ],
+  "wallMs": 36,
+  "klm": {
+   "taps": 0,
+   "choices": 0,
+   "typing": 0,
+   "scrolling": 0
+  },
+  "klmTotal": 0,
+  "errors": []
+ }
+]

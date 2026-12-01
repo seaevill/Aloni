@@ -1,0 +1,67 @@
+{
+ "id": "O4",
+ "title": "Record a harvest: 12 crates of Σπανάκι from Μεγάλος Κάμπος, cut by Νίκος, to the store",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 6,
+ "chars": 2,
+ "choices": 3,
+ "pickers": 0,
+ "scrollCount": 1,
+ "scrollPx": 364,
+ "scrolls": [
+  {
+   "px": 364,
+   "dir": "down",
+   "container": "page",
+   "why": "type Κλούβες"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Καταγραφή συγκομιδής» #/demo/today",
+  "screen «Σήμερα» #/demo/today"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "Καταγραφή συγκομιδής"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "chip Σπανάκι (Μεγάλος Κάμπος)"
+  },
+  {
+   "act": "type",
+   "label": "Κλούβες",
+   "text": "12"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "Ποιος έκοψε: Νίκος"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "Πού πήγαν: Αποθήκη"
+  },
+  {
+   "act": "tap",
+   "label": "Καταγραφή (save)"
+  }
+ ],
+ "facts": [
+  "Date/time field pre-filled: 2026-11-20T12:30",
+  "Confirmation after save: «Η συγκομιδή καταγράφηκε.» is OUT of view (its top is at -983 px of the viewport; a scroll of 991 px would be needed to see it)",
+  "Where-saved line: not present",
+  "Screen after save: screen «Σήμερα» #/demo/today, scrollY=1115"
+ ],
+ "wallMs": 4067,
+ "klm": {
+  "taps": 6.6,
+  "choices": 4.05,
+  "typing": 0.56,
+  "scrolling": 0.45
+ },
+ "klmTotal": 11.7,
+ "errors": []
+}

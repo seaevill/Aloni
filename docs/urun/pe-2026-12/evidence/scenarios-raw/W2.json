@@ -1,0 +1,79 @@
+{
+ "id": "W2",
+ "title": "Worker (Νίκος): record a harvest of 12 crates of Σπανάκι (Μεγάλος Κάμπος) to the store",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 7,
+ "chars": 0,
+ "choices": 2,
+ "pickers": 0,
+ "scrollCount": 3,
+ "scrollPx": 1076,
+ "scrolls": [
+  {
+   "px": 136,
+   "dir": "down",
+   "container": "page",
+   "why": "tap chip Σπανάκι"
+  },
+  {
+   "px": 835,
+   "dir": "down",
+   "container": "page",
+   "why": "tap +10"
+  },
+  {
+   "px": 105,
+   "dir": "down",
+   "container": "page",
+   "why": "tap Αποθήκη"
+  }
+ ],
+ "screens": [
+  "worker screen · Δουλειές",
+  "worker screen · Συγκομιδή"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "tab Συγκομιδή"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "chip Σπανάκι"
+  },
+  {
+   "act": "tap",
+   "label": "+10"
+  },
+  {
+   "act": "tap",
+   "label": "+"
+  },
+  {
+   "act": "tap",
+   "label": "+"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "Αποθήκη"
+  },
+  {
+   "act": "tap",
+   "label": "Καταγραφή (save)"
+  }
+ ],
+ "facts": [
+  "Counter shows: 12",
+  "Confirmation after save: «Καταγράφηκαν 12 κλούβες – Σπανάκι» is OUT of view (its top is at -691 px of the viewport; a scroll of 699 px would be needed to see it)"
+ ],
+ "wallMs": 5121,
+ "klm": {
+  "taps": 7.7,
+  "choices": 2.7,
+  "typing": 0,
+  "scrolling": 1.33
+ },
+ "klmTotal": 11.7,
+ "errors": []
+}

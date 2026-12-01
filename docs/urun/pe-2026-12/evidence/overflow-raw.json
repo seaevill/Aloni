@@ -1,0 +1,455 @@
+{
+ "el:today": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Επίδειξη – φανταστικά στοιχεία",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   },
+   {
+    "tag": "span",
+    "tid": "weather-open",
+    "text": "Καιρός",
+    "sw": 54,
+    "cw": 2,
+    "y": 137
+   }
+  ]
+ },
+ "el:crops": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Επίδειξη – φανταστικά στοιχεία",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Κλούβες που κόπηκαν, 7 ημέρες",
+    "sw": 259,
+    "cw": 2,
+    "y": 397
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Κλούβες που κόπηκαν, 7 ημέρες",
+    "sw": 259,
+    "cw": 2,
+    "y": 491
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Κλούβες που κόπηκαν, 7 ημέρες",
+    "sw": 259,
+    "cw": 2,
+    "y": 584
+   }
+  ]
+ },
+ "el:parcels": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Επίδειξη – φανταστικά στοιχεία",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "el:orders": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "section",
+    "tid": "orders-tab",
+    "text": "Παραγγελίες Επίδειξη – φανταστικά στοιχεία Αύριο φεύγουν Άνη",
+    "sw": 359,
+    "cw": 343,
+    "y": 0
+   },
+   {
+    "tag": "div",
+    "tid": "orders-tab",
+    "text": "Επίδειξη – φανταστικά στοιχεία",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "el:more": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Επίδειξη – φανταστικά στοιχεία",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "el:harvestForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Επίδειξη – φανταστικά στοιχεία",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   },
+   {
+    "tag": "button",
+    "tid": "harvest-chip",
+    "text": "Μαϊντανός Προγραμματισμένη",
+    "sw": 192,
+    "cw": 164,
+    "y": 984
+   }
+  ]
+ },
+ "el:sprayForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Επίδειξη – φανταστικά στοιχεία",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "el:jobForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Επίδειξη – φανταστικά στοιχεία",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "el:workerHarvest": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "button",
+    "tid": "harvest-chip",
+    "text": "Μαϊντανός Προγραμματισμένη",
+    "sw": 192,
+    "cw": 164,
+    "y": 1976
+   }
+  ]
+ },
+ "tr:today": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – hayali veriler",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   },
+   {
+    "tag": "span",
+    "tid": "weather-open",
+    "text": "Hava",
+    "sw": 39,
+    "cw": 2,
+    "y": 137
+   }
+  ]
+ },
+ "tr:crops": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – hayali veriler",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Son 7 günde kesilen kasa",
+    "sw": 200,
+    "cw": 2,
+    "y": 397
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Son 7 günde kesilen kasa",
+    "sw": 200,
+    "cw": 2,
+    "y": 491
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Son 7 günde kesilen kasa",
+    "sw": 200,
+    "cw": 2,
+    "y": 584
+   }
+  ]
+ },
+ "tr:parcels": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – hayali veriler",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "tr:orders": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "section",
+    "tid": "orders-tab",
+    "text": "Siparişler Demo – hayali veriler Yarın çıkacaklar Dereotu 1½",
+    "sw": 359,
+    "cw": 343,
+    "y": 0
+   },
+   {
+    "tag": "div",
+    "tid": "orders-tab",
+    "text": "Demo – hayali veriler",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "tr:more": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – hayali veriler",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "tr:harvestForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – hayali veriler",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "tr:sprayForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – hayali veriler",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "tr:jobForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – hayali veriler",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "en:today": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – fictional data",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   },
+   {
+    "tag": "span",
+    "tid": "weather-open",
+    "text": "Weather",
+    "sw": 63,
+    "cw": 2,
+    "y": 137
+   }
+  ]
+ },
+ "en:crops": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – fictional data",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Crates cut, 7 days",
+    "sw": 142,
+    "cw": 2,
+    "y": 397
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Crates cut, 7 days",
+    "sw": 142,
+    "cw": 2,
+    "y": 491
+   },
+   {
+    "tag": "span",
+    "tid": "crop-crates7",
+    "text": "Crates cut, 7 days",
+    "sw": 142,
+    "cw": 2,
+    "y": 584
+   }
+  ]
+ },
+ "en:parcels": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – fictional data",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "en:orders": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "section",
+    "tid": "orders-tab",
+    "text": "Orders Demo – fictional data Leaving tomorrow Dill 1½ short ",
+    "sw": 359,
+    "cw": 343,
+    "y": 0
+   },
+   {
+    "tag": "div",
+    "tid": "orders-tab",
+    "text": "Demo – fictional data",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "en:more": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – fictional data",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "en:harvestForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – fictional data",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "en:sprayForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – fictional data",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ },
+ "en:jobForm": {
+  "docW": 375,
+  "items": [
+   {
+    "tag": "div",
+    "tid": "",
+    "text": "Demo – fictional data",
+    "sw": 359,
+    "cw": 343,
+    "y": 52
+   }
+  ]
+ }
+}

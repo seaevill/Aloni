@@ -1,0 +1,37 @@
+{
+ "id": "W3",
+ "title": "Worker: is parcel Πευκάκια safe to enter? and Λάκκα?",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 0,
+ "chars": 0,
+ "choices": 0,
+ "pickers": 0,
+ "scrollCount": 0,
+ "scrollPx": 0,
+ "scrolls": [],
+ "screens": [
+  "worker screen · Δουλειές"
+ ],
+ "steps": [
+  {
+   "act": "read",
+   "label": "REI line",
+   "text": "Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00"
+  }
+ ],
+ "facts": [
+  "REI/blocked lines on the worker jobs screen: 1",
+  "Line: Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00",
+  "Λάκκα: no line names it, so the screen says nothing about it (safe is shown only as the absence of a line)."
+ ],
+ "wallMs": 36,
+ "klm": {
+  "taps": 0,
+  "choices": 0,
+  "typing": 0,
+  "scrolling": 0
+ },
+ "klmTotal": 0,
+ "errors": []
+}

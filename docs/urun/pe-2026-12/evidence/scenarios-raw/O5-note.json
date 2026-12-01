@@ -1,0 +1,65 @@
+{
+ "id": "O5-note",
+ "title": "Closest substitute for O5: a note for tomorrow «Βοτάνισμα Λάκκα - Νίκος» in the «Εργασίες» sheet",
+ "completed": "partly",
+ "blocker": "No job kind other than spraying can be created (the job form has no kind choice and requires product, dose and unit). Substitute executed: a free-text note for tomorrow, which is not assigned to anyone.",
+ "taps": 3,
+ "chars": 23,
+ "choices": 0,
+ "pickers": 0,
+ "scrollCount": 3,
+ "scrollPx": 2117,
+ "scrolls": [
+  {
+   "px": 778,
+   "dir": "down",
+   "container": "page",
+   "why": "tap «Αύριο 2 · Αργότερα 2» (Εργασίες sheet)"
+  },
+  {
+   "px": 1271,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "type Τι να γίνει αύριο;"
+  },
+  {
+   "px": 68,
+   "dir": "down",
+   "container": "ds-sheet-body",
+   "why": "tap Σημείωση για αύριο (add)"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "sheet «Εργασίες»"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "«Αύριο 2 · Αργότερα 2» (Εργασίες sheet)"
+  },
+  {
+   "act": "type",
+   "label": "Τι να γίνει αύριο;",
+   "text": "Βοτάνισμα Λάκκα - Νίκος"
+  },
+  {
+   "act": "tap",
+   "label": "Σημείωση για αύριο (add)"
+  }
+ ],
+ "facts": [
+  "Saved note: «Βοτάνισμα Λάκκα - Νίκος Σάβ 21 Νοε» is in view",
+  "The note has no worker field and no parcel field; the worker's name exists only inside the free text."
+ ],
+ "wallMs": 2961,
+ "klm": {
+  "taps": 3.3,
+  "choices": 0,
+  "typing": 6.44,
+  "scrolling": 2.61
+ },
+ "klmTotal": 12.3,
+ "errors": [],
+ "clock": "2026-11-20T10:30:00Z"
+}

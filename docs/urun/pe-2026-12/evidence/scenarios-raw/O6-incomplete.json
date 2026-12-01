@@ -1,0 +1,63 @@
+{
+ "id": "O6-incomplete",
+ "title": "Spray record with a product whose label data is incomplete (Πράσο · Ανατολικό + Σπινοσάντ 48% SC)",
+ "completed": "stopped",
+ "blocker": "Dose would have to be typed by hand (no label dose to copy); not done, by rule.",
+ "taps": 3,
+ "chars": 0,
+ "choices": 2,
+ "pickers": 0,
+ "scrollCount": 2,
+ "scrollPx": 561,
+ "scrolls": [
+  {
+   "px": 273,
+   "dir": "down",
+   "container": "page",
+   "why": "tap product Σπινοσάντ 48% SC"
+  },
+  {
+   "px": 288,
+   "dir": "down",
+   "container": "page",
+   "why": "read label card"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Νέος ψεκασμός» #/demo/today"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "Νέος ψεκασμός"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "planting Πράσο · Ανατολικό"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "product Σπινοσάντ 48% SC"
+  },
+  {
+   "act": "read",
+   "label": "label card",
+   "text": "Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργεια ΑΠΟΚΛΕΙΣΜΕΝΟ: λείπουν στοιχεία ετικέτας, δεν μπορεί να χρησιμοποιηθεί Δόση: 0,025 L/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 12 ώρες Μέγιστες εφαρμογές: Δεν έχει συμπληρωθεί"
+  }
+ ],
+ "facts": [
+  "Label card: Ετικέτα για αυτό το προϊόν και αυτή την καλλιέργεια ΑΠΟΚΛΕΙΣΜΕΝΟ: λείπουν στοιχεία ετικέτας, δεν μπορεί να χρησιμοποιηθεί Δόση: 0,025 L/στρ. Αναμονή πριν από τη συγκομιδή: 7 ημέρες Επανείσοδος στο χωράφι: 12 ώρες Μέγιστες εφαρμογές: Δεν έχει συμπληρωθεί",
+  "«Ίδια με την ετικέτα» button present: true",
+  "Visible alerts/badges: Λείπει ο αριθμός έγκρισης του προϊόντος (χρειάζεται για τον έλεγχο) | ΑΠΟΚΛΕΙΣΜΕΝΟ: λείπουν στοιχεία ετικέτας, δεν μπορεί να χρησιμοποιηθεί"
+ ],
+ "wallMs": 2493,
+ "klm": {
+  "taps": 3.3,
+  "choices": 2.7,
+  "typing": 0,
+  "scrolling": 0.69
+ },
+ "klmTotal": 6.7,
+ "errors": []
+}

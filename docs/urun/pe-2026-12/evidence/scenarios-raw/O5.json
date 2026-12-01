@@ -1,0 +1,44 @@
+{
+ "id": "O5",
+ "title": "Create a job for tomorrow (weeding Λάκκα) and assign it to Νίκος",
+ "completed": "no",
+ "blocker": "The job form («+ Ανάθεση», also «+» → «Εργασία για αύριο») plans a SPRAY only: plantings, product, worker, date, dose, unit. There is no job kind such as weeding. See O5-note for the closest substitute and O5-spray for a spray job.",
+ "taps": 1,
+ "chars": 0,
+ "choices": 0,
+ "pickers": 0,
+ "scrollCount": 1,
+ "scrollPx": 520,
+ "scrolls": [
+  {
+   "px": 520,
+   "dir": "down",
+   "container": "page",
+   "why": "tap + Ανάθεση"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Ανάθεση εργασίας» #/demo/today"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "+ Ανάθεση"
+  }
+ ],
+ "facts": [
+  "Job form sections: Φυτεύσεις για ψεκασμό | Προϊόν | Ποιος θα ψεκάσει | Μονάδα δόσης",
+  "A job-kind choice (weeding/other) on the form: absent: the form is for a spray only (plantings, product, dose, unit)"
+ ],
+ "wallMs": 1230,
+ "klm": {
+  "taps": 1.1,
+  "choices": 0,
+  "typing": 0,
+  "scrolling": 0.64
+ },
+ "klmTotal": 1.7,
+ "errors": [],
+ "clock": "2026-11-20T10:30:00Z"
+}

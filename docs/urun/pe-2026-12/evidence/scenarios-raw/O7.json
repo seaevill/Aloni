@@ -1,0 +1,74 @@
+{
+ "id": "O7",
+ "title": "Add an order: a client wants 10 crates of spinach tomorrow (Πελάτης Α)",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 6,
+ "chars": 2,
+ "choices": 2,
+ "pickers": 0,
+ "scrollCount": 2,
+ "scrollPx": 2214,
+ "scrolls": [
+  {
+   "px": 1909,
+   "dir": "down",
+   "container": "page",
+   "why": "tap Πελάτες"
+  },
+  {
+   "px": 305,
+   "dir": "down",
+   "container": "page",
+   "why": "type Κλούβες"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Παραγγελίες» #/demo/orders",
+  "screen «Πελάτες» #/demo/orders",
+  "screen «Πελάτης Α» #/demo/orders"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "tab Παραγγελίες"
+  },
+  {
+   "act": "tap",
+   "label": "Πελάτες"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "Πελάτης Α"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "crop Σπανάκι"
+  },
+  {
+   "act": "type",
+   "label": "Κλούβες",
+   "text": "10"
+  },
+  {
+   "act": "tap",
+   "label": "Αποθήκευση"
+  }
+ ],
+ "facts": [
+  "Crop chips offered: 17",
+  "Day pre-filled: 2026-11-21",
+  "Confirmation after save: «Η παραγγελία καταχωρίστηκε.» is in view",
+  "Order list on the page after save: Σάβ 21 Νοε · Σπανάκι · 10 κλούβες"
+ ],
+ "wallMs": 5213,
+ "klm": {
+  "taps": 6.6,
+  "choices": 2.7,
+  "typing": 0.56,
+  "scrolling": 2.73
+ },
+ "klmTotal": 12.6,
+ "errors": []
+}

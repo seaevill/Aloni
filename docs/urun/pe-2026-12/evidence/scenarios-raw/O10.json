@@ -1,0 +1,83 @@
+{
+ "id": "O10",
+ "title": "What was sprayed on parcel Πευκάκια in the last 30 days",
+ "completed": "yes",
+ "blocker": "",
+ "taps": 2,
+ "chars": 0,
+ "choices": 1,
+ "pickers": 0,
+ "scrollCount": 4,
+ "scrollPx": 984,
+ "scrolls": [
+  {
+   "px": 70,
+   "dir": "down",
+   "container": "page",
+   "why": "tap parcel Πευκάκια"
+  },
+  {
+   "px": 325,
+   "dir": "down",
+   "container": "page",
+   "why": "read timeline spray event"
+  },
+  {
+   "px": 102,
+   "dir": "down",
+   "container": "page",
+   "why": "read timeline spray event"
+  },
+  {
+   "px": 487,
+   "dir": "down",
+   "container": "page",
+   "why": "read oldest event (to be sure nothing older inside 30 days is cut)"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Χωράφια» #/demo/parcels",
+  "screen «Πευκάκια» #/demo/parcels"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "tab Χωράφια"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "parcel Πευκάκια"
+  },
+  {
+   "act": "read",
+   "label": "timeline spray event",
+   "text": "Ψεκασμός: Αζοξυστροβίνη 25% SC · Σπανάκι · είσοδος μετά τις Σάβ 21 Νοε, 09:00 · συγκομιδή μετά τις Παρ 4 Δεκ, 09:00 09:00"
+  },
+  {
+   "act": "read",
+   "label": "timeline spray event",
+   "text": "Ψεκασμός: Σπινοσάντ 48% SC · Ρόκα · είσοδος μετά τις Πέμ 19 Νοε, 21:00 · συγκομιδή μετά τις Κυρ 22 Νοε, 09:00 Πέμ 19 Νοε, 09:00"
+  },
+  {
+   "act": "read",
+   "label": "oldest event (to be sure nothing older inside 30 days is cut)",
+   "text": "Σπορά: Ρόκα Δευ 19 Οκτ"
+  }
+ ],
+ "facts": [
+  "Timeline events shown: 10",
+  "Spray event: Ψεκασμός: Αζοξυστροβίνη 25% SC · Σπανάκι · είσοδος μετά τις Σάβ 21 Νοε, 09:00 · συγκομιδή μετά τις Παρ 4 Δεκ, 09:00 09:00",
+  "Spray event: Ψεκασμός: Σπινοσάντ 48% SC · Ρόκα · είσοδος μετά τις Πέμ 19 Νοε, 21:00 · συγκομιδή μετά τις Κυρ 22 Νοε, 09:00 Πέμ 19 Νοε, 09:00",
+  "Oldest event shown: Σπορά: Ρόκα Δευ 19 Οκτ"
+ ],
+ "wallMs": 3429,
+ "klm": {
+  "taps": 2.2,
+  "choices": 1.35,
+  "typing": 0,
+  "scrolling": 1.21
+ },
+ "klmTotal": 4.8,
+ "errors": []
+}

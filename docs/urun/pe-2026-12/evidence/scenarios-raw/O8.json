@@ -1,0 +1,151 @@
+{
+ "id": "O8",
+ "title": "What leaves TODAY for each client, is it ready, and mark one load as loaded (clock 07:00, before the 12:00 switch)",
+ "completed": "partly",
+ "blocker": "A load can be marked «Φορτώθηκε» per client AND per crop, only from the crop sheet of the board (one crop at a time); the per-client dispatch list has no such action and no ready/not-ready state; there is no «delivered» state.",
+ "taps": 4,
+ "chars": 0,
+ "choices": 1,
+ "pickers": 0,
+ "scrollCount": 8,
+ "scrollPx": 1658,
+ "scrolls": [
+  {
+   "px": 263,
+   "dir": "down",
+   "container": "page",
+   "why": "read dispatch date"
+  },
+  {
+   "px": 169,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 115,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 163,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 163,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 115,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 182,
+   "dir": "down",
+   "container": "page",
+   "why": "read client card"
+  },
+  {
+   "px": 488,
+   "dir": "up",
+   "container": "page",
+   "why": "tap board crop «Σπανάκι»"
+  }
+ ],
+ "screens": [
+  "screen «Σήμερα» #/demo/today",
+  "screen «Παραγγελίες» #/demo/orders",
+  "sheet «Σπανάκι»",
+  "screen «Παραγγελίες» #/demo/orders"
+ ],
+ "steps": [
+  {
+   "act": "tap",
+   "label": "tab Παραγγελίες"
+  },
+  {
+   "act": "read",
+   "label": "board heading",
+   "text": "Σήμερα φεύγουν"
+  },
+  {
+   "act": "read",
+   "label": "dispatch date",
+   "text": "Παρ 20 Νοε"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες"
+  },
+  {
+   "act": "read",
+   "label": "client card",
+   "text": "Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες"
+  },
+  {
+   "act": "tap (choice)",
+   "label": "board crop «Σπανάκι»"
+  },
+  {
+   "act": "tap",
+   "label": "«Φορτώθηκε» for the first client"
+  },
+  {
+   "act": "tap",
+   "label": "close sheet"
+  }
+ ],
+ "facts": [
+  "Board heading: Σήμερα φεύγουν",
+  "Dispatch day: Παρ 20 Νοε",
+  "Client: Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες",
+  "Client: Πελάτης Β Σπανάκι: 4 Μαϊντανός: 4 = 8 κλούβες",
+  "Client: Πελάτης Γ Ρόκα: 6 σε αναμονή Μαϊντανός: 3 = 9 κλούβες",
+  "Client: Πελάτης Δ Σπανάκι: 5 Αντίδια: 2 σε αναμονή = 7 κλούβες",
+  "Client: Πελάτης Ε Μαϊντανός: 5 Άνηθος: 1½ = 6½ κλούβες",
+  "Client: Πελάτης ΣΤ Σπανάκι: 3 Ρόκα: 2 σε αναμονή Μαϊντανός: 2 = 7 κλούβες",
+  "Buttons in the dispatch section: «‹» «Σήμερα» «Αύριο» «›» «Αντιγραφή για οδηγό»",
+  "Crop sheet: Ποιος παραγγέλνει / Πελάτης Α / 8 κλούβες / Φορτώθηκε / Πελάτης Β / 4 κλούβες / Φορτώθηκε / Πελάτης Δ / 5 κλούβες / Φορτώθηκε / Πελάτης ΣΤ / 3 κλούβες / Φορτώθηκε / Συγκομιδή στην αποθήκη / Στην αποθήκη: 46 / Καλύπτεται από την αποθήκη / Αντιγραφή κειμένου",
+  "Button now: «Φορτώθηκε · αναίρεση»",
+  "Store row Σπανάκι before: «Σπανάκι 46 κλούβες 4 ημ. στην αποθήκη» · after: «Σπανάκι 38 κλούβες · φορτώθηκαν 8 4 ημ. στην αποθήκη»",
+  "Dispatch card of that client after marking: Πελάτης Α Σπανάκι: 8 Ρόκα: 2½ σε αναμονή = 10½ κλούβες"
+ ],
+ "wallMs": 5967,
+ "klm": {
+  "taps": 4.4,
+  "choices": 1.35,
+  "typing": 0,
+  "scrolling": 2.04
+ },
+ "klmTotal": 7.8,
+ "errors": [],
+ "clock": "2026-11-20T05:00:00Z"
+}

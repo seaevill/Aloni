@@ -1,0 +1,187 @@
+{
+  "conditions": {
+    "cpuSlowdown": 4,
+    "network": "DevTools Fast 3G (562.5 ms RTT, 1.44 Mbit/s down, 0.675 Mbit/s up)",
+    "browser": "Chromium (headless) — NOT an iPhone",
+    "server": "vite preview, no compression"
+  },
+  "table": [
+    {
+      "label": "cold, new phone, empty farm",
+      "runs": 3,
+      "contentMs": [
+        2952,
+        2952,
+        3003
+      ],
+      "contentMedian": 2952,
+      "fcpMedian": 2012,
+      "jsKB": 219,
+      "cssKB": 15,
+      "allKB": 243,
+      "requests": 18,
+      "controlled": [
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "label": "warm (SW cache), empty farm",
+      "runs": 3,
+      "contentMs": [
+        715,
+        651,
+        686
+      ],
+      "contentMedian": 686,
+      "fcpMedian": 172,
+      "jsKB": 0,
+      "cssKB": 0,
+      "allKB": 0,
+      "requests": 35,
+      "controlled": [
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "label": "warm (SW cache), Demo farm data",
+      "runs": 3,
+      "contentMs": [
+        651,
+        760,
+        635
+      ],
+      "contentMedian": 651,
+      "fcpMedian": 328,
+      "jsKB": 0,
+      "cssKB": 0,
+      "allKB": 0,
+      "requests": 36,
+      "controlled": [
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "sizes": {
+    "firstScreenJsRawKB": 666,
+    "firstScreenJsGzipKB": 202,
+    "firstScreenCssGzipKB": 14,
+    "allJsGzipKB": 638,
+    "allCssGzipKB": 26
+  },
+  "raw": [
+    {
+      "label": "cold, new phone, empty farm",
+      "content": 2952,
+      "fcp": 2012,
+      "dcl": 2650,
+      "controlled": false,
+      "jsBytesNet": 224370,
+      "cssBytesNet": 15417,
+      "allBytesNet": 248625,
+      "requests": 18,
+      "fromSW": 0
+    },
+    {
+      "label": "warm (SW cache), empty farm",
+      "content": 715,
+      "fcp": 176,
+      "dcl": 347,
+      "controlled": true,
+      "jsBytesNet": 0,
+      "cssBytesNet": 0,
+      "allBytesNet": 0,
+      "requests": 35,
+      "fromSW": 35
+    },
+    {
+      "label": "warm (SW cache), Demo farm data",
+      "content": 651,
+      "fcp": 100,
+      "dcl": 303,
+      "controlled": true,
+      "jsBytesNet": 0,
+      "cssBytesNet": 0,
+      "allBytesNet": 0,
+      "requests": 36,
+      "fromSW": 35
+    },
+    {
+      "label": "cold, new phone, empty farm",
+      "content": 2952,
+      "fcp": 1988,
+      "dcl": 2643,
+      "controlled": false,
+      "jsBytesNet": 224370,
+      "cssBytesNet": 15417,
+      "allBytesNet": 248625,
+      "requests": 18,
+      "fromSW": 0
+    },
+    {
+      "label": "warm (SW cache), empty farm",
+      "content": 651,
+      "fcp": 172,
+      "dcl": 319,
+      "controlled": true,
+      "jsBytesNet": 0,
+      "cssBytesNet": 0,
+      "allBytesNet": 0,
+      "requests": 35,
+      "fromSW": 35
+    },
+    {
+      "label": "warm (SW cache), Demo farm data",
+      "content": 760,
+      "fcp": 352,
+      "dcl": 326,
+      "controlled": true,
+      "jsBytesNet": 0,
+      "cssBytesNet": 0,
+      "allBytesNet": 0,
+      "requests": 36,
+      "fromSW": 35
+    },
+    {
+      "label": "cold, new phone, empty farm",
+      "content": 3003,
+      "fcp": 2100,
+      "dcl": 2726,
+      "controlled": false,
+      "jsBytesNet": 224370,
+      "cssBytesNet": 15417,
+      "allBytesNet": 248625,
+      "requests": 18,
+      "fromSW": 0
+    },
+    {
+      "label": "warm (SW cache), empty farm",
+      "content": 686,
+      "fcp": 156,
+      "dcl": 298,
+      "controlled": true,
+      "jsBytesNet": 0,
+      "cssBytesNet": 0,
+      "allBytesNet": 0,
+      "requests": 35,
+      "fromSW": 35
+    },
+    {
+      "label": "warm (SW cache), Demo farm data",
+      "content": 635,
+      "fcp": 328,
+      "dcl": 305,
+      "controlled": true,
+      "jsBytesNet": 0,
+      "cssBytesNet": 0,
+      "allBytesNet": 0,
+      "requests": 36,
+      "fromSW": 35
+    }
+  ]
+}
