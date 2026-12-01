@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { signal } from '@preact/signals';
 import { AUTH_ENABLED, DEMO_FARM_ID, SYNC_CONNECTED } from '../config';
 import { session } from '../auth/gotrue';
-import { pendingOps, rejectedOps, syncMarks } from '../repo';
+import { pendingOps, pendingRecords, rejectedOps, syncMarks } from '../repo';
 import { Icon } from './icons/Icon';
 import { openSheet } from './nav';
 import './RefusedSheet';
@@ -28,7 +28,7 @@ const whereOnScreen = signal(0);
 export function SyncChip() {
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 30_000); return () => clearInterval(id); }, []);   // «works» ages out by itself
-  const n = pendingOps.value;
+  const n = pendingRecords.value;   // records the person made, not outbox steps (hata-73)
   const offline = !online.value;
   let text = '';
   if (!SYNC_CONNECTED) text = [offline ? t('sync.offline') : '', n > 0 ? t('sync.local') : ''].filter(Boolean).join(' · ');

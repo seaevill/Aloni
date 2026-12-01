@@ -90,7 +90,7 @@ describe('hata-54: a customer id that already carries `own:` (the season Demo) i
     const o: KlouvesOrders = { products: [], weeks: {}, skipped: 0, clients: [],
       days: { '2026-11-23': { 'own:season-A': { 'd-sp': 8, x: 1 } }, '2026-11-25': { 'own:u1': { 'own-crop:parsley': 2 }, u1: { 'd-sp': 3 } }, '2026-11-24': { other: { 'd-sp': 9 } } } };
     const map = { 'd-sp': 'spinach', 'own-crop:parsley': 'parsley' };
-    expect(ordersOfCustomer(o, map, 'own:season-A')).toEqual([{ d: '2026-11-23', slug: 'spinach', n: 8 }]);
-    expect(ordersOfCustomer(o, map, 'u1')).toEqual([{ d: '2026-11-25', slug: 'parsley', n: 2 }, { d: '2026-11-25', slug: 'spinach', n: 3 }]);
+    expect(ordersOfCustomer(o, map, 'own:season-A')).toMatchObject([{ d: '2026-11-23', slug: 'spinach', n: 8 }]);   // hata-76: each line also names its client and product now (toMatchObject: the same lines, same order)
+    expect(ordersOfCustomer(o, map, 'u1')).toMatchObject([{ d: '2026-11-25', slug: 'parsley', n: 2 }, { d: '2026-11-25', slug: 'spinach', n: 3 }]);
   });
 });

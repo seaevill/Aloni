@@ -11,11 +11,11 @@ export type AddOrderResult = { ok: true; orders: KlouvesOrders; map: Record<stri
 export const clientIdOf = (customerId: string): string => (customerId.startsWith('own:') ? customerId : `own:${customerId}`);
 /** Every client id that is this customer: the typed one (`own:<id>`) and the plain id of the Κλούβες import. The week sum and the page's order list both read exactly these. */
 export const clientIdsOf = (customerId: string): string[] => [...new Set([clientIdOf(customerId), customerId])];
-export interface CustomerOrderLine { d: string; slug: string; n: number }
+export interface CustomerOrderLine { d: string; slug: string; n: number; client: string; product: string }
 /** The order lines of one customer, newest day first; a product with no crop mapped is left out (it cannot be named). */
 export function ordersOfCustomer(orders: KlouvesOrders, map: Record<string, string>, customerId: string): CustomerOrderLine[] {
   const ids = clientIdsOf(customerId);
-  return Object.entries(orders.days ?? {}).flatMap(([d, byClient]) => ids.flatMap((id) => Object.entries(byClient[id] ?? {}).map(([product, n]) => ({ d, slug: map[product] ?? '', n })))).filter((x) => x.slug !== '').sort((a, b) => b.d.localeCompare(a.d));
+  return Object.entries(orders.days ?? {}).flatMap(([d, byClient]) => ids.flatMap((id) => Object.entries(byClient[id] ?? {}).map(([product, n]) => ({ d, slug: map[product] ?? '', n, client: id, product })))).filter((x) => x.slug !== '').sort((a, b) => b.d.localeCompare(a.d));
 }
 export const productIdOf = (slug: string): string => `own-crop:${slug}`;
 
@@ -76,3 +76,33 @@ export function weekCratesByClient(orders: KlouvesOrders | undefined, day: strin
   }
   return new Map(Object.entries(sums));
 }
+
+// hata-76: correct or cancel a line typed on this phone (the phone-only path). A line is the sum of one day × client × product, so a correction SETS that sum (100 → 3 is 3, never 103) and moves the week sum by the difference.
+// A cancel takes the line out of the sums (the board, the dispatch and the week no longer count it) and keeps it in `cancelled`, so nothing is lost. Only a line that is there can be changed; the input is never mutated.
+export interface LocalLine { d: string; client: string; product: string }
+export type ChangeOrderResult = { ok: true; orders: KlouvesOrders } | { ok: false; reason: 'crates' | 'missing' };
+function change(orders: KlouvesOrders, line: LocalLine, next: number | undefined): ChangeOrderResult {
+  const before = orders.days?.[line.d]?.[line.client]?.[line.product];
+  const monday = mondayOf(line.d);
+  if (before === undefined || monday === undefined) return { ok: false, reason: 'missing' };
+  const days = { ...(orders.days ?? {}) };
+  const byClient = { ...(days[line.d] ?? {}) };
+  const items = { ...(byClient[line.client] ?? {}) };
+  if (next === undefined) delete items[line.product]; else items[line.product] = next;
+  if (Object.keys(items).length === 0) delete byClient[line.client]; else byClient[line.client] = items;
+  if (Object.keys(byClient).length === 0) delete days[line.d]; else days[line.d] = byClient;
+  const week = { ...(orders.weeks[monday] ?? {}) };
+  const sum = week[line.product];
+  if (sum !== undefined) week[line.product] = [sum, -before, ...(next === undefined ? [] : [next])].reduce((a, b) => a + b);
+  const kept = orders.cancelled ?? [];
+  const cancelled = next === undefined ? [...kept, { d: line.d, client: line.client, product: line.product, n: before }] : orders.cancelled;
+  const out: KlouvesOrders = { ...orders, days, weeks: { ...orders.weeks, [monday]: week } };
+  if (cancelled !== undefined) out.cancelled = cancelled;
+  return { ok: true, orders: out };
+}
+export function correctLocalOrder(orders: KlouvesOrders, line: LocalLine, crates: string): ChangeOrderResult {
+  const n = parseWhole<'Crates'>(crates.trim());
+  if (!n.known || n.value <= 0) return { ok: false, reason: 'crates' };
+  return change(orders, line, n.value);
+}
+export const cancelLocalOrder = (orders: KlouvesOrders, line: LocalLine): ChangeOrderResult => change(orders, line, undefined);

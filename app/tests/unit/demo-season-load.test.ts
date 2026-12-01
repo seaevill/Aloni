@@ -164,3 +164,19 @@ describe('Demo season never lingers (queue item 34f/g, first part)', () => {
     expect((await db.settings.toArray()).filter((s) => s.key.startsWith('worker_card:') || s.key.startsWith('season_target:'))).toHaveLength(0);
   });
 });
+
+// hata-58: the Demo season must not make a record that is «done» AFTER the phone's own clock. The day-0 spray (planned 09:00 Athens) is moved to just before «now» when «now» is earlier; at 12:30 it stays.
+describe('Demo season: nothing is done in the future (hata-58)', () => {
+  const doneTimes = async (nowIso: string): Promise<string[]> => {
+    const db = await newDb(); await importDemo(db, raw as unknown as PrototypeData); await applySeason(db, TODAY, new Date(nowIso));
+    const sprays = await db.job_spray.where('farm_id').equals(DEMO_FARM_ID).toArray(); const jobs = await db.jobs.where('farm_id').equals(DEMO_FARM_ID).toArray();
+    return [...sprays.map((s) => String(s.sprayed_at)), ...jobs.filter((j) => j.status === 'done').map((j) => String(j.done_at))];
+  };
+  it('at 07:00 Athens no spray and no closed job is later than now', async () => {
+    const now = `${TODAY}T05:00:00Z`;
+    for (const t of await doneTimes(now)) expect(Date.parse(t), t).toBeLessThanOrEqual(Date.parse(now));
+  });
+  it('at 12:30 Athens the day-0 spray stays at 09:00 (07:00Z)', async () => {
+    expect(await doneTimes(`${TODAY}T10:30:00Z`)).toContain(`${TODAY}T07:00:00Z`);
+  });
+});
