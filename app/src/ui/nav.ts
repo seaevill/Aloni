@@ -12,6 +12,10 @@ export const openParcelForm = signal(false);
 
 /** A planting row on a field's page opens the page of its crop: the id of the crop row, read once by the Φυτά screen (dv-20). */
 export const openCropId = signal<string | undefined>(undefined);
+/** The field a crop page was opened from (set together with `openCropId`, read once by Φυτά): Back from that crop page returns to this field's page (hata-37). */
+export const cropFromParcelId = signal<string | undefined>(undefined);
+/** Back from such a crop page asks the Χωράφια tab to open this field's page again; read once by Χωράφια. */
+export const reopenParcelId = signal<string | undefined>(undefined);
 
 /** The line on Σήμερα about records to complete opens «Αρχείο ψεκασμών» (inside Άλλα) directly. */
 export const openRegister = signal(false);
