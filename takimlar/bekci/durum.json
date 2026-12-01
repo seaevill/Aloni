@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-01",
   "son_denetim": {
-    "pr": "874",
-    "sha": "6b35af24c5b64eae3dc4e641e52c3c00fc1248a9",
-    "takim": "aloni-gelistirme (hata-29 live-job-cycle saat sabitleme)",
-    "karar": "ONAY (live-job-cycle chromium yeşil; main testi saat 00:02 Atina'ya sabitlenince kırmızı, jobs-done çıkmıyor; sadece test dosyası 5+/1-; midnight sınırı job-hub unit testinde zaten var)"
+    "pr": "879",
+    "sha": "1f1bb96fdd0ca6519266bf7321f27e2e65716c0c",
+    "takim": "aloni-gelistirme (tp-2 yedek yaşı satırı)",
+    "karar": "ONAY (vitest 1299 geçti, tsc+eslint temiz, chromium backup-row/backup/screen-heights/fab-overlap/quick-add/widths-scan yeşil; eski src dönünce unit ve e2e kırmızı; test silinmedi)"
   },
   "denetim_sayaci": {
-    "onay": 84,
+    "onay": 85,
     "red": 7
   }
 }

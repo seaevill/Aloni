@@ -750,9 +750,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR #879 birleşti (squash eefce2b): mevcut yedek uyarısı (BackupBanner, backup-stale) yeni satır yerine iyileştirildi: yalnız gerçek çiftlikte, gerçek kayıt ya da gönderilmemiş değişiklik varken son yedek yoksa ya da 7 günden eskiyse görünür, yedek sayfasına tek dokunuşla götürür; Demo'da hiç görünmez. Yeni söz yok (backup.stale, backup.title). Kırmızı testler eski kodla düşüyor. Bekçi ONAY 1f1bb96, tüm kontroller ilk denemede yeşil. Not: satır eski uyarı gibi her sekmede görünür (yalnız Σήμερα değil).",
+        "pr": 879
+      }
     },
     {
       "id": "tp-3",
@@ -2545,12 +2549,12 @@
   ],
   "gunluk": {
     "tarih": "2026-12-01",
-    "kod_isi": 3
+    "kod_isi": 4
   },
   "son_kosu": {
     "tarih": "2026-12-01",
-    "is": "yönetici koşusu 20261201-0446 — hata-29",
-    "sonuc": "hata-29 yapıldı: PR #874, bekçi ONAY 6b35af2, tüm kontroller yeşil, birleşti 8e847aa. 1 Aralık kod işi 3/12. Sıradaki onaylı iş: tp-2 (dv-9, dv-10, dt-4, hata-4, hata-30 sağ kola ayrılmış)."
+    "is": "yönetici koşusu 20261201-0511 — tp-2",
+    "sonuc": "tp-2 yapıldı: PR #879, bekçi ONAY 1f1bb96, tüm kontroller yeşil, birleşti eefce2b. 1 Aralık kod işi 4/12."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night»."
 }
