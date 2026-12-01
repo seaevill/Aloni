@@ -98,6 +98,7 @@ for (const lang of ['el', 'tr'] as const) {
     await expect(page.getByTestId('sheet-job')).toHaveCount(0);
     await expect(planting.locator('h2')).toHaveText(field);
     await expect(planting.locator('p.muted').first()).toContainText(UNIT[lang]);
+    await page.waitForFunction(() => (history.state as { aloni?: number } | null)?.aloni === 1);      // the sheet's own history entry is pushed a moment AFTER it is drawn (an effect after the paint): a Back before that leaves the app's entries
     await page.goBack();
     await expect(page.getByTestId('sheet-job')).toBeVisible();          // the job, not Σήμερα, not the crop sheet
     await expect(page.getByTestId('planting')).toHaveCount(0);
