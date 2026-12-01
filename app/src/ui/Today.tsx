@@ -170,7 +170,7 @@ function CutTodaySection({ ct, rings, harvests }: { ct: CutToday; rings: Rings; 
   const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
   return (
     <section data-testid="cut-today" aria-label={t('cut.today')}>
-      <div class="cut-head">
+      <div class="cut-head" data-testid="cut-head" data-fab-yield>
         <h2>{t('ui.today.forCut')}</h2>
         <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><strong>{formatQty(free.length)}</strong><span>{tn('ui.today.plantings', free.length)}</span><span aria-hidden="true" class="chev" /></button>
       </div>
