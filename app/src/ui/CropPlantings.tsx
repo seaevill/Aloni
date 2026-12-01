@@ -52,7 +52,7 @@ export function CropPlantings({ mine, plantings, parcels, demo, waitOf, onEdit }
         <p class="muted">{line(p)}</p>
         <div data-testid="crop-sketch">{sketchOf(p)}</div>
         <FertPlanCard plantingId={String(p.id)} sownOn={text(p.sown_on)} areaStr={text(p.area_str)} />
-        <details class="crop-weather-fold" data-testid="crop-weather">
+        <details class="crop-planting" data-testid="crop-weather">
           <summary>{t('today.weather')}</summary>
           {days.length === 0 && <p class="muted">{t('today.weather.none')}</p>}
           <ul class="crop-weather-grid">
