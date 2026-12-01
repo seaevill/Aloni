@@ -1,5 +1,6 @@
 import { test } from '@playwright/test';
 import { iphone, LANGS } from './helpers/iphone';
+import { loadDemoAndSettle } from './helpers/demo';
 import { goTab } from './helpers/tabs';
 
 // TEMPORARY probe for hata-45 (removed before merge): the steps of hata-35-wx-none-target many times over, with a timeline of what the page did.
@@ -34,7 +35,7 @@ for (let i = 0; i < 240; i++) {
     page.on('framenavigated', (f) => { if (f === page.mainFrame()) errs.push(`navigated ${f.url()}`); });
     await goTab(page, 'more');
     await page.getByTestId('open-settings').click();
-    await page.getByTestId('demo-load').click();
+    await loadDemoAndSettle(page);
     let step = '';
     try {
       for (const lang of LANGS) {
