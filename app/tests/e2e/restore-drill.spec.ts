@@ -43,6 +43,7 @@ test('backup → wipe the phone → restore: every record and photo is back', as
   await page.getByRole('button', { name: 'Εξαγωγή αντιγράφου' }).click();
   const path = test.info().outputPath('drill-backup.json');
   await (await download).saveAs(path);
+  await page.getByTestId('backup-confirm-yes').click();                                          // hata-52: the wipe below needs a CONFIRMED backup
 
   // 2. the phone is wiped with the app's own deletion (backup is fresh, the name is typed)
   await page.getByRole('button', { name: 'Επιστροφή' }).click();

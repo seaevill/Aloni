@@ -24,6 +24,7 @@ test('export a backup and restore it on a new phone', async ({ page, browser }) 
   const path = test.info().outputPath(file);
   await (await download).saveAs(path);
   expect(file).toMatch(/^aloni-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  await page.getByTestId('backup-confirm-yes').click();                                // hata-52: the backup counts only after «Το αποθήκευσα»
   expect(JSON.parse(readFileSync(path, 'utf8')).settings.map((s: { key: string }) => s.key)).toEqual(['controller']);
   await expect(page.getByTestId('backup-stale')).toHaveCount(0);
   await expect(page.getByTestId('backup-note')).not.toContainText('ποτέ');

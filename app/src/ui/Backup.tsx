@@ -4,7 +4,7 @@ import { formatDate, t, type I18nKey } from '../i18n';
 import { backupRowShown, isIos, storageWarnings } from '../backup/warnings';
 import { hasRealRecords } from '../backup/records';
 import { openBackup, tab } from './nav';
-import { exportBackupNow } from '../backup/export';
+import { useBackupExport } from './BackupConfirm';
 import { pendingOps } from '../repo';
 import { BackupError, makeBackup, markBackupDone, parseBackup, restoreBackup, type BackupErrorCode } from '../repo/backup';
 import { APP_VERSION } from '../version';
@@ -39,7 +39,7 @@ export function Backup() {
   const warnings = storageWarnings({ standalone, ios: isIos(navigator.userAgent, navigator.maxTouchPoints), persisted });
   const last = lastBackupAt.value;
 
-  const exportBackup = async () => { setMsg(t('backup.exported', { n: await exportBackupNow() })); };
+  const exp = useBackupExport((p) => setMsg(t('backup.exported', { n: p.records })));
   const restore = async (e: Event) => {
     const input = e.target as HTMLInputElement;
     const f = input.files?.[0];
@@ -63,7 +63,8 @@ export function Backup() {
       {warnings.map((w) => <p class="draft" role="note" key={w}>{t(w)}</p>)}
       <p class="muted" data-testid="backup-note">{t('backup.note', { when: last ? formatDate(last.slice(0, 10)) : t('backup.never') })}</p>
       <p class="muted" data-testid="backup-sensitive">{t('backup.sensitive')}</p>
-      <button class="btn secondary" onClick={() => void exportBackup()}><span class="btn-ico" aria-hidden="true"><Icon name="export" size="var(--icon-md)" /></span>{t('backup.export')}</button>
+      <button class="btn secondary" onClick={() => void exp.start()}><span class="btn-ico" aria-hidden="true"><Icon name="export" size="var(--icon-md)" /></span>{t('backup.export')}</button>
+      {exp.panel}
       <button class="btn secondary" onClick={() => file.current?.click()}>{t('backup.restore')}</button>
       <input ref={file} type="file" accept="application/json,.json" hidden onChange={(e) => void restore(e)} />
       {msg && <p class="msg" role="status" data-testid="backup-msg">{msg}</p>}
