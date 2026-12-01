@@ -75,11 +75,12 @@ function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly Day[]> 
   const src = provenance(perParcel, Date.now());
   const any = days.some((d) => d !== undefined);
   const val = (n: number | undefined, key: 'wx.kmh'): string => (n === undefined ? DASH : t(key, { v: formatQty(n) }));
-  const nowLine = [now && now.tmax !== undefined && now.tmin !== undefined ? t('wx.temp', { min: tempNumber(now.tmin), max: tempNumber(now.tmax) }) : DASH, val(now?.wind, 'wx.kmh'), now?.gust !== undefined ? t('wx.gust', { kmh: formatQty(now.gust) }) : '', now?.rain === undefined ? DASH : t('wx.rain', { mm: formatQty(now.rain) })].filter((x) => x !== '').join(' · ');   // low-high, wind, gust, rain: ONE line (the humidity is in the weather sheet)
+  const nowTemp = now && now.tmax !== undefined && now.tmin !== undefined ? t('wx.temp', { min: tempNumber(now.tmin), max: tempNumber(now.tmax) }) : DASH;
+  const nowRest = ['', val(now?.wind, 'wx.kmh'), now?.gust !== undefined ? t('wx.gust', { kmh: formatQty(now.gust) }) : '', now?.rain === undefined ? DASH : t('wx.rain', { mm: formatQty(now.rain) })].filter((x, k) => k === 0 || x !== '').join(' \u00b7 ');   // low-high, wind, gust, rain: ONE line (the humidity is in the weather sheet)
   return (
     <div class="wx-card" data-testid="weather-strip" role="button" tabIndex={0} onClick={() => openSheet('weather', 'farm')} onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openSheet('weather', 'farm'); } }}>
       {!any && <p class="wx-none" data-testid="wx-none">{t('today.weather.setup')}</p>}
-      {any && <p class="wx-now" data-testid="wx-now-line"><strong>{nowLine}</strong></p>}
+      {any && <p class="wx-now" data-testid="wx-now-line"><span><strong data-testid="wx-now-temp">{nowTemp}</strong><strong>{nowRest}</strong></span></p>}
       {any && <div class="wx-row">
         {dates.map((date, i) => {
           const d = days[i];

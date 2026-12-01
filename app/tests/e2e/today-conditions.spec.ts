@@ -49,7 +49,7 @@ test('Σήμερα (season Demo): the conditions card comes first, small, with e
   const box = (await card.boundingBox())!;
   expect(box.y + box.height, 'the card ends within 520 px').toBeLessThanOrEqual(520);
   await expect(page.locator('main')).not.toContainText('Υγρασία');
-  await expect(page.getByTestId('wx-now-temp')).toHaveCount(0);
+  await expect(card.getByTestId('wx-now-temp')).toHaveCount(1);                               // the temperature lives in the card (dt-3 reads it there)
   for (const id of ['weather-strip', 'rei-today', 'urgent', 'today-register']) await expect(card.getByTestId(id), id + ' sits inside the card').toBeVisible();
   await expect(page.getByTestId('wx-day')).toHaveCount(5);
   await expect(card.getByTestId('weather-open')).toBeVisible();
