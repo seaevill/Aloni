@@ -29,6 +29,7 @@ nav.tabs .ico { display:flex; align-items:center; justify-content:center; width:
 nav.tabs button[aria-current="page"] .ico { background:var(--c-brand-tint); color:var(--c-brand); }
 nav.tabs .ico svg { display:block; width:var(--icon); height:var(--icon); }
 nav.tabs .lbl { white-space:normal; overflow-wrap:anywhere; hyphens:manual; text-align:center; }
+@supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { .worker-tray { -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 @supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { nav.tabs { background:var(--bar); -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 /* dv-15 buttons (design v2 PLAN §3): primary = brand fill with a faint top light and a 1 px shadow (no gloss, none in Sun mode); secondary = surface + 1.5 px strong line; tertiary (.quiet) = brand text; destructive (.danger) = secondary in the warn colour.
    Radius 12, label 17/600, 56 px high, icon and label centred on one line. One primary per view (tests/e2e/buttons-v2.spec.ts). */
