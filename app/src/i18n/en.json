@@ -60,7 +60,7 @@
   "toast.undo": "Undo",
   "backup.title": "Data backup",
   "backup.note": "Only on this phone · last backup: {when}",
-  "backup.sensitive": "It contains workers’ names. Keep it somewhere safe, not in a shared folder.",
+  "backup.sensitive": "The file holds clients’ and workers’ names and phone numbers, receivers, the Money book, ΚΑΕΚ numbers and photos. Keep it only on the phone, in Files › On My iPhone. Do not send it by e-mail.",
   "backup.never": "never",
   "backup.export": "Export a backup",
   "backup.restore": "Restore from a backup",

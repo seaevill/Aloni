@@ -60,7 +60,7 @@
   "toast.undo": "Geri al",
   "backup.title": "Veri yedeği",
   "backup.note": "Yalnızca bu telefonda · son yedek: {when}",
-  "backup.sensitive": "İşçilerin adlarını içerir. Güvenli bir yerde saklayın, ortak klasörde değil.",
+  "backup.sensitive": "Dosyada müşterilerin ve işçilerin adları ile telefonları, alıcılar, Kasa defteri, ΚΑΕΚ numaraları ve fotoğraflar var. Yalnızca telefonda, «Dosyalar» › «iPhone’umda» içinde tutun. Dosyayı e-postayla göndermeyin.",
   "backup.never": "hiç",
   "backup.export": "Yedeği dışa aktar",
   "backup.restore": "Yedekten geri yükle",

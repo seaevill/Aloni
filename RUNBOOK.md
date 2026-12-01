@@ -15,7 +15,7 @@
 - Veriler telefonda (yerel) tutulduğu için uygulama sürümünü geri almak kayıtlarını silmez.
 
 ## 3. Yedekten dönme
-- **Şu an (M1):** veriler ve fotoğraflar yalnızca bu telefonda. **Yedek al:** Περισσότερα → «Εξαγωγή αντιγράφου» tek bir dosya kaydeder (fotoğraflar dahil); 7 günden eskiyse uygulama kırmızı uyarı gösterir. Dosyayı e-postana ya da iCloud'a koy.
+- **Şu an (M1):** veriler ve fotoğraflar yalnızca bu telefonda. **Yedek al:** Περισσότερα → «Εξαγωγή αντιγράφου» tek bir dosya kaydeder (fotoğraflar dahil); 7 günden eskiyse uygulama kırmızı uyarı gösterir. Dosyada işçi ve müşteri adları/telefonları, alıcılar, Kasa defteri, ΚΑΕΚ numaraları ve fotoğraflar var. **Dosyayı iPhone'da «Dosyalar» uygulamasında «iPhone'umda» içine kaydet.** E-postayla gönderme, iCloud'a ya da başka bir bulut hizmetine koyma: oralar dosyayı AB dışında bir sunucuda tutabilir. Bilgisayara aktarman gerekirse kabloyla ya da AirDrop ile yap.
 - **Yeni telefona/silinen uygulamaya dönmek:** boş telefonda Περισσότερα → «Επαναφορά» → dosyayı seç. Aynı dosyayı ikinci kez yüklemek hiçbir şeyi çoğaltmaz; bozuk fotoğraf varsa hiçbir şey yazılmaz ve uygulama söyler. Başka veri olan telefona yüklemeyi reddeder.
 - **Eşitleme açıksa:** önce giriş + eşitleme (ilk eşitleme bitsin), sonra yedek. Bitmeden yüklersen uygulama «Δεν έγινε καμία αλλαγή» diyerek reddeder; eski yedek sunucudaki yeni kaydı ezmez.
 - Demo çiftlik gerçek verinden ayrıdır; "Diğer → Demo çiftliği sil" gerçek verine dokunmaz.
