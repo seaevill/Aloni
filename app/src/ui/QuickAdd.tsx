@@ -8,8 +8,16 @@ const GAP = 8;
 const PAD = 6;
 const hits = (a: { left: number; right: number; top: number; bottom: number }, r: { left: number; right: number; top: number; bottom: number }, d: number) => r.left < a.right && a.left < r.right && r.top < a.bottom + d && a.top + d < r.bottom;
 
-/** What the page looked like when the «＋» was last placed (scroll position and page height), written on the button as data-fab-for. A test can tell «placed for the page as it is now» from «still waiting for the scroll event» (in CI WebKit it came 1-3 frames after window.scrollTo); at rest the two always agree. */
+/** What the page looked like when the «＋» was last placed (scroll position and page height), written on the button as data-fab-for. A test can tell «placed for the page as it is now» from «still waiting for the scroll event» (in CI WebKit the plus was seen not placed after the scroll and placed 300 ms later; the cause was not isolated, the page height changing during the walk may also play a part); at rest the two always agree. */
 const placedFor = () => `${scrollY}:${document.documentElement.scrollHeight}`;
+
+/** The boxes the «＋» must keep clear of for one marked element: its own box, or, for data-fab-yield="text" (a long sentence in a full-width row, hata-43), only the lines of text actually drawn: the plus then hops past the line it is on, not past the whole stack of buttons around it. */
+const yieldBoxes = (e: Element): { left: number; right: number; top: number; bottom: number }[] => {
+  if (e.getAttribute('data-fab-yield') !== 'text') return [e.getBoundingClientRect()];
+  const out: DOMRect[] = []; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent?.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const r of Array.from(rg.getClientRects())) if (r.width > 0) out.push(r); }
+  return out.length ? out : [e.getBoundingClientRect()];
+};
 
 /** How far (px, up is negative) the «＋» must move so it meets none of `rects`: 0 when it is already clear; the nearest free spot that stays on screen and above the tab bar; 0 again if there is none. `a` is the «＋» where CSS puts it (before any shift). */
 export function fabShift(a: { left: number; right: number; top: number; bottom: number }, rects: { left: number; right: number; top: number; bottom: number }[], tabTop: number): number | undefined {
@@ -32,7 +40,7 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       queued = false;
       const f = fab.current; const nav = document.querySelector('nav.tabs'); if (gone || !f || !nav) return;
       f.style.removeProperty('--fab-dy');   // measure where CSS puts it, then hop
-      const own = f.getBoundingClientRect(); const rects = [...document.querySelectorAll('[data-fab-yield]')].map((e) => { const r = e.getBoundingClientRect(); return { left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }; });      // a little room: WebKit lets a wrapped line run past its button
+      const own = f.getBoundingClientRect(); const rects = [...document.querySelectorAll('[data-fab-yield]')].flatMap(yieldBoxes).map((r) => ({ left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }));      // a little room: WebKit lets a wrapped line run past its button
       const dy = fabShift(own, rects, nav.getBoundingClientRect().top);
       if (dy !== undefined) f.style.setProperty('--fab-dy', dy + 'px');
       f.classList.remove('quick-fab-away');
