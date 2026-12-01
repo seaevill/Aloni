@@ -81,22 +81,17 @@ test('escape attempt: an UNSIGNED label never makes the status line say «ready�
 
 test('the variety and the lot label (traceability) are on the planting row and in its sheet', async ({ page }) => {
   await iphone(page);
-  await goTab(page, 'parcels');
-  await page.getByTestId('empty-state').locator('button').click();
-  await page.locator('main input.input').nth(0).fill('Κάτω Κάμπος'); await page.locator('main input.input').nth(1).fill('0,5');
-  await page.getByTestId('parcel-save').click();
-  await expect(page.getByTestId('parcel-save')).toBeHidden();
+  await setup(page, false);
   await goTab(page, 'crops');
-  await page.getByTestId('empty-state').locator('button').click();
-  await page.getByRole('button', { name: 'Κάτω Κάμπος' }).click(); await page.getByRole('button', { name: 'Σπανάκι' }).click();
-  await page.locator('input.input').nth(0).fill('0,25');
+  await page.getByTestId('crop-open').first().click();
+  await page.getByTestId('detail-planting').first().click();
+  await page.getByTestId('planting-edit').click();
   await page.getByLabel('Ποικιλία (προαιρετικό)').fill('Βιρόφλαϊ');
   await page.getByLabel('Παρτίδα (προαιρετικό)').fill('ΠΑΡ-4711');
+  await page.getByTestId('edit-reason').fill('συμπλήρωση');
   await page.getByTestId('planting-save').click();
-  await page.getByTestId('crop-open').first().click();
   const row = page.getByTestId('detail-planting').first();
-  await expect(row).toContainText('Βιρόφλαϊ');
-  await expect(row).toContainText('ΠΑΡ-4711');
+  await expect(row).toContainText('Βιρόφλαϊ · ΠΑΡ-4711');
   await row.click();
   await expect(page.getByTestId('planting')).toContainText('ΠΑΡ-4711');
 });
