@@ -668,5 +668,8 @@
   "ui.removed": "Silindi.",
   "ui.loading": "Yükleniyor…",
   "ui.agsheet.title": "Ziraat mühendisi için sayfa",
-  "ui.agsheet.open": "Ziraat mühendisi için sayfa"
+  "ui.agsheet.open": "Ziraat mühendisi için sayfa",
+  "ui.crop.status.cut": "Kesime hazır: {m} ekimden {n}",
+  "ui.crop.status.next": "sıradaki serbest gün {d}",
+  "ui.crop.status.unknown": "Bekleme süresi bilinmiyor: {n}"
 }

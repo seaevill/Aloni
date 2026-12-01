@@ -668,5 +668,8 @@
   "ui.removed": "Διαγράφηκε.",
   "ui.loading": "Φόρτωση…",
   "ui.agsheet.title": "Φύλλο για τον γεωπόνο",
-  "ui.agsheet.open": "Φύλλο για τον γεωπόνο"
+  "ui.agsheet.open": "Φύλλο για τον γεωπόνο",
+  "ui.crop.status.cut": "Για κοπή: {n} από {m} φυτεύσεις",
+  "ui.crop.status.next": "επόμενη ελεύθερη {d}",
+  "ui.crop.status.unknown": "Άγνωστη αναμονή: {n}"
 }
