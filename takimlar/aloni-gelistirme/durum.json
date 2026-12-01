@@ -7,6 +7,22 @@
   "simdi": null,
   "sirada": [
     {
+      "id": "pe-1",
+      "baslik": "[Program, Bora kararı] Ürün mükemmelliği: önce kanıta dayalı durum raporu (ekranlar, dokunma sayısı ve süre ölçümü, tekrar eden bilgi, sipariş → iş → hasat → depo → sevkiyat bağlantıları, el/tr/en dil, çevrimdışı ve eşitleme testi), altı bakış açısı (UX, ürün yöneticisi, çiftçi, ziraat mühendisi, geliştirici, kalite), sonra öncelikli liste (her öneride fayda, maliyet, risk, başarı ölçütü) ve alternatif Σήμερα tasarımları. Testler gevşemez; ilaçlama/hasat güvenlik kuralları değişmez; üretime dokunulmaz.",
+      "kaynak": "Bora sohbeti 2026-12-01",
+      "onay": "Bora 1 Aralık 2026 (sohbet), «ALONI — Product Excellence Program»: «Bundan sonraki temel amacımız daha fazla özellik eklemek değil, çiftçinin daha az zaman ve enerji harcayarak günlük operasyonlarını yönetmesini sağlamaktır.» … «Yeni özelliklerden önce mevcut fonksiyonların kullanılabilirliğini değerlendirin.» … «İlk olarak mevcut durumun kanıta dayalı raporunu, ardından önceliklendirilmiş geliştirme listesini ve alternatif ana ekran tasarımlarını hazırlayın.» … «Mevcut testleri gevşetmeyin. İlaçlama ve hasat güvenliği kurallarını değiştirmeyin. Üretim ortamına doğrudan müdahale etmeyin.»",
+      "sahip": "sag-kol",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Başladı: kanıt paketi, kalite (çevrimdışı/eşitleme) ve geliştirici incelemesi koşuyor; ardından UX, ürün, çiftçi, ziraat bakışları; rapor Türkçe.",
+        "pr": null
+      },
+      "gosterim": false
+    },
+    {
       "id": "is-6b-4",
       "baslik": "Σήμερα yinelenen sayılar, 4. parça (is-6b-3'ün kalanı): (a) «Χωράφια χωρίς αναμονή» ile «Για κοπή σήμερα» farklı birim sayıyor — hangisinin kalacağı Bora'nın cevabına bağlı; (c) QuickAdd ile sayfadaki spray/harvest/job düğmelerinin tekrarı — hangisinin kalacağı Bora'nın cevabına bağlı, düğme işlevi silinmez. Özellik kaybı yok; testler gevşetilmez; 375 px önce/sonra görüntü.",
       "kaynak": "is-6b-3'ün bölünen kalanı (PR #635); özgün kaynak: Bora, 27 Kasım 2026: çiftçilerden ve gerçek kullanıcılardan gelen geri bildirim",
@@ -1022,10 +1038,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-13",
@@ -1163,10 +1185,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "calisiyor"
+      }
     },
     {
       "id": "dv-18",
@@ -1271,10 +1299,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dt-10",
@@ -1283,10 +1317,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-23",
@@ -1295,10 +1335,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dt-9",
@@ -1307,10 +1353,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-24",
@@ -1319,10 +1371,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-25",
@@ -1331,10 +1389,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-26",
@@ -1343,10 +1407,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-27",
@@ -1355,10 +1425,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-28",
@@ -1367,10 +1443,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-29",
@@ -1379,9 +1461,15 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-30",
@@ -1390,10 +1478,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-31",
@@ -1402,10 +1496,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-32",
@@ -1414,10 +1514,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-33",
@@ -1426,10 +1532,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-34",
@@ -1438,10 +1550,16 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dt-11",
@@ -1653,9 +1771,15 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ev-41",
@@ -1664,9 +1788,15 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ev-42",
@@ -1687,9 +1817,15 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ev-44",
@@ -1749,9 +1885,15 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ev-49",
@@ -1760,9 +1902,15 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ev-50",
@@ -1828,9 +1976,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-8",
@@ -1839,9 +1993,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-9",
@@ -1850,9 +2010,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-10",
@@ -1861,9 +2027,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-1a",
@@ -1872,9 +2044,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-1b",
@@ -1883,9 +2061,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-1c",
@@ -1894,9 +2078,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-5a",
@@ -1905,9 +2095,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-5b",
@@ -1916,9 +2112,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-6a",
@@ -1927,9 +2129,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-4a",
@@ -1938,9 +2146,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-4b",
@@ -1949,9 +2163,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-3a",
@@ -1960,9 +2180,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-3b",
@@ -1971,9 +2197,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-3c",
@@ -1982,9 +2214,15 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "ar-9a",
@@ -2065,10 +2303,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 23)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»).",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-35",
@@ -2077,11 +2321,17 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 6)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 6): «Φως ημέρας» siyah-beyaz çerçeve modu, Σήμερα üst çubuğunda tek dokunuşla açılır; içerikte koyu dolgu yalnız «όχι κοπή / όχι είσοδος» (papers/3-design.md §4.1: marka yeşili yalnız uygulama çubuğunda ve seçili sekmede kalır). gosterim: önce Bora'ya resimle gösterilir, gorsel_onay olmadan birleşmez."
+      "not": "★ (madde 6): «Φως ημέρας» siyah-beyaz çerçeve modu, Σήμερα üst çubuğunda tek dokunuşla açılır; içerikte koyu dolgu yalnız «όχι κοπή / όχι είσοδος» (papers/3-design.md §4.1: marka yeşili yalnız uygulama çubuğunda ve seçili sekmede kalır). gosterim: önce Bora'ya resimle gösterilir, gorsel_onay olmadan birleşmez.",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-36",
@@ -2090,11 +2340,17 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 7)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 7): Φυτά, Χωράφια'nın içine girer (üstte «ανά χωράφι | ανά καλλιέργεια»), yeni «Αρχείο» sekmesi (Ψεκασμοί, Συγκομιδές, Αποθήκη, Ταμείο). Αποθήκη 27 Kasım 2026'da Bora'nın seçimiyle alt çubuktan Άλλα altına taşınmıştı (PR #638); şimdi «Αρχείο»ya girer, eski adresler çalışır. dv-11 ve dv-21 önizlemelerinden sonra (YONETICI.md «Preview scope and dependencies»); ilişki ilk dilimde PLAN.md'ye yazılır. gosterim: önce Bora'ya resimle gösterilir."
+      "not": "★ (madde 7): Φυτά, Χωράφια'nın içine girer (üstte «ανά χωράφι | ανά καλλιέργεια»), yeni «Αρχείο» sekmesi (Ψεκασμοί, Συγκομιδές, Αποθήκη, Ταμείο). Αποθήκη 27 Kasım 2026'da Bora'nın seçimiyle alt çubuktan Άλλα altına taşınmıştı (PR #638); şimdi «Αρχείο»ya girer, eski adresler çalışır. dv-11 ve dv-21 önizlemelerinden sonra (YONETICI.md «Preview scope and dependencies»); ilişki ilk dilimde PLAN.md'ye yazılır. gosterim: önce Bora'ya resimle gösterilir.",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dv-37",
@@ -2103,11 +2359,17 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 8)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 8): tek «+», açılınca 4 seçenek (Ψεκασμός, Συγκομιδή, Δουλειά, Παρατήρηση). 28 Kasım 2026'da Bora tercih belirtmemişti ve çift düğme + yüzen «+» kalmıştı; 30 Kasım'da ★ onaylandı, «cevap kalsın ise madde kapanır» koşulu düştü. gosterim: önce Bora'ya resimle gösterilir."
+      "not": "★ (madde 8): tek «+», açılınca 4 seçenek (Ψεκασμός, Συγκομιδή, Δουλειά, Παρατήρηση). 28 Kasım 2026'da Bora tercih belirtmemişti ve çift düğme + yüzen «+» kalmıştı; 30 Kasım'da ★ onaylandı, «cevap kalsın ise madde kapanır» koşulu düştü. gosterim: önce Bora'ya resimle gösterilir.",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-11",
@@ -2116,10 +2378,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 21)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 21): okuma için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 21): okuma için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»).",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-12",
@@ -2128,10 +2396,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 15)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 15): «Δεν έγινε» için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 15): «Δεν έγινε» için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»).",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-14",
@@ -2140,10 +2414,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 13)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 13a): varış yeri isteğe bağlı, boş = bilinmiyor, varsayılan yok; «Δεν ξέρω» seçeneği eklenmez. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
+      "not": "★ (madde 13a): varış yeri isteğe bağlı, boş = bilinmiyor, varsayılan yok; «Δεν ξέρω» seçeneği eklenmez. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler.",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-15",
@@ -2152,10 +2432,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 14)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
+      "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler.",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-16",
@@ -2188,10 +2474,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 22)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 22): metin «η ώρα του κινητού είναι λάθος» ve saat düzelene kadar hasat kapısı kapalı. İfade docs/i18n/glossary-el.md'de yok; Bora'nın bu tam metni onaylaması kural 5 için terim onayı sayılır, ekip PR'ında sözlüğe kaynağıyla («Bora, 30 Kasım 2026, BORA.md madde 22») eklenir. hata-13 (algılama) birleştikten sonra."
+      "not": "★ (madde 22): metin «η ώρα του κινητού είναι λάθος» ve saat düzelene kadar hasat kapısı kapalı. İfade docs/i18n/glossary-el.md'de yok; Bora'nın bu tam metni onaylaması kural 5 için terim onayı sayılır, ekip PR'ında sözlüğe kaynağıyla («Bora, 30 Kasım 2026, BORA.md madde 22») eklenir. hata-13 (algılama) birleştikten sonra.",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-19",
@@ -2200,10 +2492,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 12)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 12a): her tarlaya numara + renk; numarayı ve rengi Bora seçer (uygulama atamaz, uydurmaz), tarladaki direği Bora boyar. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
+      "not": "★ (madde 12a): her tarlaya numara + renk; numarayı ve rengi Bora seçer (uygulama atamaz, uydurmaz), tarladaki direği Bora boyar. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler.",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-20",
@@ -2224,10 +2522,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 16)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 16a). Belge kuralının yasal dayanağı doğrulanmadı (işçi bildirisi); karar Bora'nın. KKD satırı bu işe dahil değil (★ yok, bekleyen_kararlar). SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 16a). Belge kuralının yasal dayanağı doğrulanmadı (işçi bildirisi); karar Bora'nın. KKD satırı bu işe dahil değil (★ yok, bekleyen_kararlar). SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»).",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "tp-22",
@@ -2236,10 +2540,16 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 17)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 17a). RoPA notu (işçi başına kasa geçmişi tutulmaz) ayrı soru olarak bekleyen_kararlar'da. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
+      "not": "★ (madde 17a). RoPA notu (işçi başına kasa geçmişi tutulmaz) ayrı soru olarak bekleyen_kararlar'da. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler.",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "hata-24b",
@@ -2367,9 +2677,15 @@
       "onay": "Bora 29 Kasım 2026: dv-11 onaylı plan (PLAN.md §4); bölme dv-11 kapsamında.",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "hata-38",
@@ -2422,14 +2738,20 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «Havaya bastım … saatlik veriler var gün için ancak o saatlere bastığımda ben detaylı veri görmek istiyorum»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-01",
         "sonuc": "Adım a birleşti (PR #896, squash 3e1eaef): Demo hava sayfasında saate dokununca o saatin ölçümleri; eksik değer «—»; ilaçlama kararı yok; gerçek çiftlikte sahte saat yok. Kalan: (1) gerçek çiftlikte saatlik satır olmadığını kilitleyen e2e (bekçi SHOULD #896); (2) adım b: sunucunun saatlik veriyi saklaması (SQL/Edge; ekip yazar, kırmızı test + bağımsız inceleme, Bora yükler). Not: migrations 0003–0005 ve weatherjob.test.ts bir weather_hourly tablosundan söz ediyor; adım b planı önce bunu incelesin.",
         "pr": 896
       },
-      "gosterim": true
+      "gosterim": true,
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "sirada"
+      }
     },
     {
       "id": "dl-1",
@@ -2438,15 +2760,21 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «uygulamanın genel dili insan dili gibi değil çok yapay tüm uygulama için konuşuyorum … Bugün pachi shildeki tarlanızdan 2 kasa ıspanak megara bölgesinden 4 kasa roka hasat edildi … tüm alanlara entegre etmemiz lazım … eline bunu alan bir çiftçi bu ne bu nedir diye keşfedene kadar uygulamadan sıkılır»",
       "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-01",
-        "sonuc": "Adım 2 ve 3 sürüyor: VOICE.md §6 PR 1 (#898), PR 2 Σήμερα sayfaları (#905, 2fb7c5f), PR 3 «Τι έγινε σήμερα» işlevi (#908, 9059db8) ve ekranı (#909, 3310f82) birleşti. #909'da iki yükleme yarışı bulunup kapatıldı (blok, «hiçbir şey yazılmadı» satırı ve «Αναλυτικά» sayısı yalnız bütün kaynaklar yüklenince görünür; WebKit'te de çalışan yavaş telefon testi). Sırada: PR 3b — cümleleri gövde boyutuna büyütmek (ölçüm: today.height 2076, izin 2042; bütçe ölçülerek yükseltilir, DECISIONS satırı); PR 4 (Παραγγελίες ve depo, VOICE §2 satır 13–20). PR 10 notları: satır 8 birimli değer, «ελεύθερα»/«Beklemesi yok» → «χωρίς αναμονή»/«Bekleme süresi yok», tr sayfa başlıkları «Kasalar, 7 gün»/«Kasa, tüm kayıtlı», «5 ekim» ay adı gibi okunuyor, alt çubuk «Parseller» → «Tarlalar», ui.job.cut tr «en erken kesim». Takip: telefon hedefleri kayıttan/çiftlik değişiminden sonra yeniden okunurken kısa pencere; yükleme hatasında sebep satırı.",
-        "pr": 909
+        "sonuc": "PR 1 (#898), PR 2 (#905), PR 3 işlev (#908) ve ekran (#909), PR 3b gövde boyutu (#911, c0bd9fb; today bütçesi ölçülerek yükseldi, DECISIONS satırı) birleşti. PR 4 (Παραγγελίες ve depo) ve sonrası pe-1 dil incelemesinden sonra; PR 10 notları ve takipler önceki kayıtta duruyor.",
+        "pr": 911
       },
       "gosterim": false,
-      "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»"
+      "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»",
+      "erteleme": {
+        "tarih": "2026-12-01",
+        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+        "onceki_durum": "calisiyor"
+      }
     },
     {
       "id": "hata-39",
@@ -2487,9 +2815,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR açık (#913), sağ kolun ajanı çalışıyor; bekçi ve CI bekleniyor.",
+        "pr": 913
+      },
       "gosterim": false
     },
     {
@@ -2531,9 +2863,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR açık (#914), sağ kolun ajanı çalışıyor; bekçi ve CI bekleniyor.",
+        "pr": 914
+      },
       "gosterim": false
     },
     {
@@ -2575,9 +2911,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #912, squash bc05bca): Σήμερα tarla listesindeki satırlar tarla sayfasını, iş detayındaki ekim satırları ekim sayfasını açar (kayıtlı sayfa türleri, OWNER_SHEETS, geri ile dönüş, yeniden yükleme testli). Bekçi SHOULD (giderildi): örnek tarla çizimi yalnız Demo çiftlikte; PlantingSheet'teki aynı açık da kapandı, kaçış testi eklendi. Takip: ParcelSheet ile ParcelDetail aynı bilgi satırlarını iki yerde üretiyor, ortak yardımcıya alınmalı (pe-1 tekrar listesine girdi).",
+        "pr": 912
+      },
       "gosterim": false
     },
     {
@@ -2585,6 +2925,18 @@
       "baslik": "[Hata, düşük öncelik] (1) demo-load'a basıp beklemeden alt çubuğa dokunan diğer testler (demo-practice.spec.ts:17,65; demo-season-walk.spec.ts:28 ve benzerleri) loadDemoAndSettle'a geçsin; (2) Demo yüklenirken alt çubuk yeniden mi kuruluyor, bu gerekli mi (gerçek kullanıcıda dokunuş kaçabilir) incelensin. Kaynak: bekçi #907.",
       "kaynak": "bekçi bulgusu #907 (sağ kol)",
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-49",
+      "baslik": "[Hata, test] hata-46 testi «planting sheet address survives a reload» yarışlı: açık sayfanın üstüne location.hash yazıyor; önce sayfa kapanmalı (closeSheetAndSettle), sonra adres yazılıp yenilenmeli. Gevşetme yok; kök neden. Kaynak: bekçi #912.",
+      "kaynak": "bekçi bulgusu #912 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
