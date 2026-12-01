@@ -15,7 +15,7 @@ import { reiToday } from '../summary/rei';
 import { dayOf, parseDays, provenance } from '../weather/strip';
 import type { Row } from '../db/schema';
 import { BackBar } from './BackBar';
-import { ParcelSketch, unlabelled } from './ParcelSketch';
+import { ParcelSketch } from './ParcelSketch';
 import { WaterCard } from './WaterCard';
 import { KaekCard } from './KaekCard';
 import { ParcelYield } from './ParcelYield';
@@ -52,7 +52,8 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
   const rei = reiToday([parcel], now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [])[0];
   const marks = plantingMarks(text(parcel.area_str), mine.map((p) => ({ id: text(p.id), area: text(p.area_str) })));
   const labels = Object.fromEntries(mine.map((p) => [text(p.id), nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}) || t('value.unknown')]));   // dv-38b: the crops' names go ON the drawing
-  const hidden = new Set(unlabelled(parcel.boundary, readOnly ? parcel.sketch : undefined, marks, labels));   // names that do not fit their strip: a legend under the drawing
+  const [unfit, setUnfit] = useState<string[]>([]);   // the plantings whose name does not fit their strip: a numbered circle on the drawing + the same number in the legend under it
+  const rest = marks.length > 0 && marks[marks.length - 1]!.to < 0.995;   // the part of the field no planting covers
   const jobIds = new Set((links.rows ?? []).filter((l) => mine.some((p) => p.id === l.planting_id)).map((l) => l.job_id));
   const last = effectiveSprays((sprays.rows ?? []).filter((s) => jobIds.has(s.job_id))).sort((a, b) => text(b.sprayed_at).localeCompare(text(a.sprayed_at)));
   const stream = parcelTimeline(parcel.id, plantings.rows ?? [], links.rows ?? [], effectiveSprays(sprays.rows ?? []), harvests.rows ?? [],
@@ -91,8 +92,11 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
       {/* The page header: the drawing, the name and the facts that decide the day (area, how many plantings can be cut, re-entry, last spray, today's weather). The same records feed the sections below. */}
       <div class={cut.state === 'unknown' ? 'card facts key-facts parcel-head field blocked' : 'card facts key-facts parcel-head'} data-testid="detail-key">
         <div class="parcel-head-draw">
-          <ParcelSketch boundary={parcel.boundary} sample={readOnly ? parcel.sketch : undefined} marks={marks} labels={labels} band clipKey={`pd-${text(parcel.id)}`} />
-          {marks.some((m) => hidden.has(m.id)) && <ul class="sketch-legend" data-testid="sketch-legend">{marks.filter((m) => hidden.has(m.id)).map((m) => { const pl = mine.find((x) => text(x.id) === m.id); return <li key={m.id} data-testid="sketch-legend-item"><CropIcon slug={text(crops.rows?.find((c) => c.id === pl?.crop_id)?.slug)} size="var(--icon-md)" />{labels[m.id]}</li>; })}</ul>}
+          <ParcelSketch boundary={parcel.boundary} sample={readOnly ? parcel.sketch : undefined} marks={marks} labels={labels} onUnfit={setUnfit} band clipKey={`pd-${text(parcel.id)}`} />
+          {(unfit.length > 0 || rest) && <ul class="sketch-legend" data-testid="sketch-legend">
+            {unfit.map((id, k) => { const pl = mine.find((x) => text(x.id) === id); return <li key={id} data-testid="sketch-legend-item"><span class="sketch-num" data-testid="sketch-legend-num">{k + 1}</span><CropIcon slug={text(crops.rows?.find((c) => c.id === pl?.crop_id)?.slug)} size="var(--icon-md)" />{labels[id]}</li>; })}
+            {rest && <li data-testid="sketch-rest"><span class="sketch-swatch" aria-hidden="true" />{t('cut.none')}</li>}
+          </ul>}
           {marks.length > 0 && <small class="sketch-note" data-testid="sketch-note">{t('ui.sketch.note')}</small>}
           {mine.length > 0 && marks.length === 0 && <small class="sketch-note" data-testid="sketch-unknown">{t('ui.sketch.unknown')}</small>}
         </div>

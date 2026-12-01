@@ -25,5 +25,7 @@
 .yield > summary h2 { display: inline; margin: 0; font-size: var(--fs-18); }
 .yield[open] > summary { margin-block-end: var(--sp-8); }
 .yield[open] > summary .headline { display: none; }
-.sketch-legend { display: flex; flex-wrap: wrap; gap: var(--sp-4) var(--sp-12); margin: 0; padding: var(--sp-4) var(--sp-14); list-style: none; background: var(--card); border-top: var(--bw-1) solid var(--line); }
+.sketch-legend { display: flex; flex-wrap: wrap; gap: var(--sp-2) var(--sp-12); margin: 0; padding: var(--sp-4) var(--sp-14); list-style: none; background: var(--card); border-top: var(--bw-1) solid var(--line); }
 .sketch-legend li { display: inline-flex; align-items: center; gap: var(--sp-4); font-weight: 700; }
+.sketch-num { display: inline-flex; align-items: center; justify-content: center; flex: none; width: var(--icon-md); height: var(--icon-md); border-radius: var(--r-pill); background: var(--card); border: var(--bw-1) solid var(--forest-2); font-size: var(--fs-meta); }
+.sketch-swatch { flex: none; width: var(--icon-md); height: var(--icon-sm); border-radius: var(--r-pill); background: var(--lime); border: var(--bw-1) solid var(--forest-2); }

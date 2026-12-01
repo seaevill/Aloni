@@ -21,12 +21,18 @@ for (const width of [320, 375]) {
       const h1 = (await key.getByRole('heading', { level: 1 }).boundingBox())!;
       expect(s.y + s.height, 'the name and the facts come under the drawing').toBeLessThanOrEqual(h1.y + 1);
       const labels = sketch.getByTestId('sketch-label');
+      const markers = sketch.getByTestId('sketch-marker');
       const marks = await sketch.getByTestId('sketch-mark').count();
       expect(marks, 'the Demo field has plantings drawn').toBeGreaterThan(1);
       const legend = page.getByTestId('sketch-legend-item');
-      expect((await labels.count()) + (await legend.count()), 'every planting is named once: a pill on the drawing, or (name too wide for its strip) the legend under it').toBe(marks);
+      await expect.poll(async () => (await labels.count()) + (await markers.count()), 'every planting is on the drawing once: a name pill, or a numbered circle').toBe(marks);
+      expect(await legend.count(), 'every numbered circle has its legend item').toBe(await markers.count());
       expect(await sketch.locator('text[textLength]').count(), 'no name is squeezed').toBe(0);
       const names = (await page.getByTestId('planting-sketch-label').allInnerTexts()).map((x) => x.trim());
+      const drawn = (await markers.allTextContents()).map((x) => x.trim());
+      const listed = (await page.getByTestId('sketch-legend-num').allTextContents()).map((x) => x.trim());
+      expect(drawn, 'the legend numbers are the numbers on the drawing, 1, 2, 3 in order').toEqual(listed);
+      expect(drawn).toEqual(drawn.map((_, i) => String(i + 1)));
       for (const l of await labels.all()) {
         const name = ((await l.textContent()) ?? '').trim();
         expect(name, 'a label is a crop name').not.toBe('');
@@ -36,10 +42,11 @@ for (const width of [320, 375]) {
         expect(b.x + b.width, `«${name}» stays inside the drawing (right)`).toBeLessThanOrEqual(s.x + s.width + 1);
       }
       for (const l of await legend.all()) {
-        const name = ((await l.textContent()) ?? '').trim();
+        const name = ((await l.textContent()) ?? '').trim().replace(/^\d+/, '');
         expect(names.some((n) => n.startsWith(name)), `legend «${name}» is one of the plantings below`).toBe(true);
         await expect(l.locator('svg.ds-crop')).toHaveCount(1);
       }
+      if (await page.getByTestId('sketch-rest').count()) await expect(page.getByTestId('sketch-rest')).toHaveText('Χωρίς φύτευση');   // the light strip is the ground no planting covers, in the app's own words
       expect(await page.evaluate(() => document.documentElement.scrollWidth), 'no sideways scroll').toBeLessThanOrEqual(width);
     });
 
