@@ -10,7 +10,7 @@
       "id": "pe-1",
       "baslik": "[Program, Bora kararı] Ürün mükemmelliği: önce kanıta dayalı durum raporu (ekranlar, dokunma sayısı ve süre ölçümü, tekrar eden bilgi, sipariş → iş → hasat → depo → sevkiyat bağlantıları, el/tr/en dil, çevrimdışı ve eşitleme testi), altı bakış açısı (UX, ürün yöneticisi, çiftçi, ziraat mühendisi, geliştirici, kalite), sonra öncelikli liste (her öneride fayda, maliyet, risk, başarı ölçütü) ve alternatif Σήμερα tasarımları. Testler gevşemez; ilaçlama/hasat güvenlik kuralları değişmez; üretime dokunulmaz.",
       "kaynak": "Bora sohbeti 2026-12-01",
-      "onay": "Bora 1 Aralık 2026 (sohbet), «ALONI — Product Excellence Program»: «Bundan sonraki temel amacımız daha fazla özellik eklemek değil, çiftçinin daha az zaman ve enerji harcayarak günlük operasyonlarını yönetmesini sağlamaktır.» … «Yeni özelliklerden önce mevcut fonksiyonların kullanılabilirliğini değerlendirin.» … «İlk olarak mevcut durumun kanıta dayalı raporunu, ardından önceliklendirilmiş geliştirme listesini ve alternatif ana ekran tasarımlarını hazırlayın.» … «Mevcut testleri gevşetmeyin. İlaçlama ve hasat güvenliği kurallarını değiştirmeyin. Üretim ortamına doğrudan müdahale etmeyin.»",
+      "onay": "Bora 1 Aralık 2026 (sohbet), «ALONI — Product Excellence Program»: «Bundan sonraki temel amacımız daha fazla özellik eklemek değil, çiftçinin daha az zaman ve enerji harcayarak günlük operasyonlarını yönetmesini sağlamaktır.» … «Yeni özelliklerden önce mevcut fonksiyonların kullanılabilirliğini değerlendirin.» … «İlk olarak mevcut durumun kanıta dayalı raporunu, ardından önceliklendirilmiş geliştirme listesini ve alternatif ana ekran tasarımlarını hazırlayın.» … «Mevcut testleri gevşetmeyin. İlaçlama ve hasat güvenliği kurallarını değiştirmeyin. Üretim ortamına doğrudan müdahale etmeyin.» … «Mevcut tasarım kimliğini, güvenlik kurallarını, veri mimarisini ve yetkilendirme sistemini koruyun.»",
       "sahip": "sag-kol",
       "tur": "ozellik",
       "durum": "calisiyor",
@@ -1041,13 +1041,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-13",
@@ -1188,13 +1182,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "calisiyor"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-18",
@@ -1302,13 +1290,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dt-10",
@@ -1320,13 +1302,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-23",
@@ -1338,13 +1314,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dt-9",
@@ -1356,13 +1326,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-24",
@@ -1374,13 +1338,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-25",
@@ -1392,13 +1350,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-26",
@@ -1410,13 +1362,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-27",
@@ -1428,13 +1374,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-28",
@@ -1446,13 +1386,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-29",
@@ -1463,13 +1397,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "dv-30",
@@ -1481,13 +1409,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-31",
@@ -1499,13 +1421,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-32",
@@ -1517,13 +1433,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-33",
@@ -1535,13 +1445,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dv-34",
@@ -1553,13 +1457,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dt-11",
@@ -1773,13 +1671,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ev-41",
@@ -1790,13 +1682,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ev-42",
@@ -1819,13 +1705,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ev-44",
@@ -1887,13 +1767,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ev-49",
@@ -1904,13 +1778,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ev-50",
@@ -1978,13 +1846,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "tp-8",
@@ -1995,13 +1857,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "tp-9",
@@ -2012,13 +1868,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "tp-10",
@@ -2029,13 +1879,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-1a",
@@ -2046,13 +1890,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-1b",
@@ -2063,13 +1901,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-1c",
@@ -2080,13 +1912,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-5a",
@@ -2097,13 +1923,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-5b",
@@ -2114,13 +1934,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-6a",
@@ -2131,13 +1945,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-4a",
@@ -2148,13 +1956,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-4b",
@@ -2165,13 +1967,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-3a",
@@ -2182,13 +1978,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-3b",
@@ -2199,13 +1989,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-3c",
@@ -2216,13 +2000,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "ar-9a",
@@ -2306,13 +2084,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»).",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
     },
     {
       "id": "dv-35",
@@ -2325,13 +2097,7 @@
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 6): «Φως ημέρας» siyah-beyaz çerçeve modu, Σήμερα üst çubuğunda tek dokunuşla açılır; içerikte koyu dolgu yalnız «όχι κοπή / όχι είσοδος» (papers/3-design.md §4.1: marka yeşili yalnız uygulama çubuğunda ve seçili sekmede kalır). gosterim: önce Bora'ya resimle gösterilir, gorsel_onay olmadan birleşmez.",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 6): «Φως ημέρας» siyah-beyaz çerçeve modu, Σήμερα üst çubuğunda tek dokunuşla açılır; içerikte koyu dolgu yalnız «όχι κοπή / όχι είσοδος» (papers/3-design.md §4.1: marka yeşili yalnız uygulama çubuğunda ve seçili sekmede kalır). gosterim: önce Bora'ya resimle gösterilir, gorsel_onay olmadan birleşmez."
     },
     {
       "id": "dv-36",
@@ -2344,13 +2110,7 @@
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 7): Φυτά, Χωράφια'nın içine girer (üstte «ανά χωράφι | ανά καλλιέργεια»), yeni «Αρχείο» sekmesi (Ψεκασμοί, Συγκομιδές, Αποθήκη, Ταμείο). Αποθήκη 27 Kasım 2026'da Bora'nın seçimiyle alt çubuktan Άλλα altına taşınmıştı (PR #638); şimdi «Αρχείο»ya girer, eski adresler çalışır. dv-11 ve dv-21 önizlemelerinden sonra (YONETICI.md «Preview scope and dependencies»); ilişki ilk dilimde PLAN.md'ye yazılır. gosterim: önce Bora'ya resimle gösterilir.",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 7): Φυτά, Χωράφια'nın içine girer (üstte «ανά χωράφι | ανά καλλιέργεια»), yeni «Αρχείο» sekmesi (Ψεκασμοί, Συγκομιδές, Αποθήκη, Ταμείο). Αποθήκη 27 Kasım 2026'da Bora'nın seçimiyle alt çubuktan Άλλα altına taşınmıştı (PR #638); şimdi «Αρχείο»ya girer, eski adresler çalışır. dv-11 ve dv-21 önizlemelerinden sonra (YONETICI.md «Preview scope and dependencies»); ilişki ilk dilimde PLAN.md'ye yazılır. gosterim: önce Bora'ya resimle gösterilir."
     },
     {
       "id": "dv-37",
@@ -2363,13 +2123,7 @@
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 8): tek «+», açılınca 4 seçenek (Ψεκασμός, Συγκομιδή, Δουλειά, Παρατήρηση). 28 Kasım 2026'da Bora tercih belirtmemişti ve çift düğme + yüzen «+» kalmıştı; 30 Kasım'da ★ onaylandı, «cevap kalsın ise madde kapanır» koşulu düştü. gosterim: önce Bora'ya resimle gösterilir.",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 8): tek «+», açılınca 4 seçenek (Ψεκασμός, Συγκομιδή, Δουλειά, Παρατήρηση). 28 Kasım 2026'da Bora tercih belirtmemişti ve çift düğme + yüzen «+» kalmıştı; 30 Kasım'da ★ onaylandı, «cevap kalsın ise madde kapanır» koşulu düştü. gosterim: önce Bora'ya resimle gösterilir."
     },
     {
       "id": "tp-11",
@@ -2381,13 +2135,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 21): okuma için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»).",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 21): okuma için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
     },
     {
       "id": "tp-12",
@@ -2399,13 +2147,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 15): «Δεν έγινε» için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»).",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 15): «Δεν έγινε» için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
     },
     {
       "id": "tp-14",
@@ -2417,13 +2159,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 13a): varış yeri isteğe bağlı, boş = bilinmiyor, varsayılan yok; «Δεν ξέρω» seçeneği eklenmez. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler.",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 13a): varış yeri isteğe bağlı, boş = bilinmiyor, varsayılan yok; «Δεν ξέρω» seçeneği eklenmez. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
     },
     {
       "id": "tp-15",
@@ -2435,13 +2171,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler.",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
     },
     {
       "id": "tp-16",
@@ -2477,13 +2207,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 22): metin «η ώρα του κινητού είναι λάθος» ve saat düzelene kadar hasat kapısı kapalı. İfade docs/i18n/glossary-el.md'de yok; Bora'nın bu tam metni onaylaması kural 5 için terim onayı sayılır, ekip PR'ında sözlüğe kaynağıyla («Bora, 30 Kasım 2026, BORA.md madde 22») eklenir. hata-13 (algılama) birleştikten sonra.",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 22): metin «η ώρα του κινητού είναι λάθος» ve saat düzelene kadar hasat kapısı kapalı. İfade docs/i18n/glossary-el.md'de yok; Bora'nın bu tam metni onaylaması kural 5 için terim onayı sayılır, ekip PR'ında sözlüğe kaynağıyla («Bora, 30 Kasım 2026, BORA.md madde 22») eklenir. hata-13 (algılama) birleştikten sonra."
     },
     {
       "id": "tp-19",
@@ -2495,13 +2219,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 12a): her tarlaya numara + renk; numarayı ve rengi Bora seçer (uygulama atamaz, uydurmaz), tarladaki direği Bora boyar. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler.",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 12a): her tarlaya numara + renk; numarayı ve rengi Bora seçer (uygulama atamaz, uydurmaz), tarladaki direği Bora boyar. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
     },
     {
       "id": "tp-20",
@@ -2525,13 +2243,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 16a). Belge kuralının yasal dayanağı doğrulanmadı (işçi bildirisi); karar Bora'nın. KKD satırı bu işe dahil değil (★ yok, bekleyen_kararlar). SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»).",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 16a). Belge kuralının yasal dayanağı doğrulanmadı (işçi bildirisi); karar Bora'nın. KKD satırı bu işe dahil değil (★ yok, bekleyen_kararlar). SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
     },
     {
       "id": "tp-22",
@@ -2543,13 +2255,7 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 17a). RoPA notu (işçi başına kasa geçmişi tutulmaz) ayrı soru olarak bekleyen_kararlar'da. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler.",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "not": "★ (madde 17a). RoPA notu (işçi başına kasa geçmişi tutulmaz) ayrı soru olarak bekleyen_kararlar'da. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
     },
     {
       "id": "hata-24b",
@@ -2679,13 +2385,7 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "son_deneme": null
     },
     {
       "id": "hata-38",
@@ -2745,13 +2445,7 @@
         "sonuc": "Adım a birleşti (PR #896, squash 3e1eaef): Demo hava sayfasında saate dokununca o saatin ölçümleri; eksik değer «—»; ilaçlama kararı yok; gerçek çiftlikte sahte saat yok. Kalan: (1) gerçek çiftlikte saatlik satır olmadığını kilitleyen e2e (bekçi SHOULD #896); (2) adım b: sunucunun saatlik veriyi saklaması (SQL/Edge; ekip yazar, kırmızı test + bağımsız inceleme, Bora yükler). Not: migrations 0003–0005 ve weatherjob.test.ts bir weather_hourly tablosundan söz ediyor; adım b planı önce bunu incelesin.",
         "pr": 896
       },
-      "gosterim": true,
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "sirada"
-      }
+      "gosterim": true
     },
     {
       "id": "dl-1",
@@ -2768,13 +2462,7 @@
         "pr": 911
       },
       "gosterim": false,
-      "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»",
-      "erteleme": {
-        "tarih": "2026-12-01",
-        "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
-        "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
-        "onceki_durum": "calisiyor"
-      }
+      "yetki": "Bora 1 Aralık 2026 (sohbet, dv-38a/dv-38b önizlemeleri ve dil rehberi soruları açıkken): «tam yetkiye sahipsin»"
     },
     {
       "id": "hata-39",
@@ -3214,5 +2902,64 @@
     "is": "yönetici koşusu 20261201-0511 — tp-2",
     "sonuc": "tp-2 yapıldı: PR #879, bekçi ONAY 1f1bb96, tüm kontroller yeşil, birleşti eefce2b. 1 Aralık kod işi 4/12."
   },
-  "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night»."
+  "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
+  "erteleme_pe1": {
+    "tarih": "2026-12-01",
+    "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
+    "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+    "onceki_durum": {
+      "dt-2": "sirada",
+      "dv-22": "sirada",
+      "dt-10": "sirada",
+      "dv-23": "sirada",
+      "dt-9": "sirada",
+      "dv-24": "sirada",
+      "dv-25": "sirada",
+      "dv-26": "sirada",
+      "dv-27": "sirada",
+      "dv-28": "sirada",
+      "dv-29": "sirada",
+      "dv-30": "sirada",
+      "dv-31": "sirada",
+      "dv-32": "sirada",
+      "dv-33": "sirada",
+      "dv-34": "sirada",
+      "ev-40": "sirada",
+      "ev-41": "sirada",
+      "ev-43": "sirada",
+      "ev-48": "sirada",
+      "ev-49": "sirada",
+      "tp-7": "sirada",
+      "tp-8": "sirada",
+      "tp-9": "sirada",
+      "tp-10": "sirada",
+      "ar-1a": "sirada",
+      "ar-1b": "sirada",
+      "ar-1c": "sirada",
+      "ar-5a": "sirada",
+      "ar-5b": "sirada",
+      "ar-6a": "sirada",
+      "ar-4a": "sirada",
+      "ar-4b": "sirada",
+      "ar-3a": "sirada",
+      "ar-3b": "sirada",
+      "ar-3c": "sirada",
+      "ar-1d": "sirada",
+      "dv-35": "sirada",
+      "dv-36": "sirada",
+      "dv-37": "sirada",
+      "tp-11": "sirada",
+      "tp-12": "sirada",
+      "tp-14": "sirada",
+      "tp-15": "sirada",
+      "tp-18": "sirada",
+      "tp-19": "sirada",
+      "tp-21": "sirada",
+      "tp-22": "sirada",
+      "dv-11b": "sirada",
+      "ar-21": "sirada",
+      "dv-17": "calisiyor",
+      "dl-1": "calisiyor"
+    }
+  }
 }
