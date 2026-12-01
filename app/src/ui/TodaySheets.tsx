@@ -5,7 +5,7 @@ import { cropSummary, harvestTable, type HarvestLine } from '../summary/drill';
 import { cutToday, cutFreeWhy } from '../summary/cutlist';
 import { dayOf } from '../summary/today';
 import { athensDayOfInstant, instantOf } from '../spray/time';
-import { BigNum } from './ds/DataViz';
+import { StatTile } from './ds/DataViz';
 import { CropIcon } from './illustrations/crops/CropIcon';
 import { Icon } from './icons/Icon';
 import { DetailSheet, SheetFact } from './ds/DetailSheet';
@@ -33,7 +33,7 @@ function CratesSheet({ id, close }: SheetProps) {
   };
   return (
     <DetailSheet heading={t(days === 28 ? 'ui.sheet.crates28' : 'ui.sheet.crates7')} icon={<Icon name="crate" />} onClose={close} testid="sheet-crates">
-      <BigNum caption={t('ui.sheet.crates.total')} value={tbl.total === undefined ? undefined : formatQty(tbl.total)} />
+      <StatTile caption={t('ui.sheet.crates.total')} value={tbl.total === undefined ? undefined : formatQty(tbl.total)} />
       {tbl.total === undefined && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crates.none')}</p>}
       {tbl.rows.map(line)}
       {tbl.unreadable.length > 0 && <p class="ds-muted" data-testid="sheet-unreadable">{t('ui.sheet.crates.unreadable', { n: formatQty(tbl.unreadable.length) })}</p>}

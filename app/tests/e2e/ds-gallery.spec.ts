@@ -62,23 +62,23 @@ test('surfaces: no nested cards, flat 56 px rows, hero is forest, title on sage,
 });
 
 // D4: data viz. null is never 0; [3,null,5] draws two segments (here two lone dots); held/unknown supply is hatched, labelled and never part of the eligible bar; a missing weather day says «άγνωστο» once.
-test('data viz: unknown is not zero, gaps break the line, hatched unknown is separate, short/extra in words', async ({ page }) => {
+test('data viz: unknown is not zero, seven bars, a gap is no bar, hatched unknown is separate, short/extra in words', async ({ page }) => {
   await page.goto('/?ds-gallery');
   const nums = page.locator('.ds-bignum');
-  await expect(nums).toHaveCount(3);
+  await expect(nums).toHaveCount(5);   // three tiles of their own + the big number inside each of the two stat tiles
   await expect(nums.nth(0).locator('.ds-bignum-value')).toHaveText('12 κλούβες');
   expect(await nums.nth(0).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(34);
   await expect(nums.nth(1).locator('.ds-bignum-value')).toHaveText('άγνωστο');           // missing: never 0, never a dash
   expect(await nums.nth(1).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(20);
   await expect(nums.nth(2).locator('.ds-bignum-value')).toHaveText('0');                  // a real zero stays a zero
   expect(await nums.nth(2).locator('.ds-bignum-value').evaluate((e) => parseFloat(getComputedStyle(e).fontSize))).toBe(20);
-  const sparks = page.locator('.ds-spark');
-  await expect(sparks.nth(0).locator('circle.ds-spark-solo')).toHaveCount(2);              // [3, null, 5]: two segments, no line across the gap
-  await expect(sparks.nth(0).locator('polyline')).toHaveCount(0);
-  await expect(sparks.nth(1).locator('polyline')).toHaveCount(1);
-  await expect(sparks.nth(1).locator('circle.ds-spark-end')).toHaveCount(1);
-  await expect(sparks.nth(1).locator('figcaption')).toHaveText('Κλούβες 7 ημ.');           // the line never stands alone
-  expect(await sparks.nth(1).locator('svg').evaluate((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height])).toEqual([120, 32]);
+  const stats = page.locator('.ds-stat');
+  await expect(stats.nth(0).locator('.ds-stat-slot')).toHaveCount(7);                      // [3, null, 5, 2, 4, 0, 6]: seven slots, the gap has no bar, the logged 0 keeps a stub
+  await expect(stats.nth(0).locator('rect.ds-stat-bar')).toHaveCount(6);
+  await expect(stats.nth(0).locator('polyline')).toHaveCount(0);
+  await expect(stats.nth(1).locator('rect.ds-stat-bar')).toHaveCount(0);
+  await expect(stats.nth(1).locator('figcaption')).toHaveText('Κλούβες 7 ημ.');            // the bars never stand alone
+  expect(await stats.nth(1).locator('svg').evaluate((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height])).toEqual([120, 32]);
   const weeks = page.getByTestId('week');
   await expect(weeks).toHaveCount(4);
   await expect(weeks.nth(0).getByTestId('week-delta')).toContainText('▼ λείπουν 20 κλούβες');   // 100 ordered, 80 eligible: the 20 unknown crates do NOT cover it
