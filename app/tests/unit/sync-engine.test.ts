@@ -1,6 +1,6 @@
 import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
-import type { OutboxRow, Row } from '../../src/db/schema';
+import { AppDB, type OutboxRow, type Row } from '../../src/db/schema';
 import { putMany, putRpc } from '../../src/repo';
 import { dismissRejected } from '../../src/repo/sync-apply';
 import { batches, pull, push, syncOnce, toWire, type PullAnswer, type Transport } from '../../src/sync/engine';
@@ -167,5 +167,50 @@ describe('the HTTP transport and the wording', () => {
   it('«saved · will be sent when there is signal» is the wording only while the sync is live', () => {
     expect(queuedKey(true)).toBe('sync.queuedSignal');
     expect(queuedKey(false)).toBe('worker.queued');
+  });
+});
+
+// ev-51: an acked entry is kept only as a small stub (no row payload); the marks and the rest of the sync do not change.
+describe('the outbox after an ack (ev-51)', () => {
+  it('an acked entry keeps its identity and order but no row payload; pending and refused ones keep theirs', async () => {
+    const db = await newDb();
+    await putMany(db, [{ table: 'parcels', row: parcel('a', { phone: '6900000001' }), op: 'insert' }, { table: 'parcels', row: parcel('b'), op: 'insert' }]);
+    await putMany(db, [{ table: 'parcels', row: parcel('c'), op: 'insert' }, { table: 'parcels', row: parcel('d'), op: 'insert' }]);
+    const before = new Map((await db.outbox.toArray()).map((o) => [o.row_id, o]));
+    const answer = (ops: readonly Record<string, unknown>[]): Answer[] => ops.map((o) => ({ op_id: String(o.op_id), status: o.row_id === 'c' ? 'rejected' : 'applied', ...(o.row_id === 'c' ? { code: 'x', reason: 'no' } : {}) } as Answer));
+    await push(db, server({ applyOps: async (ops) => answer(ops) }), F);
+    const after = new Map((await db.outbox.toArray()).map((o) => [o.row_id, o]));
+    const a = after.get('a')!;
+    expect(a.status).toBe('acked');
+    expect(a.row == null).toBe(true);                                         // no payload left
+    expect(JSON.stringify(a)).not.toContain('6900000001');
+    const b0 = before.get('b')!; const b = after.get('b')!;
+    expect({ op_id: b.op_id, table: b.table, row_id: b.row_id, op: b.op, seq: b.seq, group_id: b.group_id, group_size: b.group_size, at: b.at })
+      .toEqual({ op_id: b0.op_id, table: b0.table, row_id: b0.row_id, op: b0.op, seq: b0.seq, group_id: b0.group_id, group_size: b0.group_size, at: b0.at });
+    expect(after.get('c')!.row).toMatchObject({ id: 'c' });                   // the refused one still has what the screen shows and a resend needs
+    expect(after.get('d')!.row == null).toBe(true);
+  });
+
+  it('the marks survive: sent, refused and still-waiting records say so; a duplicate answer compacts too', async () => {
+    const db = await newDb();
+    await putMany(db, [{ table: 'parcels', row: parcel('s'), op: 'insert' }]);
+    await putMany(db, [{ table: 'parcels', row: parcel('r'), op: 'insert' }]);
+    await push(db, server({ applyOps: async (ops) => ops.map((o) => (o.row_id === 'r' ? { op_id: String(o.op_id), status: 'rejected' as const, code: 'x', reason: 'no' } : { op_id: String(o.op_id), status: 'duplicate' as const })) }), F);
+    await putMany(db, [{ table: 'parcels', row: parcel('w'), op: 'insert' }]);
+    const { syncMarks, refreshPending } = await import('../../src/repo');
+    await refreshPending(db);
+    expect(syncMarks.value.get('s')).toBe('sent');
+    expect(syncMarks.value.get('r')).toBe('rejected');
+    expect(syncMarks.value.get('w')).toBe('phone');
+    expect((await db.outbox.filter((o) => o.row_id === 's').first())!.row == null).toBe(true);
+  });
+
+  it('payloads of ops acked BEFORE this change are left untouched by it (no bulk clean-up of existing data: that needs the owner\'s word)', async () => {
+    const name = `old-${crypto.randomUUID()}`;
+    const first = new AppDB(name); await first.open();
+    await first.outbox.add({ op_id: 'o1', farm_id: F, table: 'customers', row_id: 'k1', op: 'insert', row: { phone: '6911112222' }, device_id: 'd', actor_id: 'a', at: '2026-11-20T10:00:00Z', status: 'acked' });
+    first.close();
+    const db = new AppDB(name); await db.open();
+    expect((await db.outbox.get('o1'))!.row).toMatchObject({ phone: '6911112222' });
   });
 });

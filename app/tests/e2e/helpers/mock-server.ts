@@ -7,6 +7,8 @@ export const json = (body: unknown, status = 200) => ({ status, contentType: 'ap
 export type Row = Record<string, unknown>;
 
 export class Server {
+  /** The rows exactly as the phones SENT them (apply_ops), before the server adds anything: the outbox no longer keeps a payload after the ack (ev-51), so a spec that checks what went over the wire reads it here. */
+  wire: Array<{ table: string; row: Row }> = [];
   rows = new Map<string, { table: string; row: Row; seq: number }>(); seq = 0; invitations: Array<{ email: string; farm_id: string }> = [];
   put(table: string, row: Row): void { this.rows.set(`${table}:${String(row.id)}`, { table, row, seq: (this.seq += 1) }); }
   all(table: string): Row[] { return [...this.rows.values()].filter((r) => r.table === table).map((r) => r.row); }
@@ -34,6 +36,7 @@ export async function mockFor(page: Page, srv: Server, role: 'owner' | 'worker',
   });
   await page.route('**/mock/rest/v1/rpc/apply_ops', (r) => {
     const ops = (JSON.parse(r.request().postData() ?? '{}') as { p_ops: Array<{ op_id: string; table: string; row: Row }> }).p_ops;
+    for (const o of ops) srv.wire.push({ table: o.table, row: o.row });
     for (const o of ops) srv.put(o.table === 'settings' ? 'farm_settings' : o.table, o.table === 'day_notes' ? { ...o.row, from_worker: role !== 'owner' } : o.row);   // SQL 0039: the SERVER sets from_worker from the writer's role
     return r.fulfill(json(ops.map((o) => ({ op_id: o.op_id, status: 'applied' }))));
   });
