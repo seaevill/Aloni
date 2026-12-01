@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { fixClock } from './helpers/clock';
 import { closeSheetAndSettle } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
+import { setup } from './helpers/farm';
 
 // hata-47: two more lists that looked tappable and opened nothing (hata-46 found the same in the crop sheet).
 // (1) The fields listed in «Χωράφια N» (the parcels sheet) are real buttons that open the field's own sheet; Back returns to the list.
@@ -125,4 +126,32 @@ test('the field sheet address survives a reload; an id that does not exist says 
   await expect(page.getByTestId('sheet-notfound')).toBeVisible();
   await page.getByTestId('sheet-close').click();
   await expect.poll(() => page.evaluate(() => location.hash)).not.toContain('/sheet/');
+});
+
+// Safety rule 4: sample data stays in the Demo. A prototype sketch (`sketch`: rect/poly) is drawn for a Demo field only; a real farm's field never shows one, in the field sheet or in the planting sheet.
+test("a real farm's field sheet and planting sheet never draw a sample sketch", async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await iphone(page);
+  await setup(page, true);                                              // a real farm: one field («Κάτω Κάμπος») with a planting
+  await page.evaluate(() => new Promise<void>((ok, bad) => {            // the row carries a sample sketch and no boundary
+    const o = indexedDB.open('aloni'); o.onerror = () => bad(new Error('open'));
+    o.onsuccess = () => {
+      const tx = o.result.transaction('parcels', 'readwrite'); const st = tx.objectStore('parcels'); const all = st.getAll();
+      tx.oncomplete = () => ok();
+      all.onsuccess = () => { for (const p of all.result as Array<Record<string, unknown>>) st.put({ ...p, boundary: null, sketch: { shape: 'rect', rotation_deg: 12 } }); };
+    };
+  }));
+  await page.reload();
+  await page.locator('nav.tabs [data-tab="parcels"]').click();
+  await page.getByTestId('kpi-parcels').click();
+  await page.getByTestId('sheet-parcels').locator('button.ds-row').first().click();
+  const field = page.getByTestId('sheet-parcel');
+  await expect(field.locator('h2')).toHaveText('Κάτω Κάμπος');
+  await expect(field.getByTestId('parcel-nosketch')).toBeVisible();
+  await expect(field.getByTestId('parcel-sketch')).toHaveCount(0);
+  await field.locator('button.ds-row').first().click();
+  const planting = page.getByTestId('planting');
+  await expect(planting).toBeVisible();
+  await expect(planting.getByTestId('parcel-nosketch')).toBeVisible();
+  await expect(planting.getByTestId('parcel-sketch')).toHaveCount(0);
 });

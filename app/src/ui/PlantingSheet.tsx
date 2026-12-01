@@ -39,7 +39,7 @@ export function PlantingSheet({ p, plantings, parcels, demo, onClose, onEdit }: 
   return (
     <DetailSheet heading={text(parcel?.name) || t('value.unknown')} onClose={onClose} testid="planting">
       <p class="muted">{plantingLine(p, true)}</p>
-      <div data-testid="crop-sketch">{parcel && <><ParcelSketch boundary={parcel.boundary} sample={parcel.sketch} marks={marks} highlight={text(p.id)} clipKey={`cd-${text(p.id)}`} /><small class="sketch-note">{marks.length > 0 ? t('ui.sketch.note') : t('ui.sketch.unknown')}</small></>}</div>
+      <div data-testid="crop-sketch">{parcel && <><ParcelSketch boundary={parcel.boundary} sample={demo ? parcel.sketch : undefined} marks={marks} highlight={text(p.id)} clipKey={`cd-${text(p.id)}`} /><small class="sketch-note">{marks.length > 0 ? t('ui.sketch.note') : t('ui.sketch.unknown')}</small></>}</div>
       <FertPlanCard plantingId={String(p.id)} sownOn={text(p.sown_on)} areaStr={text(p.area_str)} />
       <details class="crop-planting" data-testid="crop-weather">
         <summary>{t('today.weather')}</summary>{days.length === 0 && <p class="muted">{t('today.weather.none')}</p>}

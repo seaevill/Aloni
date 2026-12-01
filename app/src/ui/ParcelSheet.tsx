@@ -1,3 +1,4 @@
+import { activeFarm, realFarmId } from '../db';
 import { formatDateTime, t } from '../i18n';
 import { formatArea, formatQty, tempNumber } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
@@ -25,6 +26,7 @@ export function ParcelSheet({ id, close }: SheetProps) {
   if (!parcels.rows) return null;
   const parcel = parcels.rows.find((x) => x.id === id && !x.deleted_at);
   if (!parcel) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
+  const demo = activeFarm.value !== realFarmId.value;   // the same condition the Χωράφια page uses for ParcelDetail's readOnly: a sample sketch is drawn in the Demo only
   const back = () => openSheet('parcels', 'all');
   const mine = (plantings.rows ?? []).filter((p) => p.parcel_id === parcel.id && !p.deleted_at);
   const now = instantOf(new Date()) ?? ''; const today = athensToday(new Date()) ?? '';
@@ -38,7 +40,7 @@ export function ParcelSheet({ id, close }: SheetProps) {
   const wxLine = wx && wx.tmin !== undefined && wx.tmax !== undefined ? [t('wx.temp', { min: tempNumber(wx.tmin), max: tempNumber(wx.tmax) }), wx.rain !== undefined ? t('wx.rain', { mm: formatQty(wx.rain) }) : ''].filter((x) => x !== '').join(' · ') : t('today.weather.none');
   return (
     <DetailSheet heading={nameOf(parcel)} onClose={back} testid="sheet-parcel">
-      <ParcelSketch boundary={parcel.boundary} sample={parcel.sketch} marks={marks} clipKey={`ps-${text(parcel.id)}`} />
+      <ParcelSketch boundary={parcel.boundary} sample={demo ? parcel.sketch : undefined} marks={marks} clipKey={`ps-${text(parcel.id)}`} />
       {marks.length > 0 && <small class="sketch-note">{t('ui.sketch.note')}</small>}
       <div data-testid="parcel-sheet-area"><SheetFact name={t('detail.area')} value={formatArea(parcel.area_str as string | number)} /></div>
       <p data-testid="parcel-sheet-cut">{cut.state === 'free' ? t('cut.free') : cut.state === 'unknown' ? t('cut.unknown') : t('cut.from', { d: formatDateTime(cut.at) })}</p>
