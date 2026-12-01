@@ -46,7 +46,7 @@ async function harvest(page: Page, rows: Array<{ crop: string; parcel: string; c
   await page.reload();
   await expect(page.getByTestId('what-happened')).toBeVisible();
 }
-const sentences = (page: Page): Promise<string[]> => page.getByTestId('what-happened').locator('p').allInnerTexts();
+const sentences = async (page: Page): Promise<string[]> => { await expect(page.getByTestId('what-happened')).toBeVisible(); return page.getByTestId('what-happened').locator('p').allInnerTexts(); };
 
 for (const lang of ['el', 'tr'] as const) {
   test(`the Demo season day told in sentences (${lang}): nothing cut, who sprayed, the late jobs; at 320 px nothing overflows`, async ({ page }) => {

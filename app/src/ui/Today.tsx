@@ -171,6 +171,7 @@ export function Today() {
   const lateLine = (j: Row): string => { const n = daysLate(text(j.planned_for), athensToday(new Date()) ?? ''); return n === undefined ? '' : t('ui.job.late', { n }); };
   const named = (id: string): string => nameOf(crops.rows?.find((c) => c.id === id) ?? parcels.rows?.find((x) => x.id === id) ?? {});
   const lateDays = jobGroups.overdue.map((j) => daysLate(text(j.planned_for), athensToday(new Date()) ?? '')).filter((n): n is number => n !== undefined);
+  const ready = [harvestRows, sprays, jobs, links, workers].every((q) => q.rows !== null);   // dl-1: every table the sentences read has loaded (they load one by one: a half-loaded day would say «no cut» or leave the last-cut line out)
   const happened = whatHappened({ records: doneToday, name: named, skipped: skippedToday(hub.skippedToday, links.rows ?? [], plantings.rows ?? []), lateDays, lastCutDay: lastCutDay(harvestRows.rows ?? [], athensToday(new Date()) ?? '') });
   const openJobs = [...jobGroups.overdue, ...jobGroups.today, ...jobGroups.tomorrow, ...jobGroups.later];
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
@@ -263,7 +264,7 @@ export function Today() {
       {loaded && has && (
         <section data-testid="today-who">
           <h3>{t('ui.wh.title')}</h3>
-          {happened.recorded && <div class="what-happened" data-testid="what-happened">{happened.sentences.map((s) => <p key={s.id} data-sentence={s.id}>{s.text}</p>)}</div>}
+          {happened.recorded && ready && <div class="what-happened" data-testid="what-happened">{happened.sentences.map((s) => <p key={s.id} data-sentence={s.id}>{s.text}</p>)}</div>}
           {hub.doneToday.length + doneToday.length > 0 && (
             <details class="fold who-more" data-testid="today-who-more">
               <summary><span>{t('ui.wh.more', { n: hub.doneToday.length + doneToday.length })}</span><span aria-hidden="true" class="chev" /></summary>
