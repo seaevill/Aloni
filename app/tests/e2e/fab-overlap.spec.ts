@@ -70,13 +70,14 @@ for (const width of [320, 375, 390]) {
         }
       }
       const tab = document.querySelector('nav.tabs')!.getBoundingClientRect();
-      return { live, hit, placed: f.top >= 0 && f.bottom <= tab.top, at: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight };
+      const dbg = JSON.stringify({ fab: [f.left, f.top, f.right, f.bottom].map(Math.round), cls: fab.className, dy: (fab as HTMLElement).style.getPropertyValue('--fab-dy'), tabTop: Math.round(tab.top), ih: innerHeight, yields: Array.from(document.querySelectorAll('[data-fab-yield]')).map((e) => { const r = e.getBoundingClientRect(); return [e.getAttribute('data-testid'), Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }), reg: (() => { const e = document.querySelector('[data-testid=today-register]'); if (!e) return null; const rg = document.createRange(); rg.selectNodeContents(e); return Array.from(rg.getClientRects()).map((r) => [r.left, r.top, r.right, r.bottom].map(Math.round)); })() });
+      return { live, hit, dbg, placed: f.top >= 0 && f.bottom <= tab.top, at: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight };
     }, TEXT);
     let sawLive = 0;
     for (let y = 0; ; y += 24) {
       await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), y);
       const s = await state();
-      expect(s.live && s.hit.length > 0 ? s.hit : [], `scroll ${s.at}: the visible plus covers text`).toEqual([]);
+      expect(s.live && s.hit.length > 0 ? s.hit : [], `scroll ${s.at}: the visible plus covers text ${s.dbg}`).toEqual([]);
       expect(s.placed, `scroll ${s.at}: the plus is on screen above the tab bar`).toBe(true);
       if (s.live) sawLive++;
       if (y >= s.max) break;
