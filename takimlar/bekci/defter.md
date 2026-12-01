@@ -121,3 +121,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#871): Yeni test ekleyen hata PR'ında düzeltme dosyasını ana daldaki haline döndürüp testlerin kırmızı olduğunu kendin gör, sonra geri koy; mevcut çeviri anahtarı kullanılıyorsa tr/en/el/hi dört dilde varlığını grep ile doğrula.
 
 - 2026-12-01 (#874): Saat sabitleyen test düzeltmesinde eski testi kopyalayıp saati sorunlu ana (00:02 Atina) sabitleyerek kırmızıyı kendin üret; ekranın «bugün» kararı sunucu saatine değil kayıttaki bitiş saatine dayanıyorsa sabitleme hatayı gizlemez, ama sınırın ayrı bir unit testte kapalı olduğunu doğrula.
+
+- 2026-12-01 (#879): Var olan bir uyarıyı değiştiren PR'da eski davranışın hangi koşulda göründüğünü (burada yalnızca bekleyen kayıt, her çiftlikte) yeni koşulla karşılaştır; kapsam madde metniyle uyuşuyorsa özellik kaybı sayma, genişleme/daralmayı not et. Kaynağı ana dalın birleşim tabanına döndürürken origin/main değil merge-base kullan, yoksa başkasının değişiklikleri karışır.
