@@ -97,6 +97,9 @@ test('without a fresh backup the wizard offers «Αντίγραφο τώρα»: 
   const download = page.waitForEvent('download');
   await page.getByTestId('golive-backup-now').click();
   expect((await download).suggestedFilename()).toMatch(/^aloni-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  await expect(page.getByTestId('golive-backup')).toHaveAttribute('data-ok', 'no');           // hata-52: a download that started is not yet a backup
+  await expect(page.getByTestId('golive-start')).toBeDisabled();
+  await page.getByTestId('backup-confirm-yes').click();
   await expect(page.getByTestId('golive-backup')).toHaveAttribute('data-ok', 'yes');
   await expect(page.getByTestId('golive-start')).toBeEnabled();
   await expect(page.getByTestId('golive-backup-now')).toHaveCount(0);                         // nothing to offer once the backup is fresh
