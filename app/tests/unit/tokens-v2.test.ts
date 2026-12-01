@@ -53,7 +53,7 @@ describe('contrast of the new pairs (>= 7:1 text, >= 3:1 line)', () => {
 describe('same role = same source (old names read the new value)', () => {
   const MAP: Record<string, string> = { bg: 'c-bg', card: 'c-surface', fg: 'c-ink', muted: 'c-ink-2', tab: 'c-ink-2', line: 'c-line', field: 'c-line-strong', lime: 'c-accent',
     'hold-bg': 'c-hold-bg', 'hold-fg': 'c-hold-fg', warn: 'c-hold-fg', danger: 'c-hold-fg', 'blocked-bg': 'c-blocked-bg', 'blocked-fg': 'c-blocked-fg', 'frost-bg': 'c-frost-bg', 'frost-fg': 'c-frost-fg',
-    'amber-bg': 'c-warn-bg', 'amber-fg': 'c-warn-fg', 'unknown-fg': 'c-unknown-fg', 'unknown-border': 'c-line',
+    'amber-bg': 'c-warn-bg', 'amber-fg': 'c-warn-fg', 'unknown-fg': 'c-unknown-fg', 'unknown-border': 'c-unknown-border',
     'sp-4': 's-1', 'sp-8': 's-2', 'sp-12': 's-3', 'sp-16': 's-4', 'sp-24': 's-6', 'r-sm': 'r-1', 'r-md': 'r-2', 'r-sheet': 'r-4', 'dur-1': 'd-1', 'dur-2': 'd-2', 'dur-3': 'd-3' };
   for (const [old, nu] of Object.entries(MAP)) it(`--${old} reads --${nu}`, () => expect(ROOT.get(`--${old}`)).toBe(`var(--${nu})`));
   it('values that must not move stay literal (their screens and e2e tests pin the old colour; they move in their own slice): green (hero, illustration stroke), lime-soft (illustration fill), the share-card brand colours, the card radius', () => {

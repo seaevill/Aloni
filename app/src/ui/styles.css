@@ -292,8 +292,8 @@ section.today .today-head.band { padding-block:var(--sp-12); }
 .cond-line .btn { margin:0; flex:0 0 auto; }
 .cond .today-register { margin:var(--sp-8) 0 0; width:100%; text-align:start; min-height:var(--tap); }
 
-/* dt-8 (64): «Εκτός σύνδεσης» floats over the top of the screen with its icon: it never pushes the page down and does not take taps */
-.chip.offline-chip { position:fixed; inset-block-start:calc(env(safe-area-inset-top) + var(--sp-8)); inset-inline:var(--sp-16); margin:0 auto; inline-size:fit-content; max-inline-size:calc(100% - 2 * var(--sp-16)); z-index:9; pointer-events:none; box-shadow:var(--shadow-card); display:flex; align-items:center; gap:var(--sp-6); }
+/* hata-57 (was dt-8 64): «Εκτός σύνδεσης» has its own line in the flow, above the screen title with its icon. It used to float (position:fixed) and covered the title and the content; now it can never sit over text */
+.chip.offline-chip { display:flex; align-items:center; gap:var(--sp-6); inline-size:fit-content; max-inline-size:100%; }
 
 /* dt-6 (57): a setup to-do is an OPEN item (hollow circle), never a red lock: red + lock mean «do not harvest» only */
 .badge.todo { background:var(--card); color:var(--fg); border:var(--bw-1) solid var(--field); --badge-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3C/svg%3E"); }
@@ -307,3 +307,6 @@ section.today .today-head.band { padding-block:var(--sp-12); }
 .seg.jumps button, .seg.steps button, .seg.big button { text-align:center; }
 .btn { text-wrap:balance; }   /* 48: no single orphan word on the last line of a wide button */
 .btn.quiet { justify-content:flex-start; text-align:start; }   /* 53: link buttons start-aligned everywhere */
+
+/* hata-51: the worker's «saved» line is scrolled to the top of the view, clear of the sticky app bar */
+[data-testid="harvest-saved-line"] { scroll-margin-top:calc(var(--appbar-h) + var(--sp-8)); }

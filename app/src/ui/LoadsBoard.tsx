@@ -31,8 +31,12 @@ export function loadsDay(now: Date): { day: string; isToday: boolean } {
   return { day: isToday ? today : nextDay(today), isToday };
 }
 
+/** hata-66: the day the user chose on the board (Σήμερα / Αύριο). It wins over the clock: after 12:00 today's loads must still be reachable and markable. */
+export type LoadsPick = 'today' | 'tomorrow';
+const pickedDay = (now: Date, pick: LoadsPick): { day: string; isToday: boolean } => { const today = athensToday(now) ?? ''; return pick === 'today' ? { day: today, isToday: true } : { day: nextDay(today), isToday: false }; };
+
 /** The loads from the Κλούβες import of THIS farm; undefined until it is read. The Athens clock moves the day (and the 12:00 switch) by itself. */
-export function useLoads(rows: LoadRows): Loads | undefined {
+export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
   const [data, setData] = useState<{ orders: KlouvesOrders | undefined; map: Record<string, string> } | undefined>(undefined);
   const [tick, setTick] = useState(Date.now());
   const farm = activeFarm.value;
@@ -41,7 +45,7 @@ export function useLoads(rows: LoadRows): Loads | undefined {
   if (!data) return undefined;
   if (!data.orders?.days) return { kind: 'noimport' };
   const now = new Date(tick);
-  const { day, isToday } = loadsDay(now);
+  const { day, isToday } = pick === undefined ? loadsDay(now) : pickedDay(now, pick);
   const supply = supplyByCrop(now.toISOString(), rows.crops, rows.plantings, rows.links, rows.sprays, rows.harvests, rows.labels);
   const board = tomorrowBoard(data.orders, data.map, supply, cutTodayBySlug(athensToday(now) ?? '', rows.harvests, rows.plantings, rows.crops), day);
   const missing = board.rows.filter((r) => r.state === 'missing').reduce((a, r) => a + r.gap, Number('0'));
@@ -77,17 +81,24 @@ export function LoadsSheet({ close, inline = false }: Pick<SheetProps, 'close'> 
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const ready = crops.rows && plantings.rows && links.rows && sprays.rows && harvests.rows && labels.rows;
   const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [] };
-  const loads = useLoads(rows);
+  const [pick, setPick] = useState<LoadsPick | undefined>(undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it
+  const loads = useLoads(rows, pick);
   if (!ready || !loads) return null;
   const isToday = loads.kind === 'board' && loads.isToday;
   const noneText = t(isToday ? 'loads.none.today' : 'tomorrow.none');
   const day = loads.kind === 'board' ? loads.board.date : '';
-  const cropSheetId = (slug: string): string => (isToday ? [slug, day].join('|') : slug);   // a crop opened from today's loads says its day; tomorrow's keeps the plain slug
+  const cropSheetId = (slug: string): string => [slug, day].join('|');   // a crop opened from the board names the day the board shows (hata-66), never the clock's
   const Frame = inline ? (InlineFrame as unknown as typeof DetailSheet) : DetailSheet;
   return (
     <Frame heading={t(isToday ? 'loads.title.today' : 'tomorrow.title')} icon={<Icon name="crate" />} onClose={close} testid="sheet-loads">
       <section data-testid="tomorrow">
         {loads.kind === 'noimport' && <p class="muted" data-testid="tomorrow-noimport-sheet">{t('tomorrow.noimport')}</p>}
+        {loads.kind === 'board' && (
+          <div class="seg two" data-testid="loads-days">
+            <button type="button" aria-pressed={isToday} data-testid="loads-day-today" onClick={() => setPick('today')}>{t('dispatch.today')}</button>
+            <button type="button" aria-pressed={!isToday} data-testid="loads-day-tomorrow" onClick={() => setPick('tomorrow')}>{t('dispatch.tomorrow')}</button>
+          </div>
+        )}
         {loads.kind === 'board' && loads.board.rows.length === 0 && <p class="muted" data-testid="tomorrow-none">{noneText}</p>}
         {loads.kind === 'board' && loads.board.rows.map((r: BoardRow) => (
           <div class="card" key={r.slug} data-testid="tomorrow-row" data-state={r.state}>
