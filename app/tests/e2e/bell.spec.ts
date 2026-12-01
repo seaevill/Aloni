@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { closeSheetAndSettle } from './helpers/sheet';
 import { setup } from './helpers/farm';
 import { openSettings } from './helpers/tabs';
 
@@ -27,7 +28,7 @@ test('the bell counts a job finished after the last look, lists it, and the coun
   await expect(page.getByTestId('bell-count')).toHaveCount(0);                      // first look: nothing is new
   await bell.click();
   await expect(page.getByTestId('sheet-notices').getByTestId('sheet-why')).toContainText('Δεν υπάρχει τίποτα νέο');
-  await page.getByTestId('sheet-close').click();
+  await closeSheetAndSettle(page);
   await putJob(page, 'job-bell-1', 'done', new Date().toISOString());   // a worker finishes a job after the owner last looked
   await page.reload();
   await expect(page.getByTestId('bell-count')).toHaveText('1');
