@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { useBack } from './backstack';
 import { activeFarm, loadDemo, realFarmId } from '../db';
 import { t } from '../i18n';
@@ -12,7 +12,8 @@ import { SeasonCalendar } from './SeasonCalendar';
 import { CropDetail } from './CropDetail';
 import { AppBar, Chip, CropIcon, type Tone } from './ds';
 import { PlantingForm } from './PlantingForm';
-import { openCropId, openSheet, tab } from './nav';
+import { cropFromParcelId, openCropId, openSheet, reopenParcelId, tab } from './nav';
+import { tabReset } from './backstack';
 import { cropsInUse } from '../summary/counts';
 import { nameOf, Status } from './screens';
 import { EmptyState } from './states';
@@ -33,8 +34,15 @@ export function Crops() {
   const parcels = useRows('parcels');
   const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses'); const harvests = useRows('job_harvest');
   const liveParcels = parcels.rows?.filter((p) => !p.deleted_at) ?? [];
-  useEffect(() => { if (openCropId.value !== undefined) { setShownId(openCropId.value); openCropId.value = undefined; } }, [openCropId.value]);   // a planting row on a field's page opened this crop (dv-20)
-  useBack(calendar || adding || !!editing || !!shownId, () => { setCalendar(false); setAdding(false); setEditing(undefined); setShownId(undefined); }, adding || !!editing);
+  const fromParcel = useRef<string | undefined>(undefined);   // the field whose page opened the crop page: Back returns there (hata-37)
+  useEffect(() => { fromParcel.current = undefined; }, [tabReset.value]);   // the Φυτά tab tapped again goes to the Φυτά list, not back to the field (runs before useBack's own close below)
+  useEffect(() => { if (openCropId.value !== undefined) { fromParcel.current = cropFromParcelId.value; cropFromParcelId.value = undefined; setShownId(openCropId.value); openCropId.value = undefined; } }, [openCropId.value]);   // a planting row on a field's page opened this crop (dv-20)
+  const closeCrop = () => {   // Back (in-app or the browser's) from a crop page
+    const back = fromParcel.current; fromParcel.current = undefined;
+    setShownId(undefined);
+    if (back !== undefined) { reopenParcelId.value = back; tab.value = 'parcels'; }
+  };
+  useBack(calendar || adding || !!editing || !!shownId, () => { setCalendar(false); setAdding(false); setEditing(undefined); closeCrop(); }, adding || !!editing);
   if (calendar) return <SeasonCalendar onBack={() => setCalendar(false)} />;
   if (adding) return <PlantingForm parcels={liveParcels} onDone={() => setAdding(false)} />;
   if (editing) return <PlantingForm parcels={liveParcels} existing={editing} onDone={() => setEditing(undefined)} />;
@@ -58,7 +66,7 @@ export function Crops() {
     if (ws.every((w) => w.state === 'planned')) return { tone: 'info', key: 'ui.crops.chip.planned' };      // only planned (not sown yet): not «ready to cut»
     return { tone: 'ready', key: 'ui.crops.chip.free' };
   };
-  if (shownCrop) return <CropDetail crop={shownCrop} onBack={() => setShownId(undefined)} onEdit={setEditing} />;
+  if (shownCrop) return <CropDetail crop={shownCrop} onBack={closeCrop} onEdit={setEditing} />;
   // Only crops that are really planted are listed (label details for a crop do not make it «grown»); the demo shows its whole list.
   const shown = demo ? crops.rows : crops.rows?.filter((c) => live.some((p) => p.crop_id === c.id));
   const filtered = shown?.filter((r) => matchesRecord(query, nameOf(r)));
