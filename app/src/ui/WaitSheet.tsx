@@ -10,6 +10,9 @@ import { CropIcon } from './illustrations/crops/CropIcon';
 import { Icon } from './icons/Icon';
 import { nameOf } from './screens';
 import { openSheet } from './nav';
+import { reiToday } from '../summary/rei';
+import { reiText } from './ReiLines';
+import { athensToday } from '../plantings/planting';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
 import type { Row } from '../db/schema';
@@ -30,6 +33,7 @@ function WaitSheet({ id, close }: SheetProps) {
   const gate = harvestGate(id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows, labels.rows ?? []);
   const since = w.state === 'running' ? runningSince(id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows, labels.rows ?? []) : undefined;
   const ring = w.state === 'running' && since !== undefined && w.until !== undefined ? waitRing(since, w.until, now) : undefined;
+  const rei = parcel ? reiToday([parcel], now, athensToday(new Date()) ?? '', plantings.rows, links.rows ?? [], sprays.rows ?? [], labels.rows ?? [])[0] : undefined;   // hata-77: the field's own re-entry line (display only; the gate above is unchanged)
   const source = !gate.ok && gate.source === 'manual' ? t('ui.wait.source.manual') : t('ui.wait.source.label');
   const heading = crop ? nameOf(crop) : t('ui.unknown');
   return (
@@ -39,6 +43,7 @@ function WaitSheet({ id, close }: SheetProps) {
       {w.state === 'running' && w.until !== undefined && <Chip tone="warn">{t('ui.wait.until', { d: day(w.until) })}</Chip>}
       {w.state === 'unknown' && <><Chip tone="unknown">{t('ui.wait.unknown.chip')}</Chip><p class="ds-muted" data-testid="sheet-why">{t('ui.wait.unknown.why')}</p></>}
       {w.state === 'free' && w.lastSprayAt !== undefined && <Chip tone="ready">{t('ui.wait.over')}</Chip>}
+      {rei && <p class="badge blocked bi" data-testid="sheet-rei"><Icon name="lock" size="var(--icon-sm)" /> {reiText(rei, t)}</p>}
       {w.state === 'running' && !ring && <p class="ds-muted" data-testid="sheet-why">{t('ui.wait.noring')}</p>}
       <SheetFact name={t('ui.wait.sprayed')} value={day(since ?? w.lastSprayAt)} unknown={t('ui.wait.sprayed.none')} />
       <SheetFact name={t('ui.wait.ends')} value={w.state === 'running' ? day(w.until) : undefined} unknown={w.state === 'unknown' ? t('ui.wait.ends.unknown') : t('ui.wait.ends.none')} />
