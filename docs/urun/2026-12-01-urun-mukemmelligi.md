@@ -20,7 +20,7 @@
 
 **Hemen yapılan:**
 - Yeni özellik ve ekran işleri bekletmede (silinmedi).
-- Kanıtta bulunan 13 hata sıraya girdi.
+- 13 hata sıraya girdi (10'u kanıt paketinden, 3'ü test ve bekçi bulgularından).
 - Güvenlikle ilgili olan hata ilk olarak düzeltiliyor: yasaklı tarlada bir ekimin «serbest» görünmesi.
 
 **İlk 5 iş (öneri):**
@@ -41,7 +41,7 @@
   - Uygulamanın kendisi, ana daldaki son hali, Demo çiftlik (sezon verisi).
   - 375 px genişliğinde telefon ekranı. Saat Cuma 20 Kasım 12:30'a sabitlendi; Bugün ekranı ayrıca 07:00 ve 18:00'de de ölçüldü.
 - **Ne toplandı:**
-  - 94 ekran görüntüsü.
+  - 93 ekran görüntüsü.
   - Bugün ekranının satır satır dökümü (46 satır).
   - 21 gerçek iş, tek tek tıklanarak denendi. Her biri için dokunma, yazma, kaydırma ve ekran sayısı ile tahmini süre çıkarıldı.
   - Sipariş zincirindeki 21 bağlantı denendi.
@@ -173,7 +173,7 @@ Süreler tahmindir.
 
 - **Hacim:** 17 Kasım – 1 Aralık arasında **874 PR** birleşti.
 - **İkinci hafta:** PR'ların **%51**'i kayıt/belge. Özellik PR'ları 237'den 77'ye düştü, düzeltmeler 24'ten 52'ye çıktı.
-- **Bugün ekranı:** Bu dosya 15 günde **72 kez** değişti. Aynı «üstüne binme» hatası 8 kez açıldı.
+- **Bugün ekranı:** Bu dosya ~15 günde **72 kez** değişti. Aynı «üstüne binme» hatası 8 kez açıldı.
 - **Aralıklı düşen testler:** 17 PR yalnız bunları düzeltmek için açıldı. Son 30 CI koşusunda 21 farklı test 33 kez bir kez düşüp tekrarında geçti.
 - **Sana bekleyen kararlar:** 78. Bunların ~19'u zaten cevaplanmış, ~16'sı metin onayı, ~16'sı iç soru. Gerçek ürün sorusu ~8 tane.
 - **Gerçek kullanım ölçülmüyor:** Canlı eşitleme kapalı, gerçek 2026 ilaçlamaları henüz girilmedi.
