@@ -42,7 +42,7 @@ test('63: loading the Demo season: the answer sits right under the buttons (it u
 
 test('64: offline: the chip floats over the page with an icon and does not push anything down', async ({ page, context }) => {
   await demo(page);
-  const head = page.locator('main .today-head').first();
+  const head = page.locator('main .ds-appbar-sub').first();
   const top = await head.evaluate((e) => Math.round(e.getBoundingClientRect().top));
   await context.setOffline(true);
   const chip = page.getByTestId('sync-chip');

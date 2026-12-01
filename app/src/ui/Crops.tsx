@@ -13,7 +13,7 @@ import { put } from '../repo';
 import type { Row } from '../db/schema';
 import { SeasonCalendar } from './SeasonCalendar';
 import { CropDetail } from './CropDetail';
-import { Chip, CropIcon, PageHead, type Tone } from './ds';
+import { AppBar, Chip, CropIcon, type Tone } from './ds';
 import { EditTrail } from './EditTrail';
 import { PlantingForm, STATUS_KEYS } from './PlantingForm';
 import { openSheet, tab } from './nav';
@@ -98,7 +98,7 @@ export function Crops() {
   if (!demo && parcels.rows && crops.rows && liveParcels.length === 0) {
     return (
       <section aria-label={t('crops.title')}>
-        <PageHead heading={t('ui.tab.crops')} />
+        <AppBar heading={t('ui.tab.crops')} />
         {calendarButton}
         <EmptyState message={t('planting.noParcels')} actionLabel={t('parcel.add')} onAction={() => { tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void loadDemo()} />
       </section>
@@ -106,15 +106,12 @@ export function Crops() {
   }
   return (
     <section aria-label={t('crops.title')}>
-      <div class="list-head">
-        <PageHead heading={t('ui.tab.crops')} />
-        {crops.rows && plantings.rows && (
-          <button type="button" class="list-count" data-testid="kpi-crops" onClick={() => openSheet('crops', 'all')}>
-            <span><small>{t('today.kpi.crops')}</small> <strong>{formatQty(cropsInUse(demo, crops.rows, plantings.rows))}</strong></span>
-            <small data-testid="plantings-count">{t('today.counts', { plantings: formatQty(live.length) })}</small>
-          </button>
-        )}
-      </div>
+      <AppBar heading={t('ui.tab.crops')} aside={crops.rows && plantings.rows ? (
+        <button type="button" class="list-count" data-testid="kpi-crops" onClick={() => openSheet('crops', 'all')}>
+          <span><small>{t('today.kpi.crops')}</small> <strong>{formatQty(cropsInUse(demo, crops.rows, plantings.rows))}</strong></span>
+          <small data-testid="plantings-count">{t('today.counts', { plantings: formatQty(live.length) })}</small>
+        </button>
+      ) : undefined} />
       {demo && <p class="muted" data-testid="planting-demo-note">{t('planting.demoActive')}</p>}
       {canAdd && live.length > 0 && <button class="btn" data-testid="planting-add" onClick={() => setAdding(true)}>{t('planting.add')}</button>}
       <Status q={{ ...crops, rows: shown && shown.length === 0 ? [] : shown ?? null }} message={t('list.empty')}

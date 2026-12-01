@@ -1,0 +1,58 @@
+import type { ComponentChildren } from 'preact';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
+import { signal } from '@preact/signals';
+import { DEMO_FARM_ID } from '../../config';
+import { activeFarm } from '../../db';
+import { t } from '../../i18n';
+import { DemoRibbon } from '../DemoRibbon';
+import { Icon } from '../icons/Icon';
+
+// The app bar (design system v2, dv-13, docs/design/v2/PLAN.md §3): ONE header for every screen, replacing the forest band.
+// A sticky 52 px bar with at most 2 icon buttons, the Demo strip right under it (in the page, not sticky) and, on a screen with a back button (arrow + the PARENT screen's name), the big title below.
+// A tab root has no back button, so its title lives IN the bar: big at the top of the page, shrinking to a row title once the page scrolls (this keeps the lists as dense as the old ribbon + title did).
+// When the page scrolls the Demo strip leaves, so the bar shows a small «ΕΠΙΔΕΙΞΗ» chip instead: the Demo mark is always on screen.
+
+/** How many app bars are mounted: while one is, it draws the Demo strip itself and the shell's own (sticky) strip stays away. */
+export const appBars = signal(0);
+
+export type AppBarBack = { label: string; onClick: () => void };
+
+export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
+  heading: string; subtitle?: ComponentChildren; back?: AppBarBack;
+  actions?: ComponentChildren; aside?: ComponentChildren; testid?: string;
+}) {
+  const bar = useRef<HTMLDivElement>(null);
+  const title = useRef<HTMLHeadingElement>(null);
+  const strip = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState({ line: false, title: false, strip: false });
+  const demo = activeFarm.value === DEMO_FARM_ID;
+  const inBar = back === undefined;
+  useLayoutEffect(() => { appBars.value += 1; return () => { appBars.value -= 1; }; }, []);
+  useEffect(() => {
+    const on = () => {
+      const barEl = bar.current;
+      if (barEl === null) return;
+      const barBottom = barEl.getBoundingClientRect().bottom;
+      const gone = (el: HTMLElement | null): boolean => el !== null && el.getBoundingClientRect().bottom <= barBottom;   // scrolled up under the bar
+      const next = { line: window.scrollY >= 8, title: gone(title.current), strip: gone(strip.current) };
+      setState((s) => (s.line === next.line && s.title === next.title && s.strip === next.strip ? s : next));
+    };
+    on(); window.addEventListener('scroll', on, { passive: true });
+    return () => window.removeEventListener('scroll', on);
+  }, []);
+  const h1 = <h1 class="ds-appbar-title" tabIndex={-1} ref={title}>{heading}</h1>;
+  return (
+    <>
+      <div class="ds-appbar" ref={bar} data-testid={testid ?? 'appbar'} data-mode={inBar ? 'title' : 'back'} data-line={state.line ? 'yes' : 'no'}>
+        {back !== undefined && <button type="button" class="ds-appbar-back" data-testid="appbar-back" onClick={back.onClick}><Icon name="back" /><span>{back.label}</span></button>}
+        {inBar ? h1 : <span class="ds-appbar-small" data-shown={state.title ? 'yes' : 'no'} aria-hidden="true" data-testid="appbar-small">{heading}</span>}
+        {demo && <span class="ds-appbar-chip" data-shown={state.strip ? 'yes' : 'no'} data-testid="demo-chip" aria-hidden={state.strip ? undefined : 'true'}>{t('badge.demo')}</span>}
+        {inBar && aside}
+        {actions !== undefined && <span class="ds-appbar-actions" data-testid="appbar-actions">{actions}</span>}
+      </div>
+      <div class="ds-appbar-strip" ref={strip}><DemoRibbon /></div>
+      {!inBar && <div class="ds-appbar-titlerow">{h1}{aside}</div>}
+      {subtitle !== undefined && <p class="ds-appbar-sub">{subtitle}</p>}
+    </>
+  );
+}
