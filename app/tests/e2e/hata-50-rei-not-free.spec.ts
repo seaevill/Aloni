@@ -21,6 +21,7 @@ test('Σήμερα cut rows: no row on a field with a re-entry line says «ελ�
   await season(page);
   const parcels = await reiParcels(page);
   expect(parcels).toContain('Πευκάκια');
+  await expect(page.getByTestId('cut-line').filter({ hasText: 'Επανείσοδος' }).first()).toBeAttached();   // the rows load table by table: wait for the re-entry wording before reading
   const rows = await page.getByTestId('cut').evaluateAll((els) => els.map((e) => ({ text: e.textContent ?? '', line: e.querySelector('[data-testid="cut-line"]')?.textContent ?? '' })));
   const mine = rows.filter((r) => parcels.some((p) => r.text.includes(p)));
   expect(mine.length, 'the season Demo has cut rows on the sprayed field').toBeGreaterThan(0);
@@ -34,7 +35,7 @@ test('«Κοπή σήμερα» sheet: a planting on a field with a re-entry lin
   await page.getByTestId('num-cut').click();
   const sheet = page.getByTestId('sheet-cut');
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByTestId('sheet-group').first()).toBeVisible();
+  await expect(sheet.locator('h3', { hasText: 'Επανείσοδος στα χωράφια' })).toBeVisible();   // the sheet draws its groups as the tables load
   const groups = await sheet.locator('[data-testid="sheet-group"]').evaluateAll((els) => els.map((el) => ({ head: el.querySelector('h3')?.textContent ?? '', rows: [...el.querySelectorAll('.ds-row')].map((r) => r.textContent ?? '') })));
   const free = groups.filter((g) => g.head === 'Χωρίς αναμονή').flatMap((g) => g.rows);
   for (const r of free) for (const p of parcels) expect(r, 'free group row').not.toContain(p);
@@ -48,7 +49,7 @@ test('owner harvest form: chips on a re-entry field carry the re-entry wording (
   const parcels = await reiParcels(page);
   await page.getByTestId('harvest-open').click();
   const chips = page.getByTestId('harvest-chip');
-  await expect(chips.first()).toBeVisible();
+  await expect(chips.filter({ hasText: 'Επανείσοδος' }).first()).toBeVisible();
   const texts = await page.getByTestId('harvest-chip').evaluateAll((els) => els.map((e) => ({ t: (e as HTMLElement).innerText, parcel: (e.closest('div')?.parentElement?.querySelector('h3')?.textContent ?? '') })));
   const mine = texts.filter((x) => parcels.includes(x.parcel));
   expect(mine.length).toBeGreaterThan(0);
@@ -68,7 +69,7 @@ test('worker harvest tab: same chips, same wording', async ({ page }) => {
   await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
   await page.getByTestId('worker-tab-harvest').click();
   const chips = page.getByTestId('harvest-chip');
-  await expect(chips.first()).toBeVisible();
+  await expect(chips.filter({ hasText: 'Επανείσοδος' }).first()).toBeVisible();
   const texts = await chips.evaluateAll((els) => els.map((e) => ({ t: (e as HTMLElement).innerText, parcel: (e.closest('div')?.parentElement?.querySelector('h3')?.textContent ?? '') })));
   const mine = texts.filter((x) => parcels.includes(x.parcel));
   expect(mine.length).toBeGreaterThan(0);
