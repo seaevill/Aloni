@@ -61,3 +61,20 @@ for (const season of [false, true]) {
     });
   }
 }
+
+test('the planting sheet address survives a reload; a planting id that does not exist says so and closes cleanly', async ({ page }) => {
+  await toToday(page, 'el', false);
+  await page.getByTestId('sheet-crop').locator('button.ds-row').first().click();
+  await expect(page.getByTestId('planting')).toBeVisible();
+  const field = (await page.getByTestId('planting').locator('h2').innerText()).trim();
+  await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/\/sheet\/planting\/[A-Za-z0-9_-]+$/);
+  await page.reload();
+  await expect(page.getByTestId('planting')).toBeVisible();
+  await expect(page.getByTestId('planting').locator('h2')).toHaveText(field);
+  await page.evaluate(() => { location.hash = '#/demo/today/sheet/planting/no-such-planting'; });
+  await page.reload();
+  await expect(page.getByTestId('sheet-notfound')).toBeVisible();
+  await page.getByTestId('sheet-close').click();
+  await expect(page.getByTestId('sheet-notfound')).toHaveCount(0);
+  await expect.poll(() => page.evaluate(() => location.hash)).not.toContain('/sheet/');
+});

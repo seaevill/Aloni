@@ -120,7 +120,7 @@ function PlantingById({ id, close }: SheetProps) {
   if (!plantings.rows || !parcels.rows) return null;
   const p = plantings.rows.find((x) => x.id === id && !x.deleted_at);
   if (!p) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
-  return <PlantingSheet p={p} plantings={plantings.rows} parcels={parcels.rows} demo={activeFarm.value !== realFarmId.value} onClose={() => openCropSheet(p.crop_id)} />;
+  return <PlantingSheet p={p} plantings={plantings.rows} parcels={parcels.rows} demo={activeFarm.value !== realFarmId.value} onClose={typeof p.crop_id === 'string' ? () => openCropSheet(p.crop_id) : close} />;
 }
 
 registerSheet('crop', CropSheet);
