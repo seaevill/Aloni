@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-01",
   "son_denetim": {
-    "pr": "863",
-    "sha": "1195fea4974be379013c313829fb9ff28552966e",
-    "takim": "aloni-gelistirme (hata-15 gizlilik metninde avukat notu)",
-    "karar": "ONAY (app vitest 193 dosya/1282 geçti/18 skip önceden var; tsc ve eslint temiz; 3 yeni test eski i18n ile kırmızı el/tr/en, yeni metinle yeşil; pr-size 30/450; Yunanca yeni söz yok; not: CI e2e/static/sql koşuyordu, birleştirme yeşil bekler)"
+    "pr": "865",
+    "sha": "3c20a3b15df789938015e51d3a02c6115fa7830b",
+    "takim": "aloni-gelistirme (hata-16 işçi kartı silme)",
+    "karar": "ONAY (app vitest 1287 geçti/18 skip önceden var; tsc ve eslint temiz; worker-card e2e chromium 2/2 yeşil; 133 satır; sunucu SQL yok, 0037 RLS/şeması ile uyumlu; not: sunucu audit logu eski değeri tutar, gizlilik metni değişmedi)"
   },
   "denetim_sayaci": {
-    "onay": 81,
+    "onay": 82,
     "red": 7
   }
 }
