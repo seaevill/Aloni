@@ -84,6 +84,8 @@
   "ui.weather.kmh": "km/h",
   "ui.weather.mm": "mm",
   "ui.weather.gust": "Ριπές",
+  "ui.today.wx.temp": "Σήμερα",
+  "ui.today.wx.rain": "Βροχή",
   "ui.weather.legend": "Ημέρα · μέγιστη · ελάχιστη · βροχή · άνεμος",
   "ui.weather.source": "Πηγή",
   "ui.weather.source.demo": "δεδομένα επίδειξης (χωρίς πηγή)",

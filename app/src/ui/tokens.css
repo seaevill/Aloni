@@ -11,7 +11,7 @@
   --hold-bg:var(--c-hold-bg); --hold-fg:var(--c-hold-fg); --blocked-bg:var(--c-blocked-bg); --blocked-fg:var(--c-blocked-fg); --frost-bg:var(--c-frost-bg); --frost-fg:var(--c-frost-fg);
   --lime-soft:#eaf8c4; --lime-soft-fg:#134a2b; --unknown-border:var(--c-line); --unknown-fg:var(--c-unknown-fg);
   --chip-h:32px; --tag-h:28px; --icon-sm:16px; --badge-icon:none; --icon-md:24px; --tile:56px; --invite-qr:280px; --qr-ink:#000000; --r-sheet:var(--r-4); --sheet-max:85vh; --handle-w:40px; --handle-h:4px; --empty-art:160px; --bar-h:56px;
-  --tile-row:72px; --appbar-h:52px; --strip-h:36px;
+  --tile-row:72px; --tile-sm:32px; --lh-tight:1.15; --lh-compact:1.25; --appbar-h:52px; --strip-h:36px;
   --dur-1:var(--d-1); --dur-2:var(--d-2); --dur-3:var(--d-3); --ease:var(--d-ease);
   --sp-2:2px; --sp-4:var(--s-1); --sp-6:6px; --sp-8:var(--s-2); --sp-10:10px; --sp-12:var(--s-3); --sp-14:14px; --sp-16:var(--s-4); --sp-24:var(--s-6); --sp-48:48px;
   --r-sm:var(--r-1); --r-md:var(--r-2); --r-btn:var(--r-2); --r-card:22px; --r-pill:99px; --bw-1:1px; --bw-15:1.5px; --bw-2:2px;
@@ -39,8 +39,6 @@ html[data-theme="dark"] {
 
 /* very narrow phones (≤300 px): buttons stack in one column. Lives here because tokens.css is the only file allowed to hold px values. */
 @media (max-width:300px) { main .seg, main .seg.two, main .pair, main .actions2 { grid-template-columns:1fr; } } /* `main` makes it win over styles.css, which loads later */
-/* hata-30: five day cells cannot each hold «0,5–15 °C» on one line at phone width (neighbours ran into each other): the unit drops under the numbers, lines tightened so Σήμερα does not grow (a media condition cannot read a variable, so it lives here beside the other breakpoint) */
-@media (max-width:30rem) { .wx-row .d { line-height:1.15; } .wx-row .d .t .tu { display:block; } }
 
 /* «Φως ημέρας» (Sun / Glove mode, device-local): pure black on white, +12.5 % text, 64 px targets, no shadows. Colours and sizes only; the screens are the same. */
 html[data-sun] { --bg:#ffffff; --card:#ffffff; --fg:#000000; --muted:#000000; --tab:#000000; --line:#000000; --field:#000000; --tap:64px; --nav-h:80px; --tabbar-h:64px; font-size:112.5%; }

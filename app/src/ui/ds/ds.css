@@ -89,6 +89,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-size-sm { width:var(--icon-sm); height:var(--icon-sm); }
 .ds-size-md { width:var(--icon-md); height:var(--icon-md); }
 .ds-size-tile { width:var(--tile); height:var(--tile); }
+.ds-size-tile-sm { width:var(--tile-sm); height:var(--tile-sm); }
 .ds-size-inner { width:calc(var(--tile) - var(--sp-16)); height:calc(var(--tile) - var(--sp-16)); }
 .ds-size-thumb { width:var(--thumb); height:var(--thumb); }
 .ds-size-art { width:var(--empty-art); height:var(--empty-art); }
@@ -174,7 +175,7 @@ body.ds-sheet-open { overflow:hidden; }
 /* Σήμερα: tappable numbers and cards (they open a detail sheet) */
 .today-num { display:block; text-align:start; padding:0; border:0; background:none; font:inherit; color:inherit; min-width:0; }
 .kpi { border:0; font:inherit; color:inherit; text-align:start; }
-button.card.cutline { display:block; min-height:var(--tap); width:100%; text-align:start; border:0; font:inherit; color:inherit; }
+button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(0, 1fr); column-gap:var(--sp-6); row-gap:var(--sp-2); align-items:center; padding:var(--sp-6) var(--sp-10); min-height:var(--tap); width:100%; text-align:start; border:0; font:inherit; color:inherit; }
 
 /* Waiting-period ring: forest fill on lime-soft; the number in the middle */
 .ds-ring { position:relative; display:inline-flex; flex-direction:column; align-items:center; flex:none; }
@@ -197,7 +198,7 @@ button.card.cutline { display:block; min-height:var(--tap); width:100%; text-ali
 .cut-count span:not(.chev) { font-size:var(--fs-14); font-weight:700; }
 details.cut-held > summary { justify-content:space-between; }
 details.cut-held[open] > summary .chev { transform:rotate(135deg); }
-.cutline .field-head .badge { margin-inline-start:auto; }
+.cutline .field-head .badge, .cutline .field-head .ds-chip { margin-inline-start:auto; }
 .cut-empty { margin:var(--sp-8) 0 0; font-size:var(--fs-14); }
 .wx[role="button"] { cursor:pointer; }
 button.tasks-counts, button.today-register { display:block; width:100%; text-align:start; border:0; background:none; font:inherit; padding:var(--sp-8) 0; min-height:var(--tap); }

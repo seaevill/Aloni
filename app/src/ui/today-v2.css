@@ -1,0 +1,28 @@
+/* dv-38a, Σήμερα in the mockup's look (docs/design/v2/mockup/mockup-v2.css .wx / .days): the weather card is four tiles and ONE row of five days that fills the card edge to edge. No new size: tokens only. */
+.cond .wx-card.full { margin:calc(-1 * var(--sp-8)) calc(-1 * var(--sp-14)) 0; }
+.wx-tiles { display:grid; grid-template-columns:repeat(4, minmax(min-content, 1fr)); }   /* the widest text of a tile is its floor, so «3–17 °C» never runs into the next tile at 320 px */
+.wx-tile { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:var(--sp-6) var(--sp-2) var(--sp-2) var(--sp-10); border-inline-end:var(--bw-1) solid var(--line); }
+.wx-tile:last-child { border-inline-end:0; }
+.wx-tile > svg { color:var(--muted); }
+.wx-val { display:block; max-width:100%; font-size:var(--fs-h2); line-height:var(--t-row-lh); font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.wx-val small { font-size:var(--fs-meta); font-weight:600; color:var(--muted); }
+.wx-cap { max-width:100%; font-size:var(--fs-meta); line-height:var(--lh-tight); color:var(--muted); white-space:nowrap; }
+.cond .wx-card.full .wx-row { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:0; border-top:var(--bw-1) solid var(--line); }
+.cond .wx-card.full .wx-row .d { align-items:center; padding:var(--sp-4) 0; line-height:var(--lh-compact); text-align:center; }
+.cond .wx-card.full .wx-row .d > span { display:block; max-width:100%; white-space:nowrap; }
+.cond .wx-card.full .wx-row .d .dn { font-weight:700; }
+.cond .wx-card.full .wx-row .d .r { color:var(--muted); }
+.cond .wx-card.full .wx-row .d .r:empty::before { content:"\00a0"; }   /* a day without rain keeps its line, so the five cells stay level */
+.cond .wx-card.full .wx-source { margin:0; padding:var(--sp-6) var(--sp-14) 0; }
+
+/* Κοπή σήμερα: the crop's drawing (32 px) at the start of the row, the status chip beside the name; the «last cut» line runs under both so the row keeps its old height (grid in ds.css) */
+.cut-art { grid-column:1; grid-row:1; display:flex; }
+.cut-body { display:contents; }
+.cut-body > * { grid-column:2; }
+.cut-body > .field-head { grid-row:1; }
+.cut-body > [data-testid="cut-last"] { grid-column:1 / -1; }
+.cutline .field-head { gap:var(--sp-6); }
+.cutline .field-head .ds-chip { padding:0 var(--sp-8); gap:var(--sp-4); }
+.cutline .field-head .muted { font-size:var(--fs-meta); }   /* the field's name is the second line of the row's text: smaller, so name + field + chip stay on ONE line in WebKit too */
+/* the Μητρώο line sits 4 px lower in its button: the «＋» hops above the button and a page that has scrolled 24 px since still leaves it clear of the text (fab-overlap, WebKit) */
+.cond .today-register { padding:var(--sp-12) 0 var(--sp-4); }
