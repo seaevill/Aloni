@@ -104,7 +104,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   return (
     <section class="detail spray-v2">
       <header class="band">
-        <BackBar onBack={() => onDone(false)} testId="spray-back" />
+        <BackBar onBack={() => onDone(false)} testId="spray-back" form />
         <h1 tabIndex={-1}>{t('spray.add')}</h1>
       </header>
       {inMix > 0 && <p class="msg" role="status" data-testid="spray-mix-note">{t('spray.mix.note', { n: inMix })}</p>}
@@ -152,9 +152,9 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       <label class="field">{t('spray.dose')}
         <input class="input" value={dose} inputMode="decimal" autoComplete="off" data-testid="spray-dose" onInput={(e) => setDose((e.target as HTMLInputElement).value)} />
       </label>
-      {totalHint && <p class="muted" data-testid="spray-total-hint">{t('spray.hint.total', { area: formatQty(totalHint.area), dose: formatQty(totalHint.dose), u: totalHint.u, total: formatQty(totalHint.total) })}</p>}
       <h2 class="step" data-done={unit !== undefined && dose.trim() !== '' ? 'yes' : 'no'}>{t('spray.unit')}</h2>
-      <div class="seg two spray-choices" role="group" aria-label={t('spray.unit')}>{DOSE_UNITS.map((u) => <button key={u} aria-pressed={unit === u} onClick={() => setUnit(u)}>{t(UNIT_KEYS[u])}</button>)}</div>
+      <div class="seg two spray-choices" role="group" data-testid="spray-units" aria-label={t('spray.unit')}>{DOSE_UNITS.map((u) => <button key={u} aria-pressed={unit === u} onClick={() => setUnit(u)}>{t(UNIT_KEYS[u])}</button>)}</div>
+      {totalHint && <p class="muted" data-testid="spray-total-hint">{t('spray.hint.total', { area: formatQty(totalHint.area), dose: formatQty(totalHint.dose), u: totalHint.u, total: formatQty(totalHint.total) })}</p>}
       {productId && myLots.length > 0 && (
         <>
           <h2>{t('spray.lot')}</h2>
@@ -176,7 +176,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
           <input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} />
         </label>
         <label class="field">{t('spray.bbch')}<input class="input" value={bbch} inputMode="numeric" autoComplete="off" data-testid="spray-bbch" onInput={(e) => setBbch((e.target as HTMLInputElement).value)} /></label>
-        <label class="field">{t('spray.prescription')}<input class="input" value={prescription} autoComplete="off" data-testid="spray-prescription" onInput={(e) => setPrescription((e.target as HTMLInputElement).value)} /></label>
+        <label class="field">{t('spray.prescription')}<input class="input" data-kind="code" value={prescription} autoComplete="off" data-testid="spray-prescription" onInput={(e) => setPrescription((e.target as HTMLInputElement).value)} /></label>
       </details>
       {r.ok && r.flags.length > 0 && (
         <div class="card" data-testid="spray-flags">

@@ -36,7 +36,7 @@ export function ReceiveForm({ product, onDone }: { product: Row; onDone: () => v
     <section>
       <h1>{t('stock.receive')}</h1>
       <label class="field">{t('stock.field.batch')}
-        <input class="input" value={batch} autoComplete="off" onInput={(e) => setBatch((e.target as HTMLInputElement).value)} />
+        <input class="input" data-kind="code" value={batch} autoComplete="off" onInput={(e) => setBatch((e.target as HTMLInputElement).value)} />
       </label>
       <label class="field">{t('stock.field.expiry')}
         <input class="input" type="date" value={expiry} onInput={(e) => setExpiry((e.target as HTMLInputElement).value)} />

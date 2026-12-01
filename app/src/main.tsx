@@ -12,6 +12,7 @@ import { db, initDb } from './db';
 import { ensureAllLangs, ensureLang, lang } from './i18n';
 import { bootSync } from './sync/boot';
 import { loadSun } from './ui/sunmode';
+import { watchHints } from './ui/native-hints';
 import { onNeedRefresh, onOfflineReady, setApply, watchDirty, watchForUpdates } from './pwa/update';
 
 document.documentElement.lang = lang.value;
@@ -24,7 +25,7 @@ void initDb().finally(async () => {
 
   document.querySelector('#app > .splash')?.remove();      // the static opening logo from index.html goes when the first real screen is drawn (it used to stay under every page)
   if (import.meta.env.VITE_DS_GALLERY === 'true' && location.search.includes('ds-gallery')) { const { Gallery } = await import('./ui/ds/Gallery'); render(<Gallery />, document.getElementById('app')!); return; }   // never in production
-  render(<App />, document.getElementById('app')!); void bootSync();
+  render(<App />, document.getElementById('app')!); void bootSync(); watchHints();
   void ensureAllLangs().catch(() => undefined);      // warm the other languages right after the first screen (they are then in the cache before the phone goes offline)
   void warmLazyScreens();      // same for the screens kept out of the first load (Άλλα: Μητρώο, Παραγγελίες, Πελάτες, Εργάτες, Πληροφορίες, weekly report): imported now, so they open offline later
 });

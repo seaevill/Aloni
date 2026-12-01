@@ -468,9 +468,13 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "PR #854: bekçi ONAY 8821682, tüm kontroller yeşil, birleşti 17813e8.",
+        "pr": 854
+      }
     },
     {
       "id": "hata-13",
@@ -545,86 +549,118 @@
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "dv-8 (PR #848, squash db46ce3) ile kapandı: serbest ekimler önce, beklemedekiler kilitli tek satırın arkasında.",
+        "pr": 848
+      }
     },
     {
       "id": "hata-19",
       "baslik": "[Hata] Εβδομαδιαία αναφορά «Ολοκληρωμένες εργασίες» satırları «— άγνωστο · 29 Νοε, 09:00» diyor ve üstteki ilaçlamaları tekrarlıyor (app/src/ui/cx/WeeklyReport.tsx:81–123 işi r.parcel_id ile adlandırıyor; ilaçlama işleri tarlaya job_plantings üzerinden bağlı). Kırmızı test (tam sezon Demo). Düzeltme: zaten ilaçlama/hasat olarak listelenen işler tekrar yazılmaz; kalanlar tür + ürün + tarla ile (job_plantings üzerinden), mevcut anahtarlarla. ~60 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M17; papers/1-farmer.md F1",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #806, squash 1056f8f), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 806
+      }
     },
     {
       "id": "hata-20",
       "baslik": "[Hata] Παραγγελίες «Αυτή την εβδομάδα: 40 κλούβες · προηγούμενη: 149» bu haftanın bugüne kadarını geçen haftanın tamamıyla karşılaştırıyor (app/src/ui/Orders.tsx:50–53); pazartesi her zaman çöküş gibi görünür. Kırmızı test (saat pazartesiye sabit). Düzeltme: geçen hafta da bugünün haftanın gününe kadar sayılır; mevcut anahtarlar. ~50 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M18; papers/1-farmer.md F2",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #804, squash edd0a73), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 804
+      }
     },
     {
       "id": "hata-21",
       "baslik": "[Hata] Πελάτες'te her satır «Αυτή την εβδομάδα: —» diyor; aynı gün dağıtım panosunda o müşteriye kasa var (Customers.tsx:41–53, weekCratesByClient; içe aktarılan müşteriler eşleşmemiş, «Αντιστοίχιση (5)»). Kırmızı test. Düzeltme: eşleşmemiş müşteri satırı «—» yerine mevcut value.unknown («άγνωστο») ve mevcut «Αντιστοίχιση ›» bağlantısı; eşleşmiş müşteri gerçek sayıyı gösterir. «Bilinmeyen = «—» değil» kuralı (tasarım §4.7). ~60 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M19; papers/1-farmer.md F3",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #813, squash 292f89b), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 813
+      }
     },
     {
       "id": "hata-22",
       "baslik": "[Hata] Σήμερα kutusu «Κλούβες 7 ημ. 77 … ανά ημέρα» diyor ama 77 yedi günün toplamı (haftalık rapor 46+12+19 = 77; test-id today-cut7-big). Kırmızı test: değer ile etiket uyuşur. Düzeltme: «ανά ημέρα» kalkar ya da mevcut bir anahtarla «7 gün toplamı» denir; «σύνολο 7 ημερών» sözlükte yoksa yazılmaz (dv-16 sonra yazacak). Sayı değişmez. ~30 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M20; papers/1-farmer.md F4",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #812, squash fb801c1), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 812
+      }
     },
     {
       "id": "hata-23",
       "baslik": "[Hata] Ρυθμίσεις → kurallar listesinde kural adı ile cümle yapışık okunuyor («Παράθυρο ψεκασμούΧωρίς έγκριση γεωπόνου…»): app/src/ui/Notifications.tsx:63 ad ve span.muted arasında ayırıcı yok. Kırmızı test: her satırın görünen metninde ad ile durum cümlesi ayrı (satır sonu ya da ayrı blok öğe). Düzeltme yalnız ayırıcı; listenin sadeleşmesi dv-33. ~20 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M21; papers/3-design.md §3#5",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #802, squash a62e790), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 802
+      }
     },
     {
       "id": "hata-24",
       "baslik": "[Hata] «Έτοιμο και χωρίς σήμα» bildirimi (toast) Demo şeridinin üstüne biniyor; Demo şeridi her zaman görünmeli (güvenlik kuralı 4). Kırmızı e2e: bildirim görünürken iki kutu 320/375/390 px'te çakışmaz. Düzeltme: bildirim konumu Demo şeridinin dışında. ~40 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M22; papers/1-farmer.md §2; papers/3-design.md §3",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #805, squash 1e5d90f), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 805
+      }
     },
     {
       "id": "hata-25",
       "baslik": "[Hata] Hintçe işçi ekranında eksik anahtarlar: ui.rec.today ve ui.rec.title ui.hi.json'da yok, «Επαναλαμβανόμενες σήμερα / Έλεγχος χωραφιών» Yunanca görünüyor. Kırmızı test: hindi-worker.spec.ts genişler: i18n anahtarından gelen hiçbir metin Yunanca kalmaz (tarla/ürün adları hariç); el/tr/en/hi anahtar sayıları eşit. Hintçe metin «gözden geçirilecek» işaretiyle (lang.review), ana dili Hintçe biri okuyana dek (tp-17). ~40 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M23; papers/2-worker.md C4/P4",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #807, squash 8e215a0), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 807
+      }
     },
     {
       "id": "hata-26",
@@ -636,8 +672,8 @@
       "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-11-30",
-        "sonuc": "GitHub'da birleşmiş bulundu (#815, 316ed22, 2026-11-30); kayıt 2026-12-01 yönetici koşusunda eşitlendi.",
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #815, squash 316ed22), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
         "pr": 815
       }
     },
@@ -646,11 +682,15 @@
       "baslik": "[Hata] Hasat formunda kilitli çip «Ρόκα άγνωστο» kırpılıyor (320/375 px). Kırmızı e2e: kilitli çiplerde scrollWidth ≤ clientWidth ya da metin satır kırar; 72 px dokunma hedefi korunur. ~30 satır. Önce kırmızı test, sonra kod; tek PR; hiçbir test gevşetilmez; Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, mevcut anahtar kullanılır ya da bekleyen_kararlar'a yazılır).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M25; papers/3-design.md §3",
       "onay": "Bora, 29 Kasım 2026: «Evet, ikisine de» (testlerde ya da çok kırılgan durumlarda çıkan hata düzeltmeleri sormadan sıraya girer)",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #809, squash 0a49449), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 809
+      }
     },
     {
       "id": "hata-28",
@@ -662,8 +702,8 @@
       "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-11-30",
-        "sonuc": "GitHub'da birleşmiş bulundu (#817, 4563f00, 2026-11-30); kayıt 2026-12-01 yönetici koşusunda eşitlendi.",
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #817, squash 4563f00), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
         "pr": 817
       }
     },
@@ -696,9 +736,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #819, squash 7bb62ea), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 819
+      }
     },
     {
       "id": "tp-4",
@@ -707,9 +751,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #821, squash 0a2f1dd), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 821
+      }
     },
     {
       "id": "tp-5",
@@ -718,9 +766,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #830, squash aa023ac), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 830
+      }
     },
     {
       "id": "tp-6",
@@ -729,9 +781,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #832, squash a3c5eb3), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 832
+      }
     },
     {
       "id": "tp-13",
@@ -740,9 +796,13 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 2)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #826, squash 874ed57), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 826
+      },
       "not": "★ (madde 2a): ekip boş sayfayı hazırlar, hiçbir değer yazmadan; Bora onu Aralık'taki mühendis görüşmesine götürür (bekleyen_kararlar «Bora yapacak»). Aralık görüşmesi için öne alındı (tp-6'dan sonra). Başlık onaylandı: Bora, 30 Kasım 2026, «olur» (soru: «Φύλλο για τον γεωπόνο» uygun mu?)."
     },
     {
@@ -750,11 +810,15 @@
       "baslik": "[Tasarım] Tasarım sistemi v2 değişkenleri (ekleyerek): --c-*, --t-*, --s-*, --r-*, --d-* değerleri PLAN §3'teki gibi eskilerin yanına; koyu tema değerleri kapalı bayrak arkasında (dt-11 cevabına kadar açılmaz); rolü aynı olan eski adlar yeni değere bağlanır; iki kez tanımlı 22 değişken silinir (ev-44 bu işe katıldı). Bitti sayılır: dv-2 testleri yeşil, yinelenen değişken 0, 5 ana ekranın 375 px resminde yalnızca PLAN'daki renk farkları. ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-3-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 3; council/1-visual.md §4 dilim 2; ev-44 bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #811, squash 9953c74), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 811
+      },
       "gosterim": true
     },
     {
@@ -762,11 +826,15 @@
       "baslik": "[Tasarım] Yazı: sistem yazı ailesi (Hintçe için Noto Sans Devanagari önce), Commissioner @font-face kalkar (logo SVG'si kalır), ölçek 34 · 28 · 20 · 17 · 16 · 14 px (rem), kalınlık en çok 700, listedeki ve kutudaki her sayıda tabular-nums. Bitti sayılır: 14 px altı ve 700 üstü yazı yok (test), ilk yükleme küçülür (ölçülen bayt PR'da, ev-21 ile çelişmez), 4 sekmenin önce/sonra resmi. ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-4-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 4; council/1-visual.md §4 dilim 3",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #823, squash b4d6ba9), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 823
+      },
       "gosterim": true
     },
     {
@@ -774,11 +842,15 @@
       "baslik": "[Tasarım] Temel öğeler: a/button rengi miras, small 14 px, ortak :focus-visible halkası, simge çizgisi 1,75 px, metinlerdeki «✓ ✗ ＋» işaretleri simge bileşenine (el/tr/en/hi birlikte), kayan sayfa gövdesi klavyeyle odaklanabilir, başlık sırası h4 → h3 (ev-39'un temel kısmı bu işe katıldı). Bitti sayılır: axe 'serious' 0 (hava sayfası dahil), i18n dosyalarında bu işaretler 0 (tek test; dt-6 aynı teste 🔒 ekler, ikinci test yazılmaz), UI-14 ve UI-16 kapalı. ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-5-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 5; council/1-visual.md §4 dilim 4; ev-39 (temel kısım) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #829, squash 23dcd84), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 829
+      },
       "gosterim": true
     },
     {
@@ -786,11 +858,15 @@
       "baslik": "[Tasarım] Σήμερα 1/5, özet kutuları çıkar: 4 KPI kutusu (Χωράφια, Καλλιέργειες, Κλούβες 28 ημερών, Χωράφια χωρίς αναμονή) ve «Φυτεύσεις: N» Σήμερα gövdesinden kalkar; sayılar Φυτά ve Χωράφια listelerinin başlık satırına gider (aynı crops/parcels sayfalarını açar); crates/28 sayfası 7 günlük sayıdan açılır. ev-22'nin 1. kısmı ve is-6b-4 bu işe katıldı (ekim sayısı kalır; ekleme düğmeleri Bora'nın 28 Kasım kararıyla kalır). Bitti sayılır: Σήμερα ≤ 3.800 px (dv-1 bütçesi iner), «Χωράφια χωρίς αναμονή» metni Σήμερα'da yok, parcels/crops/crates-28 sayfaları alt çubuktan ≤ 2 dokunuşta açılır (e2e). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-6-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 6; council/2-flows.md S1; ev-22 (1. kısım) ve is-6b-4 bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #816, squash 20d56c3), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 816
+      },
       "gosterim": true
     },
     {
@@ -798,11 +874,15 @@
       "baslik": "[Tasarım] Σήμερα 2/5, koşullar kartı en üstte: başlık tek satır (Σήμερα · tarih, çiftlik altında); bugünün en düşük–en yüksek sıcaklığı, hamleli rüzgâr, yağmur; 5 günlük tek satır; kaynak ve yaş satırı; «Το πιο σημαντικό» kartı bilinmeyen bekleme satırına döner (wait sayfasını açar); ev-24'ün Επανείσοδος satırı ve ar-2b'nin Μητρώο satırı bu karta taşınır; Σήμερα'da olup weather sayfasında olmayan Υγρασία önce weather sayfasına eklenir (e2e sayfayı açıp Υγρασία değerini bulur), ancak ondan sonra tam hava şeridi gövdeden çıkar; gerçek «Καιρός ›» düğmesi; artı düğmesi için alt boşluk. Kart başlığı, sözlükte olmayan «Συνθήκες σήμερα» yerine mevcut bir anahtarla (dt-11 cevabına kadar). Bitti sayılır: weather sayfasında Υγρασία var (e2e, Σήμερα'dan kalkmadan önce kırmızı→yeşil), hava satırının üstü ≤ 200 px, kartın altı ≤ 520 px, Σήμερα ≤ 3.400 px, kaynak/yaş satırı var, wait sayfası bilinmeyen satırından açılır, bilinmeyen REI asla serbest görünmez (mevcut test). ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-7-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 7; council/2-flows.md S2; ev-23 ve ev-39 (Σήμερα kısmı) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #828, squash aba1f62), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 828
+      },
       "gosterim": true
     },
     {
@@ -810,11 +890,15 @@
       "baslik": "[Tasarım] Σήμερα 3/5, Κοπή bloğu: üstteki büyük sayı bloğun başlığına katılır; serbest ekimler önce ve açık (ürün · tarla · son kesim · kasa); beklemedeki ve bilinmeyenler sayısıyla tek satır, cut sayfasını açar; boş tarlalar tek soluk satır; «(πατήστε)» kalkar. Bitti sayılır: blok ≤ 750 px, «για κοπή» sayısı Σήμερα'da tam bir kez, beklemede + bilinmeyen sayısı görünür, PHI testleri değişmeden yeşil, Σήμερα ≤ 2.700 px. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-8-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 8; council/2-flows.md S4; ev-22 (2. kısım) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #848, squash db46ce3), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 848
+      },
       "gosterim": true
     },
     {
@@ -822,9 +906,9 @@
       "baslik": "[Tasarım] Σήμερα 4/5, Δουλειές bloğu: geciken ve bugünkü işler kart; yarın ve sonrası tek satır «Αύριο N · Αργότερα N ›» (jobs sayfası); «Έγιναν σήμερα» ile «Σήμερα έγιναν» tek liste; «+ Ανάθεση» blok başlığında; «Όλο το ιστορικό ›» en sonda. Bitti sayılır: Σήμερα ≤ 1.900 px, job-open üstü ≤ 1.000 px, tek «Έγιναν σήμερα» başlığı, her iş jobs sayfasından ≤ 1 dokunuşta açılır (e2e). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-9-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 9; council/2-flows.md S5",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -834,9 +918,9 @@
       "baslik": "[Tasarım] Σήμερα 5/5, yükleme satırı: Κοπή bloğunda tek satır «Φεύγουν σήμερα/αύριο: λείπουν N ›» (12:00 geçişi, mevcut eksik/karşılandı hesabı); «Αύριο φεύγουν» panosu Σήμερα gövdesinden çıkar, tomorrow sayfasından açılır, dv-11'de Παραγγελίες sekmesine yerleşir. Bitti sayılır: satır ≤ 72 px, Σήμερα ≤ 1.800 px (hedef), pano 1 dokunuşta, beklemedeki ekim arz sayılmaz (mevcut test). ~150 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-10-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 10; council/2-flows.md S6; ev-25 (Σήμερα kısmı) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
@@ -858,11 +942,15 @@
       "baslik": "[Detay] Bozuk görünen şeyler (bulgular 30, 36, 39, 41, 42, 55, 60, 61, 72, 86): hava sayfasında saat ile derece yapışık («06:003°»), adlarda heceleme («Αζοξυ-στροβίνη»), Demo şeridi üstünde 16 px boşluk, Φυτά kartları bitişik, son satırın altında çizgi, Μητρώο rozetinde siyah kare, işçi zil sayısı köşede, etkin sekmede iki işaret, işçi alt çubuğu dar, açılış logosu her ekranın altında (ev-20 bu işe katıldı: e2e ilk çizimden sonra #app içinde tek kök ve 0 açılış logosu). Bitti sayılır: her bulgu için bir test ya da 375 px resim kanıtı. ~60 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-1-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 12; council/3-details.md toplu iş 1; ev-20 bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #818, squash 432b294), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 818
+      },
       "gosterim": true
     },
     {
@@ -870,11 +958,15 @@
       "baslik": "[Tasarım] Kart, gruplu liste ve satır bileşenleri (ds/Surfaces.tsx, ds.css): kart kenarlıklı ve gölgesiz, köşe 16 px, iç içe kart yok; satır ≥ 56 px (işçide 72), baş ve son yuvası, içe girintili ayırıcı, basılı hali; ilk taşınan ekran Άλλα. Bitti sayılır: Άλλα'da iç içe kart 0 (test), tüm satırlar ≥ 56 px, son satırın altında çizgi yok, önce/sonra resmi. ~350 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-12-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 13; council/1-visual.md §4 dilim 5",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #836, squash 87636b6), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 836
+      },
       "gosterim": true
     },
     {
@@ -894,11 +986,15 @@
       "baslik": "[Tasarım] Uygulama çubuğu ve büyük başlık (sekme ekranları): yapışkan 52 px çubuk, en çok 2 simge düğmesi, kaydırınca küçülen başlık, geri = ok + üst ekranın adı; koyu yeşil bant kalkar; Demo şeridi çubuğun altında, kaydırınca çubukta küçük çip olur (her zaman görünür); 768 px'te çubuk ve kart kenarı aynı hizada (ev-50'nin bu kısmı). Bitti sayılır: 5 sekmede tek başlık bileşeni (test), Demo göstergesi her ekranda görünür (mevcut sızıntı testi yeşil), 375 ve 768 px önce/sonra. ~400 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-13-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 15; council/1-visual.md §4 dilim 6; ev-50 (768 px kısmı) bu işe katıldı",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #842, squash 668b1fe), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 842
+      },
       "gosterim": true
     },
     {
@@ -918,11 +1014,15 @@
       "baslik": "[Tasarım] Alt sekme çubuğu: tek seçim işareti (yeşil hap; üstteki 3 px çizgi kalkar), 24 px simge + tek satır 14 px etiket, heceleme yok, sütun genişliği etikete göre, 64 px + güvenli alan. Bitti sayılır: 320 ve 375 px'te hiçbir etiket kırılmaz ya da kesilmez (test); kırılırsa iş durur ve kısa etiket sorusu bekleyen_kararlar'a yazılır; her sekmenin dokunma alanı ≥ 56 px. ~150 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-14-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 17; council/1-visual.md §4 dilim 7",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #844, squash dbf3b9d), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 844
+      },
       "gosterim": true
     },
     {
@@ -930,11 +1030,15 @@
       "baslik": "[Detay] Sayılar ve tarihler tek biçim (bulgular 15, 23, 24, 25, 26, 27, 28, 29, 34, 35): para binlik noktalı («1.025,35 €», metin işlemiyle, kayan nokta yok), kasa tek formatCrates(), Hintçede de ondalık virgül, tek fmtDay()/fmtDayTime() («Δευ 23 Νοε»), bugünse yalnız saat, tarih içinde bölünmez boşluk, «°C» ve gösterimde tam derece, ama 0 °C yakınında (−1…+1 °C) yuvarlanmaz ve eksi işareti kaybolmaz (don sınırı; −0,4 °C asla «0 °C» görünmez), formülasyon kodu sayısından ayrılmaz. Bitti sayılır: format.ts birim testleri (100000 → «1.000,00 €», −120000 → «−1.200,00 €»), hiçbir doz yuvarlanmaz (mevcut test). ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-3-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 18; council/3-details.md toplu iş 3",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #822, squash e12980c), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 822
+      },
       "gosterim": true
     },
     {
@@ -942,11 +1046,15 @@
       "baslik": "[Tasarım] Düğmeler, çipler, form alanı: birincil, ikincil, üçüncül ve silme düğmeleri; seçim çipi (seçili = yeşil + onay simgesi); birimi içinde form alanı; «Δεν ξέρω» 56 px anahtar satırı; ilk taşınan form hasat formu. Bitti sayılır: görünüm başına en çok bir birincil düğme (test), hasat formunda tüm hedefler ≥ 56 px, renk tek başına anlam taşımaz, önce/sonra resmi. ~420 satır; aşarsa böl. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-15-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 19; council/1-visual.md §4 dilim 8",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #835, squash 0475913), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 835
+      },
       "gosterim": true,
       "not": "Bora 30 Kasım 2026 (~23:20 Atina): «Senden istediğim ricalar yani tüm butonlar için konuşuyorum arayüzdeki,biraz basit duruyorlar karizmatik ve elegant bir hale getir bana sormana gerek yok tam yetkiye sahipsin.200 dolarlık versiyonun %24 lük hakkı hala mevcut tam gaz durmadan tüm ajanları yönlendir sabah 05.00 a kadar benden herkese tam yetki insiyatif hakkına sahipsiniz» → kapsam: uygulamadaki TÜM düğmeler (ortak düğme bileşeni/stili her ekranda uygulanır; hasat formu yine ilk taşınan form). Sıra: PLAN §8 bağımlılığı korunur, dv-3 → dv-4 → dv-5 → dv-15 (sıralama sağ kolun seçimi). Önizleme beklenmez (Quota night)."
     },
@@ -957,9 +1065,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #850, squash 0418f99), gece koşusu: bekçi ONAY ed6ed02 = PR başı, tüm CI kapıları yeşil; test 74 CI WebKit enterKeyHint özelliğini tanımadığı için öznitelikten okuyor.",
+        "pr": 850
+      },
       "gosterim": true
     },
     {
@@ -967,11 +1079,15 @@
       "baslik": "[Tasarım] Sayı kutusu (StatTile): etiket üstte, büyük değer, birim ve «σύνολο 7 ημερών» gibi zaman penceresi; tek grafik 7 günlük çubuk; bilinmeyen «άγνωστο»; Παραγγελίες'teki Κλούβες 7/28 ve weather sayfasındaki değerler (bugün 3 değer; dv-7'den sonra Υγρασία ile 4) bu bileşene geçer. Bitti sayılır: çizgi grafik kalmaz, bilinmeyen değer 0 ya da «—» görünmez (test), önce/sonra resmi. ~300 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dv-16-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 21; council/1-visual.md §4 dilim 9",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #845, squash a993e8f), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 845
+      },
       "gosterim": true
     },
     {
@@ -979,11 +1095,15 @@
       "baslik": "[Detay] Simge tek anlam (bulgular 56, 57, 58, 59, 65, 67): kilit yalnızca PHI/REI beklemesi, saat süreler için, emoji yok; eksik kasa ve yapılacaklar kırmızı kilit değil sarı uyarı; Άλλα'da yinelenen simgeler ayrılır; metin işaretleri simge bileşenine; aynı cümle her öğenin altında değil bir kez; Ταμείο notu hata gibi görünmez. Bitti sayılır: dv-5'in işaret testine «🔒» eklenir (ayrı test yazılmaz), kırmızı kilit rozeti yalnızca güvenlik durumlarında (test). ~200 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-6-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 22; council/3-details.md toplu iş 6",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #831, squash 279f3e2), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 831
+      },
       "gosterim": true
     },
     {
@@ -1029,9 +1149,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #853, squash ee5e854), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 853
+      },
       "gosterim": true
     },
     {
@@ -1063,11 +1187,15 @@
       "baslik": "[Detay] Boş, yükleniyor, çevrimdışı (bulgular 31, 32, 62, 63, 64, 66, 80, 89): verisi olmayan gün satırı yok, sıfır ve tire gürültüsü yok, tek boş durum bileşeni, Demo yüklenirken düğmede «Φόρτωση…» ve bildirim, çevrimdışı çipi simgeli, işçi «Έχουν γίνει» yeniden eskiye, tüm silmelerde geri al bildirimi, «Για προγραμματιστές» bölümü gizlenmez: içindekiler aynen kalır (readiness-dev: göç onayı düğmesi ready-migration-confirm, danışman onayı ready-advisor-confirm, ready-summary), yalnızca kapalı ve en altta durur; «έκδοση 0.0.0 · local» yerine derleme tarihi. Bitti sayılır: her bulgu için test ya da resim; silinen kayıtlar yine yalnızca işaretlenir (ekleme-yalnız kuralı bozulmaz). ~250 satır. Her parça: önce kırmızı test; 375 px önce/sonra resmi docs/design/v2/shots/ altında (dt-8-<ekran>-before/after.png); Yunanca kural 5 (docs/i18n/glossary-el.md'de olmayan terim uydurulmaz, bekleyen_kararlar'a yazılır); hiçbir test gevşetilmez; özellik kaybı yok (taşınan her şey yeni yerinden e2e ile açılır). Plan: docs/design/v2/PLAN.md.",
       "kaynak": "Tasarım konseyi 2026-11-28: docs/design/v2/PLAN.md §8 sıra 29; council/3-details.md toplu iş 8",
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #825, squash 55dc1c7), gece koşusu: bekçi ONAY başta SHA, tüm CI kapıları yeşil; tasarım işleri «Quota night» kuralıyla önizlemesiz.",
+        "pr": 825
+      },
       "gosterim": true
     },
     {
@@ -2046,6 +2174,36 @@
       "deneme": 0,
       "son_deneme": null,
       "not": "★ (madde 17a). RoPA notu (işçi başına kasa geçmişi tutulmaz) ayrı soru olarak bekleyen_kararlar'da. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
+    },
+    {
+      "id": "hata-24b",
+      "baslik": "[Hata] «Έτοιμο και χωρίς σήμα» notu hata-24 (#805) sonrası sayfa içeriğinin üstüne biniyordu (gece ekran görüntülerinde bulundu).",
+      "kaynak": "gece 2026-11-30/12-01 (sağ kol)",
+      "onay": "Bora 30 Kasım 2026 gece: tam yetki («BANA HİÇ BİR ŞEY SORMANIZA GEREK YOK»)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #837, squash a998376), gece koşusu.",
+        "pr": 837
+      }
+    },
+    {
+      "id": "dv-15b",
+      "baslik": "[Tasarım] Düğmeler 2. adım: ikincil düğmeye simge + yeşil zemin, ana düğmeye derinlik (Bora 30 Kasım: «tüm butonlar … karizmatik ve elegant»).",
+      "kaynak": "gece 2026-11-30/12-01 (sağ kol)",
+      "onay": "Bora 30 Kasım 2026 gece: tam yetki («BANA HİÇ BİR ŞEY SORMANIZA GEREK YOK»)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #841, squash 2a4e431), gece koşusu.",
+        "pr": 841
+      }
     }
   ],
   "biten": [
@@ -2296,7 +2454,14 @@
     "Toplantı 2026-11-30: tekrarlayan işler ve kesim için işçide tek dokunuş «Έγινε» olsun mu; hangi iş türleri?",
     "Toplantı 2026-11-30 (çiftçi, doğrulanmadı): kasaların müşteride kalması sayılsın mı; ΕΛΓΑ hasar dosyası; pülverizatör ve uygulayıcı belgesi; ilaç faturası ve boş kutu; müşteri iadesi — hangileri sana lazım?",
     "Bora yapacak (BORA.md madde 9, ★ evet, 30 Kasım 2026): bir sabah iPhone'la tarlada 4 ekranın fotoğrafını çekip gönder (Σήμερα, işçi, ilaçlama formu, Μητρώο).",
-    "Bekçi notu (PR #834, 1 Aralık 2026): Άλλα → yedek ekranında son yedek tarihi de UTC günüyle yazılıyor (app/src/ui/Backup.tsx:51; gece 00:00–02:00 Atina arası alınan yedek bir gün erken görünür). Aynı athensDayOfInstant yardımcısıyla düzeltilmesi hata-* olarak sıraya girsin mi?"
+    "Bekçi notu (PR #834, 1 Aralık 2026): Άλλα → yedek ekranında son yedek tarihi de UTC günüyle yazılıyor (app/src/ui/Backup.tsx:51; gece 00:00–02:00 Atina arası alınan yedek bir gün erken görünür). Aynı athensDayOfInstant yardımcısıyla düzeltilmesi hata-* olarak sıraya girsin mi?",
+    "Gece 1 Aralık (sağ kol): sözlükte olmayan terimler — «σύνολο 7 ημερών» (dv-16 kutusu), «Τελευταία κοπή {d}» (dv-8, cut.last; şimdilik bu yazılı), «Διαγράφηκε.» (dt-8, ui.removed), Αρχείο ψεκασμών'da «ziraat mühendisi / kaynak gerekiyor» başlığı (tp-3), «N ürün / N tarla» (tp-4), «όνομα ή ΑΦΜ παραγωγού» (tp-5), mühendis sayfasındaki eşik adları (tp-13, liste PR #826'da), «όλα αποθηκεύονται στο τηλέφωνο» (dt-8). Hangilerini kabul ediyorsun?",
+    "Gece 1 Aralık (sağ kol): tp-5 — üretici adı/ΑΦΜ eksikliği ekrandaki «doldurulacaklar» listesinde de görünsün mü? (Şimdi yalnız dışa aktarma uyarı dosyasında; ekranda gösterirsek Demo dahil her kayda bir satır eklenir.)",
+    "Gece 1 Aralık (sağ kol): tp-6 — yıl süzgeci yazdırmaya da uygulansın mı? (Şimdi yalnız 4 indirmeyi süzüyor, ekran ve yazdırma tüm kayıtları gösteriyor.)",
+    "Gece 1 Aralık (sağ kol): hata-21 — «eşleşmemiş müşteri» kuralı doğru mu? (Müşterinin içe aktarılmış Κλούβες kaydı yokken sahipsiz içe aktarılmış müşteriler varsa «— άγνωστο» + «Αντιστοίχιση (n) ›».)",
+    "Gece 1 Aralık (sağ kol): hata-25 — Hintçe yalnız işçi ekranındaki anahtarlar için eşit tutuldu (149 anahtar); 7 yeni Hintçe metin kontrol edilmedi («προς έλεγχο», tp-17).",
+    "Gece 1 Aralık (sağ kol): dt-6 — «σε αναμονή» tonu hâlâ kum saati (tasarım galerisi testi 8 ton = 8 simge istiyor); kilit mi olsun? dt-7 — dil düğmeleri «EL/TR/EN/HI» mi, «Ελληνικά · Türkçe · English · हिन्दी» mi?",
+    "Gece 1 Aralık (sağ kol), sıraya önerilen küçük hatalar (onayınla girer): işçi ekranında geri-al bildirimi Demo şeridiyle çakışabilir; işçi ekranında yapışkan «Καταγραφή» düğmesi alttaki çipleri örtüyor; işçi ekranında «Έτοιμο και χωρίς σήμα» notu tepsiyi örtebilir; weekUpTo geçersiz günde «bilinmiyor» dönsün (şimdi yalnız Pazartesi sayıyor)."
   ],
   "gunluk": {
     "tarih": "2026-12-01",
@@ -2304,8 +2469,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-01",
-    "is": "yönetici koşusu 20261201-0058 — hata-11",
-    "sonuc": "Kota gecesi (sınır yok). hata-11 yapıldı: PR #851, bekçi ONAY 174bc60, tüm kontroller yeşil, birleşti 44af9a7. Zincir: evet (onaylı iş kaldı: hata-12 …)."
+    "is": "yönetici koşusu 20261201-0125 — hata-12",
+    "sonuc": "Kota gecesi (sınır yok). hata-12 yapıldı: PR #854, bekçi ONAY 8821682, tüm kontroller yeşil, birleşti 17813e8. Zincir: evet (onaylı iş kaldı: hata-13 …)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night»."
 }

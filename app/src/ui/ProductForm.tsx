@@ -48,11 +48,11 @@ export function ProductForm({ onDone }: { onDone: () => void }) {
     <section>
       <h1>{t('product.add')}</h1>
       <label class="field">{t('product.name')}
-        <input class="input" value={name} autoComplete="off" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
+        <input class="input" data-kind="name" value={name} autoComplete="off" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
       </label>
       {errors.name && <p class="msg error" role="alert">{t('product.error.name')}</p>}
       <label class="field">{t('product.regNo')}
-        <input class="input" value={regNo} autoComplete="off" onInput={(e) => setRegNo((e.target as HTMLInputElement).value)} />
+        <input class="input" data-kind="code" value={regNo} autoComplete="off" onInput={(e) => setRegNo((e.target as HTMLInputElement).value)} />
       </label>
 
       <h2>{t('product.type.title')}</h2>

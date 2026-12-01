@@ -100,6 +100,7 @@ test('the spray form meets the UX bar in el/tr/en (375 px, targets, axe)', async
   await closeHistory(page);
   await page.getByTestId('spray-open').click();
   for (const lang of ['EL', 'TR', 'EN']) {
+    if (await page.getByTestId('spray-back').isVisible()) { await page.getByTestId('spray-back').click(); const ask = page.getByRole('alertdialog'); if (await ask.isVisible()) await ask.getByRole('button').nth(1).click(); }   // dt-5 (71): no tabs inside the form: leave it first
     await tab(page, 'more'); await page.getByRole('button', { name: lang, exact: true }).click(); await tab(page, 'today');
     await closeHistory(page);
     if (!(await page.getByTestId('spray-save').isVisible())) await page.getByTestId('spray-open').click();

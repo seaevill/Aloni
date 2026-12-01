@@ -14,9 +14,11 @@ import { Lines, badgeText } from './LabelUses';
 import { UNIT_KEYS } from './LabelUseForm';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
+import { useFormMode } from './useFormMode';
 
 /** The owner plans a spray for a worker: plantings, product (and its label use), dose, unit, worker, day. Saved as a PLANNED job the worker sees; the worker cannot change any of it. */
 export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void; startDay?: string }) {
+  useFormMode(true);
   const { busy, submit } = useSubmit();
   const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const products = useRows('products'); const labels = useRows('label_uses'); const workers = useRows('workers');
   const live = (q: { rows: Row[] | null }) => q.rows?.filter((r) => !r.deleted_at) ?? [];

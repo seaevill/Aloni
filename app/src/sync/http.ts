@@ -1,5 +1,6 @@
 // The real Transport: Supabase's REST endpoints (PostgREST RPC) with the user's own session token. Built only when a project URL and an account exist.
 import type { ServerAnswer } from '../repo/sync-apply';
+import { browserClockStore, noteServerDate, type ClockStore } from './clock';
 import type { PullAnswer, Transport } from './engine';
 
 export interface Endpoint { url: string; apiKey: string; token: () => Promise<string> }
@@ -16,15 +17,18 @@ async function timed<T>(what: string, run: (signal: AbortSignal) => Promise<T>):
   finally { clearTimeout(timer); }
 }
 
-export function httpTransport(e: Endpoint, fetcher: typeof fetch = fetch): Transport {
+export function httpTransport(e: Endpoint, fetcher: typeof fetch = fetch, clock: ClockStore = browserClockStore): Transport {
+  const seen = (res: Response): void => noteServerDate(res.headers?.get('date'), Date.now(), clock);   // clock sanity (hata-13): note the server's time, change nothing else
   const call = (fn: string, body: unknown): Promise<unknown> => timed(fn, async (signal) => {
     const res = await fetcher(`${e.url}/rest/v1/rpc/${fn}`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: e.apiKey, authorization: `Bearer ${await e.token()}` }, body: JSON.stringify(body), signal });
+    seen(res);
     if (!res.ok) throw new Error(`${fn}: HTTP ${res.status}`);
     return res.json();
   });
   return {
     rpc: (name, args) => timed(name, async (signal) => {
       const res = await fetcher(`${e.url}/rest/v1/rpc/${name}`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: e.apiKey, authorization: `Bearer ${await e.token()}` }, body: JSON.stringify(args), signal });
+      seen(res);
       if (res.ok) { const b = (await res.json().catch(() => undefined)) as { status?: string } | undefined; return b?.status === 'taken' ? { ok: false, code: 'taken', reason: 'taken' } : { ok: true }; }   // claim_job answers «taken» to the loser of the race: a final answer, not a failure
       if (res.status >= 400 && res.status < 500 && res.status !== 401 && res.status !== 408 && res.status !== 429) {   // 401 = the token ran out: not a refusal of the record, so it stays queued and goes again with a fresh token
         const b = (await res.json().catch(() => ({}))) as { code?: string; message?: string }; return { ok: false, code: b.code ?? String(res.status), reason: b.message ?? `HTTP ${res.status}` }; }

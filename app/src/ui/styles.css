@@ -1,4 +1,9 @@
 * { box-sizing: border-box; }
+html { scroll-padding-bottom:calc(var(--nav-h) + var(--tap) + var(--sp-16)); }   /* dt-5 (70): a focused field scrolls clear of the sticky save bar */
+body { -webkit-tap-highlight-color:transparent; }   /* dt-5 (69): no grey iOS flash on top of the app's own pressed look */
+body[data-form] nav.tabs { display:none; }   /* dt-5 (71): no bottom tabs inside a form */
+body[data-form] { --nav-h:var(--none); }
+body[data-form] .offline-note { display:none; }   /* with no tab bar to sit over, the «ready offline» note would cover the form: it waits until the form is closed */
 html, body { margin:0; background:var(--bg); color:var(--fg); font:var(--fs-16)/var(--lh) var(--font); font-variant-numeric:tabular-nums; }
 b, strong, th { font-weight:700; }   /* the browser default is «bolder», which is 900 inside a 700 parent */
 input, select, textarea, button { font-variant-numeric:tabular-nums; }
