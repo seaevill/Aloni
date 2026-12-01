@@ -17,9 +17,10 @@ test('demo: hero, weather and both numbers are in the first screen; the two big 
   const order = await page.evaluate(() => ['urgent', 'today-numbers', 'spray-open', 'cut-today'].map((id) => document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect().top));
   expect([...order].sort((a, b) => a - b)).toEqual(order);                              // hero, numbers, buttons, then the cut list
   const nums = page.locator('[data-testid="today-numbers"] .ds-bignum');
-  await expect(nums).toHaveCount(2);
-  await expect(nums.nth(0).locator('.ds-bignum-caption')).toHaveText('Για κοπή σήμερα');
-  await expect(nums.nth(1).locator('.ds-bignum-caption')).toHaveText('Κλούβες 7 ημ.');
+  await expect(nums).toHaveCount(1);                                                    // dv-8: the cut number is the header of the Κοπή block (today-cut-block.spec.ts), the 7-day number stays here until dv-11
+  await expect(page.locator('[data-testid="cut-today"] h2')).toHaveText('Για κοπή σήμερα');
+  await expect(page.getByTestId('num-cut').locator('strong')).toContainText(/^\d+/);
+  await expect(nums.nth(0).locator('.ds-bignum-caption')).toHaveText('Κλούβες 7 ημ.');
   await expect(page.getByTestId('today-cut7-big').locator('figcaption')).toContainText('καταγράφηκαν');
   expect(errors).toEqual([]);
 });
@@ -30,5 +31,5 @@ test('real farm with nothing logged: the 7-day number says «άγνωστο», n
   await page.locator('nav.tabs [data-tab="today"]').click();
   const cut7 = page.getByTestId('today-cut7-big').locator('.ds-bignum-value');
   await expect(cut7).toHaveText('άγνωστο');
-  await expect(page.locator('[data-testid="today-numbers"] .ds-bignum-value').first()).toContainText(/^\d+/);
+  await expect(page.getByTestId('num-cut').locator('strong')).toContainText(/^\d+/);
 });

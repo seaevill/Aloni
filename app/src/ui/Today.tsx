@@ -23,7 +23,7 @@ import { EmptyState, ErrorState, SavedWhere } from './states';
 import { nameOf, retry } from './screens';
 import { useRows, type Rows } from './useRows';
 import { dayOf, farmDay, parseDays, provenance, type Day } from '../weather/strip';
-import { cratesLogged, cratesPerDay, doneRecords } from '../summary/today';
+import { cratesLogged, cratesPerDay, doneRecords, lastHarvestOf } from '../summary/today';
 import { TodayDone, usePhoneDestinations } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
 import './TomorrowSheet';
@@ -130,17 +130,19 @@ const sourceText = (src: CutLine['source']): string => t(src === 'manual' ? 'cut
 const lineText = (l: CutLine): string => (l.state === 'from' ? t(LINE.from.key, { d: formatDateTime(l.at) }) : t(LINE[l.state].key));
 
 /** «Κοπή σήμερα»: one line per growing planting (green free, red waiting until a date, amber waiting period missing); a parcel with nothing growing says so. */
-const FOLD_FREE_FROM = 4;   // from this many «free to cut» rows on, they fold into one line (fewer stay as they are)
-
 type Rings = ReadonlyMap<string, { daysLeft: number; percent: number } | undefined>;
 const reiText = (l: ReiLine): string => [l.parcel, l.state === 'running' ? t('rei.today.running', { d: formatDateTime(l.until) }) : t('rei.today.unknown')].filter((x) => x !== '').join(' · ');
-function CutRow({ l, rings }: { l: CutToday['lines'][number]; rings: Rings }) {
+function CutRow({ l, rings, harvests }: { l: CutToday['lines'][number]; rings: Rings; harvests: readonly Row[] }) {
   const ring = rings.get(l.id);
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
+  const last = l.state === 'free' ? lastHarvestOf(l.id, harvests) : undefined;   // dv-8: the free row says when this planting was last cut and how many crates (only from the logged harvests)
+  const lastLine = last === undefined ? '' : [t('cut.last', { d: formatDate(athensDayOfInstant(last.at)) }), last.crates === undefined ? '' : tn('harvest.count', last.crates)].filter((x) => x !== '').join(' · ');
+  const badge = <span class={LINE[l.state].cls} data-testid="cut-line">{lineText(l)}</span>;
   return (
     <button type="button" class="card cutline" data-testid="cut" data-state={l.state} onClick={() => (explain ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
-      <div class="field-head"><strong>{l.crop}</strong><span class="muted">{l.parcel}</span>{ring && <WaitRing daysLeft={ring.daysLeft} percent={ring.percent} />}</div>
-      <span class={LINE[l.state].cls} data-testid="cut-line">{lineText(l)}</span>
+      <div class="field-head"><strong>{l.crop}</strong><span class="muted">{l.parcel}</span>{ring && <WaitRing daysLeft={ring.daysLeft} percent={ring.percent} />}{!explain && badge}</div>
+      {lastLine !== '' && <small data-testid="cut-last">{lastLine}</small>}
+      {explain && badge}
       {l.state === 'from' && l.source === 'manual' && <small data-testid="cut-source-manual">{sourceText(l.source)}</small>}
       {l.late && <span class="badge warn" data-testid="cut-late">{t('cut.late')}</span>}
     </button>
@@ -148,20 +150,12 @@ function CutRow({ l, rings }: { l: CutToday['lines'][number]; rings: Rings }) {
 }
 
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */
-/** The two numbers of the day (design sprint D11): how many plantings can be cut today (eligible only; the held and the unknown are named, never added) and the crates LOGGED in 7 days with a small line of the logged days. Nothing here is estimated. */
-function TodayNumbers({ ct, harvests }: { ct: CutToday; harvests: readonly Row[] }) {
-  const free = ct.lines.filter((l) => l.state === 'free').length;
-  const others = ct.lines.length - free;
+/** The crates LOGGED in 7 days with a small line of the logged days (it moves to Παραγγελίες in dv-11). Nothing here is estimated. The «για κοπή» number is the header of the Κοπή block since dv-8. */
+function TodayNumbers({ harvests }: { harvests: readonly Row[] }) {
   const nowIso = new Date().toISOString();
   const logged = cratesLogged(harvests, nowIso, 7);
-  const unit = tn('ui.today.plantings', free);
-  const held = others > 0 ? t('ui.today.holdUnknown', { n: formatQty(others) }) : '';
   return (
     <section class="today-numbers" data-testid="today-numbers">
-      <button type="button" class="today-num" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}>
-        <BigNum caption={t('ui.today.forCut')} value={formatQty(free)} unit={unit} />
-        {held !== '' && <small class="ds-muted" data-testid="today-held">{held}</small>}
-      </button>
       <button type="button" class="today-num" data-testid="today-cut7-big" onClick={() => openSheet('crates', '7')}>
         <BigNum caption={t('ui.today.cut7')} value={logged === undefined ? undefined : formatQty(logged)} />
         <Sparkline values={cratesPerDay(harvests, nowIso, 7)} caption={t('ui.today.loggedOnly')} />
@@ -170,22 +164,26 @@ function TodayNumbers({ ct, harvests }: { ct: CutToday; harvests: readonly Row[]
   );
 }
 
-function CutTodaySection({ ct, rings }: { ct: CutToday; rings: Rings }) {
-  const blocked = ct.lines.filter((l) => l.state !== 'free').length;
+/** The Κοπή block (dv-8, hata-18): the header carries the big «Για κοπή σήμερα» number (it opens the cut sheet); the free plantings come first and open; the waiting and the unknown ones sit behind ONE count row (open by itself when nothing is free) and keep their lock and text; fields without a planting are one muted line. Same rows, same states: presentation only. */
+function CutTodaySection({ ct, rings, harvests }: { ct: CutToday; rings: Rings; harvests: readonly Row[] }) {
   const attention = ct.lines.filter((l) => l.state !== 'free');
   const free = ct.lines.filter((l) => l.state === 'free');
-  const fold = free.length >= FOLD_FREE_FROM;
+  const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
   return (
     <section data-testid="cut-today" aria-label={t('cut.today')}>
-      <h2>{t('cut.today')}</h2>
-      {ct.lines.length > 0 && <p class="muted" data-testid="cut-headline">{t('cut.headline', { n: blocked, total: ct.lines.length })}</p>}
-      {ct.lines.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
-      {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} />)}
-      {fold && <details class="fold" data-testid="cut-free-group"><summary>{t('cut.free.n', { n: free.length })}</summary>{free.map((l) => <CutRow key={l.id} l={l} rings={rings} />)}</details>}
-      {!fold && free.map((l) => <CutRow key={l.id} l={l} rings={rings} />)}
-      {ct.noPlanting.map((p) => (
-        <div class="card cutline" key={String(p.id)} data-testid="cut-empty"><div class="field-head"><strong>{text(p.name)}</strong><span class="muted">{t('cut.none')}</span></div></div>
-      ))}
+      <div class="cut-head">
+        <h2>{t('ui.today.forCut')}</h2>
+        <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><strong>{formatQty(free.length)}</strong><span>{tn('ui.today.plantings', free.length)}</span><span aria-hidden="true" class="chev" /></button>
+      </div>
+      {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} />)}
+      {attention.length > 0 && (
+        <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
+          <summary data-testid="today-held"><span>{t('ui.today.holdUnknown', { n: formatQty(attention.length) })}</span><span aria-hidden="true" class="chev" /></summary>
+          {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
+          {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} />)}
+        </details>
+      )}
+      {ct.noPlanting.length > 0 && <p class="muted cut-empty" data-testid="cut-empty">{emptyLine}</p>}
     </section>
   );
 }
@@ -315,14 +313,14 @@ export function Today() {
           <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
         </section>
       )}
-      {loaded && has && <TodayNumbers ct={ct} harvests={harvestRows.rows ?? []} />}
+      {loaded && has && <TodayNumbers harvests={harvestRows.rows ?? []} />}
       {loaded && has && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
         </div>
       )}
-      {loaded && has && <CutTodaySection ct={ct} rings={rings} />}
+      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} />}
       {loaded && has && <h2>{t('tasks.title')}</h2>}
       {loaded && has && tasksLine(hub.counts) !== '' && <button type="button" class="muted tasks-counts" data-testid="tasks-counts" onClick={() => openSheet('jobs', 'all')}>{tasksLine(hub.counts)}</button>}
       {/* dt-8 (32): all four counts are 0 → no line of zeros; the one empty-state sentence is itself the way into the «Εργασίες» sheet (recurring jobs live there) */}

@@ -18,7 +18,7 @@
   "ui.today.forCut": "Για κοπή σήμερα",
   "ui.today.plantings.one": "φύτευση",
   "ui.today.plantings.other": "φυτεύσεις",
-  "ui.today.holdUnknown": "+{n} σε αναμονή ή άγνωστο",
+  "ui.today.holdUnknown": "{n} σε αναμονή ή άγνωστο",
   "ui.today.cut7": "Κλούβες 7 ημ.",
   "ui.today.loggedOnly": "μόνο όσες καταγράφηκαν",
   "ui.share.title": "Εικόνα για κοινοποίηση",

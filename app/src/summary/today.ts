@@ -50,6 +50,18 @@ export function cratesPerDay(harvests: readonly Row[], nowIso: string, days: num
   return keys.map((k) => sums.get(k) ?? null);
 }
 
+/** The latest logged harvest of one planting: when, and the whole crates it says (`undefined` when the count is not readable). Nothing logged for the planting = `undefined`; the screen then shows no line, it never invents one. */
+export function lastHarvestOf(plantingId: string, harvests: readonly Row[]): { at: string; crates: number | undefined } | undefined {
+  let best: Row | undefined;
+  for (const h of harvests) {
+    if (h.deleted_at || h.planting_id !== plantingId || dayOf(h.harvested_at) === '') continue;
+    if (best === undefined || String(h.harvested_at) > String(best.harvested_at)) best = h;
+  }
+  if (best === undefined) return undefined;
+  const n = parseWhole<'Crates'>(typeof best.crates_str === 'string' ? best.crates_str : '');
+  return { at: String(best.harvested_at), crates: n.known ? n.value : undefined };
+}
+
 /** The exact crates logged in the window, or `undefined` when nothing readable was logged in it (the screen then says «άγνωστο», not 0). */
 export function cratesLogged(harvests: readonly Row[], nowIso: string, days: number): number | undefined {
   const known = cratesPerDay(harvests, nowIso, days).filter((v): v is number => v !== null);

@@ -115,7 +115,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-onboarding-body { margin:0 0 var(--sp-12); font-size:var(--fs-body); color:var(--muted); }
 
 /* Σήμερα numbers (D11) */
-.today-numbers { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:var(--sp-12); margin:var(--sp-12) 0; }
+.today-numbers { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-12); margin:var(--sp-12) 0; }
 
 /* Worker screen (D12): the blocked chip is full width above the big buttons; the 72 px shutter; the done check */
 .ds-chip-block { margin:var(--sp-8) 0; }
@@ -167,6 +167,16 @@ button.card.cutline { display:block; width:100%; text-align:start; border:0; fon
 .ds-ring-pct { margin-top:var(--sp-4); font-size:var(--fs-body); font-weight:700; color:var(--muted); }
 .ds-ring-block { display:flex; justify-content:center; margin:var(--sp-8) 0 var(--sp-12); }
 .cutline .field-head { align-items:center; }
+/* dv-8: the Κοπή block header carries the big number; the held plantings sit behind one count row; empty fields are one muted line */
+.cut-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:var(--sp-12); }
+.cut-head h2 { margin:var(--sp-8) 0; min-width:0; }
+.cut-count { display:flex; flex-wrap:wrap; margin-inline-start:auto; align-items:baseline; gap:var(--sp-6); min-height:var(--tap); padding:0; border:0; background:none; font:inherit; color:inherit; text-align:end; }
+.cut-count strong { font-size:var(--fs-hero); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
+.cut-count span:not(.chev) { font-size:var(--fs-14); font-weight:700; }
+details.cut-held > summary { justify-content:space-between; }
+details.cut-held[open] > summary .chev { transform:rotate(135deg); }
+.cutline .field-head .badge { margin-inline-start:auto; }
+.cut-empty { margin:var(--sp-8) 0 0; font-size:var(--fs-14); }
 .ds-pair { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-8); margin:0 0 var(--sp-8); }
 .wx[role="button"] { cursor:pointer; }
 button.tasks-counts, button.today-register { display:block; width:100%; text-align:start; border:0; background:none; font:inherit; padding:var(--sp-8) 0; min-height:var(--tap); }
