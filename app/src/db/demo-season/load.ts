@@ -67,9 +67,9 @@ export async function seedSeasonLocal(db: AppDB, today: string): Promise<void> {
 }
 
 /** Replaces what belongs to the classic Demo's five sample parcels with the season. Call AFTER the classic Demo was loaded. */
-export async function applySeason(db: AppDB, today: string): Promise<void> {
+export async function applySeason(db: AppDB, today: string, now: Date = new Date()): Promise<void> {
   const rows = await loadSeasonRows(today);
-  const sprays = await sprayRows(today, await db.products.where('farm_id').equals(DEMO_FARM_ID).toArray(), await db.label_uses.where('farm_id').equals(DEMO_FARM_ID).toArray(), rows.plantings ?? []);
+  const sprays = await sprayRows(today, await db.products.where('farm_id').equals(DEMO_FARM_ID).toArray(), await db.label_uses.where('farm_id').equals(DEMO_FARM_ID).toArray(), rows.plantings ?? [], now);
   const board = await boardRows(today, await db.products.where('farm_id').equals(DEMO_FARM_ID).toArray(), await db.label_uses.where('farm_id').equals(DEMO_FARM_ID).toArray(), rows.plantings ?? [], sprays.workers.map((w) => String(w.id)));
   const obs = await observationRows(today, (legacy) => String(rows.parcels?.find((p) => p.legacy_id === legacy)?.id), sprays.workers[0]!);
   for (const [t, list] of Object.entries({ observations: obs, ...sprays, jobs: [...sprays.jobs, ...board.jobs], job_plantings: [...sprays.job_plantings, ...board.job_plantings] })) rows[t as FarmTable] = [...(rows[t as FarmTable] ?? []), ...list];
