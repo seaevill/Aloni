@@ -2330,9 +2330,9 @@
       "baslik": "[Hata] Tekrarlayan düşen test: app/tests/e2e/labeluse.spec.ts:119 (onay sayacı «3» beklenirken boş geliyor). Gece ve sabah birkaç PR'da CI shard 2'de düştü, yeniden koşunca geçti. Kök nedeni bulunacak (test beklemesi mi, sayaç geç mi doluyor); assertion gevşetilmeden düzeltilecek.",
       "kaynak": "sabah 2026-12-01 bulguları (sağ kol)",
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null
     },
@@ -2341,9 +2341,9 @@
       "baslik": "[Hata] Geri tuşu: Tarla sayfasında bir ekim satırından ürün sayfasına geçip «Πίσω» denince Φυτά listesine dönüyor; açıldığı tarla sayfasına dönmeli (sabah ekran turunda görüldü, dv-19/dv-20 sonrası). Önce kırmızı e2e testi (tarla → ekim satırı → ürün → geri = aynı tarla sayfası).",
       "kaynak": "sabah 2026-12-01 bulguları (sağ kol)",
       "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null
     }
