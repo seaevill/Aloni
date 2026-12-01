@@ -1,11 +1,10 @@
 import { parseWhole } from '@aloni/rules-core';
 import type { Row } from '../db/schema';
-import type { CropSupply } from './available';
 import type { KlouvesOrders } from './klouves';
 
-// «Αύριο φεύγουν»: the crates ordered for TOMORROW per crop, against the crates ACTUALLY cut today. Information only; nothing is decided here.
+// «Αύριο φεύγουν»: the crates ordered for a day per crop, and the crates ACTUALLY cut today. Information only; nothing is decided here.
 //  * No yield is estimated (there is no figure for it): «cut today» is what the harvest records say, nothing else.
-//  * A planting held by a running or unknown waiting period never counts as supply: it is passed through as «held» / «unknown» and the gap does not move (QA P0-2).
+//  * hata-67: no shortfall is computed here any more (the board and the crop sheet used two formulas); `gap.ts` puts the facts together.
 //  * The day is the Athens day (the midnight boundary is Europe/Athens, winter and summer time).
 const DAY_MS = 86_400_000;
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
@@ -19,12 +18,10 @@ export function athensDayOf(instant: string): string | undefined {
 /** The calendar day after a YYYY-MM-DD (the calendar, not 24 hours of the clock). */
 export const nextDay = (date: string): string => new Date(Date.parse(`${date}T12:00:00Z`) + DAY_MS).toISOString().slice(0, 10);
 
-export interface BoardRow { slug: string; ordered: number; cut: number; gap: number; state: 'missing' | 'covered' | 'surplus'; free: number; held: number; unknown: number }
-export interface TomorrowBoard { date: string; rows: BoardRow[]; /** products ordered tomorrow that are not linked to a crop: counted, never dropped */ unmapped: number }
+/** What was ordered for one day, per crop slug. hata-67: the facts per crop (ordered · in store · cut today) are put together in `gap.ts`, the one place that does it. */
+export interface TomorrowBoard { date: string; ordered: Record<string, number>; /** any order at all for the day (a product without a crop link counts) */ hasOrders: boolean; /** products ordered that are not linked to a crop: counted, never dropped */ unmapped: number }
 
 const sumOf = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, Number('0'));
-const partsOf = (rec: Readonly<Record<string, number>>, slug: string): number[] => Object.entries(rec).filter(([k]) => k === slug).map(([, v]) => v);
-const NO_SUPPLY = { free: Number('0'), held: Number('0'), unknown: Number('0') };
 
 /** Crates cut on the given Athens day, per crop slug (whole crates only; anything else is not guessed). */
 export function cutTodayBySlug(today: string, harvests: readonly Row[], plantings: readonly Row[], crops: readonly Row[]): Record<string, number> {
@@ -39,7 +36,7 @@ export function cutTodayBySlug(today: string, harvests: readonly Row[], planting
   return Object.fromEntries([...parts].map(([slug, xs]) => [slug, sumOf(xs)]));
 }
 
-export function tomorrowBoard(orders: KlouvesOrders | undefined, map: Readonly<Record<string, string>>, supply: Readonly<Record<string, CropSupply>>, cutToday: Readonly<Record<string, number>>, date: string): TomorrowBoard {
+export function tomorrowBoard(orders: KlouvesOrders | undefined, map: Readonly<Record<string, string>>, date: string): TomorrowBoard {
   const orderedParts = new Map<string, number[]>();
   const unmappedIds = new Set<string>();
   for (const items of Object.values(orders?.days?.[date] ?? {})) {
@@ -51,11 +48,5 @@ export function tomorrowBoard(orders: KlouvesOrders | undefined, map: Readonly<R
     }
   }
   const hasOrders = orderedParts.size > sumOf([]) || unmappedIds.size > sumOf([]);
-  const slugs = [...new Set([...orderedParts.keys(), ...Object.keys(cutToday)])].sort();
-  const rows = slugs.map((slug): BoardRow => {
-    const o = sumOf(orderedParts.get(slug) ?? []); const c = sumOf(partsOf(cutToday, slug)); const s = supply[slug] ?? NO_SUPPLY;
-    const gap = o - c;
-    return { slug, ordered: o, cut: c, gap, state: gap > sumOf([]) ? 'missing' : gap < sumOf([]) ? 'surplus' : 'covered', free: s.free, held: s.held, unknown: s.unknown };
-  }).filter((r) => r.ordered > sumOf([]) || r.cut > sumOf([]));
-  return { date, rows: hasOrders ? rows : [], unmapped: unmappedIds.size };
+  return { date, ordered: Object.fromEntries([...orderedParts].map(([slug, xs]) => [slug, sumOf(xs)])), hasOrders, unmapped: unmappedIds.size };
 }
