@@ -41,4 +41,8 @@ describe('crop summary', () => {
     expect(cropSummary('c2', plantings, parcels, [h('z', 'pl2', '2026-11-01T06:00:00Z', '3')], now).today).toBeUndefined();
     expect(cropSummary('c9', plantings, parcels, rows, now)).toEqual({ plantings: [], today: undefined, logged: undefined });
   });
+  it('hata-46: an area the Demo stores as a NUMBER is read; a missing, empty or non-finite area stays unknown (empty), never a default', () => {
+    const pl = [R({ id: 'n1', crop_id: 'c1', parcel_id: 'pa1', area_str: 1.5 }), R({ id: 'n2', crop_id: 'c1', parcel_id: 'pa1' }), R({ id: 'n3', crop_id: 'c1', parcel_id: 'pa1', area_str: null }), R({ id: 'n4', crop_id: 'c1', parcel_id: 'pa1', area_str: Number.NaN }), R({ id: 'n5', crop_id: 'c1', parcel_id: 'pa1', area_str: '' })];
+    expect(cropSummary('c1', pl, parcels, [], now).plantings.map((x) => x.area)).toEqual(['1.5', '', '', '', '']);
+  });
 });

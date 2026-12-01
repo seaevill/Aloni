@@ -37,7 +37,7 @@ export function harvestTable(harvests: readonly Row[], plantings: readonly Row[]
 }
 
 export interface CropSummary { plantings: Array<{ id: string; parcel: string; area: string }>; today: number | undefined; logged: number | undefined }
-/** One crop: its live plantings (parcel and the area exactly as typed), the crates logged today (Athens day) and all logged. Nothing logged = undefined (the sheet says «δεν έχει καταγραφεί»). */
+/** One crop: its live plantings (parcel and the area exactly as stored: typed text, or the number the Demo stores; anything else stays «unknown»), the crates logged today (Athens day) and all logged. Nothing logged = undefined (the sheet says «δεν έχει καταγραφεί»). */
 export function cropSummary(cropId: string, plantings: readonly Row[], parcels: readonly Row[], harvests: readonly Row[], nowIso: string): CropSummary {
   const mine = plantings.filter((p) => p.crop_id === cropId && !p.deleted_at);
   const ids = new Set(mine.map((p) => String(p.id)));
@@ -50,5 +50,5 @@ export function cropSummary(cropId: string, plantings: readonly Row[], parcels: 
     logged.push(n.value);
     if (dayOf(h.harvested_at) === today) todays.push(n.value);
   }
-  return { plantings: mine.map((p) => ({ id: String(p.id), parcel: text(parcels.find((x) => x.id === p.parcel_id)?.name), area: text(p.area_str) })), today: sumOf(todays), logged: sumOf(logged) };
+  return { plantings: mine.map((p) => ({ id: String(p.id), parcel: text(parcels.find((x) => x.id === p.parcel_id)?.name), area: typeof p.area_str === 'number' && Number.isFinite(p.area_str) ? String(p.area_str) : text(p.area_str) })), today: sumOf(todays), logged: sumOf(logged) };
 }
