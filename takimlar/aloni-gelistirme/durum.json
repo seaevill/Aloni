@@ -2387,13 +2387,13 @@
       "baslik": "[Tasarım, Bora kararı] Görsellik turu, hedef şablona göre (docs/design/v2/mockup): Σήμερα Συνθήκες kartında 4 simgeli hava kutusu (sıcaklık, rüzgâr + hamle, nem, yağış) ve taşmayan 5 günlük şerit; ekim satırlarında (Σήμερα Κοπή, tarla sayfası Φυτεύσεις, ürün sayfası) 32 px ürün çizimi karesi; satırlarda simgeli durum çipi («Σε συγκομιδή», «Σε ανάπτυξη»; dv-30 ile aynı bileşen); tarla sayfasında çizim tam genişlik, ürün adları çizimin üstünde. Ekran başına bir PR; önce/sonra resmi Bora'ya gösterilir, onayıyla birleşir. Bütçeler yalnız iner; yükselmesi gerekirse DECISIONS satırı ve Bora'nın sözü.",
       "kaynak": "Bora sohbeti 2026-12-01 (sağ kol)",
       "onay": "Bora 1 Aralık 2026 (sohbet, Türkçe şablonu görünce): «Aslında bu. tasarım çok güzel modern ve şık duruyor istediğim şeyler»",
-      "sahip": "sag-kol",
+      "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-01",
-        "sonuc": "dv-38a birleşti (PR #893, squash bb955cd). dv-38b (#894): (a) seçeneği; numaralı şerit işaretleri + lejant + «Χωρίς φύτευση», ölçülmüş bütçe artışı; bekçi RED (DECISIONS satırında anahtar başına ayrı screen-heights işareti yok) düzeltiliyor; 320 px başlık kelime ortasından kırılmasın.",
+        "sonuc": "dv-38a birleşti (#893, bb955cd); dv-38b birleşti (#894, febc1be): tam genişlik tarla çizimi, ad sığarsa şeritte, sığmazsa numaralı daire + numaralı lejant, ekilmemiş kısım «Χωρίς φύτευση»; parcel bütçeleri ölçülerek yükseldi (DECISIONS satırı, anahtar başına işaret). Kalan (dv-38c): ürün sayfası satırlarında 32 px ürün çizimi + simgeli durum çipi (aynı bileşenler), önizleme ile. Takip (bekçi #894): spec'e aynı üründen iki ekim ve numaralı dalı zorlayan vaka; SketchLabels'taki ham SVG sayıları (r=14, hap 26, PILL_PAD 24) token'a.",
         "pr": 894
       },
       "gosterim": true,
@@ -2455,9 +2455,13 @@
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
       "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #899, squash 832d3c4): uygulama hatası değil, test yarışı. CI WebKit probe'unda (10 sayfa, 320 px) 4/10 sayfada «+» son kaydırma için yerleşmeden ölçülmüştü, 300 ms sonra doğru yerdeydi; neden ayrıştırılmadı. QuickAdd her yerleşimde data-fab-for=scrollY:yükseklik yazar, test eşleşmeyi bekleyip aynı sıkılıkta ölçer. Yükleme satırı örtüşmesi ayrı işe (hata-43) taşındı.",
+        "pr": 899
+      },
       "gosterim": false
     },
     {
@@ -2477,6 +2481,62 @@
       "baslik": "[Hata] Ortak DetailSheet kapanınca odağı açan öğeye geri vermiyor (klavye ve ekran okuyucu); iş kartı artık klavye düğmesi olduğu için önemli. Kırmızı test önce (açan kart/satır kapanınca odakta). Kaynak: bekçi SHOULD-2 #897.",
       "kaynak": "bekçi bulgusu #897 (sağ kol)",
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-42",
+      "baslik": "[Hata] ar-20-job-detail.spec.ts:80 aralıklı zaman aşımı: sayfa kapanınca adres (hash) bir kare sonra temizlenir; kapat → IndexedDB yaz → yenile yapan test bu aralıkta yenilerse iş sayfası yeniden açılıp kartı örter. Kök neden bulunup testlerde düzeltilecek; gevşetme yok.",
+      "kaynak": "CI bulgusu 2026-12-01 (sağ kol, #895 koşusu)",
+      "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #900, squash fb4b6f8): yalnız testler; closeSheetAndSettle yardımcısı kapatır, sayfanın gitmesini ve adresin /sheet/ içermemesini bekler (ar-20, bell, weather-sheet); hata-42-sheet-address.spec yarışı belgeleyip düzeltilmiş yolu sınar. Takip: hata-44.",
+        "pr": 900
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-43",
+      "baslik": "[Hata] #898 ile uzayan Σήμερα yükleme satırı («Για αύριο λείπουν 48 κλούβες …») kaydırınca «+» düğmesinin altında kalıyor (Chromium 375/390 px, scroll 576; kullanıcı görür). Düz data-fab-yield «+»yı başparmak bölgesinden çıkarıyor (quick-add.spec:10). İkisi de sıkı kalacak şekilde çözülecek.",
+      "kaynak": "hata-39 bulgusu (#899) 2026-12-01 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-01",
+        "sonuc": "Birleşti (PR #901, squash d59db1b): data-fab-yield=\"text\" kipi; «+» yalnız çizilen yazı satırlarının üstünden atlar; loads-line fab-overlap TEXT listesine eklendi (önce kırmızı), quick-add başparmak testi değişmedi, today.height 2000 aynı. #899 yorum/defter ifadeleri ölçüleni söyleyecek şekilde yumuşatıldı. NIT: atlayan «+» üstteki satırın okunun (chevron) üstüne gelebilir; yazı açık kalır.",
+        "pr": 901
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-44",
+      "baslik": "[Hata] Sayfa (sheet) kapanınca adres App.tsx'teki efektle bir kare sonra yazılıyor; kapanıştan hemen sonra yenileme/PWA yeniden başlaması sayfayı yeniden açabilir (veri ya da güvenlik etkisi yok). Kapanışta adresi aynı anda yaz; hata-42-sheet-address.spec'teki 1. testi «bilinen davranış» diye yeniden adlandır ya da davranış değişince gerekçesiyle kaldır. Kırmızı test önce. Kaynak: bekçi SHOULD #900.",
+      "kaynak": "bekçi bulgusu #900 (sağ kol)",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-45",
+      "baslik": "[Hata] Aralıklı düşen test: app/tests/e2e/hata-35-wx-none-target.spec.ts:7 (2 dk zaman aşımı, yeniden denemede geçti; #899 ikinci CI koşusu). Kök neden bulunacak; gevşetme yok.",
+      "kaynak": "CI bulgusu 2026-12-01 (#899 koşusu, sağ kol)",
+      "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
