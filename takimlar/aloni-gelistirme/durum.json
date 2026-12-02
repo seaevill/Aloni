@@ -2385,7 +2385,7 @@
         "sonuc": "Birleşti: #972 (eksik dosya artık gerçek 404, not_found_handling none, koruma testi; a69aeb6) ve #974 (açılış bekçisi: 10 sn sonra logo hâlâ tek başınaysa «Επιδιόρθωση» düğmesi; yalnız servis işçisini ve önbelleği siler, IndexedDB'ye ve localStorage'a dokunmaz, e2e bunu bayt bayt kanıtlar; 135b3e5). Takılmış telefon: yeni yayından sonra uygulamayı tamamen kapatıp açmak, gerekirse bir kez daha (TAHMİN: yeni servis işçisi bir açılışta kurulup sonrakinde devreye girer; telefonda doğrulanmadı); uygulama SİLİNMEZ (veri yalnız telefonda).",
         "pr": 974
       },
-      "not": "Takip: hata-92 (her birleşmede giriş dosyası adı değişiyor), _redirects koruması (#972 NIT), ilk yükleme payı 19 bayt (bekleyen_kararlar).",
+      "not": "Takip: hata-92 (her birleşmede giriş dosyası adı değişiyor), _redirects koruması (#972 NIT), ilk yükleme payı 19 bayt (bekleyen_kararlar). Sabahki iki düzeltme takılmış telefonu kurtarmadı; asıl kurtarma hata-97 (#984). Bora akşam: «Uygulama açıldı».",
       "gosterim": false
     },
     {
@@ -2450,7 +2450,39 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti: 40P01/55P03 (57014 savunma amaçlı) alan işlem ya da grubu bekler, sonraki eşitlemede yeniden gider; 40001 (ev-38 çatışması) reddedilir; goLive bekleyen varken «tamam» demez. (squash ad62745)",
+        "pr": 982
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-97",
+      "baslik": "[Olay, kurtarma] Logo takılmasının kökü: gece yayın yarışında başlangıç dosyalarının yerine HTML saklandı; aynı adlı dosyaları Workbox her güncellemede yeniden kullandı ve /assets/* bir yıl «immutable» önbellekte kaldı (404 de). Çözüm: her dosya bir kez yeniden adlandırılır (-r1), /assets no-cache, sw-heal.js yalnız önceki sürüm kanıtla açılamıyorsa yeni sürümü hemen devreye alır.",
+      "kaynak": "Bora 2 Aralık 2026 (sohbet): «Uygulamaya hala giriş yapamıyorum logo işaretinde takılıyor» · «hem telefonda açılmıyor hemde,bilgisaysar da»",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti ve canlıda doğrulandı (index -r1 adları, sw.js importScripts(\"sw-heal.js\"), no-cache başlıkları; temiz Chromium Yunanca açılış ekranını gösteriyor). Chromium'da üç takılı durum kurtuldu, IndexedDB/localStorage bayt bayt aynı. Bora: «Uygulama açıldı». Takip: hata-95 PR'ı sw-heal SHOULD'larını kapatıyor. (squash f0d78d6)",
+        "pr": 984
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-98",
+      "baslik": "[Telefon] Sürekli geçici hata alan tek bir işlem (hata-96) o telefondaki bütün sonraki işlemleri bekletir; sınır ya da «takıldı» işareti yok. N ardışık geçici cevaptan sonra satırı «takıldı» olarak göster (silmeden), ve syncOnce/lastSyncOk 'bekliyor, tekrar denenecek' ayrımını yapsın (bekçi #982 SHOULD 2–3).",
+      "kaynak": "Bekçi #982 SHOULD 2–3, 2026-12-02",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2462,10 +2494,12 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": false
+      "gosterim": false,
+      "gorsel_onay": "Bora 2 Aralık 2026 akşam (soru «Önce hangi görünür iş yapılsın?»): «Σήμερα B'yi birleştir» (seçeneğin açıklaması: «#934: yukarıdaki resimdeki yeni Σήμερα tasarımı; önce ?today=b ile denersin, beğenirsen varsayılan olur.»)",
+      "not": "Birleşme yalnız önizleme olarak: B yalnız ?today=b ile açılır, varsayılan Σήμερα değişmez. Varsayılan yapmak ayrı karar (Bora denedikten sonra). Bora aynı akşam çalışma hızı için «Aynı hızla devam» seçti."
     },
     {
       "id": "ev-56",
