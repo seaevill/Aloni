@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { barSlots, weekDelta, weekScale } from '../../src/ui/ds/dataviz';
+import { barSlots, weekScale } from '../../src/ui/ds/dataviz';
 
 describe('StatTile bars (dv-16: seven slots, null is a gap, never zero)', () => {
   it('one slot per value; a missing value has NO bar, a logged 0 has a short stub: 0 and null look different', () => {
@@ -25,13 +25,6 @@ describe('StatTile bars (dv-16: seven slots, null is a gap, never zero)', () => 
 });
 
 describe('WeekBars arithmetic (held and unknown supply are never added to the total)', () => {
-  it('short / extra / even only when BOTH orders and eligible supply are known', () => {
-    expect(weekDelta(100, 80)).toEqual({ kind: 'short', n: 20 });
-    expect(weekDelta(60, 80)).toEqual({ kind: 'extra', n: 20 });
-    expect(weekDelta(80, 80)).toEqual({ kind: 'even', n: 0 });
-    expect(weekDelta(null, 80)).toBeUndefined();
-    expect(weekDelta(100, null)).toBeUndefined();
-  });
   it('the scale is the largest KNOWN number of the weeks (orders, eligible, unknown shown separately); no data = no scale', () => {
     expect(weekScale([{ orders: 10, eligible: 30, unknown: 5 }, { orders: null, eligible: null, unknown: 50 }])).toBe(50);
     expect(weekScale([{ orders: null, eligible: null, unknown: null }])).toBeUndefined();

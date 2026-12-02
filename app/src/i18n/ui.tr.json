@@ -1,8 +1,7 @@
 {
   "ui.unknown": "bilinmiyor",
-  "ui.week.short": "▼ {n} kasa eksik",
-  "ui.week.extra": "▲ {n} kasa fazla",
-  "ui.week.even": "= tam karşılıyor",
+  "ui.week.orders": "Sipariş {n}",
+  "ui.week.eligible": "Kesime hazır {n}",
   "ui.week.unknown": "bilinmiyor (sayılmaz)",
   "ui.week.nodata": "Veri yok",
   "ui.tab.crops": "Ürünler",
