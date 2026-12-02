@@ -361,9 +361,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Kök neden: Kaydet düğmesine basılırken sayfa kayıyor, üst çubuktaki küçük başlık 200 ms içinde beliriyor; erişilebilirlik ölçümü bu geçişin ortasında yapılınca yazı soluk ölçülüyordu (WebKit CI probu, oran 2,39). Düzeltme: ölçüm geçiş bitince yapılıyor; kural, öğeler, diller aynı (gevşetme yok). PR #964, bekçi ONAY 4adb1bc, tüm kontroller yeşil, birleşti c4142b0. Kırmızı düğüm doğrudan görülmedi; WebKit CI birkaç koşu izlenmeli.",
+        "pr": 964
+      },
       "gosterim": false
     },
     {
@@ -3591,16 +3595,17 @@
     "2 Aralık (pe-2, K4): ilaçlama dışı işler hangileri; işçilerin kendi telefonu mu ortak telefon mu; sahip hesabı birden fazla cihazda mı (#950 çıkışı scope=global: bütün cihazlar kapanır; istenirse yalnız bu telefon).",
     "2 Aralık (pe-2, K5, ziraat mühendisi): REI kapsamı (ev-37), bilinmeyen REI süresi, kayıt defterinde zorunlu alanlar ve «λείπει», Yunanistan 2027 ertelemesi, parsel kimliği.",
     "2 Aralık (pe-2, K6–K7): güvenlik metni «Μην μπείτε πριν από» / «Επανείσοδος από» (dt-11, Hintçe kontrolüyle); «Έτοιμες για κοπή» olgunluk gibi okunabilir («Χωρίς αναμονή»?); bekleyen sayısı kum saati mi kırmızı mı.",
-    "2 Aralık (pe-2, K8–K12): kota yerine kapı kurallara yazılsın mı; eski outbox kayıtlarının toplu temizliği (ev-55); yedeğin ikinci yeri; ağ izinleri (aloni.ormanbora.workers.dev, eur-lex.europa.eu); 10 ekranı sesli okuma ve Hintçe kontrol."
+    "2 Aralık (pe-2, K8–K12): kota yerine kapı kurallara yazılsın mı; eski outbox kayıtlarının toplu temizliği (ev-55); yedeğin ikinci yeri; ağ izinleri (aloni.ormanbora.workers.dev, eur-lex.europa.eu); 10 ekranı sesli okuma ve Hintçe kontrol.",
+    "2 Aralık (yönetici 20261202-0306, hata-83 takibi): erişilebilirlik ölçümü yapan diğer 16 testte de aynı «geçiş ortasında ölçüm» riski olabilir; ölçümden önce geçişi bekleyen adımı ortak yardımcıya taşımak yeni iş olarak sıraya eklensin mi? (onay gerekir)"
   ],
   "gunluk": {
-    "tarih": "2026-12-01",
-    "kod_isi": 4
+    "tarih": "2026-12-02",
+    "kod_isi": 1
   },
   "son_kosu": {
-    "tarih": "2026-12-01",
-    "is": "yönetici koşusu 20261201-0511 — tp-2",
-    "sonuc": "tp-2 yapıldı: PR #879, bekçi ONAY 1f1bb96, tüm kontroller yeşil, birleşti eefce2b. 1 Aralık kod işi 4/12."
+    "tarih": "2026-12-02",
+    "is": "yönetici koşusu 20261202-0306 — hata-83",
+    "sonuc": "hata-83 yapıldı: PR #964, bekçi ONAY 4adb1bc, tüm kontroller yeşil, birleşti c4142b0. 2 Aralık kod işi 1/4."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

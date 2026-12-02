@@ -147,3 +147,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#918, #919): Belge PR'ında "olduğu gibi/kelimesi kelimesine" iddiasını `tail -n +N dosya | cmp - orijinal` ile bayt düzeyinde doğrula; rapordaki sayıları arşiv dalının kanıt dosyalarında tek tek ara ve kanıt sayısıyla rapor sayısı ayrışırsa (94 ≠ 93) kaynağı belirt.
 
 - 2026-12-01 (#920): "Başladı" ile "bitti" ayrımı getiren PR'da yazma noktasını (`markBackupDone`) grep ile say: tek çağıran onay fonksiyonuysa koruma delinemez; test düzenlemelerinde yalnız eklenen assert satırlarına bak, silinen yoksa gevşetme yoktur.
+
+- 2026-12-02 (#964): Zamanlamaya bağlı bir test düzeltmesinde bekleme yardımcısının sonsuz animasyonda asılıp asılmadığını kaynakta `infinite` aramasıyla doğrula; `expect.poll` zaman aşımıyla düştüğü için asılmaz, kırmızı düğüm görülmediyse PR gövdesinin bunu söylemesi yeterli kanıt sayılır.
