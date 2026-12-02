@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { settleHistory } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
 
 // hata-11: signed out with a record still on the phone. The chip must be a WARN chip with the «saved on the phone, sent when an account connects» line (never a calm «1 δεν έχει σταλεί ακόμα» for ever),
@@ -24,6 +25,7 @@ async function addParcel(page: Page, name: string) {
   if (await page.getByTestId('empty-state').count()) await page.getByTestId('empty-state').locator('button').click(); else await page.getByTestId('parcel-add').click();
   await page.locator('input.input').nth(0).fill(name); await page.locator('input.input').nth(1).fill('0,5');
   await page.getByTestId('parcel-save').click();
+  await settleHistory(page);                                                         // the saved form leaves with history.back(); the page is loaded again right after (hata-60)
 }
 
 async function goLive(page: Page) {

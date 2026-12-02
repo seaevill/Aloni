@@ -1,6 +1,7 @@
 import { expect, type Page } from '@playwright/test';
 import { goTab } from './tabs';
 import { athensInput } from './clock';
+import { settleHistory } from './sheet';
 
 const tab = (page: Page, id: string) => goTab(page, id);
 const inputs = (page: Page) => page.locator('main input.input');
@@ -15,6 +16,7 @@ export async function setup(page: Page, signed: boolean) {
   await inputs(page).nth(0).fill('Κάτω Κάμπος'); await inputs(page).nth(1).fill('0,5');
   await page.getByTestId('parcel-save').click();
   await expect(page.getByTestId('parcel-save')).toBeHidden();
+  await settleHistory(page);                                                           // the saved form leaves with history.back(): later reloads and navigations must not meet it half done (hata-60)
   await tab(page, 'crops');
   await page.getByTestId('empty-state').locator('button').click();
   await page.getByRole('button', { name: 'Κάτω Κάμπος' }).click(); await page.getByRole('button', { name: 'Σπανάκι' }).click();

@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { settleHistory } from './helpers/sheet';
 
 // dv-38b (Bora, 2026-12-01: «Aslında bu. tasarım çok güzel modern ve şık duruyor»): the parcel page takes the mockup's look. The drawing is a full-width page header with the crops' names on it, the key facts sit under it,
 // and every Φυτεύσεις row starts with the crop's drawing (32 px) and carries its status (the app's own words) as a chip with a drawn icon. Visual only: same records, same texts.
@@ -111,6 +112,7 @@ async function realField(page: Page, areas: readonly string[]): Promise<void> {
   await input.nth(0).fill('Κάτω Κάμπος'); await input.nth(1).fill('1');
   await page.getByTestId('parcel-save').click();
   await expect(page.getByTestId('toast')).toContainText('αποθηκεύτηκε');
+  await settleHistory(page);                                                 // the saved form leaves with history.back(); later navigations must not meet it half done (hata-60)
   for (const [i, area] of areas.entries()) {
     await goTab(page, 'crops');
     await (i === 0 ? page.getByTestId('empty-state').locator('button') : page.getByTestId('planting-add')).click();
