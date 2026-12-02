@@ -1,32 +1,28 @@
-import { signal } from '@preact/signals';
-import { BACKEND } from '../config';
-import { logout, refreshSession, RefreshRefused, MIN_LEFT_MS, type Endpoint, type Session } from './gotrue';
-import { saveSession } from './store';
-import { rememberSignedOutOwner } from './role';
+// Loaded only when someone presses «Αποσύνδεση» (a lazy chunk keeps the first load small; it stands alone on purpose: sharing code with gotrue.ts re-splits the first-load chunks and costs more than it saves).
+// The phone itself is cleared BEFORE this is loaded, so a chunk that cannot be fetched offline changes nothing there.
+import type { Endpoint, Session } from './gotrue';
 
-/** 'not-reached' = this phone is signed out, but the auth server did not hear it (no connection, server error): shown on the sign-in screen until the next sign-in. */
-export const signOutNote = signal<'not-reached' | undefined>(undefined);
+const MIN_LEFT_MS = 60_000;
+const post = (e: Endpoint, path: string, f: typeof fetch, body: string, token?: string) =>
+  f(`${e.url}/auth/v1/${path}`, { method: 'POST', headers: { 'content-type': 'application/json', apikey: e.apiKey, ...(token ? { authorization: `Bearer ${token}` } : {}) }, body });
 
-/**
- * «Αποσύνδεση»: the phone is cleared FIRST (a hanging request never keeps the owner screens open), then the auth server is told to end the session.
- * 'closed' = the server session is gone (or was already gone: a refused refresh token); 'not-reached' = it may still be alive: the person must sign in again online and sign out again.
- */
-export async function signOutEverywhere(e: Endpoint, s: Session, now: number, save: (s: Session | undefined) => Promise<void>, f: typeof fetch = fetch): Promise<'closed' | 'not-reached'> {
-  await save(undefined);
-  try {
-    let token = s.access_token;
-    if (s.expires_at - now <= MIN_LEFT_MS) token = (await refreshSession(e, s, now, f)).access_token;   // an expired access token cannot sign out
-    await logout(e, token, f);
-    return 'closed';
-  } catch (err) {
-    return err instanceof RefreshRefused && err.dead ? 'closed' : 'not-reached';
-  }
+/** Ends the session on the auth server (scope «global»: every session of this account, so a lost phone is cut off too; refresh tokens are revoked, an access token already issued lives until it expires, max 1 hour). 401 = the session is already gone. */
+export async function logout(e: Endpoint, accessToken: string, f: typeof fetch = fetch): Promise<void> {
+  const res = await post(e, 'logout?scope=global', f, '{}', accessToken);
+  if (!res.ok && res.status !== 401) throw new Error(`sign-out: HTTP ${res.status}`);
 }
 
-/** The button: signs out and remembers this phone was an owner phone (so it shows only the sign-in screen from now on). */
-export async function signOutNow(s: Session): Promise<void> {
-  signOutNote.value = undefined;
-  await rememberSignedOutOwner();
-  const result = await signOutEverywhere(BACKEND, s, Date.now(), saveSession);
-  signOutNote.value = result === 'closed' ? undefined : 'not-reached';
+/** 'closed' = the server session is gone (or was already gone: a refresh token the server refuses with 400/401); 'not-reached' = it may still be alive: the person must sign in again online and sign out again. */
+export async function revokeOnServer(e: Endpoint, s: Session, now: number, f: typeof fetch = fetch): Promise<'closed' | 'not-reached'> {
+  try {
+    let token = s.access_token;
+    if (s.expires_at - now <= MIN_LEFT_MS) {                                 // an expired access token cannot sign out: refresh first
+      const res = await post(e, 'token?grant_type=refresh_token', f, JSON.stringify({ refresh_token: s.refresh_token }));
+      if (res.status === 400 || res.status === 401) return 'closed';
+      if (!res.ok) return 'not-reached';
+      token = ((await res.json()) as { access_token?: string }).access_token ?? '';
+    }
+    await logout(e, token, f);
+    return 'closed';
+  } catch { return 'not-reached'; }
 }

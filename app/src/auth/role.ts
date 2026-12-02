@@ -29,3 +29,5 @@ export async function loadDeviceRole(): Promise<void> {
 export async function rememberWorkerPhone(): Promise<void> { deviceRole.value = 'worker'; await putLocal(db, KEY, 'worker'); }
 /** Called by «Αποσύνδεση» on a phone that is not a worker phone. */
 export async function rememberSignedOutOwner(): Promise<void> { if (deviceRole.value === 'worker') return; deviceRole.value = 'owner'; await putLocal(db, KEY, 'owner'); }
+/** «Αποσύνδεση» signed this phone out but the auth server did not hear it (shown on the sign-in screen). */
+export const signOutNotReached = signal(false);
