@@ -74,6 +74,7 @@ for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 812 });
     await openOrders(page);
     await page.getByTestId('orders-file').setInputFiles(FILE);
+    await expect(page.getByTestId('dispatch-days')).toBeVisible();      // hata-80: the import now reads the stored file first, so the picker is there a moment later
     const boxes = await page.getByTestId('dispatch-days').locator('button').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, w: r.width, h: r.height }; }));
     expect(boxes).toHaveLength(4);
     expect(Math.max(...boxes.map((b) => b.top)) - Math.min(...boxes.map((b) => b.top)), 'all four on one row').toBeLessThanOrEqual(2);
