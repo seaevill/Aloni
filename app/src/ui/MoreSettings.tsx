@@ -5,6 +5,7 @@ import { t } from '../i18n';
 import { isStandalone } from '../backup/warnings';
 import { BackBar } from './BackBar';
 import { Backup } from './Backup';
+import { DemoLoadError, runDemo } from './demoAction';
 import { GoLive } from './GoLive';
 import { Notifications } from './Notifications';
 import { Readiness } from './Readiness';
@@ -17,7 +18,7 @@ import { setSun, sunMode } from './sunmode';
 export function MoreSettings({ onBack }: { onBack: () => void }) {
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState<'' | 'demo' | 'season'>('');
-  const load = async (kind: 'demo' | 'season', run: () => Promise<void>) => { setBusy(kind); setMsg(''); try { await run(); setMsg(t('more.demoLoaded')); } finally { setBusy(''); } };   // dt-8 (63): «Φόρτωση…» on the button while it works, the answer right under it
+  const load = async (kind: 'demo' | 'season', run: () => Promise<void>) => { setBusy(kind); setMsg(''); try { if (await runDemo('settings', run)) setMsg(t('more.demoLoaded')); } finally { setBusy(''); } };   // dt-8 (63): «Φόρτωση…» on the button while it works, the answer right under it
   const openedFrom = [t(isStandalone() ? 'more.openedFrom.home' : 'more.openedFrom.safari'), t('more.openedFrom.note')].join(' ');
   const demoLabel = t(hasDemo.value ? 'more.resetDemo' : 'more.loadDemo');
   const pick = (id: string) => { activeFarm.value = id; dataVersion.value++; };
@@ -43,8 +44,9 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
       <button class="btn" data-testid="demo-load" disabled={busy !== ''} aria-busy={busy === 'demo'} onClick={() => void load('demo', loadDemo)}>{busy === 'demo' ? t('ui.loading') : demoLabel}</button>
       <button class="btn secondary" data-testid="demo-season-load" disabled={busy !== ''} aria-busy={busy === 'season'} onClick={() => void load('season', loadDemoSeason)}>{busy === 'season' ? t('ui.loading') : t('more.demoSeason')}</button>
       {msg && <p class="msg" role="status" data-testid="demo-msg">{msg}</p>}
+      <DemoLoadError where="settings" />
       {hasDemo.value && (
-        <button class="btn danger" onClick={async () => { await deleteDemo(); showUndo(t('more.demoRemoved'), loadDemo); }}>{t('more.removeDemo')}</button>
+        <button class="btn danger" onClick={async () => { if (await runDemo('settings', deleteDemo)) showUndo(t('more.demoRemoved'), () => void runDemo('settings', loadDemo)); }}>{t('more.removeDemo')}</button>
       )}
       <p class="muted">{t('more.demoNote')}</p>
       <Readiness part="owner" />

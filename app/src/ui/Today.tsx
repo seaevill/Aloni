@@ -22,6 +22,7 @@ import { ObservationForm } from './ObservationForm';
 import { QuickAdd } from './QuickAdd';
 import { SprayForm } from './SprayForm';
 import { EmptyState, ErrorState, SavedWhere } from './states';
+import { DemoLoadError, runDemo } from './demoAction';
 import { nameOf, retry } from './screens';
 import { useRows, type Rows } from './useRows';
 import { dayOf, parseDays, type Day } from '../weather/strip';
@@ -218,9 +219,10 @@ export function Today() {
       {recorded && <p class="msg" role="status" data-testid="spray-saved">{t('spray.saved')}</p>}
       {recorded && <SavedWhere testid="spray-saved-where" />}
       {loaded && !has && <Welcome />}
-      {loaded && !has && (
-        <EmptyState art="parcels" message={t('welcome.start')} actionLabel={t('parcel.add')} onAction={() => { openParcelForm.value = true; tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void loadDemo()} />
-      )}
+      {loaded && !has && (<>
+        <EmptyState art="parcels" message={t('welcome.start')} actionLabel={t('parcel.add')} onAction={() => { openParcelForm.value = true; tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void runDemo('today', loadDemo)} />
+        <DemoLoadError where="today" />
+      </>)}
       {loaded && has && (
         <section class="cond" data-testid="conditions" aria-label={t('today.weather')}>
           <button type="button" class="cond-title" data-testid="weather-open" onClick={() => openSheet('weather', 'farm')}><span class="sr-only">{t('today.weather')}</span><span aria-hidden="true" class="chev" /></button>

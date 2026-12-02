@@ -2,6 +2,7 @@ import { dataVersion, loadDemo } from '../db';
 import { lang, t, type I18nKey } from '../i18n';
 import { CATALOG, cropName } from '../crops/catalog';
 import { EmptyState, ErrorState } from './states';
+import { DemoLoadError, runDemo } from './demoAction';
 import type { Rows } from './useRows';
 
 export { Parcels } from './Parcels';
@@ -29,7 +30,8 @@ export function Status({ q, message, action }: { q: Rows; message: string; actio
   return (
     <>
       {q.failed && <ErrorState onRetry={retry} />}
-      {q.rows && !q.rows.length && <EmptyState message={message} actionLabel={action?.label ?? t('more.loadDemo')} onAction={action?.run ?? (() => void loadDemo())} />}
+      {q.rows && !q.rows.length && <EmptyState message={message} actionLabel={action?.label ?? t('more.loadDemo')} onAction={action?.run ?? (() => void runDemo('empty', loadDemo))} />}
+      {q.rows && !q.rows.length && !action && <DemoLoadError where="empty" />}
     </>
   );
 }
