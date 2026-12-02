@@ -9,7 +9,7 @@ import { lazyScreen } from './lazyScreen';
 import './StoreStock';      // registers the «store» sheet: an address that reloads on it must find it before the lazy tab has loaded
 import { RejectedList } from './Rejected';
 import { SyncChip } from './states';
-import { hashOf, sheet, tab, workerView, type FarmKey, type Tab } from './nav';
+import { hashOf, parseHash, sheet, tab, workerView, type FarmKey, type Tab } from './nav';
 import { SheetHost } from './ds/SheetHost';
 import './WhatsNewSheet';
 import { WorkerApp } from './WorkerApp';
@@ -59,6 +59,16 @@ export function App() {
     history.replaceState(history.state, '', hashOf(farm, tab.value, sheet.value));
     void putLocal(db, 'ui_state', { farm, tab: tab.value });
   }, [activeFarm.value, tab.value, sheet.value]);
+  useEffect(() => {      // hata-100: a screen that leaves hands its history entry back with history.back(), which lands later on the entry UNDER it, still addressed with the farm and tab of the moment it opened.
+    const follow = (): void => {      // The address of the entry the traversal landed on is made to name the farm and the tab that are open now (its sheet part stays as it is: backstack.ts and nav.ts own that).
+      const farm: FarmKey = activeFarm.value === DEMO_FARM_ID ? 'demo' : 'own';
+      const at = parseHash(location.hash);
+      const next = hashOf(farm, tab.value, at?.sheet);
+      if (at && next !== location.hash) history.replaceState(history.state, '', next);
+    };
+    window.addEventListener('popstate', follow);
+    return () => window.removeEventListener('popstate', follow);
+  }, []);
   /** A tab tap with something typed asks first, like the Back gesture: nothing typed is lost silently. */
   const goTab = (id: typeof tab.value) => {
     const go = () => { leaveAsk.value = undefined; if (tab.value === id) tabReset.value++; else tab.value = id; };
