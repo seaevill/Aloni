@@ -169,3 +169,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-02 (#987): Yalnız test ekleyen PR'da eşleme atıflarından birkaçını aç ve bir mutasyonu kendin yinele; kırmızıya dönmeyen test totolojidir.
 
 - 2026-12-02 (#989): «Görünmüyor» diye erken `continue` eden geometri testi hiçbir şeyi kanıtlamaz; kırmızı sayımını main'de kendin çalıştırarak doğrula (rapor 16 dedi, gerçek 12).
+
+- 2026-12-02 (#992): Modül düzeyinde sayaç/zamanlayıcı tutan kodda her setTimeout'un hangi durumda iptal edildiğini yaz; eski kodla testi kendi worktree'nde kırmızı üret, dalgalı test iddiasını --repeat-each=20 ile kendi portunda dene.

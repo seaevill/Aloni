@@ -100,3 +100,7 @@ Hindi replaces Albanian (Bora, 2026-11-19). Safety texts (re-entry lock, waiting
 | Επαναλαμβανόμενες σήμερα | आज के दोहराए जाने वाले काम | worker screen heading |
 
 *Σήμερα preview B (PR #934, 2026-12-02), «προς έλεγχο» by Bora: «είδη με παραγγελία για {day}» (crops ordered for the day; tr «{day} için siparişli ürün», en «crops ordered for {day}»).*
+
+*Pending Bora's approval, 2026-12-02 night, «προς έλεγχο» (Greek built from existing glossary words; Hindi to be checked by a native speaker):*
+*hata-93 no-access screen (#988): «Δεν έχετε πλέον πρόσβαση» · «Ο λογαριασμός σας δεν είναι πια ενεργός σε αυτό το κτήμα. Ό,τι δεν είχε σταλεί μένει στο τηλέφωνο και δεν σβήνεται.» · «Επικοινωνήστε με τον ιδιοκτήτη του κτήματος.»*
+*hata-98 sync chip (#990): «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» (new word: «απασχολημένος»).*

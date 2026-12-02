@@ -2,10 +2,10 @@
   "takim": "bekci",
   "guncelleme": "2026-12-02",
   "son_denetim": {
-    "pr": "989",
-    "sha": "06c59127a275a09aeaa88980dbfc91e80fc61b4f",
-    "takim": "aloni-gelistirme (hata-31/32/33)",
-    "karar": "ONAY (geometri testleri main'de 12/16 kırmızı, PR'da 16/16; güvenlik metnine dokunulmadı). Aynı akşam ayrıca ONAY: #984, #985, #986, #987, #988, #934 (önizleme). Sayaçlar bu oturum için güncellenmedi (sağ kol kaydı)."
+    "pr": "992",
+    "sha": "d7337121683f3aa47eff4118a9d53028fd5c8627",
+    "takim": "aloni-gelistirme (hata-61)",
+    "karar": "ONAY (geri kaydı commit'te; 500 ms zamanlayıcı SHOULD'u giderildi, sahte zamanlayıcı testi eski kodda kırmızı). Aynı gece ayrıca ONAY: #990, #991, #993. Sayaçlar bu oturum için güncellenmedi (sağ kol kaydı)."
   },
   "denetim_sayaci": {
     "onay": 137,
