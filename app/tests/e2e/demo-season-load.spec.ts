@@ -21,6 +21,6 @@ for (const width of [320, 375, 390]) {
       await page.waitForTimeout(400);
       expect(await page.evaluate(() => document.documentElement.scrollWidth), `${tab} at ${width}`).toBeLessThanOrEqual(width);
     }
-    expect(errors.filter((e) => !/icon-192|net::ERR/.test(e))).toEqual([]);
+    expect(errors).toEqual([]);
   });
 }

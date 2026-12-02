@@ -16,5 +16,5 @@ test('first session, then no signal: the sign-in card (kept out of the first loa
   await expect(page.getByTestId('sign-in')).toBeVisible();
   await expect(page.getByTestId('signin-send')).toBeVisible();
   await context.setOffline(false);
-  expect(errors.filter((e) => !e.includes('icon-192'))).toEqual([]);
+  expect(errors).toEqual([]);
 });
