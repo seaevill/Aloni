@@ -10,11 +10,9 @@
 -- HARDENING (second audit 2026-12-02, S-01..S-08; this file is still unapplied, so it is changed in place):
 --  * S-02: the waiting invitation of an archived roster row ends EVEN WHEN the row has no account yet (user_id is null); accept_invitation also refuses an invitation whose roster row is archived.
 --  * S-03: a one-time, idempotent backfill (private.close_archived_roster_access, called once at the bottom) closes the access of rosters that were archived BEFORE this file existed.
---  * S-01: a roster row that is archived cannot be un-archived by a row that is not newer than the archive (a stale copy of the full row from another phone): a clear refusal (40001), never silent.
---    A deliberate undo carries a fresh updated_at and still works. Known limit (RUNBOOK / PR body): a stale phone that was edited AFTER the archive carries a newer updated_at; only ev-38 (real conflict protection) closes that.
+--  * S-01: a roster row that is archived cannot be un-archived by a row that is not newer than the archive (a stale copy of the full row from another phone): a clear refusal (40001), never silent. A deliberate undo carries a fresh updated_at and still works. Known limit (RUNBOOK / PR body): a stale phone that was edited AFTER the archive carries a newer updated_at; only ev-38 (real conflict protection) closes that.
 --  * S-06: farm_members.closed_by_roster remembers which memberships ARCHIVING closed; an un-archive re-opens only those, never one that was closed for another reason.
--- accept_invitation: a NEW invitation from the owner for the same address re-activates an inactive WORKER membership (the owner re-hires someone); before this, `on conflict do nothing`
--- would have left a re-hired worker locked out. An owner membership and an already active one are untouched.
+-- accept_invitation: a NEW invitation from the owner for the same address re-activates an inactive WORKER membership (a re-hire; before this `on conflict do nothing` left her locked out). An owner membership and an active one are untouched.
 alter table public.farm_members add column closed_by_roster uuid;   -- the roster row whose archive closed this membership; null = open, or closed for another reason (an undo never re-opens those)
 
 create function private.workers_access_follow() returns trigger language plpgsql security definer set search_path = public, private, pg_temp as $$

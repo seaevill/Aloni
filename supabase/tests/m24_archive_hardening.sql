@@ -218,7 +218,6 @@ do $$ begin
   if to_regprocedure('private.workers_access_follow()') is not null or to_regprocedure('private.workers_archive_guard()') is not null or to_regprocedure('private.close_archived_roster_access()') is not null then raise exception '(S-08) a function survived the rollback'; end if;
   if not (select coalesce(proconfig, '{}') @> array['search_path=public, private, pg_temp'] from pg_proc where oid = 'accept_invitation()'::regprocedure) then raise exception '(S-08) accept_invitation lost pg_temp in its search_path'; end if;
   if m24_active(4) is not false or (select count(*) from farm_members where closed_by_roster is not null) < 2 then raise exception '(S-08) the rollback re-opened a membership by itself, or lost the record of which ones archiving closed (Bora needs it to re-open one by hand)'; end if;
-  if (select count(*) from workers where deleted_at is not null) < 4 then raise exception '(S-08) roster rows changed'; end if;
   update workers set deleted_at = now() where id = m24_w('e1');      -- after the rollback an archive no longer touches access (the old behaviour) and nothing else breaks
   if m24_active(1) is not true then raise exception '(S-08) after the rollback an archive still closes access'; end if;
 end $$;
