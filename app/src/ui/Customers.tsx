@@ -64,11 +64,11 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
 }
 
 /** hata-76: what the client page lists. On the server path an own order is its server row (with its status; a cancelled one stays in the list); the Κλούβες import lines come from the order file. On the phone-only path an own line is a sum of the
- * order file (`local` says which) and the lines cancelled there are read from its `cancelled` list. Imported lines are shown but cannot be changed here. */
+ * order file (`local` says which) and the lines cancelled there are read from its `cancelled` list (hata-80: also on the server path, read-only history of what was cancelled on this phone before the move). Imported lines are shown but cannot be changed here. */
 export function orderLines(customerId: string, orders: KlouvesOrders, map: Record<string, string>, server: boolean, rows: readonly import('../db/schema').Row[], cropRows: readonly import('../db/schema').Row[], cropName: (slug: string) => string): OrderLine[] {
   const ids = clientIdsOf(customerId);
   const fromFile: OrderLine[] = ordersOfCustomer(orders, map, customerId).filter((o) => !(server && o.client.startsWith('own:'))).map((o) => ({ key: `${o.d}|${o.client}|${o.product}`, d: o.d, crop: cropName(o.slug), n: o.n, status: 'open' as const, own: o.client.startsWith('own:'), local: { d: o.d, client: o.client, product: o.product } }));
-  const gone: OrderLine[] = server ? [] : (orders.cancelled ?? []).filter((c) => ids.includes(c.client) && (map[c.product] ?? '') !== '').map((c, i) => ({ key: `x${i}|${c.d}|${c.product}`, d: c.d, crop: cropName(map[c.product] ?? ''), n: c.n, status: 'cancelled' as const, own: false }));
+  const gone: OrderLine[] = (orders.cancelled ?? []).filter((c) => ids.includes(c.client) && (map[c.product] ?? '') !== '').map((c, i) => ({ key: `x${i}|${c.d}|${c.product}`, d: c.d, crop: cropName(map[c.product] ?? ''), n: c.n, status: 'cancelled' as const, own: false }));
   const fromServer: OrderLine[] = !server ? [] : rows.filter((r) => r.customer_id === customerId && !r.deleted_at).map((r) => ({ key: String(r.id), d: String(r.for_day), crop: cropName(String(cropRows.find((c) => c.id === r.crop_id)?.slug ?? '')), n: Number(r.crates_str), status: r.status === 'cancelled' ? 'cancelled' as const : r.status === 'sent' ? 'sent' as const : 'open' as const, own: true }));
   return [...fromServer, ...fromFile, ...gone].sort((a, b) => b.d.localeCompare(a.d));
 }

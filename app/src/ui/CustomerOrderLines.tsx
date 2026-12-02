@@ -32,7 +32,7 @@ export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly Ord
                 {bad && <p class="msg error" role="alert" data-testid="order-edit-error">{t('ui.cust.err.crates')}</p>}
                 <div class="actions2">
                   <button class="btn" data-testid="order-edit-save" disabled={busy} onClick={() => void guard(async () => { if (await onCorrect(o, val)) { setAct(undefined); setDone('corrected'); } else setBad(true); })}>{t('ui.cust.save')}</button>
-                  <button class="btn secondary" data-testid="order-edit-close" onClick={() => setAct(undefined)}>{t('ui.cust.cancel.no')}</button>
+                  <button class="btn secondary" data-testid="order-edit-close" onClick={() => setAct(undefined)}>{t('ui.sheet.close')}</button>
                 </div>
               </div>
             )}
