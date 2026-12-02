@@ -33,7 +33,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "İkinci denetim (03_P0): S-01…S-08 test matrisi ile sertleştirme başladı (eski cihazın arşivi geri açması, user_id boş davet, geriye dönük arşivler, token ile RPC reddi, ikinci roster, geri alma). PR #922 main ile çakışıyordu (dirty). Codex son SHA incelemesi hiç gelmedi; bekçi sonrası yeniden istenecek. Birleştirme ve yükleme Bora'da.",
+        "sonuc": "Bekçi ilk turda RED verdi (koruma sunucu saatine bakıyordu; aynı paketteki gerçek «geri al» reddediliyordu, boş updated_at korumayı aşıyordu). Düzeltildi: koruma arşivin kendi telefon saatine (deleted_at) bakar, boş değer reddedilir; önce kırmızı sonra yeşil test. e1a59fe için bekçi ONAY (9/9 CI yeşil), Codex incelemesi istendi. #971 birleşince main ile yeniden çakıştı; ekip yalnız çakışmayı çözüyor (yeni SHA = bekçi ve Codex son SHA'ya yeniden bakar). Birleştirme ve yükleme Bora'da: önce PR'daki salt-okunur ön kontrol.",
         "pr": 922
       },
       "gosterim": false
@@ -2353,10 +2353,65 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "İkinci denetim (04_P0) P0 yaptı: iki cihaz kırmızı testleri (D-01…D-03, D-06) ve seçenek karşılaştırması (sürüm kontrolü / alan birleşimi / olay+idempotency / çakışma ekranı) hazırlanıyor; SQL gerekirse yeni 0044, Bora yükler.",
-        "pr": null
+        "sonuc": "Üç parça. A (#971, yalnız kırmızı testler: iki telefon, gerçek authenticated rol, gerçek apply_ops; KNOWN_RED) birleşti (969c8e8) — supabase/tests içerdiği için Bora'nın yazılı sözü olmadan birleşmemeliydi, kural hatası; bkz. bekleyen_kararlar. B (#973, 0044: op'ta base = server_seq, eski kopya 40001 «conflict» ile reddedilir, satır kilidi, seq döner) #922'ye bağlı; 0044 eski karma (hash) ile gelen tekrarı da tanıyacak şekilde düzeltiliyor. C (#975, telefon base gönderir, ret işareti + bir kez yeniden çekme; 0042 sunucusuyla uyumlu) ilk yükleme bütçesine sığdırılıyor. Hepsi Bora birleştirir ve yükler.",
+        "pr": 973
       },
       "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+    },
+    {
+      "id": "hata-90",
+      "baslik": "[Hata, SQL, veri; KANITLANMADI, önce kırmızı test] İşçinin gözlem (παρατήρηση) kaydı sunucuya hiç ulaşmıyor olabilir (iddia): apply_ops gözlemi `INSERT … ON CONFLICT (id) DO NOTHING` ile yazıyor, bu SELECT ister, observations_select yalnız sahibe açık → iddiaya göre işçi telefonunun her gözlemi reddediliyor ve Bora görmüyor; ekip önce bunu doğrular, doğrulanmazsa iş kapanır. Önce gerçek authenticated işçi rolüyle kırmızı test (kanıt), sonra yeni, daha yüksek numaralı migration; işçiye başkasının gözlemini OKUMA hakkı verilmez. Bora birleştirir ve yükler.",
+      "kaynak": "ev-38 PR C ajanının yerel PostgreSQL bulgusu, 2026-12-02 (sağ kol defteri); henüz kırmızı testle kanıtlanmadı",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "not": "SQL sırası (Bora «birer birer»): #922 (0043) ve ev-38 (0044) Bora'nın birleştirmesini bekliyor; bu iş onlardan sonra gelir, numarası o zaman verilir. Kırmızı test SQL dosyasından önce yazılır ve PR'a girer.",
+      "gosterim": false
+    },
+    {
+      "id": "hata-91",
+      "baslik": "[Olay] iPhone'da uygulama logo ekranında kalıyor (2 Aralık sabahı). Neden (Chromium'da yeniden üretildi): Cloudflare tek sayfa geri dönüşü eksik bir dosya için index.html'i 200 ile veriyordu; servis işçisi bir yayın sırasında kurulunca HTML'i /assets/index-*.js diye önbelleğe aldı, modül hiç çalışmadı, logo kalktığı tek yer (main.tsx initDb().finally) çalışmadı.",
+      "kaynak": "Bora 2 Aralık 2026 (sohbet): «logo ekranı var uygulamaya girmiyor»",
+      "onay": "Bora 2 Aralık 2026 (soru «Logo sorununun kaynağını kapatan sunucu ayarı (#972) birleşsin mi?»): «Evet, birleştir (Önerilen)»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti: #972 (eksik dosya artık gerçek 404, not_found_handling none, koruma testi; a69aeb6) ve #974 (açılış bekçisi: 10 sn sonra logo hâlâ tek başınaysa «Επιδιόρθωση» düğmesi; yalnız servis işçisini ve önbelleği siler, IndexedDB'ye ve localStorage'a dokunmaz, e2e bunu bayt bayt kanıtlar; 135b3e5). Takılmış telefon: yeni yayından sonra uygulamayı tamamen kapatıp açmak, gerekirse bir kez daha (TAHMİN: yeni servis işçisi bir açılışta kurulup sonrakinde devreye girer; telefonda doğrulanmadı); uygulama SİLİNMEZ (veri yalnız telefonda).",
+        "pr": 974
+      },
+      "not": "Takip: hata-92 (her birleşmede giriş dosyası adı değişiyor), _redirects koruması (#972 NIT), ilk yükleme payı 19 bayt (bekleyen_kararlar).",
+      "gosterim": false
+    },
+    {
+      "id": "hata-92",
+      "baslik": "[Operasyon] Yalnız belge değiştiren birleşme bile uygulamanın giriş dosyasını değiştiriyor (__APP_VERSION__ giriş parçasının içinde) → her birleşmede telefonlar bütün önbelleği yeniden indiriyor; gece 55 yayın = 55 risk penceresi (hata-91). Sürüm bilgisini giriş parçasının dışına al (ör. ayrı küçük dosya ya da yalnız uygulama kodu değişince değişen değer); davranış ve ilk yükleme bütçesi testle korunur.",
+      "kaynak": "hata-91 olay incelemesi, 2026-12-02",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-93",
+      "baslik": "[İkinci denetim S-07, telefon] Üyeliği kapanan (arşivlenen) işçinin telefonu: sunucu erişimi reddedince açık bir «Δεν έχετε πλέον πρόσβαση» ekranı gösterilir, eşitleme durur. Telefondaki çiftlik verisinin SİLİNMESİ bu işte YOK: gönderilmemiş kayıt kaybı riski ve veri silme Bora'nın kararı (bekleyen_kararlar). Metin sözlüğe uyar (kural 5).",
+      "kaynak": "İkinci bağımsız denetim paketi 2026-12-02, 03_P0_ERISIM_GUVENLIGI S-07",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "not": "0043 (#922) yüklenmeden sunucu reddi oluşmaz; test sahte sunucu cevabıyla yapılır. Ekran metni glossary-el.md'de yoksa önerilir, uydurulmaz.",
+      "gosterim": false
     },
     {
       "id": "pe-4",
@@ -3637,7 +3692,10 @@
     "2 Aralık (pe-2, K6–K7): güvenlik metni «Μην μπείτε πριν από» / «Επανείσοδος από» (dt-11, Hintçe kontrolüyle); «Έτοιμες για κοπή» olgunluk gibi okunabilir («Χωρίς αναμονή»?); bekleyen sayısı kum saati mi kırmızı mı.",
     "2 Aralık (pe-2, K8–K12): kota yerine kapı kurallara yazılsın mı; eski outbox kayıtlarının toplu temizliği (ev-55); yedeğin ikinci yeri; ağ izinleri (aloni.ormanbora.workers.dev, eur-lex.europa.eu); 10 ekranı sesli okuma ve Hintçe kontrol.",
     "2 Aralık (yönetici 20261202-0306, hata-83 takibi): erişilebilirlik ölçümü yapan diğer 16 testte de aynı «geçiş ortasında ölçüm» riski olabilir; ölçümden önce geçişi bekleyen adımı ortak yardımcıya taşımak yeni iş olarak sıraya eklensin mi? (onay gerekir)",
-    "2 Aralık (ikinci denetim, K13): Παραγγελίες sekmesi için 2.500 px başlangıç hedefi (ölçüm 5.133 px, 375 px Demo) ve kısaltma işi açılsın mı? Αποθήκη hedefi 3.500 px (dv-17) zaten planda."
+    "2 Aralık (ikinci denetim, K13): Παραγγελίες sekmesi için 2.500 px başlangıç hedefi (ölçüm 5.133 px, 375 px Demo) ve kısaltma işi açılsın mı? Αποθήκη hedefi 3.500 px (dv-17) zaten planda.",
+    "2 Aralık (kural hatası, #971): ev-38'in kırmızı testleri (yalnız supabase/tests ve run.sh; migration yok, üretime etkisi yok) senin yazılı «birleştir» sözün olmadan birleştirildi. Kural (QUALITY.md 2): supabase/** içeren PR'ı yalnız sen birleştirirsin. Bırakılsın mı, geri mi alınsın? (Geri almak da supabase/** değişikliği; yine senin sözün gerekir.) Önlem: sağ kolun birleştirme betikleri artık supabase/** içeren PR'da durur.",
+    "2 Aralık (hata-93, S-07): erişimi kapanan işçinin telefonundaki çiftlik verisi silinsin mi? Öneri: gönderilmemiş kayıt varsa asla silinmez; yoksa yalnız o çiftliğin verisi silinir, Demo'ya dokunulmaz.",
+    "2 Aralık (ilk yükleme bütçesi): #974'ten sonra pay 19 bayt (208.981 / 209.000). Sınır yükseltilmedi; ekip tembel yüklemeyle yer açıyor. Sınırı bilerek yükseltmek istersen söyle; yoksa her yeni ilk ekran kodu önce yer açacak."
   ],
   "gunluk": {
     "tarih": "2026-12-02",
