@@ -1,5 +1,6 @@
 import { useState } from 'preact/hooks';
 import { formatDate, t } from '../i18n';
+import { formatCrates } from '../i18n/format';
 import type { LocalLine } from '../orders/customers';
 import { useSubmit } from './useSubmit';
 
@@ -21,7 +22,7 @@ export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly Ord
     <div>
       {lines.map((o, i) => {
         const live = o.status !== 'cancelled'; const mine = act?.key === o.key ? act : undefined;
-        const text = t('ui.cust.line', { day: formatDate(o.d), crop: o.crop, n: o.n });
+        const text = t('ui.cust.line', { day: formatDate(o.d), crop: o.crop, n: formatCrates(o.n) });
         return (
           <div class="card" key={o.key} data-testid={live ? 'customer-order' : 'customer-order-cancelled'}>
             {o.status === 'open' ? text : <span class="muted">{live ? t('ui.cust.line.status', { line: text, status: t('ui.cust.is.sent') }) : <s>{t('ui.cust.line.status', { line: text, status: t('ui.cust.is.cancelled') })}</s>}</span>}
