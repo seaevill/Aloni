@@ -2,16 +2,43 @@
 import type { AppDB, FarmTable, OutboxRow, Row } from '../db/schema';
 import { isDeviceOnlyKey } from './backup';
 import { fromServer } from './from-server';
-import { heldDismissed } from '../sync/marks';
-import { RPC_PREFIX, evictFromServer, isAppendOnly, refreshPending } from './index';
+import { CONFLICT_CODE, heldDismissed } from '../sync/marks';
+import { RPC_PREFIX, evictFromServer, isAppendOnly, refreshPending, rowVersionKey } from './index';
 
-export interface ServerAnswer { status: 'applied' | 'duplicate' | 'rejected'; code?: string; reason?: string }
+export interface ServerAnswer { status: 'applied' | 'duplicate' | 'rejected'; code?: string; reason?: string; seq?: number | null }
 
 /** The server accepted these ops (or had them already): they leave the queue. Only a stub stays (ids, table, status, seq, group: the marks and the «sent» line need those); the payload goes (ev-51), so a phone number typed once is not kept for ever. */
 export async function markAcked(db: AppDB, opIds: readonly string[]): Promise<void> {
   await db.outbox.where('op_id').anyOf([...opIds]).modify({ status: 'acked', row: null });
   await refreshPending(db);
 }
+
+/** A `base` no row can ever have (server_seq starts at 1): the server refuses the update with 40001, so an update whose row version this phone does not know is CHECKED, never sent unchecked. */
+export const UNMATCHABLE_BASE = -1;
+
+/** ev-38: the server says which version each applied row has now (`seq`). This phone remembers it, and the NEXT queued update of the same row names it as its base (a phone must not conflict with itself). An append-only record has no version to keep. */
+export async function noteVersions(db: AppDB, farmId: string, sent: readonly OutboxRow[], answers: ReadonlyMap<string, ServerAnswer>): Promise<void> {
+  for (const o of sent) {
+    const a = answers.get(o.op_id); const seq = a?.seq;
+    if (a?.status === 'duplicate' && o.op === 'update' && !isAppendOnly(o.table) && typeof seq !== 'number') { await versionUnknown(db, farmId, o); continue; }   // `null` (applied before 0044) or no key at all (a 0042 server)
+    if (typeof seq !== 'number' || isAppendOnly(o.table)) continue;   // an applied op of a mutable row, or a duplicate that names the version THAT op produced, comes back with a `seq`
+    await db.settings.put({ key: rowVersionKey(o.table, o.row_id), value: seq });
+    await db.outbox.where('farm_id').equals(farmId).and((x) => x.status === 'pending' && x.op === 'update' && x.table === o.table && x.row_id === o.row_id).modify({ base: seq });
+  }
+}
+
+/** A `duplicate` answer with no number (`seq: null`: the op was applied before 0044; or no `seq` key: a 0042 server): the server had this update already, its first answer was lost, and this phone does not know what version the row has now. The server must NOT invent one (the row's current seq could include another phone's later change), and the phone must not send its next edit UNCHECKED (that would overwrite another phone's change silently). So the version becomes the unmatchable marker, the queued updates of this row go with a base that cannot match (the server refuses them, 40001: the person sees the conflict sheet with what she typed), and one full pull gives the row its real version back. A false conflict on the person's own edit, in this one legacy case, is accepted; a silent overwrite is not. */
+async function versionUnknown(db: AppDB, farmId: string, o: OutboxRow): Promise<void> {
+  await db.settings.put({ key: rowVersionKey(o.table, o.row_id), value: UNMATCHABLE_BASE });   // a marker, not a delete: an edit queued before the pull also carries -1 (UPDATE only: `enqueue` reads it for updates of mutable rows)
+  await db.outbox.where('farm_id').equals(farmId).and((x) => x.status === 'pending' && x.op === 'update' && x.table === o.table && x.row_id === o.row_id).modify({ base: UNMATCHABLE_BASE });
+  await wantFullPull(db, farmId);
+}
+
+/** Device-local: this phone holds a version for every row it has. Absent (a phone from before ev-38, or after a conflict) = the next pull starts from the beginning, so every row gets its version and a row behind the cursor is seen again. */
+const RV_OK = 'rv_ok:';
+export const needsFullPull = async (db: AppDB, farmId: string): Promise<boolean> => (await db.settings.get(`${RV_OK}${farmId}`)) === undefined;
+export const markFullPullDone = (db: AppDB, farmId: string) => db.settings.put({ key: `${RV_OK}${farmId}`, value: true });
+export const wantFullPull = (db: AppDB, farmId: string) => db.settings.delete(`${RV_OK}${farmId}`);
 
 /** The server refused: kept, with its reason, so the screen can show it. Nothing is retried by itself (a refused op would be refused again). */
 export async function markRejected(db: AppDB, answers: ReadonlyMap<string, ServerAnswer>): Promise<void> {
@@ -43,7 +70,7 @@ export async function discardPhoneOnly(db: AppDB, rowId: string): Promise<void> 
 export async function applyPulled(db: AppDB, farmId: string, rows: ReadonlyArray<{ table: string; row: Record<string, unknown> }>): Promise<number> {
   const mine = await db.outbox.where('farm_id').equals(farmId).toArray();
   const held = new Set(heldDismissed(mine));   // refused-then-seen records stay as they are until re-saved (and accepted) or discarded
-  const open = new Set(mine.filter((o: OutboxRow) => o.status === 'pending' || o.status === 'rejected' || held.has(o)).map((o) => `${o.table}:${o.row_id}`));
+  const open = new Set(mine.filter((o: OutboxRow) => o.status === 'pending' || (o.status === 'rejected' && o.code !== CONFLICT_CODE) || held.has(o)).map((o) => `${o.table}:${o.row_id}`));   // a refused CONFLICT does not hold the record: the server's version replaces it (the refused op keeps what was typed)
   let n = 0;
   await db.transaction('rw', db.tables, async () => {
     for (const p of rows) {
@@ -60,6 +87,7 @@ export async function applyPulled(db: AppDB, farmId: string, rows: ReadonlyArray
       const local = await t.get(id);
       if (isAppendOnly(table)) { if (!local) { await t.add(clean as Row); n++; } continue; }
       await t.put(local ? keepSignOffExtras(local, clean as Row) : (clean as Row)); n++;
+      if (typeof p.row.server_seq === 'number') await db.settings.put({ key: rowVersionKey(table, id), value: p.row.server_seq });   // ev-38: the version this phone now holds
     }
   });
   return n;

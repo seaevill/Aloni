@@ -6,7 +6,9 @@ const RANK: Record<Mark, number> = { sent: 0, phoneonly: 1, phone: 2, rejected: 
 const OF = { pending: 'phone', acked: 'sent', rejected: 'rejected', dismissed: 'phoneonly' } as const;
 
 export type OpStatus = 'pending' | 'acked' | 'rejected' | 'dismissed';
-export interface MarkOp { row_id: string; status: OpStatus; table?: string; at?: string }
+/** The answer code of a refusal for conflict (migration 0044: «the record was changed on another phone»). */
+export const CONFLICT_CODE = '40001';
+export interface MarkOp { row_id: string; status: OpStatus; table?: string; at?: string; code?: string }
 
 /**
  * The dismissed ops that still hold their record: a dismissed op is released only when a LATER op of the same record has been accepted (the owner re-saved the record and the server took it).
@@ -15,7 +17,8 @@ export interface MarkOp { row_id: string; status: OpStatus; table?: string; at?:
 export function heldDismissed<T extends MarkOp>(ops: readonly T[]): T[] {
   const lastAcked = new Map<string, string>();
   for (const o of ops) if (o.status === 'acked' && o.at !== undefined) { const k = `${o.table ?? ''}:${o.row_id}`; const have = lastAcked.get(k); if (have === undefined || o.at > have) lastAcked.set(k, o.at); }
-  return ops.filter((o) => { if (o.status !== 'dismissed') return false; const later = lastAcked.get(`${o.table ?? ''}:${o.row_id}`); return later === undefined || o.at === undefined || later <= o.at; });
+  return ops.filter((o) => { if (o.status !== 'dismissed' || o.code === CONFLICT_CODE) return false;   // a seen conflict holds nothing: the pull brings the server's version
+    const later = lastAcked.get(`${o.table ?? ''}:${o.row_id}`); return later === undefined || o.at === undefined || later <= o.at; });
 }
 
 export function recordMarks(ops: readonly MarkOp[]): Map<string, Mark> {

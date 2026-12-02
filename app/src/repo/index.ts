@@ -9,6 +9,8 @@ import type { AppDB, OutboxRow, Row } from '../db/schema';
 
 /** Records that are never changed or deleted once written (spray, harvest, stock movements, ...). */
 export const APPEND_ONLY = ['job_spray', 'job_harvest', 'job_fertilise', 'job_irrigate', 'job_sow', 'stock_lots', 'stock_movements', 'observations', 'media'] as const;
+/** Device-local: the server_seq of a mutable row as this phone last pulled it or had it applied (never backed up, never queued). */
+export const rowVersionKey = (table: string, id: string): string => `rv:${table}:${id}`;
 export const isAppendOnly = (table: string) => (APPEND_ONLY as readonly string[]).includes(table);
 
 /** The rows being removed from THIS phone's copy because the server no longer shows them to this worker (see evictFromServer). Empty at every other moment. */
@@ -62,8 +64,10 @@ let lastAt = 0;
 const stamp = (): string => { let t = Date.now(); if (t <= lastAt) t = lastAt + 1; lastAt = t; return new Date(t).toISOString(); };
 
 interface Ids { device_id: string; actor_id: string }
-async function enqueue(db: AppDB, farmId: string, table: string, rowId: string, op: Op, row: unknown, ids: Ids, seq: number, group?: { id: string; size: number }): Promise<void> {
-  await db.outbox.add({ op_id: crypto.randomUUID(), farm_id: farmId, table, row_id: rowId, op, row, ...ids, at: stamp(), status: 'pending', ...(group ? { group_id: group.id, group_size: group.size } : {}), seq });
+async function enqueue(db: AppDB, farmId: string, table: string, rowId: string, op: Op, row: unknown, ids: Ids, seq: number, group?: { id: string; size: number }, base?: number): Promise<void> {
+  const entry: OutboxRow = { op_id: crypto.randomUUID(), farm_id: farmId, table, row_id: rowId, op, row, ...ids, at: stamp(), status: 'pending', ...(group ? { group_id: group.id, group_size: group.size } : {}), seq, base };
+  if (base === undefined) delete entry.base;   // no `base` key at all unless this phone knows the version (nothing is stored or sent for inserts, append-only records, queued calls)
+  await db.outbox.add(entry);
 }
 
 /** Where a restored record came from: its own device_id/actor_id are kept; only a record that never had one gets the backup's phone (never the restoring phone). */
@@ -93,7 +97,8 @@ export async function putMany(db: AppDB, writes: readonly Write[]): Promise<void
         : { device_id: typeof row.device_id === 'string' ? row.device_id : mine.device_id, actor_id: typeof row.actor_id === 'string' ? row.actor_id : mine.actor_id };
       const stamped: Row = { ...row, device_id: ids.device_id, ...(origin && typeof row.actor_id !== 'string' ? {} : { actor_id: ids.actor_id }) };
       await (op === 'insert' ? db.table(table).add(stamped) : db.table(table).put(stamped));
-      if (row.farm_id !== DEMO_FARM_ID) await enqueue(db, row.farm_id, table, row.id, op, table === 'media' ? { ...stamped, data: undefined } : stamped, origin ? ids : mine, seq, group); // photo bytes stay in `media`; the upload reads them there
+      const seen = op === 'update' && !isAppendOnly(table) ? (await db.settings.get(rowVersionKey(table, row.id)))?.value : undefined;   // ev-38: the version of the row this phone last saw: the server refuses the update if the row has moved since
+      if (row.farm_id !== DEMO_FARM_ID) await enqueue(db, row.farm_id, table, row.id, op, table === 'media' ? { ...stamped, data: undefined } : stamped, origin ? ids : mine, seq, group, typeof seen === 'number' ? seen : undefined); // photo bytes stay in `media`; the upload reads them there
     }
   });
   await refreshPending(db);

@@ -5,7 +5,8 @@ import type { AppDB, OutboxRow, Row } from '../db/schema';
 import { RPC_PREFIX } from '../repo';
 import { noteSeen } from './clock';
 import { uploadMedia, type MediaPut } from './media';
-import { applyPulled, clearReset, getCursor, markAcked, markPullDone, markRejected, noteResetSeen, reconcileAfterReset, replaceWeather, resetOpen, setCursor, type ServerAnswer } from '../repo/sync-apply';
+import { CONFLICT_CODE } from './marks';
+import { applyPulled, clearReset, getCursor, markAcked, markFullPullDone, markPullDone, needsFullPull, noteVersions, wantFullPull, markRejected, noteResetSeen, reconcileAfterReset, replaceWeather, resetOpen, setCursor, type ServerAnswer } from '../repo/sync-apply';
 
 export interface PulledRow { table: string; x: string; seq: number; row: Row }
 export interface PullAnswer { rows: PulledRow[]; more: boolean; reset: boolean; cursor: unknown }
@@ -23,10 +24,12 @@ const BATCH = 50;
 const PULL_LIMIT = 500;
 
 /** The op as the server wants it: the queue entry plus the group fields (the server applies one phone transaction all or none). */
-export const toWire = (o: OutboxRow): Record<string, unknown> => ({
+export const toWire = (o: OutboxRow): Record<string, unknown> => withBase(o, {
   op_id: o.op_id, farm_id: o.farm_id, table: o.table, row_id: o.row_id, op: o.op, row: o.row, device_id: o.device_id, actor_id: o.actor_id, at: o.at,
   ...(o.group_id ? { group_id: o.group_id, group_size: o.group_size } : {}),
 });
+/** ev-38: `base` travels only when the op has one (an update of a row whose version this phone knows); every other op is exactly what it was before. */
+const withBase = (o: OutboxRow, wire: Record<string, unknown>): Record<string, unknown> => { if (typeof o.base === 'number') wire.base = o.base; return wire; };
 
 /** On the same instant a parent goes before its children (a parcel before its planting, a job before its spray): the server checks references. */
 const RANK = ['media', 'parcels', 'crops', 'products', 'workers', 'label_uses', 'stock_lots', 'plantings', 'jobs', 'job_plantings', 'job_spray', 'stock_movements', 'job_harvest', 'soil_tests', 'water_tests', 'observations', 'farm_settings', 'worker_cards', 'customers', 'customer_orders', 'crop_targets', 'day_notes', 'field_cuts', 'field_work'];
@@ -46,7 +49,9 @@ export function batches(pending: readonly OutboxRow[]): OutboxRow[][] {
   const units: OutboxRow[][] = [];
   for (const o of ordered) { const last = units[units.length - 1]; if (o.group_id && last?.[0]?.group_id === o.group_id) last.push(o); else units.push([o]); }
   const out: OutboxRow[][] = [];
-  for (const u of units) { const cur = out[out.length - 1]; if (cur && cur.length + u.length <= BATCH) cur.push(...u); else out.push([...u]); }
+  const rows = (xs: readonly OutboxRow[]) => new Set(xs.map((x) => `${x.table}:${x.row_id}`));
+  // two ops of ONE row never share a call: the second needs the version the server answers for the first (ev-38). Order is kept: the call is closed, never skipped over.
+  for (const u of units) { const cur = out[out.length - 1]; if (cur && cur.length + u.length <= BATCH && ![...rows(u)].some((k) => rows(cur).has(k))) cur.push(...u); else out.push([...u]); }
   return out;
 }
 
@@ -67,7 +72,8 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
     let j = i;
     while (j < ordered.length && !ordered[j]!.table.startsWith(RPC_PREFIX)) j++;   // the run of table ops up to the next queued call
     for (const b of batches(ordered.slice(i, j))) {
-      const answers = new Map((await tr.applyOps(b.map(toWire))).map((a) => [a.op_id, a] as const));
+      const fresh = (await db.outbox.bulkGet(b.map((x) => x.op_id))).map((x, k) => x ?? b[k]!);   // the base an earlier call of this push has just updated
+      const answers = new Map((await tr.applyOps(fresh.map(toWire))).map((a) => [a.op_id, a] as const));
       const ok: string[] = []; const bad = new Map<string, ServerAnswer>();
       for (const x of b) {
         const a = answers.get(x.op_id);
@@ -75,7 +81,9 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
         else bad.set(x.op_id, a ?? { status: 'rejected', code: 'no_answer', reason: 'the server gave no answer for this op' });
       }
       if (ok.length) await markAcked(db, ok);
+      await noteVersions(db, farmId, b, answers);
       if (bad.size) await markRejected(db, bad);
+      if ([...bad.values()].some((a) => a.code === CONFLICT_CODE)) await wantFullPull(db, farmId);   // the row that moved may lie behind this phone's cursor
       sent += ok.length; rejected += bad.size;
     }
     i = j;
@@ -91,7 +99,7 @@ const viewOf = (cursor: unknown): 'owner' | 'worker' | 'unknown' => {
 
 /** Fetches what changed on the server since this phone's cursor. A `reset` (another generation of the server, or other jobs visible to this worker) means «everything again»: the rows are simply applied again, which is safe. */
 export async function pull(db: AppDB, tr: Transport, farmId: string): Promise<{ written: number; reset: boolean }> {
-  let cursor: unknown = await getCursor(db, farmId);
+  let cursor: unknown = (await needsFullPull(db, farmId)) ? null : await getCursor(db, farmId);   // ev-38: from the beginning once, so every row this phone holds gets its version
   let written = 0; let reset = false;
   let tracking = await resetOpen(db, farmId);   // a reset cut short by an earlier error is still open: finish it
   let worker = false;
@@ -107,6 +115,7 @@ export async function pull(db: AppDB, tr: Transport, farmId: string): Promise<{ 
     await setCursor(db, farmId, cursor); // after the rows are in: a crash in between only repeats a page
     if (!a.more) {
       await markPullDone(db, farmId);
+      await markFullPullDone(db, farmId);
       if (tracking) { if (worker) await reconcileAfterReset(db, farmId); else await clearReset(db, farmId); }   // only a worker's phone is ever trimmed
       break;
     }
