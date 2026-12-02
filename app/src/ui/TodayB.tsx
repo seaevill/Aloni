@@ -1,5 +1,5 @@
 import type { ComponentChildren } from 'preact';
-import { formatDateTime, t, tn } from '../i18n';
+import { formatDateTime, lang, t, tn } from '../i18n';
 import { formatCrates, formatQty, tempNumber } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import type { Row } from '../db/schema';
@@ -7,7 +7,7 @@ import { farmDay, provenance, type Day } from '../weather/strip';
 import type { CutToday } from '../summary/cutlist';
 import type { ReiLine } from '../summary/rei';
 import { reiText } from './ReiLines';
-import { namesOf, orderedNames, useLoads, type LoadRows } from './LoadsBoard';
+import { cropLabel, namesOf, useLoads, type LoadRows } from './LoadsBoard';
 import { openSheet } from './nav';
 import { Icon } from './icons/Icon';
 import './today-b.css';
@@ -18,6 +18,9 @@ const DASH = '—';
 const NBSP = '\u00A0';
 const MAX_UNKNOWN = 3;
 const Chev = () => <span class="b-chev" aria-hidden="true"><Icon name="chevron" /></span>;
+
+/** «Άνηθος, Αντίδια και 3 ακόμα»: the first two ordered crops (A–Z) as NAMES only; the labelled counts are on the loads board. */
+const orderedNames = (slugs: readonly string[]): string => { const all = slugs.map(cropLabel).sort((a, b) => a.localeCompare(b, lang.value)); return all.length > 2 ? [all.slice(0, 2).join(', '), t('loads.line.more', { n: all.length - 2 })].join(' ') : all.join(', '); };
 
 interface Props { rei: readonly ReiLine[]; ct: CutToday; loadRows: LoadRows; late: readonly Row[]; lateLine: (j: Row) => string; perParcel: ReadonlyArray<readonly Day[]>; onAdd: () => void; children?: ComponentChildren }
 
@@ -46,7 +49,7 @@ export function TodayB({ rei, ct, loadRows, late, lateLine, perParcel, onAdd, ch
     const ordered = loads.rows.filter((r) => r.ordered > Number('0'));
     if (ordered.length === 0) return { num: '0', heading: t('ui.todb.orders', { day: w }) };
     // hata-67 (council Q2): the number is ALWAYS how many crop types are ordered for the day; the line under it is names only (no unlabelled counts, no crate sum across crops). The labelled per-crop facts are behind the row, on the loads board.
-    const facts = [loads.noCut.length > 0 ? t('loads.nocut', { names: namesOf(loads.noCut) }) : orderedNames(loads.rows), loads.unmarked > 0 ? t('loads.unmarked', { n: loads.unmarked }) : ''].filter((x) => x !== '').join(' · ');
+    const facts = [loads.noCut.length > 0 ? t('loads.nocut', { names: namesOf(loads.noCut) }) : orderedNames(ordered.map((r) => r.slug)), loads.unmarked > 0 ? t('loads.unmarked', { n: loads.unmarked }) : ''].filter((x) => x !== '').join(' · ');
     return { num: String(ordered.length), heading: t('ui.todb.orders', { day: w }), facts };
   })();
   const wx = farmDay(perParcel, athensToday(new Date()) ?? '');
