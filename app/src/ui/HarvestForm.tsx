@@ -170,7 +170,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       <label class="field">{t('harvest.note')}
         <input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} />
       </label>
-      <button class={big ? 'btn big' : 'btn'} data-testid="harvest-save" disabled={busy || blocked !== undefined} onClick={() => void submit(save)}>{t('harvest.save')}</button>
+      <button class={big ? 'btn big' : 'btn'} data-testid="harvest-save" data-picked={planting ? '' : undefined} disabled={busy || blocked !== undefined} onClick={() => void submit(save)}>{t('harvest.save')}</button>
       <button class={big ? 'btn secondary big' : 'btn secondary'} data-testid="harvest-cancel" onClick={() => onDone(false)}>{t('product.cancel')}</button>
     </section>
   );

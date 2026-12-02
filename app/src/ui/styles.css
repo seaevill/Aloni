@@ -204,7 +204,12 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 [data-testid="worker-app"] .btn[data-testid$="-save"], [data-testid="worker-app"] .btn[data-testid="job-confirm"] { bottom:calc(var(--tap-big) + var(--sp-24)); }   /* above the tray */
 
 /* the worker's toast sits at the TOP: it never covers the next job's buttons */
-[data-testid="worker-app"] ~ .toast { top:calc(var(--sp-8) + env(safe-area-inset-top)); bottom:auto; }
+/* hata-31: ...and under the sticky amber Demo strip (it stays visible at the top of the screen, safety rule 4), never on top of it */
+[data-testid="worker-app"] ~ .toast { top:calc(var(--strip-h) + var(--sp-8) + env(safe-area-inset-top)); bottom:auto; }
+/* hata-32: while the worker is still choosing a crop («Καταγραφή» has no crop yet) the button is NOT stuck over the chips; it sticks once a chip is chosen (the form's next step), as before */
+[data-testid="worker-app"] .btn[data-testid="harvest-save"]:not([data-picked]) { position:static; }
+/* hata-33: the tray is the last thing on the page and sticks to the screen bottom; the 88 px that make room for the owner's tab bar would lift it off the bottom at the page end, under the «ready offline» note */
+[data-testid="worker-app"] { padding-block-end:var(--none); }
 
 /* harvest picker: the chosen crop is filled (never colour alone: it also carries a ✓), the others have a clear border */
 .seg button.pick { border-color:var(--field); }
