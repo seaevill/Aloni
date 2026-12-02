@@ -1,11 +1,13 @@
 // B6: what to tell the owner about a record the server REFUSED. Plain words: what it was, why it was refused, what to do. Nothing is guessed: an unknown reason says «unknown» and keeps the server's own words.
 // The record itself is never deleted by a refusal; it stays on the phone.
+import { CONFLICT_CODE } from './marks';
 export interface Explained { what: string | undefined; why: string; fix: string; raw: string }
 
 const WHAT: Record<string, string> = {
-  parcels: 'rejected.what.parcels', plantings: 'rejected.what.plantings', job_spray: 'rejected.what.job_spray', job_harvest: 'rejected.what.job_harvest', jobs: 'rejected.what.jobs',
+  parcels: 'rejected.what.parcels', workers: 'rejected.what.workers', crops: 'rejected.what.crops', customers: 'rejected.what.customers', plantings: 'rejected.what.plantings', job_spray: 'rejected.what.job_spray', job_harvest: 'rejected.what.job_harvest', jobs: 'rejected.what.jobs',
   stock_movements: 'rejected.what.stock_movements', label_uses: 'rejected.what.label_uses', observations: 'rejected.what.observations', 'rpc:complete_spray_job': 'rejected.what.rpc_complete_spray_job', 'rpc:claim_job': 'rejected.what.rpc_claim_job',
 };
+const CONFLICT: [RegExp, string, string] = [/conflict: /i, 'rejected.why.conflict', 'rejected.fix.conflict'];   // ev-38: the row changed on another phone since this phone saw it
 const REASONS: Array<[RegExp, string, string]> = [
   [/^taken$/i, 'rejected.why.taken', 'rejected.fix.none'],
   [/harvest blocked/i, 'rejected.why.harvest_blocked', 'rejected.fix.wait_or_sign'],
@@ -16,8 +18,8 @@ const REASONS: Array<[RegExp, string, string]> = [
   [/row-level security|not available to you|sign in first|permission denied/i, 'rejected.why.permission', 'rejected.fix.sign_in'],
 ];
 
-export function explainRejection(table: string, reason: string | undefined, _code: string | undefined): Explained {
+export function explainRejection(table: string, reason: string | undefined, code: string | undefined): Explained {
   const raw = reason ?? '';
-  const hit = REASONS.find(([re]) => re.test(raw));
+  const hit = code === CONFLICT_CODE || /conflict: /i.test(raw) ? CONFLICT : REASONS.find(([re]) => re.test(raw));
   return { what: WHAT[table], why: hit ? hit[1] : 'rejected.why.unknown', fix: hit ? hit[2] : 'rejected.fix.tell_owner', raw };
 }

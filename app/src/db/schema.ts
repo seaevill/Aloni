@@ -9,6 +9,8 @@ export interface OutboxRow {
   device_id: string; actor_id: string; at: string;
   /** The send order: a counter kept on the phone (settings.op_seq), one value per phone transaction. The phone's clock never decides the order; `at` is only the time written. Entries from before the counter have none. */
   seq?: number;
+  /** ev-38: the server_seq of the row as this phone last saw it (device-local `rv:`). Only on an UPDATE of a mutable row; the server (0044) refuses the op if the row has moved since. */
+  base?: number;
   status: 'pending' | 'acked' | 'rejected' | 'dismissed';
   /** `row` is null once the server has accepted the op (ev-51: the stub keeps the identity, order and status the marks need, never the payload). */
   /** Ops written in ONE phone transaction share a group_id (and say how many they are): the server applies them all or none. */
