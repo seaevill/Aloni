@@ -58,9 +58,11 @@ psql -X -q -v ON_ERROR_STOP=1 -f supabase/tests/m20_planting_boundary.sql || { e
 psql -X -q -v ON_ERROR_STOP=1 -f supabase/tests/m21_crop_targets.sql || { echo "FAILED: supabase/tests/m21_crop_targets.sql"; exit 1; }; echo "SQL m21-crop-targets tests OK"
 psql -X -q -v ON_ERROR_STOP=1 -f supabase/tests/m22_field_records.sql || { echo "FAILED: supabase/tests/m22_field_records.sql"; exit 1; }; echo "SQL m22-field-records tests OK"
 psql -X -q -v ON_ERROR_STOP=1 -f supabase/tests/m23_archive_revokes.sql || { echo "FAILED: supabase/tests/m23_archive_revokes.sql"; exit 1; }; echo "SQL m23-archive-revokes tests OK"
+psql -X -q -v ON_ERROR_STOP=1 -f supabase/tests/m24_archive_hardening.sql || { echo "FAILED: supabase/tests/m24_archive_hardening.sql"; exit 1; }; echo "SQL m24-archive-hardening tests OK"
 bash supabase/tests/contract.sh
 out=$(psql -X -At -v ON_ERROR_STOP=1 -f supabase/tests/verify_applied.sql) || { echo "FAILED: verify_applied.sql"; exit 1; }; echo "$out"; echo "$out" | grep -q "^OK:" || { echo "verify_applied.sql found problems"; exit 1; }
 bash supabase/tests/concurrency.sh
 bash supabase/tests/first_farm_concurrency.sh
 bash supabase/tests/job_board_concurrency.sh
+bash supabase/tests/m24_concurrency.sh
 bash supabase/tests/restore.sh "$db"

@@ -1,0 +1,24 @@
+#!/bin/bash
+# 0043 hardening, S-06: an invitation accept and the archive of its roster row at the SAME moment (two real connections). Whichever commits first, the end state is the same:
+# the archived roster row never leaves an active membership behind. Case 1: the accept holds its transaction, the archive waits for the roster row, then closes the new membership.
+# Case 2: the archive holds its transaction, the accept waits for the invitation row, then finds it ended and is refused.
+set -euo pipefail
+Q() { psql -X -q -At -v ON_ERROR_STOP=1 "$@"; }
+F=11111111-1111-1111-1111-111111111111; OWNER=00000000-0000-0000-0000-0000000000a1
+U1=00000000-0000-0000-0000-000000004419; U2=00000000-0000-0000-0000-00000000441a; W1=bbbbbbbb-0000-0000-0000-0000000044c1; W2=bbbbbbbb-0000-0000-0000-0000000044c2
+out=$(mktemp); trap 'rm -f "$out"' EXIT
+Q -c "insert into auth.users(id, email, email_confirmed_at) values ('$U1', 'conc.c1@example.org', now()), ('$U2', 'conc.c2@example.org', now()) on conflict do nothing;
+      insert into workers(id, farm_id, name) values ('$W1', '$F', 'conc 1'), ('$W2', '$F', 'conc 2');
+      insert into invitations(farm_id, email, worker_id) values ('$F', 'conc.c1@example.org', '$W1'), ('$F', 'conc.c2@example.org', '$W2')" >/dev/null
+as_() { echo "begin; set local role authenticated; select set_config('test.uid', '$1', true); $2 commit;"; }
+# case 1: the accept (U1) commits first, 3 s; the archive of W1 starts 1 s later
+( psql -X -q -At -v ON_ERROR_STOP=0 -c "$(as_ $U1 "select accept_invitation(); select pg_sleep(3);")" > "$out" 2>&1 ) & sleep 1
+psql -X -q -At -v ON_ERROR_STOP=1 -c "$(as_ $OWNER "update workers set deleted_at = now() where id = '$W1';")" >/dev/null; wait
+[ "$(Q -c "select active from farm_members where farm_id = '$F' and user_id = '$U1'")" = f ] || { echo "FAIL case 1: the account is not closed after accept-then-archive"; cat "$out"; exit 1; }
+# case 2: the archive of W2 holds 3 s; the accept (U2) starts 1 s later
+( psql -X -q -At -v ON_ERROR_STOP=1 -c "$(as_ $OWNER "update workers set deleted_at = now() where id = '$W2'; select pg_sleep(3);")" >/dev/null 2>&1 ) & sleep 1
+psql -X -q -At -v ON_ERROR_STOP=0 -c "$(as_ $U2 "select accept_invitation();")" > "$out" 2>&1 || true; wait
+grep -q "there is no open invitation" "$out" || { echo "FAIL case 2: the accept was not refused"; cat "$out"; exit 1; }
+[ "$(Q -c "select count(*) from farm_members where user_id = '$U2'")" = 0 ] || { echo "FAIL case 2: a membership exists for an archived roster row"; exit 1; }
+[ "$(Q -c "select user_id is null from workers where id = '$W2'")" = t ] || { echo "FAIL case 2: the archived roster row was linked to an account"; exit 1; }
+echo "m24 concurrency OK"

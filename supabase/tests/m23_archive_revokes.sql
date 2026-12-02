@@ -81,7 +81,7 @@ do $$ begin
 end $$;
 -- (e) undo: the app un-archives the row (deleted_at back to null): access and her open job come back
 reset role; set role authenticated; set test.uid = '00000000-0000-0000-0000-0000000000a1';
-update workers set deleted_at = null where id = 'bbbbbbbb-0000-0000-0000-0000000043f7';
+update workers set deleted_at = null, updated_at = now() where id = 'bbbbbbbb-0000-0000-0000-0000000043f7';   -- the app's undo always sends a fresh updated_at; a write that is not newer than the archive is refused (m24 S-01A)
 reset role; set role authenticated; set test.uid = '00000000-0000-0000-0000-0000000000f7';
 do $$ begin
   if (select count(*) from parcels) < 1 or (select count(*) from day_notes) < 1 then raise exception '(0043 e) undo did not restore access'; end if;
