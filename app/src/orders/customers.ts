@@ -107,29 +107,19 @@ export function correctLocalOrder(orders: KlouvesOrders, line: LocalLine, crates
 }
 export const cancelLocalOrder = (orders: KlouvesOrders, line: LocalLine): ChangeOrderResult => change(orders, line, undefined);
 
-/** hata-80: a new Κλούβες import carries over what is this phone's own: the lines typed here (client id `own:…`) with their client and product names, added to the week sums again, and the whole `cancelled` list. A line of the import is never touched; an own client id never comes from the import (it has the prefix), so nothing can be matched wrongly. */
+/** hata-80: a new Κλούβες import carries over what is this phone's own: the lines typed here (client id `own:…`, with their client and product names, added to the week sums again) and the `cancelled` list. A line of the import is never touched; an import never has the `own:` prefix, so nothing is matched wrongly. */
 export function keepOwnLines(before: KlouvesOrders, imported: KlouvesOrders): KlouvesOrders {
-  const days: NonNullable<KlouvesOrders['days']> = {};
-  for (const [d, byClient] of Object.entries(imported.days ?? {})) days[d] = { ...byClient };
-  const weeks: Record<string, Record<string, number>> = {};
-  for (const [w, sums] of Object.entries(imported.weeks)) weeks[w] = { ...sums };
-  const products = [...imported.products]; const clients = [...(imported.clients ?? [])];
-  for (const [d, byClient] of Object.entries(before.days ?? {})) {
+  const days = { ...imported.days }; const weeks = { ...imported.weeks }; const products = [...imported.products]; const clients = [...(imported.clients ?? [])];
+  const keep = <T extends { id: string }>(into: T[], from: T[] | undefined, id: string): void => { const x = from?.find((p) => p.id === id); if (x !== undefined && !into.some((p) => p.id === id)) into.push(x); };
+  for (const [d, byClient] of Object.entries(before.days ?? {})) for (const [client, items] of Object.entries(byClient)) {
     const monday = mondayOf(d);
-    for (const [client, items] of Object.entries(byClient)) {
-      if (!client.startsWith('own:') || monday === undefined) continue;
-      const day = (days[d] ??= {}); const mine = (day[client] ??= {}); const week = (weeks[monday] ??= {});
-      for (const [product, n] of Object.entries(items)) {
-        bump(mine, product, n); bump(week, product, n);
-        const known = before.products.find((p) => p.id === product);
-        if (known !== undefined && !products.some((p) => p.id === product)) products.push(known);
-      }
-      const c = (before.clients ?? []).find((x) => x.id === client);
-      if (c !== undefined && !clients.some((x) => x.id === client)) clients.push(c);
-    }
+    if (!client.startsWith('own:') || monday === undefined) continue;
+    days[d] = { ...days[d], [client]: { ...items } };
+    const week = (weeks[monday] = { ...weeks[monday] });
+    for (const [p, n] of Object.entries(items)) { bump(week, p, n); keep(products, before.products, p); }
+    keep(clients, before.clients, client);
   }
   const out: KlouvesOrders = { ...imported, products, clients, days, weeks };
-  const gone = [...(imported.cancelled ?? []), ...(before.cancelled ?? [])];
-  if (gone.length > 0) out.cancelled = gone;
+  if (before.cancelled !== undefined) out.cancelled = before.cancelled;
   return out;
 }
