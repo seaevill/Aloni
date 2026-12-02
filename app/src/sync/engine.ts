@@ -66,8 +66,23 @@ export function batches(pending: readonly OutboxRow[]): OutboxRow[][] {
 export const TRANSIENT_CODES: ReadonlySet<string> = new Set(['40P01', '55P03', '57014']);
 const isTransient = (code: string | undefined): boolean => code !== undefined && TRANSIENT_CODES.has(code);
 
-/** Sends everything pending for one farm. Accepted (or already known) ops leave the queue; refused ones stay, with the server's reason. A network error stops quietly: the ops stay pending. A TRANSIENT server error (TRANSIENT_CODES) also leaves the op pending, and stops the round (a later op may depend on it); the next normal round sends it again. */
-export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ sent: number; rejected: number; retry?: number }> {
+/**
+ * How many rounds IN A ROW the same op (or group) may get a transient answer before the phone calls it «stuck». The runner goes every minute, so 5 is about 5 minutes of the server saying «not now» to the SAME record:
+ * longer than any deadlock or lock wait that clears by itself, short enough that a person waiting for a record is told the same hour. «Stuck» is only a signal: the op stays pending and goes again every round, it is never deleted or marked refused.
+ */
+export const STUCK_AFTER = 5;
+const heldRuns = new Map<string, { key: string; n: number }>();   // per farm: the unit (group id, else op id) the last round was held on, and how many rounds in a row. In memory: a restart of the app starts the count again.
+/** Records this round's hold (a unit key) or its absence (undefined), and says whether the hold has reached STUCK_AFTER. A round that threw (a network error) never calls this: it is neither a transient answer nor a success. */
+function noteHold(farmId: string, key: string | undefined): boolean {
+  if (key === undefined) { heldRuns.delete(farmId); return false; }
+  const prev = heldRuns.get(farmId);
+  const n = prev?.key === key ? prev.n + 1 : 1;
+  heldRuns.set(farmId, { key, n });
+  return n >= STUCK_AFTER;
+}
+
+/** Sends everything pending for one farm. Accepted (or already known) ops leave the queue; refused ones stay, with the server's reason. A network error stops quietly: the ops stay pending. A TRANSIENT server error (TRANSIENT_CODES) also leaves the op pending, and stops the round (a later op may depend on it); the next normal round sends it again. `retry` = a unit was held this round; `stuck` = the same unit has now been held STUCK_AFTER rounds in a row (hata-98; a signal only, the op stays pending). */
+export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ sent: number; rejected: number; retry?: number; stuck?: boolean }> {
   const all = await db.outbox.where('farm_id').equals(farmId).and((o) => o.status === 'pending').toArray();
   let sent = 0; let rejected = 0;
   // ONE order for records and queued server calls: a call made between two writes is sent between them (a table op may depend on it and the other way round).
@@ -76,7 +91,7 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
     const o = ordered[i]!;
     if (o.table.startsWith(RPC_PREFIX)) {
       const r = await tr.rpc(o.table.slice(RPC_PREFIX.length), o.row as Record<string, unknown>);
-      if (!r.ok && isTransient(r.code)) return { sent, rejected, retry: 1 };   // the call stays pending; nothing after it is sent this round
+      if (!r.ok && isTransient(r.code)) return { sent, rejected, retry: 1, stuck: noteHold(farmId, o.op_id) };   // the call stays pending; nothing after it is sent this round
       if (!r.ok) await stopIfShutOut(tr, farmId, [r.code]);
       if (r.ok) { await markAcked(db, [o.op_id]); sent++; } else { await markRejected(db, new Map([[o.op_id, { status: 'rejected', code: r.code, reason: r.reason }]])); rejected++; }
       i++;
@@ -97,10 +112,11 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
       if (ok.length) await markAcked(db, ok);
       if (bad.size) { await stopIfShutOut(tr, farmId, [...bad.values()].map((a) => a.code)); await markRejected(db, bad); }   // a closed membership is checked BEFORE anything is marked refused
       sent += ok.length; rejected += bad.size;
-      if (again.size) return { sent, rejected, retry: again.size };   // later batches wait for the next round
+      if (again.size) return { sent, rejected, retry: again.size, stuck: noteHold(farmId, [...again][0]) };   // later batches wait for the next round
     }
     i = j;
   }
+  noteHold(farmId, undefined);   // a round with no hold ends the count
   return { sent, rejected };
 }
 
@@ -158,5 +174,5 @@ export async function syncOnce(db: AppDB, tr: Transport, farmId: string, media?:
   const photos = media ? (await uploadMedia(db, media, farmId, 2)).uploaded : undefined;   // undefined = no uploader wired   // the photo record is acked by push; its bytes go up here, and the record says «sent» only when they have (marks.ts)
   const q = await pull(db, tr, farmId);
   const weather = await pullWeather(db, tr, farmId, Date.now());
-  return { sent: p.sent, rejected: p.rejected, written: q.written, reset: q.reset, weather, photos };
+  return { sent: p.sent, rejected: p.rejected, retry: p.retry, stuck: p.stuck === true, written: q.written, reset: q.reset, weather, photos };
 }

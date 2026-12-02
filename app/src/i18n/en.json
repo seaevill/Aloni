@@ -506,6 +506,7 @@
   "invite.sent": "Invitation saved. The worker signs in with this email.",
   "invite.error": "The invitation was not saved. Check the email and the connection.",
   "sync.error": "Not sent. We will try again.",
+  "sync.stuck": "The server is busy. We will keep trying.",
   "signin.farmId": "Farm code: {id}",
   "farm.create.title": "Create your farm",
   "farm.create.note": "Your account has no farm yet. Set up your first one; one farm per person is allowed.",

@@ -2,7 +2,8 @@ import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { putMany } from '../../src/repo';
 import type { Transport } from '../../src/sync/engine';
-import { createRunner, lastSyncOk, syncError } from '../../src/sync/run';
+import { STUCK_AFTER } from '../../src/sync/engine';
+import { createRunner, lastSyncOk, syncError, syncStuck } from '../../src/sync/run';
 import { TEST_FARM_ID as F, newDb } from '../helpers/factories';
 
 const tr = (over: Partial<Transport> = {}): Transport => ({ applyOps: async (ops) => ops.map((o) => ({ op_id: String(o.op_id), status: 'applied' as const })), pull: async () => ({ rows: [], more: false, reset: false, cursor: null }), ...over }) as Transport; // (a queued server call, rpc, is covered in sync-engine.test.ts)
@@ -87,3 +88,37 @@ describe('the sync runner', () => {
     expect(lastSyncOk.value).toBeUndefined();                                      // it is NOT a good round
   });
 });
+
+describe('the sync runner with a transient hold (hata-98)', () => {
+  const busy = tr({ applyOps: async (ops) => ops.map((o) => ({ op_id: String(o.op_id), status: 'rejected' as const, code: '40P01', reason: 'deadlock detected' })) });
+  it('a round with a transient hold is not a good round: lastSyncOk is cleared, and «stuck» shows only from the STUCK_AFTER-th round; the op stays pending', async () => {
+    const db = await newDb(); let which: Transport = tr();
+    await putMany(db, [{ table: 'parcels', row: { id: 'h98a', farm_id: F, name: 'P', area_str: '1' }, op: 'insert' }]);
+    const run = createRunner({ db, transport: async () => which, farm: () => F, online: () => true, changed: () => undefined });
+    lastSyncOk.value = new Date().toISOString(); syncStuck.value = false;
+    which = busy;
+    for (let i = 1; i < STUCK_AFTER; i++) { expect(await run.tick()).toBe('ok'); expect(lastSyncOk.value).toBeUndefined(); expect(syncStuck.value).toBe(false); }
+    expect(await run.tick()).toBe('ok');
+    expect(lastSyncOk.value).toBeUndefined();
+    expect(syncStuck.value).toBe(true);
+    expect((await db.outbox.toArray())[0]!.status).toBe('pending');
+  });
+  it('when the server answers again, the op is sent, the round is good and «stuck» is gone', async () => {
+    const db = await newDb(); let which: Transport = busy;
+    await putMany(db, [{ table: 'parcels', row: { id: 'h98b', farm_id: F, name: 'P', area_str: '1' }, op: 'insert' }]);
+    const run = createRunner({ db, transport: async () => which, farm: () => F, online: () => true, changed: () => undefined });
+    for (let i = 0; i < STUCK_AFTER; i++) await run.tick();
+    expect(syncStuck.value).toBe(true);
+    which = tr();
+    await run.tick();
+    expect(syncStuck.value).toBe(false);
+    expect(lastSyncOk.value).toBeDefined();
+    expect((await db.outbox.toArray())[0]!.status).toBe('acked');
+  });
+  it('signed out clears «stuck» as well', async () => {
+    const db = await newDb(); syncStuck.value = true;
+    await createRunner({ db, transport: async () => undefined, farm: () => F, online: () => true, changed: () => undefined }).tick();
+    expect(syncStuck.value).toBe(false);
+  });
+});
+

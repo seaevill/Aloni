@@ -8,7 +8,7 @@ import { openSheet } from './nav';
 import './RefusedSheet';
 import { EmptyArtImage, type EmptyArt } from './illustrations/empty/EmptyArt';
 import { t, tn, type I18nKey } from '../i18n';
-import { lastSyncOk, syncError } from '../sync/run';
+import { lastSyncOk, syncError, syncStuck } from '../sync/run';
 import { syncChip } from '../sync/chip';
 import { syncEnabled } from '../sync/golive';
 import { savedWhere } from '../sync/saved-where';
@@ -36,7 +36,7 @@ export function SyncChip() {
   else if (offline) text = t('sync.offline');
   else if (n > 0) text = tn('sync.pending', n);
   if (SYNC_CONNECTED && syncError.value) text = [text, t('sync.error')].filter(Boolean).join(' · ');
-  const live = syncChip({ connected: SYNC_CONNECTED, enabled: syncEnabled.value, online: online.value, pending: n, rejected: rejectedOps.value.length, failed: syncError.value !== undefined, signedOut: AUTH_ENABLED && session.value === undefined, lastOk: lastSyncOk.value, now }, athensClock);
+  const live = syncChip({ connected: SYNC_CONNECTED, enabled: syncEnabled.value, online: online.value, pending: n, rejected: rejectedOps.value.length, failed: syncError.value !== undefined, stuck: syncStuck.value, signedOut: AUTH_ENABLED && session.value === undefined, lastOk: lastSyncOk.value, now }, athensClock);
   if (live) text = live.keys.map((k) => (k.key === 'sync.pending' ? tn('sync.pending', k.n) : k.key === 'sync.refused' ? tn('sync.refused', k.n) : k.key === 'sync.last' ? t('sync.last', k.vars) : t(k.key))).join(' · ');
   const where = savedWhereNow();
   if (whereOnScreen.value > 0 && where !== undefined && text === t(where)) return null;

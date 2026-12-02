@@ -29,7 +29,7 @@ describe('ev-38 D-06: a worker whose access ended', () => {
     expect(recordMarks(ops).get('h1')).toBe('rejected');                       // not 'sent'
     expect(await db.job_harvest.get('h1')).toBeTruthy();                       // the record stays on the phone
     const now = Date.parse('2026-12-02T09:00:00Z');
-    const chip = syncChip({ connected: true, enabled: true, online: true, pending: 0, rejected: 1, failed: false, signedOut: false, lastOk: new Date(now).toISOString(), now }, () => '09:00');
+    const chip = syncChip({ connected: true, enabled: true, online: true, pending: 0, rejected: 1, failed: false, stuck: false, signedOut: false, lastOk: new Date(now).toISOString(), now }, () => '09:00');
     expect(chip?.keys).toContainEqual({ key: 'sync.refused', n: 1 });
     expect(chip?.keys.some((k) => k.key === 'sync.ok')).toBe(false);
     expect(chip?.tone).toBe('warn');

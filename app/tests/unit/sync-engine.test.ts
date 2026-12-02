@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { AppDB, type OutboxRow, type Row } from '../../src/db/schema';
 import { putMany, putRpc } from '../../src/repo';
 import { dismissRejected } from '../../src/repo/sync-apply';
-import { batches, pull, push, syncOnce, toWire, type PullAnswer, type Transport } from '../../src/sync/engine';
+import { STUCK_AFTER, batches, pull, push, syncOnce, toWire, type PullAnswer, type Transport } from '../../src/sync/engine';
 import { httpTransport } from '../../src/sync/http';
 import { queuedKey } from '../../src/ui/states';
 import { TEST_FARM_ID as F, newDb } from '../helpers/factories';
@@ -256,5 +256,76 @@ describe('the outbox after an ack (ev-51)', () => {
     first.close();
     const db = new AppDB(name); await db.open();
     expect((await db.outbox.get('o1'))!.row).toMatchObject({ phone: '6911112222' });
+  });
+});
+
+// hata-98: an op (or group) that keeps getting a transient answer stays pending and keeps being retried, but after STUCK_AFTER rounds in a row the phone says it is «stuck».
+describe('a transient hold that does not end (hata-98)', () => {
+  const busy = (ops: readonly Record<string, unknown>[]): Answer[] => ops.map((o) => ({ op_id: String(o.op_id), status: 'rejected', code: '40P01', reason: 'deadlock detected' }));
+  const one = async (id: string) => { const db = await newDb(); await putMany(db, [{ table: 'parcels', row: parcel(id), op: 'insert' }]); return db; };
+  it('the threshold is 5 rounds in a row', () => { expect(STUCK_AFTER).toBe(5); });
+  it('is «stuck» only from the STUCK_AFTER-th consecutive transient answer; before that it is only «held»; the op is never deleted and never refused', async () => {
+    const db = await one('s1');
+    const tr = server({ applyOps: async (ops) => busy(ops) });
+    for (let i = 1; i < STUCK_AFTER; i++) { const r = await push(db, tr, F); expect(r).toMatchObject({ sent: 0, rejected: 0, retry: 1 }); expect(r.stuck).toBeFalsy(); }
+    const r = await push(db, tr, F);
+    expect(r).toMatchObject({ sent: 0, rejected: 0, retry: 1, stuck: true });
+    const row = (await db.outbox.toArray())[0]!;
+    expect(row.status).toBe('pending'); expect(row.code).toBeUndefined();
+    expect((await push(db, tr, F)).stuck).toBe(true);   // and it keeps being retried: the next round asks the server again
+    expect(tr.sent).toHaveLength(0);
+  });
+  it('a stuck op that finally goes through is sent, acked, and the signal is gone', async () => {
+    const db = await one('s2'); let down = true;
+    const tr = server({ applyOps: async (ops) => (down ? busy(ops) : accept(ops)) });
+    for (let i = 0; i < STUCK_AFTER; i++) await push(db, tr, F);
+    down = false;
+    const r = await push(db, tr, F);
+    expect(r).toEqual({ sent: 1, rejected: 0 });
+    expect((await db.outbox.toArray())[0]!.status).toBe('acked');
+  });
+  it('a success in between resets the count: 4 holds, one clean round, 4 holds is not stuck', async () => {
+    const db = await one('s3'); let mode: 'busy' | 'ok' = 'busy';
+    const tr = server({ applyOps: async (ops) => (mode === 'busy' ? busy(ops) : accept(ops)) });
+    for (let i = 0; i < STUCK_AFTER - 1; i++) expect((await push(db, tr, F)).stuck).toBeFalsy();
+    mode = 'ok'; await push(db, tr, F);                                  // the op leaves the queue
+    await putMany(db, [{ table: 'parcels', row: parcel('s3b'), op: 'insert' }]); mode = 'busy';
+    for (let i = 0; i < STUCK_AFTER - 1; i++) expect((await push(db, tr, F)).stuck).toBeFalsy();
+  });
+  it('a round with nothing pending clears the count too', async () => {
+    const db = await one('s4'); const tr = server({ applyOps: async (ops) => busy(ops) });
+    for (let i = 0; i < STUCK_AFTER - 1; i++) await push(db, tr, F);
+    await db.outbox.clear();
+    expect(await push(db, tr, F)).toEqual({ sent: 0, rejected: 0 });
+    await putMany(db, [{ table: 'parcels', row: parcel('s4b'), op: 'insert' }]);
+    expect((await push(db, tr, F)).stuck).toBeFalsy();
+  });
+  it('a group is counted as one unit, by its group id', async () => {
+    const db = await newDb();
+    await putMany(db, [{ table: 'parcels', row: parcel('gg1'), op: 'insert' }, { table: 'parcels', row: parcel('gg2'), op: 'insert' }]);
+    const tr = server({ applyOps: async (ops) => busy(ops) });
+    for (let i = 1; i < STUCK_AFTER; i++) expect((await push(db, tr, F)).stuck).toBeFalsy();
+    expect(await push(db, tr, F)).toMatchObject({ retry: 1, stuck: true });
+    expect((await db.outbox.toArray()).map((o) => o.status)).toEqual(['pending', 'pending']);
+  });
+  it('a queued server call that keeps being held counts the same way', async () => {
+    const db = await newDb();
+    await putRpc(db, F, 'complete_spray_job', 'jobS', { p_job: 'jobS' });
+    const tr = server({ rpc: async () => ({ ok: false, code: '55P03', reason: 'could not obtain lock' }) });
+    for (let i = 1; i < STUCK_AFTER; i++) expect((await push(db, tr, F)).stuck).toBeFalsy();
+    expect(await push(db, tr, F)).toMatchObject({ retry: 1, stuck: true });
+    expect((await db.outbox.toArray())[0]!.status).toBe('pending');
+  });
+  it('40001 never counts: it is a refusal on the first answer, not a hold', async () => {
+    const db = await one('s5');
+    const tr = server({ applyOps: async (ops) => ops.map((o) => ({ op_id: String(o.op_id), status: 'rejected' as const, code: '40001', reason: 'conflict: changed on another phone' })) });
+    const r = await push(db, tr, F);
+    expect(r).toEqual({ sent: 0, rejected: 1 });
+    expect((await db.outbox.toArray())[0]!.status).toBe('rejected');
+  });
+  it('syncOnce hands the hold and the stuck flag on to the runner', async () => {
+    const db = await one('s6'); const tr = server({ applyOps: async (ops) => busy(ops) });
+    for (let i = 1; i < STUCK_AFTER; i++) expect(await syncOnce(db, tr, F)).toMatchObject({ retry: 1, stuck: false });
+    expect(await syncOnce(db, tr, F)).toMatchObject({ retry: 1, stuck: true });
   });
 });

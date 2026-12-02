@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { DEMO_FARM_ID } from '../../src/config';
 import type { OutboxRow, Row } from '../../src/db/schema';
 import { putMany } from '../../src/repo';
-import { batches, type Transport } from '../../src/sync/engine';
+import { STUCK_AFTER, batches, type Transport } from '../../src/sync/engine';
 import { canGoLive, goLive, goLiveItems, loadSyncFlag, setSyncFlag, syncEnabled } from '../../src/sync/golive';
 import { uploadMedia } from '../../src/sync/media';
 import { makeBackup } from '../../src/repo/backup';
@@ -85,6 +85,16 @@ describe('the first full upload', () => {
     expect(r).toMatchObject({ ok: false, step: 'push' });
     expect(tr.calls).not.toContain('pull');
     expect((await db.outbox.toArray())[0].status).toBe('pending');
+  });
+  it('hata-98: the same op held again and again is reported as stuck after STUCK_AFTER tries, and is still pending (never deleted, never refused)', async () => {
+    const db = await newDb();
+    await putMany(db, [{ table: 'parcels', row: parcel('p1'), op: 'insert' }]);
+    const tr = server({ applyOps: async (ops) => (ops.length === 0 ? [] : ops.map((o) => ({ op_id: String(o.op_id), status: 'rejected' as const, code: '40P01', reason: 'deadlock detected' }))) });
+    for (let i = 1; i < STUCK_AFTER; i++) { const r = await goLive(db, tr, F, undefined); expect(r.ok === false && r.message).not.toMatch(/stuck/); }
+    const r = await goLive(db, tr, F, undefined);
+    expect(r).toMatchObject({ ok: false, step: 'push', message: expect.stringMatching(/stuck/) });
+    const row = (await db.outbox.toArray())[0]!;
+    expect(row.status).toBe('pending'); expect(row.code).toBeUndefined();
   });
   it('an interrupted upload continues where it stopped: the sent records are not sent again', async () => {
     const db = await newDb();
