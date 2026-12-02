@@ -12,6 +12,23 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-02 11:06 Atina — yönetici koşusu 20261202-0906
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu, 09:00'dan sonraki ilk koşu; kod işi yerine günlük tasarım incelemesi yapıldı. Hiçbir geliştirme ajanı çalışmadı.
+2. **Senin için faydası:** Dün sabahtan bu yana birleşen ekran değişiklikleri (Σήμερα, Παραγγελίες, müşteri sayfası, işçi ekranı) tasarım planıyla karşılaştırıldı; plandan uzak kalan yerler aşağıda.
+3. **Ne denendi, ne başarısız oldu:** Ekranlar 375 px, tam sezon Demo ile açılıp ölçüldü (bu ortamda iPhone tarayıcısı yok; ölçüm Chromium ile). Ekran yüksekliği bekçisi ve «ilk ekran» testleri yerelde 6/6 yeşil. Main yeşil (son birleşme #967, bütün kontroller başarılı). Başarısız bir şey yok.
+4. **Önerim:** Sıradaki onaylı iş **hata-61** (geri tuşu kaydı, test); bir sonraki koşu onu alır.
+5. **Senden gereken karar:** (a) #922 (hata-63, SQL) birleştirme ve yükleme senin elinde; (b) #934 (Σήμερα B) için önce/sonra resmi yok, önizleme adresinden `?today=b` ile bakman gerekiyor; (c) Παραγγελίες sekmesi 5.133 px uzunluğunda ve planda bunun için bir boy hedefi yok. Bir hedef ve kısaltma işi açılsın mı?
+
+**Tasarım tutanağı (2 Aralık):**
+- «Σήμερα»: sıra plana uygun (Συνθήκες kartı: hava, 5 gün, Επανείσοδος, «Άγνωστη αναμονή», Μητρώο satırı → iki düğme → Κοπή → yükleme satırı → Εργασίες → «Τι έγινε σήμερα»). Yükseklik 2.013 px (hedef ≤ 1.800), ilk iş 1.145 px'te (hedef ≤ 1.000). Bütçeyle aynı, büyüme yok.
+- «Σήμερα» ve Παραγγελίες (sapma): «σε αναμονή» satırları koyu kırmızı ve kilitli çiziliyor. Planda koyu kırmızı ve kilit yalnız «kesme / girme» demek, bekleme için açık renk ve kum saati var → dv-30.
+- Παραγγελίες (dv-11, hata-76/79/84/88/89): plandaki sıra tutuyor, haftalık çubuklarda «λείπουν» sayısı yok (uygun). Sayfa 5.133 px ve çok sayıda «άγνωστο» satırı var, boy bütçesi yok → karar (c).
+- İşçi ekranı: 3.146 px (hedef ≤ 2.000), ilk kendi işi 1.212 px'te (hedef ≤ 450). Hâlâ sekme çubuğu ve işçi seçici var, veri kartı açık. hata-65 Επανείσοδος satırını en üste aldı (plana uygun), boy bütçesi bu yüzden kayıtlı olarak arttı → dv-22 (ertelendi).
+- Αποθήκη 6.694 px (hedef ≤ 3.500) → dv-17. Ürün sayfası 982 px (hedef ≤ 2.000, uygun). Tarla sayfası 3.002 px (hedef ≤ 2.800) → dv-20.
+- Açık önizleme [#934](https://github.com/seaevill/Aloni/pull/934) (Σήμερα B): tüm kontroller yeşil. Bu önizlemede önce/sonra resmi yok; önizleme kuralı resim istiyor. Sıra değiştirilmedi. Bu kayıt resim içermez.
+
+PR'lar: [#922](https://github.com/seaevill/Aloni/pull/922) (seni bekliyor), [#934](https://github.com/seaevill/Aloni/pull/934) (önizleme). Kod işi: 2 Aralık 2/4 (değişmedi). Yoğun mod bitti, zincirleme yok. Birleşti ≠ canlıda.
+
 ## 2026-12-02 08:58 Atina — yönetici koşusu 20261202-0607
 1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Bulutta bazen gece saatlerinde kırmızı çıkan «Σήμερα hava satırı sayıları» testi artık beş sabit saatte (öğle, Atina gece yarısının iki yanı, kış ve yaz) deneniyor ve saatlik satırları okumadan önce bekliyor. Tarla kaydından sonra sayfayı yeniden açan yedi teste de «geri hareketi bitsin» beklemesi eklendi.
 2. **Senin için faydası:** Gece koşuları bu testler yüzünden boşuna durmasın; kırmızı görünce gerçek bir sorun olsun.
