@@ -13,6 +13,8 @@ export interface KlouvesOrders {
   /** Per day → client id → product id → crates (kept as read; quarters only). Absent in an import made before the dispatch list existed. */
   days?: Record<string, Record<string, Record<string, number>>>;
   clients?: Array<{ id: string; name: string }>;
+  /** hata-76: the lines the owner cancelled on this phone (before the server tables are on): they are taken out of `days` and `weeks`, and kept here so the client page can still show them as cancelled. */
+  cancelled?: Array<{ d: string; client: string; product: string; n: number }>;
 }
 export type ParseResult = { ok: true; orders: KlouvesOrders } | { ok: false };
 

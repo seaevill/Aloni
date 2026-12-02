@@ -238,7 +238,9 @@ h3 .count { display:inline-block; min-width:var(--sp-24); padding:0 var(--sp-6);
 
 .pick { display:inline-flex; align-items:center; gap:var(--sp-8); text-align:start; }
 /* hata-27: a chip's text (crop, date, «🔒 … άγνωστο») breaks between words, never inside one («Μαϊντα-νός» read as clipped). overflow-wrap (from .seg button) still breaks a word that cannot fit a line at all. */
-.pick > span { hyphens:manual; -webkit-hyphens:manual; }
+.pick > span { hyphens:manual; -webkit-hyphens:manual; min-width:0; }
+/* hata-59: «Μαϊντανός Προγραμματισμένη» needs 192 px, a half-row chip is 136–164: the planned chip takes the whole row, so its long word stays whole (min-width:0 above is the safety net: the text can never leave the chip) */
+.seg button.pick.wide { grid-column:1 / -1; }
 
 /* «ready offline»: a short note that moves nothing (fixed) and takes no taps. hata-24b: it sits OVER THE TAB BAR (chrome, not content), never over the page: floating above the bar hid the cards and buttons under it. A touch anywhere dismisses it (UpdateBar), otherwise it goes by itself. */
 .offline-note { position:fixed; inset-block-end:0; inset-inline:0; margin:0; box-sizing:border-box; min-block-size:calc(var(--tap) + var(--bw-1) + env(safe-area-inset-bottom)); max-block-size:calc(var(--tap) + var(--bw-1) + env(safe-area-inset-bottom)); overflow:hidden; padding:0 var(--sp-16) env(safe-area-inset-bottom); display:flex; align-items:center; justify-content:center; text-align:center; border-radius:0; z-index:11; pointer-events:none; background:var(--card); border-block-start:var(--bw-1) solid var(--line); }
