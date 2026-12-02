@@ -1,7 +1,7 @@
 import { rejectedOps } from '../repo';
 import { t, type I18nKey } from '../i18n';
 import { explainRejection, isConflict } from '../sync/rejection';
-import { ConflictTyped } from './ConflictTyped';
+import { ConflictTyped } from './ConflictTypedLazy';
 import { DetailSheet } from './ds/DetailSheet';
 import { Icon } from './icons/Icon';
 import { registerSheet, type SheetProps } from './sheets';
@@ -20,7 +20,7 @@ function RefusedSheet({ id, close }: SheetProps) {
             <h3>{e.what === undefined ? o.table : t(e.what as I18nKey)}</h3>
             <p data-testid="refused-why">{t(e.why as I18nKey)}</p>
             <p data-testid="refused-fix">{t(e.fix as I18nKey)}</p>
-            {isConflict(o.code, o.reason) ? <ConflictTyped op={o} testid="refused-typed" /> : <p class="ds-muted">{t('rejected.kept')}</p>}
+            {isConflict(o.code, o.reason) ? <ConflictTyped op={o} testid="refused-typed" kept={<p class="ds-muted">{t('rejected.kept')}</p>} /> : <p class="ds-muted">{t('rejected.kept')}</p>}
             {e.raw !== '' && <p class="ds-muted" data-testid="refused-raw">{t('rejected.raw', { reason: e.raw })}</p>}
           </section>
         );

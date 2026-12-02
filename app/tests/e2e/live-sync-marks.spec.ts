@@ -84,25 +84,49 @@ test('a refused record says so; a tap explains it in plain Greek and says it is 
   await expect(page.getByText('Απορριφθέν χωράφι').first()).toBeVisible();          // nothing was lost
 });
 
-// ev-38 (SHOULD 2): after a refusal for conflict the phone shows the server's version, so «it stays on the phone» would be false. The refused sheet shows what the person typed instead (read-only, only the differing fields).
+// ev-38 (SHOULD 2): after a refusal for conflict the phone shows the server's version, so «it stays on the phone» would be false. The refused sheet shows what the person typed instead (read-only, only the differing fields,
+// in the farmer's words: Greek labels, the Greek decimal comma, never a column name). Where there is nothing to show (a queued call, an innocent op of a rolled-back group) the old sentence stays.
+async function seed(page: Page, ops: 'typed' | 'nothing-to-show') {
+  await page.evaluate((mode) => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => {
+    const tx = r.result.transaction(['parcels', 'outbox'], 'readwrite'); const q = tx.objectStore('parcels').getAll();
+    q.onsuccess = () => { const row = q.result[0] as Record<string, unknown>; const base = { farm_id: row.farm_id, device_id: 'd', actor_id: 'a', status: 'rejected', code: '40001', at: '2999-01-01T00:00:00.000Z' };
+      if (mode === 'typed') {
+        tx.objectStore('outbox').put({ ...base, op_id: 'conflict-op', table: 'parcels', row_id: row.id, op: 'update', row: { ...row, name: 'Δικό μου όνομα', area_str: '0.8', updated_at: '2999-01-01T00:00:00.000Z', deleted_at: '2999-01-01T00:00:00.000Z' }, reason: 'conflict: x', seq: 9999 });
+        tx.objectStore('parcels').put({ ...row, name: 'Όνομα από άλλο τηλέφωνο', area_str: '0.5' });
+      } else {
+        tx.objectStore('outbox').put({ ...base, op_id: 'rpc-op', table: 'rpc:claim_job', row_id: 'j1', op: 'insert', row: { job_id: 'j1' }, reason: 'group rolled back: ' + 'conflict: x', seq: 9998 });
+        tx.objectStore('outbox').put({ ...base, op_id: 'innocent-op', table: 'parcels', row_id: row.id, op: 'update', row, reason: 'group rolled back: conflict: x', seq: 9999 });   // its row IS still on the phone, equal to what it sent
+      } };
+    tx.oncomplete = () => done(); }; }), ops);
+  await page.reload();
+}
+
 test('a refusal for conflict does not say the record stays on the phone; it shows what was typed next to what the phone shows now', async ({ page }) => {
   await mock(page);
   await goLive(page);
-  await page.evaluate(() => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => {
-    const tx = r.result.transaction(['parcels', 'outbox'], 'readwrite'); const q = tx.objectStore('parcels').getAll();
-    q.onsuccess = () => { const row = q.result[0] as Record<string, unknown>;
-      tx.objectStore('outbox').put({ op_id: 'conflict-op', farm_id: row.farm_id, table: 'parcels', row_id: row.id, op: 'update', row: { ...row, name: 'Δικό μου όνομα' }, device_id: 'd', actor_id: 'a', at: '2999-01-01T00:00:00.000Z', status: 'rejected', code: '40001', reason: 'conflict: this record was changed on another phone after the version this phone had', seq: 9999 });
-      tx.objectStore('parcels').put({ ...row, name: 'Όνομα από άλλο τηλέφωνο' }); };
-    tx.oncomplete = () => done(); }; }));
-  await page.reload();
+  await seed(page, 'typed');
   await page.locator('nav.tabs [data-tab="parcels"]').click();
   await page.getByTestId('mark-rejected').click();
   const sheet = page.getByTestId('sheet-refused');
   await expect(sheet.getByTestId('refused-why')).toContainText('άλλαξε σε άλλο τηλέφωνο');
-  await expect(sheet.getByTestId('refused-typed-line')).toHaveCount(1);
-  await expect(sheet.getByTestId('refused-typed')).toContainText('Δικό μου όνομα');
-  await expect(sheet.getByTestId('refused-typed')).toContainText('Όνομα από άλλο τηλέφωνο');
+  const typed = sheet.getByTestId('refused-typed');
+  await expect(sheet.getByTestId('refused-typed-line')).toHaveCount(2);                // the name and the area; the archive mark and the time are bookkeeping, not listed
+  await expect(typed).toContainText('Όνομα χωραφιού: εσείς «Δικό μου όνομα» · τώρα «Όνομα από άλλο τηλέφωνο»');
+  await expect(typed).toContainText('Εμβαδόν: εσείς «0,8\u00A0στρ.» · τώρα «0,5\u00A0στρ.»');   // the Greek decimal comma, never «0.8», never a column name
+  for (const raw of ['area_str', 'deleted_at', 'updated_at', '2999']) await expect(typed).not.toContainText(raw);
   await expect(sheet).not.toContainText('παραμένει στο τηλέφωνο');
-  await sheet.getByTestId('refused-typed').scrollIntoViewIfNeeded();
+  await typed.scrollIntoViewIfNeeded();
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/refused-conflict-375-el.png` });   // a local look at the sheet; CI sets nothing
+});
+
+test('nothing to show after a conflict (a queued call, an innocent op of a rolled-back group): no crash, and the record «stays on the phone» line stays', async ({ page }) => {
+  const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await mock(page);
+  await goLive(page);
+  await seed(page, 'nothing-to-show');
+  const lines = page.getByTestId('sync-rejected-line');
+  await expect(lines).toHaveCount(2);
+  for (let i = 0; i < 2; i++) await expect(lines.nth(i)).toContainText('παραμένει στο τηλέφωνο');
+  await expect(page.getByTestId('rejected-typed')).toHaveCount(0);
+  expect(errors).toEqual([]);
 });
