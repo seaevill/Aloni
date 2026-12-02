@@ -44,7 +44,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        skipWaiting: false, clientsClaim: false,
+        skipWaiting: false, clientsClaim: false, importScripts: ['sw-heal.js'],      // sw-heal.js (hata-97): skips the waiting step ONLY when the previous version provably cannot start
         globPatterns: ['**/*.{js,css,html,png,svg,webmanifest,woff2}'], navigateFallback: '/index.html',
         // the Hindi font (121 kB) is for worker phones only: it is not part of the first install (that made every owner phone download it); it is cached the first time it is used and then works offline
         globIgnores: ['**/noto-sans-devanagari-*.woff2'],
