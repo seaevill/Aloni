@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-01",
+  "guncelleme": "2026-12-02",
   "son_denetim": {
-    "pr": "896",
-    "sha": "ae4faa34628f7c7b0013036bef5b8ac6c4299283",
-    "takim": "aloni-gelistirme (ar-21a)",
-    "karar": "ONAY (tsc + vitest 1309 yeşil, 5 e2e dosyası Chromium'da yeşil; sır yok; mevcut test gevşetilmedi; defter birleştirmesi iki satırı da korudu)"
+    "pr": "954",
+    "sha": "a71e9b7eaec39478aec9a2b3dde5b41f30f97fd5",
+    "takim": "aloni-gelistirme (hata-84)",
+    "karar": "ONAY (CI 9/9 yeşil bu SHA'da, iki koşu; bütçe düşürmesi gerçek; gevşetme yok). pe-2 gecesinin incelemeleri sağ kolun defterinden sayıldı (bekçi ajanlarının checkout'a yazma izni yoktu)."
   },
   "denetim_sayaci": {
-    "onay": 86,
-    "red": 7
+    "onay": 136,
+    "red": 8
   }
 }
