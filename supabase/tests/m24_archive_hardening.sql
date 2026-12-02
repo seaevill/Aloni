@@ -8,8 +8,7 @@
 \set e4 'reset role; set role authenticated; set test.uid = ''00000000-0000-0000-0000-000000004404'';'
 \set e5 'reset role; set role authenticated; set test.uid = ''00000000-0000-0000-0000-000000004405'';'
 \set e7 'reset role; set role authenticated; set test.uid = ''00000000-0000-0000-0000-000000004407'';'
-:sup
-create function m24_u(n int) returns uuid language sql immutable as $$ select ('00000000-0000-0000-0000-00000000440' || n)::uuid $$;
+:sup create function m24_u(n int) returns uuid language sql immutable as $$ select ('00000000-0000-0000-0000-00000000440' || n)::uuid $$;
 create function m24_w(x text) returns uuid language sql immutable as $$ select ('bbbbbbbb-0000-0000-0000-0000000044' || x)::uuid $$;
 create function m24_active(n int, f uuid default '11111111-1111-1111-1111-111111111111') returns boolean language sql security definer as $$ select active from farm_members where farm_id = f and user_id = m24_u(n) $$;
 create function m24_op(op text, w uuid, n int, upd timestamptz, del timestamptz) returns jsonb language sql as $$ select jsonb_build_array(jsonb_build_object('op_id', op::uuid, 'table', 'workers', 'op', 'update',
@@ -31,8 +30,7 @@ begin
   insert into day_notes(farm_id, for_day, text) values (f, '2026-11-25', 'note 44 farm 1'), (f2, '2026-11-25', 'note 44 farm 2');
   if (select assigned_to from jobs where id = 'eeeeeeee-0000-0000-0000-0000000044a3') is distinct from m24_u(3) then raise exception '(S-setup) the S-03 job is not assigned'; end if;
 end $$;
-:own
-insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'noacct.e2@example.org', m24_w('e2'));
+:own insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'noacct.e2@example.org', m24_w('e2'));
 :sup
 -- S-03 setup: a roster archived BEFORE 0043 existed = the trigger did not run (switched off here): the member stays active, an open invitation and an open job stay behind
 insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'pre.e3@example.org', m24_w('e3'));
@@ -65,18 +63,15 @@ do $$ begin
   update workers set deleted_at = now() where id = m24_w('e2');
   if exists (select 1 from invitations where worker_id = m24_w('e2') and accepted_at is null and expires_at > now()) then raise exception '(S-02A) the invitation of an archived roster row (no account yet) is still open'; end if;
 end $$;
-:e2
-do $$ begin begin perform accept_invitation(); raise exception '(S-02A) the invitation of an archived roster row was accepted'; exception when no_data_found then null; end; end $$;
+:e2 do $$ begin begin perform accept_invitation(); raise exception '(S-02A) the invitation of an archived roster row was accepted'; exception when no_data_found then null; end; end $$;
 :sup
 do $$ begin
   if exists (select 1 from farm_members where user_id = m24_u(2)) then raise exception '(S-02A) a membership was created from the invitation of an archived roster row'; end if;
   if (select user_id from workers where id = m24_w('e2')) is not null then raise exception '(S-02A) an archived roster row was linked to an account'; end if;
 end $$;
 insert into workers(id, farm_id, name) values (m24_w('fe'), '11111111-1111-1111-1111-111111111111', 'S02 pending again');      -- the owner's NEW, deliberate invitation (a new roster row) is a separate flow and works
-:own
-insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'noacct.e2@example.org', m24_w('fe'));
-:e2
-do $$ begin perform accept_invitation(); if (select count(*) from parcels) < 1 then raise exception '(S-02A) the new invitation did not give access'; end if; end $$;
+:own insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'noacct.e2@example.org', m24_w('fe'));
+:e2 do $$ begin perform accept_invitation(); if (select count(*) from parcels) < 1 then raise exception '(S-02A) the new invitation did not give access'; end if; end $$;
 
 -- ===== S-03A: rosters archived BEFORE 0043 (member still active); the one-time backfill closes exactly those, once =====
 :sup
@@ -100,8 +95,7 @@ begin
   n2 := private.close_archived_roster_access();
   if n2 <> 0 or n1 < 1 or (select count(*) from farm_members where active) <> act then raise exception '(S-03A) not idempotent or nothing closed (first %, second %)', n1, n2; end if;
 end $$;
-:own
-do $$ begin begin perform private.close_archived_roster_access(); raise exception '(S-03A) an owner can call the backfill'; exception when insufficient_privilege then null; end; end $$;
+:own do $$ begin begin perform private.close_archived_roster_access(); raise exception '(S-03A) an owner can call the backfill'; exception when insufficient_privilege then null; end; end $$;
 
 -- ===== S-04: the archived worker's token is still valid; the SERVER refuses everything =====
 :e4
@@ -109,8 +103,7 @@ do $$ begin
   if (select count(*) from parcels) < 1 or (select count(*) from jobs where id = 'eeeeeeee-0000-0000-0000-0000000044a4') <> 1 then raise exception '(S-04 control) an active worker cannot see the farm'; end if;
   insert into job_harvest(cut_by, farm_id, planting_id, crates_str, harvested_at) values (m24_w('e4'), '11111111-1111-1111-1111-111111111111', 'dddddddd-0000-0000-0000-0000000044a1', 1, now() - interval '3 hours');      -- control: harvest works while active
 end $$;
-:own
-update workers set deleted_at = now() where id = m24_w('e4');
+:own update workers set deleted_at = now() where id = m24_w('e4');
 :e4
 do $$
 declare f constant uuid := '11111111-1111-1111-1111-111111111111'; t text; n int; r jsonb;
@@ -135,10 +128,8 @@ do $$ begin
 end $$;
 
 -- ===== S-05: the same account's other live access stays; history and audit stay =====
-:e5
-insert into job_harvest(cut_by, farm_id, planting_id, crates_str, harvested_at) values (m24_w('e5'), '11111111-1111-1111-1111-111111111111', 'dddddddd-0000-0000-0000-0000000044a1', 1, now() - interval '4 hours');
-:own
-update workers set deleted_at = now() where id = m24_w('e5');
+:e5 insert into job_harvest(cut_by, farm_id, planting_id, crates_str, harvested_at) values (m24_w('e5'), '11111111-1111-1111-1111-111111111111', 'dddddddd-0000-0000-0000-0000000044a1', 1, now() - interval '4 hours');
+:own update workers set deleted_at = now() where id = m24_w('e5');
 :e5
 do $$ begin
   if (select count(*) from parcels where farm_id = '11111111-1111-1111-1111-111111111111') <> 0 then raise exception '(S-05) farm 1 still readable after the archive there'; end if;
@@ -156,12 +147,10 @@ do $$ begin
 end $$;
 
 -- ===== S-06: closed for another reason, double archive, archive/undo/re-invite, a replayed undo =====
-:own
-update workers set deleted_at = now() where id = m24_w('e6');
+:own update workers set deleted_at = now() where id = m24_w('e6');
 update workers set deleted_at = now() + interval '1 second' where id = m24_w('e6');                                              -- a double archive is a no-op
 update workers set deleted_at = null, updated_at = now() + interval '2 seconds' where id = m24_w('e6');
-:sup
-do $$ begin if m24_active(6) is not false or (select deleted_at from workers where id = m24_w('e6')) is not null then raise exception '(S-06) an undo opened a membership that was closed for another reason (or the row was not un-archived)'; end if; end $$;
+:sup do $$ begin if m24_active(6) is not false or (select deleted_at from workers where id = m24_w('e6')) is not null then raise exception '(S-06) an undo opened a membership that was closed for another reason (or the row was not un-archived)'; end if; end $$;
 :own
 do $$
 declare undo jsonb := m24_op('44444444-0000-4000-8000-000000000061', m24_w('e7'), 7, clock_timestamp(), null); r jsonb;
@@ -174,10 +163,8 @@ begin
   r := apply_ops(undo);                                                                                                              -- the old undo op arrives AGAIN (a retry / a stale outbox)
   if r->0->>'status' is distinct from 'duplicate' or m24_active(7) is not false then raise exception '(S-06) a replayed undo was not a duplicate or re-opened the membership: %', r; end if;
 end $$;
-:sup
-insert into workers(id, farm_id, name) values (m24_w('ff'), '11111111-1111-1111-1111-111111111111', 'S06 re-hired');
-:own
-insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'rehire.e7@example.org', m24_w('ff'));
+:sup insert into workers(id, farm_id, name) values (m24_w('ff'), '11111111-1111-1111-1111-111111111111', 'S06 re-hired');
+:own insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'rehire.e7@example.org', m24_w('ff'));
 :e7
 do $$ begin
   if (select count(*) from parcels) <> 0 then raise exception '(S-06) locked-in expected before the re-hire'; end if;
