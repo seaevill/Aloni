@@ -20,6 +20,8 @@
   Cache-Control: no-cache
 /workbox-*
   Cache-Control: no-cache
+/boot-watchdog.js
+  Cache-Control: no-cache
 
 # Hashed build files never change under the same name.
 /assets/*
