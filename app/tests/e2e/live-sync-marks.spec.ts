@@ -83,3 +83,26 @@ test('a refused record says so; a tap explains it in plain Greek and says it is 
   await page.getByTestId('sheet-close').click();
   await expect(page.getByText('Απορριφθέν χωράφι').first()).toBeVisible();          // nothing was lost
 });
+
+// ev-38 (SHOULD 2): after a refusal for conflict the phone shows the server's version, so «it stays on the phone» would be false. The refused sheet shows what the person typed instead (read-only, only the differing fields).
+test('a refusal for conflict does not say the record stays on the phone; it shows what was typed next to what the phone shows now', async ({ page }) => {
+  await mock(page);
+  await goLive(page);
+  await page.evaluate(() => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => {
+    const tx = r.result.transaction(['parcels', 'outbox'], 'readwrite'); const q = tx.objectStore('parcels').getAll();
+    q.onsuccess = () => { const row = q.result[0] as Record<string, unknown>;
+      tx.objectStore('outbox').put({ op_id: 'conflict-op', farm_id: row.farm_id, table: 'parcels', row_id: row.id, op: 'update', row: { ...row, name: 'Δικό μου όνομα' }, device_id: 'd', actor_id: 'a', at: '2999-01-01T00:00:00.000Z', status: 'rejected', code: '40001', reason: 'conflict: this record was changed on another phone after the version this phone had', seq: 9999 });
+      tx.objectStore('parcels').put({ ...row, name: 'Όνομα από άλλο τηλέφωνο' }); };
+    tx.oncomplete = () => done(); }; }));
+  await page.reload();
+  await page.locator('nav.tabs [data-tab="parcels"]').click();
+  await page.getByTestId('mark-rejected').click();
+  const sheet = page.getByTestId('sheet-refused');
+  await expect(sheet.getByTestId('refused-why')).toContainText('άλλαξε σε άλλο τηλέφωνο');
+  await expect(sheet.getByTestId('refused-typed-line')).toHaveCount(1);
+  await expect(sheet.getByTestId('refused-typed')).toContainText('Δικό μου όνομα');
+  await expect(sheet.getByTestId('refused-typed')).toContainText('Όνομα από άλλο τηλέφωνο');
+  await expect(sheet).not.toContainText('παραμένει στο τηλέφωνο');
+  await sheet.getByTestId('refused-typed').scrollIntoViewIfNeeded();
+  if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/refused-conflict-375-el.png` });   // a local look at the sheet; CI sets nothing
+});

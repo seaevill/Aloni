@@ -487,6 +487,8 @@
   "rejected.fix.sign_in": "Συνδεθείτε ξανά. Αν επιμένει, ενημερώστε τον ιδιοκτήτη.",
   "rejected.fix.tell_owner": "Ενημερώστε τον ιδιοκτήτη· η εγγραφή δεν χάθηκε.",
   "rejected.kept": "Η εγγραφή παραμένει στο τηλέφωνο· δεν στάλθηκε στον διακομιστή.",
+  "rejected.typed.title": "Αυτό που είχατε γράψει",
+  "rejected.typed.line": "{field}: εσείς «{typed}» · τώρα «{now}»",
   "rejected.raw": "Λόγος από τον διακομιστή: {reason}",
   "signin.title": "Σύνδεση",
   "signin.email": "Email",

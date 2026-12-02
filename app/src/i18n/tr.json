@@ -487,6 +487,8 @@
   "rejected.fix.sign_in": "Yeniden giriş yapın. Sürerse sahibe haber verin.",
   "rejected.fix.tell_owner": "Sahibe haber verin; kayıt kaybolmadı.",
   "rejected.kept": "Kayıt telefonda duruyor; sunucuya gönderilmedi.",
+  "rejected.typed.title": "Girdiğiniz değerler",
+  "rejected.typed.line": "{field}: siz «{typed}» · şimdi «{now}»",
   "rejected.raw": "Sunucunun nedeni: {reason}",
   "signin.title": "Giriş",
   "signin.email": "E-posta",
