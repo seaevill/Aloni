@@ -50,11 +50,15 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
   O2: { start: (p) => ownerStart(p), run: async (c, page) => {
     await c.tap(page.locator('nav.tabs [data-tab="orders"]'));
     await c.see(page.locator('[data-testid="loads-panel"] h2'));
+    await expect(tid(page, 'tomorrow-row').first()).toBeVisible();   // the read-only parts must have something to read: an emptied board would otherwise pass as a «lower» scroll
+    expect(await tid(page, 'tomorrow-row').count()).toBeGreaterThan(0);
     for (const row of await tid(page, 'tomorrow-row').all()) await c.see(row);
     await c.see(tid(page, 'dispatch-date'));
+    expect(await tid(page, 'dispatch-client').count()).toBeGreaterThan(0);
     for (const client of await tid(page, 'dispatch-client').all()) await c.see(client);
     await c.tap(tid(page, 'dispatch-tomorrow'), true);
     await c.see(tid(page, 'dispatch-date'));
+    expect(await tid(page, 'dispatch-client').count()).toBeGreaterThan(0);
     for (const client of await tid(page, 'dispatch-client').all()) await c.see(client);
   } },
   // O4: the owner records a harvest: 12 crates of Σπανάκι from Μεγάλος Κάμπος, cut by Νίκος, to the store
@@ -89,7 +93,9 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
     await c.tap(page.locator('nav.tabs [data-tab="orders"]'));
     await c.see(page.locator('[data-testid="loads-panel"] h2'));
     await c.see(tid(page, 'dispatch-date'));
+    expect(await tid(page, 'dispatch-client').count()).toBeGreaterThan(0);   // see O2: an emptied dispatch list must not pass as a lower scroll
     for (const client of await tid(page, 'dispatch-client').all()) await c.see(client);
+    expect(await tid(page, 'tomorrow-open').filter({ hasText: 'Σπανάκι' }).count()).toBeGreaterThan(0);
     await c.tap(tid(page, 'tomorrow-open').filter({ hasText: 'Σπανάκι' }), true);
     const sheet = page.locator('.ds-sheet').last();
     const btn = sheet.getByTestId('tomorrow-loaded').first();
