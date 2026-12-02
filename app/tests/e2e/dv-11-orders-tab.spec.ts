@@ -23,7 +23,8 @@ test('five tabs; Παραγγελίες opens the day in one tap: board, dispatc
   await openOrders(page); await expect(page.locator('nav.tabs [data-tab="orders"]')).toHaveAttribute('aria-current', 'page'); await expect(page).toHaveURL(/#\/demo\/orders/);
   await page.getByTestId('orders-file').setInputFiles(FILE);
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();           // the board is on the tab itself: no second tap
-  await page.getByTestId('dispatch-tomorrow').click(); await expect(page.getByTestId('dispatch-client')).toHaveCount(2);
+  await page.getByTestId('dispatch-tomorrow').click();
+  for (const name of ['Λαϊκή Νίκαιας', 'Μανάβικο Νίκος']) await expect(page.getByTestId('dispatch-client').filter({ hasText: name })).toHaveCount(1);      // hata-80: the import adds its two clients; the Demo's own typed orders stay (before, the import replaced them)
   const ids = ['loads-panel', 'dispatch', 'store-stock', 'today-numbers', 'open-customers'];
   const tops = await page.evaluate((list) => list.map((id) => { const r = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect(); return r ? r.top + window.scrollY : -1; }), ids);
   expect(tops.every((x) => x >= 0) && [...tops].sort((a, b) => a - b).join() === tops.join(), `${ids.join(' < ')}: ${tops.join(', ')}`).toBe(true);
