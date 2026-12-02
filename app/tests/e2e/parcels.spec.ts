@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { settleHistory } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
 
 test('add a parcel offline (typed στρ. kept exactly), keep it after reload, archive and undo, no dialog', async ({ page, context }) => {
@@ -24,6 +25,7 @@ test('add a parcel offline (typed στρ. kept exactly), keep it after reload, a
   await page.getByTestId('parcel-save').click();
 
   await expect(page.getByTestId('toast')).toContainText('αποθηκεύτηκε'); // saved, with a 5 s «Αναίρεση»
+  await settleHistory(page);                                                // the saved form leaves with history.back(); the reload below must not meet it half done (hata-60)
   const card = page.locator('main .card');
   await expect(card).toContainText('Κάτω Κάμπος');
   await expect(card).toContainText('0,625 στρ.'); // not 0,63
