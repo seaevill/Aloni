@@ -693,9 +693,13 @@
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#992, 252552b): sayfa geçmiş kaydı çizen commit'te itilir (layout efekti); aynı commit'te yerine geçen sayfa kaydı devralır; yolda olan bir geri gezintisinin popstate'i en çok 500 ms beklenir, zamanlayıcı o beklemeye aittir. Birim + e2e eski kodda kırmızı; 140 mevcut geri/sayfa testi yeşil. hata-47'deki koruyucu bekleme yerinde (kaldırmak ayrı iş).",
+        "pr": 992
+      },
       "gosterim": false
     },
     {
@@ -2490,9 +2494,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#990, 46173bb): aynı işlem/grup 5 tur üst üste geçici cevap alırsa eşitleme çipinde uyarı satırı çıkar; kayıt silinmez, reddedilmez, her turda yeniden denenir; bekleyen varken lastSyncOk ilerlemez. Sayaç yalnız bellekte: uygulama yeniden açılınca sıfırlanır. Yeni Yunanca cümle «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» Bora onayına kadar sözlükte «προς έλεγχο».",
+        "pr": 990
+      },
       "gosterim": false
     },
     {
@@ -2511,6 +2519,30 @@
       "id": "hata-99",
       "baslik": "[Hata, küçük] İşçi ekranı Hintçe, sayfa sonu: yüzen «hazır/çevrimdışı» notu son düğmenin («काम वाली स्क्रीन से बाहर जाएँ») alt kenarına hafifçe biniyor (önceden de vardı; ilk dokunuşta kapanıyor). Geometri testiyle göster, düzelt.",
       "kaynak": "Bekçi #989 NIT, 2026-12-02",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-100",
+      "baslik": "[Test, dalgalı] today-b-preview.spec.ts:151 «B with many unknown waits at 430 px (en)» CI WebKit'te bir koşuda iki denemede de düştü, yeniden koşuda geçti; 320 px (el) varyantı da bir kez düştü. Nedeni bul (tahminle düzeltme yok), beklemesiz okumaları beklemeli yap; testi gevşetme.",
+      "kaynak": "#992 CI koşusu 46962086148, 2026-12-02",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-101",
+      "baslik": "[Hata, küçük] Άλλα → Demo yükle/sil: Demo kodu artık tembel parça (#993); parça indirilemezse (ör. ilk oturumda ısınma bitmeden çevrimdışı) düğme sessiz kalıyor. MoreSettings load()/deleteDemo() için catch ve mevcut hata/«yeniden dene» metni; testle göster.",
+      "kaynak": "Bekçi #993 SHOULD, 2026-12-02",
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
@@ -3825,7 +3857,8 @@
     "2 Aralık (hata-93, S-07): erişimi kapanan işçinin telefonundaki çiftlik verisi silinsin mi? Öneri: gönderilmemiş kayıt varsa asla silinmez; yoksa yalnız o çiftliğin verisi silinir, Demo'ya dokunulmaz.",
     "2 Aralık (ilk yükleme bütçesi): #974'ten sonra pay 19 bayt (208.981 / 209.000). Sınır yükseltilmedi; ekip tembel yüklemeyle yer açıyor. Sınırı bilerek yükseltmek istersen söyle; yoksa her yeni ilk ekran kodu önce yer açacak.",
     "2 Aralık akşam (hata-93, #988): erişimi kapanan işçi ekranındaki üç Yunanca cümle onayın: «Δεν έχετε πλέον πρόσβαση» · «Ο λογαριασμός σας δεν είναι πια ενεργός σε αυτό το κτήμα. Ό,τι δεν είχε σταλεί μένει στο τηλέφωνο και δεν σβήνεται.» · «Επικοινωνήστε με τον ιδιοκτήτη του κτήματος.» (sözlükteki κτήμα, ιδιοκτήτης, τηλέφωνο ile kuruldu). Hintçe metni Hintçe bilen biri okumalı.",
-    "2 Aralık akşam (pe-5): Σήμερα B'yi ?today=b ile dene. Varsayılan olsun mu; olursa «Το πιο σημαντικό σήμερα» cümlesi kalsın mı; telefonda uygulama içinden B'ye geçen bir anahtar ister misin?"
+    "2 Aralık akşam (pe-5): Σήμερα B'yi ?today=b ile dene. Varsayılan olsun mu; olursa «Το πιο σημαντικό σήμερα» cümlesi kalsın mı; telefonda uygulama içinden B'ye geçen bir anahtar ister misin?",
+    "2 Aralık gece (hata-98, #990): eşitleme çipindeki yeni cümle onayın: «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» (yeni sözcük yalnız «απασχολημένος»; geri kalanı onaylı sync metinlerinden). Hintçe karşılığı Hintçe bilen biri okumalı."
   ],
   "gunluk": {
     "tarih": "2026-12-02",

@@ -183,3 +183,6 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-02 · hata-95 · Koruma testi ancak koruduğu şeyi bozup testin düştüğünü görünce kanıtlanır (burada ısınma çağrısını kaldırınca kırmızı).
 - 2026-12-02 · ev-56 · Kabul testinde sayıyla değil kimlikle doğrula (op_id, row_id, tek tek durum) ve en az bir mutasyonla testin kırmızıya döndüğünü göster; bulunan gerçek hatayı yeşil pakete koyma, ayrı raporla.
 - 2026-12-02 · CI · Aynı SHA için iki koşu olursa eşzamanlılık kuralı birini iptal eder ve toplayıcı «check» failure görünür; karar için her kontrol adının EN SON koşusuna bak. Bir koşu 20 dakika sınırına takılırsa yalnız düşen işleri yeniden çalıştır.
+- 2026-12-02 · hata-61 · history.back() inene kadar kayıt itmek kaydı arkada bırakır; kaydı eşzamanlı itiyorsan yoldaki geri gezintisini de bekle ve bekleme zamanlayıcısını o beklemeye bağla (popstate gelince iptal). Önce pushState/back/popstate için zaman damgalı iz al, sonra çöz.
+- 2026-12-02 · #993 · Kodu tembel parçaya taşırken korumaları (DEMO_FARM_ID, isDemoKey, kuyruk ve yedek dışlama) taşınmayan katmanda bırak ve grep'le göster; ölçümde mutlak bayta değil main–PR farkına bak.
+- 2026-12-02 · hata-98 · Bir PR başka biri birleştirirken «dirty» olursa hiç CI koşusu başlamaz; 10 dakika beklemeden önce mergeable_state'e bak, kapat-aç yerine main'i birleştir.
