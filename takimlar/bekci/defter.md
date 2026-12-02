@@ -149,3 +149,9 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#920): "Başladı" ile "bitti" ayrımı getiren PR'da yazma noktasını (`markBackupDone`) grep ile say: tek çağıran onay fonksiyonuysa koruma delinemez; test düzenlemelerinde yalnız eklenen assert satırlarına bak, silinen yoksa gevşetme yoktur.
 
 - 2026-12-02 (#964): Zamanlamaya bağlı bir test düzeltmesinde bekleme yardımcısının sonsuz animasyonda asılıp asılmadığını kaynakta `infinite` aramasıyla doğrula; `expect.poll` zaman aşımıyla düştüğü için asılmaz, kırmızı düğüm görülmediyse PR gövdesinin bunu söylemesi yeterli kanıt sayılır.
+
+- 2026-12-02 (#975): Sunucu sürüm kontrolü gönderen telefon PR'ında mutlu yolun yanında `duplicate` cevabını da dene; sunucu duplicate'te `seq` dönmüyorsa telefonun sürümü eski kalır ve sıradaki düzenleme kendi önceki düzenlemesiyle çatışır. Kayıp-cevap hattını gerçek PG'ye karşı bir probe testle göster.
+
+- 2026-12-02 (#922): Arşiv/erişim gibi bir tetikleyici bir sütuna (user_id) dayanıyorsa, çekmeden önceki eski bir telefon kopyasında (yalnız supabase/tests/phone-columns.json sütunları) o sütunun olmadığını düşün; apply_one tüm satırı yazar, eksik sütun boşalır ve tetikleyici sessizce atlanır (Codex buldu, bekçi kaçırdı).
+
+- 2026-12-02 (#973): create or replace eden migration'da 0037'den beri gelen md5 tanım korumasını ve fonksiyonun search_path'ini (0019: «public, private») ara; korumasız yeniden tanım üretimdeki sertleştirmeyi sessizce geri alabilir.
