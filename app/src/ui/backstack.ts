@@ -30,7 +30,9 @@ const isAloni = (): boolean => !!(history.state as { aloni?: number } | null)?.a
 // A screen that leaves hands its entry back at the end of the commit (a microtask), not at once: a sheet that REPLACES another one in the same commit (a layout effect pushes) takes the entry over and no traversal happens at all.
 let leaving = 0;                       // entries released in this commit and not yet taken back
 const waiting: Entry[] = [];           // screens drawn while a traversal is in flight: their push is still to come
+let waitTimer: ReturnType<typeof setTimeout> | undefined;      // the half-second fallback of the CURRENT wait: cleared when that wait is pushed, so an old deadline never pushes a later wait early
 function pushWaiting(): void {
+  if (waitTimer !== undefined) { clearTimeout(waitTimer); waitTimer = undefined; }
   for (const e of waiting.splice(0)) { const go = e.waiting; e.waiting = undefined; go?.(); }
 }
 function settleLeaving(): void {
@@ -40,7 +42,7 @@ function settleLeaving(): void {
 function leave(entry: Entry): void {
   const at = stack.lastIndexOf(entry);
   if (at >= 0) stack.splice(at, 1);
-  if (entry.waiting) { entry.waiting = undefined; waiting.splice(waiting.indexOf(entry), 1); return; }      // it never got its entry: nothing to take back
+  if (entry.waiting) { entry.waiting = undefined; waiting.splice(waiting.indexOf(entry), 1); if (waiting.length === 0 && waitTimer !== undefined) { clearTimeout(waitTimer); waitTimer = undefined; } return; }      // it never got its entry: nothing to take back
   leaving += 1;
   if (leaving === 1) queueMicrotask(settleLeaving);
 }
@@ -50,7 +52,7 @@ function take(entry: Entry, isSheet: boolean): void {
   if (skip === 0) { pushEntry(isSheet); return; }
   entry.waiting = () => pushEntry(isSheet);
   waiting.push(entry);
-  if (waiting.length === 1) setTimeout(pushWaiting, 500);
+  if (waiting.length === 1) waitTimer = setTimeout(pushWaiting, 500);
 }
 
 export function useBack(active: boolean, close: () => void, askIfDirty = false, isSheet = false): void {

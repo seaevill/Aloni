@@ -155,3 +155,50 @@ describe('hata-61: a sheet that replaces another one takes over its entry', () =
     expect(b.at()).toBe(0);
   });
 });
+
+describe('hata-61: the half-second timer of a wait belongs to that wait', () => {
+  it('a wait that popstate already emptied leaves no timer behind: a screen that waits in a LATER traversal is not pushed by the old deadline', async () => {
+    vi.useFakeTimers();
+    try {
+      const b = browser('#/demo/today');
+      const m = await load();
+      m.openSheet('job', 'j1');
+      const job = screen(); job.render(() => m.useBack(true, vi.fn(), false, true)); job.flushPassive();
+      m.openSheet('planting', 'p1');
+      job.unmount(); await Promise.resolve();                                     // traversal 1 in flight
+      const p1 = screen(); p1.render(() => m.useBack(true, vi.fn(), false, true));  // the first wait (its timer is set at t=0, deadline 500)
+      vi.advanceTimersByTime(100);
+      b.settle();                                                                 // popstate empties the first wait before 500 ms
+      expect(b.entries.map((e) => e.hash)).toEqual(['#/demo/today', '#/demo/today/sheet/planting/p1']);
+      p1.flushPassive();
+      m.openSheet('planting', 'p2');
+      p1.unmount(); await Promise.resolve();                                      // traversal 2 in flight
+      vi.advanceTimersByTime(100);                                                // t=200
+      const p2 = screen(); p2.render(() => m.useBack(true, vi.fn(), false, true));  // a new screen enters the wait (its own deadline: t=700)
+      vi.advanceTimersByTime(350);                                                // t=550: past the OLD deadline
+      expect(b.entries, 'the old timer must not push the new screen early').toHaveLength(2);
+      expect(b.at()).toBe(1);
+      b.settle();                                                                 // its own popstate lands: now it is pushed
+      expect(b.entries.map((e) => e.hash)).toEqual(['#/demo/today', '#/demo/today/sheet/planting/p2']);
+      expect(history.state).toEqual({ aloni: 1 });
+    } finally { vi.useRealTimers(); }
+  });
+
+  it('a waiting screen is still pushed by its own 500 ms when no popstate comes', async () => {
+    vi.useFakeTimers();
+    try {
+      const b = browser('#/demo/today');
+      const m = await load();
+      m.openSheet('job', 'j1');
+      const job = screen(); job.render(() => m.useBack(true, vi.fn(), false, true)); job.flushPassive();
+      m.openSheet('planting', 'p1');
+      job.unmount(); await Promise.resolve();
+      const p1 = screen(); p1.render(() => m.useBack(true, vi.fn(), false, true));
+      vi.advanceTimersByTime(499);
+      expect(b.entries).toHaveLength(2);
+      vi.advanceTimersByTime(2);
+      expect(b.entries, 'the 500 ms fallback pushed it').toHaveLength(3);
+      expect(history.state).toEqual({ aloni: 1 });
+    } finally { vi.useRealTimers(); }
+  });
+});
