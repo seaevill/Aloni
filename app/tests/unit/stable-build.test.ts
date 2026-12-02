@@ -68,3 +68,18 @@ describe('a merge that changes no build input does not change the deployed app',
     expect(afterApp.get('sw.js')).not.toBe(before.get('sw.js'));
   }, 400_000);
 });
+
+// hata-97 (2026-12-02): every /assets/ name was changed ONCE (suffix -r1), so no current name matches an answer a phone cached under it (an index.html stored under
+// a script's name in the HTTP cache or in the service worker's precache, hata-91). The names must never go back to the suffix-less ones those phones hold.
+describe('every built asset carries the rename suffix (hata-97)', () => {
+  it('all files under assets/ end in -r1, and so do the precache entries of sw.js', () => {
+    const tree = buildTree('out-salt');
+    const assets = [...tree.keys()].filter((f) => f.startsWith('assets/'));
+    expect(assets.length).toBeGreaterThan(10);
+    expect(assets.filter((f) => !/-r1\.[a-z0-9]+$/.test(f))).toEqual([]);
+    const sw = readFileSync(join(dir, 'out-salt', 'sw.js'), 'utf8');
+    const precached = [...sw.matchAll(/url:"(assets\/[^"]+)"/g)].map((m) => m[1]);
+    expect(precached.length).toBeGreaterThan(10);
+    expect(precached.filter((u) => !/-r1\.[a-z0-9]+$/.test(u))).toEqual([]);
+  }, 200_000);
+});

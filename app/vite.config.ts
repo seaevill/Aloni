@@ -13,7 +13,13 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const buildId = inputsHash(repoRoot);
 
+// hata-97 (2026-12-02): every built file name ends in this suffix. It renamed EVERY /assets/ file once: phones stuck on the logo hold an index.html stored under a
+// script's name, in the browser cache (kept for a year) and in the service worker's precache (re-used by every later version while the name stays the same, hata-91).
+// A new name is fetched fresh. Never remove or revert it (the old names would meet those stored answers again); change it only to rename everything once more.
+const ASSET_SUFFIX = 'r1';
+
 export default defineConfig({
+  build: { rollupOptions: { output: { entryFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}.js`, chunkFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}.js`, assetFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}[extname]` } } },
   define: { __APP_VERSION__: JSON.stringify(`${pkg.version} · ${buildId}`), __BUILD_DATE__: JSON.stringify(lastInputDate(repoRoot)) },
   plugins: [
     preact(),
@@ -38,7 +44,7 @@ export default defineConfig({
         ],
       },
       workbox: {
-        skipWaiting: false, clientsClaim: false,
+        skipWaiting: false, clientsClaim: false, importScripts: ['sw-heal.js'],      // sw-heal.js (hata-97): skips the waiting step ONLY when the previous version provably cannot start
         globPatterns: ['**/*.{js,css,html,png,svg,webmanifest,woff2}'], navigateFallback: '/index.html',
         // the Hindi font (121 kB) is for worker phones only: it is not part of the first install (that made every owner phone download it); it is cached the first time it is used and then works offline
         globIgnores: ['**/noto-sans-devanagari-*.woff2'],
