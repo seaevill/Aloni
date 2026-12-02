@@ -51,12 +51,23 @@ describe('like-with-like week comparison (hata-20)', () => {
   it('an import without per-day data falls back to the week total (cannot be cut)', () => {
     expect(weekUpTo({ ...orders.orders, days: undefined }, '2026-11-16', 0)).toEqual({ p1: 130 });
   });
-  it('a missing or negative day index is unknown: Monday only, never a guessed day', () => {
-    expect(weekUpTo(orders.orders, '2026-11-16', Number.NaN)).toEqual({ p1: 10 });
-    expect(weekUpTo(orders.orders, '2026-11-16', -3)).toEqual({ p1: 10 });
+  it('a missing, negative, fractional or out-of-range day index is unknown (undefined), never Monday only or the whole week', () => {
+    for (const bad of [Number.NaN, -1, -3, 7, 9, 2.5, Infinity, -Infinity]) expect(weekUpTo(orders.orders, '2026-11-16', bad), String(bad)).toBeUndefined();
+    expect(weekUpTo(orders.orders, '2026-11-16', undefined as unknown as number)).toBeUndefined();
+    expect(weekUpTo(orders.orders, '2026-11-16', '2' as unknown as number)).toBeUndefined();
   });
-  it('escape attempt: an out-of-range offset never reaches into the next week', () => {
-    expect(weekUpTo(orders.orders, '2026-11-16', 9)).toEqual({ p1: 130 });
+  it('escape attempt: an invalid index is unknown even when the import has no per-day data', () => {
+    expect(weekUpTo({ ...orders.orders, days: undefined }, '2026-11-16', -1)).toBeUndefined();
+    expect(weekUpTo({ ...orders.orders, days: undefined }, '2026-11-16', Number.NaN)).toBeUndefined();
+  });
+  it('the screen path: an unknown week gives no crop numbers, so every crop line shows «unknown», never 0 or Monday', () => {
+    const before = cratesByCrop(weekUpTo(orders.orders, '2026-11-16', -1), { p1: 'spinach' });
+    expect(before.bySlug.spinach).toBeUndefined();
+    expect(before.unmapped).toEqual([]);
+  });
+  it('the valid edges stay: 0 is Monday only, 6 is the whole week', () => {
+    expect(weekUpTo(orders.orders, '2026-11-16', 0)).toEqual({ p1: 10 });
+    expect(weekUpTo(orders.orders, '2026-11-16', 6)).toEqual({ p1: 130 });
   });
 });
 

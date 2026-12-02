@@ -81,13 +81,12 @@ export function suggestCropMap(products: readonly KlProduct[]): Record<string, s
   return out;
 }
 
-/** Product id → crates for the days of one week from its Monday up to `dayIndex` (0 = Monday … 6 = Sunday), all clients. For comparing «last week so far» with «this week so far». An import without per-day data cannot be cut: it returns the whole week. */
-export function weekUpTo(orders: KlouvesOrders, monday: string, dayIndex: number): Record<string, number> {
+/** Product id → crates for the days of one week from its Monday up to `dayIndex` (0 = Monday … 6 = Sunday), all clients. For comparing «last week so far» with «this week so far». An import without per-day data cannot be cut: it returns the whole week. A day index that is not a whole number from 0 to 6 (NaN, negative, fractional, above 6) is unknown: `undefined`, never a guessed day (the caller shows «unknown»). */
+export function weekUpTo(orders: KlouvesOrders, monday: string, dayIndex: number): Record<string, number> | undefined {
+  if (typeof dayIndex !== 'number' || !Number.isInteger(dayIndex) || dayIndex < 0 || dayIndex > 6) return undefined;
   if (!orders.days) return orders.weeks[monday] ?? {};
   const out: Record<string, number> = {};
-  // The loop counts days from Monday while the index allows: NaN or negative = Monday only, above 6 = the whole week.
-  for (let i = 0; i < 7; i++) {
-    if (i > 0 && !(i <= dayIndex)) break;
+  for (let i = 0; i <= dayIndex; i++) {
     const day = new Date(Date.parse(`${monday}T00:00:00Z`) + i * DAY).toISOString().slice(0, 10);
     for (const client of Object.values(orders.days[day] ?? {})) for (const [pid, q] of Object.entries(client)) {
       const before = out[pid];
