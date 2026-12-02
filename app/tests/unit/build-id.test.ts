@@ -29,6 +29,12 @@ describe('build id', () => {
     expect(inputsHash(dir)).toBe(hash);
     expect(lastInputDate(dir)).toBe('2026-01-05');
   });
+  it('ignores every git-ignored build output under app/ (dist, dist-e2e, dev-dist, test-results, screenshots, playwright-report)', () => {
+    const hash = inputsHash(dir);
+    for (const d of ['dist', 'dist-e2e', 'dev-dist', 'test-results', 'screenshots', 'playwright-report']) put(`app/${d}/a.js`, 'x');
+    expect(inputsHash(dir)).toBe(hash);
+    rmSync(join(dir, 'app/dist'), { recursive: true }); for (const d of ['dist-e2e', 'dev-dist', 'test-results', 'screenshots', 'playwright-report']) rmSync(join(dir, 'app', d), { recursive: true });
+  });
   it('changes when an app source, the rules package, the demo data or the lockfile changes', () => {
     const hash = inputsHash(dir);
     for (const [rel, text] of [['app/src/main.ts', 'export const a = 2;\n'], ['packages/rules-core/src/index.ts', 'export {};\n'], ['reference/prototype/data.json', '{}'], ['package-lock.json', '{"a":1}']] as const) {

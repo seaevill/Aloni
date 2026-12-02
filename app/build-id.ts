@@ -9,7 +9,7 @@ import { join } from 'node:path';
 // Paths are relative to the repository root. Keep in step with what the build reads (vite.config.ts, index.html, public/, src/, the rules-core workspace package,
 // the prototype data imported by the demo, the lockfile that pins every dependency). Tests, docs, markdown and the task files are NOT inputs.
 export const BUILD_INPUTS = ['app', 'packages/rules-core', 'reference/prototype/data.json', 'package.json', 'package-lock.json'];
-const NOT_INPUTS = ['app/tests', 'app/dist', 'app/test-results', 'app/screenshots', 'app/playwright-report', 'app/playwright.config.ts', 'packages/rules-core/tests', 'packages/rules-core/fixtures'];
+const NOT_INPUTS = ['app/tests', 'app/dist', 'app/dist-e2e', 'app/dev-dist', 'app/test-results', 'app/screenshots', 'app/playwright-report', 'app/playwright.config.ts', 'packages/rules-core/tests', 'packages/rules-core/fixtures'];
 const isInput = (rel: string): boolean => !NOT_INPUTS.some((p) => rel === p || rel.startsWith(`${p}/`)) && !rel.endsWith('.md') && !rel.split('/').includes('node_modules');
 
 /** First 7 hex characters of a SHA-256 over the path and the bytes of every build input, in sorted order. */
