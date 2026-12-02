@@ -26,14 +26,14 @@
       "id": "hata-63",
       "baslik": "[Hata, SQL, güvenlik] Arşivlenen işçinin hesabı sunucuda çalışmaya devam ediyor: farm_members.active hiç false olmuyor; eski işçi tarlaları, notları, açık ilaçlama işlerini okuyabiliyor ve kendisine atanmış eski ilaçlamayı tamamlayıp kayıt defterine satır yazdırabiliyor (0032:59). Yeni SQL dosyası (0043+) + gerçek authenticated rollerle kırmızı test; Bora yükler. Kaynak: veri güvenliği uzmanı F3.",
       "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
-      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin» · Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "pr-acik",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "PR #922 hazır: bekçi ONAY 0cfd73c (baş SHA), tüm kontroller yeşil. Codex yorumu son commit'te yok. SQL: yönetici birleştirmez/yüklemez; Bora birleştirir ve «Supabase migrate (manual)» ile yükler.",
+        "sonuc": "İkinci denetim (03_P0): S-01…S-08 test matrisi ile sertleştirme başladı (eski cihazın arşivi geri açması, user_id boş davet, geriye dönük arşivler, token ile RPC reddi, ikinci roster, geri alma). PR #922 main ile çakışıyordu (dirty). Codex son SHA incelemesi hiç gelmedi; bekçi sonrası yeniden istenecek. Birleştirme ve yükleme Bora'da.",
         "pr": 922
       },
       "gosterim": false
@@ -1873,7 +1873,11 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "İkinci denetim A06 (07_SIPARIS_DEPO): Αποθήκη ≤ 3.500 px (ölçüm 6.694). Sipariş ekranı için K13 (≤ 2.500 px, ölçüm 5.133) Bora kararı.",
+        "pr": null
+      },
       "gosterim": true
     },
     {
@@ -1981,7 +1985,11 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "İkinci denetim A05 (06_ISCI_UX): işçi ekranı ilk iş ≤ 450 px, sayfa ≤ 2.000 px (ölçüm 3.146 / 1.212). Yalnız önizleme hazırlanabilir; görev türleri K4'e bağlı.",
+        "pr": null
+      },
       "gosterim": true
     },
     {
@@ -2336,19 +2344,43 @@
     },
     {
       "id": "ev-38",
-      "baslik": "[P2] İki cihaz aynı kaydı düzenlerse biri sessizce kayboluyor: op'a «base» (son görülen sürüm) ve sunucudan «conflict» cevabı, telefon bunu ret gibi gösterir; ya da TECH-SPEC'teki «alan başına son yazan kazanır» sözü DECISIONS'ta düzeltilir. SQL ister.",
+      "baslik": "[P0, ikinci denetim] İki cihaz aynı kaydı düzenlerse biri sessizce kayboluyor: op'a «base» (son görülen sürüm) ve sunucudan «conflict» cevabı, telefon bunu ret gibi gösterir; ya da TECH-SPEC'teki «alan başına son yazan kazanır» sözü DECISIONS'ta düzeltilir. SQL ister.",
       "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 5-data F8, W9",
-      "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 23)",
+      "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 23) · Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "İkinci denetim (04_P0) P0 yaptı: iki cihaz kırmızı testleri (D-01…D-03, D-06) ve seçenek karşılaştırması (sürüm kontrolü / alan birleşimi / olay+idempotency / çakışma ekranı) hazırlanıyor; SQL gerekirse yeni 0044, Bora yükler.",
+        "pr": null
+      },
+      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+    },
+    {
+      "id": "pe-4",
+      "baslik": "[Önizleme, ikinci denetim A07] #934 (Σήμερα B) güncel main'e uyarlanır: «＋ Καταγραφή» gizli FAB'ı tıklamak yerine ortak ekleme akışını doğrudan açar (bekçi şartı); «Φόρτωση σήμερα» 12:00 sonrası etiket ve açılan gün aynı (#928); 320–430 px, el/tr/en, ekran okuyucu, çok uyarı senaryosu. Varsayılan yapılmaz (K1).",
+      "kaynak": "İkinci bağımsız denetim paketi 2026-12-02 (docs/urun/2026-12-02-ikinci-denetim/)",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": {
-        "tarih": "2026-12-02",
-        "sonuc": "pe-1 kalite incelemesi tarayıcıda yeniden üretti: iki telefon aynı tarlayı çevrimdışı düzenleyince A'nın ad değişikliği ve değişiklik geçmişi A'da, B'de ve sunucuda kayboluyor; çip «Ο συγχρονισμός δουλεύει» diyor, reddedilen işaret yok (0012_phone_contract.sql:66-74 bütün satırı yazıyor, repo/sync-apply.ts:58,62). TECH-SPEC:149 alan başına son-yazan-kazanır diyor. Kırmızı iki cihaz testi önce.",
-        "pr": null
-      },
-      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "ev-56",
+      "baslik": "[Test, ikinci denetim A04] Çevrimdışı ve yedek kabul testleri D-05 (sinyal kesintisi, kapanma, sıra dışı/tekrarlanan paket, hesap değişimi: bekleyen kayıt doğru hesaba) ve D-07 (yedek dışa aktar → onay → sentetik geri yükleme, bozuk/eksik dosya). Mevcut testler eşlenir, eksikler eklenir; gerçek veri yok.",
+      "kaynak": "İkinci bağımsız denetim paketi 2026-12-02 (docs/urun/2026-12-02-ikinci-denetim/)",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
     },
     {
       "id": "ev-39",
@@ -3604,7 +3636,8 @@
     "2 Aralık (pe-2, K5, ziraat mühendisi): REI kapsamı (ev-37), bilinmeyen REI süresi, kayıt defterinde zorunlu alanlar ve «λείπει», Yunanistan 2027 ertelemesi, parsel kimliği.",
     "2 Aralık (pe-2, K6–K7): güvenlik metni «Μην μπείτε πριν από» / «Επανείσοδος από» (dt-11, Hintçe kontrolüyle); «Έτοιμες για κοπή» olgunluk gibi okunabilir («Χωρίς αναμονή»?); bekleyen sayısı kum saati mi kırmızı mı.",
     "2 Aralık (pe-2, K8–K12): kota yerine kapı kurallara yazılsın mı; eski outbox kayıtlarının toplu temizliği (ev-55); yedeğin ikinci yeri; ağ izinleri (aloni.ormanbora.workers.dev, eur-lex.europa.eu); 10 ekranı sesli okuma ve Hintçe kontrol.",
-    "2 Aralık (yönetici 20261202-0306, hata-83 takibi): erişilebilirlik ölçümü yapan diğer 16 testte de aynı «geçiş ortasında ölçüm» riski olabilir; ölçümden önce geçişi bekleyen adımı ortak yardımcıya taşımak yeni iş olarak sıraya eklensin mi? (onay gerekir)"
+    "2 Aralık (yönetici 20261202-0306, hata-83 takibi): erişilebilirlik ölçümü yapan diğer 16 testte de aynı «geçiş ortasında ölçüm» riski olabilir; ölçümden önce geçişi bekleyen adımı ortak yardımcıya taşımak yeni iş olarak sıraya eklensin mi? (onay gerekir)",
+    "2 Aralık (ikinci denetim, K13): Παραγγελίες sekmesi için 2.500 px başlangıç hedefi (ölçüm 5.133 px, 375 px Demo) ve kısaltma işi açılsın mı? Αποθήκη hedefi 3.500 px (dv-17) zaten planda."
   ],
   "gunluk": {
     "tarih": "2026-12-02",
