@@ -23,7 +23,7 @@ begin
   return new;
 end $$;
 revoke execute on function private.workers_access_follow() from public, anon, authenticated;
-create trigger workers_access_follow after update of deleted_at on public.workers for each row execute function private.workers_access_follow();   -- S-01 guard. Fires before workers_seq (alphabetical), so it still sees the phone's own updated_at.
+create trigger workers_access_follow after update of deleted_at on public.workers for each row execute function private.workers_access_follow();
 create function private.workers_archive_guard() returns trigger language plpgsql set search_path = public, private, pg_temp as $$
 begin
   if old.deleted_at is not null and new.deleted_at is null and (new.updated_at is null or new.updated_at <= old.deleted_at) then
@@ -32,7 +32,7 @@ begin
   return new;
 end $$;
 revoke execute on function private.workers_archive_guard() from public, anon, authenticated;
-create trigger workers_archive_guard before update of deleted_at on public.workers for each row execute function private.workers_archive_guard();
+create trigger workers_archive_guard before update of deleted_at on public.workers for each row execute function private.workers_archive_guard();   -- S-01 guard. Fires before workers_seq (alphabetical), so it still sees the phone's own updated_at.
 create function private.workers_keep_user_id() returns trigger language plpgsql set search_path = public, private, pg_temp as $$ begin new.user_id := old.user_id; return new; end $$;
 revoke execute on function private.workers_keep_user_id() from public, anon, authenticated;
 create trigger workers_keep_user_id before update on public.workers for each row when (old.user_id is not null and new.user_id is null and auth.uid() is not null) execute function private.workers_keep_user_id();   -- P1: a phone row has no user_id and apply_one empties a column the phone leaves out: a signed-in caller (the app, the sync path) must not unlink an account; nothing in the app does so on purpose. Server-side SQL (no auth.uid()) still can.
