@@ -13,7 +13,13 @@ const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 
 const repoRoot = fileURLToPath(new URL('..', import.meta.url));
 const buildId = inputsHash(repoRoot);
 
+// hata-97 (2026-12-02): every built file name ends in this suffix. It renamed EVERY /assets/ file once: phones stuck on the logo hold an index.html stored under a
+// script's name, in the browser cache (kept for a year) and in the service worker's precache (re-used by every later version while the name stays the same, hata-91).
+// A new name is fetched fresh. Never remove or revert it (the old names would meet those stored answers again); change it only to rename everything once more.
+const ASSET_SUFFIX = 'r1';
+
 export default defineConfig({
+  build: { rollupOptions: { output: { entryFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}.js`, chunkFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}.js`, assetFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}[extname]` } } },
   define: { __APP_VERSION__: JSON.stringify(`${pkg.version} · ${buildId}`), __BUILD_DATE__: JSON.stringify(lastInputDate(repoRoot)) },
   plugins: [
     preact(),
