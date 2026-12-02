@@ -152,6 +152,6 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 
 - 2026-12-02 (#975): Sunucu sürüm kontrolü gönderen telefon PR'ında mutlu yolun yanında `duplicate` cevabını da dene; sunucu duplicate'te `seq` dönmüyorsa telefonun sürümü eski kalır ve sıradaki düzenleme kendi önceki düzenlemesiyle çatışır. Kayıp-cevap hattını gerçek PG'ye karşı bir probe testle göster.
 
-- 2026-12-02 (#922): Arşiv/erişim gibi bir tetikleyici bir sütuna (user_id) dayanıyorsa, o sütunun telefonun gönderdiği satırda olup olmadığına supabase/tests/phone-columns.json'dan bak; apply_one tüm satırı yazar, telefonun göndermediği sütun boşalır ve tetikleyici sessizce atlanır (Codex buldu, bekçi kaçırdı).
+- 2026-12-02 (#922): Arşiv/erişim gibi bir tetikleyici bir sütuna (user_id) dayanıyorsa, çekmeden önceki eski bir telefon kopyasında (yalnız supabase/tests/phone-columns.json sütunları) o sütunun olmadığını düşün; apply_one tüm satırı yazar, eksik sütun boşalır ve tetikleyici sessizce atlanır (Codex buldu, bekçi kaçırdı).
 
 - 2026-12-02 (#973): create or replace eden migration'da 0037'den beri gelen md5 tanım korumasını ve fonksiyonun search_path'ini (0019: «public, private») ara; korumasız yeniden tanım üretimdeki sertleştirmeyi sessizce geri alabilir.

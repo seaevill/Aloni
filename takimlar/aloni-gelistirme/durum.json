@@ -33,7 +33,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "44202a2: main iki kez birleşti, D-03w (ev-38) 0043 ile düzeldiği için KNOWN_RED'den çıktı, accept_invitation için md5 tanım koruması eklendi; bekçi ONAY, Codex son SHA'da «no major issues». AMA Codex'in e1a59fe incelemesindeki iki satır içi bulgu açık ve doğrulandı: P1 telefonun işçi satırında user_id yok (phone-columns.json), tüm satırı yazan apply_one onu boşaltır, 0043'ün erişim kapatması atlanır — gerçek akışta etkisiz olabilirdi; P2 aynı hesabın iki canlı kaydı aynı anda arşivlenirse üyelik açık kalır. Ekip önce kırmızı test, sonra düzeltme yapıyor; bildirim metni (Η πρόσβασή του…) ve DECISIONS satırı 450 sınırı için PR'dan çıkıyor (hata-94). HAZIR DEĞİL.",
+        "sonuc": "44202a2: main iki kez birleşti, D-03w (ev-38) 0043 ile düzeldiği için KNOWN_RED'den çıktı, accept_invitation için md5 tanım koruması eklendi; bekçi ONAY, Codex son SHA'da «no major issues». AMA Codex'in e1a59fe incelemesindeki iki satır içi bulgu açık ve doğrulandı: P1 davet kabul edildikten sonra işçi listesini henüz çekmemiş bir telefon o işçi kaydını değiştirir ya da arşivlerse satırda user_id yoktur (çekilen satırlarda vardır); tüm satırı yazan apply_one onu boşaltır: 0043'ün erişim kapatması atlanır ve hesap bağı kopar (üretimde böyle satır olup olmadığı salt-okunur sorguyla bakılacak); P2 aynı hesabın iki canlı kaydı aynı anda arşivlenirse üyelik açık kalır. Ekip önce kırmızı test, sonra düzeltme yapıyor; bildirim metni (Η πρόσβασή του…) ve DECISIONS satırı 450 sınırı için PR'dan çıkıyor (hata-94). HAZIR DEĞİL.",
         "pr": 922
       },
       "gosterim": false
