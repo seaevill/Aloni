@@ -762,5 +762,6 @@
   "ui.wh.cutby.item.one": "{who}: {at} {n} kasa {crop}",
   "ui.wh.cutby.item.other": "{who}: {at} {n} kasa {crop}",
   "ui.wh.title": "Bugün ne oldu",
-  "ui.wh.more": "Ayrıntılar ({n})"
+  "ui.wh.more": "Ayrıntılar ({n})",
+  "ui.signout.notreached": "Bu telefonda oturumunuz kapandı, ancak hesap sunucuda kapanmadı (bağlantı yoktu). Sinyal olduğunda yeniden giriş yapın ve «Çıkış»a bir kez daha basın."
 }

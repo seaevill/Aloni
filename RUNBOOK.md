@@ -296,3 +296,12 @@ where s.phi_source = 'label' and pl.crop_id <> l.crop_id;
 **Sonuç ne demek:**
 - **Hiç satır yok** → sorun yok; yüklemeye geçilebilir.
 - **Satır var** → eski bir ilaçlama kaydı, işindeki ürünlerden **başkasının** etiketinden bekleme süresi almış (ör. marul + roka işi, rokanın etiketi). O satırlardaki bekleme süresi o ekim için **yanlış olabilir**. **Yüklemeyi başlatma:** satır sayısını ve `id` listesini bana gönder; ben o ekimlerin hasat ve giriş kilidini nasıl etkilediğine bakıp sana tek tek yazarım. 0032'den sonra bu ekimler zaten **kapalı** sayılır (kendi ürününün imzalı etiketi yoksa «bilinmiyor = kapalı»); yani risk, **fazla kapalı** olma yönündedir, erken açılma yönünde değil.
+
+## 16. Telefon kaybolursa (kendin yaparsın; Claude üretime dokunmaz)
+1. **Telefonu kilitle.** Apple Kimliği ile başka bir cihazdan **Bul** (Find My) → telefonu **Kayıp Modu**'na al. Hattı kapattırmak için operatörü ara.
+2. **Aloni oturumunu sunucuda kapat.** Yeni telefonda (ya da başka bir cihazda) Aloni'yi aç, **aynı e-posta** ile gir (e-postaya gelen kod), **Άλλα → Αποσύνδεση**'ye bas, sonra istersen yeniden gir. Bu, o hesabın **bütün telefonlardaki** oturumlarını sunucuda kapatır; kayıp telefon da dahil. Bağlantı yoksa uygulama «hesap sunucuda kapanmadı» der: sinyal olunca yeniden gir, düğmeye bir kez daha bas.
+3. **Biraz bekle.** Supabase belgesine göre kapatılan oturumun daha önce verilmiş kısa süreli anahtarı süresi dolana kadar çalışabilir (varsayılan en fazla 1 saat). Yeni anahtar alamaz.
+4. **Telefondaki veri:** Aloni kayıtları telefonun içinde durur ve uygulama uzaktan silme yapmaz. Koruması telefonun kilidi ve Kayıp Modu'dur. Verin sunucuda eşitlenmişse yedeği §3 ve §13'teki gibi yeni telefona dönersin.
+5. **İşçinin telefonuysa:** işçi kendi e-postasıyla başka bir telefonda girip aynı «Αποσύνδεση»'yi yapar. Yapamıyorsa Claude'a yaz; işçi kaydını uygulamada arşivlemek onun telefonunda giriş ekranını gösterir, ama sunucudaki oturumunu **kendiliğinden** kapattığını söylemiyoruz.
+6. **Supabase panelinde** Authentication → Users sayfasında hesabı görürsün. **Kullanıcıyı silme:** silmek oturumu kendiliğinden kapatmaz ve geri alınmaz; önce Claude'a sor.
+7. **Telefonda açık diğer hesaplar** (Gmail, GitHub, Bitwarden, Cloudflare): her birinde hesap güvenliği ayarlarından kayıp cihazın oturumunu kapat; parolalar ve kodlar için §6.1'deki zarf.

@@ -6,13 +6,18 @@ import { t, type I18nKey } from '../i18n';
 import { RESEND_WAIT_S, cleanCode, codeError, resendLeft, type CodeError } from '../auth/code';
 import { claimInvitations, requestCode, session, tokenFor, verifyCode, type Session } from '../auth/gotrue';
 import { loadSession, saveSession } from '../auth/store';
-import { rememberWorkerPhone } from '../auth/role';
+import { rememberSignedOutOwner, rememberWorkerPhone, signOutNotReached as notReached } from '../auth/role';
 import { setSyncFlag } from '../sync/golive';
 import { unsentOps } from '../repo';
 import { syncEnabled } from '../sync/golive';
 import { CreateFarm } from './CreateFarm';
 
 const save = saveSession;
+/** «Αποσύνδεση»: the phone is cleared FIRST (nothing can keep the owner screens open), then the auth server is told; a chunk or a request that fails = «not reached». */
+async function signOut(s: Session): Promise<void> {
+  notReached.value = false; await rememberSignedOutOwner(); await save(undefined);
+  try { notReached.value = (await (await import('../auth/signout')).revokeOnServer(BACKEND, s, Date.now())) !== 'closed'; } catch { notReached.value = true; }
+}
 const ERR_KEY: Record<CodeError, I18nKey> = { wrong: 'signin.err.wrong', expired: 'signin.err.expired', rate: 'signin.err.rate', server: 'signin.err.server', net: 'signin.err.net', other: 'signin.error' };
 
 /** More → sign-in with an e-mail code (owner and worker alike). Shown only when AUTH_ENABLED. After the first sign-in an open invitation for the address is claimed. */
@@ -47,10 +52,10 @@ export function SignIn() {
       {asking && unsent > 0 ? (
         <>
           <p class="msg" role="alert" data-testid="signout-warn">{t('ui.account.why.unsent', { n: unsent })}</p>
-          <button class="btn danger" data-testid="signout-confirm" onClick={() => { setAsking(false); void save(undefined); }}>{t('signin.out')}</button>
+          <button class="btn danger" data-testid="signout-confirm" onClick={() => { setAsking(false); void signOut(session.value!); }}>{t('signin.out')}</button>
           <button class="btn secondary" data-testid="signout-cancel" onClick={() => setAsking(false)}>{t('ui.work.cancel')}</button>
         </>
-      ) : <button class="btn secondary" data-testid="signout" onClick={() => { if (unsent > 0) setAsking(true); else void save(undefined); }}>{t('signin.out')}</button>}
+      ) : <button class="btn secondary" data-testid="signout" onClick={() => { if (unsent > 0) setAsking(true); else void signOut(session.value!); }}>{t('signin.out')}</button>}
     </section>
   );
   const wait = resendLeft(elapsed);
@@ -65,6 +70,7 @@ export function SignIn() {
       {sent && <label class="field">{t('signin.code')}<input class="input" inputMode="numeric" pattern="[0-9]*" value={code} autoComplete="one-time-code" onInput={(e) => setCode((e.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 6))} /></label>}
       {sent && <button class="btn" data-testid="signin-verify" disabled={!cleanCode(code)} onClick={() => void enter()}>{t('signin.verify')}</button>}
       {sent && <button class="btn secondary" data-testid="signin-resend" disabled={wait > 0} onClick={() => void ask()}>{resendLabel}</button>}
+      {notReached.value && <p class="msg" role="status" data-testid="signout-offline">{t('ui.signout.notreached')}</p>}
       {failed && <p class="msg error" role="alert" data-testid="signin-error">{errorText}</p>}
     </section>
   );

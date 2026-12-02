@@ -762,5 +762,6 @@
   "ui.wh.cutby.item.one": "{who}, {n} crate of {crop} {at}",
   "ui.wh.cutby.item.other": "{who}, {n} crates of {crop} {at}",
   "ui.wh.title": "What happened today",
-  "ui.wh.more": "Details ({n})"
+  "ui.wh.more": "Details ({n})",
+  "ui.signout.notreached": "You are signed out on this phone, but the account was not closed on the server (there was no connection). Sign in again when you have signal and press «Sign out» once more."
 }

@@ -8,7 +8,7 @@ import { GoLive } from './GoLive';
 import { Notifications } from './Notifications';
 import { Readiness } from './Readiness';
 import { SettingsBox } from './SettingsBox';
-import { SignIn } from './SignIn';
+import { SignIn } from './SignInLazy';
 import { showUndo } from './Toast';
 import { setSun, sunMode } from './sunmode';
 
