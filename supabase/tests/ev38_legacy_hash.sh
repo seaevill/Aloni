@@ -8,8 +8,7 @@ export PGDATABASE=$db
 psql -X -q -v ON_ERROR_STOP=1 -f supabase/tests/auth_stub.sql >/dev/null
 for f in supabase/migrations/*.sql; do [ $((10#$(basename "$f" | cut -c1-4))) -lt 44 ] && psql -X -q -v ON_ERROR_STOP=1 -f "$f" >/dev/null; done
 psql -X -q -v ON_ERROR_STOP=1 -v phase=before -v phase_before=on -v phase_after=off -f supabase/tests/ev38_legacy_hash.sql
-psql -X -q -v ON_ERROR_STOP=1 -f supabase/migrations/0044_ev38_row_version.sql >/dev/null
-bad=0
+psql -X -q -v ON_ERROR_STOP=1 -f supabase/migrations/0044_ev38_row_version.sql >/dev/null; bad=0
 for w in owner worker; do
   [ "$w" = owner ] && o=on || o=off; [ "$w" = worker ] && wk=on || wk=off
   out=$(psql -X -q -v ON_ERROR_STOP=1 -v phase=after -v phase_before=off -v phase_after=on -v who_owner=$o -v who_worker=$wk -f supabase/tests/ev38_legacy_hash.sql 2>&1) && rc=0 || rc=$?
