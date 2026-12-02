@@ -125,6 +125,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
             <strong>{cropName(c, lang.value)}</strong>
             <p data-testid={`orders-${c.slug}-week`}>{t('orders.line.week', { a: crates(now.bySlug[c.slug]), b: crates(before.bySlug[c.slug]) })}</p>
             <p data-testid={`orders-${c.slug}-free`}>{t('orders.line.free', { n: crates(s?.free), c: crates(s?.cut7) })}</p>
+            {s && s.noTime > 0 && <p class="muted" data-testid={`orders-${c.slug}-notime`}>{tn('ui.harvest.notime', s.noTime)}</p>}
             {s && s.held + s.unknown > 0 && <p class="muted" data-testid={`orders-${c.slug}-held`}>{t('orders.held', { n: formatCrates(s.held + s.unknown) })}</p>}
             {hint !== 'ready' && <p class="msg" role="status" data-testid={`orders-${c.slug}-sow`}>{SOW_TEXT[hint]()}</p>}
           </section>

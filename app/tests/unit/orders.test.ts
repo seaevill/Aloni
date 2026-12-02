@@ -71,8 +71,8 @@ describe('available crates', () => {
   const harvests: Row[] = [R({ id: 'h1', planting_id: 'free', crates_str: '12', harvested_at: '2026-11-19T07:00:00Z' }), R({ id: 'h2', planting_id: 'free', crates_str: '5', harvested_at: '2026-11-01T07:00:00Z' }), R({ id: 'h3', planting_id: 'held', crates_str: 'x', harvested_at: '2026-11-19T07:00:00Z' })];
   const s = supplyByCrop(now, crops, plantings, links, sprays, harvests, [signedLabelFor('pq', 'c-sp'), signedLabelFor('pq', 'c-ro')]);
   it('only a planting with every waiting period over counts as supply; running and unknown ones are held and NOT counted', () => {
-    expect(s.spinach).toEqual({ slug: 'spinach', free: 1, held: 1, unknown: 1, cut7: 12 });
+    expect(s.spinach).toEqual({ slug: 'spinach', free: 1, held: 1, unknown: 1, cut7: 12, noTime: 0 });
     expect(s.rocket?.free).toBe(1);
   });
-  it('the sowing hint', () => { expect(sowHint(s.spinach)).toBe('ready'); expect(sowHint({ slug: 'x', free: 0, held: 1, unknown: 0, cut7: 0 })).toBe('held'); expect(sowHint(undefined)).toBe('none'); });
+  it('the sowing hint', () => { expect(sowHint(s.spinach)).toBe('ready'); expect(sowHint({ slug: 'x', free: 0, held: 1, unknown: 0, cut7: 0, noTime: 0 })).toBe('held'); expect(sowHint(undefined)).toBe('none'); });
 });
