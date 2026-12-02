@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-02 06:15 Atina — yönetici koşusu 20261202-0306
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Ara sıra sebepsiz kırmızı çıkan bir otomatik test düzeltildi: «Ανάλυση εδάφους» (toprak analizi) formunun okunabilirlik denetimi (İngilizce ekranda).
+2. **Senin için faydası:** Gece koşuları bu test yüzünden boşuna durmuyor; kırmızı görünce gerçek bir sorun var demek.
+3. **Ne denendi, ne başarısız oldu:** Takım sebebi buldu: «Kaydet»e basılırken sayfa biraz kayıyor, üstteki küçük başlık çok kısa bir sürede (0,2 saniye) beliriyor; denetim tam o anda yapılınca yazıyı soluk ölçüyordu. Bulut testinde bu an dondurularak gösterildi. Düzeltme: denetim artık başlık tam belirince yapılıyor; aynı kural, aynı yazılar, aynı diller (hiçbir şey gevşetilmedi). Bekçi ONAY verdi, tüm kontroller yeşil, birleşti. Dürüstlük notu: eski kırmızı koşudaki yazının hangisi olduğu kayıtta yoktu, sebep bu denemeyle eşleştirildi; birkaç gece izlenecek.
+4. **Önerim:** Aynı risk okunabilirlik denetimi yapan diğer 16 testte de olabilir; bekleme adımını ortak yardımcıya taşımak (onayın gerekli, aşağıda). Sıradaki onaylı iş **hata-86** (aynı sipariş hem Aloni'de hem Κλούβες'te yazılırsa).
+5. **Senden gereken karar:** Yukarıdaki 16 test için yeni iş eklensin mi? Ayrıca #922 (hata-63, eski işçinin erişimi, SQL) ve #934 (Σήμερα B önizlemesi) seni bekliyor.
+
+PR'lar: [#964](https://github.com/seaevill/Aloni/pull/964) (hata-83, birleşti). Kod işi: 2 Aralık 1/4. Yoğun mod 1 Aralık'ta bitti, bu koşu zincirlemedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 07:50 Atina — yönetici koşusu 20261201-0511
 1. **Uygulamada ne değişti:** Ekranın üstündeki «yedek alınmadı» uyarısı artık daha akıllı. Gerçek çiftlikte telefonda kayıt varken son yedek hiç yoksa ya da 7 günden eskiyse çıkıyor. Uyarıya dokununca doğrudan yedek sayfası («Αντίγραφο δεδομένων») açılıyor. Demo çiftlikte hiç görünmüyor. Yeni Yunanca söz yok, uygulamadaki mevcut sözler kullanıldı.
 2. **Senin için faydası:** Telefon bozulur ya da kaybolursa ilaçlama ve hasat kayıtların gitmesin diye yedeği unuttuğunda uygulama haber veriyor ve yedeğe tek dokunuşla götürüyor. Önceden uyarı yalnız gönderilmemiş kayıt varken çıkıyordu ve Demo'da da gereksiz görünüyordu.
