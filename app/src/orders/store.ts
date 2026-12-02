@@ -1,7 +1,7 @@
 import type { AppDB } from '../db/schema';
 import { delLocal, putLocal } from '../repo';
 import type { KlouvesOrders } from './klouves';
-import { addCustomerOrder } from './customers';
+import { addCustomerOrder, keepOwnLines } from './customers';
 import { serverRecordsOn } from '../owner-records/mode';
 import { moveLocalOwnerRecords } from '../owner-records/migrate';
 import { athensDayOf, nextDay } from './tomorrow';
@@ -61,4 +61,13 @@ export function demoOrders(todayMs: number): { orders: KlouvesOrders; map: Recor
   const days = { [nextDay(today)]: { 'd-c1': { 'd-sp': 8, 'd-ro': 2.5 }, 'd-c2': { 'd-sp': 4, 'd-pa': 4 } } };
   const clients = [{ id: 'd-c1', name: 'Πελάτης Α' }, { id: 'd-c2', name: 'Πελάτης Β' }];
   return { orders: { products, weeks, skipped: 0, days, clients }, map: { 'd-sp': 'spinach', 'd-ro': 'rocket', 'd-pa': 'parsley' } };
+}
+
+/** The Κλούβες import (one way, by hand) replaces the imported part of the file only. What belongs to this phone is carried over: the lines typed here (client ids `own:`, summed into the week) and the list of lines cancelled here.
+ * Read from the stored file, not from the screen: on the server path the screen also holds the server rows, which must not be written into the file. */
+export async function importOrders(db: AppDB, farmId: string, imported: KlouvesOrders, map: Record<string, string>): Promise<KlouvesOrders> {
+  const before = (await db.settings.get(ordersKey(farmId)))?.value as KlouvesOrders | undefined;
+  const merged = before === undefined ? imported : keepOwnLines(before, imported);
+  await saveOrders(db, farmId, merged, map);
+  return merged;
 }

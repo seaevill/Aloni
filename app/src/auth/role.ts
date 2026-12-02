@@ -20,6 +20,7 @@ export async function loadDeviceRole(): Promise<void> {
   try {
     const v = (await db.settings.get(KEY))?.value;
     deviceRole.value = v === 'worker' || v === 'owner' ? v : undefined;
+    signOutNotReached.value = (await db.settings.get(NOT_REACHED))?.value === true;   // the server session may still be open: say so again after a reload
     if (!session.value) { const stored = await loadSession(); if (stored) session.value = stored; }   // read BEFORE the first screen: a signed-in owner never flashes the sign-in screen
   }
   catch { /* unreadable storage: no role is claimed here */ }
@@ -29,5 +30,14 @@ export async function loadDeviceRole(): Promise<void> {
 export async function rememberWorkerPhone(): Promise<void> { deviceRole.value = 'worker'; await putLocal(db, KEY, 'worker'); }
 /** Called by «Αποσύνδεση» on a phone that is not a worker phone. */
 export async function rememberSignedOutOwner(): Promise<void> { if (deviceRole.value === 'worker') return; deviceRole.value = 'owner'; await putLocal(db, KEY, 'owner'); }
-/** «Αποσύνδεση» signed this phone out but the auth server did not hear it (shown on the sign-in screen). */
+/** «Αποσύνδεση» signed this phone out but the auth server did not hear it (shown on the sign-in screen). Also kept on the phone (a yes/no flag, no token, no address) so a reload does not hide it. */
 export const signOutNotReached = signal(false);
+const NOT_REACHED = 'signout_not_reached';
+export async function storeSignOutNotReached(v: boolean): Promise<void> { try { await putLocal(db, NOT_REACHED, v); } catch { /* the flag is a warning only */ } }
+/** A successful sign-in: the sign-out warning is over, and a phone that signed out is no longer «signed out»: if the session dies later (e.g. a global sign-out from another device) it shows the warn chip, not the lock screen. */
+export async function clearSignedOutMarks(): Promise<void> {
+  signOutNotReached.value = false; await storeSignOutNotReached(false);
+  if (deviceRole.value !== 'owner') return;
+  deviceRole.value = undefined;
+  try { await putLocal(db, KEY, null); } catch { /* the role stays «owner» on disk until the next sign-in */ }
+}
