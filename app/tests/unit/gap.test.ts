@@ -10,7 +10,7 @@ import type { Row } from '../../src/db/schema';
 const crops: Row[] = [{ id: 'c1', farm_id: 'f', slug: 'spinach' }];
 const plantings: Row[] = [{ id: 'p1', farm_id: 'f', crop_id: 'c1' }];
 const harvest = (at: string, n: string, destination: string): Row => ({ id: `${at}${destination}`, farm_id: 'f', planting_id: 'p1', harvested_at: at, crates_str: n, destination });
-const supply = (over: Partial<CropSupply> = {}): CropSupply => ({ slug: 'spinach', free: 1, held: 0, unknown: 0, cut7: 0, ...over });
+const supply = (over: Partial<CropSupply> = {}): CropSupply => ({ slug: 'spinach', free: 1, held: 0, unknown: 0, cut7: 0, noTime: 0, ...over });
 const TODAY = '2026-11-20';
 const stockOf = (hs: Row[], outs: Record<string, OutRecord> = {}) => storeStock(TODAY, hs, plantings, crops, {}, outBySlug(outs));
 const factsOf = (hs: Row[], ordered: number, cutToday: number, outs: Record<string, OutRecord> = {}) => loadFacts({ ordered: { spinach: ordered }, cutToday: { spinach: cutToday }, store: stockOf(hs, outs), supply: { spinach: supply() } })[0];
