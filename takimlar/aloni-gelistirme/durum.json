@@ -693,7 +693,7 @@
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2412,9 +2412,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#988, db00839): RLS reddi/boş sıfırlama yalnız şüphe; hesabın kendi farm_members satırı okunarak doğrulanır, sonra eşitleme durur ve «Δεν έχετε πλέον πρόσβαση» ekranı (düğmesiz) çıkar. Bekleyen kayıtlar pending kalır, hiçbir şey silinmez; hesap yeniden aktifse kendiliğinden devam. 0043 yüklenene kadar üretimde uykuda. Yunanca 3 cümle ve Hintçe Bora onayı bekliyor (bekleyen_kararlar).",
+        "pr": 988
+      },
       "not": "0043 (#922) yüklenmeden sunucu reddi oluşmaz; test sahte sunucu cevabıyla yapılır. Ekran metni glossary-el.md'de yoksa önerilir, uydurulmaz.",
       "gosterim": false
     },
@@ -2438,9 +2442,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#986, fb92120): kasa etiketi ilk oturumda internetsiz açılır (koruma e2e; ısınma kaldırılınca kırmızı). Aynı PR'da sw-heal yalnız ÖNCEKİ sürümü yargılar ve başlıksız cevap «bilinmiyor» sayılır.",
+        "pr": 986
+      },
       "gosterim": false
     },
     {
@@ -2482,6 +2490,30 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "pe-5",
+      "baslik": "[Karar, Bora] Σήμερα B varsayılan olsun mu? Bora ?today=b ile dener. Varsayılan yapılmadan önce: eski «Το πιο σημαντικό σήμερα» cümlesi B'de kalsın mı; ilaçlama/hasat düğmeleri B'de «Καταγραφή» içinden (bir dokunuş fazla); `today=b` tam eşleşme (bekçi NIT); telefonda B'yi uygulama içinden açan bir anahtar ister mi?",
+      "kaynak": "Bekçi #934 SHOULD/NIT, 2026-12-02",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "hata-99",
+      "baslik": "[Hata, küçük] İşçi ekranı Hintçe, sayfa sonu: yüzen «hazır/çevrimdışı» notu son düğmenin («काम वाली स्क्रीन से बाहर जाएँ») alt kenarına hafifçe biniyor (önceden de vardı; ilk dokunuşta kapanıyor). Geometri testiyle göster, düzelt.",
+      "kaynak": "Bekçi #989 NIT, 2026-12-02",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
@@ -2494,9 +2526,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti ÖNİZLEME olarak (#934, 70ffd6e): Σήμερα B yalnız ?today=b ile; varsayılan Σήμερα bayt bayt aynı (outerHTML karşılaştırması), ilk yükleme +104 bayt. Bekçi: REI/«άγνωστη αναμονή» hiç gizlenmiyor. Varsayılan yapmak ayrı karar (pe-5).",
+        "pr": 934
+      },
       "gosterim": false,
       "gorsel_onay": "Bora 2 Aralık 2026 akşam (soru «Önce hangi görünür iş yapılsın?»): «Σήμερα B'yi birleştir» (seçeneğin açıklaması: «#934: yukarıdaki resimdeki yeni Σήμερα tasarımı; önce ?today=b ile denersin, beğenirsen varsayılan olur.»)",
       "not": "Birleşme yalnız önizleme olarak: B yalnız ?today=b ile açılır, varsayılan Σήμερα değişmez. Varsayılan yapmak ayrı karar (Bora denedikten sonra). Bora aynı akşam çalışma hızı için «Aynı hızla devam» seçti."
@@ -2508,9 +2544,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#987, 704c21f): D-05/D-07 kabul testleri (26 birim + bozuk yedek e2e), kimlikle doğrulama, mutasyonla kanıt. Bulduğu gerçek hata (yanlış hesapla girişte kayıtlar kalıcı reddediliyordu) #988 ile kapandı (prob: B'de bekler, A dönünce bir kez gider).",
+        "pr": 987
+      },
       "gosterim": false
     },
     {
@@ -3176,9 +3216,13 @@
       "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#989 ile 32/33 birlikte): işçi ekranında geri-al bildirimi Demo şeridinin altında başlar. 320/375 px el+hi geometri testi main'de kırmızıydı. (squash 51ecbf9)",
+        "pr": 989
+      }
     },
     {
       "id": "hata-32",
@@ -3187,9 +3231,13 @@
       "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#989): «Καταγραφή» düğmesi ürün çipi seçilene kadar yerinde durur, seçilince tepsinin üstünde yapışır; çipleri örtmez. W2 kaydırma bütçesi yükselmedi. (squash 51ecbf9)",
+        "pr": 989
+      }
     },
     {
       "id": "hata-33",
@@ -3198,9 +3246,13 @@
       "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#989): işçi sayfası sahibin 88 px sekme boşluğunu taşımıyor; «Έτοιμο και χωρίς σήμα» notu tepsi düğmelerini örtmüyor. (squash 51ecbf9)",
+        "pr": 989
+      }
     },
     {
       "id": "hata-34",
@@ -3771,7 +3823,9 @@
     "2 Aralık (ikinci denetim, K13): Παραγγελίες sekmesi için 2.500 px başlangıç hedefi (ölçüm 5.133 px, 375 px Demo) ve kısaltma işi açılsın mı? Αποθήκη hedefi 3.500 px (dv-17) zaten planda.",
     "2 Aralık (kural hatası, #971): ev-38'in kırmızı testleri (yalnız supabase/tests ve run.sh; migration yok, üretime etkisi yok) senin yazılı «birleştir» sözün olmadan birleştirildi. Kural (QUALITY.md 2): supabase/** içeren PR'ı yalnız sen birleştirirsin. Bırakılsın mı, geri mi alınsın? (Geri almak da supabase/** değişikliği; yine senin sözün gerekir.) Önlem: sağ kolun birleştirme betikleri artık supabase/** içeren PR'da durur.",
     "2 Aralık (hata-93, S-07): erişimi kapanan işçinin telefonundaki çiftlik verisi silinsin mi? Öneri: gönderilmemiş kayıt varsa asla silinmez; yoksa yalnız o çiftliğin verisi silinir, Demo'ya dokunulmaz.",
-    "2 Aralık (ilk yükleme bütçesi): #974'ten sonra pay 19 bayt (208.981 / 209.000). Sınır yükseltilmedi; ekip tembel yüklemeyle yer açıyor. Sınırı bilerek yükseltmek istersen söyle; yoksa her yeni ilk ekran kodu önce yer açacak."
+    "2 Aralık (ilk yükleme bütçesi): #974'ten sonra pay 19 bayt (208.981 / 209.000). Sınır yükseltilmedi; ekip tembel yüklemeyle yer açıyor. Sınırı bilerek yükseltmek istersen söyle; yoksa her yeni ilk ekran kodu önce yer açacak.",
+    "2 Aralık akşam (hata-93, #988): erişimi kapanan işçi ekranındaki üç Yunanca cümle onayın: «Δεν έχετε πλέον πρόσβαση» · «Ο λογαριασμός σας δεν είναι πια ενεργός σε αυτό το κτήμα. Ό,τι δεν είχε σταλεί μένει στο τηλέφωνο και δεν σβήνεται.» · «Επικοινωνήστε με τον ιδιοκτήτη του κτήματος.» (sözlükteki κτήμα, ιδιοκτήτης, τηλέφωνο ile kuruldu). Hintçe metni Hintçe bilen biri okumalı.",
+    "2 Aralık akşam (pe-5): Σήμερα B'yi ?today=b ile dene. Varsayılan olsun mu; olursa «Το πιο σημαντικό σήμερα» cümlesi kalsın mı; telefonda uygulama içinden B'ye geçen bir anahtar ister misin?"
   ],
   "gunluk": {
     "tarih": "2026-12-02",
