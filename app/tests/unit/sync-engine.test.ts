@@ -61,6 +61,50 @@ describe('the outbox goes to the server', () => {
   });
 });
 
+describe('transient server errors are retried, never marked refused (hata-96)', () => {
+  const twoParcels = async () => {
+    const db = await newDb();
+    await putMany(db, [{ table: 'parcels', row: parcel('t1'), op: 'insert' }]); await putMany(db, [{ table: 'parcels', row: parcel('t2'), op: 'insert' }]);
+    const ids = new Map((await db.outbox.toArray()).map((o) => [o.row_id, o.op_id]));
+    return { db, ids };
+  };
+  it.each([['40P01', 'deadlock detected'], ['55P03', 'could not obtain lock'], ['57014', 'canceling statement due to statement timeout']])('%s keeps the op pending and it is sent again on the next round; the other ops of the call are acked', async (code, reason) => {
+    const { db, ids } = await twoParcels();
+    let n = 0; const calls: string[][] = [];
+    const tr = server({ applyOps: async (ops) => { n++; calls.push(ops.map((o) => String(o.op_id))); return ops.map((o) => (String(o.op_id) === ids.get('t2') && n === 1 ? { op_id: String(o.op_id), status: 'rejected' as const, code, reason } : { op_id: String(o.op_id), status: 'applied' as const })); } });
+    expect(await push(db, tr, F)).toMatchObject({ sent: 1, rejected: 0 });
+    const by = new Map((await db.outbox.toArray()).map((o) => [o.row_id, o]));
+    expect(by.get('t1')!.status).toBe('acked');
+    expect(by.get('t2')!.status).toBe('pending');
+    expect(by.get('t2')!.code).toBeUndefined();
+    expect(await push(db, tr, F)).toMatchObject({ sent: 1, rejected: 0 });   // the next round sends it again, and this time it goes through
+    expect((await db.outbox.get(ids.get('t2')!))!.status).toBe('acked');
+    expect(calls[1]).toEqual([ids.get('t2')]);
+  });
+  it('40001 «conflict: …» (ev-38) is still a refusal, and so is a real refusal such as 42501', async () => {
+    const { db, ids } = await twoParcels();
+    const tr = server({ applyOps: async () => [{ op_id: ids.get('t1')!, status: 'rejected', code: '40001', reason: 'conflict: changed on another phone' }, { op_id: ids.get('t2')!, status: 'rejected', code: '42501', reason: 'permission denied' }] });
+    expect(await push(db, tr, F)).toEqual({ sent: 0, rejected: 2 });
+    expect((await db.outbox.toArray()).map((o) => o.status)).toEqual(['rejected', 'rejected']);
+  });
+  it('a transient error inside a group keeps the whole group pending (all or none)', async () => {
+    const db = await newDb();
+    await putMany(db, [{ table: 'parcels', row: parcel('g1'), op: 'insert' }, { table: 'parcels', row: parcel('g2'), op: 'insert' }]);
+    const tr = server({ applyOps: async (ops) => ops.map((o) => ({ op_id: String(o.op_id), status: 'rejected' as const, code: '40P01', reason: String(o.row_id) === 'g1' ? 'deadlock detected' : 'group rolled back: deadlock detected' })) });
+    expect(await push(db, tr, F)).toMatchObject({ sent: 0, rejected: 0 });
+    expect((await db.outbox.toArray()).map((o) => o.status)).toEqual(['pending', 'pending']);
+  });
+  it('a transient error stops this round (later ops may depend on it); a queued server call behaves the same', async () => {
+    const db = await newDb();
+    await putRpc(db, F, 'complete_spray_job', 'job1', { p_job: 'job1' });
+    await putMany(db, [{ table: 'parcels', row: parcel('after'), op: 'insert' }]);
+    const tr = server({ rpc: async () => ({ ok: false, code: '40P01', reason: 'deadlock detected' }) });
+    expect(await push(db, tr, F)).toMatchObject({ sent: 0, rejected: 0 });
+    expect(tr.sent).toHaveLength(0);
+    expect((await db.outbox.toArray()).map((o) => o.status)).toEqual(['pending', 'pending']);
+  });
+});
+
 describe('queued server calls (the worker\'s «Έγινε»)', () => {
   it('are sent one by one, in order, outside the apply_ops batches; ok = acked, refused = kept with the server\'s words, a failure keeps them pending', async () => {
     const db = await newDb();

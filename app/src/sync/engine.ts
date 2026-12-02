@@ -50,8 +50,16 @@ export function batches(pending: readonly OutboxRow[]): OutboxRow[][] {
   return out;
 }
 
-/** Sends everything pending for one farm. Accepted (or already known) ops leave the queue; refused ones stay, with the server's reason. A network error stops quietly: the ops stay pending. */
-export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ sent: number; rejected: number }> {
+/**
+ * PostgreSQL errors that say «not now», not «no»: 40P01 deadlock_detected, 55P03 lock_not_available, 57014 query_canceled (a statement timeout). apply_ops runs every op in its own
+ * sub-transaction and answers a failed one as `rejected` with the SQLSTATE; for these three the op did NOT fail on its merits, so it stays pending and goes again on a later round.
+ * 40001 (serialization_failure) is deliberately NOT here: migration 0044 raises it for the ev-38 «conflict: …» refusal, which is final and must be shown as refused.
+ */
+export const TRANSIENT_CODES: ReadonlySet<string> = new Set(['40P01', '55P03', '57014']);
+const isTransient = (code: string | undefined): boolean => code !== undefined && TRANSIENT_CODES.has(code);
+
+/** Sends everything pending for one farm. Accepted (or already known) ops leave the queue; refused ones stay, with the server's reason. A network error stops quietly: the ops stay pending. A TRANSIENT server error (TRANSIENT_CODES) also leaves the op pending, and stops the round (a later op may depend on it); the next normal round sends it again. */
+export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ sent: number; rejected: number; retry?: number }> {
   const all = await db.outbox.where('farm_id').equals(farmId).and((o) => o.status === 'pending').toArray();
   let sent = 0; let rejected = 0;
   // ONE order for records and queued server calls: a call made between two writes is sent between them (a table op may depend on it and the other way round).
@@ -60,6 +68,7 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
     const o = ordered[i]!;
     if (o.table.startsWith(RPC_PREFIX)) {
       const r = await tr.rpc(o.table.slice(RPC_PREFIX.length), o.row as Record<string, unknown>);
+      if (!r.ok && isTransient(r.code)) return { sent, rejected, retry: 1 };   // the call stays pending; nothing after it is sent this round
       if (r.ok) { await markAcked(db, [o.op_id]); sent++; } else { await markRejected(db, new Map([[o.op_id, { status: 'rejected', code: r.code, reason: r.reason }]])); rejected++; }
       i++;
       continue;
@@ -68,15 +77,18 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
     while (j < ordered.length && !ordered[j]!.table.startsWith(RPC_PREFIX)) j++;   // the run of table ops up to the next queued call
     for (const b of batches(ordered.slice(i, j))) {
       const answers = new Map((await tr.applyOps(b.map(toWire))).map((a) => [a.op_id, a] as const));
-      const ok: string[] = []; const bad = new Map<string, ServerAnswer>();
+      const ok: string[] = []; const bad = new Map<string, ServerAnswer>(); const again = new Set<string>();
       for (const x of b) {
         const a = answers.get(x.op_id);
         if (a?.status === 'applied' || a?.status === 'duplicate') ok.push(x.op_id);
+        else if (a?.status === 'rejected' && isTransient(a.code)) again.add(x.group_id ?? x.op_id);   // pending, not refused; a group stays whole
         else bad.set(x.op_id, a ?? { status: 'rejected', code: 'no_answer', reason: 'the server gave no answer for this op' });
       }
+      for (const x of b) if (bad.has(x.op_id) && again.has(x.group_id ?? x.op_id)) bad.delete(x.op_id);   // a group with a transient member is retried whole
       if (ok.length) await markAcked(db, ok);
       if (bad.size) await markRejected(db, bad);
       sent += ok.length; rejected += bad.size;
+      if (again.size) return { sent, rejected, retry: again.size };   // later batches wait for the next round
     }
     i = j;
   }
