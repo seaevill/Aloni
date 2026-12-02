@@ -121,6 +121,7 @@ test('a refusal for conflict does not say the record stays on the phone; it show
 
 test('nothing to show after a conflict (a queued call, an innocent op of a rolled-back group): no crash, and the record «stays on the phone» line stays', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
+  await page.route('**/mock/rest/v1/rpc/farm_weather', (r) => r.fulfill(json([])));   // the weather call is not part of this test: answered, so WebKit raises no cross-origin error of its own
   await mock(page);
   await goLive(page);
   await seed(page, 'nothing-to-show');
