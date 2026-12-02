@@ -825,5 +825,8 @@
   "form.missing.plannedFor": "ημερομηνία",
   "form.missing.time": "ώρα",
   "form.missing.dose": "δόση",
-  "form.missing.doseUnit": "μονάδα δόσης"
+  "form.missing.doseUnit": "μονάδα δόσης",
+  "access.title": "Δεν έχετε πλέον πρόσβαση",
+  "access.body": "Ο λογαριασμός σας δεν είναι πια ενεργός σε αυτό το κτήμα. Ό,τι δεν είχε σταλεί μένει στο τηλέφωνο και δεν σβήνεται.",
+  "access.contact": "Επικοινωνήστε με τον ιδιοκτήτη του κτήματος."
 }

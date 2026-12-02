@@ -24,10 +24,12 @@ import { AUTH_ENABLED, DEMO_FARM_ID } from '../config';
 import { session } from '../auth/gotrue';
 import { deviceRole, deviceRoleLoaded, loadDeviceRole } from '../auth/role';
 import { SignIn } from './SignInLazy';
+import { NoAccess } from './NoAccessLazy';
+import { noAccessFarm } from '../sync/access';
 import { useRows } from './useRows';
 import { useEffect, useState } from 'preact/hooks';
 import { settled } from './settle';
-import { activeFarm, db } from '../db';
+import { activeFarm, db, realFarmId } from '../db';
 import { putLocal } from '../repo';
 
 const WORKER_VIEW_READ_MS = 1500;      // how long the stored worker view may take to read before the owner screen shows anyway
@@ -70,6 +72,7 @@ export function App() {
   if (!workerViewRead || (AUTH_ENABLED && !deviceRoleLoaded.value)) return null;     // the stored role is read first: a worker phone never flashes the owner screens
   // an OWNER phone that signed out («Αποσύνδεση», hata-74) is the same: sign-in screen only (the Demo farm stays open: no real data). A WORKER phone (it claimed an invitation) is never the owner app: signed in as a roster worker = her screens, anything else (session gone, removed from the roster) = the sign-in screen only
   if (AUTH_ENABLED && (deviceRole.value === 'worker' ? !isWorkerAccount : deviceRole.value === 'owner' && !session.value && activeFarm.value !== DEMO_FARM_ID)) return <><UpdateBar /><main data-testid="worker-signedout"><SignIn /></main><Toast /></>;
+  if (noAccessFarm.value !== undefined && noAccessFarm.value === realFarmId.value && activeFarm.value !== DEMO_FARM_ID) return <><UpdateBar /><NoAccess /></>;   // hata-93: the server closed this account's membership; the Demo farm is never affected
   if (isWorkerAccount || workerView.value !== undefined) return <><UpdateBar /><WorkerApp /><SheetHost forWorker /><Toast /></>;
   if (onboarding) return <main><Onboarding done={endOnboarding} /></main>;   // owner first run only: never reached by the worker route above
   return (

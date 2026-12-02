@@ -3,6 +3,7 @@
 // 0001–0017 migrations and a real account trial). Every call is safe to repeat: ops carry their op_id, pull is a cursor.
 import type { AppDB, OutboxRow, Row } from '../db/schema';
 import { RPC_PREFIX } from '../repo';
+import { NoAccessError, suspectsMembership } from './access';
 import { noteSeen } from './clock';
 import { uploadMedia, type MediaPut } from './media';
 import { applyPulled, clearReset, getCursor, markAcked, markPullDone, markRejected, noteResetSeen, reconcileAfterReset, replaceWeather, resetOpen, setCursor, type ServerAnswer } from '../repo/sync-apply';
@@ -17,6 +18,13 @@ export interface Transport {
   /** The weather of the farm's parcels (farm_weather). Optional: a server without it simply shows no weather. */
   weather?(farmId: string): Promise<Array<{ parcel_id: string; days: unknown[] }>>;
   rpc(name: string, args: Record<string, unknown>): Promise<{ ok: true } | { ok: false; code: string; reason: string }>;
+  /** hata-93: is this account still an ACTIVE member of the farm? Read from the account's own farm_members row. Optional: without it nothing can be confirmed and nothing is stopped. A network failure THROWS. */
+  membership?(farmId: string): Promise<'active' | 'inactive'>;
+}
+
+/** Throws NoAccessError only when the server CONFIRMS the membership is closed. Asked only after a suspicious answer (see MEMBERSHIP_SUSPECT_CODES): nothing is marked refused first, so the records stay pending. */
+async function stopIfShutOut(tr: Transport, farmId: string, codes: ReadonlyArray<string | undefined>): Promise<void> {
+  if (tr.membership && codes.some(suspectsMembership) && (await tr.membership(farmId)) === 'inactive') throw new NoAccessError(farmId);
 }
 
 const BATCH = 50;
@@ -69,6 +77,7 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
     if (o.table.startsWith(RPC_PREFIX)) {
       const r = await tr.rpc(o.table.slice(RPC_PREFIX.length), o.row as Record<string, unknown>);
       if (!r.ok && isTransient(r.code)) return { sent, rejected, retry: 1 };   // the call stays pending; nothing after it is sent this round
+      if (!r.ok) await stopIfShutOut(tr, farmId, [r.code]);
       if (r.ok) { await markAcked(db, [o.op_id]); sent++; } else { await markRejected(db, new Map([[o.op_id, { status: 'rejected', code: r.code, reason: r.reason }]])); rejected++; }
       i++;
       continue;
@@ -86,7 +95,7 @@ export async function push(db: AppDB, tr: Transport, farmId: string): Promise<{ 
       }
       for (const x of b) if (bad.has(x.op_id) && again.has(x.group_id ?? x.op_id)) bad.delete(x.op_id);   // a group with a transient member is retried whole
       if (ok.length) await markAcked(db, ok);
-      if (bad.size) await markRejected(db, bad);
+      if (bad.size) { await stopIfShutOut(tr, farmId, [...bad.values()].map((a) => a.code)); await markRejected(db, bad); }   // a closed membership is checked BEFORE anything is marked refused
       sent += ok.length; rejected += bad.size;
       if (again.size) return { sent, rejected, retry: again.size };   // later batches wait for the next round
     }
@@ -109,6 +118,7 @@ export async function pull(db: AppDB, tr: Transport, farmId: string): Promise<{ 
   let worker = false;
   for (let guard = 0; guard < 1000; guard++) {
     const a = await tr.pull(farmId, cursor, PULL_LIMIT);
+    if (a.reset && a.rows.length === 0 && !a.more) await stopIfShutOut(tr, farmId, ['P0002']);   // a reset that brings NOTHING: an account with access always sees the farm's rows; checked before the phone trims or moves its cursor
     reset = reset || a.reset;
     const rows = a.rows.map((r) => ({ table: r.table, row: r.row }));
     written += await applyPulled(db, farmId, rows);

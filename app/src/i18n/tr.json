@@ -825,5 +825,8 @@
   "form.missing.plannedFor": "tarih",
   "form.missing.time": "saat",
   "form.missing.dose": "doz",
-  "form.missing.doseUnit": "doz birimi"
+  "form.missing.doseUnit": "doz birimi",
+  "access.title": "Artık erişiminiz yok",
+  "access.body": "Hesabınız bu çiftlikte artık etkin değil. Gönderilmemiş kayıtlar telefonda durur, silinmez.",
+  "access.contact": "Çiftliğin sahibiyle görüşün."
 }
