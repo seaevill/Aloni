@@ -96,11 +96,11 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
 const InlineFrame = ({ heading, children }: { heading: string; children?: ComponentChildren; icon?: unknown; onClose?: unknown; testid?: string }) => <section data-testid="loads-panel"><h2>{heading}</h2>{children}</section>;
 
 /** The board of the day's loads: the sheet the Σήμερα line opens, or (inline) the first block of the Παραγγελίες tab. */
-export function LoadsSheet({ close, inline = false }: Pick<SheetProps, 'close'> & { inline?: boolean }) {
+export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const ready = crops.rows && plantings.rows && links.rows && sprays.rows && harvests.rows && labels.rows;
   const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [] };
-  const [pick, setPick] = useState<LoadsPick | undefined>(undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it
+  const [pick, setPick] = useState<LoadsPick | undefined>(id === 'today' ? 'today' : undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it; the sheet id «today» (the «Φόρτωση σήμερα» button of the B preview) opens today's board whatever the hour
   const loads = useLoads(rows, pick);
   if (!ready || !loads) return null;
   const isToday = loads.kind === 'board' && loads.isToday;

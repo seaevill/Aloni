@@ -19,6 +19,7 @@ import { reiText } from './ReiLines';
 import { CATALOG, cropName } from '../crops/catalog';
 import { useLoads } from './LoadsBoard';
 import { openSheet } from './nav';
+import { quickAddOpen } from './QuickAdd';
 import { Icon } from './icons/Icon';
 import './today-b.css';
 
@@ -67,7 +68,7 @@ export function TodayB() {
   const late = jobHub(jobs.rows ?? [], today).open.overdue;
   const lateLine = (j: Row): string => [...new Set((links.rows ?? []).filter((l) => l.job_id === j.id).map((l) => plantings.rows?.find((p) => p.id === l.planting_id)).filter((p): p is Row => !!p).map((p) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) })))].concat(text(workers.rows?.find((w) => w.id === j.worker_id)?.name)).filter(Boolean).join(' · ');
   const perParcel = useWeather().map((w) => parseDays(w.days));
-  const onAdd = (): void => document.querySelector<HTMLElement>('[data-testid="quick-open"]')?.click();   // the list of the old «＋» (its button is hidden in this layout)
+  const onAdd = (): void => { quickAddOpen.value = true; };   // the list of the old «＋» (its button is hidden in this layout), opened through the signal that button uses
   const unknown = ct.lines.filter((l) => l.state === 'unknown');
   const shown = unknown.slice(0, MAX_UNKNOWN);
   const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
@@ -116,7 +117,7 @@ export function TodayB() {
         <LedgerRow testid="b-nowait" num={formatQty(free.length)} heading={t('ui.todb.nowait')} facts={held.length === 0 ? undefined : <><Icon name="hourglass" size="var(--icon-sm)" /><span data-testid="b-held">{heldText}</span></>} onClick={() => openSheet('cut', 'today')} />
       </div>
       <div class="b-pair">
-        <button type="button" class="b-fill" data-testid="b-loads" onClick={() => openSheet('loads', 'all')}><span>{t('ui.todb.loads')}</span><Icon name="chevron" /></button>
+        <button type="button" class="b-fill" data-testid="b-loads" onClick={() => openSheet('loads', 'today')}><span>{t('ui.todb.loads')}</span><Icon name="chevron" /></button>
         <button type="button" class="b-fill" data-testid="b-add" onClick={onAdd}><Icon name="plus" /><span>{t('ui.todb.add')}</span></button>
       </div>
       <button type="button" class="b-wx" data-testid="b-weather" onClick={() => openSheet('weather', 'farm')}>
