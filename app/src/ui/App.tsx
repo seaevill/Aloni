@@ -56,7 +56,8 @@ export function App() {
   useEffect(() => { void putLocal(db, 'worker_view', workerView.value === undefined ? null : { id: workerView.value, farm: activeFarm.value }); }, [workerView.value]);
   useEffect(() => {      // the address and the device-only «ui_state» follow the farm and the tab (T7)
     const farm: FarmKey = activeFarm.value === DEMO_FARM_ID ? 'demo' : 'own';
-    history.replaceState(history.state, '', hashOf(farm, tab.value, sheet.value));
+    const next = hashOf(farm, tab.value, sheet.value);
+    if (next !== location.hash) history.replaceState(history.state, '', next);      // only when the address is wrong: WebKit refuses more than 100 history writes in 30 s (SecurityError), and text-200 makes exactly that many
     void putLocal(db, 'ui_state', { farm, tab: tab.value });
   }, [activeFarm.value, tab.value, sheet.value]);
   useEffect(() => {      // hata-100: a screen that leaves hands its history entry back with history.back(), which lands later on the entry UNDER it, still addressed with the farm and tab of the moment it opened.
