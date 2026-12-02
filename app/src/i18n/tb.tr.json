@@ -1,0 +1,16 @@
+{
+  "ui.todb.unknown": "{crop} · {parcel}: bekleme süresi bilinmiyor",
+  "ui.todb.unknown.more": "{n} ekimde daha bekleme süresi bilinmiyor",
+  "ui.todb.day.today": "bugün",
+  "ui.todb.day.tomorrow": "yarın",
+  "ui.todb.orders": "{day} için siparişli ürün",
+  "ui.todb.orders.noimport": "siparişler yüklenmedi",
+  "ui.todb.jobs.one": "iş gecikmiş",
+  "ui.todb.jobs.other": "iş gecikmiş",
+  "ui.todb.nowait": "bekleme süresi yok",
+  "ui.todb.held": "{n} bekliyor",
+  "ui.todb.held.first": "{n} bekliyor · ilk biten {d}",
+  "ui.todb.loads": "Bugünkü yükleme",
+  "ui.todb.add": "Kayıt",
+  "ui.todb.wx": "{temp} · rüzgâr {wind}, hamle {gust} · yağış {rain}"
+}

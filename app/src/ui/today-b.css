@@ -1,0 +1,28 @@
+/* Σήμερα «B — Günlük operasyon merkezi» (preview, ?today=b): the first screen is the safety lines, then ONE container of three number rows, two filled buttons and the weather row. Tokens only. */
+.b-rei { display:flex; align-items:flex-start; gap:var(--s-3); margin:0 0 var(--s-2); padding:var(--s-3) var(--s-4); border-radius:var(--r-2); background:var(--danger); color:var(--white); font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:700; overflow-wrap:anywhere; }
+.b-rei svg { width:var(--b-icon-bar); height:var(--b-icon-bar); flex:none; margin-top:var(--sp-2); }
+.b-unk { margin:0 0 var(--s-2); background:var(--c-warn-bg); border:var(--bw-2) dashed var(--unknown-border); border-radius:var(--r-3); overflow:hidden; }
+.b-unk-row { display:flex; align-items:center; gap:var(--s-3); width:100%; min-height:var(--tap); padding:var(--s-2) var(--s-3); border:0; background:none; color:var(--c-warn-fg); font:inherit; font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:600; text-align:start; box-sizing:border-box; }
+.b-unk-row + .b-unk-row { border-top:var(--bw-1) dashed var(--unknown-border); }
+.b-unk-row > span:first-of-type { flex:1; min-width:0; overflow-wrap:anywhere; }
+.b-unk-row svg { flex:none; }
+.b-group { margin:0 0 var(--s-2); background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-3); overflow:hidden; }
+.b-group > * + * { box-shadow:inset 0 var(--bw-1) 0 var(--line); }
+.b-led { display:grid; grid-template-columns:var(--tap) minmax(0, 1fr); column-gap:var(--s-3); align-items:start; width:100%; min-height:var(--tap); padding:var(--s-2) var(--s-4); position:relative; border:0; background:none; color:var(--fg); font:inherit; text-align:start; box-sizing:border-box; }
+.b-num { font-size:var(--t-display); line-height:var(--t-display-lh); font-weight:700; font-variant-numeric:tabular-nums; letter-spacing:var(--ls-title); }
+.b-text { display:flex; flex-direction:column; min-width:0; padding-top:var(--sp-6); padding-inline-end:var(--s-6); }
+.b-t { font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:600; overflow-wrap:anywhere; }
+.b-m { display:flex; align-items:flex-start; gap:var(--s-1); font-size:var(--t-body); line-height:var(--t-body-lh); color:var(--c-ink-2); overflow-wrap:anywhere; }
+.b-m svg { flex:none; margin-top:var(--sp-2); }
+.b-chev { display:inline-flex; align-self:center; color:var(--c-ink-2); }
+.b-chev-in { display:inline-flex; position:absolute; inset-inline-end:var(--s-3); top:var(--s-4); color:var(--c-ink-2); }
+.b-chev-in svg { width:var(--b-icon-bar); height:var(--b-icon-bar); }
+.b-pair { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:var(--s-2); margin:var(--s-2) 0 var(--s-1); }
+.b-fill { display:flex; align-items:center; justify-content:center; gap:var(--s-2); min-width:0; min-height:var(--tap); padding:var(--s-1) var(--s-3); border:var(--bw-1) solid var(--btn-edge); border-radius:var(--r-2); background-color:var(--btn-deep); background-image:var(--sheen-btn); box-shadow:var(--shadow-btn-soft); color:var(--white); font:inherit; font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:600; text-align:center; }
+.b-fill svg { flex:none; }
+.b-wx { display:flex; align-items:center; gap:var(--s-3); width:100%; min-height:var(--tap); padding:var(--s-3) 0; border:0; background:none; color:var(--fg); font:inherit; font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:600; text-align:start; box-sizing:border-box; }
+.b-wx > span:nth-of-type(2) { flex:1; min-width:0; overflow-wrap:anywhere; }
+
+
+/* the old blocks this layout replaces stay in the page (their code is untouched) and are only hidden */
+html[data-b] .today > .cond, html[data-b] .today > .pair, html[data-b] .today .loads-line, html[data-b] .today .quick-fab { display:none; }

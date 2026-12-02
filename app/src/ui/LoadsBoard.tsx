@@ -67,7 +67,7 @@ export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
 const cropLabel = (slug: string): string => { const c = CATALOG.find((x) => x.slug === slug); return c ? cropName(c, lang.value) : slug; };
 /** The crops of the day in the order a farmer reads them (A–Z by the name on screen). */
 const byName = <T extends { slug: string }>(xs: readonly T[]): T[] => [...xs].sort((a, b) => cropLabel(a.slug).localeCompare(cropLabel(b.slug), lang.value));
-/** «Άνηθος 1½ · Αντίδια 2 · και 3 ακόμα»: the first two ordered crops with their counts. Never a total across crops (hata-67). */
+/** «Άνηθος 1½ · Αντίδια 2 · και 3 ακόμα»: the first two ordered crops, each with ITS OWN ordered count (never a sum across crops, hata-67). It is only ever shown inside the labelled sentence «Για αύριο παραγγέλθηκαν: …». */
 function orderedList(rows: readonly BoardRow[]): string {
   const named = byName(rows.filter((r) => r.ordered > Number('0')));
   const more = named.length > LINE_CROPS ? [t('loads.line.more', { n: named.length - LINE_CROPS })] : [];
@@ -96,11 +96,11 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
 const InlineFrame = ({ heading, children }: { heading: string; children?: ComponentChildren; icon?: unknown; onClose?: unknown; testid?: string }) => <section data-testid="loads-panel"><h2>{heading}</h2>{children}</section>;
 
 /** The board of the day's loads: the sheet the Σήμερα line opens, or (inline) the first block of the Παραγγελίες tab. */
-export function LoadsSheet({ close, inline = false }: Pick<SheetProps, 'close'> & { inline?: boolean }) {
+export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const ready = crops.rows && plantings.rows && links.rows && sprays.rows && harvests.rows && labels.rows;
   const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [] };
-  const [pick, setPick] = useState<LoadsPick | undefined>(undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it
+  const [pick, setPick] = useState<LoadsPick | undefined>(id === 'today' ? 'today' : undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it; the sheet id «today» (the «Φόρτωση σήμερα» button of the B preview) opens today's board whatever the hour
   const loads = useLoads(rows, pick);
   if (!ready || !loads) return null;
   const isToday = loads.kind === 'board' && loads.isToday;

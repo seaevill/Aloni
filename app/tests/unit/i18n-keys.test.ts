@@ -3,6 +3,9 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { dictionaries, ensureAllLangs } from '../../src/i18n';
 await ensureAllLangs();      // tr, en and hi are loaded on demand in the app; the checks compare all of them
+import tbEl from '../../src/i18n/tb.el.json';   // the Σήμερα preview B texts live in their own files (loaded with that chunk), and are held to the same checks
+import tbTr from '../../src/i18n/tb.tr.json';
+import tbEn from '../../src/i18n/tb.en.json';
 import { findBracketedNotes, findI18nProblems, type Dicts } from './helpers/i18n-check';
 
 const SRC = new URL('../../src/', import.meta.url).pathname;
@@ -10,7 +13,7 @@ const source = (readdirSync(SRC, { recursive: true }) as string[])
   .filter((f) => /\.(ts|tsx)$/.test(f) && !f.endsWith('.d.ts'))
   .map((f) => readFileSync(join(SRC, f), 'utf8'))
   .join('\n');
-const real: Dicts = { el: dictionaries.el, tr: dictionaries.tr, en: dictionaries.en };
+const real: Dicts = { el: { ...dictionaries.el, ...tbEl }, tr: { ...dictionaries.tr, ...tbTr }, en: { ...dictionaries.en, ...tbEn } };
 
 describe('i18n keys (real files)', () => {
   const p = findI18nProblems(real, source);

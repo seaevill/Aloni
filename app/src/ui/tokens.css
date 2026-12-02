@@ -29,6 +29,7 @@
   --c-frost-bg:#e1ecfa; --c-frost-fg:#0a2c52; --c-unknown-bg:var(--white); --c-unknown-fg:#2d3a32; --c-unknown-border:#7a4f00; --c-neutral-bg:#eeede6; --c-neutral-fg:var(--c-unknown-fg);
   --t-display:2.125rem; --t-display-lh:2.5rem; --t-title:1.75rem; --t-title-lh:2.125rem; --t-h2:1.25rem; --t-h2-lh:1.625rem; --t-row:1.0625rem; --t-row-lh:1.375rem; --t-body:1rem; --t-body-lh:1.375rem; --t-meta:.875rem; --t-meta-lh:1.25rem;
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px;
+  --b-icon-bar:20px; --b-cap-lh:1.125rem;   /* Σήμερα preview B (council 2 Dec): the safety-bar icon, a caption line */
   --r-1:8px; --r-2:12px; --r-3:16px; --r-4:24px; --d-1:120ms; --d-2:200ms; --d-3:280ms; --d-ease:cubic-bezier(.2,.8,.2,1);
 }
 

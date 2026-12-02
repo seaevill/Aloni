@@ -1,0 +1,16 @@
+{
+  "ui.todb.unknown": "{crop} · {parcel}: waiting period unknown",
+  "ui.todb.unknown.more": "{n} more plantings with an unknown waiting period",
+  "ui.todb.day.today": "today",
+  "ui.todb.day.tomorrow": "tomorrow",
+  "ui.todb.orders": "crops ordered for {day}",
+  "ui.todb.orders.noimport": "orders are not loaded",
+  "ui.todb.jobs.one": "job is late",
+  "ui.todb.jobs.other": "jobs are late",
+  "ui.todb.nowait": "no waiting period",
+  "ui.todb.held": "{n} waiting",
+  "ui.todb.held.first": "{n} waiting · first ends {d}",
+  "ui.todb.loads": "Today’s loading",
+  "ui.todb.add": "Record",
+  "ui.todb.wx": "{temp} · wind {wind}, gusts {gust} · rain {rain}"
+}

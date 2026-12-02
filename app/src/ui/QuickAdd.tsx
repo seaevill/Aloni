@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { signal } from '@preact/signals';
+import { useEffect, useRef } from 'preact/hooks';
 import { t } from '../i18n';
 import { DetailSheet } from './ds/DetailSheet';
 import { ListRow, IconTile } from './ds/Surfaces';
@@ -29,9 +30,13 @@ export function fabShift(a: { left: number; right: number; top: number; bottom: 
   return free[0];
 }
 
+/** Whether the short add list is open. Shared so that another layout of Σήμερα (the ?today=b preview) opens the SAME list directly, without a parallel add flow; the «＋» below stays the one place that draws it. */
+export const quickAddOpen = signal(false);
+
 /** One round «＋» on Σήμερα in the thumb zone (bottom right, above the tab bar, 56 px): one press opens a short list of the four things the owner adds most; each row is a 56 px target. */
 export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: () => void; onHarvest: () => void; onObserve: () => void; onJob: () => void }) {
-  const [open, setOpen] = useState(false);
+  const open = quickAddOpen.value; const setOpen = (v: boolean): void => { quickAddOpen.value = v; };
+  useEffect(() => { quickAddOpen.value = false; return () => { quickAddOpen.value = false; }; }, []);   // a request made while no «＋» was drawn never pops up later
   const fab = useRef<HTMLButtonElement>(null);
   // While the page's own spray / harvest / job buttons (marked data-fab-yield) pass under the «＋», it hops just above or below them (the nearest spot that is free and above the tab bar), so it never covers their label. Nothing is removed.
   useEffect(() => {
