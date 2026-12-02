@@ -10,6 +10,9 @@ import { t } from '../i18n';
 type Loader = () => Promise<ComponentType<never>>;
 const loaders: Loader[] = [];
 
+/** Register any other lazily fetched module (not a screen) to be fetched with the lazy screens, so it works offline in the first session too. */
+export function warmLater(load: () => Promise<unknown>): void { loaders.push(load as unknown as Loader); }
+
 export function lazyScreen<P>(load: () => Promise<ComponentType<P>>): ComponentType<P> {
   let loaded: ComponentType<P> | undefined;
   let pending: Promise<ComponentType<P>> | undefined;
