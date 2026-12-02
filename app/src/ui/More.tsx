@@ -2,7 +2,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { useBack } from './backstack';
 import { activeFarm } from '../db';
 import { APP_NAME_EL, DEMO_FARM_ID } from '../config';
-import { BUILD_DATE } from '../version';
+import { BUILD_DATE, BUILD_ID } from '../version';
 import { LANGS, LANG_META, formatDayYear, lang, setLang, t } from '../i18n';
 
 import { AppBar, List, Row } from './ds';
@@ -85,7 +85,7 @@ export function More() {
           <button key={l} aria-pressed={lang.value === l} onClick={() => setLang(l)}>{LANG_META[l].label}</button>
         ))}
       </div>
-      <p class="muted">{t('more.version', { v: formatDayYear(BUILD_DATE), name: APP_NAME_EL })}</p>
+      <p class="muted">{t('more.version', { v: BUILD_DATE ? `${formatDayYear(BUILD_DATE)} · ${BUILD_ID}` : BUILD_ID, name: APP_NAME_EL })}</p>
     </section>
   );
 }
