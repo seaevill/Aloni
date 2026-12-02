@@ -29,9 +29,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "pr-acik",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "PR #922 hazır: bekçi ONAY 0cfd73c (baş SHA), tüm kontroller yeşil. Codex yorumu son commit'te yok. SQL: yönetici birleştirmez/yüklemez; Bora birleştirir ve «Supabase migrate (manual)» ile yükler.",
+        "pr": 922
+      },
       "gosterim": false
     },
     {
@@ -421,9 +425,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "PR #966 birleşti (863084d): dt-3 hava testi 5 sabit saatte ve saatleri bekleyerek; parcel-save sonrası reload öncesi settleHistory. Bekçi ONAY 2b70b80. e2e 3/3 ilk koşuda text-200.spec (dokunulmamış test, EL düğmesi zaman aşımı) kırmızı; yeniden koşuda yeşil — bu bir düzeltme kanıtı değil. Gerçek CI kırmızısının nedeni kanıtlanmadı.",
+        "pr": 966
+      },
       "gosterim": false
     },
     {
@@ -3600,12 +3608,12 @@
   ],
   "gunluk": {
     "tarih": "2026-12-02",
-    "kod_isi": 1
+    "kod_isi": 2
   },
   "son_kosu": {
     "tarih": "2026-12-02",
-    "is": "yönetici koşusu 20261202-0306 — hata-83",
-    "sonuc": "hata-83 yapıldı: PR #964, bekçi ONAY 4adb1bc, tüm kontroller yeşil, birleşti c4142b0. 2 Aralık kod işi 1/4."
+    "is": "yönetici koşusu 20261202-0607 — hata-87; hata-63 → pr-acik",
+    "sonuc": "hata-87 yapıldı: PR #966, bekçi ONAY 2b70b80, tüm kontroller yeşil (e2e 3/3 bir yeniden koşuyla), birleşti 863084d. hata-63 (#922, SQL) bekçi ONAY + yeşil → pr-acik, Bora birleştirir ve yükler; Codex yorumu yok. 2 Aralık kod işi 2/4."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
