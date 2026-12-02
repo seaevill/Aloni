@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-02 08:58 Atina — yönetici koşusu 20261202-0607
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Bulutta bazen gece saatlerinde kırmızı çıkan «Σήμερα hava satırı sayıları» testi artık beş sabit saatte (öğle, Atina gece yarısının iki yanı, kış ve yaz) deneniyor ve saatlik satırları okumadan önce bekliyor. Tarla kaydından sonra sayfayı yeniden açan yedi teste de «geri hareketi bitsin» beklemesi eklendi.
+2. **Senin için faydası:** Gece koşuları bu testler yüzünden boşuna durmasın; kırmızı görünce gerçek bir sorun olsun.
+3. **Ne denendi, ne başarısız oldu:** Asıl kırmızı burada yeniden üretilemedi (sabit saat, ilerleyen saat, yavaşlatılmış işlemci denendi); sebebi kanıtlanmadı ve bu açıkça yazıldı. Bekçi testleri kendisi çalıştırdı: 25/25 geçti, ONAY. Bulutta ilk denemede, bu işin dokunmadığı «%200 yazı boyutu» testi zaman aşımına düştü; yeniden çalıştırınca geçti. Bu bir düzeltme kanıtı değil, o test de ara sıra düşüyor olabilir. Sonunda bütün kontroller yeşil, birleşti.
+4. **Önerim:** «%200 yazı boyutu» testi bir daha düşerse ayrı bir bakım işi açalım. Sıradaki onaylı iş **hata-61** (geri tuşu kaydı, test). **hata-86** senin K2 kararını bekliyor (siparişler nereye yazılıyor: Κλούβες, Aloni ya da ikisi?), o yüzden atlandı.
+5. **Senden gereken karar:** **#922 (hata-63, arşivlenen işçinin erişimini kapatan SQL)** hazır: bekçi ONAY, bütün kontroller yeşil. Ama Codex botu son commit'e hiç yorum yazmamış. Birleştirmeyi ve «Supabase migrate (manual)» ile yüklemeyi sen yaparsın; Codex yorumunu beklemek ister misin? Ayrıca K2 kararı ve #934 (Σήμερα B önizlemesi).
+
+PR'lar: [#966](https://github.com/seaevill/Aloni/pull/966) (hata-87, birleşti), [#922](https://github.com/seaevill/Aloni/pull/922) (hata-63, seni bekliyor). Kod işi: 2 Aralık 2/4. Yoğun mod 1 Aralık'ta bitti, zincirleme yok. Birleşti ≠ canlıda.
+
 ## 2026-12-02 06:15 Atina — yönetici koşusu 20261202-0306
 1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Ara sıra sebepsiz kırmızı çıkan bir otomatik test düzeltildi: «Ανάλυση εδάφους» (toprak analizi) formunun okunabilirlik denetimi (İngilizce ekranda).
 2. **Senin için faydası:** Gece koşuları bu test yüzünden boşuna durmuyor; kırmızı görünce gerçek bir sorun var demek.
