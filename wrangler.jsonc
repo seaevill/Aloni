@@ -5,7 +5,8 @@
   "name": "aloni",
   "compatibility_date": "2026-11-01",
   "send_metrics": false,
-  "assets": { "directory": "./app/dist", "not_found_handling": "single-page-application" },
+  // not_found_handling "none" (2026-12-02): a missing file is a real 404. With "single-page-application" a hashed /assets/* file that is no longer deployed answered 200 + index.html, a phone whose service worker installed across a deploy cached that HTML as JavaScript and never booted again. The app needs no server-side fallback: start_url is "/", routes are hashes, offline navigation is Workbox navigateFallback inside the service worker. Guard: app/tests/unit/wrangler-assets.test.ts.
+  "assets": { "directory": "./app/dist", "not_found_handling": "none" },
   // Workers Builds runs `wrangler preview` for pull-request branches and refuses to without this block ("missing a previews block"). Empty = inherit everything from the settings above; production is not affected.
   "previews": {}
 }
