@@ -3,6 +3,7 @@
 // never rounded), and the bookkeeping (who wrote it, when, archive marks, sign-offs) is never listed.
 import { formatDate, t, type I18nKey } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
+import { CONFLICT_CODE } from './marks';
 
 // Own small tables, not imports of the forms: this module is part of the first-load JavaScript (the budget is nearly full), the forms are not. tests/unit/ev38-conflict-typed.test.ts keeps them equal to the forms'.
 export const NOT_ON_LABEL_CODE = 'not_on_label';
@@ -50,6 +51,10 @@ function show(fmt: Fmt, v: unknown): string {
   }
 }
 
+const cap = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);   // `edit.f.*` labels are lowercase (they sit inside sentences); a list line starts with a capital
+/** With nothing to list, the «stays on the phone» line is true only for an innocent op of a rolled-back group. A real conflict (40001, not «group rolled back») on a table or field the list does not cover has had its row replaced by the server's: the refusal text already says what to do. */
+export const showsKept = (code: string | undefined, reason: string | undefined): boolean => code !== CONFLICT_CODE || /^group rolled back/i.test(reason ?? '');
+
 /** The fields of `typed` (the refused op's row) that differ from `now` (the row the phone shows), as label and the two values in the farmer's words. */
 export function changedFields(table: string, typed: unknown, now: unknown): TypedField[] {
   const specs = FIELDS[table];
@@ -59,7 +64,7 @@ export function changedFields(table: string, typed: unknown, now: unknown): Type
   for (const [col, v] of Object.entries(typed as Record<string, unknown>)) {
     const spec = specs[col];
     if (spec === undefined || raw(v) === raw(cur[col])) continue;
-    out.push({ label: t(spec.label), typed: show(spec.fmt, v), now: show(spec.fmt, cur[col]) });
+    out.push({ label: cap(t(spec.label)), typed: show(spec.fmt, v), now: show(spec.fmt, cur[col]) });
   }
   return out;
 }

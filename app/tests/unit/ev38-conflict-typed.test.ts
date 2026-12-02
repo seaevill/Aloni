@@ -4,8 +4,9 @@ import { RPC_PREFIX } from '../../src/repo';
 import { NOT_ON_LABEL } from '../../src/labels/label-use';
 import { TOPO_KEYS } from '../../src/ui/ParcelForm';
 import { STATUS_KEYS } from '../../src/ui/PlantingForm';
-import { NOT_ON_LABEL_CODE, STATUS_WORDS, TOPO_WORDS, changedFields } from '../../src/sync/conflict-typed';
+import { NOT_ON_LABEL_CODE, STATUS_WORDS, TOPO_WORDS, changedFields, showsKept } from '../../src/sync/conflict-typed';
 import { isConflict } from '../../src/sync/rejection';
+import { CONFLICT_CODE } from '../../src/sync/marks';
 import { formatDate, t } from '../../src/i18n';
 
 // ev-38 SHOULD 2: after a conflict the phone's row is the SERVER's version; what the person typed lives only in the refused op. The refused sheet shows the fields that differ, read-only, in the farmer's words:
@@ -49,6 +50,17 @@ describe('what the person typed, after a conflict', () => {
   });
   it('its small tables equal the forms\' (so a new status or topography cannot be missed)', () => {
     expect(STATUS_WORDS).toEqual(STATUS_KEYS); expect(TOPO_WORDS).toEqual(TOPO_KEYS); expect(NOT_ON_LABEL_CODE).toBe(NOT_ON_LABEL);
+  });
+  it('with nothing to list, the «stays on the phone» line is shown only where it is true: never for a real conflict on a table the list does not cover (the phone holds the server\'s row), still for an innocent op of a rolled-back group', () => {
+    const real = { code: CONFLICT_CODE, reason: 'conflict: this record was changed on another phone after the version you saw' };
+    for (const table of ['jobs', 'customer_orders', 'crops', 'stock_lots']) { expect(changedFields(table, { id: 'x', name: 'mine' }, { id: 'x', name: 'theirs' })).toEqual([]); expect(showsKept(real.code, real.reason)).toBe(false); }
+    expect(changedFields('plantings', { crop_id: 'a' }, { crop_id: 'b' })).toEqual([]); expect(showsKept(real.code, real.reason)).toBe(false);
+    expect(showsKept(CONFLICT_CODE, 'group rolled back: conflict: x')).toBe(true);
+    expect(showsKept(CONFLICT_CODE, 'Group rolled back: conflict: x')).toBe(true);
+    expect(showsKept(undefined, undefined)).toBe(true); expect(showsKept('P0001', 'harvest blocked')).toBe(true);
+  });
+  it('labels start with a capital at display time, also those taken from edit.f.* (planting status, sowing date)', () => {
+    expect(changedFields('plantings', { sown_on: '2026-11-20', status: 'growing' }, {}).map((f) => f.label)).toEqual(['Σπορά', 'Κατάσταση']);
   });
   it('only a refusal for conflict is a conflict (by code, or by the server\'s own words)', () => {
     expect(isConflict('40001', undefined)).toBe(true);

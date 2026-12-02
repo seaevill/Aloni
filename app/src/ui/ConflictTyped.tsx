@@ -3,12 +3,12 @@ import { db } from '../db';
 import type { OutboxRow } from '../db/schema';
 import { RPC_PREFIX } from '../repo';
 import { t } from '../i18n';
-import { changedFields, type TypedField } from '../sync/conflict-typed';
+import { changedFields, showsKept, type TypedField } from '../sync/conflict-typed';
 
 /**
  * ev-38: a refusal for conflict. The phone now shows the server's version of the record, so «it stays on the phone» would be false; what the person typed is shown here instead, read-only
  * (only the fields that differ from what the phone shows now, in the farmer's words), so the change can be made again. Nothing is editable and nothing is sent from here.
- * When there is nothing to show (a queued call, or an innocent op of a group that was rolled back: its row IS still on the phone) the old sentence stays.
+ * When there is nothing to show: an innocent op of a rolled-back group (its row IS still on the phone) keeps the old sentence; a real conflict on a field the list does not cover shows none (the refusal text says what to do).
  */
 export function ConflictTyped({ op, testid, kept }: { op: OutboxRow; testid: string; kept: preact.ComponentChildren }) {
   const [fields, setFields] = useState<TypedField[] | undefined>(undefined);
@@ -20,7 +20,7 @@ export function ConflictTyped({ op, testid, kept }: { op: OutboxRow; testid: str
     return () => { live = false; };
   }, [op.op_id, op.table, op.row_id, op.row]);
   if (fields === undefined) return null;
-  if (fields.length === 0) return <>{kept}</>;
+  if (fields.length === 0) return showsKept(op.code, op.reason) ? <>{kept}</> : null;
   return (
     <section data-testid={testid} aria-label={t('rejected.typed.title')}>
       <strong>{t('rejected.typed.title')}</strong>

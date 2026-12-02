@@ -85,7 +85,7 @@ test('a refused record says so; a tap explains it in plain Greek and says it is 
 });
 
 // ev-38 (SHOULD 2): after a refusal for conflict the phone shows the server's version, so «it stays on the phone» would be false. The refused sheet shows what the person typed instead (read-only, only the differing fields,
-// in the farmer's words: Greek labels, the Greek decimal comma, never a column name). Where there is nothing to show (a queued call, an innocent op of a rolled-back group) the old sentence stays.
+// in the farmer's words: Greek labels, the Greek decimal comma, never a column name). Where there is nothing to show, the old sentence stays for a queued call and an innocent op of a rolled-back group, and is dropped for a real conflict on an uncovered table.
 async function seed(page: Page, ops: 'typed' | 'nothing-to-show') {
   await page.evaluate((mode) => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => {
     const tx = r.result.transaction(['parcels', 'outbox'], 'readwrite'); const q = tx.objectStore('parcels').getAll();
@@ -96,6 +96,7 @@ async function seed(page: Page, ops: 'typed' | 'nothing-to-show') {
       } else {
         tx.objectStore('outbox').put({ ...base, op_id: 'rpc-op', table: 'rpc:claim_job', row_id: 'j1', op: 'insert', row: { job_id: 'j1' }, reason: 'group rolled back: ' + 'conflict: x', seq: 9998 });
         tx.objectStore('outbox').put({ ...base, op_id: 'innocent-op', table: 'parcels', row_id: row.id, op: 'update', row, reason: 'group rolled back: conflict: x', seq: 9999 });   // its row IS still on the phone, equal to what it sent
+        tx.objectStore('outbox').put({ ...base, op_id: 'real-op', table: 'jobs', row_id: 'j-real', op: 'update', row: { id: 'j-real', farm_id: row.farm_id, title: 'mine' }, reason: 'conflict: this record was changed on another phone', seq: 10000 });   // a REAL conflict on a table the list does not cover: the phone holds the server's row
       } };
     tx.oncomplete = () => done(); }; }), ops);
   await page.reload();
@@ -119,15 +120,16 @@ test('a refusal for conflict does not say the record stays on the phone; it show
   if (process.env.SHOT_DIR) await page.screenshot({ path: `${process.env.SHOT_DIR}/refused-conflict-375-el.png` });   // a local look at the sheet; CI sets nothing
 });
 
-test('nothing to show after a conflict (a queued call, an innocent op of a rolled-back group): no crash, and the record «stays on the phone» line stays', async ({ page }) => {
+test('nothing to show after a conflict: no crash; the record «stays on the phone» line stays for a queued call and an innocent op of a rolled-back group, and is absent for a real conflict on an uncovered table', async ({ page }) => {
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(e.message));
   await page.route('**/mock/rest/v1/rpc/farm_weather', (r) => r.fulfill(json([])));   // the weather call is not part of this test: answered, so WebKit raises no cross-origin error of its own
   await mock(page);
   await goLive(page);
   await seed(page, 'nothing-to-show');
   const lines = page.getByTestId('sync-rejected-line');
-  await expect(lines).toHaveCount(2);
-  for (let i = 0; i < 2; i++) await expect(lines.nth(i)).toContainText('παραμένει στο τηλέφωνο');
+  await expect(lines).toHaveCount(3);
+  await expect(lines.filter({ hasText: 'παραμένει στο τηλέφωνο' })).toHaveCount(2);                // the queued call and the innocent op: their row IS still on the phone
+  await expect(lines.filter({ hasNotText: 'παραμένει στο τηλέφωνο' })).toHaveCount(1);             // the real conflict: that would be false, the refusal text says what to do
   await expect(page.getByTestId('rejected-typed')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
