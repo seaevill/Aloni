@@ -6,9 +6,7 @@ import { putMany } from '../../src/repo';
 import { pull, push, type Transport } from '../../src/sync/engine';
 import { TEST_FARM_ID as F, newDb } from '../helpers/factories';
 
-// ev-38 PR C, integration: the REAL phone code (two phones, each with its own Dexie) against a REAL PostgreSQL with migrations 0001–0044 (apply_ops, pull, RLS as an owner). Runs only when ALONI_PG names a
-// database (psql connection from the PG* variables); CI's unit job skips it, and `supabase/tests/ev38_phone_base.sql` covers the payload there. Scenarios D-01..D-03 of supabase/tests/ev38_two_devices.sql, now with
-// the phones sending `base`: every change is either on the server afterwards or its phone says «refused», never a silent loss.
+// ev-38 PR C, integration: the REAL phone code (two phones, each with its own Dexie) against a REAL PostgreSQL with migrations 0001–0044 (apply_ops, pull, RLS as an owner). Runs only when ALONI_PG names a database (psql connection from the PG* variables); CI's unit job skips it, and `supabase/tests/ev38_phone_base.sql` covers the payload there. Scenarios D-01..D-03 of supabase/tests/ev38_two_devices.sql, now with the phones sending `base`: every change is either on the server afterwards or its phone says «refused», never a silent loss.
 const DB = process.env.ALONI_PG; const OWNER = '38e00000-0000-4000-8000-0000000000a1';
 const sql = (q: string): string => execFileSync('psql', ['-X', '-q', '-At', '-d', DB!, '-v', 'ON_ERROR_STOP=1'], { input: `set role authenticated; set test.uid = '${OWNER}';\n${q}`, encoding: 'utf8' }).trim();
 const pg: Transport = {

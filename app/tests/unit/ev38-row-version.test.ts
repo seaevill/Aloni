@@ -9,8 +9,7 @@ import { recordMarks } from '../../src/sync/marks';
 import { explainRejection } from '../../src/sync/rejection';
 import { TEST_FARM_ID as F, newDb } from '../helpers/factories';
 
-// ev-38 PR C: the phone half of the row-version check (server side: migration 0044, PR #973). The phone keeps the server_seq of every mutable row it pulled or had applied
-// (device-local `rv:<table>:<id>`), sends it as `base` with an UPDATE, chains several edits of one row through the `seq` the server answers, and shows a 40001 «conflict» as a refusal.
+// ev-38 PR C: the phone half of the row-version check (server side: migration 0044, PR #973). The phone keeps the server_seq of every mutable row it pulled or had applied (device-local `rv:<table>:<id>`), sends it as `base` with an UPDATE, chains several edits of one row through the `seq` the server answers, and shows a 40001 «conflict» as a refusal.
 const CURSOR = { x: '1', s: 1, g: 'g1', v: 'owner' };
 const parcel = (id: string, extra: Record<string, unknown> = {}): Row => ({ id, farm_id: F, name: id, area_str: '0.5', ...extra });
 const pulled = (table: string, row: Row, seq: number): PullAnswer => ({ rows: [{ table, x: '1', seq, row: { ...row, server_seq: seq } }], more: false, reset: false, cursor: CURSOR });
@@ -173,6 +172,23 @@ describe('ev-38 C: an answer lost on the way (a phone must not conflict with its
       const { db, tr, versions } = await setup(legacy);
       versions.set('parcels:p1', 9);
       expect(await push(db, tr, F)).toEqual({ sent: 1, rejected: 1 });
+    });
+  }
+  for (const legacy of ['null', 'absent'] as const) {
+    it(`${legacy}: an edit queued AFTER the unknown duplicate, before the pull, also carries the unmatchable base; after the pull the next edit carries the real version`, async () => {
+      const db = await newDb(); const versions = new Map([['parcels:p1', 7]]); const edit = (name: string) => putMany(db, [{ table: 'parcels', row: parcel('p1', { name }) }]);
+      await applyPulled(db, F, [{ table: 'parcels', row: { ...parcel('p1'), server_seq: 7 } }]);
+      const tr = server044(versions, () => pulled('parcels', parcel('p1', { name: 'one' }), 8), legacy);
+      await edit('one'); await expect(push(db, lose(tr), F)).rejects.toThrow('network lost');   // A applied (7 -> 8), answer lost
+      await push(db, tr, F);                                                                      // A again: duplicate with no number; nothing else is queued yet
+      expect(await rv(db, 'parcels', 'p1')).toBe(UNMATCHABLE_BASE);                               // kept as a marker, not deleted
+      await edit('offline edit');                                                                 // queued before the pull (e.g. offline)
+      expect((await db.outbox.toArray()).find((o) => o.status === 'pending')).toMatchObject({ base: UNMATCHABLE_BASE });
+      await pull(db, tr, F); expect(await rv(db, 'parcels', 'p1')).toBe(UNMATCHABLE_BASE);        // a row with a pending op is not overwritten by a pull: it stays checked
+      await syncOnce(db, tr, F); expect(tr.sent.flat().at(-1)).toMatchObject({ base: UNMATCHABLE_BASE });   // an UPDATE with -1: refused, never applied unchecked
+      expect((await db.outbox.toArray()).find((o) => o.status === 'rejected')).toMatchObject({ code: '40001' });
+      expect(await rv(db, 'parcels', 'p1')).toBe(8);                                              // a refused conflict does not hold the record: the full pull gives the real version
+      await edit('after pull'); expect((await db.outbox.toArray()).find((o) => o.status === 'pending')).toMatchObject({ base: 8 });
     });
   }
   it('the unknown-version rule touches only updates of that one row: an edit of another row keeps its base', async () => {
