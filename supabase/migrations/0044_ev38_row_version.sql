@@ -13,8 +13,7 @@ do $$ begin
     raise exception '0044 stopped: apply_one / apply_ops are not exactly the definitions this file was written against (nothing was changed)'; end if;
 end $$;
 
--- The version each applied op produced, kept with the op (NULL for an op applied before this file: its version was never recorded). A re-sent op is answered `duplicate` with THIS number, never the row's current one
--- (that may include another phone's later change). applied_ops is append-only for the API roles (0015: no update right), so the one write-once fill goes through a narrow definer function.
+-- The version each applied op produced, kept with the op (NULL for an op applied before this file: its version was never recorded). A re-sent op is answered `duplicate` with THIS number, never the row's current one (that may include another phone's later change). applied_ops is append-only for the API roles (0015: no update right), so the one write-once fill goes through a narrow definer function.
 alter table applied_ops add column seq bigint;
 create function private.note_op_seq(p_op uuid, p_seq bigint) returns void language plpgsql security definer set search_path = public, private, pg_temp as $$
 begin
