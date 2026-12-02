@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm, lastBackupAt, realFarmId } from '../db';
 import { formatDate, t, type I18nKey } from '../i18n';
-import { backupRowShown, isIos, storageWarnings } from '../backup/warnings';
+import { backupRowShown, onIos, isStandalone, storageWarnings } from '../backup/warnings';
 import { hasRealRecords } from '../backup/records';
 import { openBackup, tab } from './nav';
 import { useBackupExport } from './BackupConfirm';
@@ -14,29 +14,48 @@ const ERROR_KEYS: Record<BackupErrorCode, I18nKey> = {
   format: 'backup.error.format', version: 'backup.error.version', sha256: 'backup.error.sha256', demo: 'backup.error.demo', conflict: 'backup.error.conflict', sync_pending: 'backup.error.sync_pending',
 };
 
-/** The backup-age row (Σήμερα and every other screen): real farm with records or unsent changes, last backup missing or older than 7 days, one tap to the backup page. Never on the Demo farm. */
-export function BackupBanner() {
+const goBackup = (): void => { openBackup.value = true; tab.value = 'more'; };
+
+/** Does the real farm hold records, and is the Demo farm the one on screen? */
+function useRealFarm(): [boolean, boolean] {
   const [hasRecords, setHasRecords] = useState(false);
   const farm = realFarmId.value;
   useEffect(() => { let live = true; if (farm) void hasRealRecords(db, farm).then((r) => { if (live) setHasRecords(r); }); return () => { live = false; }; }, [farm, dataVersion.value]);
-  const demo = activeFarm.value !== farm;
+  return [hasRecords, activeFarm.value !== farm];
+}
+
+/** The backup-age row (Σήμερα and every other screen): real farm with records or unsent changes, last backup missing or older than 7 days, one tap to the backup page. Never on the Demo farm. */
+export function BackupBanner() {
+  const [hasRecords, demo] = useRealFarm();
   if (!backupRowShown({ demo, hasRecords, pending: pendingOps.value, last: lastBackupAt.value, now: Date.now() })) return null;
   return (
     <p class="chip backup-row" role="alert" data-testid="backup-stale">
       <span>{t('backup.stale')}</span>
-      <button type="button" class="btn quiet" data-testid="backup-stale-go" onClick={() => { openBackup.value = true; tab.value = 'more'; }}>{t('backup.title')}</button>
+      <button type="button" class="btn quiet" data-testid="backup-stale-go" onClick={goBackup}>{t('backup.title')}</button>
     </p>
   );
+}
+
+/** The storage warnings of this phone (not on the Home Screen on iOS; storage not persistent): ONE source for the backup page and the line on Σήμερα. */
+function useStorageWarnings() {
+  const [persisted, setPersisted] = useState<boolean | undefined>(undefined);
+  useEffect(() => { void navigator.storage?.persisted?.().then(setPersisted); }, []);
+  return storageWarnings({ standalone: isStandalone(), ios: onIos(), persisted });
+}
+
+/** Σήμερα, below the safety lines: ONE quiet line (muted, not red) saying the data may be lost on this phone, with one tap to the backup page. Never on the Demo farm. */
+export function StorageLine() {
+  const warnings = useStorageWarnings();
+  const [hasRecords, demo] = useRealFarm();
+  if (demo || !(hasRecords || pendingOps.value) || !warnings.length) return null;
+  return <button type="button" class="muted tasks-counts" onClick={goBackup}>{t(warnings[0]!)}</button>;
 }
 
 /** More → backup: «Μόνο σε αυτό το τηλέφωνο · τελευταίο αντίγραφο: …», export, restore, and the Home-Screen / storage warnings. */
 export function Backup() {
   const [msg, setMsg] = useState('');
-  const [persisted, setPersisted] = useState<boolean | undefined>(undefined);
   const file = useRef<HTMLInputElement>(null);
-  useEffect(() => { void navigator.storage?.persisted?.().then(setPersisted); }, []);
-  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
-  const warnings = storageWarnings({ standalone, ios: isIos(navigator.userAgent, navigator.maxTouchPoints), persisted });
+  const warnings = useStorageWarnings();
   const last = lastBackupAt.value;
 
   const exp = useBackupExport((p) => setMsg(t('backup.exported', { n: p.records })));
