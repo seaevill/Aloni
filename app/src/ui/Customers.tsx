@@ -136,9 +136,6 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
         <p data-testid="customer-phone-line">{customer.phone === '' ? t('ui.cust.phone.none') : <a href={telHref(customer.phone)}>{customer.phone}</a>}</p>
         {customer.note !== '' && <p>{customer.note}</p>}
       </Card>
-      <h2>{t('ui.cust.orders')}</h2>
-      {lines.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
-      <OrderLines lines={lines} onCorrect={correct} onCancel={cancel} />
       <h2>{t('ui.cust.neworder')}</h2>
       <div class="seg two" role="group" aria-label={t('ui.cust.crop')}>
         {CATALOG.filter((c) => !server || cropRows.some((r) => r.slug === c.slug && !r.deleted_at)).map((c) => <button key={c.slug} aria-pressed={slug === c.slug} data-testid={`order-crop-${c.slug}`} onClick={() => setSlug(c.slug)}>{c.el}</button>)}
@@ -149,6 +146,9 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       {err === 'day' && <p class="msg error" role="alert" data-testid="order-error">{t('ui.cust.err.day')}</p>}
       {saved && <p class="msg" role="status" data-testid="order-saved">{t('ui.cust.saved')}</p>}
       <button class="btn" data-testid="order-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button>
+      <h2>{t('ui.cust.orders')}</h2>
+      {lines.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
+      <OrderLines lines={lines} onCorrect={correct} onCancel={cancel} />
     </section>
   );
 }
