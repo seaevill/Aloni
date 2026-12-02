@@ -10,11 +10,11 @@ const PRECACHE = `workbox-precache-v2-${ORIGIN}/`;
 const page = (entry: string, preloads: string[]) => `<!doctype html><html><head><script src="/boot-watchdog.js" defer></script><script type="module" crossorigin src="${entry}"></script>${preloads.map((p) => `<link rel="modulepreload" crossorigin href="${p}">`).join('')}<link rel="stylesheet" crossorigin href="/assets/index-x.css"></head><body><div id="app"></div></body></html>`;
 const js = 'text/javascript; charset=utf-8', html = 'text/html; charset=utf-8';
 
-type Entry = [path: string, type: string, body?: string];
+type Entry = [path: string, type: string | null, body?: string];   // a null type = a response with no content-type header at all (a Response with a string body would add text/plain itself)
 /** A Cache Storage stand-in holding real Request/Response objects (keys carry Workbox's revision parameter like the real precache). */
 function storage(caches: Record<string, Entry[]>) {
   const open = (name: string) => {
-    const entries = (caches[name] ?? []).map(([path, type, body]) => [new Request(`${ORIGIN}${path}${path.endsWith('.html') ? '?__WB_REVISION__=abc' : ''}`), () => new Response(body ?? '', { headers: { 'content-type': type } })] as const);
+    const entries = (caches[name] ?? []).map(([path, type, body]) => [new Request(`${ORIGIN}${path}${path.endsWith('.html') ? '?__WB_REVISION__=abc' : ''}`), () => (type === null ? new Response(null) : new Response(body ?? '', { headers: { 'content-type': type } }))] as const);
     return { keys: async () => entries.map(([r]) => r), match: async (r: Request) => entries.find(([k]) => k.url === r.url)?.[1]() };
   };
   return { keys: async () => Object.keys(caches), open: async (name: string) => open(name) };
@@ -56,6 +56,30 @@ describe('sw-heal: skip the waiting step only for a previous version that cannot
     expect(await load({}).install()).toBe(0);
     expect(await load({ 'map-tiles': [['/assets/store-B.js', html]] }).install()).toBe(0);
     expect(await load({ [PRECACHE]: old(js).filter(([p]) => p !== '/assets/store-B.js') }).install()).toBe(0);
+  });
+  it('hata-97 follow-up (a): the installing version\'s OWN index.html, written by the install during the race, is never judged: only the previous version counts', async () => {
+    const caches: Record<string, Entry[]> = { [PRECACHE]: old(js) };                       // the previous version is healthy
+    const sw = load(caches);
+    await new Promise((r) => setTimeout(r, 0));                                            // the start-up snapshot is taken before the install event
+    // the install of the NEW version now writes its own page and scripts (revision «new»), and the deploy race stored its start-up script as HTML
+    caches[PRECACHE].push(['/index.html?__WB_REVISION__=new', html, page('/assets/index-N.js', [])], ['/assets/index-N.js', html]);
+    expect(await sw.install()).toBe(0);
+  });
+  it('hata-97 follow-up (a): a broken PREVIOUS version still skips, even when the new version has already written its own healthy entries', async () => {
+    const caches: Record<string, Entry[]> = { [PRECACHE]: old(html) };
+    const sw = load(caches);
+    await new Promise((r) => setTimeout(r, 0));
+    caches[PRECACHE].push(['/index.html?__WB_REVISION__=new', html, page('/assets/index-N.js', [])], ['/assets/index-N.js', js]);
+    expect(await sw.install()).toBe(1);
+  });
+  it('hata-97 follow-up (b): a cached start-up script with NO content-type header is unknown, not broken: waits', async () => {
+    const entries = old(js); entries[2] = ['/assets/store-B.js', null];
+    const sw = load({ [PRECACHE]: entries });
+    expect(await sw.cannotStart()).toBe(false);
+    expect(await sw.install()).toBe(0);
+    // the same page with a header that says HTML is still broken (the absent header changes nothing else)
+    entries[2] = ['/assets/store-B.js', html];
+    expect(await load({ [PRECACHE]: entries }).cannotStart()).toBe(true);
   });
   it('a failing cache never blocks the install and never skips waiting', async () => {
     const listeners: Record<string, (e: unknown) => void> = {}; let skipped = 0; let p: Promise<unknown> = Promise.resolve();
