@@ -12,7 +12,7 @@
   3. Yükleme 12:00'den sonra da işaretlenebiliyor. Pano, ürün sayfası ve Σήμερα artık aynı hesabı kullanıyor; «20 eksik / karşılanıyor» çelişkisi bitti.
   4. Yanlış sipariş düzeltilip iptal edilebiliyor (silmeden). Sipariş formu müşteri sayfasının en üstünde.
   5. Çıkış oturumu sunucuda da kapatıyor. Yedek ancak «Το αποθήκευσα» deyince alınmış sayılıyor. Eşitleme çipi kayıt sayıyor.
-- **Dürüst not:** Gece yaptığımız iki düzeltme müşteri sayfasından sipariş eklemeyi zorlaştırmıştı (kaydırma 2.422 → 8.385 px). Yeni ölçüm testi bunu yakaladı, sabaha karşı düzelttik (2.344 px).
+- **Dürüst not:** Gece yaptığımız iki düzeltme müşteri sayfasından sipariş eklemeyi zorlaştırmıştı (kaydırma dün akşam 2.214 px → gece 8.385 px). Yeni ölçüm testi bunu yakaladı, sabaha karşı düzelttik (2.344 px).
 - **Senden en önemli 3 karar:**
   1. **K1:** Ana ekran için B önizlemesini 3 sabah dene (bölüm 10).
   2. **#922'yi yükle:** Arşivlenen işçinin sunucu erişimi hâlâ açık. En büyük risk bu (bölüm 14).
@@ -33,7 +33,7 @@ Saatler Atina saati. Gece boyunca hiçbir şey canlı sunucuya yüklenmedi. Ger�
 | 22:30–sabah | **Geliştirme döngüsü:** her iş için önce kırmızı test, sonra düzeltme, bağımsız bekçi incelemesi, CI'da 9 kontrolün hepsi yeşil, sonra birleştirme. 42 kod ve test PR'ı birleşti (bölüm 6); iki kez bulut makinesi yeniden başladı, kaybolan işler yeniden başlatıldı. | GELİŞTİRDİK |
 | sabah | Ana dalın son halinde ana senaryolar yeniden ölçüldü (bölüm 12). | ÖLÇTÜK |
 
-**Son 5 günün özeti (27 Kasım – 1 Aralık):** 334 PR birleşti; günde 43, 64, 45, 81 ve 101. Bunların **162'si yalnız kayıt ya da belge** (durum dosyası, toplantı, rapor). Kalanın ~90'ı hata düzeltmesi, 11'i önizleme. Kod işlerinin ~25'i ilaçlama, kayıt defteri, PHI/REI konusunda; ~12'si test kararsızlığı. **DOĞRULADIK:** ChatGPT'nin «çok PR ve test ürün başarısı değildir» tespiti haklı. Bu yüzden kurul, iş başına kota yerine bir **kapı** önerdi (bölüm 3): her iş bir çiftçi görevi ve ölçülü önce/sonra yazmalı.
+**Son 5 günün özeti (27 Kasım – 1 Aralık):** 334 PR birleşti (rapor yazılırken); günde 43, 64, 45, 81 ve 101. Bunların **162'si yalnız kayıt ya da belge** (durum dosyası, toplantı, rapor). Kalanın ~90'ı hata düzeltmesi, 11'i önizleme. Kod işlerinin ~25'i ilaçlama, kayıt defteri, PHI/REI konusunda; ~12'si test kararsızlığı. **DOĞRULADIK:** ChatGPT'nin «çok PR ve test ürün başarısı değildir» tespiti haklı. Bu yüzden kurul, iş başına kota yerine bir **kapı** önerdi (bölüm 3): her iş bir çiftçi görevi ve ölçülü önce/sonra yazmalı.
 
 ## 2. ChatGPT raporuna katıldığımız noktalar
 
@@ -93,7 +93,7 @@ Kurul 11 uzmandan oluştu: ürün yöneticisi, mobil UX/UI, grafik tasarımcı, 
 | 11 | Hasat kaydı yanlış girilirse düzeltme yolu yok (kayıtlar yalnız eklenir). | S12 | **Bekliyor:** SQL gerekiyor. |
 | 12 | «Son 7 gün» iki farklı hesapla bulunuyordu; gece yarısı bir test düşüyordu. | Yazılımcı D3, CI | **Düzeldi** (#940). |
 | 13 | İşçiye ilaçlama dışında iş verilemiyor (çapa, temizlik). | O5-not | **Bekliyor:** senin cevabın (K4). Gece yalnız «not bütün işçilere gider» satırı eklendi (#943). |
-| 14 | Süreç: 5 günde 334 PR, yarısı kayıt. Ekranlar çoğaldı, çiftçinin işi kısalmadı. | GitHub | **Öneri:** kota yerine kapı (bölüm 3, K6). |
+| 14 | Süreç: 5 günde 334 PR, yarısı kayıt. Ekranlar çoğaldı, çiftçinin işi kısalmadı. | GitHub | **Öneri:** kota yerine kapı (bölüm 3, K8). |
 
 ## 6. Düzeltilen hatalar
 
@@ -151,7 +151,7 @@ Akşam erken saatlerde ayrıca #912 (tarla ve ekim satırları dokunulabilir), #
   - Sipariş düzeltme ve iptal (#946). Gecenin tek yeni yeteneği bu. Gerekçe S12 senaryosu: yanlış siparişi düzeltmenin hiç yolu yoktu.
 - **Ölçüm altyapısı** (çiftçiye görünmez, kazancın geri kaçmasını önler):
   - Dokunma bütçesi mandalı ([#931](https://github.com/seaevill/Aloni/pull/931), birleşti): 7 görevin dokunma, yazma, seçim, kaydırma ve ekran sayısı bir dosyada. Sayı yalnız düşebilir; artarsa test kırmızı olur. **İlk iş olarak bu gecenin bir gerilemesini yakaladı** (bölüm 12, O7).
-  - İlk ekran sözleşmesi ([#936](https://github.com/seaevill/Aloni/pull/936), birleşti): yasak (REI) ve bilinmeyen bekleme satırlarının ilk ekrandan aşağı inmesini 4 genişlikte, 3 dilde ve 3 saatte (36 bileşim) engelleyen test. **ÖLÇTÜK:** bugün bu satırlar her bileşimde ilk ekranda. Bekleyen sayısı, sipariş satırı ve ilk geciken iş ise hiçbir bileşimde ilk ekranda değil (117 bilinen ihlal). Liste yalnız küçülebilir; B tasarımı bunları ilk ekrana getiriyor.
+  - İlk ekran sözleşmesi ([#936](https://github.com/seaevill/Aloni/pull/936), birleşti): yasak (REI) ve bilinmeyen bekleme satırlarının ilk ekrandan aşağı inmesini 4 genişlikte, 3 dilde ve 3 saatte (36 bileşim) engelleyen test. **ÖLÇTÜK:** bugün bu satırlar her bileşimde ilk ekranda. Bekleyen sayısı, sipariş satırı ve ilk geciken iş ise hiçbir bileşimde ilk ekranda değil (bu üç tür 36'şar bileşimde, 320 px'te ilk kesim satırı 9 bileşimde: 117 bilinen ihlal). Liste yalnız küçülebilir; B tasarımı bunları ilk ekrana getiriyor.
 - **Önizleme B** (#934): ana ekran tasarımı B, yalnız `?today=b` adresinde. **Birleştirilmedi, karar senin** (bölüm 9–10).
 
 ## 8. Önceki ve sonraki tasarım karşılaştırmaları
@@ -197,7 +197,7 @@ Hepsi ana dalın son halinde (`74ea713`), sezon Demo, 375 px, saat 12:30 (Cuma 2
 
 ## 10. Önizleme bağlantıları
 
-**Ana ekran B önizlemesi:** [PR #934](https://github.com/seaevill/Aloni/pull/934). Birleştirilmedi; bekçi «denemek güvenli» dedi (ONAY, yalnız önizleme).
+**Ana ekran B önizlemesi:** [PR #934](https://github.com/seaevill/Aloni/pull/934). Birleştirilmedi; bekçi «denemekte sakınca yok» dedi (ONAY, yalnız önizleme).
 
 - **Adres** (Cloudflare önizleme kalıbı; bu ortamdan açamadığım için **doğrulanmadı**):
   `https://1202-onizleme-today-b-aloni.ormanbora.workers.dev/?today=b`
@@ -263,7 +263,7 @@ Hepsi ana dalın son halinde (`74ea713`), sezon Demo, 375 px, saat 12:30 (Cuma 2
 
 ## 12. Ölçülebilir iyileşmeler
 
-Sayılar ölçüldü (**ÖLÇTÜK**). Süreler standart yöntemle yapılmış tahmin (**TAHMİN EDİYORUZ**); gerçek süreyi ancak senin telefonunda kronometreyle ölçebiliriz.
+Sayılar ölçüldü (**ÖLÇTÜK**; Chromium, ana dal `74ea713`; #955–#960 bu ölçümden sonra birleşti). Süreler standart yöntemle yapılmış tahmin (**TAHMİN EDİYORUZ**); gerçek süreyi ancak senin telefonunda kronometreyle ölçebiliriz.
 
 | İş | Önce (dün akşam) | Sonra (bu sabah) | Değişim |
 |---|---|---|---|
@@ -291,7 +291,7 @@ Sayılar ölçüldü (**ÖLÇTÜK**). Süreler standart yöntemle yapılmış ta
 | Hasat 10–15 sn | Tahmin 11,7 sn, 6 dokunma (değişmedi). Onay artık görünüyor. |
 | Atama 15 sn | İlaçlama dışı iş atanamıyor (K4). |
 | Tarla durumu ≤ 2 dokunma | 1–2 dokunma (önceden de öyleydi). |
-| Sipariş açığı 5 sn | Tek cevap var, ama Σήμερa'da ilk ekranda değil (B ile olur). |
+| Sipariş açığı 5 sn | Tek cevap var, ama Σήμερα'da ilk ekranda değil (B ile olur). |
 | Çevrimdışı sıfır veri kaybı | Tek telefonda **DOĞRULADIK** (kayıtlar kaybolmuyor). İki telefonda aynı kayıt düzenlenirse kayıp var (ev-38, SQL gerekiyor). |
 | Bütün güvenlik testleri geçsin | **DOĞRULADIK:** her PR'da geçti; yeni ilk ekran testi yasak satırlarını 36 bileşimde kilitliyor. |
 
@@ -305,7 +305,7 @@ Sayılar ölçüldü (**ÖLÇTÜK**). Süreler standart yöntemle yapılmış ta
 | İki telefonda veri kaybı (ev-38) | SQL gerekiyor (alan başına birleştirme) | Kırmızı iki cihaz testi + yeni SQL dosyası + senin yüklemen | TAMAMLAYAMADIK |
 | Hasat düzeltme (ek satırla) | SQL gerekiyor | Aynı yol | TAMAMLAYAMADIK |
 | Ana ekranın değişmesi | Karar senin (K1) | Önizlemeyi dene | ÖNERİYORUZ |
-| Güvenlik metinlerinin dili («έως» yerine net cümle) | Ziraat mühendisi, sen ve Hintçe kontrolü olmadan değişmez (dt-11) | K5 cevapları | TAMAMLAYAMADIK (bilerek) |
+| Güvenlik metinlerinin dili («έως» yerine net cümle) | Ziraat mühendisi, sen ve Hintçe kontrolü olmadan değişmez (dt-11) | K5–K6 cevapları | TAMAMLAYAMADIK (bilerek) |
 | Eski gönderim kayıtlarının toplu temizliği | Veri silmek bu gecenin yetkisi dışında; ileriye dönük küçültme yapıldı (#933) | Senin onayın | TAMAMLAYAMADIK (bilerek) |
 | Canlı Demo'yu açıp ölçmek | Bu ortamın ağı `aloni.ormanbora.workers.dev` adresini engelliyor; ölçümler yerel derlemede yapıldı | Ortam ayarında bu adrese izin (K11) | TAMAMLAYAMADIK |
 | AB mevzuatını EUR-Lex'ten tam metin okumak | `eur-lex.europa.eu` engelli; yalnız alıntılar görüldü. Yunanistan'ın 2027 erteleme kararı doğrulanamadı | Ağ izni ya da mühendisin cevabı | TAMAMLAYAMADIK |
