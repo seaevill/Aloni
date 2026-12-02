@@ -2,8 +2,7 @@
 -- THE GAP: archiving a worker in the app archives the roster row (workers.deleted_at) and erases her card, but nothing ever set farm_members.active = false. has_role() requires
 -- active, so the ex-worker's account kept reading parcels, plantings, notes and open spray jobs, kept writing notes and observations, and could complete a spray job that had been assigned to her before she left (a spray-register row from a person who no longer works there). TECH-SPEC §6: «Bora can revoke a worker».
 -- THE FIX (smallest, and it reuses the one switch every policy already honours): a trigger on workers.
---  * archive (deleted_at null -> set): the account's WORKER membership on that farm becomes inactive (unless she has ANOTHER live roster row on the same farm), her open (planned) jobs lose
---    `assigned_to` (jobs_identity recomputes it from the live roster; worker_id stays, so the history stays), and an invitation still waiting for that roster row stops being accepted (expires now).
+--  * archive (deleted_at null -> set): the account's WORKER membership on that farm becomes inactive (unless she has ANOTHER live roster row on the same farm), her open (planned) jobs lose `assigned_to` (jobs_identity recomputes it from the live roster; worker_id stays, so the history stays), and an invitation still waiting for that roster row stops being accepted (expires now).
 --  * un-archive (deleted_at set -> null, the app's undo): the membership is active again and her open jobs are hers again.
 --  * an OWNER membership is never touched; no row is deleted; the audit / seq / identity triggers fire as for any other write (the job touch is an ordinary UPDATE, not a bypass).
 -- HARDENING (second audit 2026-12-02, S-01..S-08; this file is still unapplied, so it is changed in place):
@@ -44,8 +43,7 @@ end $$;
 revoke execute on function private.workers_archive_guard() from public, anon, authenticated;
 create trigger workers_archive_guard before update of deleted_at on public.workers for each row execute function private.workers_archive_guard();
 
--- S-03: rosters archived BEFORE this file existed (the trigger above did not run): close exactly those. Idempotent (only open memberships change). Scope: WORKER memberships whose account has NO live roster row on
--- that farm and was not invited again after the archive; owners, other farms and accounts with another live roster row are never touched. Returns the number of memberships closed.
+-- S-03: rosters archived BEFORE this file existed (the trigger above did not run): close exactly those. Idempotent (only open memberships change). Scope: WORKER memberships whose account has NO live roster row on that farm and was not invited again after the archive; owners, other farms and accounts with another live roster row are never touched. Returns the number of memberships closed.
 create function private.close_archived_roster_access() returns integer language plpgsql security definer set search_path = public, private, pg_temp as $$
 declare n integer;
 begin
