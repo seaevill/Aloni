@@ -83,7 +83,7 @@ test('UX bar on detail screens, sheets, forms and worker tabs with the season De
   const stale = active.filter((k) => !seen.some((f) => f.startsWith(k)));
   expect(unlisted).toEqual([]);
   expect(stale, 'listed exceptions that no longer fail: delete them').toEqual([]);
-  expect(errors.filter((e) => !/icon-192|net::ERR/.test(e))).toEqual([]);
+  expect(errors).toEqual([]);
 });
 
 // escape attempt: a sub-bar button in the worker app and a text under 14 px must both be caught by the audit

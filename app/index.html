@@ -8,7 +8,8 @@
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="color-scheme" content="light" />
     <meta name="apple-mobile-web-app-title" content="%APP_NAME%" />
-    <link rel="icon" type="image/png" href="/icon-192.png" />
+    <!-- the tab icon is inline (32 px, from icon-192.png): the browser asks for it after the page has loaded, and a phone that went offline right after its first visit logged a failed request for /icon-192.png as a console error -->
+    <link rel="icon" type="image/png" sizes="32x32" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgBAMAAACBVGfHAAAAGFBMVEW9519ShD4dUy4USysUSisTSisQRyoGPid3bA22AAABOElEQVR42o2RPUtCURiAn3s0LSi9GgUR6kmoJbCCRqmGtpYa+gE2+LNqaGwoGtr6oJoiUGwJqdvJhsKQ67WI7OPYcLyZ0OA7Pryfz2ut0x2CXoFWXUCr4bk2MuBh9vIwkPkDsvuOM34OQGAa9N2RG24+Ov2e3c5YqJNO03oFCAIcxNbrUWtn5cz00MlyvvZdLOQ3KwoEPOzyVREyecJzxvSo991LEJHVlpliL1XfbSA08GamfG9FJYDwqgoE2nY9BaCjrqf+u1YQ80tiSAS85PyS0RkQcL+pUgANXY6YPezPlALd2LPM6ok1gkmtKkuMlCAwjVWvXcx/yLHtnCeNj1b2uBC6vnlyw76PUxvHwRr0FYr0xgisTaVlWyFcLT7Fhiabv8ZIFJeplWQHCHnrTUg6AOLxnp/9A+ygarYIy8HcAAAAAElFTkSuQmCC" />
     <link rel="apple-touch-icon" href="/icon-180.png" />
     <title>%APP_NAME%</title>
   </head>

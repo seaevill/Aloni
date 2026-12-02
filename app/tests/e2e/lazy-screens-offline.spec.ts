@@ -37,5 +37,5 @@ test('first session, then no signal: every Άλλα screen kept out of the first
   await page.getByTestId('open-customers').click();
   await expect(page.getByTestId('customers')).toBeVisible();
   await context.setOffline(false);
-  expect(errors.filter((e) => !e.includes('icon-192'))).toEqual([]);
+  expect(errors).toEqual([]);
 });

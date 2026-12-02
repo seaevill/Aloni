@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 
 // D13: the share card. Owner only; a preview of one 1080 x 1350 PNG made on the phone; the share sheet or a download; no network request at all; the handle is optional and off by default.
-test('owner: share icon on Σήμερα -> preview (1080 x 1350) -> download fallback; nothing leaves the phone', async ({ page }) => {
+test('owner: share icon on Σήμερα -> preview (1080 x 1350) -> download fallback; nothing leaves the phone', async ({ page, baseURL }) => {
   const requests: string[] = [];
-  page.on('request', (r) => { if (!/^(blob:|data:)/.test(r.url()) && !r.url().startsWith('http://localhost:4173')) requests.push(r.url()); });
+  page.on('request', (r) => { if (!/^(blob:|data:)/.test(r.url()) && !r.url().startsWith(baseURL!)) requests.push(r.url()); });
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();

@@ -43,6 +43,6 @@ for (const [language, width] of RUNS) {
     for (const id of ['open-register', 'open-money', 'open-workers', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']) { await page.getByTestId(id).click(); await visit(id); if (id === 'open-money' && (await page.getByTestId('money-entry').count()) > 0) { await page.getByTestId('money-entry').first().click(); await visit('money-entry'); await page.getByTestId('sheet-close').first().click(); } await back(page); }
     await page.getByTestId('open-worker-view').click(); await visit('worker-view');
     expect(problems, 'serious/critical accessibility problems (axe)').toEqual([]);
-    expect(errors.filter((e) => !/icon-192|net::ERR/.test(e)), `console errors at ${width}`).toEqual([]);
+    expect(errors, `console errors at ${width}`).toEqual([]);
   });
 }
