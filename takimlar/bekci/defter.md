@@ -171,3 +171,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-02 (#989): «Görünmüyor» diye erken `continue` eden geometri testi hiçbir şeyi kanıtlamaz; kırmızı sayımını main'de kendin çalıştırarak doğrula (rapor 16 dedi, gerçek 12).
 
 - 2026-12-02 (#992): Modül düzeyinde sayaç/zamanlayıcı tutan kodda her setTimeout'un hangi durumda iptal edildiğini yaz; eski kodla testi kendi worktree'nde kırmızı üret, dalgalı test iddiasını --repeat-each=20 ile kendi portunda dene.
+
+- 2026-12-02 (#997): Adres/geri davranışını değiştiren PR'da popstate dinleyicisinin yalnız replaceState kullandığını ve gösterilen çiftlik/sekmeyi değiştirmediğini satır satır doğrula; WebKit'in 100 çağrı sınırı için main ile PR'ın çağrı sayısını sarmalayıcıyla say.
+
+- 2026-12-02 (süreç): Paralel çalışan ajanların yerel sunucularını durdurma; kendi Playwright portunu seç ve reuseExistingServer'ı kapat.
