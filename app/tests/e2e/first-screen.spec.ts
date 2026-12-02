@@ -12,12 +12,13 @@ const FILE = JSON.parse(readFileSync(new URL('../fixtures/first-screen.json', im
 const PRINT = process.env.FIRST_SCREEN_PRINT === '1';   // prints the measured violations to paste into the file (baseline and known)
 const CLOCKS: Record<string, string> = { morning: '2026-11-20T05:00:00Z', noon: '2026-11-20T10:30:00Z', evening: '2026-11-20T16:00:00Z' };   // 07:00, 12:30, 18:00 in Athens
 const LANGS = ['EL', 'TR', 'EN'] as const;
+const MUST_BE_FOUND = ['rei', 'unknown-wait'];   // the Demo has a spray today and an unknown wait: at EVERY clock, width and language these two lines exist; one missing is red, not «no violation»
 const SELECTORS: Record<string, string> = { 'first-cut': '[data-testid="cut-today"] > [data-testid="cut"]' };
 
 const stable = (page: Page) => page.evaluate(async () => { for (let i = 0, last = -1, n = 0; i < 120 && n < 5; i++) { const h = document.documentElement.scrollHeight; n = h === last ? n + 1 : 0; last = h; await new Promise((ok) => requestAnimationFrame(ok)); } });
 
 /** For each subject: every matching element must end above the top of the tab bar (the page is at its top). Returns the subjects that do not, and those that were found at all. */
-async function violations(page: Page, prefix: string): Promise<{ bad: string[]; found: string[] }> {
+async function violations(page: Page, prefix: string): Promise<{ bad: string[]; found: string[]; missing: string[] }> {
   await page.evaluate(() => window.scrollTo(0, 0)); await stable(page);
   const res = await page.evaluate(({ subjects, selectors }) => {
     const bar = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
@@ -28,7 +29,7 @@ async function violations(page: Page, prefix: string): Promise<{ bad: string[]; 
       return { name, found: list.length > 0, bad: list.some((e) => e.getBoundingClientRect().bottom > bar) };
     });
   }, { subjects: SUBJECTS, selectors: SELECTORS });
-  return { bad: res.filter((r) => r.bad).map((r) => `${prefix}.${r.name}`), found: res.filter((r) => r.found).map((r) => r.name) };
+  return { bad: res.filter((r) => r.bad).map((r) => `${prefix}.${r.name}`), found: res.filter((r) => r.found).map((r) => r.name), missing: MUST_BE_FOUND.filter((n) => !res.find((r) => r.name === n)?.found).map((n) => `${prefix}.${n}`) };
 }
 
 async function season(page: Page, instant: string): Promise<void> {
@@ -45,7 +46,7 @@ for (const [clock, instant] of Object.entries(CLOCKS)) {
   test(`first screen of Σήμερα at ${clock}: every contract subject is above the tab bar, except the known violations`, async ({ page }) => {
     test.setTimeout(120_000);
     await season(page, instant);
-    const measured: string[] = []; const everFound = new Set<string>();
+    const measured: string[] = []; const missing: string[] = []; const everFound = new Set<string>();
     for (const lang of LANGS) {
       await goTab(page, 'more');
       await page.getByRole('button', { name: lang, exact: true }).click();
@@ -53,13 +54,14 @@ for (const [clock, instant] of Object.entries(CLOCKS)) {
       await expect(page.getByTestId('cut-today')).toBeVisible();
       for (const width of FILE.viewports) {
         await page.setViewportSize({ width, height: 812 });
-        const { bad, found } = await violations(page, `${clock}.${width}.${lang.toLowerCase()}`);
-        measured.push(...bad); found.forEach((f) => everFound.add(f));
+        const { bad, found, missing: gone } = await violations(page, `${clock}.${width}.${lang.toLowerCase()}`);
+        measured.push(...bad); missing.push(...gone); found.forEach((f) => everFound.add(f));
       }
     }
     if (PRINT) console.log(`FIRST_SCREEN ${clock} ${JSON.stringify(measured)}`);
     // the check must not pass because nothing was looked at: the Demo has a spray today (REI), unknown waits, held plantings, orders and jobs at every one of the three clocks
     for (const s of ['rei', 'unknown-wait', 'held-count', 'first-cut', 'order-gap', 'first-job']) expect(everFound.has(s), `${s} was never found on Σήμερα at ${clock}`).toBe(true);
+    expect(missing, 'these lines were not on Σήμερα at all (not «no violation»: the check looked at nothing)').toEqual([]);
     const { fresh, fixed } = compare(measured, FILE.known, (k) => k.startsWith(`${clock}.`));
     expect(fresh, 'new first-screen violations: these were inside the first screen before and are not now').toEqual([]);
     expect(fixed, 'these known violations no longer happen: remove them from «known» in tests/fixtures/first-screen.json (the list only shrinks)').toEqual([]);
