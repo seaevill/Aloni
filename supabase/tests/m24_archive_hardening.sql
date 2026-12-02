@@ -36,7 +36,6 @@ alter table workers disable trigger workers_access_follow;
 update workers set deleted_at = now() - interval '3 days' where id in (m24_w('e3'), m24_w('e8'));
 alter table workers enable trigger workers_access_follow;
 do $$ begin if m24_active(3) is not true then raise exception '(S-03 setup) the pre-0043 member is not active'; end if; end $$;
-
 -- ===== S-01A: two owner devices. A archives; B later sends the stale full row (deleted_at = null) through the normal sync path =====
 :own
 do $$
@@ -67,7 +66,6 @@ do $$ declare t constant timestamptz := now() - interval '30 seconds'; r jsonb; 
   r := apply_ops(m24_op('44444444-0000-4000-8000-000000000077', m24_w('e9'), 9, t + interval '15 seconds', null));      -- a stale copy: older than this archive's own phone time
   if r->0->>'status' is distinct from 'rejected' or m24_active(9) is not false then raise exception '(S-01A) a stale copy re-opened an archived worker: %', r; end if;
 end $$;
-
 -- ===== S-02A: a roster row with no account yet and an open invitation is archived =====
 do $$ begin
   if (select count(*) from invitations where worker_id = m24_w('e2') and accepted_at is null and expires_at > now()) <> 1 then raise exception '(S-02 setup) no open invitation'; end if;
@@ -83,7 +81,6 @@ end $$;
 insert into workers(id, farm_id, name) values (m24_w('fe'), '11111111-1111-1111-1111-111111111111', 'S02 pending again');      -- the owner's NEW, deliberate invitation (a new roster row) is a separate flow and works
 :own insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'noacct.e2@example.org', m24_w('fe'));
 :e2 do $$ begin perform accept_invitation(); if (select count(*) from parcels) < 1 then raise exception '(S-02A) the new invitation did not give access'; end if; end $$;
-
 -- ===== S-03A: rosters archived BEFORE 0043 (member still active); the one-time backfill closes exactly those, once =====
 :sup
 do $$
@@ -107,7 +104,6 @@ begin
   if n2 <> 0 or n1 < 1 or (select count(*) from farm_members where active) <> act then raise exception '(S-03A) not idempotent or nothing closed (first %, second %)', n1, n2; end if;
 end $$;
 :own do $$ begin begin perform private.close_archived_roster_access(); raise exception '(S-03A) an owner can call the backfill'; exception when insufficient_privilege then null; end; end $$;
-
 -- ===== S-04: the archived worker's token is still valid; the SERVER refuses everything =====
 :e4
 do $$ begin
@@ -137,7 +133,6 @@ do $$ begin
   if (select count(*) from job_harvest where cut_by = m24_w('e4')) <> 1 then raise exception '(S-04) her harvest history changed (want exactly the one from before)'; end if;
   if exists (select 1 from job_spray where job_id = 'eeeeeeee-0000-0000-0000-0000000044a4') or (select worker_id from jobs where id = 'eeeeeeee-0000-0000-0000-0000000044a5') is not null then raise exception '(S-04) a spray row exists or the open job was taken'; end if;
 end $$;
-
 -- ===== S-05: the same account's other live access stays; history and audit stay =====
 :e5 insert into job_harvest(cut_by, farm_id, planting_id, crates_str, harvested_at) values (m24_w('e5'), '11111111-1111-1111-1111-111111111111', 'dddddddd-0000-0000-0000-0000000044a1', 1, now() - interval '4 hours');
 :own update workers set deleted_at = now() where id = m24_w('e5');
@@ -156,7 +151,6 @@ do $$ begin
   if (select count(*) from audit_log where table_name = 'workers' and row_id = m24_w('e5')::text) < 2 then raise exception '(S-05) audit rows of the roster row are missing'; end if;
   if (select count(*) from workers where id = m24_w('e5') and name = 'S05 farm 1') <> 1 then raise exception '(S-05) the roster row (name, history link) was changed or deleted'; end if;
 end $$;
-
 -- ===== S-06: closed for another reason, double archive, archive/undo/re-invite, a replayed undo =====
 :own update workers set deleted_at = now() where id = m24_w('e6');
 update workers set deleted_at = now() + interval '1 second' where id = m24_w('e6');                                              -- a double archive is a no-op
@@ -188,7 +182,20 @@ do $$ begin
   if (select closed_by_roster from farm_members where farm_id = '11111111-1111-1111-1111-111111111111' and user_id = m24_u(7)) is not null then raise exception '(S-06) a re-hired membership still carries the archive mark'; end if;
   if (select user_id from workers where id = m24_w('ff')) is distinct from m24_u(7) then raise exception '(S-06) the new roster row was not linked'; end if;
 end $$;
-
+-- ===== S-09 (Codex P1): a real phone archive row has NO user_id column (phone-columns.json) and apply_one empties a column the phone leaves out; the link must survive, or the revoke is skipped =====
+:sup
+do $$ declare f constant uuid := '11111111-1111-1111-1111-111111111111'; begin insert into auth.users(id, email) values ('00000000-0000-0000-0000-000000004461', null), ('00000000-0000-0000-0000-000000004462', null); insert into farm_members(farm_id, user_id, role, active) values (f, '00000000-0000-0000-0000-000000004461', 'worker', true), (f, '00000000-0000-0000-0000-000000004462', 'worker', true); insert into workers(id, farm_id, name, user_id) values (m24_w('d1'), f, 'P1', '00000000-0000-0000-0000-000000004461'), (m24_w('d2'), f, 'P2', '00000000-0000-0000-0000-000000004462'); insert into jobs(id, farm_id, kind, status, product_id, dose_str, dose_unit, planned_for, worker_id) values ('eeeeeeee-0000-0000-0000-0000000044b1', f, 'spray', 'planned', 'aaaaaaaa-0000-0000-0000-000000000001', 0.025, 'ml/str', '2026-11-25', m24_w('d1')), ('eeeeeeee-0000-0000-0000-0000000044b2', f, 'spray', 'planned', 'aaaaaaaa-0000-0000-0000-000000000001', 0.025, 'ml/str', '2026-11-25', m24_w('d2')); end $$;
+:own
+do $$ declare f constant uuid := '11111111-1111-1111-1111-111111111111'; k int; w uuid; u uuid; j uuid; r jsonb; row_ jsonb;
+begin for k in 1..2 loop   -- 1: exactly the phone's columns; 2: the same plus user_id: null
+  w := m24_w('d' || k); u := ('00000000-0000-0000-0000-00000000446' || k)::uuid; j := ('eeeeeeee-0000-0000-0000-0000000044b' || k)::uuid; row_ := jsonb_build_object('id', w, 'farm_id', f, 'name', 'P', 'created_at', now() - interval '1 day', 'actor_id', 'a', 'device_id', 'd');
+  r := apply_ops(jsonb_build_array(jsonb_build_object('op_id', gen_random_uuid(), 'table', 'workers', 'op', 'update', 'farm_id', f, 'row', row_ || jsonb_build_object('updated_at', now(), 'deleted_at', now()) || case when k = 2 then '{"user_id": null}'::jsonb else '{}' end)));
+  if r->0->>'status' is distinct from 'applied' then raise exception '(S-09/%) the phone archive was not applied: %', k, r; end if;
+  if (select active from farm_members where farm_id = f and user_id = u) or (select assigned_to from jobs where id = j) is not null or (select user_id from workers where id = w) is distinct from u then raise exception '(S-09/%) a phone archive left access open, a job assigned, or cleared workers.user_id', k; end if;
+  r := apply_ops(jsonb_build_array(jsonb_build_object('op_id', gen_random_uuid(), 'table', 'workers', 'op', 'update', 'farm_id', f, 'row', row_ || jsonb_build_object('updated_at', now() + interval '1 minute'))));
+  if r->0->>'status' is distinct from 'applied' or not (select active from farm_members where farm_id = f and user_id = u) or (select assigned_to from jobs where id = j) is distinct from u then raise exception '(S-09/%) the phone undo did not re-open her access: %', k, r; end if;
+end loop; end $$;
+:sup
 -- ===== S-08: the rollback sketch (the body of a future 0044) runs here, inside a transaction that is rolled back; membership states do NOT come back by themselves =====
 begin;
 drop trigger if exists workers_archive_guard on public.workers;

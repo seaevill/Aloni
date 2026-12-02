@@ -1,24 +1,20 @@
 -- 0043_archive_revokes.sql  (WRITTEN, NOT APPLIED ANYWHERE)  hata-63. A NEW file (0001–0042 exist; applied ones are never edited).
 -- THE GAP: archiving a worker in the app archives the roster row (workers.deleted_at) and erases her card, but nothing ever set farm_members.active = false. has_role() requires active, so the ex-worker's account kept reading parcels, plantings, notes and open spray jobs, kept writing notes and observations, and could complete a spray job that had been assigned to her before she left (a spray-register row from a person who no longer works there). TECH-SPEC §6: «Bora can revoke a worker».
--- THE FIX (smallest, and it reuses the one switch every policy already honours): a trigger on workers.
---  * archive (deleted_at null -> set): the account's WORKER membership on that farm becomes inactive (unless she has ANOTHER live roster row on the same farm), her open (planned) jobs lose `assigned_to` (jobs_identity recomputes it from the live roster; worker_id stays, so the history stays), and an invitation still waiting for that roster row stops being accepted (expires now).
---  * un-archive (deleted_at set -> null, the app's undo): the membership is active again and her open jobs are hers again.
---  * an OWNER membership is never touched; no row is deleted; the audit / seq / identity triggers fire as for any other write (the job touch is an ordinary UPDATE, not a bypass).
--- HARDENING (second audit 2026-12-02, S-01..S-08; this file is still unapplied, so it is changed in place):
---  * S-02: the waiting invitation of an archived roster row ends EVEN WHEN the row has no account yet (user_id is null); accept_invitation also refuses an invitation whose roster row is archived.
+-- THE FIX (smallest, and it reuses the one switch every policy already honours): a trigger on workers. * archive (deleted_at null -> set): the account's WORKER membership on that farm becomes inactive (unless she has ANOTHER live roster row on the same farm), her open (planned) jobs lose `assigned_to` (jobs_identity recomputes it from the live roster; worker_id stays, so the history stays), and an invitation still waiting for that roster row stops being accepted (expires now).
+--  * un-archive (deleted_at set -> null, the app's undo): the membership is active again and her open jobs are hers again. * an OWNER membership is never touched; no row is deleted; the audit / seq / identity triggers fire as for any other write (the job touch is an ordinary UPDATE, not a bypass).
+-- HARDENING (second audit 2026-12-02, S-01..S-08; this file is still unapplied, so it is changed in place): * S-02: the waiting invitation of an archived roster row ends EVEN WHEN the row has no account yet (user_id is null); accept_invitation also refuses an invitation whose roster row is archived.
 --  * S-03: a one-time, idempotent backfill (private.close_archived_roster_access, called once at the bottom) closes the access of rosters that were archived BEFORE this file existed.
 --  * S-01: an archived roster row is un-archived only by a write NEWER than the archive's own (phone) time `deleted_at` (the app stamps deleted_at and updated_at alike; the server's updated_at is its own later clock and is not used). A stale copy from another phone, or a row with updated_at null, is refused (40001), never silent;
 --    the app's undo, even queued in the same batch, is newer and works. Known limit: a stale phone edited AFTER the archive looks like a real undo (only ev-38 conflict protection closes that).
---  * S-06: farm_members.closed_by_roster remembers which memberships ARCHIVING closed; an un-archive re-opens only those, never one that was closed for another reason.
--- accept_invitation: a NEW invitation from the owner for the same address re-activates an inactive WORKER membership (a re-hire; before this `on conflict do nothing` left her locked out). An owner membership and an active one are untouched.
+--  * S-06: farm_members.closed_by_roster remembers which memberships ARCHIVING closed; an un-archive re-opens only those, never one that was closed for another reason. accept_invitation: a NEW invitation from the owner for the same address re-activates an inactive WORKER membership (a re-hire; before this `on conflict do nothing` left her locked out). An owner membership and an active one are untouched.
 do $$ begin if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'farm_members' and column_name = 'closed_by_roster') then raise exception '0043 stopped: farm_members.closed_by_roster already exists (nothing was changed)'; end if; if not exists (select 1 from pg_proc p where p.oid = 'public.accept_invitation()'::regprocedure and md5(p.prosrc) = '6102d75af23bc67542cdf93d373439e4' and p.prosecdef and p.provolatile = 'v' and p.proconfig = array['search_path=public, private, pg_temp']) then raise exception '0043 stopped: accept_invitation is not exactly the definition this file was written against (nothing was changed)'; end if; end $$;
 alter table public.farm_members add column closed_by_roster uuid;   -- the roster row whose archive closed this membership; null = open, or closed for another reason (an undo never re-opens those)
-
 create function private.workers_access_follow() returns trigger language plpgsql security definer set search_path = public, private, pg_temp as $$
 begin
   if old.deleted_at is null and new.deleted_at is not null then
     update public.invitations set expires_at = now() where worker_id = new.id and farm_id = new.farm_id and accepted_at is null and expires_at > now();   -- first, and also when no account is linked yet
     if new.user_id is null then return new; end if;
+    perform 1 from public.farm_members where farm_id = new.farm_id and user_id = new.user_id and role = 'worker' for update;   -- P2: two live rows of one account archived at once: wait for the other, then look again (a fresh snapshot)
     if not exists (select 1 from public.workers w where w.farm_id = new.farm_id and w.user_id = new.user_id and w.deleted_at is null and w.id <> new.id) then
       update public.farm_members set active = false, closed_by_roster = new.id, updated_at = now() where farm_id = new.farm_id and user_id = new.user_id and role = 'worker' and active;
     end if;
@@ -31,7 +27,6 @@ begin
 end $$;
 revoke execute on function private.workers_access_follow() from public, anon, authenticated;
 create trigger workers_access_follow after update of deleted_at on public.workers for each row execute function private.workers_access_follow();
-
 -- S-01 guard. Fires before workers_seq (alphabetical), so it still sees the phone's own updated_at.
 create function private.workers_archive_guard() returns trigger language plpgsql set search_path = public, private, pg_temp as $$
 begin
@@ -42,7 +37,9 @@ begin
 end $$;
 revoke execute on function private.workers_archive_guard() from public, anon, authenticated;
 create trigger workers_archive_guard before update of deleted_at on public.workers for each row execute function private.workers_archive_guard();
-
+create function private.workers_keep_user_id() returns trigger language plpgsql set search_path = public, private, pg_temp as $$ begin new.user_id := old.user_id; return new; end $$;
+revoke execute on function private.workers_keep_user_id() from public, anon, authenticated;
+create trigger workers_keep_user_id before update on public.workers for each row when (old.user_id is not null and new.user_id is null and auth.uid() is not null) execute function private.workers_keep_user_id();   -- P1: a phone row has no user_id and apply_one empties a column the phone leaves out: a signed-in caller (the app, the sync path) must not unlink an account; nothing in the app does so on purpose. Server-side SQL (no auth.uid()) still can.
 -- S-03: rosters archived BEFORE this file existed (the trigger above did not run): close exactly those. Idempotent (only open memberships change). Scope: WORKER memberships whose account has NO live roster row on that farm and was not invited again after the archive; owners, other farms and accounts with another live roster row are never touched. Returns the number of memberships closed.
 create function private.close_archived_roster_access() returns integer language plpgsql security definer set search_path = public, private, pg_temp as $$
 declare n integer;
@@ -62,7 +59,6 @@ begin
 end $$;
 revoke execute on function private.close_archived_roster_access() from public, anon, authenticated;
 select private.close_archived_roster_access();
-
 create or replace function accept_invitation() returns jsonb language plpgsql security definer set search_path = public, private, pg_temp as $$
 declare me constant uuid := auth.uid(); mail text; r record; farms jsonb := '[]'::jsonb;
 begin

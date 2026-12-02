@@ -19,4 +19,8 @@ psql -X -q -At -v ON_ERROR_STOP=0 -c "$(as_ $U2 "select accept_invitation();")" 
 grep -q "there is no open invitation" "$out" || { echo "FAIL case 2: the accept was not refused"; cat "$out"; exit 1; }
 [ "$(Q -c "select count(*) from farm_members where user_id = '$U2'")" = 0 ] || { echo "FAIL case 2: a membership exists for an archived roster row"; exit 1; }
 [ "$(Q -c "select user_id is null from workers where id = '$W2'")" = t ] || { echo "FAIL case 2: the archived roster row was linked to an account"; exit 1; }
+U3=00000000-0000-0000-0000-00000000441b; W3=bbbbbbbb-0000-0000-0000-0000000044a1; W4=bbbbbbbb-0000-0000-0000-0000000044a2; Q -c "insert into auth.users(id, email) values ('$U3', null); insert into farm_members(farm_id, user_id, role, active) values ('$F', '$U3', 'worker', true); insert into workers(id, farm_id, name, user_id) values ('$W3', '$F', 'conc 3', '$U3'), ('$W4', '$F', 'conc 4', '$U3')" >/dev/null   # case 3 (Codex P2): two live roster rows of ONE account archived at the same moment; each sees the other as live, so the membership must be locked and re-checked: the account ends closed
+( psql -X -q -At -v ON_ERROR_STOP=1 -c "$(as_ $OWNER "update workers set deleted_at = now() where id = '$W3'; select pg_sleep(3);")" >/dev/null 2>&1 ) & sleep 1
+psql -X -q -At -v ON_ERROR_STOP=1 -c "$(as_ $OWNER "update workers set deleted_at = now() where id = '$W4';")" >/dev/null; wait
+[ "$(Q -c "select active from farm_members where farm_id = '$F' and user_id = '$U3'")" = f ] || { echo "FAIL case 3: both roster rows are archived but the account is still active"; exit 1; }
 echo "m24 concurrency OK"

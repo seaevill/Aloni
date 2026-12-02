@@ -279,7 +279,7 @@
   "workers.add": "Çalışan ekle",
   "workers.empty": "Henüz çalışan yok. İlacı kimin attığını yazmak için gerekli.",
   "workers.error.name": "Bir ad yazın.",
-  "workers.archived": "Çalışan arşivlendi. Çiftliğe erişimi sona eriyor.",
+  "workers.archived": "Çalışan arşivlendi.",
   "workers.saved": "Çalışan kaydedildi.",
   "workers.demo": "Burası demo. Çalışan eklemek için «Çiftliğim»i seçin.",
   "spray.title": "İlaçlamalar",
