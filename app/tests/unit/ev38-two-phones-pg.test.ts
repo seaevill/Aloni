@@ -61,4 +61,18 @@ describe.skipIf(!DB)('ev-38 C against PostgreSQL with 0044: two real phones, one
     await edit(a, id, { name: 'one' }); await edit(a, id, { name: 'two' });
     expect(await push(a, pg, F)).toEqual({ sent: 2, rejected: 0 }); expect(server(id).name).toBe('two');
   });
+  it('a lost answer: the update is on the server but the phone never heard; the next edit of the row is not refused as «changed on another phone» (the phone has no version, sends no base, and gets the real one back)', async () => {
+    const { id, a } = await setup();
+    await edit(a, id, { name: 'one' });
+    const lost: Transport = { ...pg, applyOps: async (ops) => { await pg.applyOps(ops); throw new Error('network lost'); } };
+    await expect(push(a, lost, F)).rejects.toThrow('network lost');
+    expect(server(id).name).toBe('one');                                        // applied, unheard
+    await edit(a, id, { name: 'two' });                                         // queued with the old version
+    expect(await push(a, pg, F)).toEqual({ sent: 2, rejected: 0 });            // `one` comes back duplicate, `two` is accepted
+    expect(await status(a)).toEqual(['acked', 'acked']); expect(server(id).name).toBe('two');
+    await pull(a, pg, F);                                                       // the full pull gives the row its real version: a stale phone is still caught afterwards
+    const stale = await phone(); await edit(a, id, { name: 'three' }); await push(a, pg, F);
+    await edit(stale, id, { name: 'four' }); await push(stale, pg, F);
+    expect(server(id).name).toBe('three'); expect(await status(stale)).toContain('rejected');
+  });
 });

@@ -467,7 +467,7 @@
   "rejected.what.workers": "Εργάτης",
   "rejected.what.crops": "Καλλιέργεια",
   "rejected.what.customers": "Πελάτης",
-  "rejected.why.conflict": "Η εγγραφή άλλαξε σε άλλο κινητό. Η αλλαγή σας δεν αποθηκεύτηκε.",
+  "rejected.why.conflict": "Η εγγραφή άλλαξε σε άλλο τηλέφωνο. Η αλλαγή σας δεν αποθηκεύτηκε.",
   "rejected.fix.conflict": "Δείτε την τρέχουσα μορφή της και κάντε ξανά την αλλαγή.",
   "rejected.what.rpc_claim_job": "Ανάληψη ελεύθερης δουλειάς («Το αναλαμβάνω»)",
   "rejected.why.taken": "Την πήρε ήδη κάποιος άλλος.",

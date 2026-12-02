@@ -17,10 +17,12 @@ const pulled = (table: string, row: Row, seq: number): PullAnswer => ({ rows: [{
 const rv = async (db: Awaited<ReturnType<typeof newDb>>, table: string, id: string) => (await db.settings.get(`rv:${table}:${id}`))?.value;
 /** A server that behaves like 0044: it keeps one version per row, refuses an update whose `base` is not the row's version (40001), and answers `seq`. An op with no `base` is applied as before. */
 function server044(versions: Map<string, number>, pullAnswer?: () => PullAnswer) {
-  const sent: Array<Record<string, unknown>[]> = []; const pulls: unknown[] = [];
+  const sent: Array<Record<string, unknown>[]> = []; const pulls: unknown[] = []; const seen = new Set<string>();
   const t: Transport & { sent: typeof sent; pulls: unknown[] } = {
     sent, pulls,
     applyOps: async (ops) => { sent.push(ops.map((o) => ({ ...o }))); return ops.map((o) => {
+      if (seen.has(String(o.op_id))) return { op_id: String(o.op_id), status: 'duplicate' as const };   // 0044: an op the server already has is answered `duplicate`, with NO seq
+      seen.add(String(o.op_id));
       const key = `${o.table}:${o.row_id}`; const cur = versions.get(key);
       if (o.op === 'update' && o.base !== undefined && cur !== undefined && o.base !== cur) return { op_id: String(o.op_id), status: 'rejected' as const, code: '40001', reason: `conflict: this record was changed on another phone after the version you saw (you saw ${o.base}, now ${cur}): your change was NOT saved` };
       const seq = Math.max(0, ...versions.values()) + 1; versions.set(key, seq);
@@ -133,6 +135,37 @@ describe('ev-38 C: a refusal for conflict', () => {
     expect(recordMarks(await db.outbox.toArray()).has('p1')).toBe(false);   // a seen conflict does not leave a «phone only» mark: the phone shows the server's version
     await putMany(db, [{ table: 'parcels', row: parcel('p1', { name: 'phone B again' }) }]);
     expect(await push(db, tr, F)).toEqual({ sent: 1, rejected: 0 });
+  });
+});
+
+describe('ev-38 C: an answer lost on the way (SHOULD 1: a phone must not conflict with itself)', () => {
+  const lose = (tr: Transport): Transport => ({ ...tr, applyOps: async (ops) => { await tr.applyOps(ops); throw new Error('network lost'); } });
+  const setup = async () => {
+    const db = await newDb(); const versions = new Map([['parcels:p1', 7]]);
+    await applyPulled(db, F, [{ table: 'parcels', row: { ...parcel('p1'), server_seq: 7 } }]);
+    const tr = server044(versions, () => pulled('parcels', parcel('p1', { name: 'one' }), 8));
+    await putMany(db, [{ table: 'parcels', row: parcel('p1', { name: 'one' }) }]);          // edit A
+    await expect(push(db, lose(tr), F)).rejects.toThrow('network lost');                      // A is applied on the server (7 -> 8), the answer never arrives
+    await putMany(db, [{ table: 'parcels', row: parcel('p1', { name: 'two' }) }]);          // edit B, queued while the phone still believes the row is at 7
+    return { db, tr };
+  };
+  it('A comes back `duplicate`, B is accepted: no refusal about the person\'s own edit', async () => {
+    const { db, tr } = await setup();
+    expect(await push(db, tr, F)).toEqual({ sent: 2, rejected: 0 });
+    expect((await db.outbox.toArray()).map((o) => o.status)).toEqual(['acked', 'acked']);
+  });
+  it('the old version is dropped, B goes WITHOUT base (the old behaviour for this one row), and the next pull starts from the beginning', async () => {
+    const { db, tr } = await setup();
+    await syncOnce(db, tr, F);
+    expect(tr.sent.map((c) => c.map((o) => o.base))).toEqual([[7], [7], [undefined]]);      // the lost call, A again (duplicate), B
+    expect(tr.pulls).toEqual([null]);
+    expect(await rv(db, 'parcels', 'p1')).toBe(8);                                           // the full pull gave the row its real version back
+  });
+  it('another phone\'s change is still caught afterwards: the version is real again, so the next edit is checked', async () => {
+    const { db, tr } = await setup();
+    await syncOnce(db, tr, F);
+    await putMany(db, [{ table: 'parcels', row: parcel('p1', { name: 'three' }) }]);
+    expect((await db.outbox.toArray()).find((o) => o.status === 'pending')).toMatchObject({ base: 8 });
   });
 });
 

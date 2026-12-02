@@ -19,11 +19,23 @@ export async function markAcked(db: AppDB, opIds: readonly string[]): Promise<vo
  */
 export async function noteVersions(db: AppDB, farmId: string, sent: readonly OutboxRow[], answers: ReadonlyMap<string, ServerAnswer>): Promise<void> {
   for (const o of sent) {
-    const seq = answers.get(o.op_id)?.seq;
+    const a = answers.get(o.op_id); const seq = a?.seq;
+    if (a?.status === 'duplicate' && o.op === 'update' && !isAppendOnly(o.table)) { await forgetVersion(db, farmId, o); continue; }
     if (typeof seq !== 'number' || isAppendOnly(o.table)) continue;   // only an applied op of a mutable row comes back with a `seq`
     await db.settings.put({ key: rowVersionKey(o.table, o.row_id), value: seq });
     await db.outbox.where('farm_id').equals(farmId).and((x) => x.status === 'pending' && x.op === 'update' && x.table === o.table && x.row_id === o.row_id).modify({ base: seq });
   }
+}
+
+/**
+ * A `duplicate` answer has no `seq`: the server had this update already (its first answer was lost), so this phone does not know what version the row has now. The server must NOT invent one
+ * (the row's current seq could include another phone's later change). So this one row goes back to the old behaviour: the version is dropped, the queued updates of the row go without `base`, and the
+ * next pull starts from the beginning, which gives the row its real version again. Without this, the person's own next edit would be refused as «changed on another phone».
+ */
+async function forgetVersion(db: AppDB, farmId: string, o: OutboxRow): Promise<void> {
+  await db.settings.delete(rowVersionKey(o.table, o.row_id));
+  await db.outbox.where('farm_id').equals(farmId).and((x) => x.status === 'pending' && x.op === 'update' && x.table === o.table && x.row_id === o.row_id).modify((x) => { delete x.base; });
+  await wantFullPull(db, farmId);
 }
 
 /** Device-local: this phone holds a version for every row it has. Absent (a phone from before ev-38, or after a conflict) = the next pull starts from the beginning, so every row gets its version and a row behind the cursor is seen again. */
