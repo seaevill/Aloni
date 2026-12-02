@@ -13,7 +13,10 @@ import { openSheet } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
 import './ProductSheet';
-import './CrateLabelSheet';
+import { lazyScreen } from './lazyScreen';
+
+// Ετικέτα κασέλας: the sheet (and the QR encoder it brings) is a lazy chunk, kept out of the first-load JavaScript (the budget is nearly full); `warmLazyScreens()` fetches it after the first screen, so it opens offline too.
+registerSheet('crate', lazyScreen<SheetProps>(() => import('./CrateLabelSheet').then((m) => m.CrateLabelSheet)));
 
 /** The answers the harvest form saved on this phone (harvest id → where it went); reloaded after every save. `loaded` is false until the first read has finished (a record's destination may only be there). */
 export function usePhoneDestinationState(): { dest: Record<string, DestinationRecord>; loaded: boolean } {
