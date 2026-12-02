@@ -6,18 +6,14 @@ import { t, type I18nKey } from '../i18n';
 import { RESEND_WAIT_S, cleanCode, codeError, resendLeft, type CodeError } from '../auth/code';
 import { claimInvitations, requestCode, session, tokenFor, verifyCode, type Session } from '../auth/gotrue';
 import { loadSession, saveSession } from '../auth/store';
-import { rememberSignedOutOwner, rememberWorkerPhone, signOutNotReached as notReached } from '../auth/role';
+import { clearSignedOutMarks, rememberWorkerPhone, signOutNotReached as notReached } from '../auth/role';
+import { signOut } from '../auth/signout-flow';
 import { setSyncFlag } from '../sync/golive';
 import { unsentOps } from '../repo';
 import { syncEnabled } from '../sync/golive';
 import { CreateFarm } from './CreateFarm';
 
 const save = saveSession;
-/** «Αποσύνδεση»: the phone is cleared FIRST (nothing can keep the owner screens open), then the auth server is told; a chunk or a request that fails = «not reached». */
-async function signOut(s: Session): Promise<void> {
-  notReached.value = false; await rememberSignedOutOwner(); await save(undefined);
-  try { notReached.value = (await (await import('../auth/signout')).revokeOnServer(BACKEND, s, Date.now())) !== 'closed'; } catch { notReached.value = true; }
-}
 const ERR_KEY: Record<CodeError, I18nKey> = { wrong: 'signin.err.wrong', expired: 'signin.err.expired', rate: 'signin.err.rate', server: 'signin.err.server', net: 'signin.err.net', other: 'signin.error' };
 
 /** More → sign-in with an e-mail code (owner and worker alike). Shown only when AUTH_ENABLED. After the first sign-in an open invitation for the address is claimed. */
@@ -38,7 +34,7 @@ export function SignIn() {
   const ask = async () => { try { await requestCode(BACKEND, email); setSent(true); setFailed(undefined); setElapsed(0); } catch (e) { setFailed(codeError(e)); } };
   const enter = async () => {
     const digits = cleanCode(code); if (!digits) return;
-    try { const s = await verifyCode(BACKEND, email, digits, Date.now()); await save(s);
+    try { const s = await verifyCode(BACKEND, email, digits, Date.now()); await save(s); await clearSignedOutMarks();
       const farms = await claimInvitations(BACKEND, s.access_token);
       if (farms[0]) await rememberWorkerPhone();                      // a claimed invitation = a WORKER membership: this phone is a worker phone from now on
       if (farms[0] && (await adoptFarm(db, farms[0])) === 'adopted') { realFarmId.value = farms[0]; activeFarm.value = farms[0]; dataVersion.value++; await setSyncFlag(db, true); } // a worker's fresh phone takes the farm's id

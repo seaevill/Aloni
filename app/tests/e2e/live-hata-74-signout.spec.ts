@@ -52,3 +52,47 @@ test('«Αποσύνδεση» without a connection still clears the phone and s
   await noOwnerShell(page);
   await expect(page.getByTestId('signout-offline')).toContainText('δεν έκλεισε στον διακομιστή');
 });
+
+// hata-85 (follow-ups of hata-74)
+test('the «not closed on the server» notice survives a reload, and a later sign-in + sign-out that the server hears clears it', async ({ page }) => {
+  let logoutAnswer: 'ok' | 'offline' = 'offline';
+  await mock(page, 'offline');
+  await page.unroute('**/mock/auth/v1/logout*');
+  await page.route('**/mock/auth/v1/logout*', (r) => (logoutAnswer === 'ok' ? r.fulfill({ status: 204, body: '' }) : r.abort('internetdisconnected')));
+  await signIn(page);
+  await page.getByTestId('signout').click();
+  await expect(page.getByTestId('signout-offline')).toBeVisible();
+  await page.reload();
+  await noOwnerShell(page);
+  await expect(page.getByTestId('signout-offline')).toBeVisible();          // still honest after a reload
+  expect(JSON.stringify(await page.evaluate(() => Object.entries(localStorage)))).not.toContain('a-owner');
+  logoutAnswer = 'ok';
+  await page.getByTestId('sign-in').locator('input').first().fill('bora@example.org'); await page.getByTestId('signin-send').click();
+  await page.getByTestId('sign-in').locator('input').nth(1).fill('123456'); await page.getByTestId('signin-verify').click();
+  await expect(page.locator('nav.tabs')).toHaveCount(1);
+  await openSettings(page);
+  await page.getByTestId('signout').click();
+  await noOwnerShell(page);
+  await expect(page.getByTestId('signout-offline')).toHaveCount(0);
+  await page.reload();
+  await noOwnerShell(page);
+  await expect(page.getByTestId('signout-offline')).toHaveCount(0);
+});
+
+test('after a sign-out and a new sign-in, a refresh the server refuses (signed out from another device) shows the owner screens with the warn chip, not the lock screen', async ({ page }) => {
+  await mock(page, 'ok');
+  await signIn(page);
+  await page.getByTestId('signout').click();
+  await noOwnerShell(page);
+  await page.unroute('**/mock/auth/v1/verify');
+  await page.route('**/mock/auth/v1/verify', (r) => r.fulfill(json({ ...GRANT, expires_in: 30 })));       // about to expire: the next start refreshes it
+  await page.route('**/mock/auth/v1/token*', (r) => r.fulfill(json({ error: 'invalid_grant' }, 400)));    // the other device signed this account out everywhere
+  await page.getByTestId('sign-in').locator('input').first().fill('bora@example.org'); await page.getByTestId('signin-send').click();
+  await page.getByTestId('sign-in').locator('input').nth(1).fill('123456'); await page.getByTestId('signin-verify').click();
+  await expect(page.locator('nav.tabs')).toHaveCount(1);
+  const refused = page.waitForResponse('**/mock/auth/v1/token*');
+  await page.reload();
+  await refused;                                                              // the refresh was refused: this phone is signed out here too
+  await expect(page.getByTestId('worker-signedout')).toHaveCount(0);          // …but not locked: a stale «owner» role would show only the sign-in screen
+  await expect(page.locator('nav.tabs')).toHaveCount(1);                      // the owner's screens (and the data on the phone) stay
+});
