@@ -64,4 +64,5 @@ bash supabase/tests/concurrency.sh
 bash supabase/tests/first_farm_concurrency.sh
 bash supabase/tests/job_board_concurrency.sh
 bash supabase/tests/ev38_concurrency.sh
+bash supabase/tests/ev38_legacy_hash.sh
 bash supabase/tests/restore.sh "$db"

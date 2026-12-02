@@ -6,6 +6,7 @@
 --      A resend of an op that was applied is still `duplicate` (the duplicate check runs first). A refusal inside a group rolls the whole group back, like any other refusal.
 --   2. apply_ops answers an applied op with `seq`, the version its row has now, so the NEXT op of the same row on that phone can name it as its base (a phone must not conflict with itself).
 --      `base` is evidence about the row, not part of what the op IS: it is left out of the payload hash, so a resend that names a newer base (or none) is still the same op (`duplicate`), and every op that has no `base` keeps its old hash.
+--      An op that the OLD server applied while carrying `base` has the old hash (sha256 of the whole op, 0012), so a re-send after this file is checked against BOTH: the new hash and the legacy one (sha256(o::text), as 0012 computed it).
 --   3. No `base` = today's behaviour (a phone from before this file keeps working). Known limit, see the design note. Once every phone sends `base`, a later file can make it mandatory.
 --  PHONE: nothing breaks if this is applied first. The phone change that sends `base` is a separate PR; until it ships this file protects nothing.
 --  ROLLBACK (a new file, never an edit of this one): re-create apply_one from 0012 and apply_ops from 0010 (their bodies are unchanged there); nothing else depends on this file.
@@ -16,7 +17,7 @@ end $$;
 create or replace function apply_one(o jsonb) returns text language plpgsql set search_path = public as $$
 declare
   tbl text := sync_table(o->>'table'); r jsonb := o->'row'; farm uuid; opid uuid := (o->>'op_id')::uuid;
-  bad text; cols text; sets text; n int; h text := encode(sha256(convert_to((o - 'base')::text, 'UTF8')), 'hex'); prior record; cur bigint; server_owned constant text[] := array['server_seq', 'sync_xid', 'hash', 'prev_hash', 'chain_no', 'created_by', 'received_at', 'assigned_to', 'done_by'];
+  bad text; cols text; sets text; n int; h text := encode(sha256(convert_to((o - 'base')::text, 'UTF8')), 'hex'); h_legacy text := encode(sha256(convert_to(o::text, 'UTF8')), 'hex'); prior record; cur bigint; server_owned constant text[] := array['server_seq', 'sync_xid', 'hash', 'prev_hash', 'chain_no', 'created_by', 'received_at', 'assigned_to', 'done_by'];
 begin
   if tbl is null then raise exception 'table not synced: %', o->>'table' using errcode = 'insufficient_privilege'; end if;
   if jsonb_typeof(r) is distinct from 'object' then raise exception 'row must be an object' using errcode = 'check_violation'; end if;
@@ -35,7 +36,7 @@ begin
   insert into applied_ops(op_id, farm_id, table_name, payload_hash) values (opid, farm, tbl, h) on conflict (op_id) do nothing;
   if not found then
     select a.farm_id, a.payload_hash into prior from applied_ops a where a.op_id = opid;
-    if prior.payload_hash is not distinct from h and prior.farm_id = farm then return 'duplicate'; end if;
+    if prior.payload_hash in (h, h_legacy) and prior.farm_id = farm then return 'duplicate'; end if;      -- h_legacy: what 0012 stored (the whole op, `base` included) before this file existed
     raise exception 'op_id % was used before with different content (or by another farm)', opid using errcode = 'unique_violation';
   end if;
 

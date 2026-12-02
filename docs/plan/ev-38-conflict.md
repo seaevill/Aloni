@@ -1,6 +1,6 @@
 # ev-38: two phones, one record (design note)
 
-Status: proposal for Bora, 2026-12-02. Item ev-38 (P0 of the second audit, scenarios D-01..D-07). Tests: `supabase/tests/ev38_two_devices.sql`, `ev38_concurrency.sh`, `app/tests/unit/ev38-two-phones.test.ts`.
+Status: proposal for Bora, 2026-12-02. Item ev-38 (P0 of the second audit, scenarios D-01..D-07). Tests: `supabase/tests/ev38_two_devices.sql`, `ev38_concurrency.sh`, `ev38_legacy_hash.sh`, `app/tests/unit/ev38-two-phones.test.ts`.
 
 ## What really happens (measured, not assumed)
 - `apply_one` (0012) writes the **whole row** the phone sends and empties every nullable column the phone left out. The phone's row is its copy from its last pull plus its own edit.
@@ -19,7 +19,7 @@ Status: proposal for Bora, 2026-12-02. Item ev-38 (P0 of the second audit, scena
 
 ## Recommendation
 **Option 1, in three small steps; options 3 (kept) and 4 (later, only if needed).**
-1. **PR B (this one, SQL 0044 + design note + tests):** `update` ops may carry `base`; a row that moved is refused (`40001`, «conflict: …», nothing written, not recorded as applied; the row is locked while checked, so two simultaneous phones cannot both pass). Applied ops answer with `seq`. `base` is outside the payload hash, so a resend stays `duplicate`. No `base` = old behaviour.
+1. **PR B (this one, SQL 0044 + design note + tests):** `update` ops may carry `base`; a row that moved is refused (`40001`, «conflict: …», nothing written, not recorded as applied; the row is locked while checked, so two simultaneous phones cannot both pass). Applied ops answer with `seq`. `base` is outside the payload hash, so a resend stays `duplicate`; an op that the OLD server applied while carrying `base` was stored under the old hash (the whole op), so a resend is checked against both (`ev38_legacy_hash.sh`: applied before 0044, re-sent after). No `base` = old behaviour.
 2. **PR C (phone, no SQL):** keep the version of each row (device-local, set by every pull, never backed up), send it as `base`, send at most one op per row per call and set the next op's `base` from the answer's `seq`, show a `40001` refusal in plain words («changed on another phone: your change was not saved, open the record and do it again»; reuse the refused card/mark). Ships **before or after** 0044; each alone is harmless.
 3. **PR D (later SQL, only after every phone sends `base`):** make `base` mandatory for updates; drop the legacy path.
 
