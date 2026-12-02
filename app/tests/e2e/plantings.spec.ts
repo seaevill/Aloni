@@ -1,5 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
+import { settleHistory } from './helpers/sheet';
 import { goTab, openSettings } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 
@@ -12,6 +13,7 @@ async function addParcel(page: Page, name: string, area: string) {
   await page.locator('input.input').nth(1).fill(area);
   await page.getByTestId('parcel-save').click();
   await expect(page.getByTestId('toast')).toContainText('αποθηκεύτηκε');
+  await settleHistory(page);                                                         // the saved form leaves with history.back(); a reload before that lands is aborted (hata-60)
 }
 
 test('add a planting offline: area kept as typed, bigger-than-parcel only warns, survives reload, archive and undo, no dialog', async ({ page, context }) => {

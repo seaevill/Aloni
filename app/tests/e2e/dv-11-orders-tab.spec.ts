@@ -23,7 +23,10 @@ test('five tabs; Παραγγελίες opens the day in one tap: board, dispatc
   await openOrders(page); await expect(page.locator('nav.tabs [data-tab="orders"]')).toHaveAttribute('aria-current', 'page'); await expect(page).toHaveURL(/#\/demo\/orders/);
   await page.getByTestId('orders-file').setInputFiles(FILE);
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();           // the board is on the tab itself: no second tap
-  await page.getByTestId('dispatch-tomorrow').click(); await expect(page.getByTestId('dispatch-client')).toHaveCount(2);
+  await page.getByTestId('dispatch-tomorrow').click();
+  for (const name of ['Λαϊκή Νίκαιας', 'Μανάβικο Νίκος']) await expect(page.getByTestId('dispatch-client').filter({ hasText: name })).toHaveCount(1);      // hata-80: the import adds its two clients; the Demo's own typed orders stay (before, the import replaced them)
+  const shown = await page.getByTestId('dispatch-client').locator('strong').allTextContents();      // the EXACT set: the file's two clients plus the six typed clients of the season Demo, nothing else (no duplicate under another name)
+  expect([...shown].sort()).toEqual(['Λαϊκή Νίκαιας', 'Μανάβικο Νίκος', ...['Α', 'Β', 'Γ', 'Δ', 'Ε', 'ΣΤ'].map((c) => `Πελάτης ${c}`)].sort());
   const ids = ['loads-panel', 'dispatch', 'store-stock', 'today-numbers', 'open-customers'];
   const tops = await page.evaluate((list) => list.map((id) => { const r = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect(); return r ? r.top + window.scrollY : -1; }), ids);
   expect(tops.every((x) => x >= 0) && [...tops].sort((a, b) => a - b).join() === tops.join(), `${ids.join(' < ')}: ${tops.join(', ')}`).toBe(true);
@@ -73,6 +76,7 @@ for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 812 });
     await openOrders(page);
     await page.getByTestId('orders-file').setInputFiles(FILE);
+    await expect(page.getByTestId('dispatch-days')).toBeVisible();      // hata-80: the import now reads the stored file first, so the picker is there a moment later
     const boxes = await page.getByTestId('dispatch-days').locator('button').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, w: r.width, h: r.height }; }));
     expect(boxes).toHaveLength(4);
     expect(Math.max(...boxes.map((b) => b.top)) - Math.min(...boxes.map((b) => b.top)), 'all four on one row').toBeLessThanOrEqual(2);

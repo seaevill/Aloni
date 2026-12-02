@@ -1,6 +1,6 @@
 import { t } from '../../i18n';
 import { formatQty } from '../../i18n/format';
-import { barSlots, weekDelta, weekScale, type Week } from './dataviz';
+import { barSlots, weekScale, type Week } from './dataviz';
 
 const NBSP = ' ';
 
@@ -41,7 +41,7 @@ export function StatTile({ caption, value, unit, size, bars, barsCaption, testid
 
 const hatchId = (i: number): string => `ds-hatch-${i}`;
 export interface WeekBar extends Week { name: string }
-/** Orders against supply, one row per week. The bar is ELIGIBLE supply only; held/unknown supply is a separate hatched segment labelled «άγνωστο» and is never added to it. Short or extra is stated in words with an icon-like mark, never by colour alone. */
+/** Orders against supply, one row per week. The bar is ELIGIBLE supply only; held/unknown supply is a separate hatched segment labelled «άγνωστο» and is never added to it. hata-79: the row states the two facts in words (orders, eligible) and never a gap: no shortfall/surplus number, no «λείπουν», until Bora picks the gap formula (council, PR #923). */
 export function WeekBars({ weeks }: { weeks: readonly WeekBar[] }) {
   const scale = weekScale(weeks);
   if (scale === undefined) return <p class="ds-muted" data-testid="weekbars-empty">{t('ui.week.nodata')}</p>;
@@ -49,8 +49,6 @@ export function WeekBars({ weeks }: { weeks: readonly WeekBar[] }) {
   return (
     <div class="ds-weeks">
       {weeks.map((w, i) => {
-        const d = weekDelta(w.orders, w.eligible);
-        const line = d === undefined ? '' : d.kind === 'short' ? t('ui.week.short', { n: formatQty(d.n) }) : d.kind === 'extra' ? t('ui.week.extra', { n: formatQty(d.n) }) : t('ui.week.even');
         const hatch = hatchId(i);
         const unknownFrom = w.eligible === null ? undefined : pct(w.eligible);   // the hatched part starts where the eligible bar ends (undefined = at the left edge)
         return (
@@ -64,7 +62,12 @@ export function WeekBars({ weeks }: { weeks: readonly WeekBar[] }) {
               {w.orders !== null && <g data-testid="week-orders"><rect x={pct(w.orders)} y="16" width="3" height="40" class="ds-week-mark" /><text x={pct(w.orders)} y="12" text-anchor="middle" class="ds-week-num">{formatQty(w.orders)}</text></g>}
             </svg>
             {w.unknown !== null && <small class="ds-week-note">{t('ui.week.unknown')}</small>}
-            {line !== '' && <span class="ds-week-delta" data-testid="week-delta" data-kind={d?.kind}>{line}</span>}
+            {(w.orders !== null || w.eligible !== null) && (
+              <span class="ds-week-facts" data-testid="week-facts">
+                {w.orders !== null && <span data-testid="week-fact-orders">{t('ui.week.orders', { n: formatQty(w.orders) })}</span>}
+                {w.eligible !== null && <span data-testid="week-fact-eligible">{t('ui.week.eligible', { n: formatQty(w.eligible) })}</span>}
+              </span>
+            )}
           </div>
         );
       })}

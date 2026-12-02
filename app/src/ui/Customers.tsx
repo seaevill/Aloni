@@ -64,11 +64,11 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
 }
 
 /** hata-76: what the client page lists. On the server path an own order is its server row (with its status; a cancelled one stays in the list); the Κλούβες import lines come from the order file. On the phone-only path an own line is a sum of the
- * order file (`local` says which) and the lines cancelled there are read from its `cancelled` list. Imported lines are shown but cannot be changed here. */
+ * order file (`local` says which) and the lines cancelled there are read from its `cancelled` list (hata-80: also on the server path, read-only history of what was cancelled on this phone before the move). Imported lines are shown but cannot be changed here. */
 export function orderLines(customerId: string, orders: KlouvesOrders, map: Record<string, string>, server: boolean, rows: readonly import('../db/schema').Row[], cropRows: readonly import('../db/schema').Row[], cropName: (slug: string) => string): OrderLine[] {
   const ids = clientIdsOf(customerId);
   const fromFile: OrderLine[] = ordersOfCustomer(orders, map, customerId).filter((o) => !(server && o.client.startsWith('own:'))).map((o) => ({ key: `${o.d}|${o.client}|${o.product}`, d: o.d, crop: cropName(o.slug), n: o.n, status: 'open' as const, own: o.client.startsWith('own:'), local: { d: o.d, client: o.client, product: o.product } }));
-  const gone: OrderLine[] = server ? [] : (orders.cancelled ?? []).filter((c) => ids.includes(c.client) && (map[c.product] ?? '') !== '').map((c, i) => ({ key: `x${i}|${c.d}|${c.product}`, d: c.d, crop: cropName(map[c.product] ?? ''), n: c.n, status: 'cancelled' as const, own: false }));
+  const gone: OrderLine[] = (orders.cancelled ?? []).filter((c) => ids.includes(c.client) && (map[c.product] ?? '') !== '').map((c, i) => ({ key: `x${i}|${c.d}|${c.product}`, d: c.d, crop: cropName(map[c.product] ?? ''), n: c.n, status: 'cancelled' as const, own: false }));
   const fromServer: OrderLine[] = !server ? [] : rows.filter((r) => r.customer_id === customerId && !r.deleted_at).map((r) => ({ key: String(r.id), d: String(r.for_day), crop: cropName(String(cropRows.find((c) => c.id === r.crop_id)?.slug ?? '')), n: Number(r.crates_str), status: r.status === 'cancelled' ? 'cancelled' as const : r.status === 'sent' ? 'sent' as const : 'open' as const, own: true }));
   return [...fromServer, ...fromFile, ...gone].sort((a, b) => b.d.localeCompare(a.d));
 }
@@ -136,9 +136,6 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
         <p data-testid="customer-phone-line">{customer.phone === '' ? t('ui.cust.phone.none') : <a href={telHref(customer.phone)}>{customer.phone}</a>}</p>
         {customer.note !== '' && <p>{customer.note}</p>}
       </Card>
-      <h2>{t('ui.cust.orders')}</h2>
-      {lines.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
-      <OrderLines lines={lines} onCorrect={correct} onCancel={cancel} />
       <h2>{t('ui.cust.neworder')}</h2>
       <div class="seg two" role="group" aria-label={t('ui.cust.crop')}>
         {CATALOG.filter((c) => !server || cropRows.some((r) => r.slug === c.slug && !r.deleted_at)).map((c) => <button key={c.slug} aria-pressed={slug === c.slug} data-testid={`order-crop-${c.slug}`} onClick={() => setSlug(c.slug)}>{c.el}</button>)}
@@ -149,6 +146,9 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       {err === 'day' && <p class="msg error" role="alert" data-testid="order-error">{t('ui.cust.err.day')}</p>}
       {saved && <p class="msg" role="status" data-testid="order-saved">{t('ui.cust.saved')}</p>}
       <button class="btn" data-testid="order-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button>
+      <h2>{t('ui.cust.orders')}</h2>
+      {lines.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
+      <OrderLines lines={lines} onCorrect={correct} onCancel={cancel} />
     </section>
   );
 }

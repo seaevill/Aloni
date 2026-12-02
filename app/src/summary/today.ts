@@ -31,6 +31,10 @@ export function athensWindow(nowIso: string, days: number): { first: string; las
 /** Is this instant on one of the window's Athens days? An instant nobody can read is outside. */
 export const inWindow = (iso: unknown, w: { first: string; last: string } | undefined): boolean => { const d = dayOf(iso); return w !== undefined && d !== '' && d >= w.first && d <= w.last; };
 
+/** hata-81: a harvest with a readable crate count but a time nobody can read. It belongs to no day, so every «in N days» number leaves it out; this is how the screens SAY so (a count when it is above 0, nothing when 0, never a 0 of crates). */
+export const lacksTime = (h: Row): boolean => !h.deleted_at && dayOf(h.harvested_at) === '' && parseWhole<'Crates'>(typeof h.crates_str === 'string' ? h.crates_str : '').known;
+export const noTimeCount = (harvests: readonly Row[]): number => harvests.filter(lacksTime).length;
+
 /** Whole crates LOGGED per Athens day for the last `days` days up to `nowIso`, oldest first. A day with no readable log is `null` (a gap), never 0: nobody logged it. A logged «0» stays 0. */
 export function cratesPerDay(harvests: readonly Row[], nowIso: string, days: number): Array<number | null> {
   const base = Date.parse(`${dayOf(nowIso)}T12:00:00Z`);

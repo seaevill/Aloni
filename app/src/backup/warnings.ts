@@ -26,3 +26,9 @@ export function isIos(ua: string, touchPoints: number): boolean {
 export function backupRowShown(a: { demo: boolean; hasRecords: boolean; pending: number; last: string | undefined; now: number }): boolean {
   return !a.demo && backupStale(a.last, a.now, a.hasRecords || a.pending > 0);
 }
+
+/** Opened from the Home Screen (installed), not in a Safari tab. */
+export const isStandalone = (): boolean => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+
+/** This phone is an iPhone / iPad. */
+export const onIos = (): boolean => isIos(navigator.userAgent, navigator.maxTouchPoints);

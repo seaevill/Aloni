@@ -19,6 +19,16 @@ export function fractionText(q: number): string {
 export interface DispatchItem { productId: string; name: string; qty: number; slug: string | undefined }
 export interface DispatchClient { clientId: string; name: string; items: DispatchItem[]; total: number }
 
+/** hata-82: a line typed here (`own-crop:<slug>`) and a line of the Κλούβες import or the Demo (`d-sp`) are the same crop through the map, so for one client and day they read as ONE row (crates added, the first product's name kept). A product with no crop stays its own row. */
+function oneRowPerCrop(list: DispatchItem[]): DispatchItem[] {
+  const out: DispatchItem[] = [];
+  for (const item of list) {
+    const same = item.slug === undefined ? undefined : out.find((o) => o.slug === item.slug);
+    if (same === undefined) out.push({ ...item }); else same.qty = [same.qty, item.qty].reduce((a, b) => a + b);
+  }
+  return out;
+}
+
 /** The clients of one day, A–Z, each with their products; a client or product without a name in the backup is shown by its id (never dropped). */
 export function dispatchDay(orders: KlouvesOrders | undefined, map: Readonly<Record<string, string>>, date: string): DispatchClient[] {
   const day = orders?.days?.[date];
@@ -27,7 +37,7 @@ export function dispatchDay(orders: KlouvesOrders | undefined, map: Readonly<Rec
   const pname = (id: string): string => orders.products.find((p) => p.id === id)?.name ?? id;
   const out: DispatchClient[] = [];
   for (const [clientId, items] of Object.entries(day)) {
-    const list = Object.entries(items).filter(([, q]) => q > 0).map(([productId, qty]) => ({ productId, name: pname(productId), qty, slug: map[productId] }));
+    const list = oneRowPerCrop(Object.entries(items).filter(([, q]) => q > 0).map(([productId, qty]) => ({ productId, name: pname(productId), qty, slug: map[productId] })));
     if (list.length === 0) continue;
     out.push({ clientId, name: cname(clientId), items: list, total: list.reduce((a, i) => a + i.qty, 0) });
   }

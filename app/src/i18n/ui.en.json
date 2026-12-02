@@ -1,8 +1,7 @@
 {
   "ui.unknown": "unknown",
-  "ui.week.short": "▼ {n} crates short",
-  "ui.week.extra": "▲ {n} crates extra",
-  "ui.week.even": "= covers exactly",
+  "ui.week.orders": "Ordered {n}",
+  "ui.week.eligible": "Ready to cut {n}",
   "ui.week.unknown": "unknown (not counted)",
   "ui.week.nodata": "No data",
   "ui.tab.crops": "Crops",
@@ -365,6 +364,8 @@
   "ui.tom.copied": "The text was copied.",
   "ui.tom.manual": "Select the text and copy it.",
   "ui.tom.old": "Old records without a destination: {n} (not added)",
+  "ui.harvest.notime.one": "The time of {n} cut can’t be read; we didn’t count it.",
+  "ui.harvest.notime.other": "The time of {n} cuts can’t be read; we didn’t count them.",
   "ui.info.privacy.contacts": "Contacts: if you record customers, worker cards or a receiver of a direct dispatch, the name, phone and notes are stored. Only the owner sees them, never the workers. Today they stay on this phone only; nothing is sent until sync is on and the matching server table exists. There is no date of birth. They are deleted when asked, unless the law requires keeping them. Spray and harvest records are kept at least 3 years.",
   "ui.weather.hourly.demo": "Illustrative hours – demo data, not a real forecast",
   "ui.weather.hour": "{h}:00",
@@ -763,5 +764,6 @@
   "ui.wh.cutby.item.one": "{who}, {n} crate of {crop} {at}",
   "ui.wh.cutby.item.other": "{who}, {n} crates of {crop} {at}",
   "ui.wh.title": "What happened today",
-  "ui.wh.more": "Details ({n})"
+  "ui.wh.more": "Details ({n})",
+  "ui.signout.notreached": "You are signed out on this phone, but the account was not closed on the server (there was no connection). Sign in again when you have signal and press «Sign out» once more."
 }

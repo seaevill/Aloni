@@ -62,7 +62,7 @@ test('surfaces: no nested cards, flat 56 px rows, hero is forest, title on sage,
 });
 
 // D4: data viz. null is never 0; [3,null,5] draws two segments (here two lone dots); held/unknown supply is hatched, labelled and never part of the eligible bar; a missing weather day says «άγνωστο» once.
-test('data viz: unknown is not zero, seven bars, a gap is no bar, hatched unknown is separate, short/extra in words', async ({ page }) => {
+test('data viz: unknown is not zero, seven bars, a gap is no bar, hatched unknown is separate, facts in words and no gap number (hata-79)', async ({ page }) => {
   await page.goto('/?ds-gallery');
   const nums = page.locator('.ds-bignum');
   await expect(nums).toHaveCount(5);   // three tiles of their own + the big number inside each of the two stat tiles
@@ -81,14 +81,20 @@ test('data viz: unknown is not zero, seven bars, a gap is no bar, hatched unknow
   expect(await stats.nth(1).locator('svg').evaluate((e) => [e.getBoundingClientRect().width, e.getBoundingClientRect().height])).toEqual([120, 32]);
   const weeks = page.getByTestId('week');
   await expect(weeks).toHaveCount(4);
-  await expect(weeks.nth(0).getByTestId('week-delta')).toContainText('▼ λείπουν 20 κλούβες');   // 100 ordered, 80 eligible: the 20 unknown crates do NOT cover it
+  // hata-79 (council DECISIONS row of 2026-12-01, PR #923; hata-67 #937): no shortfall / surplus number netted across crops, and no «λείπουν» for a crate gap, until Bora picks the gap formula. The row shows the facts it already has, side by side.
+  await expect(page.getByTestId('week-delta')).toHaveCount(0);
+  await expect(weeks.nth(0).getByTestId('week-fact-orders')).toHaveText('Παραγγελίες 100');
+  await expect(weeks.nth(0).getByTestId('week-fact-eligible')).toHaveText('Έτοιμες για κοπή 80');   // 20 unknown crates stay out of the 80 and no «20 missing» is derived
   await expect(weeks.nth(0).getByTestId('week-unknown')).toBeVisible();
   const eligibleW = await weeks.nth(0).getByTestId('week-eligible').evaluate((e) => e.getBoundingClientRect().width);
   const trackW = await weeks.nth(0).locator('.ds-week-track').evaluate((e) => e.getBoundingClientRect().width);
   expect(eligibleW / trackW).toBeCloseTo(0.8, 1);                                         // the bar is 80 of 100: the hatched 20 is not added
-  await expect(weeks.nth(1).getByTestId('week-delta')).toContainText('▲ περισσεύουν 20 κλούβες');
-  await expect(weeks.nth(2).getByTestId('week-delta')).toHaveCount(0);                     // no orders and no eligible number: nothing is claimed
-  await expect(weeks.nth(3).getByTestId('week-delta')).toContainText('καλύπτει ακριβώς');
+  await expect(weeks.nth(1).getByTestId('week-fact-orders')).toHaveText('Παραγγελίες 60');
+  await expect(weeks.nth(1).getByTestId('week-fact-eligible')).toHaveText('Έτοιμες για κοπή 80');
+  await expect(weeks.nth(2).getByTestId('week-facts')).toHaveCount(0);                     // no orders and no eligible number: nothing is claimed
+  await expect(weeks.nth(3).getByTestId('week-fact-orders')).toHaveText('Παραγγελίες 80');
+  await expect(weeks.nth(3).getByTestId('week-fact-eligible')).toHaveText('Έτοιμες για κοπή 80');
+  expect(await page.getByTestId('week').allInnerTexts()).not.toContainEqual(expect.stringMatching(/λείπουν|περισσεύουν|καλύπτει/));
   const rows = page.locator('[data-testid="ds-weather"] tr');
   await expect(rows).toHaveCount(3);
   await expect(rows.nth(1)).toHaveAttribute('data-known', 'no');

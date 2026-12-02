@@ -106,3 +106,20 @@ export function correctLocalOrder(orders: KlouvesOrders, line: LocalLine, crates
   return change(orders, line, n.value);
 }
 export const cancelLocalOrder = (orders: KlouvesOrders, line: LocalLine): ChangeOrderResult => change(orders, line, undefined);
+
+/** hata-80: a new Κλούβες import carries over what is this phone's own: the lines typed here (client id `own:…`, with their client and product names, added to the week sums again) and the `cancelled` list. A line of the import is never touched; an import never has the `own:` prefix, so nothing is matched wrongly. */
+export function keepOwnLines(before: KlouvesOrders, imported: KlouvesOrders): KlouvesOrders {
+  const days = { ...imported.days }; const weeks = { ...imported.weeks }; const products = [...imported.products]; const clients = [...(imported.clients ?? [])];
+  const keep = <T extends { id: string }>(into: T[], from: T[] | undefined, id: string): void => { const x = from?.find((p) => p.id === id); if (x !== undefined && !into.some((p) => p.id === id)) into.push(x); };
+  for (const [d, byClient] of Object.entries(before.days ?? {})) for (const [client, items] of Object.entries(byClient)) {
+    const monday = mondayOf(d);
+    if (!client.startsWith('own:') || monday === undefined) continue;
+    days[d] = { ...days[d], [client]: { ...items } };
+    const week = (weeks[monday] = { ...weeks[monday] });
+    for (const [p, n] of Object.entries(items)) { bump(week, p, n); keep(products, before.products, p); }
+    keep(clients, before.clients, client);
+  }
+  const out: KlouvesOrders = { ...imported, products, clients, days, weeks };
+  if (before.cancelled !== undefined) out.cancelled = before.cancelled;
+  return out;
+}

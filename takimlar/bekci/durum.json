@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-01",
+  "guncelleme": "2026-12-02",
   "son_denetim": {
-    "pr": "896",
-    "sha": "ae4faa34628f7c7b0013036bef5b8ac6c4299283",
-    "takim": "aloni-gelistirme (ar-21a)",
-    "karar": "ONAY (tsc + vitest 1309 yeşil, 5 e2e dosyası Chromium'da yeşil; sır yok; mevcut test gevşetilmedi; defter birleştirmesi iki satırı da korudu)"
+    "pr": "964",
+    "sha": "4adb1bc8ee5901792b44b0ec6dd9469722243bd1",
+    "takim": "aloni-gelistirme (hata-83)",
+    "karar": "ONAY (spec 3x yeşil Chromium'da, eslint/tsc temiz, 13 satır; gevşetme yok; kırmızı düğümün doğrudan görülmediği PR gövdesinde dürüstçe yazılı)."
   },
   "denetim_sayaci": {
-    "onay": 86,
-    "red": 7
+    "onay": 137,
+    "red": 8
   }
 }
