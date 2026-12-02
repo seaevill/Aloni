@@ -26,14 +26,14 @@
       "id": "hata-63",
       "baslik": "[Hata, SQL, güvenlik] Arşivlenen işçinin hesabı sunucuda çalışmaya devam ediyor: farm_members.active hiç false olmuyor; eski işçi tarlaları, notları, açık ilaçlama işlerini okuyabiliyor ve kendisine atanmış eski ilaçlamayı tamamlayıp kayıt defterine satır yazdırabiliyor (0032:59). Yeni SQL dosyası (0043+) + gerçek authenticated rollerle kırmızı test; Bora yükler. Kaynak: veri güvenliği uzmanı F3.",
       "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
-      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
+      "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin» · Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "pr-acik",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "PR #922 hazır: bekçi ONAY 0cfd73c (baş SHA), tüm kontroller yeşil. Codex yorumu son commit'te yok. SQL: yönetici birleştirmez/yüklemez; Bora birleştirir ve «Supabase migrate (manual)» ile yükler.",
+        "sonuc": "HAZIR (Bora birleştirir ve yükler). bdfca83: Codex'in dört bulgusu kapandı, her biri önce kırmızı test/elle iki bağlantılı kanıtla: P1 eşitlenmemiş telefonun arşivi user_id'yi boşaltıyordu (workers_keep_user_id, S-09); P2 eşzamanlı iki arşiv (üyelik kilidi, case 3); P2 geri alma ∥ arşiv (geri almada da kilit, case 4); P2 davet kabulü ∥ arşiv kilitlenmesi, arşiv kurban gidip erişim açık kalıyordu (accept_invitation önce işçi satırını kilitler). accept_invitation için md5 tanım koruması. Bekçi ONAY bdfca83, Codex son SHA'da «no major issues». pr-size 450/450: bir sonraki SQL dokunuşu ayrı PR. Bora'ya adımlar verildi: yedek, RUNBOOK §17 ve §18 salt-okunur kontroller, birleştir, dry-run, apply.",
         "pr": 922
       },
       "gosterim": false
@@ -1873,7 +1873,11 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "İkinci denetim A06 (07_SIPARIS_DEPO): Αποθήκη ≤ 3.500 px (ölçüm 6.694). Sipariş ekranı için K13 (≤ 2.500 px, ölçüm 5.133) Bora kararı.",
+        "pr": null
+      },
       "gosterim": true
     },
     {
@@ -1981,7 +1985,11 @@
       "tur": "ozellik",
       "durum": "ertelendi",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "İkinci denetim A05 (06_ISCI_UX): işçi ekranı ilk iş ≤ 450 px, sayfa ≤ 2.000 px (ölçüm 3.146 / 1.212). Yalnız önizleme hazırlanabilir; görev türleri K4'e bağlı.",
+        "pr": null
+      },
       "gosterim": true
     },
     {
@@ -2336,19 +2344,140 @@
     },
     {
       "id": "ev-38",
-      "baslik": "[P2] İki cihaz aynı kaydı düzenlerse biri sessizce kayboluyor: op'a «base» (son görülen sürüm) ve sunucudan «conflict» cevabı, telefon bunu ret gibi gösterir; ya da TECH-SPEC'teki «alan başına son yazan kazanır» sözü DECISIONS'ta düzeltilir. SQL ister.",
+      "baslik": "[P0, ikinci denetim] İki cihaz aynı kaydı düzenlerse biri sessizce kayboluyor: op'a «base» (son görülen sürüm) ve sunucudan «conflict» cevabı, telefon bunu ret gibi gösterir; ya da TECH-SPEC'teki «alan başına son yazan kazanır» sözü DECISIONS'ta düzeltilir. SQL ister.",
       "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 5-data F8, W9",
-      "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 23)",
+      "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 23) · Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "B #973 a887b9d HAZIR (#922'den sonra): tekrar gelen işlem kendi ürettiği sürümü (applied_ops.seq, yazma-bir-kez private.note_op_seq) geri alır; 0044 öncesi işlem için seq null. Bekçi ONAY, Codex «no major issues». #922 birleşince run.sh çakışması çözülür, son SHA'ya bekçi+Codex yeniden bakar. C #975 19ff4d2 ONAY: duplicate seq'i sürüm olur; seq yoksa satırın sonraki düzenlemesi sunucuda reddedilir (-1), asla kontrolsüz gitmez (iki probe ile gerçek PG'de). #979 7956060 ONAY (yığın, #975 üstünde): çatışmada «Αυτό που είχατε γράψει» mevcut Yunanca etiketler ve virgüllü sayılarla; iş/sipariş gibi eşlenmemiş kayıtta yalnız neden/çözüm metni. SIRA: 0043 yüklenir → #973 birleşir + 0044 yüklenir → #975 (Bora, supabase/tests) → #979.",
+        "pr": 973
+      },
+      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). Sözlük kaydı bekliyor: «Αυτό που είχατε γράψει» ve satır biçimi «εσείς … · τώρα …» (bekçi: yeni terim değil, «γράψατε» zaten kabul)."
+    },
+    {
+      "id": "hata-90",
+      "baslik": "[Hata, SQL, veri; KANITLANMADI, önce kırmızı test] İşçinin gözlem (παρατήρηση) kaydı sunucuya hiç ulaşmıyor olabilir (iddia): apply_ops gözlemi `INSERT … ON CONFLICT (id) DO NOTHING` ile yazıyor, bu SELECT ister, observations_select yalnız sahibe açık → iddiaya göre işçi telefonunun her gözlemi reddediliyor ve Bora görmüyor; ekip önce bunu doğrular, doğrulanmazsa iş kapanır. Önce gerçek authenticated işçi rolüyle kırmızı test (kanıt), sonra yeni, daha yüksek numaralı migration; işçiye başkasının gözlemini OKUMA hakkı verilmez. Bora birleştirir ve yükler.",
+      "kaynak": "ev-38 PR C ajanının yerel PostgreSQL bulgusu, 2026-12-02 (sağ kol defteri); henüz kırmızı testle kanıtlanmadı",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
+      "son_deneme": null,
+      "not": "SQL sırası (Bora «birer birer»): #922 (0043) ve ev-38 (0044) Bora'nın birleştirmesini bekliyor; bu iş onlardan sonra gelir, numarası o zaman verilir. Kırmızı test SQL dosyasından önce yazılır ve PR'a girer.",
+      "gosterim": false
+    },
+    {
+      "id": "hata-91",
+      "baslik": "[Olay] iPhone'da uygulama logo ekranında kalıyor (2 Aralık sabahı). Neden (Chromium'da yeniden üretildi): Cloudflare tek sayfa geri dönüşü eksik bir dosya için index.html'i 200 ile veriyordu; servis işçisi bir yayın sırasında kurulunca HTML'i /assets/index-*.js diye önbelleğe aldı, modül hiç çalışmadı, logo kalktığı tek yer (main.tsx initDb().finally) çalışmadı.",
+      "kaynak": "Bora 2 Aralık 2026 (sohbet): «logo ekranı var uygulamaya girmiyor»",
+      "onay": "Bora 2 Aralık 2026 (soru «Logo sorununun kaynağını kapatan sunucu ayarı (#972) birleşsin mi?»): «Evet, birleştir (Önerilen)»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "pe-1 kalite incelemesi tarayıcıda yeniden üretti: iki telefon aynı tarlayı çevrimdışı düzenleyince A'nın ad değişikliği ve değişiklik geçmişi A'da, B'de ve sunucuda kayboluyor; çip «Ο συγχρονισμός δουλεύει» diyor, reddedilen işaret yok (0012_phone_contract.sql:66-74 bütün satırı yazıyor, repo/sync-apply.ts:58,62). TECH-SPEC:149 alan başına son-yazan-kazanır diyor. Kırmızı iki cihaz testi önce.",
-        "pr": null
+        "sonuc": "Birleşti: #972 (eksik dosya artık gerçek 404, not_found_handling none, koruma testi; a69aeb6) ve #974 (açılış bekçisi: 10 sn sonra logo hâlâ tek başınaysa «Επιδιόρθωση» düğmesi; yalnız servis işçisini ve önbelleği siler, IndexedDB'ye ve localStorage'a dokunmaz, e2e bunu bayt bayt kanıtlar; 135b3e5). Takılmış telefon: yeni yayından sonra uygulamayı tamamen kapatıp açmak, gerekirse bir kez daha (TAHMİN: yeni servis işçisi bir açılışta kurulup sonrakinde devreye girer; telefonda doğrulanmadı); uygulama SİLİNMEZ (veri yalnız telefonda).",
+        "pr": 974
       },
-      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "Takip: hata-92 (her birleşmede giriş dosyası adı değişiyor), _redirects koruması (#972 NIT), ilk yükleme payı 19 bayt (bekleyen_kararlar).",
+      "gosterim": false
+    },
+    {
+      "id": "hata-92",
+      "baslik": "[Operasyon] Yalnız belge değiştiren birleşme bile uygulamanın giriş dosyasını değiştiriyor (__APP_VERSION__ giriş parçasının içinde) → her birleşmede telefonlar bütün önbelleği yeniden indiriyor; gece 55 yayın = 55 risk penceresi (hata-91). Sürüm bilgisini giriş parçasının dışına al (ör. ayrı küçük dosya ya da yalnız uygulama kodu değişince değişen değer); davranış ve ilk yükleme bütçesi testle korunur.",
+      "kaynak": "hata-91 olay incelemesi, 2026-12-02",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti: sürüm artık derleme girdilerinin içerik özeti (app/ test ve çıktılar hariç, rules-core, Demo verisi, paket dosyaları); tarih son girdi commit'inden, sığ klonda boş. Yalnız belge/kayıt birleşmesi bayt bayt aynı çıktı verir (aynı giriş parçası, aynı sw.js): telefon güncelleme görmez. Gerçek derlemeyle test (eski yapıda kırmızı). İlk yükleme yükselmedi. (squash 1b7f8ed)",
+        "pr": 978
+      },
+      "gosterim": false,
+      "not": "Açık küçük SHOULD (bekçi #978): bir girdiyi değiştirip geri alan iki commit aynı özeti ama daha yeni tarih verir, giriş parçası değişir; nadir, zararsız. Gerekirse tarih yalnız arayüzde gösterilir."
+    },
+    {
+      "id": "hata-93",
+      "baslik": "[İkinci denetim S-07, telefon] Üyeliği kapanan (arşivlenen) işçinin telefonu: sunucu erişimi reddedince açık bir «Δεν έχετε πλέον πρόσβαση» ekranı gösterilir, eşitleme durur. Telefondaki çiftlik verisinin SİLİNMESİ bu işte YOK: gönderilmemiş kayıt kaybı riski ve veri silme Bora'nın kararı (bekleyen_kararlar). Metin sözlüğe uyar (kural 5).",
+      "kaynak": "İkinci bağımsız denetim paketi 2026-12-02, 03_P0_ERISIM_GUVENLIGI S-07",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "not": "0043 (#922) yüklenmeden sunucu reddi oluşmaz; test sahte sunucu cevabıyla yapılır. Ekran metni glossary-el.md'de yoksa önerilir, uydurulmaz.",
+      "gosterim": false
+    },
+    {
+      "id": "hata-94",
+      "baslik": "[Telefon, 0043'e bağlı] İşçi arşivlenince çıkan bildirime erişimin kapandığını söyleyen cümle: «Η πρόσβασή του στο κτήμα τερματίζεται.» (el; tr/en karşılığı). #922'den 450 satır sınırı için çıkarıldı; 0043 YÜKLENMEDEN birleşmez, yoksa ekran sunucunun yapmadığı bir şeyi söyler.",
+      "kaynak": "#922 incelemesi, 2026-12-02 (sağ kol)",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "not": "Ön koşul: Bora 0043'ü yükledi (RUNBOOK kontrolü). İlk yükleme bütçesine ~30 bayt ekler.",
+      "gosterim": false
+    },
+    {
+      "id": "hata-95",
+      "baslik": "[Test] Kasa etiketi (κλούβα etiketi) ekranı artık tembel yükleniyor (#977): ilk oturumda internetsiz açılışı kanıtlayan e2e yok. lazy-screens-offline yalnız Άλλα ekranlarını kapsıyor; hasat kaydı → çevrimdışı → etiket görünür testi eklenir.",
+      "kaynak": "Bekçi #977 SHOULD, 2026-12-02",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-96",
+      "baslik": "[Telefon, veri] Geçici sunucu hataları (40P01 kilitlenme, 55P03 kilit zaman aşımı, 57014 iptal) işlemi kalıcı «δεν έγινε δεκτό» yapıyordu; yeniden denenmeli. 40001 (ev-38 çatışması) reddedilmeye devam eder. Kaynak: Codex #922 (kabul ∥ arşiv kilitlenmesinde arşiv kurban gidip erişim açık kalıyordu).",
+      "kaynak": "Codex #922 satır içi bulgusu 2026-12-02 (304465f), sağ kol",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "pe-4",
+      "baslik": "[Önizleme, ikinci denetim A07] #934 (Σήμερα B) güncel main'e uyarlanır: «＋ Καταγραφή» gizli FAB'ı tıklamak yerine ortak ekleme akışını doğrudan açar (bekçi şartı); «Φόρτωση σήμερα» 12:00 sonrası etiket ve açılan gün aynı (#928); 320–430 px, el/tr/en, ekran okuyucu, çok uyarı senaryosu. Varsayılan yapılmaz (K1).",
+      "kaynak": "İkinci bağımsız denetim paketi 2026-12-02 (docs/urun/2026-12-02-ikinci-denetim/)",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "ev-56",
+      "baslik": "[Test, ikinci denetim A04] Çevrimdışı ve yedek kabul testleri D-05 (sinyal kesintisi, kapanma, sıra dışı/tekrarlanan paket, hesap değişimi: bekleyen kayıt doğru hesaba) ve D-07 (yedek dışa aktar → onay → sentetik geri yükleme, bozuk/eksik dosya). Mevcut testler eşlenir, eksikler eklenir; gerçek veri yok.",
+      "kaynak": "İkinci bağımsız denetim paketi 2026-12-02 (docs/urun/2026-12-02-ikinci-denetim/)",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
     },
     {
       "id": "ev-39",
@@ -3604,7 +3733,11 @@
     "2 Aralık (pe-2, K5, ziraat mühendisi): REI kapsamı (ev-37), bilinmeyen REI süresi, kayıt defterinde zorunlu alanlar ve «λείπει», Yunanistan 2027 ertelemesi, parsel kimliği.",
     "2 Aralık (pe-2, K6–K7): güvenlik metni «Μην μπείτε πριν από» / «Επανείσοδος από» (dt-11, Hintçe kontrolüyle); «Έτοιμες για κοπή» olgunluk gibi okunabilir («Χωρίς αναμονή»?); bekleyen sayısı kum saati mi kırmızı mı.",
     "2 Aralık (pe-2, K8–K12): kota yerine kapı kurallara yazılsın mı; eski outbox kayıtlarının toplu temizliği (ev-55); yedeğin ikinci yeri; ağ izinleri (aloni.ormanbora.workers.dev, eur-lex.europa.eu); 10 ekranı sesli okuma ve Hintçe kontrol.",
-    "2 Aralık (yönetici 20261202-0306, hata-83 takibi): erişilebilirlik ölçümü yapan diğer 16 testte de aynı «geçiş ortasında ölçüm» riski olabilir; ölçümden önce geçişi bekleyen adımı ortak yardımcıya taşımak yeni iş olarak sıraya eklensin mi? (onay gerekir)"
+    "2 Aralık (yönetici 20261202-0306, hata-83 takibi): erişilebilirlik ölçümü yapan diğer 16 testte de aynı «geçiş ortasında ölçüm» riski olabilir; ölçümden önce geçişi bekleyen adımı ortak yardımcıya taşımak yeni iş olarak sıraya eklensin mi? (onay gerekir)",
+    "2 Aralık (ikinci denetim, K13): Παραγγελίες sekmesi için 2.500 px başlangıç hedefi (ölçüm 5.133 px, 375 px Demo) ve kısaltma işi açılsın mı? Αποθήκη hedefi 3.500 px (dv-17) zaten planda.",
+    "2 Aralık (kural hatası, #971): ev-38'in kırmızı testleri (yalnız supabase/tests ve run.sh; migration yok, üretime etkisi yok) senin yazılı «birleştir» sözün olmadan birleştirildi. Kural (QUALITY.md 2): supabase/** içeren PR'ı yalnız sen birleştirirsin. Bırakılsın mı, geri mi alınsın? (Geri almak da supabase/** değişikliği; yine senin sözün gerekir.) Önlem: sağ kolun birleştirme betikleri artık supabase/** içeren PR'da durur.",
+    "2 Aralık (hata-93, S-07): erişimi kapanan işçinin telefonundaki çiftlik verisi silinsin mi? Öneri: gönderilmemiş kayıt varsa asla silinmez; yoksa yalnız o çiftliğin verisi silinir, Demo'ya dokunulmaz.",
+    "2 Aralık (ilk yükleme bütçesi): #974'ten sonra pay 19 bayt (208.981 / 209.000). Sınır yükseltilmedi; ekip tembel yüklemeyle yer açıyor. Sınırı bilerek yükseltmek istersen söyle; yoksa her yeni ilk ekran kodu önce yer açacak."
   ],
   "gunluk": {
     "tarih": "2026-12-02",

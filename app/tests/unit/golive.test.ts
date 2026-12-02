@@ -77,6 +77,15 @@ describe('the first full upload', () => {
     expect(r).toMatchObject({ ok: false, step: 'push' });
     expect((await db.outbox.toArray())[0].status).not.toBe('acked');
   });
+  it('a transient server error (deadlock) is NOT a finished upload: ok:false at the push step, the op stays pending (hata-96)', async () => {
+    const db = await newDb();
+    await putMany(db, [{ table: 'parcels', row: parcel('p1'), op: 'insert' }]);
+    const tr = server({ applyOps: async (ops) => (ops.length === 0 ? [] : ops.map((o) => ({ op_id: String(o.op_id), status: 'rejected' as const, code: '40P01', reason: 'deadlock detected' }))) });
+    const r = await goLive(db, tr, F, undefined);
+    expect(r).toMatchObject({ ok: false, step: 'push' });
+    expect(tr.calls).not.toContain('pull');
+    expect((await db.outbox.toArray())[0].status).toBe('pending');
+  });
   it('an interrupted upload continues where it stopped: the sent records are not sent again', async () => {
     const db = await newDb();
     for (let i = 0; i < 3; i += 1) await putMany(db, [{ table: 'parcels', row: parcel(`p${i}`), op: 'insert' }]);

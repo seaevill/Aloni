@@ -20,7 +20,12 @@
   Cache-Control: no-cache
 /workbox-*
   Cache-Control: no-cache
+/boot-watchdog.js
+  Cache-Control: no-cache
+/sw-heal.js
+  Cache-Control: no-cache
 
-# Hashed build files never change under the same name.
+# Hashed build files: always re-checked (ETag, a 304 costs a few bytes; the service worker serves them anyway). Never "immutable" (hata-97): Cloudflare adds this
+# rule by REQUEST path, also to a missing file's 404 (and, before 2026-12-02, to the index.html fallback), and a phone then kept that answer under a script's name for a year.
 /assets/*
-  Cache-Control: public, max-age=31536000, immutable
+  Cache-Control: no-cache

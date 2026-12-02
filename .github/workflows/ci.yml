@@ -76,12 +76,14 @@ jobs:
         shard: [1, 2, 3]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0    # full history: the build date in Άλλα is the date of the last commit that changed the app (a shallow clone shows the content hash only)
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
-      - name: Let git read the checkout inside the container (the build id in Άλλα comes from `git rev-parse HEAD`)
-        # without this, git refuses the repo (dubious ownership) and the build id falls back to «local», which greek-ui.spec reports as an English word
+      - name: Let git read the checkout inside the container (the build date in Άλλα is read from git history)
+        # without this, git refuses the repo (dubious ownership) and the build date in Άλλα is left out, which dt-8-states.spec and csp.spec report
         run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: npm ci
       - name: WebKit comes with the container image; check the image matches the locked Playwright version
