@@ -2360,7 +2360,7 @@
     },
     {
       "id": "hata-90",
-      "baslik": "[Hata, SQL, veri] İşçinin gözlem (παρατήρηση) kaydı sunucuya hiç ulaşmıyor: apply_ops gözlemi `INSERT … ON CONFLICT (id) DO NOTHING` ile yazıyor, bu SELECT ister, observations_select yalnız sahibe açık → işçi telefonunun her gözlemi reddediliyor, Bora görmüyor. Önce gerçek authenticated işçi rolüyle kırmızı test (kanıt), sonra yeni, daha yüksek numaralı migration; işçiye başkasının gözlemini OKUMA hakkı verilmez. Bora birleştirir ve yükler.",
+      "baslik": "[Hata, SQL, veri; KANITLANMADI, önce kırmızı test] İşçinin gözlem (παρατήρηση) kaydı sunucuya hiç ulaşmıyor olabilir (iddia): apply_ops gözlemi `INSERT … ON CONFLICT (id) DO NOTHING` ile yazıyor, bu SELECT ister, observations_select yalnız sahibe açık → iddiaya göre işçi telefonunun her gözlemi reddediliyor ve Bora görmüyor; ekip önce bunu doğrular, doğrulanmazsa iş kapanır. Önce gerçek authenticated işçi rolüyle kırmızı test (kanıt), sonra yeni, daha yüksek numaralı migration; işçiye başkasının gözlemini OKUMA hakkı verilmez. Bora birleştirir ve yükler.",
       "kaynak": "ev-38 PR C ajanının yerel PostgreSQL bulgusu, 2026-12-02 (sağ kol defteri); henüz kırmızı testle kanıtlanmadı",
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
@@ -2382,7 +2382,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "Birleşti: #972 (eksik dosya artık gerçek 404, not_found_handling none, koruma testi; a69aeb6) ve #974 (açılış bekçisi: 10 sn sonra logo hâlâ tek başınaysa «Επιδιόρθωση» düğmesi; yalnız servis işçisini ve önbelleği siler, IndexedDB'ye ve localStorage'a dokunmaz, e2e bunu bayt bayt kanıtlar; 135b3e5). Takılmış telefon: yeni yayın + uygulamayı tamamen kapatıp iki kez açmak; uygulama SİLİNMEZ (veri yalnız telefonda).",
+        "sonuc": "Birleşti: #972 (eksik dosya artık gerçek 404, not_found_handling none, koruma testi; a69aeb6) ve #974 (açılış bekçisi: 10 sn sonra logo hâlâ tek başınaysa «Επιδιόρθωση» düğmesi; yalnız servis işçisini ve önbelleği siler, IndexedDB'ye ve localStorage'a dokunmaz, e2e bunu bayt bayt kanıtlar; 135b3e5). Takılmış telefon: yeni yayından sonra uygulamayı tamamen kapatıp açmak, gerekirse bir kez daha (TAHMİN: yeni servis işçisi bir açılışta kurulup sonrakinde devreye girer; telefonda doğrulanmadı); uygulama SİLİNMEZ (veri yalnız telefonda).",
         "pr": 974
       },
       "not": "Takip: hata-92 (her birleşmede giriş dosyası adı değişiyor), _redirects koruması (#972 NIT), ilk yükleme payı 19 bayt (bekleyen_kararlar).",
