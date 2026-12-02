@@ -9,12 +9,15 @@
 --      An op that the OLD server applied while carrying `base` has the old hash (sha256 of the whole op, 0012), so a re-send after this file is checked against BOTH: the new hash and the legacy one (sha256(o::text), as 0012 computed it).
 --   3. No `base` = today's behaviour (a phone from before this file keeps working). Known limit, see the design note. Once every phone sends `base`, a later file can make it mandatory.
 --  PHONE: nothing breaks if this is applied first. The phone change that sends `base` is a separate PR; until it ships this file protects nothing.
+--  The file stops, changing nothing, unless apply_one and apply_ops are exactly the definitions 0043/0042 leave (body hash, security mode, volatility, search path). The search path stays `public, private` (0019 set it on every function; 0012's own `public` is not restored).
 --  ROLLBACK (a new file, never an edit of this one): re-create apply_one from 0012 and apply_ops from 0010 (their bodies are unchanged there); nothing else depends on this file.
 do $$ begin
-  if to_regprocedure('apply_one(jsonb)') is null or to_regprocedure('apply_ops(jsonb)') is null then raise exception '0044 stopped: apply_one / apply_ops are missing (nothing was changed)'; end if;
+  if not exists (select 1 from pg_proc p where p.oid = to_regprocedure('public.apply_one(jsonb)') and md5(p.prosrc) = '895aade3be9d5c2302d69eb0c3fb1ab2' and not p.prosecdef and p.provolatile = 'v' and p.proconfig = array['search_path=public, private'])
+     or not exists (select 1 from pg_proc p where p.oid = to_regprocedure('public.apply_ops(jsonb)') and md5(p.prosrc) = '8b7dd9b50a0012f36801b0b7e2035a65' and not p.prosecdef and p.provolatile = 'v' and p.proconfig = array['search_path=public, private']) then
+    raise exception '0044 stopped: apply_one / apply_ops are not exactly the definitions this file was written against (nothing was changed)'; end if;
 end $$;
 
-create or replace function apply_one(o jsonb) returns text language plpgsql set search_path = public as $$
+create or replace function apply_one(o jsonb) returns text language plpgsql set search_path = public, private as $$
 declare
   tbl text := sync_table(o->>'table'); r jsonb := o->'row'; farm uuid; opid uuid := (o->>'op_id')::uuid;
   bad text; cols text; sets text; n int; h text := encode(sha256(convert_to((o - 'base')::text, 'UTF8')), 'hex'); h_legacy text := encode(sha256(convert_to(o::text, 'UTF8')), 'hex'); prior record; cur bigint; server_owned constant text[] := array['server_seq', 'sync_xid', 'hash', 'prev_hash', 'chain_no', 'created_by', 'received_at', 'assigned_to', 'done_by'];
@@ -66,7 +69,7 @@ begin
   return 'applied';
 end $$;
 
-create or replace function apply_ops(p_ops jsonb) returns jsonb language plpgsql set search_path = public as $$
+create or replace function apply_ops(p_ops jsonb) returns jsonb language plpgsql set search_path = public, private as $$
 declare
   units jsonb := '{}'::jsonb; order_ text[] := '{}'; u text; o jsonb; ops jsonb; res jsonb := '{}'::jsonb; st text; failed text; why text; code text; answered jsonb := '[]'::jsonb; size_ int; sq bigint;
 begin
