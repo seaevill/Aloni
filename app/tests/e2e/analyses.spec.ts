@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { goTab } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
+import { settleMotion } from './helpers/settle';
 
 const tab = (page: Page, id: string) => goTab(page, id);
 const inputs = (page: Page) => page.locator('main input.input');
@@ -95,6 +96,7 @@ test('the analysis form meets the UX bar in el/tr/en (375 px, targets, axe)', as
       return out;
     });
     expect(found, lang).toEqual([]);
+    await settleMotion(page); // hata-83: axe must not sample the small title mid-fade
     const axe = await new AxeBuilder({ page }).analyze();
     expect(axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id), lang).toEqual([]);
   }
