@@ -33,7 +33,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "Bekçi ilk turda RED verdi (koruma sunucu saatine bakıyordu; aynı paketteki gerçek «geri al» reddediliyordu, boş updated_at korumayı aşıyordu). Düzeltildi: koruma arşivin kendi telefon saatine (deleted_at) bakar, boş değer reddedilir; önce kırmızı sonra yeşil test. e1a59fe için bekçi ONAY (9/9 CI yeşil), Codex incelemesi istendi. #971 birleşince main ile yeniden çakıştı; ekip yalnız çakışmayı çözüyor (yeni SHA = bekçi ve Codex son SHA'ya yeniden bakar). Birleştirme ve yükleme Bora'da: önce PR'daki salt-okunur ön kontrol.",
+        "sonuc": "44202a2: main iki kez birleşti, D-03w (ev-38) 0043 ile düzeldiği için KNOWN_RED'den çıktı, accept_invitation için md5 tanım koruması eklendi; bekçi ONAY, Codex son SHA'da «no major issues». AMA Codex'in e1a59fe incelemesindeki iki satır içi bulgu açık ve doğrulandı: P1 telefonun işçi satırında user_id yok (phone-columns.json), tüm satırı yazan apply_one onu boşaltır, 0043'ün erişim kapatması atlanır — gerçek akışta etkisiz olabilirdi; P2 aynı hesabın iki canlı kaydı aynı anda arşivlenirse üyelik açık kalır. Ekip önce kırmızı test, sonra düzeltme yapıyor; bildirim metni (Η πρόσβασή του…) ve DECISIONS satırı 450 sınırı için PR'dan çıkıyor (hata-94). HAZIR DEĞİL.",
         "pr": 922
       },
       "gosterim": false
@@ -2353,7 +2353,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "Üç parça. A (#971, yalnız kırmızı testler: iki telefon, gerçek authenticated rol, gerçek apply_ops; KNOWN_RED) birleşti (969c8e8) — supabase/tests içerdiği için Bora'nın yazılı sözü olmadan birleşmemeliydi, kural hatası; bkz. bekleyen_kararlar. B (#973, 0044: op'ta base = server_seq, eski kopya 40001 «conflict» ile reddedilir, satır kilidi, seq döner) #922'ye bağlı; 0044 eski karma (hash) ile gelen tekrarı da tanıyacak şekilde düzeltiliyor. C (#975, telefon base gönderir, ret işareti + bir kez yeniden çekme; 0042 sunucusuyla uyumlu) ilk yükleme bütçesine sığdırılıyor. Hepsi Bora birleştirir ve yükler.",
+        "sonuc": "A #971 birleşti. B #973 b009596: eski karma ile tekrar tanınır (h_legacy), apply_one/apply_ops için md5 tanım koruması, search_path «public, private» korunur (önceki hali 0019 sertleştirmesini sessizce geri alacaktı), ev38_guard testi; bağımsız SQL bekçisi ONAY, Codex istendi. C #975: bekçi ONAY + 3 SHOULD düzeltiliyor (kaybolan cevaptan sonra telefonun kendi düzenlemesiyle çatışması, çatışmada yanlış «kayıt telefonda» cümlesi, κινητό→τηλέφωνο). SIRA: #922 birleşir+0043 yüklenir → #973 birleşir+0044 yüklenir → ancak sonra #975 birleşir. Hepsi Bora'da (supabase/**).",
         "pr": 973
       },
       "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
@@ -2395,10 +2395,15 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
-      "gosterim": false
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti: sürüm artık derleme girdilerinin içerik özeti (app/ test ve çıktılar hariç, rules-core, Demo verisi, paket dosyaları); tarih son girdi commit'inden, sığ klonda boş. Yalnız belge/kayıt birleşmesi bayt bayt aynı çıktı verir (aynı giriş parçası, aynı sw.js): telefon güncelleme görmez. Gerçek derlemeyle test (eski yapıda kırmızı). İlk yükleme yükselmedi. (squash 1b7f8ed)",
+        "pr": 978
+      },
+      "gosterim": false,
+      "not": "Açık küçük SHOULD (bekçi #978): bir girdiyi değiştirip geri alan iki commit aynı özeti ama daha yeni tarih verir, giriş parçası değişir; nadir, zararsız. Gerekirse tarih yalnız arayüzde gösterilir."
     },
     {
       "id": "hata-93",
@@ -2411,6 +2416,31 @@
       "deneme": 0,
       "son_deneme": null,
       "not": "0043 (#922) yüklenmeden sunucu reddi oluşmaz; test sahte sunucu cevabıyla yapılır. Ekran metni glossary-el.md'de yoksa önerilir, uydurulmaz.",
+      "gosterim": false
+    },
+    {
+      "id": "hata-94",
+      "baslik": "[Telefon, 0043'e bağlı] İşçi arşivlenince çıkan bildirime erişimin kapandığını söyleyen cümle: «Η πρόσβασή του στο κτήμα τερματίζεται.» (el; tr/en karşılığı). #922'den 450 satır sınırı için çıkarıldı; 0043 YÜKLENMEDEN birleşmez, yoksa ekran sunucunun yapmadığı bir şeyi söyler.",
+      "kaynak": "#922 incelemesi, 2026-12-02 (sağ kol)",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "not": "Ön koşul: Bora 0043'ü yükledi (RUNBOOK kontrolü). İlk yükleme bütçesine ~30 bayt ekler.",
+      "gosterim": false
+    },
+    {
+      "id": "hata-95",
+      "baslik": "[Test] Kasa etiketi (κλούβα etiketi) ekranı artık tembel yükleniyor (#977): ilk oturumda internetsiz açılışı kanıtlayan e2e yok. lazy-screens-offline yalnız Άλλα ekranlarını kapsıyor; hasat kaydı → çevrimdışı → etiket görünür testi eklenir.",
+      "kaynak": "Bekçi #977 SHOULD, 2026-12-02",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
