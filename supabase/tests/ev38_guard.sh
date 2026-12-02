@@ -1,6 +1,5 @@
 #!/bin/bash
-# 0044 re-creates apply_one and apply_ops: it must STOP, changing nothing, when either is not exactly the definition it was written against (body hash, security mode, volatility, search path).
-# Own throwaway database: migrations below 0044 -> change apply_one by one character -> 0044 must fail and leave the function as it was; also a changed apply_ops, and a changed search path. Control: on the untouched chain 0044 applies.
+# 0044 re-creates apply_one and apply_ops: it must STOP, changing nothing, when either is not exactly the definition it was written against (body hash, security mode, volatility, search path). Own throwaway database, migrations below 0044, then one definition changed; control: on the untouched chain 0044 applies.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 base_db=${PGDATABASE:-postgres}; db=aloni_ev38_guard

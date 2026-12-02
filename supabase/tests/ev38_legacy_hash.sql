@@ -1,6 +1,4 @@
--- ev-38 / 0044: an op that the PRE-0044 server already applied (hash stored by 0012: sha256(o::text), `base` INCLUDED) must still be recognised as `duplicate` when the phone re-sends it AFTER 0044 is applied.
--- Driven by supabase/tests/ev38_legacy_hash.sh in two phases on one throwaway database: `-v phase=before` (-v phase_before=on -v phase_after=off) runs with migrations < 0044, `phase=after` once 0044 is on top. Real `authenticated` owner and worker, real apply_ops.
--- Failure lines start with LEGACY-FAIL. Fictional data only.
+-- ev-38 / 0044: an op that the PRE-0044 server already applied (hash stored by 0012: sha256(o::text), `base` INCLUDED) must still be recognised as `duplicate` when the phone re-sends it AFTER 0044 is applied. Driven by supabase/tests/ev38_legacy_hash.sh in two phases on one throwaway database: `-v phase=before` (-v phase_before=on -v phase_after=off) runs with migrations < 0044, `phase=after` once 0044 is on top. Real `authenticated` owner and worker, real apply_ops. Failure lines start with LEGACY-FAIL. Fictional data only.
 \set ON_ERROR_STOP on
 \if :{?phase}
 \else

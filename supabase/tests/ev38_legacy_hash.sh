@@ -1,6 +1,5 @@
 #!/bin/bash
-# ev-38 / 0044: an op applied by the pre-0044 server (payload hash = sha256(o::text), 0012, `base` included) and re-sent after 0044 must be `duplicate`, not an error and not a second effect.
-# Own throwaway database: migrations BELOW 0044 -> real apply_ops as authenticated owner and worker -> 0044 on top -> the same ops re-sent. Connection from the PG* variables; run from anywhere.
+# ev-38 / 0044: an op applied by the pre-0044 server (payload hash = sha256(o::text), 0012, `base` included) and re-sent after 0044 must be `duplicate`, not an error and not a second effect. Own throwaway database: migrations below 0044, real apply_ops as authenticated owner and worker, 0044 on top, the same ops re-sent.
 set -euo pipefail
 cd "$(dirname "$0")/../.."
 base_db=${PGDATABASE:-postgres}; db=aloni_ev38_legacy
