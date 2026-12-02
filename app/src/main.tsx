@@ -20,6 +20,7 @@ document.documentElement.lang = lang.value;
 setApply(registerSW({ immediate: true, onNeedRefresh, onOfflineReady, onRegisteredSW: (_url, reg) => watchForUpdates(reg) }).bind(null, true) as () => void);
 watchDirty();
 installErrorLog(db);      // the app's own errors are kept on this phone only (Info → «Αναφορά σφάλματος»); nothing is sent
+setTimeout(() => window.__aloniBootFail?.(), 8000);      // the boot did not settle in 8 s (the database never answers): public/boot-watchdog.js shows its sentence and «Επιδιόρθωση» while the logo is still the only thing on screen; the app replaces it if it boots later
 void initDb().finally(async () => {
   await loadSun().catch(() => undefined);      // «Φως ημέρας» before the first screen: no flash of the normal look
   await ensureLang(lang.value).catch(() => undefined);      // the phone's language (not Greek) is loaded before the first screen
