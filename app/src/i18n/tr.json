@@ -506,6 +506,7 @@
   "invite.sent": "Davet kaydedildi. İşçi bu e-postayla giriş yapar.",
   "invite.error": "Davet kaydedilemedi. E-postayı ve bağlantıyı kontrol edin.",
   "sync.error": "Gönderilemedi. Yeniden denenecek.",
+  "sync.stuck": "Sunucu meşgul. Yeniden denenecek.",
   "signin.farmId": "Çiftlik kodu: {id}",
   "farm.create.title": "Çiftlik oluştur",
   "farm.create.note": "Hesabınızda henüz çiftlik yok. İlk çiftliğinizi oluşturun; kişi başına bir çiftliğe izin verilir.",

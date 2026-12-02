@@ -48,7 +48,7 @@ export async function goLive(db: AppDB, tr: Transport, farmId: string, media: Me
       const p = await push(db, tr, farmId);
       sent += p.sent;
       if (p.rejected > 0) return { ok: false, step: 'push', message: `${p.rejected} record(s) were refused by the server (they stay on this phone, listed under «not accepted»)` };
-      if (p.retry !== undefined) return { ok: false, step: 'push', message: 'the server was busy (a transient error); the records stay queued, try again' };   // not finished: ops are still pending
+      if (p.retry !== undefined) return { ok: false, step: 'push', message: p.stuck ? 'the server has held the same record for several tries in a row (stuck); the records stay queued and nothing is lost, try again later' : 'the server was busy (a transient error); the records stay queued, try again' };   // not finished: ops are still pending
       if (p.sent === 0) break;   // nothing moved: do not spin
     }
   } catch (e) { return { ok: false, step: 'push', message: e instanceof Error ? e.message : 'upload stopped' }; }

@@ -3,7 +3,7 @@ import { syncChip, type ChipInput } from '../../src/sync/chip';
 
 // B5: the sync chip says only what the code really knows: the last round that WORKED (its clock time), offline, how many records wait, and that the last round failed.
 const NOW = Date.parse('2026-11-21T14:33:00Z');
-const base: ChipInput = { connected: true, enabled: true, online: true, pending: 0, rejected: 0, failed: false, signedOut: false, lastOk: undefined, now: NOW };
+const base: ChipInput = { connected: true, enabled: true, online: true, pending: 0, rejected: 0, failed: false, stuck: false, signedOut: false, lastOk: undefined, now: NOW };
 const say = (over: Partial<ChipInput>) => syncChip({ ...base, ...over }, (iso) => iso.slice(11, 16));
 
 describe('the sync chip', () => {
@@ -68,3 +68,23 @@ describe('the sync chip while signed out (hata-11)', () => {
     expect(say({ signedOut: false, pending: 3 })?.tone).toBe('calm');
   });
 });
+
+describe('the sync chip with a stuck hold (hata-98)', () => {
+  it('waiting and will retry (not stuck yet): records are counted, it is never «works»', () => {
+    const r = say({ pending: 1, lastOk: undefined });
+    expect(r?.keys).toEqual([{ key: 'sync.pending', n: 1 }]);
+    expect(r?.keys.some((k) => k.key === 'sync.ok')).toBe(false);
+  });
+  it('stuck: says so next to the count, is a warning, and is never «works» even with a recent good time', () => {
+    const r = say({ pending: 2, stuck: true, lastOk: '2026-11-21T14:32:10Z' });
+    expect(r?.keys.map((k) => k.key)).toEqual(['sync.pending', 'sync.stuck', 'sync.last']);
+    expect(r?.tone).toBe('warn');
+  });
+  it('offline wins: no «stuck» claim while the phone has no signal', () => {
+    expect(say({ online: false, pending: 2, stuck: true })?.keys.some((k) => k.key === 'sync.stuck')).toBe(false);
+  });
+  it('signed out wins: the line says the records wait for an account, not «stuck»', () => {
+    expect(say({ signedOut: true, pending: 2, stuck: true })?.keys.some((k) => k.key === 'sync.stuck')).toBe(false);
+  });
+});
+

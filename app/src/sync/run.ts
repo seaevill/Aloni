@@ -13,6 +13,9 @@ export const syncError = signal<string | undefined>(undefined);
 /** The clock time (ISO) of the last round that really worked in this session; undefined = none yet. The chip shows it; nothing else is claimed. */
 export const lastSyncOk = signal<string | undefined>(undefined);
 
+/** True when the same record (or group) has been held by the server's «not now» for STUCK_AFTER rounds in a row (hata-98). The record stays on the phone and is retried every round; the chip says so. */
+export const syncStuck = signal(false);
+
 export interface Deps {
   db: AppDB;
   /** undefined = not signed in (nothing to do). */
@@ -35,19 +38,20 @@ export function createRunner(d: Deps): { tick: () => Promise<'skipped' | 'ok' | 
       try {
         const farm = d.farm();
         const tr = farm === '' ? undefined : await d.transport();
-        if (farm !== lastFarm) { lastSyncOk.value = undefined; lastFarm = farm; }      // another farm or sync switched off: the old «last good round» is not this one's
-        if (!tr) { lastSyncOk.value = undefined; return 'skipped'; }                      // signed out or switched off: nothing can be called «works» any more
+        if (farm !== lastFarm) { lastSyncOk.value = undefined; syncStuck.value = false; lastFarm = farm; }      // another farm or sync switched off: the old «last good round» is not this one's
+        if (!tr) { lastSyncOk.value = undefined; syncStuck.value = false; return 'skipped'; }                      // signed out or switched off: nothing can be called «works» any more
         if (noAccessFarm.value === farm) {   // hata-93: the server closed this account's membership: nothing is sent or fetched for this farm. One cheap question per round: a re-hire (a new invitation) opens it again by itself.
           if ((await tr.membership?.(farm).catch(() => 'inactive' as const)) !== 'active') return 'skipped';
           await clearNoAccess(d.db); d.changed();
         }
         const r = await syncOnce(d.db, tr, farm, d.media);
         syncError.value = undefined;
-        lastSyncOk.value = r.rejected > Number('0') ? undefined : new Date().toISOString();   // a round where the server REFUSED a record is not a good round
+        lastSyncOk.value = r.rejected > Number('0') || r.retry !== undefined ? undefined : new Date().toISOString();   // a round where the server REFUSED a record, or held one with a transient «not now» (hata-98), is not a good round
+        syncStuck.value = r.stuck;
         if (r.written > 0 || r.sent > 0 || r.rejected > 0 || r.weather || (r.photos !== undefined && r.photos > 0)) d.changed();
         return 'ok';
       } catch (e) {
-        if (e instanceof NoAccessError) { await setNoAccess(d.db, e.farm); syncError.value = undefined; lastSyncOk.value = undefined; d.changed(); return 'skipped'; }   // pending records stay pending
+        if (e instanceof NoAccessError) { await setNoAccess(d.db, e.farm); syncError.value = undefined; lastSyncOk.value = undefined; syncStuck.value = false; d.changed(); return 'skipped'; }   // pending records stay pending
         syncError.value = e instanceof Error ? e.message : 'sync failed';
         return 'failed';
       } finally { busy = false; if (again) { again = false; void run.tick(); } }
