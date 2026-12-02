@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import { copyText, dispatchDay, dispatchText, fractionText } from '../../src/orders/dispatch';
-import { parseBackup } from '../../src/orders/klouves';
+import { parseBackup, cratesByCrop, type KlouvesOrders } from '../../src/orders/klouves';
+import { unmarkedLoads } from '../../src/orders/gap';
+import { addCustomerOrder } from '../../src/orders/customers';
 import { lang, tn } from '../../src/i18n';
 
 const backup = JSON.stringify({ app: 'klouves', at: '2026-11-19', data: {
@@ -36,5 +38,22 @@ describe('T10 dispatch', () => {
     expect(await copyText('x', { share: async () => { throw new Error('no'); }, clipboard: { writeText: async () => undefined } })).toBe('copied');
     expect(await copyText('x', {})).toBe('manual');
     expect(await copyText('x', { share: async () => { const e = new Error('c'); e.name = 'AbortError'; throw e; }, clipboard: { writeText: async () => undefined } })).toBe('cancelled');
+  });
+  // hata-82: a typed order (`own-crop:spinach`) and a Κλούβες/Demo line (`d-sp`) are the same crop through the map; for one client and day they are ONE row, one load, never two.
+  it('hata-82: two product ids of one crop read as one row for the same client and day; an unmapped one stays apart', () => {
+    lang.value = 'el';
+    const base: KlouvesOrders = { products: [{ id: 'd-sp', name: 'Σπανάκι' }, { id: 'zz', name: 'Άγνωστο' }], weeks: {}, skipped: 0, clients: [{ id: 'own:a', name: 'Α' }], days: { '2026-12-03': { 'own:a': { 'd-sp': 8, zz: 1 } } } };
+    const r = addCustomerOrder(base, { 'd-sp': 'spinach' }, { customerId: 'a', customerName: 'Α', slug: 'spinach', cropName: 'Σπανάκι', day: '2026-12-03', crates: '2' });
+    if (!r.ok) throw new Error('add');
+    const clients = dispatchDay(r.orders, r.map, '2026-12-03');
+    expect(clients).toHaveLength(1);
+    const sp = clients[0]!.items.filter((i) => i.slug === 'spinach');
+    expect(sp).toHaveLength(1);
+    expect(sp[0]!.qty).toBe(10);
+    expect(clients[0]!.items.filter((i) => i.slug === undefined)).toHaveLength(1);
+    expect(clients[0]!.total).toBe(11);
+    expect(dispatchText(clients, { header: 'H', total: (q) => q })).toBe('H\nΑ: Σπανάκι 10 · Άγνωστο 1\n11');
+    expect(unmarkedLoads(clients, '2026-12-03', {})).toBe(1);
+    expect(cratesByCrop(r.orders.weeks['2026-11-30'], r.map).bySlug.spinach).toBe(2);
   });
 });
