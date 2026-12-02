@@ -17,12 +17,12 @@ do $$
 declare f constant uuid := '11111111-1111-1111-1111-111111111111'; f2 constant uuid := '22222222-2222-2222-2222-222222222222'; prod constant uuid := 'aaaaaaaa-0000-0000-0000-000000000001';
 begin
   if to_regprocedure('private.workers_access_follow()') is null then raise exception '(S-setup) 0043 is not applied in this database'; end if;
-  insert into auth.users(id, email, email_confirmed_at) select m24_u(n), e, case when e is null then null else now() end from (values (1, null), (2, 'noacct.e2@example.org'), (3, 'pre.e3@example.org'), (4, null), (5, null), (6, null), (7, 'rehire.e7@example.org'), (8, null)) v(n, e);
+  insert into auth.users(id, email, email_confirmed_at) select m24_u(n), e, case when e is null then null else now() end from (values (1, null), (2, 'noacct.e2@example.org'), (3, 'pre.e3@example.org'), (4, null), (5, null), (6, null), (7, 'rehire.e7@example.org'), (8, null), (9, null)) v(n, e);
   insert into farm_members(farm_id, user_id, role, active) values (f, m24_u(1), 'worker', true), (f, m24_u(3), 'worker', true), (f2, m24_u(3), 'worker', true), (f, m24_u(8), 'worker', true), (f, m24_u(4), 'worker', true),
-    (f, m24_u(5), 'worker', true), (f2, m24_u(5), 'worker', true), (f, m24_u(6), 'worker', false), (f, m24_u(7), 'worker', true);      -- 6 = closed for ANOTHER reason (not by an archive)
+    (f, m24_u(5), 'worker', true), (f2, m24_u(5), 'worker', true), (f, m24_u(6), 'worker', false), (f, m24_u(7), 'worker', true), (f, m24_u(9), 'worker', true);      -- 6 = closed for ANOTHER reason (not by an archive)
   insert into workers(id, farm_id, name, user_id) values (m24_w('e1'), f, 'S01', m24_u(1)), (m24_w('e2'), f, 'S02 pending', null), (m24_w('e3'), f, 'S03 pre-0043 leaver', m24_u(3)), (m24_w('f3'), f2, 'S03 other farm', m24_u(3)),
     (m24_w('e8'), f, 'S03 twin old', m24_u(8)), (m24_w('f8'), f, 'S03 twin live', m24_u(8)), (m24_w('e4'), f, 'S04', m24_u(4)), (m24_w('e5'), f, 'S05 farm 1', m24_u(5)), (m24_w('f5'), f2, 'S05 farm 2', m24_u(5)),
-    (m24_w('e6'), f, 'S06 closed otherwise', m24_u(6)), (m24_w('e7'), f, 'S06 re-hire', m24_u(7));
+    (m24_w('e6'), f, 'S06 closed otherwise', m24_u(6)), (m24_w('e7'), f, 'S06 re-hire', m24_u(7)), (m24_w('e9'), f, 'S01 batch', m24_u(9));
   insert into plantings(id, farm_id, parcel_id, crop_id, area_str, sown_on, status) select 'dddddddd-0000-0000-0000-0000000044a1', f, '33333333-3333-3333-3333-333333333333', id, 0.25, '2026-11-01', 'growing' from crops where farm_id = f limit 1;
   insert into jobs(id, farm_id, kind, status, product_id, dose_str, dose_unit, planned_for, worker_id) values ('eeeeeeee-0000-0000-0000-0000000044a3', f, 'spray', 'planned', prod, 0.025, 'ml/str', '2026-11-25', m24_w('e3')),
     ('eeeeeeee-0000-0000-0000-0000000044a4', f, 'spray', 'planned', prod, 0.025, 'ml/str', '2026-11-25', m24_w('e4')), ('eeeeeeee-0000-0000-0000-0000000044a5', f, 'spray', 'planned', prod, 0.025, 'ml/str', '2026-11-25', null);   -- a5 = OPEN (job board)
@@ -55,6 +55,19 @@ end $$;
 do $$ declare r jsonb; begin     -- a deliberate, newer un-archive (the app's undo on a current phone: a fresh updated_at) still works
   r := apply_ops(m24_op('44444444-0000-4000-8000-000000000003', m24_w('e1'), 1, clock_timestamp(), null));
   if r->0->>'status' <> 'applied' or m24_active(1) is not true then raise exception '(S-01A) a deliberate newer un-archive was refused or did not restore access: %', r; end if;
+end $$;
+do $$ declare t constant timestamptz := now() - interval '30 seconds'; r jsonb; begin     -- the real undo flow, phone clock: archive at t, undo 3 s later (the server stamps updated_at with ITS time, later than both)
+  r := apply_ops(m24_op('44444444-0000-4000-8000-000000000071', m24_w('e9'), 9, t, t) || m24_op('44444444-0000-4000-8000-000000000072', m24_w('e9'), 9, t + interval '3 seconds', null));      -- queued offline: one batch
+  if r->0->>'status' <> 'applied' or r->1->>'status' <> 'applied' or m24_active(9) is not true then raise exception '(S-01A) an undo in the SAME batch as its archive was refused or did not re-open: %', r; end if;
+  r := apply_ops(m24_op('44444444-0000-4000-8000-000000000073', m24_w('e9'), 9, t + interval '10 seconds', t + interval '10 seconds'));      -- consecutive pushes
+  if m24_active(9) is not false then raise exception '(S-01A) the second archive did not close'; end if;
+  r := apply_ops(m24_op('44444444-0000-4000-8000-000000000074', m24_w('e9'), 9, t + interval '13 seconds', null));
+  if r->0->>'status' <> 'applied' or m24_active(9) is not true then raise exception '(S-01A) an undo in the next push was refused or did not re-open: %', r; end if;
+  perform apply_ops(m24_op('44444444-0000-4000-8000-000000000075', m24_w('e9'), 9, t + interval '20 seconds', t + interval '20 seconds'));
+  r := apply_ops(m24_op('44444444-0000-4000-8000-000000000076', m24_w('e9'), 9, null, null));      -- updated_at null must not skip the guard
+  if r->0->>'status' is distinct from 'rejected' or m24_active(9) is not false then raise exception '(S-01A) a row with updated_at null re-opened an archived worker: %', r; end if;
+  r := apply_ops(m24_op('44444444-0000-4000-8000-000000000077', m24_w('e9'), 9, t + interval '15 seconds', null));      -- a stale copy: older than this archive's own phone time
+  if r->0->>'status' is distinct from 'rejected' or m24_active(9) is not false then raise exception '(S-01A) a stale copy re-opened an archived worker: %', r; end if;
 end $$;
 
 -- ===== S-02A: a roster row with no account yet and an open invitation is archived =====

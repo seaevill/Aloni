@@ -10,7 +10,8 @@
 -- HARDENING (second audit 2026-12-02, S-01..S-08; this file is still unapplied, so it is changed in place):
 --  * S-02: the waiting invitation of an archived roster row ends EVEN WHEN the row has no account yet (user_id is null); accept_invitation also refuses an invitation whose roster row is archived.
 --  * S-03: a one-time, idempotent backfill (private.close_archived_roster_access, called once at the bottom) closes the access of rosters that were archived BEFORE this file existed.
---  * S-01: a roster row that is archived cannot be un-archived by a row that is not newer than the archive (a stale copy of the full row from another phone): a clear refusal (40001), never silent. A deliberate undo carries a fresh updated_at and still works. Known limit (RUNBOOK / PR body): a stale phone that was edited AFTER the archive carries a newer updated_at; only ev-38 (real conflict protection) closes that.
+--  * S-01: an archived roster row is un-archived only by a write NEWER than the archive's own (phone) time `deleted_at` (the app stamps deleted_at and updated_at alike; the server's updated_at is its own later clock and is not used). A stale copy from another phone, or a row with updated_at null, is refused (40001), never silent;
+--    the app's undo, even queued in the same batch, is newer and works. Known limit: a stale phone edited AFTER the archive looks like a real undo (only ev-38 conflict protection closes that).
 --  * S-06: farm_members.closed_by_roster remembers which memberships ARCHIVING closed; an un-archive re-opens only those, never one that was closed for another reason.
 -- accept_invitation: a NEW invitation from the owner for the same address re-activates an inactive WORKER membership (a re-hire; before this `on conflict do nothing` left her locked out). An owner membership and an active one are untouched.
 alter table public.farm_members add column closed_by_roster uuid;   -- the roster row whose archive closed this membership; null = open, or closed for another reason (an undo never re-opens those)
@@ -33,10 +34,10 @@ end $$;
 revoke execute on function private.workers_access_follow() from public, anon, authenticated;
 create trigger workers_access_follow after update of deleted_at on public.workers for each row execute function private.workers_access_follow();
 
--- S-01: an archived roster row is brought back only by a write that is NEWER than the archive. Fires before workers_seq (alphabetical), so it still sees the phone's own updated_at.
+-- S-01 guard. Fires before workers_seq (alphabetical), so it still sees the phone's own updated_at.
 create function private.workers_archive_guard() returns trigger language plpgsql set search_path = public, private, pg_temp as $$
 begin
-  if old.deleted_at is not null and new.deleted_at is null and new.updated_at <= old.updated_at then
+  if old.deleted_at is not null and new.deleted_at is null and (new.updated_at is null or new.updated_at <= old.deleted_at) then
     raise exception 'this roster row was archived after the copy you sent: open the workers list on a current phone and restore it there' using errcode = '40001';
   end if;
   return new;
