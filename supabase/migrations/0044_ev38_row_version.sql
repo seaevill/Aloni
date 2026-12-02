@@ -10,11 +10,26 @@
 --   3. No `base` = today's behaviour (a phone from before this file keeps working). Known limit, see the design note. Once every phone sends `base`, a later file can make it mandatory.
 --  PHONE: nothing breaks if this is applied first. The phone change that sends `base` is a separate PR; until it ships this file protects nothing.
 --  The file stops, changing nothing, unless apply_one and apply_ops are exactly the definitions 0043/0042 leave (body hash, security mode, volatility, search path). The search path stays `public, private` (0019 set it on every function; 0012's own `public` is not restored).
---  ROLLBACK (a new file, never an edit of this one): re-create apply_one from 0012 and apply_ops from 0010 (their bodies are unchanged there); nothing else depends on this file.
+--  4. A re-sent op is answered `duplicate` WITH `seq`, the version its own op produced (stored in the new column applied_ops.seq; null for an op applied before this file). A phone whose answer was lost thus learns the right base for its next edit.
+--  ROLLBACK (a new file, never an edit of this one): re-create apply_one from 0012 and apply_ops from 0010 (with `set search_path = public, private`), THEN drop function private.note_op_seq(uuid, bigint) and alter table applied_ops drop column seq.
 do $$ begin
+  if exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'applied_ops' and column_name = 'seq') then raise exception '0044 stopped: applied_ops.seq already exists (nothing was changed)'; end if;
+  if to_regprocedure('private.note_op_seq(uuid,bigint)') is not null then raise exception '0044 stopped: private.note_op_seq already exists (nothing was changed)'; end if;
   if not exists (select 1 from pg_proc p where p.oid = to_regprocedure('public.apply_one(jsonb)') and md5(p.prosrc) = '895aade3be9d5c2302d69eb0c3fb1ab2' and not p.prosecdef and p.provolatile = 'v' and p.proconfig = array['search_path=public, private'])
      or not exists (select 1 from pg_proc p where p.oid = to_regprocedure('public.apply_ops(jsonb)') and md5(p.prosrc) = '8b7dd9b50a0012f36801b0b7e2035a65' and not p.prosecdef and p.provolatile = 'v' and p.proconfig = array['search_path=public, private']) then
     raise exception '0044 stopped: apply_one / apply_ops are not exactly the definitions this file was written against (nothing was changed)'; end if;
+end $$;
+
+-- The version each applied op produced, kept with the op (NULL for an op applied before this file: its version was never recorded). A re-sent op is answered `duplicate` with THIS number, never the row's current one
+-- (that may include another phone's later change). applied_ops is append-only for the API roles (0015: no update right), so the one write-once fill goes through a narrow definer function.
+alter table applied_ops add column seq bigint;
+create function private.note_op_seq(p_op uuid, p_seq bigint) returns void language plpgsql security definer set search_path = public, private, pg_temp as $$
+begin
+  update public.applied_ops set seq = p_seq where op_id = p_op and seq is null and applied_by = auth.uid() and has_role(farm_id, array['owner', 'worker']);
+end $$;
+revoke all on function private.note_op_seq(uuid, bigint) from public;
+do $$ begin
+  if exists (select 1 from pg_roles where rolname = 'authenticated') then grant execute on function private.note_op_seq(uuid, bigint) to authenticated; end if;
 end $$;
 
 create or replace function apply_one(o jsonb) returns text language plpgsql set search_path = public, private as $$
@@ -89,10 +104,13 @@ begin
         begin
           failed := o->>'op_id';
           st := apply_one(o); sq := null;
-          if st = 'applied' and o->>'table' is distinct from 'settings' and sync_table(o->>'table') is not null then   -- ev-38: the row's new version (a duplicate gets none: the row may have moved on since)
+          if st = 'applied' and o->>'table' is distinct from 'settings' and sync_table(o->>'table') is not null then   -- ev-38: the row's new version, kept with the op (private.note_op_seq)
             execute format('select server_seq from %I where id = $1', sync_table(o->>'table')) into sq using (o->'row'->>'id')::uuid;
+            if sq is not null then perform private.note_op_seq((o->>'op_id')::uuid, sq); end if;
+          elsif st = 'duplicate' then      -- the version THAT op produced (NULL if it was applied before 0044), never the row's current one
+            select a.seq into sq from applied_ops a where a.op_id = (o->>'op_id')::uuid;
           end if;
-          res := res || jsonb_build_object(o->>'op_id', jsonb_build_object('op_id', o->>'op_id', 'status', st) || case when sq is null then '{}'::jsonb else jsonb_build_object('seq', sq) end);
+          res := res || jsonb_build_object(o->>'op_id', jsonb_build_object('op_id', o->>'op_id', 'status', st) || case when st = 'applied' and sq is null then '{}'::jsonb else jsonb_build_object('seq', sq) end);
         exception when others then
           get stacked diagnostics why = message_text; code := sqlstate;
           raise exception '%', why using errcode = code, detail = failed;   -- abandon the whole unit; the handler below answers for every op of it

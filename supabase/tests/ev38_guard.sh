@@ -15,12 +15,13 @@ sum() { psql -X -At -c "select md5(string_agg(md5(prosrc) || coalesce(proconfig:
 # one-character change of a function body (same attributes): tweak <name> <arguments> <returns> <text to change>
 tweak() { psql -X -q -v ON_ERROR_STOP=1 -c "do \$x\$ declare src text; begin select prosrc into src from pg_proc where oid = 'public.$1(jsonb)'::regprocedure; execute 'create or replace function public.$1($2) returns $3 language plpgsql set search_path = public, private as \$b\$' || replace(src, '$4', upper('$4')) || '\$b\$'; end \$x\$" >/dev/null; }
 bad=0
-for what in "tweak apply_one o~jsonb text unknown~op" "tweak apply_ops p_ops~jsonb jsonb at~most~500" "alter-path"; do
+for what in "tweak apply_one o~jsonb text unknown~op" "tweak apply_ops p_ops~jsonb jsonb at~most~500" "alter-path" "has-column"; do
   fresh
-  if [ "$what" = alter-path ]; then psql -X -q -c "alter function public.apply_one(jsonb) set search_path = public" >/dev/null; else set -- $what; shift; tweak "$1" "${2//\~/ }" "$3" "${4//\~/ }"; fi
+  if [ "$what" = has-column ]; then psql -X -q -c "alter table public.applied_ops add column seq bigint" >/dev/null
+  elif [ "$what" = alter-path ]; then psql -X -q -c "alter function public.apply_one(jsonb) set search_path = public" >/dev/null; else set -- $what; shift; tweak "$1" "${2//\~/ }" "$3" "${4//\~/ }"; fi
   before=$(sum)
   if out=$(psql -X -q -v ON_ERROR_STOP=1 -f supabase/migrations/0044_ev38_row_version.sql 2>&1); then echo "FAILED: 0044 applied over a changed definition ($what)"; bad=1; continue; fi
-  echo "$out" | grep -q "0044 stopped: apply_one / apply_ops are not exactly the definitions" || { echo "FAILED: wrong error ($what): $out"; bad=1; continue; }
+  echo "$out" | grep -q "0044 stopped: " || { echo "FAILED: wrong error ($what): $out"; bad=1; continue; }
   [ "$before" = "$(sum)" ] || { echo "FAILED: the functions changed although 0044 stopped ($what)"; bad=1; continue; }
   echo "ok: 0044 stops and changes nothing ($what)"
 done

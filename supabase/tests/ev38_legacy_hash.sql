@@ -64,6 +64,7 @@ begin
   for s in select name, op from ev38_sent where name in ('O1', 'O2') order by name loop
     r := apply_ops(jsonb_build_array(s.op))->0;
     if r->>'status' is distinct from 'duplicate' then raise exception 'LEGACY-FAIL % re-sent after 0044 is not recognised as already applied: %', s.name, r; end if;
+    if not r ? 'seq' or jsonb_typeof(r->'seq') <> 'null' then raise exception 'LEGACY-FAIL % was applied before 0044 (no stored seq): the duplicate must answer seq null, not a guess: %', s.name, r; end if;
   end loop;
   select name into nm from parcels where id = '38100000-0000-4000-8000-0000000000e1';
   if nm <> 'Legacy renamed twice' then raise exception 'LEGACY-FAIL the re-sent ops changed the row: «%»', nm; end if;
@@ -81,6 +82,7 @@ declare r jsonb; n int;
 begin
   r := apply_ops(jsonb_build_array((select op from ev38_sent where name = 'W1')))->0;
   if r->>'status' is distinct from 'duplicate' then raise exception 'LEGACY-FAIL W1 (worker) re-sent after 0044 is not recognised as already applied: %', r; end if;
+  if not r ? 'seq' or jsonb_typeof(r->'seq') <> 'null' then raise exception 'LEGACY-FAIL W1 was applied before 0044: the duplicate must answer seq null: %', r; end if;
   reset role; select count(*) into n from job_harvest where farm_id = '38100000-0000-4000-8000-000000000001';
   if n <> 1 then raise exception 'LEGACY-FAIL the worker''s harvest exists % times (want 1)', n; end if;
   raise notice 'LEGACY-PASS worker';

@@ -180,7 +180,7 @@ begin
   if rb2->>'status' <> 'applied' or fn <> 'West A' or fa <> 3.5 or hist <> 2 then raise exception 'EV38-FAIL D-08 the redone change did not apply on top: % / % / % / %', rb2, fn, fa, hist; end if;
   -- A's op arrives AGAIN (the answer was lost) although the row has moved on twice: a duplicate, not a conflict
   rdup := apply_ops(jsonb_build_array(jsonb_build_object('op_id', opa, 'farm_id', f, 'table', 'parcels', 'row_id', p, 'op', 'update', 'row', a, 'base', v0, 'device_id', 'dA', 'actor_id', 'aA', 'at', '2026-12-02T08:00:00Z')))->0;
-  if rdup->>'status' <> 'duplicate' or rdup ? 'seq' then raise exception 'EV38-FAIL D-08 a resend of an applied op: %', rdup; end if;
+  if rdup->>'status' <> 'duplicate' or rdup->>'seq' is distinct from ra->>'seq' then raise exception 'EV38-FAIL D-08 a resend of an applied op must answer duplicate with the seq that op produced (not the row''s current one): % (first answer %)', rdup, ra; end if;
   -- the same phone, next op of the same row: it names the version its own last op produced (not the one it started from)
   rb := pg_temp.push('parcels', 'update', pg_temp.phone_row('parcels', p) || jsonb_build_object('name', 'West A2', 'edit_reason', 'again'), base => (rb2->>'seq')::bigint);
   if rb->>'status' <> 'applied' then raise exception 'EV38-FAIL D-08 a phone conflicted with itself: %', rb; end if;
@@ -215,6 +215,24 @@ begin
   raise notice 'EV38-PASS D-10';
 end $$;
 
+-- D-11: the answer to A's applied update is lost. A re-sends it: `duplicate` WITH the version A's op produced (not the row's current one). B then changes the row. A's next edit, based on that version, is refused (never a silent overwrite).
+do $$
+declare p uuid; v0 bigint; f constant uuid := '38000000-0000-4000-8000-000000000001'; opa uuid := gen_random_uuid(); a jsonb; ra jsonb; rdup jsonb; rb jsonb; r2 jsonb; fa numeric;
+begin
+  p := pg_temp.new_parcel('Lost answer', '0.9'); v0 := pg_temp.seen('parcels', p);
+  a := jsonb_build_object('op_id', opa, 'farm_id', f, 'table', 'parcels', 'row_id', p, 'op', 'update', 'base', v0, 'device_id', 'dA', 'actor_id', 'aA', 'at', '2026-12-02T08:00:00Z', 'row', pg_temp.phone_row('parcels', p) || jsonb_build_object('name', 'Lost answer A', 'edit_reason', 'rename'));
+  ra := apply_ops(jsonb_build_array(a))->0;                                   -- applied; the phone never hears the answer
+  if ra->>'status' <> 'applied' then raise exception 'setup: A was not applied: %', ra; end if;
+  rb := pg_temp.push('parcels', 'update', pg_temp.phone_row('parcels', p) || jsonb_build_object('area_str', '0.5', 'edit_reason', 'area'), base => (ra->>'seq')::bigint);   -- phone B (it had pulled A's change)
+  if rb->>'status' <> 'applied' then raise exception 'setup: B was not applied: %', rb; end if;
+  rdup := apply_ops(jsonb_build_array(a))->0;                                  -- A re-sends after B's change
+  if rdup->>'status' <> 'duplicate' or not rdup ? 'seq' or rdup->>'seq' is distinct from ra->>'seq' then raise exception 'EV38-FAIL D-11 duplicate must carry the seq the op produced: % (first answer %, row now at %)', rdup, ra, pg_temp.seen('parcels', p); end if;
+  r2 := pg_temp.push('parcels', 'update', pg_temp.phone_row('parcels', p) || jsonb_build_object('area_str', '0.7', 'edit_reason', 'A next'), base => (rdup->>'seq')::bigint);
+  select area_str into fa from parcels where id = p;
+  if r2->>'status' <> 'rejected' or r2->>'code' <> '40001' or fa <> 0.5 then raise exception 'EV38-FAIL D-11 A''s next edit (based on the duplicate''s seq) overwrote B: % / area %', r2, fa; end if;
+  raise notice 'EV38-PASS D-11';
+end $$;
+
 -- D-06: a worker whose access was ended while ops were still queued on her phone: the server refuses them, writes nothing and does not record them as applied.
 -- (A worker's harvest is used: a worker cannot read observations, so apply_ops refuses her observation pushes even while she is active - found on the way, not part of this item.)
 reset role; set test.uid = '';
@@ -230,6 +248,15 @@ declare r jsonb;
 begin
   r := apply_ops(pg_temp.harvest_op(gen_random_uuid(), gen_random_uuid(), '3'))->0;
   if r->>'status' <> 'applied' then raise exception 'setup: the active worker could not push a harvest: %', r; end if;
+end $$;
+-- D-11w: a worker's harvest, answer lost, re-sent: duplicate with the seq that insert produced
+do $$
+declare hid uuid := gen_random_uuid(); ops jsonb := pg_temp.harvest_op(hid, gen_random_uuid(), '2'); r1 jsonb; r2 jsonb; cur bigint;
+begin
+  r1 := apply_ops(ops)->0; r2 := apply_ops(ops)->0;
+  reset role; select server_seq into cur from job_harvest where id = hid; set role authenticated;
+  if r1->>'status' <> 'applied' or r2->>'status' <> 'duplicate' or not r2 ? 'seq' or r2->>'seq' is distinct from r1->>'seq' or (r2->>'seq')::bigint <> cur then raise exception 'EV38-FAIL D-11w a worker''s resent harvest: first % / resent % (row at %)', r1, r2, cur; end if;
+  raise notice 'EV38-PASS D-11w';
 end $$;
 reset role; set test.uid = ''; update farm_members set active = false where farm_id = '38000000-0000-4000-8000-000000000001' and user_id = '38000000-0000-4000-8000-0000000000b1';
 set role authenticated; set test.uid = '38000000-0000-4000-8000-0000000000b1';
