@@ -18,8 +18,7 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
   const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState<'' | 'demo' | 'season'>('');
   const load = async (kind: 'demo' | 'season', run: () => Promise<void>) => { setBusy(kind); setMsg(''); try { await run(); setMsg(t('more.demoLoaded')); } finally { setBusy(''); } };   // dt-8 (63): «Φόρτωση…» on the button while it works, the answer right under it
-  const standalone = isStandalone();
-  const openedFrom = [t(standalone ? 'more.openedFrom.home' : 'more.openedFrom.safari'), t('more.openedFrom.note')].join(' ');
+  const openedFrom = [t(isStandalone() ? 'more.openedFrom.home' : 'more.openedFrom.safari'), t('more.openedFrom.note')].join(' ');
   const demoLabel = t(hasDemo.value ? 'more.resetDemo' : 'more.loadDemo');
   const pick = (id: string) => { activeFarm.value = id; dataVersion.value++; };
   return (

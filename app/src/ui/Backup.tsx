@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm, lastBackupAt, realFarmId } from '../db';
 import { formatDate, t, type I18nKey } from '../i18n';
-import { backupRowShown, isIos, isStandalone, storageWarnings } from '../backup/warnings';
+import { backupRowShown, onIos, isStandalone, storageWarnings } from '../backup/warnings';
 import { hasRealRecords } from '../backup/records';
 import { openBackup, tab } from './nav';
 import { useBackupExport } from './BackupConfirm';
@@ -40,8 +40,7 @@ export function BackupBanner() {
 function useStorageWarnings() {
   const [persisted, setPersisted] = useState<boolean | undefined>(undefined);
   useEffect(() => { void navigator.storage?.persisted?.().then(setPersisted); }, []);
-  const standalone = isStandalone();
-  return storageWarnings({ standalone, ios: isIos(navigator.userAgent, navigator.maxTouchPoints), persisted });
+  return storageWarnings({ standalone: isStandalone(), ios: onIos(), persisted });
 }
 
 /** Σήμερα, below the safety lines: ONE quiet line (muted, not red) saying the data may be lost on this phone, with one tap to the backup page. Never on the Demo farm. */
@@ -49,7 +48,7 @@ export function StorageLine() {
   const warnings = useStorageWarnings();
   const [hasRecords, demo] = useRealFarm();
   if (demo || !(hasRecords || pendingOps.value) || !warnings.length) return null;
-  return <button type="button" class="muted tasks-counts" data-testid="storage-line" onClick={goBackup}>{t(warnings[0]!)}</button>;
+  return <button type="button" class="muted tasks-counts" onClick={goBackup}>{t(warnings[0]!)}</button>;
 }
 
 /** More → backup: «Μόνο σε αυτό το τηλέφωνο · τελευταίο αντίγραφο: …», export, restore, and the Home-Screen / storage warnings. */

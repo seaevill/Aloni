@@ -31,17 +31,17 @@ test.describe('iPhone', () => {
   test('not on the Home Screen, storage not persistent: one quiet line opens the backup page; none on an empty farm or the Demo', async ({ page }) => {
     await env(page, { persisted: false, standalone: false });
     await iphone(page);
-    await expect(page.getByTestId('storage-line')).toHaveCount(0);        // an empty real farm has nothing to lose
+    await expect(page.getByRole('button', { name: /Οθόνη Αφετηρίας: αλλιώς|εγγυάται ότι τα δεδομένα/ })).toHaveCount(0);        // an empty real farm has nothing to lose
     await saveController(page);
-    const line = page.getByTestId('storage-line');
+    const line = page.getByRole('button', { name: /Οθόνη Αφετηρίας: αλλιώς το iPhone/ });
     await expect(line).toBeVisible();
-    await expect(line).not.toHaveAttribute('role', 'alert');              // quiet, not a safety (red) line
+    await expect(line).toHaveClass(/muted/);                              // quiet, not a safety (red) line
     await line.click();
     await expect(page.getByTestId('backup-note')).toBeVisible();          // the backup page itself
     await openSettings(page);
     await loadDemoAndSettle(page);
     await page.locator('nav.tabs [data-tab="today"]').click();
-    await expect(page.getByTestId('storage-line')).toHaveCount(0);        // never on the Demo farm (as the backup-age row)
+    await expect(page.getByRole('button', { name: /Οθόνη Αφετηρίας: αλλιώς|εγγυάται ότι τα δεδομένα/ })).toHaveCount(0);        // never on the Demo farm (as the backup-age row)
   });
 
   test('on the Home Screen and storage persistent: no line', async ({ page }) => {
@@ -49,6 +49,6 @@ test.describe('iPhone', () => {
     await iphone(page);
     await saveController(page);
     await expect(page.getByTestId('backup-stale')).toBeVisible();         // there IS something to lose, so a missing line is not an empty-farm artefact
-    await expect(page.getByTestId('storage-line')).toHaveCount(0);
+    await expect(page.getByRole('button', { name: /Οθόνη Αφετηρίας: αλλιώς|εγγυάται ότι τα δεδομένα/ })).toHaveCount(0);
   });
 });

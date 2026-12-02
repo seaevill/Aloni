@@ -29,3 +29,6 @@ export function backupRowShown(a: { demo: boolean; hasRecords: boolean; pending:
 
 /** Opened from the Home Screen (installed), not in a Safari tab. */
 export const isStandalone = (): boolean => matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+
+/** This phone is an iPhone / iPad. */
+export const onIos = (): boolean => isIos(navigator.userAgent, navigator.maxTouchPoints);
