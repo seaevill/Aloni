@@ -36,7 +36,7 @@ test.describe('iPhone', () => {
     const line = page.getByTestId('storage-line');
     await expect(line).toBeVisible();
     await expect(line).not.toHaveAttribute('role', 'alert');              // quiet, not a safety (red) line
-    await page.getByTestId('storage-line-go').click();
+    await line.click();
     await expect(page.getByTestId('backup-note')).toBeVisible();          // the backup page itself
     await openSettings(page);
     await loadDemoAndSettle(page);

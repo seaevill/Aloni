@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm, lastBackupAt, realFarmId } from '../db';
 import { formatDate, t, type I18nKey } from '../i18n';
-import { backupRowShown, isIos, storageLineShown, storageWarnings } from '../backup/warnings';
+import { backupRowShown, isIos, isStandalone, storageWarnings } from '../backup/warnings';
 import { hasRealRecords } from '../backup/records';
 import { openBackup, tab } from './nav';
 import { useBackupExport } from './BackupConfirm';
@@ -14,17 +14,24 @@ const ERROR_KEYS: Record<BackupErrorCode, I18nKey> = {
   format: 'backup.error.format', version: 'backup.error.version', sha256: 'backup.error.sha256', demo: 'backup.error.demo', conflict: 'backup.error.conflict', sync_pending: 'backup.error.sync_pending',
 };
 
-/** The backup-age row (Σήμερα and every other screen): real farm with records or unsent changes, last backup missing or older than 7 days, one tap to the backup page. Never on the Demo farm. */
-export function BackupBanner() {
+const goBackup = (): void => { openBackup.value = true; tab.value = 'more'; };
+
+/** Does the real farm hold records, and is the Demo farm the one on screen? */
+function useRealFarm(): [boolean, boolean] {
   const [hasRecords, setHasRecords] = useState(false);
   const farm = realFarmId.value;
   useEffect(() => { let live = true; if (farm) void hasRealRecords(db, farm).then((r) => { if (live) setHasRecords(r); }); return () => { live = false; }; }, [farm, dataVersion.value]);
-  const demo = activeFarm.value !== farm;
+  return [hasRecords, activeFarm.value !== farm];
+}
+
+/** The backup-age row (Σήμερα and every other screen): real farm with records or unsent changes, last backup missing or older than 7 days, one tap to the backup page. Never on the Demo farm. */
+export function BackupBanner() {
+  const [hasRecords, demo] = useRealFarm();
   if (!backupRowShown({ demo, hasRecords, pending: pendingOps.value, last: lastBackupAt.value, now: Date.now() })) return null;
   return (
     <p class="chip backup-row" role="alert" data-testid="backup-stale">
       <span>{t('backup.stale')}</span>
-      <button type="button" class="btn quiet" data-testid="backup-stale-go" onClick={() => { openBackup.value = true; tab.value = 'more'; }}>{t('backup.title')}</button>
+      <button type="button" class="btn quiet" data-testid="backup-stale-go" onClick={goBackup}>{t('backup.title')}</button>
     </p>
   );
 }
@@ -33,23 +40,16 @@ export function BackupBanner() {
 function useStorageWarnings() {
   const [persisted, setPersisted] = useState<boolean | undefined>(undefined);
   useEffect(() => { void navigator.storage?.persisted?.().then(setPersisted); }, []);
-  const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+  const standalone = isStandalone();
   return storageWarnings({ standalone, ios: isIos(navigator.userAgent, navigator.maxTouchPoints), persisted });
 }
 
 /** Σήμερα, below the safety lines: ONE quiet line (muted, not red) saying the data may be lost on this phone, with one tap to the backup page. Never on the Demo farm. */
 export function StorageLine() {
   const warnings = useStorageWarnings();
-  const [hasRecords, setHasRecords] = useState(false);
-  const farm = realFarmId.value;
-  useEffect(() => { let live = true; if (farm) void hasRealRecords(db, farm).then((r) => { if (live) setHasRecords(r); }); return () => { live = false; }; }, [farm, dataVersion.value]);
-  if (!storageLineShown({ demo: activeFarm.value !== farm, hasRecords, pending: pendingOps.value, warnings })) return null;
-  return (
-    <p class="muted storage-line" data-testid="storage-line">
-      <span>{t('today.storage')}</span>{' '}
-      <button type="button" class="btn quiet" data-testid="storage-line-go" onClick={() => { openBackup.value = true; tab.value = 'more'; }}>{t('backup.title')}</button>
-    </p>
-  );
+  const [hasRecords, demo] = useRealFarm();
+  if (demo || !(hasRecords || pendingOps.value) || !warnings.length) return null;
+  return <button type="button" class="muted tasks-counts" data-testid="storage-line" onClick={goBackup}>{t(warnings[0]!)}</button>;
 }
 
 /** More → backup: «Μόνο σε αυτό το τηλέφωνο · τελευταίο αντίγραφο: …», export, restore, and the Home-Screen / storage warnings. */

@@ -1,4 +1,4 @@
-import { isIos } from '../backup/warnings';
+import { isIos, isStandalone } from '../backup/warnings';
 import { StorageLine } from './Backup';
 import './InstallSheet';
 import { ListRow } from './ds/Surfaces';
@@ -199,7 +199,7 @@ export function Today() {
   const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei));
   const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
   const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
-  const showInstall = isIos(navigator.userAgent, navigator.maxTouchPoints) && !(matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true);      // iPhone Safari that is not on the Home Screen yet
+  const showInstall = isIos(navigator.userAgent, navigator.maxTouchPoints) && !isStandalone();      // iPhone Safari that is not on the Home Screen yet
   return (
     <section class="today">
       <AppBar heading={t('today.title')}
