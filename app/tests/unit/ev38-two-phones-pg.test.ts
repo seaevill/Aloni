@@ -61,18 +61,37 @@ describe.skipIf(!DB)('ev-38 C against PostgreSQL with 0044: two real phones, one
     await edit(a, id, { name: 'one' }); await edit(a, id, { name: 'two' });
     expect(await push(a, pg, F)).toEqual({ sent: 2, rejected: 0 }); expect(server(id).name).toBe('two');
   });
-  it('a lost answer: the update is on the server but the phone never heard; the next edit of the row is not refused as «changed on another phone» (the phone has no version, sends no base, and gets the real one back)', async () => {
+  // A lost answer: the update is applied on the server, the phone never hears (the network drops the answer).
+  const lost = (): Transport => ({ ...pg, applyOps: async (ops) => { await pg.applyOps(ops); throw new Error('network lost'); } });
+  const lostFirst = async (id: string, a: AppDB) => { await edit(a, id, { name: 'one' }); await expect(push(a, lost(), F)).rejects.toThrow('network lost'); expect(server(id).name).toBe('one'); };
+  it('a lost answer, then our own next edit: the duplicate names the version the op produced (0044), so the next edit is accepted, never refused as «another phone»', async () => {
     const { id, a } = await setup();
-    await edit(a, id, { name: 'one' });
-    const lost: Transport = { ...pg, applyOps: async (ops) => { await pg.applyOps(ops); throw new Error('network lost'); } };
-    await expect(push(a, lost, F)).rejects.toThrow('network lost');
-    expect(server(id).name).toBe('one');                                        // applied, unheard
+    await lostFirst(id, a);
     await edit(a, id, { name: 'two' });                                         // queued with the old version
-    expect(await push(a, pg, F)).toEqual({ sent: 2, rejected: 0 });            // `one` comes back duplicate, `two` is accepted
+    expect(await push(a, pg, F)).toEqual({ sent: 2, rejected: 0 });            // `one` comes back duplicate WITH its seq, `two` is accepted
     expect(await status(a)).toEqual(['acked', 'acked']); expect(server(id).name).toBe('two');
-    await pull(a, pg, F);                                                       // the full pull gives the row its real version: a stale phone is still caught afterwards
-    const stale = await phone(); await edit(a, id, { name: 'three' }); await push(a, pg, F);
-    await edit(stale, id, { name: 'four' }); await push(stale, pg, F);
-    expect(server(id).name).toBe('three'); expect(await status(stale)).toContain('rejected');
+  });
+  it('PROBE2: a lost answer, then ANOTHER phone changes the row, then our next edit: refused 40001, the other phone\'s change is kept (never applied over it)', async () => {
+    const { id, a, b } = await setup();
+    await lostFirst(id, a);
+    await pull(b, pg, F); await edit(b, id, { area_str: '0.9' }); expect(await push(b, pg, F)).toEqual({ sent: 1, rejected: 0 });   // the other phone, after our unheard edit
+    await edit(a, id, { name: 'two' });
+    expect(await push(a, pg, F)).toEqual({ sent: 1, rejected: 1 });           // `one` duplicate, `two` refused
+    expect((await a.outbox.toArray()).find((o) => o.status === 'rejected')).toMatchObject({ code: '40001' });
+    expect(server(id)).toMatchObject({ name: 'one', area: 0.9 });               // both earlier changes stay; `two` did not overwrite the other phone's area
+  });
+  it('legacy: the op was applied BEFORE 0044 (its seq is null): our next edit is refused (checked), never applied unchecked; after the pull it can be made again', async () => {
+    const { id, a, b } = await setup();
+    await lostFirst(id, a);
+    const opId = (await a.outbox.toArray())[0]!.op_id;                          // our unheard op: make the server answer it like one applied before 0044
+    sql(`reset role; update applied_ops set seq = null where op_id = '${opId}'`);
+    expect(sql(`select (seq is null)::text from applied_ops where op_id = '${opId}'`)).toBe('true');
+    await pull(b, pg, F); await edit(b, id, { area_str: '0.9' }); await push(b, pg, F);
+    await edit(a, id, { name: 'two' });
+    expect(await push(a, pg, F)).toEqual({ sent: 1, rejected: 1 });
+    expect((await a.outbox.toArray()).find((o) => o.status === 'rejected')).toMatchObject({ code: '40001' });
+    expect(server(id)).toMatchObject({ name: 'one', area: 0.9 });
+    await pull(a, pg, F);                                                       // the full pull: the row's real version is back, the change can be made again
+    await edit(a, id, { name: 'two' }); expect(await push(a, pg, F)).toEqual({ sent: 1, rejected: 0 }); expect(server(id).name).toBe('two');
   });
 });
