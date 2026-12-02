@@ -1,8 +1,7 @@
 {
   "ui.unknown": "άγνωστο",
-  "ui.week.short": "▼ λείπουν {n} κλούβες",
-  "ui.week.extra": "▲ περισσεύουν {n} κλούβες",
-  "ui.week.even": "= καλύπτει ακριβώς",
+  "ui.week.orders": "Παραγγελίες {n}",
+  "ui.week.eligible": "Έτοιμες για κοπή {n}",
   "ui.week.unknown": "άγνωστο (δεν μετρά)",
   "ui.week.nodata": "Δεν υπάρχουν δεδομένα",
   "ui.tab.crops": "Φυτά",
