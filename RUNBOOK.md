@@ -321,3 +321,13 @@ select (w.deleted_at is null) as live_roster_row, count(*) as rows_without_link
 - **Hiç satır yok** → bağı kopmuş kayıt yok.
 - **`live_roster_row = true` satırı var** → o sayıda **çalışan** işçinin hesabı kaydından kopmuş; o işçi kendi telefonunda işlerini göremeyebilir. Sayıyı bana gönder; onarım için ayrı, test edilmiş bir SQL dosyası hazırlarız (kendin elle düzeltme).
 - **`live_roster_row = false` satırı var** → arşivlediğin bazı işçilerin sunucudaki erişimi hâlâ açık olabilir ve 0043 bunları kapatamaz (hesabı bulamaz). Sayıyı bana gönder; onarım ayrı bir SQL dosyasıyla yapılır.
+
+## 18. 0043 yüklenmeden ÖNCE: kimin erişimi kapanacak? (salt okunur; sen çalıştırırsın)
+**Ne zaman:** #922 birleştikten sonra, «Supabase migrate (manual)» **apply**'dan hemen önce. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Hiçbir şeyi değiştirmez. **İsimleri bana gönderme**; yalnızca kendin bak.
+
+```sql
+select m.farm_id, m.user_id, w.name, w.deleted_at from public.farm_members m join public.workers w on w.farm_id = m.farm_id and w.user_id = m.user_id and w.deleted_at is not null
+ where m.role = 'worker' and m.active and not exists (select 1 from public.workers l where l.farm_id = m.farm_id and l.user_id = m.user_id and l.deleted_at is null)
+   and not exists (select 1 from public.invitations a where a.farm_id = m.farm_id and a.accepted_by = m.user_id and a.accepted_at > w.deleted_at);
+```
+**Sonuç ne demek:** listede çıkanlar, 0043 yüklenince **erişimi kapanacak** (arşivlediğin) işçilerdir; açık davetleri biter, planlı işleri üzerlerinden alınır (geçmiş kayıt durur). **Hepsi ayrılmış işçilerse** bana «hepsi ayrılmış» yaz. **Hâlâ çalışan biri varsa yüklemeyi başlatma**, bana «biri hâlâ çalışıyor» yaz.

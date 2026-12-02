@@ -33,7 +33,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "44202a2: main iki kez birleşti, D-03w (ev-38) 0043 ile düzeldiği için KNOWN_RED'den çıktı, accept_invitation için md5 tanım koruması eklendi; bekçi ONAY, Codex son SHA'da «no major issues». AMA Codex'in e1a59fe incelemesindeki iki satır içi bulgu açık ve doğrulandı: P1 davet kabul edildikten sonra işçi listesini henüz çekmemiş bir telefon o işçi kaydını değiştirir ya da arşivlerse satırda user_id yoktur (çekilen satırlarda vardır); tüm satırı yazan apply_one onu boşaltır: 0043'ün erişim kapatması atlanır ve hesap bağı kopar (üretimde böyle satır olup olmadığı salt-okunur sorguyla bakılacak); P2 aynı hesabın iki canlı kaydı aynı anda arşivlenirse üyelik açık kalır. Ekip önce kırmızı test, sonra düzeltme yapıyor; bildirim metni (Η πρόσβασή του…) ve DECISIONS satırı 450 sınırı için PR'dan çıkıyor (hata-94). HAZIR DEĞİL.",
+        "sonuc": "HAZIR (Bora birleştirir ve yükler). bdfca83: Codex'in dört bulgusu kapandı, her biri önce kırmızı test/elle iki bağlantılı kanıtla: P1 eşitlenmemiş telefonun arşivi user_id'yi boşaltıyordu (workers_keep_user_id, S-09); P2 eşzamanlı iki arşiv (üyelik kilidi, case 3); P2 geri alma ∥ arşiv (geri almada da kilit, case 4); P2 davet kabulü ∥ arşiv kilitlenmesi, arşiv kurban gidip erişim açık kalıyordu (accept_invitation önce işçi satırını kilitler). accept_invitation için md5 tanım koruması. Bekçi ONAY bdfca83, Codex son SHA'da «no major issues». pr-size 450/450: bir sonraki SQL dokunuşu ayrı PR. Bora'ya adımlar verildi: yedek, RUNBOOK §17 ve §18 salt-okunur kontroller, birleştir, dry-run, apply.",
         "pr": 922
       },
       "gosterim": false
@@ -2353,10 +2353,10 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-02",
-        "sonuc": "A #971 birleşti. B #973 b009596: eski karma ile tekrar tanınır (h_legacy), apply_one/apply_ops için md5 tanım koruması, search_path «public, private» korunur (önceki hali 0019 sertleştirmesini sessizce geri alacaktı), ev38_guard testi; bağımsız SQL bekçisi ONAY, Codex istendi. C #975: bekçi ONAY + 3 SHOULD düzeltiliyor (kaybolan cevaptan sonra telefonun kendi düzenlemesiyle çatışması, çatışmada yanlış «kayıt telefonda» cümlesi, κινητό→τηλέφωνο). SIRA: #922 birleşir+0043 yüklenir → #973 birleşir+0044 yüklenir → ancak sonra #975 birleşir. Hepsi Bora'da (supabase/**).",
+        "sonuc": "B #973 a887b9d HAZIR (#922'den sonra): tekrar gelen işlem kendi ürettiği sürümü (applied_ops.seq, yazma-bir-kez private.note_op_seq) geri alır; 0044 öncesi işlem için seq null. Bekçi ONAY, Codex «no major issues». #922 birleşince run.sh çakışması çözülür, son SHA'ya bekçi+Codex yeniden bakar. C #975 19ff4d2 ONAY: duplicate seq'i sürüm olur; seq yoksa satırın sonraki düzenlemesi sunucuda reddedilir (-1), asla kontrolsüz gitmez (iki probe ile gerçek PG'de). #979 7956060 ONAY (yığın, #975 üstünde): çatışmada «Αυτό που είχατε γράψει» mevcut Yunanca etiketler ve virgüllü sayılarla; iş/sipariş gibi eşlenmemiş kayıtta yalnız neden/çözüm metni. SIRA: 0043 yüklenir → #973 birleşir + 0044 yüklenir → #975 (Bora, supabase/tests) → #979.",
         "pr": 973
       },
-      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). Sözlük kaydı bekliyor: «Αυτό που είχατε γράψει» ve satır biçimi «εσείς … · τώρα …» (bekçi: yeni terim değil, «γράψατε» zaten kabul)."
     },
     {
       "id": "hata-90",
@@ -2439,6 +2439,18 @@
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-96",
+      "baslik": "[Telefon, veri] Geçici sunucu hataları (40P01 kilitlenme, 55P03 kilit zaman aşımı, 57014 iptal) işlemi kalıcı «δεν έγινε δεκτό» yapıyordu; yeniden denenmeli. 40001 (ev-38 çatışması) reddedilmeye devam eder. Kaynak: Codex #922 (kabul ∥ arşiv kilitlenmesinde arşiv kurban gidip erişim açık kalıyordu).",
+      "kaynak": "Codex #922 satır içi bulgusu 2026-12-02 (304465f), sağ kol",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false

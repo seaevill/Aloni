@@ -155,3 +155,13 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-02 (#922): Arşiv/erişim gibi bir tetikleyici bir sütuna (user_id) dayanıyorsa, çekmeden önceki eski bir telefon kopyasında (yalnız supabase/tests/phone-columns.json sütunları) o sütunun olmadığını düşün; apply_one tüm satırı yazar, eksik sütun boşalır ve tetikleyici sessizce atlanır (Codex buldu, bekçi kaçırdı).
 
 - 2026-12-02 (#973): create or replace eden migration'da 0037'den beri gelen md5 tanım korumasını ve fonksiyonun search_path'ini (0019: «public, private») ara; korumasız yeniden tanım üretimdeki sertleştirmeyi sessizce geri alabilir.
+
+- 2026-12-02 (#922): Kilidi durumu değiştiren HER yola (arşiv, geri alma, davet kabulü) koy ve iki bağlantılı yarış testini her yön için yaz; koşullu bir UPDATE hiçbir satıra uymazsa kilit almaz. «Kilit sırası ters ama Postgres çözer» diye NIT bırakma: kurban taraf telefonda yeniden denenmiyorsa erişim açık kalır (Codex buldu).
+
+- 2026-12-02 (#973): RPC cevabına yeni alan eklenince kırmızı kanıtı için yeni testleri ESKİ migration dosyasıyla (git show <eski sha>:dosya) çalıştır. Definer yardımcı için sahibi-olmayan, başka çiftlik, anon ve ikinci çağrı (yazma-bir-kez) probe'u yaz.
+
+- 2026-12-02 (#979): Ekranda gösterilen değer için kurallar.md madde 6'ya (tek sayı biçimi, Yunanca virgül) ve mevcut form etiketlerine bak; ham sütun adı ya da noktalı sayı ekrana çıkmaz.
+
+- 2026-12-02 (#981): Üretim için salt-okunur sorguyu sentetik veriyle (bağlı, kopuk canlı, kopuk arşivli, kabul edilmemiş davet) dene; ilgili düzeltme henüz uygulanmadıysa metin «düzeltir» değil «düzeltecek» desin.
+
+- 2026-12-02 (süreç): Bekçi hiçbir koşuda /home/user/aloni'ye yazmaz (iki kez yazdı, yama sağ kolda saklanıp geri alındı); kayıt satırını raporda önerir, sağ kol kayıt PR'ıyla işler.
