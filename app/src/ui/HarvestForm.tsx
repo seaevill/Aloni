@@ -75,8 +75,8 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     return g.reason === 'running' && g.until ? t('harvest.chip.until', { d: formatDateTime(g.until) }) : t('harvest.chip.unknown');
   };
   const chipText = (p: Row): string => [planting === p.id ? MARK.ok : '', labelOf(p), markOf(p)].filter(Boolean).join(' ');
-  /** hata-102: a chip whose text holds a date or a number («έως Πέμ 10 Δεκ, 09:00», «Ρόκα · Πέμ 26 Νοε») has an unbreakable «Πέμ 10 Δεκ,» unit wider than a half-row chip's text at 320 px, so the comma or the month broke off. Such a chip takes the whole row, like the planned one. */
-  const wideOf = (p: Row): boolean => isPlanned(p) || /\p{Nd}/u.test(labelOf(p) + markOf(p));
+  /** hata-102: a chip whose text holds a date or a number («έως Πέμ 10 Δεκ, 09:00», «Ρόκα · Πέμ 26 Νοε») has an unbreakable «Πέμ 10 Δεκ,» unit wider than a half-row chip's text at 320 px, so the comma or the month broke off: tokens.css gives such a chip the whole row below 360 px (375 px keeps two to a row). */
+  const classOf = (p: Row): string => (isPlanned(p) ? 'pick wide' : /\p{Nd}/u.test(labelOf(p) + markOf(p)) ? 'pick dated' : 'pick');
   const mainFirst = (a: Row, b: Row): number => Number(text(b.status) === 'harvesting') - Number(text(a.status) === 'harvesting');
   const main = live.filter((p) => MAIN.has(text(p.status))).sort(mainFirst);
   const others = live.filter((p) => !MAIN.has(text(p.status)));
@@ -84,7 +84,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const picker = (list: Row[]) => [...new Set(list.map((p) => text(p.parcel_id)))].map((pid) => (
     <div key={pid}>
       <h3>{text(parcels.rows?.find((x) => x.id === pid)?.name)}</h3>
-      <div class="seg two">{list.filter((p) => text(p.parcel_id) === pid).map((p) => <button class={wideOf(p) ? 'pick wide' : 'pick'} key={p.id} data-testid="harvest-chip" disabled={isPlanned(p)} aria-pressed={planting === p.id} onClick={() => setPlanting(String(p.id))}><CropIcon slug={slugOf(p)} size="var(--icon-sm)" />{markOf(p) ? <Icon name="lock" size="var(--icon-sm)" /> : null}<span>{chipText(p)}</span></button>)}</div>
+      <div class="seg two">{list.filter((p) => text(p.parcel_id) === pid).map((p) => <button class={classOf(p)} key={p.id} data-testid="harvest-chip" disabled={isPlanned(p)} aria-pressed={planting === p.id} onClick={() => setPlanting(String(p.id))}><CropIcon slug={slugOf(p)} size="var(--icon-sm)" />{markOf(p) ? <Icon name="lock" size="var(--icon-sm)" /> : null}<span>{chipText(p)}</span></button>)}</div>
     </div>
   ));
   const cratesError = failed > 0 ? (!cratesN.known ? t('harvest.error.crates') : cratesN.value < 1 ? t('harvest.error.zero') : cratesN.value > MAX_CRATES ? t('harvest.error.max', { max: MAX_CRATES }) : '') : '';
