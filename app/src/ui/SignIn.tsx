@@ -34,7 +34,7 @@ export function SignIn() {
   const ask = async () => { try { await requestCode(BACKEND, email); setSent(true); setFailed(undefined); setElapsed(0); } catch (e) { setFailed(codeError(e)); } };
   const enter = async () => {
     const digits = cleanCode(code); if (!digits) return;
-    try { const s = await verifyCode(BACKEND, email, digits, Date.now()); await save(s); await clearSignedOutMarks();
+    try { const s = await verifyCode(BACKEND, email, digits, Date.now()); await clearSignedOutMarks(); await save(s);
       const farms = await claimInvitations(BACKEND, s.access_token);
       if (farms[0]) await rememberWorkerPhone();                      // a claimed invitation = a WORKER membership: this phone is a worker phone from now on
       if (farms[0] && (await adoptFarm(db, farms[0])) === 'adopted') { realFarmId.value = farms[0]; activeFarm.value = farms[0]; dataVersion.value++; await setSyncFlag(db, true); } // a worker's fresh phone takes the farm's id

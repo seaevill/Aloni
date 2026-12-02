@@ -54,6 +54,7 @@ test('«Αποσύνδεση» without a connection still clears the phone and s
 });
 
 // hata-85 (follow-ups of hata-74)
+const storedFlag = (page: Page) => page.evaluate(() => new Promise<unknown>((done) => { const r = indexedDB.open('aloni'); r.onerror = () => done('unreadable'); r.onsuccess = () => { const g = r.result.transaction('settings').objectStore('settings').get('signout_not_reached'); g.onsuccess = () => { r.result.close(); done((g.result as { value?: unknown } | undefined)?.value); }; g.onerror = () => done('unreadable'); }; }));
 test('the «not closed on the server» notice survives a reload, and a later sign-in + sign-out that the server hears clears it', async ({ page }) => {
   let logoutAnswer: 'ok' | 'offline' = 'offline';
   await mock(page, 'offline');
@@ -71,9 +72,12 @@ test('the «not closed on the server» notice survives a reload, and a later sig
   await page.getByTestId('sign-in').locator('input').nth(1).fill('123456'); await page.getByTestId('signin-verify').click();
   await expect(page.locator('nav.tabs')).toHaveCount(1);
   await openSettings(page);
+  const answered = page.waitForResponse('**/mock/auth/v1/logout*');
   await page.getByTestId('signout').click();
   await noOwnerShell(page);
+  await answered;
   await expect(page.getByTestId('signout-offline')).toHaveCount(0);
+  await expect.poll(() => storedFlag(page)).toBe(false);                      // the server answered, so the flag (true until now) is written false; a reload before this would honestly keep the notice
   await page.reload();
   await noOwnerShell(page);
   await expect(page.getByTestId('signout-offline')).toHaveCount(0);
