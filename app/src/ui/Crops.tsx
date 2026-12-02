@@ -10,6 +10,7 @@ import { recentPace } from '../summary/crop-stats';
 import type { Row } from '../db/schema';
 import { SeasonCalendar } from './SeasonCalendar';
 import { CropDetail } from './CropDetail';
+import { DemoLoadError, runDemo } from './demoAction';
 import { AppBar, Chip, CropIcon, type Tone } from './ds';
 import { PlantingForm } from './PlantingForm';
 import { cropFromParcelId, openCropId, openSheet, reopenParcelId, tab } from './nav';
@@ -77,7 +78,8 @@ export function Crops() {
       <section aria-label={t('crops.title')}>
         <AppBar heading={t('ui.tab.crops')} />
         {calendarButton}
-        <EmptyState message={t('planting.noParcels')} actionLabel={t('parcel.add')} onAction={() => { tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void loadDemo()} />
+        <EmptyState message={t('planting.noParcels')} actionLabel={t('parcel.add')} onAction={() => { tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void runDemo('crops', loadDemo)} />
+        <DemoLoadError where="crops" />
       </section>
     );
   }
