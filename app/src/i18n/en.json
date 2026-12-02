@@ -825,5 +825,8 @@
   "form.missing.plannedFor": "date",
   "form.missing.time": "time",
   "form.missing.dose": "dose",
-  "form.missing.doseUnit": "dose unit"
+  "form.missing.doseUnit": "dose unit",
+  "access.title": "You no longer have access",
+  "access.body": "Your account is no longer active on this farm. Records that were not sent stay on this phone and are not deleted.",
+  "access.contact": "Please contact the farm owner."
 }

@@ -4,6 +4,7 @@ import { effect, signal } from '@preact/signals';
 import { session } from '../auth/gotrue';
 import { pendingOps } from '../repo';
 import type { AppDB } from '../db/schema';
+import { NoAccessError, clearNoAccess, noAccessFarm, setNoAccess } from './access';
 import { syncOnce, type Transport } from './engine';
 import type { MediaPut } from './media';
 
@@ -36,12 +37,17 @@ export function createRunner(d: Deps): { tick: () => Promise<'skipped' | 'ok' | 
         const tr = farm === '' ? undefined : await d.transport();
         if (farm !== lastFarm) { lastSyncOk.value = undefined; lastFarm = farm; }      // another farm or sync switched off: the old «last good round» is not this one's
         if (!tr) { lastSyncOk.value = undefined; return 'skipped'; }                      // signed out or switched off: nothing can be called «works» any more
+        if (noAccessFarm.value === farm) {   // hata-93: the server closed this account's membership: nothing is sent or fetched for this farm. One cheap question per round: a re-hire (a new invitation) opens it again by itself.
+          if ((await tr.membership?.(farm).catch(() => 'inactive' as const)) !== 'active') return 'skipped';
+          await clearNoAccess(d.db); d.changed();
+        }
         const r = await syncOnce(d.db, tr, farm, d.media);
         syncError.value = undefined;
         lastSyncOk.value = r.rejected > Number('0') ? undefined : new Date().toISOString();   // a round where the server REFUSED a record is not a good round
         if (r.written > 0 || r.sent > 0 || r.rejected > 0 || r.weather || (r.photos !== undefined && r.photos > 0)) d.changed();
         return 'ok';
       } catch (e) {
+        if (e instanceof NoAccessError) { await setNoAccess(d.db, e.farm); syncError.value = undefined; lastSyncOk.value = undefined; d.changed(); return 'skipped'; }   // pending records stay pending
         syncError.value = e instanceof Error ? e.message : 'sync failed';
         return 'failed';
       } finally { busy = false; if (again) { again = false; void run.tick(); } }
@@ -59,6 +65,6 @@ export function startSync(d: Deps, every: number): () => void {
   document.addEventListener('visibilitychange', visible);
   const timer = setInterval(go, every);
   // a new sign-in, another farm id, or a new record waiting in the outbox, starts a round at once (the busy guard keeps rounds from overlapping)
-  const stopEffect = effect(() => { void session.value; void pendingOps.value; void d.farm(); go(); });
+  const stopEffect = effect(() => { void session.value; void pendingOps.value; void d.farm(); void noAccessFarm.value; go(); });
   return () => { window.removeEventListener('online', go); document.removeEventListener('visibilitychange', visible); clearInterval(timer); stopEffect(); };
 }

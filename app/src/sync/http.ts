@@ -3,7 +3,7 @@ import type { ServerAnswer } from '../repo/sync-apply';
 import { browserClockStore, noteServerDate, type ClockStore } from './clock';
 import type { PullAnswer, Transport } from './engine';
 
-export interface Endpoint { url: string; apiKey: string; token: () => Promise<string> }
+export interface Endpoint { url: string; apiKey: string; token: () => Promise<string>; /** The signed-in account's id (for the membership question). */ user?: () => string | undefined }
 
 /** A request that never answers (captive portal, half-open mobile link) must end as an error, or the runner's busy flag stays on and every later round is skipped in silence. */
 export const requestTimeout = { ms: 30_000 };
@@ -34,6 +34,13 @@ export function httpTransport(e: Endpoint, fetcher: typeof fetch = fetch, clock:
         const b = (await res.json().catch(() => ({}))) as { code?: string; message?: string }; return { ok: false, code: b.code ?? String(res.status), reason: b.message ?? `HTTP ${res.status}` }; }
       throw new Error(`${name}: HTTP ${res.status}`);
     }),
+    async membership(farmId) {   // hata-93: the account's OWN farm_members row (policy members_self shows it even when active = false). No row = no membership.
+      const me = e.user?.(); if (!me) throw new Error('membership: no account');
+      const res = await timed('membership', async (signal) => fetcher(`${e.url}/rest/v1/farm_members?farm_id=eq.${encodeURIComponent(farmId)}&user_id=eq.${encodeURIComponent(me)}&select=active`, { headers: { apikey: e.apiKey, authorization: `Bearer ${await e.token()}` }, signal }));
+      if (!res.ok) throw new Error(`membership: HTTP ${res.status}`);
+      const rows = (await res.json()) as Array<{ active?: unknown }>;
+      return Array.isArray(rows) && rows.some((r) => r.active !== false) ? 'active' : 'inactive';
+    },
     async weather(farmId) { return (await call('farm_weather', { p_farm: farmId })) as Array<{ parcel_id: string; days: unknown[] }>; },
     async applyOps(ops) { return (await call('apply_ops', { p_ops: ops })) as Array<ServerAnswer & { op_id: string }>; },
     async pull(farmId, cursor, limit) {
