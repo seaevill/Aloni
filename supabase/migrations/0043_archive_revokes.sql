@@ -1,7 +1,6 @@
 -- 0043_archive_revokes.sql  (WRITTEN, NOT APPLIED ANYWHERE)  hata-63. A NEW file (0001–0042 exist; applied ones are never edited).
 -- THE GAP: archiving a worker in the app archives the roster row (workers.deleted_at) and erases her card, but nothing ever set farm_members.active = false. has_role() requires
--- active, so the ex-worker's account kept reading parcels, plantings, notes and open spray jobs, kept writing notes and observations, and could complete a spray job that had been
--- assigned to her before she left (a spray-register row from a person who no longer works there). TECH-SPEC §6: «Bora can revoke a worker».
+-- active, so the ex-worker's account kept reading parcels, plantings, notes and open spray jobs, kept writing notes and observations, and could complete a spray job that had been assigned to her before she left (a spray-register row from a person who no longer works there). TECH-SPEC §6: «Bora can revoke a worker».
 -- THE FIX (smallest, and it reuses the one switch every policy already honours): a trigger on workers.
 --  * archive (deleted_at null -> set): the account's WORKER membership on that farm becomes inactive (unless she has ANOTHER live roster row on the same farm), her open (planned) jobs lose
 --    `assigned_to` (jobs_identity recomputes it from the live roster; worker_id stays, so the history stays), and an invitation still waiting for that roster row stops being accepted (expires now).

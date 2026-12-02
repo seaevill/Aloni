@@ -1,5 +1,4 @@
--- Migration 0043 hardening round (hata-63, second audit 2026-12-02, matrix S-01..S-08); real `authenticated` owner and worker roles; written BEFORE the 0043 changes. Every failure message starts
--- with its audit id. S-07 (data a phone already downloaded) is a client topic: no test here. Helpers m24_* are dropped at the end. Users 44nn = accounts, rosters bbbbbbbb-...-44xx.
+-- Migration 0043 hardening round (hata-63, second audit 2026-12-02, matrix S-01..S-08); real `authenticated` owner and worker roles; written BEFORE the 0043 changes. Every failure message starts with its audit id. S-07 (data a phone already downloaded) is a client topic: no test here. Helpers m24_* are dropped at the end. Users 44nn = accounts, rosters bbbbbbbb-...-44xx.
 \set ON_ERROR_STOP on
 \set sup 'reset role; set test.uid = '''';'
 \set own 'reset role; set role authenticated; set test.uid = ''00000000-0000-0000-0000-0000000000a1'';'
@@ -32,7 +31,6 @@ begin
 end $$;
 :own insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'noacct.e2@example.org', m24_w('e2'));
 :sup
--- S-03 setup: a roster archived BEFORE 0043 existed = the trigger did not run (switched off here): the member stays active, an open invitation and an open job stay behind
 insert into invitations(farm_id, email, worker_id) values ('11111111-1111-1111-1111-111111111111', 'pre.e3@example.org', m24_w('e3'));
 alter table workers disable trigger workers_access_follow;
 update workers set deleted_at = now() - interval '3 days' where id in (m24_w('e3'), m24_w('e8'));

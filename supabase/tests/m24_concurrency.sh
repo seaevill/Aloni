@@ -1,7 +1,5 @@
 #!/bin/bash
-# 0043 hardening, S-06: an invitation accept and the archive of its roster row at the SAME moment (two real connections). Whichever commits first, the end state is the same:
-# the archived roster row never leaves an active membership behind. Case 1: the accept holds its transaction, the archive waits for the roster row, then closes the new membership.
-# Case 2: the archive holds its transaction, the accept waits for the invitation row, then finds it ended and is refused.
+# 0043 hardening, S-06: an invitation accept and the archive of its roster row at the SAME moment (two real connections). Whichever commits first, the end state is the same: the archived roster row never leaves an active membership behind. Case 1: the accept holds its transaction, the archive waits for the roster row, then closes the new membership. Case 2: the archive holds its transaction, the accept waits for the invitation row, then finds it ended and is refused.
 set -euo pipefail
 Q() { psql -X -q -At -v ON_ERROR_STOP=1 "$@"; }
 F=11111111-1111-1111-1111-111111111111; OWNER=00000000-0000-0000-0000-0000000000a1
