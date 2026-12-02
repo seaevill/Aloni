@@ -2,10 +2,10 @@
   "takim": "bekci",
   "guncelleme": "2026-12-02",
   "son_denetim": {
-    "pr": "922",
-    "sha": "bdfca83212badba28798075f416f50a7c1f64f13",
-    "takim": "aloni-gelistirme (hata-63, 0043, SQL)",
-    "karar": "ONAY (iki bağlantılı kilitlenme senaryosu eski SHA'da kırmızı, yenide yeşil; run.sh plain yeşil; md5 koruma değişmedi). Aynı gün ayrıca: #922 RED 3160401 ve 0bdf591, ONAY e1a59fe/44202a2/304465f; #973 ONAY b009596/a887b9d; #975 ONAY 118b108/a87a7c6/d4dde3f/19ff4d2; #979 RED 28af388, ONAY 98160b9/7956060; #976/#977/#978/#980/#981 ONAY. Sayaçlar bu oturum için güncellenmedi (sağ kol kaydı)."
+    "pr": "989",
+    "sha": "06c59127a275a09aeaa88980dbfc91e80fc61b4f",
+    "takim": "aloni-gelistirme (hata-31/32/33)",
+    "karar": "ONAY (geometri testleri main'de 12/16 kırmızı, PR'da 16/16; güvenlik metnine dokunulmadı). Aynı akşam ayrıca ONAY: #984, #985, #986, #987, #988, #934 (önizleme). Sayaçlar bu oturum için güncellenmedi (sağ kol kaydı)."
   },
   "denetim_sayaci": {
     "onay": 137,

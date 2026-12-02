@@ -165,3 +165,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-02 (#981): Üretim için salt-okunur sorguyu sentetik veriyle (bağlı, kopuk canlı, kopuk arşivli, kabul edilmemiş davet) dene; ilgili düzeltme henüz uygulanmadıysa metin «düzeltir» değil «düzeltecek» desin.
 
 - 2026-12-02 (süreç): Bekçi hiçbir koşuda /home/user/aloni'ye yazmaz (iki kez yazdı, yama sağ kolda saklanıp geri alındı); kayıt satırını raporda önerir, sağ kol kayıt PR'ıyla işler.
+
+- 2026-12-02 (#987): Yalnız test ekleyen PR'da eşleme atıflarından birkaçını aç ve bir mutasyonu kendin yinele; kırmızıya dönmeyen test totolojidir.
+
+- 2026-12-02 (#989): «Görünmüyor» diye erken `continue` eden geometri testi hiçbir şeyi kanıtlamaz; kırmızı sayımını main'de kendin çalıştırarak doğrula (rapor 16 dedi, gerçek 12).
