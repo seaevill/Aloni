@@ -307,7 +307,7 @@ where s.phi_source = 'label' and pl.crop_id <> l.crop_id;
 7. **Telefonda açık diğer hesaplar** (Gmail, GitHub, Bitwarden, Cloudflare): her birinde hesap güvenliği ayarlarından kayıp cihazın oturumunu kapat; parolalar ve kodlar için §6.1'deki zarf.
 
 ## 17. İşçi hesabının bağı kopmuş mu? (salt okunur; istediğin zaman, sen çalıştırırsın)
-**Neden:** Bir işçi davetini kabul ettikten sonra, işçi listesini henüz çekmemiş bir telefondan o işçinin kaydı değiştirilir ya da arşivlenirse, sunucuda kayıtla hesap arasındaki bağ (user_id) silinebiliyordu. Bunu #922 (0043) düzeltir, ama daha önce olmuş olabilir. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`) ve isim göstermez, yalnızca sayı.
+**Neden:** Bir işçi davetini kabul ettikten sonra, işçi listesini henüz çekmemiş bir telefondan o işçinin kaydı değiştirilir ya da arşivlenirse, sunucuda kayıtla hesap arasındaki bağ (user_id) silinebiliyordu. Bunu #922 (0043) düzeltecek; henüz uygulanmadı. Daha önce olmuş da olabilir. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`) ve isim göstermez, yalnızca sayı.
 
 ```sql
 select (w.deleted_at is null) as live_roster_row, count(*) as rows_without_link
@@ -320,4 +320,4 @@ select (w.deleted_at is null) as live_roster_row, count(*) as rows_without_link
 **Sonuç ne demek:**
 - **Hiç satır yok** → bağı kopmuş kayıt yok.
 - **`live_roster_row = true` satırı var** → o sayıda **çalışan** işçinin hesabı kaydından kopmuş; o işçi kendi telefonunda işlerini göremeyebilir. Sayıyı bana gönder; onarım için ayrı, test edilmiş bir SQL dosyası hazırlarız (kendin elle düzeltme).
-- **`live_roster_row = false` satırı var** → arşivlenmiş kayıtlar; 0043 bunların erişimini kapatamaz (hesabı bulamaz). Sayıyı bana gönder.
+- **`live_roster_row = false` satırı var** → arşivlediğin bazı işçilerin sunucudaki erişimi hâlâ açık olabilir ve 0043 bunları kapatamaz (hesabı bulamaz). Sayıyı bana gönder; onarım ayrı bir SQL dosyasıyla yapılır.
