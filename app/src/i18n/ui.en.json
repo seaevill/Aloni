@@ -1,8 +1,7 @@
 {
   "ui.unknown": "unknown",
-  "ui.week.short": "▼ {n} crates short",
-  "ui.week.extra": "▲ {n} crates extra",
-  "ui.week.even": "= covers exactly",
+  "ui.week.orders": "Ordered {n}",
+  "ui.week.eligible": "Ready to cut {n}",
   "ui.week.unknown": "unknown (not counted)",
   "ui.week.nodata": "No data",
   "ui.tab.crops": "Crops",
