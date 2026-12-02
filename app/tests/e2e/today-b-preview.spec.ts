@@ -140,6 +140,7 @@ for (const [at, name] of [[AFTERNOON, '12:30'], [MORNING, '07:00']] as const) fo
 
 // pe-4: many warnings. Every REI line is on the page (never behind a tap, never capped); unknown waits show three rows and then a «+N» row that opens all of them.
 async function unsignAllLabels(page: Page): Promise<void> {
+  await expect(page, 'the address names Σήμερα before the reload (App.tsx writes it in an effect, a render after the tab is drawn): a reload before that comes back on the previous tab').toHaveURL(/#\/demo\/today$/);
   await page.evaluate(() => new Promise<void>((ok, bad) => {
     const o = indexedDB.open('aloni'); o.onerror = () => bad(new Error('open'));
     o.onsuccess = () => { const tx = o.result.transaction(['label_uses'], 'readwrite'); const st = tx.objectStore('label_uses'); const g = st.getAll(); g.onsuccess = () => { for (const r of g.result as Array<Record<string, unknown>>) st.put({ ...r, sign_off: null }); }; tx.oncomplete = () => ok(); };
@@ -152,8 +153,11 @@ for (const l of ['el', 'tr', 'en'] as const) for (const width of [320, 375, 430]
     await seasonDemoB(page, width, l);
     await unsignAllLabels(page);
     const rei = page.getByTestId('b-rei');
-    const old = await page.locator('[data-testid="rei-line"]').count();   // the old layout's lines (hidden here) come from the same function: B must show exactly as many
-    expect(old, 'the fixture has a re-entry line').toBeGreaterThan(0);
+    // The old layout's lines (hidden here) come from the same function: B must show exactly as many. The old screen and B are two render trees that read their tables on their own, so right after a reload the old lines can still be 0 for a moment: wait for them, never read them once.
+    const oldLines = page.locator('[data-testid="rei-line"]');
+    await expect.poll(() => oldLines.count(), { message: 'the fixture has a re-entry line' }).toBeGreaterThan(0);
+    await expect.poll(async () => (await rei.count()) - (await oldLines.count()), { message: 'B shows exactly as many REI lines as the old layout' }).toBe(0);
+    const old = await oldLines.count();
     await expect(rei).toHaveCount(old);
     for (let i = 0; i < old; i += 1) { await expect(rei.nth(i)).toBeVisible(); await expect(rei.nth(i)).toBeInViewport(); }
     expect(Math.max(...bottoms(await boxes(page, '[data-safety="rei"]'))), 'REI lines end inside the fold').toBeLessThanOrEqual(FOLD);
