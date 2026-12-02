@@ -1,4 +1,5 @@
-import { isIos } from '../backup/warnings';
+import { onIos, isStandalone } from '../backup/warnings';
+import { StorageLine } from './Backup';
 import './InstallSheet';
 import { ListRow } from './ds/Surfaces';
 import { Bell } from './Bell';
@@ -199,7 +200,7 @@ export function Today() {
   const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei));
   const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
   const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
-  const showInstall = isIos(navigator.userAgent, navigator.maxTouchPoints) && !(matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true);      // iPhone Safari that is not on the Home Screen yet
+  const showInstall = onIos() && !isStandalone();      // iPhone Safari that is not on the Home Screen yet
   return (
     <section class="today">
       <AppBar heading={t('today.title')}
@@ -239,6 +240,7 @@ export function Today() {
           <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
         </section>
       )}
+      <StorageLine />
       {loaded && has && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>
