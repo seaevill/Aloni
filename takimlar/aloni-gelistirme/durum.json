@@ -2522,9 +2522,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#996, 58259fc): not görünürken işçi tepsisine üst boşluk; son düğme notun üstünde kalır. Yunancada da vardı. 320/375 el+hi geometri testi main'de 4/4 kırmızı. Yalnız CSS, bütçeler aynı.",
+        "pr": 996
+      },
       "gosterim": false
     },
     {
@@ -2534,9 +2538,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#997, c9c6ff1): kök neden ürün hatası — sekmeye dokununca ekranın history.back()'i geç inip adresi eski çiftlik/sekmeye çeviriyordu, yenileyince yanlış yer açılıyordu. App.tsx popstate dinleyicisi inen girdinin adresini yalnız replaceState ile açık olan çiftlik/sekmeye düzeltir (hangi çiftlik/sekme gösterildiğini değiştirmez; Demo/gerçek karışmaz). Test tarafında okumalar beklemeli; hiçbir iddia gevşetilmedi. today-b-preview 1260/1260. WebKit'in 30 sn'de 100 pushState sınırı: text-200 main'de de tam 100, pay sıfır (not).",
+        "pr": 997
+      },
       "gosterim": false
     },
     {
@@ -2546,9 +2554,29 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#995, ee07353): Demo parçası indirilemezse mevcut «Κάτι πήγε στραβά. Δοκιμάστε ξανά.» gösterilir, düğme yeniden açılır; tüm çağıranlar runDemo'dan geçer. Yeni metin yok.",
+        "pr": 995
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-102",
+      "baslik": "[Hata, ekran] Hasat formunda 320 px'te tarihli çipin metni («Πέμ 10 Δεκ,» gibi tek parça) iki haneli günlerde ortadan bölünüyordu (sabit saatle 95 tarihin 87'sinde); test gerçek saate bağlı olduğu için Atina gece yarısı ortaya çıktı.",
+      "kaynak": "#997 CI (2026-12-02 gece), sağ kol",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-02",
+        "sonuc": "Birleşti (#998, 131d3f9): 360 px'ten dar ekranda rakam içeren çip bütün satırı alır (tokens.css dar ekran kuralı); 375 px'te değişiklik yok, O4/W2 bütçeleri dokunulmadı. Test fixClock ile belirlenimli: 6 en kötü tarih, el/tr/en/hi; düzeltmesiz 13/20 kırmızı.",
+        "pr": 998
+      },
       "gosterim": false
     },
     {
