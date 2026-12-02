@@ -1,14 +1,12 @@
-import { athensToday } from '../plantings/planting';
 import { signal } from '@preact/signals';
 import { AppDB, type FarmRow } from './schema';
-import { importDemo, removeDemo, type PrototypeData } from './import-demo';
-import { clearDemoGuide, seedDemoGuide } from './demo-guide';
 import { migrateLegacyDb } from './legacy';
-import { delLocal, guardAppendOnly, putLocal, refreshPending } from '../repo';
+import { guardAppendOnly, putLocal, refreshPending } from '../repo';
 import { APP_NAME, DEMO_FARM_ID } from '../config';
 import { t } from '../i18n';
 import { commitAllHeld } from '../worker/held';
-import { demoOrders, mapKey, migrateUnkeyedOrders, ordersKey, saveOrders } from '../orders/store';
+import { migrateUnkeyedOrders } from '../orders/store';
+import { warmLater } from '../ui/lazyScreen';
 import { parseHash, savedState, sheet, tab } from '../ui/nav';
 import { dbBlocked, dirty, needRefresh } from '../pwa/update';
 
@@ -49,35 +47,13 @@ export async function initDb() {
   try { if (matchMedia('(display-mode: standalone)').matches && (await db.settings.get('persist_standalone')) === undefined) { await navigator.storage?.persist?.(); await putLocal(db, 'persist_standalone', true); } } catch { /* ignore */ }
 }
 
-export async function loadDemo() {
-  const data = (await import('../../../reference/prototype/data.json')).default as unknown as PrototypeData;
-  await importDemo(db, data);
-  await clearDemoGuide(db); await seedDemoGuide(db);      // the two farmer cases (parsley, wild chicory): phone-local, Demo farm only
-  const sample = demoOrders(Date.now()); await saveOrders(db, DEMO_FARM_ID, sample.orders, sample.map);      // a fictional order list, in the demo farm only
-  hasDemo.value = true;
-  activeFarm.value = DEMO_FARM_ID;
-  dataVersion.value++;
-}
-
+// perf (first-load budget): the Demo farm's code (importer, sample rows, guide cases, season) is NOT in the first-load JavaScript. These three entry points keep their names and
+// behaviour and fetch `./demo-load` when first used; `warmLater` fetches it right after the first screen (like the lazy screens), so it works offline in the first session too.
+const demoCode = () => import('./demo-load');
+warmLater(demoCode);
+export const loadDemo = async (): Promise<void> => (await demoCode()).loadDemo();
 /** The opt-in «full season» Demo (queue item 32): the classic Demo's crops, products and weather, with the season of docs/plan/DEMO-SEASON.md on seven fictional parcels. Demo farm only. */
-export async function loadDemoSeason() {
-  const data = (await import('../../../reference/prototype/data.json')).default as unknown as PrototypeData;
-  await importDemo(db, data);
-  await clearDemoGuide(db);                                                   // the classic guide cases are replaced by the season's own records
-  const { applySeason } = await import('./demo-season/load');
-  await applySeason(db, athensToday(new Date()) ?? '');
-  hasDemo.value = true;
-  activeFarm.value = DEMO_FARM_ID;
-  dataVersion.value++;
-}
-
-export async function deleteDemo() {
-  await removeDemo(db);
-  await clearDemoGuide(db);
-  await delLocal(db, ordersKey(DEMO_FARM_ID)); await delLocal(db, mapKey(DEMO_FARM_ID));      // the demo's order sample goes with it
-  hasDemo.value = false;
-  if (activeFarm.value === DEMO_FARM_ID) activeFarm.value = realFarmId.value;
-  dataVersion.value++;
-}
+export const loadDemoSeason = async (): Promise<void> => (await demoCode()).loadDemoSeason();
+export const deleteDemo = async (): Promise<void> => (await demoCode()).deleteDemo();
 
 export const farmLabel = (id: string) => (id === DEMO_FARM_ID ? t('farm.demo') : t('farm.real'));
