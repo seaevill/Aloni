@@ -34,10 +34,12 @@ export async function rememberSignedOutOwner(): Promise<void> { if (deviceRole.v
 export const signOutNotReached = signal(false);
 const NOT_REACHED = 'signout_not_reached';
 export async function storeSignOutNotReached(v: boolean): Promise<void> { try { await putLocal(db, NOT_REACHED, v); } catch { /* the flag is a warning only */ } }
-/** A successful sign-in: the sign-out warning is over, and a phone that signed out is no longer «signed out»: if the session dies later (e.g. a global sign-out from another device) it shows the warn chip, not the lock screen. */
+/** A successful sign-in: the sign-out warning is over, and a phone that signed out is no longer «signed out»: if the session dies later (e.g. a global sign-out from another device) it shows the warn chip, not the lock screen.
+ *  Called BEFORE the session is saved: the screen reaches «signed in» only after both writes have committed, so a quick reload can never find the old marks. */
 export async function clearSignedOutMarks(): Promise<void> {
-  signOutNotReached.value = false; await storeSignOutNotReached(false);
-  if (deviceRole.value !== 'owner') return;
-  deviceRole.value = undefined;
-  try { await putLocal(db, KEY, null); } catch { /* the role stays «owner» on disk until the next sign-in */ }
+  await storeSignOutNotReached(false);
+  const wasOwner = deviceRole.value === 'owner';
+  if (wasOwner) { try { await putLocal(db, KEY, null); } catch { /* the role stays «owner» on disk until the next sign-in */ } }
+  signOutNotReached.value = false;
+  if (wasOwner) deviceRole.value = undefined;
 }
