@@ -3,16 +3,18 @@ import preact from '@preact/preset-vite';
 import { VitePWA } from 'vite-plugin-pwa';
 import { APP_NAME } from './src/config';
 
-import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { inputsHash, lastInputDate } from './build-id';
 
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
-// Build id: Cloudflare's commit (CF_PAGES_COMMIT_SHA), else the local git commit, else 'local'. Shown in More, so a stale iPhone is easy to spot.
-const commit = (process.env.CF_PAGES_COMMIT_SHA ?? (() => { try { return execSync('git rev-parse HEAD', { stdio: ['ignore', 'pipe', 'ignore'] }).toString(); } catch { return 'local'; } })()).trim().slice(0, 7);
+// Build id (shown in Άλλα): a hash of the build INPUTS, never the git commit (hata-92: a docs-only merge must not change the entry chunk, the precache manifest or the service worker). See build-id.ts.
+const repoRoot = fileURLToPath(new URL('..', import.meta.url));
+const buildId = inputsHash(repoRoot);
 
 export default defineConfig({
-  define: { __APP_VERSION__: JSON.stringify(`${pkg.version} · ${commit}`), __BUILD_DATE__: JSON.stringify(new Date().toISOString().slice(0, 10)) },
+  define: { __APP_VERSION__: JSON.stringify(`${pkg.version} · ${buildId}`), __BUILD_DATE__: JSON.stringify(lastInputDate(repoRoot)) },
   plugins: [
     preact(),
     { name: 'app-name', transformIndexHtml: (html: string) => html.replaceAll('%APP_NAME%', APP_NAME) },
