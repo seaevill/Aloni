@@ -1,7 +1,4 @@
--- ev-38 PR C (compat): the phone now puts `base` on an UPDATE op. This runs the exact phone payload through the real push RPC (apply_ops) as an owner, on whatever apply_one this tree has:
---  * the server as it is today (0012/0042, no `base` handling): the extra key is ignored, the op is `applied`, a resend of the same bytes is `duplicate`, no refusal and no error;
---  * after 0044 (row-version check): a CURRENT base is accepted, and a resend with another base is still `duplicate` (base is outside the hash).
--- Only the stale-base assertion differs (ignored before 0044, refused after it); it is checked on the side that has it. Output: one `EV38C-PASS` notice or an error.
+-- ev-38 PR C (compat): the phone now puts `base` on an UPDATE op. This runs the exact phone payload through the real push RPC (apply_ops) as an owner, on whatever apply_one this tree has: * the server as it is today (0012/0042, no `base` handling): the extra key is ignored, the op is `applied`, a resend of the same bytes is `duplicate`, no refusal and no error; * after 0044 (row-version check): a CURRENT base is accepted, and a resend with another base is still `duplicate` (base is outside the hash). Only the stale-base assertion differs (ignored before 0044, refused after it); it is checked on the side that has it. Output: one `EV38C-PASS` notice or an error.
 \set ON_ERROR_STOP on
 reset role; set test.uid = '';
 insert into auth.users(id, email) values ('38c00000-0000-4000-8000-0000000000a1', 'owner38c@example.test');

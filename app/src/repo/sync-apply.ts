@@ -5,7 +5,7 @@ import { fromServer } from './from-server';
 import { CONFLICT_CODE, heldDismissed } from '../sync/marks';
 import { RPC_PREFIX, evictFromServer, isAppendOnly, refreshPending, rowVersionKey } from './index';
 
-export interface ServerAnswer { status: 'applied' | 'duplicate' | 'rejected'; code?: string; reason?: string; seq?: number }
+export interface ServerAnswer { status: 'applied' | 'duplicate' | 'rejected'; code?: string; reason?: string; seq?: number | null }
 
 /** The server accepted these ops (or had them already): they leave the queue. Only a stub stays (ids, table, status, seq, group: the marks and the «sent» line need those); the payload goes (ev-51), so a phone number typed once is not kept for ever. */
 export async function markAcked(db: AppDB, opIds: readonly string[]): Promise<void> {
@@ -13,28 +13,24 @@ export async function markAcked(db: AppDB, opIds: readonly string[]): Promise<vo
   await refreshPending(db);
 }
 
-/**
- * ev-38: the server says which version each applied row has now (`seq`). This phone remembers it, and the NEXT queued update of the same row names it as its base (a phone must not conflict with itself).
- * An append-only record has no version to keep.
- */
+/** A `base` no row can ever have (server_seq starts at 1): the server refuses the update with 40001, so an update whose row version this phone does not know is CHECKED, never sent unchecked. */
+export const UNMATCHABLE_BASE = -1;
+
+/** ev-38: the server says which version each applied row has now (`seq`). This phone remembers it, and the NEXT queued update of the same row names it as its base (a phone must not conflict with itself). An append-only record has no version to keep. */
 export async function noteVersions(db: AppDB, farmId: string, sent: readonly OutboxRow[], answers: ReadonlyMap<string, ServerAnswer>): Promise<void> {
   for (const o of sent) {
     const a = answers.get(o.op_id); const seq = a?.seq;
-    if (a?.status === 'duplicate' && o.op === 'update' && !isAppendOnly(o.table)) { await forgetVersion(db, farmId, o); continue; }
-    if (typeof seq !== 'number' || isAppendOnly(o.table)) continue;   // only an applied op of a mutable row comes back with a `seq`
+    if (a?.status === 'duplicate' && o.op === 'update' && !isAppendOnly(o.table) && typeof seq !== 'number') { await versionUnknown(db, farmId, o); continue; }   // `null` (applied before 0044) or no key at all (a 0042 server)
+    if (typeof seq !== 'number' || isAppendOnly(o.table)) continue;   // an applied op of a mutable row, or a duplicate that names the version THAT op produced, comes back with a `seq`
     await db.settings.put({ key: rowVersionKey(o.table, o.row_id), value: seq });
     await db.outbox.where('farm_id').equals(farmId).and((x) => x.status === 'pending' && x.op === 'update' && x.table === o.table && x.row_id === o.row_id).modify({ base: seq });
   }
 }
 
-/**
- * A `duplicate` answer has no `seq`: the server had this update already (its first answer was lost), so this phone does not know what version the row has now. The server must NOT invent one
- * (the row's current seq could include another phone's later change). So this one row goes back to the old behaviour: the version is dropped, the queued updates of the row go without `base`, and the
- * next pull starts from the beginning, which gives the row its real version again. Without this, the person's own next edit would be refused as «changed on another phone».
- */
-async function forgetVersion(db: AppDB, farmId: string, o: OutboxRow): Promise<void> {
-  await db.settings.delete(rowVersionKey(o.table, o.row_id));
-  await db.outbox.where('farm_id').equals(farmId).and((x) => x.status === 'pending' && x.op === 'update' && x.table === o.table && x.row_id === o.row_id).modify((x) => { delete x.base; });
+/** A `duplicate` answer with no number (`seq: null`: the op was applied before 0044; or no `seq` key: a 0042 server): the server had this update already, its first answer was lost, and this phone does not know what version the row has now. The server must NOT invent one (the row's current seq could include another phone's later change), and the phone must not send its next edit UNCHECKED (that would overwrite another phone's change silently). So the version becomes the unmatchable marker, the queued updates of this row go with a base that cannot match (the server refuses them, 40001: the person sees the conflict sheet with what she typed), and one full pull gives the row its real version back. A false conflict on the person's own edit, in this one legacy case, is accepted; a silent overwrite is not. */
+async function versionUnknown(db: AppDB, farmId: string, o: OutboxRow): Promise<void> {
+  await db.settings.put({ key: rowVersionKey(o.table, o.row_id), value: UNMATCHABLE_BASE });   // a marker, not a delete: an edit queued before the pull also carries -1 (UPDATE only: `enqueue` reads it for updates of mutable rows)
+  await db.outbox.where('farm_id').equals(farmId).and((x) => x.status === 'pending' && x.op === 'update' && x.table === o.table && x.row_id === o.row_id).modify({ base: UNMATCHABLE_BASE });
   await wantFullPull(db, farmId);
 }
 
