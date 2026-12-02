@@ -3,7 +3,7 @@ import { test, type Page } from '@playwright/test';
 import { goTab } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 const inputs = (page: Page) => page.locator('main input.input');
-for (let i = 0; i < 25; i++) test(`probe ${i}`, async ({ page }) => {
+for (let i = 0; i < 4; i++) test(`probe ${i}`, async ({ page }) => {
   await iphone(page);
   await goTab(page, 'parcels');
   await page.getByTestId('empty-state').locator('button').click();
@@ -21,9 +21,12 @@ for (let i = 0; i < 25; i++) test(`probe ${i}`, async ({ page }) => {
       await page.getByTestId('analysis-add-soil').click();
     }
     await page.getByTestId('analysis-save').click();
+    for (const ms of [0, 20, 60]) {
+    await page.evaluate((m) => { document.getAnimations().forEach((a) => { a.pause(); a.currentTime = m; }); }, ms);
     const anims = await page.evaluate(() => document.getAnimations().map((a) => { const t = (a.effect as KeyframeEffect).target as HTMLElement; return `${t.className}:${getComputedStyle(t).opacity}`; }));
     const axe = await new AxeBuilder({ page }).withRules(['color-contrast']).analyze();
     const v = axe.violations.flatMap((x) => x.nodes.map((nd) => `${nd.html.slice(0, 110)} ${JSON.stringify(nd.any.map((q) => q.data && [q.data.fgColor, q.data.bgColor, q.data.contrastRatio, q.data.fontSize, q.data.fontWeight]))}`));
-    console.log(`PROBE ${i} ${lang} anims=${JSON.stringify(anims)} viol=${v.length}`, v.length ? JSON.stringify(v) : '');
+    console.log(`PROBE ${i} ${lang} anims=${JSON.stringify(anims)} viol=${v.length} at=${ms}`, v.length ? JSON.stringify(v) : '');
+    }
   }
 });
