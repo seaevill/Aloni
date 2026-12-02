@@ -51,7 +51,7 @@ export function batches(pending: readonly OutboxRow[]): OutboxRow[][] {
 }
 
 /**
- * PostgreSQL errors that say «not now», not «no»: 40P01 deadlock_detected, 55P03 lock_not_available, 57014 query_canceled (a statement timeout). apply_ops runs every op in its own
+ * PostgreSQL errors that say «not now», not «no»: 40P01 deadlock_detected, 55P03 lock_not_available, 57014 query_canceled (a statement timeout; listed defensively: PostgreSQL's `exception when others` does not catch QUERY_CANCELED, so it most likely fails the whole call and the ops simply stay pending). apply_ops runs every op in its own
  * sub-transaction and answers a failed one as `rejected` with the SQLSTATE; for these three the op did NOT fail on its merits, so it stays pending and goes again on a later round.
  * 40001 (serialization_failure) is deliberately NOT here: migration 0044 raises it for the ev-38 «conflict: …» refusal, which is final and must be shown as refused.
  */
