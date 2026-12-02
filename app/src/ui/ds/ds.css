@@ -78,7 +78,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-week-mark { fill:var(--fg); }
 .ds-week-num { fill:var(--fg); font-size:var(--fs-meta); font-weight:700; font-family:inherit; }
 .ds-week-note { font-size:var(--fs-meta); color:var(--muted); }
-.ds-week-delta { font-size:var(--fs-body); font-weight:700; }
+.ds-week-facts { display:flex; flex-wrap:wrap; gap:var(--sp-4) var(--sp-12); font-size:var(--fs-body); font-weight:700; }
 .ds-muted { color:var(--muted); font-size:var(--fs-body); }
 .ds-weather { width:100%; border-collapse:collapse; font-size:var(--fs-body); font-variant-numeric:tabular-nums; }
 .ds-weather th, .ds-weather td { padding:var(--sp-6) var(--sp-4); border-bottom:var(--bw-1) solid var(--line); text-align:start; }

@@ -36,5 +36,5 @@ test('season Demo: each Σήμερα count opens its source, and the totals agre
     } else expect(await sheet.innerText(), `${id}: the source shows ${number}`).toContain(number);
     await close();
   }
-  expect(errors.filter((e) => !/icon-192|net::ERR/.test(e))).toEqual([]);
+  expect(errors).toEqual([]);
 });

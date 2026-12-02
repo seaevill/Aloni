@@ -22,6 +22,7 @@
   "ui.notes.placeholder": "कल क्या करना है?",
   "ui.notes.fromworker": "मज़दूर से",
   "ui.notes.err": "नोट लिखें।",
+  "ui.notes.visible": "सभी मज़दूर इसे देखते हैं",
   "ui.bell.done": "काम पूरा हुआ",
   "ui.bell.claimed": "{worker} ने काम ले लिया",
   "ui.mark.sent": "भेजा गया",

@@ -1,20 +1,21 @@
 import { useSubmit } from './useSubmit';
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
-import { formatDate, t } from '../i18n';
+import { t } from '../i18n';
 import { formatCrates } from '../i18n/format';
 import { loadOrders, saveOrders } from '../orders/store';
-import { addCustomerOrder, clientIdOf, customerWeek, weekCratesByClient } from '../orders/customers';
+import { addCustomerOrder, cancelLocalOrder, clientIdsOf, correctLocalOrder, customerWeek, ordersOfCustomer, weekCratesByClient } from '../orders/customers';
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { CATALOG } from '../crops/catalog';
 import { put, putLocal } from '../repo';
 import { serverRecordsOn } from '../owner-records/mode';
-import { buildCustomer, buildCustomerOrder } from '../owner-records/records';
+import { buildCustomer, buildCustomerOrder, cancelCustomerOrder, correctCustomerOrder } from '../owner-records/records';
 import { useRows } from './useRows';
 import type { KlouvesOrders } from '../orders/klouves';
 import { BackBar } from './BackBar';
 import { Card, ListRow } from './ds';
+import { OrderLines, type OrderLine } from './CustomerOrderLines';
 
 // Άλλα → Πελάτες: the owner's customers (name, phone, note) and the orders he types for them. Everything stays on this phone, per farm; only the owner opens this screen. The orders go into the same shape the Κλούβες import
 // uses, so «Αύριο φεύγουν» and the supply table read them.
@@ -35,6 +36,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const [adding, setAdding] = useState(false);
   const [server, setServer] = useState(false);
   const crops = useRows('crops');
+  const orderRows = useRows('customer_orders');
   const [open, setOpen] = useState<string | undefined>(undefined);
   const reload = async () => { const on = await serverRecordsOn(db); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
   useEffect(() => { void reload(); }, [farm]);
@@ -45,7 +47,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
-  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server) await saveOrders(db, farm, o, m); dataVersion.value++; await reload(); }} />;
+  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server) await saveOrders(db, farm, o, m); dataVersion.value++; await reload(); }} />;
   if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={async (c) => { if (server) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id); if (r.ok) await put(db, 'customers', r.row, 'insert'); dataVersion.value++; } else await putLocal(db, key(farm), [...(list ?? []), c]); await reload(); setAdding(false); }} />;
   return (
     <section data-testid="customers">
@@ -59,6 +61,16 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
       {!server && <p class="muted">{t('ui.cust.local')}</p>}
     </section>
   );
+}
+
+/** hata-76: what the client page lists. On the server path an own order is its server row (with its status; a cancelled one stays in the list); the Κλούβες import lines come from the order file. On the phone-only path an own line is a sum of the
+ * order file (`local` says which) and the lines cancelled there are read from its `cancelled` list (hata-80: also on the server path, read-only history of what was cancelled on this phone before the move). Imported lines are shown but cannot be changed here. */
+export function orderLines(customerId: string, orders: KlouvesOrders, map: Record<string, string>, server: boolean, rows: readonly import('../db/schema').Row[], cropRows: readonly import('../db/schema').Row[], cropName: (slug: string) => string): OrderLine[] {
+  const ids = clientIdsOf(customerId);
+  const fromFile: OrderLine[] = ordersOfCustomer(orders, map, customerId).filter((o) => !(server && o.client.startsWith('own:'))).map((o) => ({ key: `${o.d}|${o.client}|${o.product}`, d: o.d, crop: cropName(o.slug), n: o.n, status: 'open' as const, own: o.client.startsWith('own:'), local: { d: o.d, client: o.client, product: o.product } }));
+  const gone: OrderLine[] = (orders.cancelled ?? []).filter((c) => ids.includes(c.client) && (map[c.product] ?? '') !== '').map((c, i) => ({ key: `x${i}|${c.d}|${c.product}`, d: c.d, crop: cropName(map[c.product] ?? ''), n: c.n, status: 'cancelled' as const, own: false }));
+  const fromServer: OrderLine[] = !server ? [] : rows.filter((r) => r.customer_id === customerId && !r.deleted_at).map((r) => ({ key: String(r.id), d: String(r.for_day), crop: cropName(String(cropRows.find((c) => c.id === r.crop_id)?.slug ?? '')), n: Number(r.crates_str), status: r.status === 'cancelled' ? 'cancelled' as const : r.status === 'sent' ? 'sent' as const : 'open' as const, own: true }));
+  return [...fromServer, ...fromFile, ...gone].sort((a, b) => b.d.localeCompare(a.d));
 }
 
 /** dt-5 (78): the number as typed is shown; the link keeps only digits and a leading «+». */
@@ -81,13 +93,26 @@ function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Custo
   );
 }
 
-function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows, farm }: { customer: Customer; orders: KlouvesOrders; map: Record<string, string>; onBack: () => void; onSaved: (o: KlouvesOrders, m: Record<string, string>) => Promise<void>; server: boolean; cropRows: readonly import('../db/schema').Row[]; farm: string }) {
+function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows, orderRows, farm }: { customer: Customer; orders: KlouvesOrders; map: Record<string, string>; onBack: () => void; onSaved: (o: KlouvesOrders, m: Record<string, string>) => Promise<void>; server: boolean; cropRows: readonly import('../db/schema').Row[]; orderRows: readonly import('../db/schema').Row[]; farm: string }) {
   const today = athensToday(new Date()) ?? '';
   const [slug, setSlug] = useState(''); const [crates, setCrates] = useState(''); const [day, setDay] = useState(nextDay(today));
   const [err, setErr] = useState<'crates' | 'day' | 'crop' | undefined>(undefined); const [saved, setSaved] = useState(false);
-  const cid = clientIdOf(customer.id);
   const cropName = (s: string): string => CATALOG.find((c) => c.slug === s)?.el ?? s;
-  const mine = Object.entries(orders.days ?? {}).flatMap(([d, byClient]) => Object.entries(byClient[cid] ?? {}).map(([product, n]) => ({ d, slug: map[product] ?? '', n }))).filter((x) => x.slug !== '').sort((a, b) => b.d.localeCompare(a.d));
+  const lines = orderLines(customer.id, orders, map, server, orderRows, cropRows, cropName);
+  const stamp = (): string => new Date().toISOString();
+  const changed = async (o: KlouvesOrders): Promise<void> => { setSaved(false); await onSaved(o, map); };
+  // hata-76: a correction or a cancel is an UPDATE of the same server row (SQL 0037's owner policy, audited), or of the sum in this phone's order file before the server is on; nothing is deleted.
+  const correct = async (l: OrderLine, n: string): Promise<boolean> => {
+    if (l.local) { const r = correctLocalOrder(orders, l.local, n); if (!r.ok) return false; await changed(r.orders); return true; }
+    const row = orderRows.find((r) => r.id === l.key); const b = row && correctCustomerOrder(row, n, stamp());
+    if (!b?.ok) return false;
+    await put(db, 'customer_orders', b.row, 'update'); await changed(orders); return true;
+  };
+  const cancel = async (l: OrderLine): Promise<void> => {
+    if (l.local) { const r = cancelLocalOrder(orders, l.local); if (r.ok) await changed(r.orders); return; }
+    const row = orderRows.find((r) => r.id === l.key); const b = row && cancelCustomerOrder(row, stamp());
+    if (b?.ok) { await put(db, 'customer_orders', b.row, 'update'); await changed(orders); }
+  };
   const { busy, submit: guard } = useSubmit();
   const submit = async () => {
     setSaved(false);
@@ -111,9 +136,6 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
         <p data-testid="customer-phone-line">{customer.phone === '' ? t('ui.cust.phone.none') : <a href={telHref(customer.phone)}>{customer.phone}</a>}</p>
         {customer.note !== '' && <p>{customer.note}</p>}
       </Card>
-      <h2>{t('ui.cust.orders')}</h2>
-      {mine.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
-      {mine.map((o) => <div class="card" key={`${o.d}-${o.slug}`} data-testid="customer-order">{t('ui.cust.line', { day: formatDate(o.d), crop: cropName(o.slug), n: o.n })}</div>)}
       <h2>{t('ui.cust.neworder')}</h2>
       <div class="seg two" role="group" aria-label={t('ui.cust.crop')}>
         {CATALOG.filter((c) => !server || cropRows.some((r) => r.slug === c.slug && !r.deleted_at)).map((c) => <button key={c.slug} aria-pressed={slug === c.slug} data-testid={`order-crop-${c.slug}`} onClick={() => setSlug(c.slug)}>{c.el}</button>)}
@@ -124,6 +146,9 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       {err === 'day' && <p class="msg error" role="alert" data-testid="order-error">{t('ui.cust.err.day')}</p>}
       {saved && <p class="msg" role="status" data-testid="order-saved">{t('ui.cust.saved')}</p>}
       <button class="btn" data-testid="order-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button>
+      <h2>{t('ui.cust.orders')}</h2>
+      {lines.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
+      <OrderLines lines={lines} onCorrect={correct} onCancel={cancel} />
     </section>
   );
 }

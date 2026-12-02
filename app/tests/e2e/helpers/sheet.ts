@@ -9,3 +9,11 @@ export async function closeSheetAndSettle(page: Page): Promise<void> {
   await expect(page.getByTestId('sheet-close')).toHaveCount(0);
   await expect.poll(() => page.evaluate(() => location.hash)).not.toContain('/sheet/');
 }
+
+/**
+ * Waits until the history entry of a form or sheet that was just closed is really gone. Closing from the screen's own button removes the entry with `history.back()` (backstack.ts `leave`), and that is a navigation
+ * that lands a few milliseconds later: a `page.reload()` issued in that gap is aborted by the browser (`net::ERR_ABORTED`, hata-60). The app's entry carries `history.state.aloni`; it is gone when the traversal has landed.
+ */
+export async function settleHistory(page: Page): Promise<void> {
+  await expect.poll(() => page.evaluate(() => (history.state as { aloni?: number } | null)?.aloni === undefined), { message: 'the closed screen\'s history entry is gone' }).toBe(true);
+}

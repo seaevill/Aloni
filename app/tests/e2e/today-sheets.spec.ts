@@ -1,22 +1,29 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { fixClock } from './helpers/clock';
 import { openOrders } from './helpers/tabs';
 
 // Σήμερα: every number and card opens a sheet that says where it comes from. Unknown is written with its reason (never blank, never 0); the sheets add up to the numbers.
 test.use({ viewport: { width: 375, height: 812 } });
 
-test('demo: the 7-day number opens the table that adds up to it; the same numbers as the screen', async ({ page }) => {
+// hata-78: the 7-day window is the last 7 ATHENS calendar days, so the number must not depend on the hour. 23:59 and 00:01 Athens (1/2 Dec 2026) are the two sides of the day change, where it used to differ by a day.
+const HOURS: ReadonlyArray<readonly [string, string | undefined]> = [['at the real clock', undefined], ['23:59 Athens', '2026-12-01T21:59:00Z'], ['00:01 Athens', '2026-12-01T22:01:00Z']];
+for (const [label, at] of HOURS) test(`demo ${label}: the 7-day number opens the table that adds up to it; the same numbers as the screen`, async ({ page }) => {
+  if (at !== undefined) await fixClock(page, at);
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await openOrders(page);                                                                  // dv-11: the 7-day number sits on Παραγγελίες
   await expect(page.getByTestId('today-cut7-big')).toBeVisible();
   await expect(page.getByTestId('today-cut7-big').locator('.ds-bignum-value')).toHaveText(/\d/);          // the harvest rows load after the tile first shows: wait for the number (the Demo always has crates in the last 7 days)
   const kpi = Number((await page.getByTestId('today-cut7-big').locator('.ds-bignum-value').innerText()).replace(/\D/g, ''));
+  await page.evaluate(() => { const seen: string[] = []; (window as unknown as { __unknownSeen: string[] }).__unknownSeen = seen; const mo = new MutationObserver(() => { const el = document.querySelector('[data-testid="sheet-crates"]'); if (el && /\d/.test(el.querySelector('.ds-bignum-value')?.textContent ?? '')) mo.disconnect(); else if (el && /άγνωστο|Δεν είναι μηδέν/.test(el.textContent ?? '')) seen.push(el.textContent ?? ''); }); mo.observe(document.body, { childList: true, subtree: true, characterData: true }); });
   await page.getByTestId('today-cut7-big').click();
   const sheet = page.getByTestId('sheet-crates');
   await expect(sheet).toBeVisible();
   await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/\/sheet\/crates\/7$/);
+  await expect(sheet.locator('.ds-bignum-value')).toHaveText(/\d/);                            // hata-78: the sheet has its rows before it says anything about them
+  expect(await page.evaluate(() => (window as unknown as { __unknownSeen: string[] }).__unknownSeen)).toEqual([]);   // …and never said «unknown / not zero» while it was still loading (it did, for a frame: the 00:01 flake)
   const total = Number((await sheet.locator('.ds-bignum-value').innerText()).replace(/\D/g, ''));
   expect(total).toBe(kpi);                                                                  // the sheet's total IS the screen's number
   const rows = await sheet.locator('.ds-row-trailing strong').allInnerTexts();

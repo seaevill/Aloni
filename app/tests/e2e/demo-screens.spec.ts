@@ -3,6 +3,7 @@ import { goTab, openOrders } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { openHistory, closeHistory } from './helpers/farm';
+import { settleHistory } from './helpers/sheet';
 
 const tab = (page: Page, id: string) => goTab(page, id);
 
@@ -69,31 +70,44 @@ test('the demo farm fills every screen, read-only, in Greek at 375 px without ov
   expect(errors).toEqual([]);
 });
 
-test('the weather names its source and licence and the time of the data; after 12 hours it says «παλιά δεδομένα»', async ({ page }) => {
-  await fixClock(page);
-  await iphone(page);
-  await tab(page, 'parcels');                                                      // the REAL farm: one parcel, then stored weather for it
-  await page.getByTestId('empty-state').locator('button').click();
-  await page.locator('input.input').nth(0).fill('Κάτω Κάμπος'); await page.locator('input.input').nth(1).fill('0,5');
-  await page.getByTestId('parcel-save').click();
-  const stamp = async (hoursAgo: number) => {
-    await page.evaluate((h) => new Promise<void>((done) => {
-      const r = indexedDB.open('aloni');
-      r.onsuccess = () => {
-        const tx = r.result.transaction(['parcels', 'weather'], 'readwrite');
-        tx.objectStore('parcels').getAll().onsuccess = (e) => {
-          const p = (e.target as IDBRequest<Array<{ id: string; farm_id: string }>>).result[0]!;
-          const days = [0, 1, 2].map((i) => ({ date: new Date(Date.now() + i * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Athens' }), tmin: 3, tmax: 11, rain_mm: 0, model: 'metno', issued_at: new Date(Date.now() - h * 3_600_000).toISOString() }));
-          tx.objectStore('weather').put({ id: p.id, farm_id: p.farm_id, parcel_id: p.id, days });
+// The weather's age is measured against the page clock (provenance(…, Date.now())): the claim is checked at a fixed noon and at both sides of the Athens midnight, in winter (UTC+2) and in summer (UTC+3),
+// where the UTC date and the Athens date differ (hata-60). Every clock is fixed before the page loads, so the run does not depend on the hour it is made at.
+const CLOCKS: ReadonlyArray<readonly [string, string]> = [
+  ['noon', '2026-11-20T10:30:00Z'], ['winter, 1 s before the Athens midnight', '2026-11-20T21:59:59Z'], ['winter, the Athens midnight', '2026-11-20T22:00:00Z'],
+  ['summer, 1 s before the Athens midnight', '2026-07-15T20:59:59Z'], ['summer, the Athens midnight', '2026-07-15T21:00:00Z'],
+];
+for (const [name, instant] of CLOCKS) {
+  test(`the weather names its source and licence and the time of the data; after 12 hours it says «παλιά δεδομένα» (${name})`, async ({ page }) => {
+    await fixClock(page, instant);
+    await iphone(page);
+    await tab(page, 'parcels');                                                      // the REAL farm: one parcel, then stored weather for it
+    await page.getByTestId('empty-state').locator('button').click();
+    await page.locator('input.input').nth(0).fill('Κάτω Κάμπος'); await page.locator('input.input').nth(1).fill('0,5');
+    await page.getByTestId('parcel-save').click();
+    await settleHistory(page);                                                       // the closing form's history entry is removed by a navigation: a reload before it lands is aborted
+    const stamp = async (secondsAgo: number) => {
+      await page.evaluate((s) => new Promise<void>((done) => {
+        const r = indexedDB.open('aloni');
+        r.onsuccess = () => {
+          const tx = r.result.transaction(['parcels', 'weather'], 'readwrite');
+          tx.objectStore('parcels').getAll().onsuccess = (e) => {
+            const p = (e.target as IDBRequest<Array<{ id: string; farm_id: string }>>).result[0]!;
+            const days = [0, 1, 2].map((i) => ({ date: new Date(Date.now() + i * 86_400_000).toLocaleDateString('sv-SE', { timeZone: 'Europe/Athens' }), tmin: 3, tmax: 11, rain_mm: 0, model: 'metno', issued_at: new Date(Date.now() - s * 1000).toISOString() }));
+            tx.objectStore('weather').put({ id: p.id, farm_id: p.farm_id, parcel_id: p.id, days });
+          };
+          tx.oncomplete = () => done();
         };
-        tx.oncomplete = () => done();
-      };
-    }), hoursAgo);
-    await page.reload(); await tab(page, 'today');
-  };
-  await stamp(3);
-  await expect(page.getByTestId('wx-source')).toContainText('Δεδομένα: MET Norway (CC BY 4.0)');
-  await expect(page.getByTestId('wx-stale')).toHaveCount(0);
-  await stamp(13);
-  await expect(page.getByTestId('wx-stale')).toHaveText('παλιά δεδομένα');
-});
+      }), secondsAgo);
+      await page.reload(); await tab(page, 'today');
+    };
+    await stamp(3 * 3600);
+    await expect(page.getByTestId('wx-source')).toContainText('Δεδομένα: MET Norway (CC BY 4.0)');
+    await expect(page.getByTestId('wx-stale')).toHaveCount(0);
+    await stamp(12 * 3600);                                                          // exactly 12 hours old is still current: it is stale only AFTER 12 hours
+    await expect(page.getByTestId('wx-stale')).toHaveCount(0);
+    await stamp(12 * 3600 + 1);
+    await expect(page.getByTestId('wx-stale')).toHaveText('παλιά δεδομένα');
+    await stamp(13 * 3600);
+    await expect(page.getByTestId('wx-stale')).toHaveText('παλιά δεδομένα');
+  });
+}

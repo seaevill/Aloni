@@ -15,7 +15,7 @@
 - Veriler telefonda (yerel) tutulduğu için uygulama sürümünü geri almak kayıtlarını silmez.
 
 ## 3. Yedekten dönme
-- **Şu an (M1):** veriler ve fotoğraflar yalnızca bu telefonda. **Yedek al:** Περισσότερα → «Εξαγωγή αντιγράφου» tek bir dosya kaydeder (fotoğraflar dahil); 7 günden eskiyse uygulama kırmızı uyarı gösterir. Dosyayı e-postana ya da iCloud'a koy.
+- **Şu an (M1):** veriler ve fotoğraflar yalnızca bu telefonda. **Yedek al:** Περισσότερα → «Εξαγωγή αντιγράφου» tek bir dosya kaydeder (fotoğraflar dahil); 7 günden eskiyse uygulama kırmızı uyarı gösterir. Dosyada işçi ve müşteri adları/telefonları, alıcılar, Kasa defteri, ΚΑΕΚ numaraları ve fotoğraflar var. **Dosyayı iPhone'da «Dosyalar» uygulamasında «iPhone'umda» içine kaydet.** E-postayla gönderme, iCloud'a ya da başka bir bulut hizmetine koyma: oralar dosyayı AB dışında bir sunucuda tutabilir. Bilgisayara aktarman gerekirse kabloyla ya da AirDrop ile yap.
 - **Yeni telefona/silinen uygulamaya dönmek:** boş telefonda Περισσότερα → «Επαναφορά» → dosyayı seç. Aynı dosyayı ikinci kez yüklemek hiçbir şeyi çoğaltmaz; bozuk fotoğraf varsa hiçbir şey yazılmaz ve uygulama söyler. Başka veri olan telefona yüklemeyi reddeder.
 - **Eşitleme açıksa:** önce giriş + eşitleme (ilk eşitleme bitsin), sonra yedek. Bitmeden yüklersen uygulama «Δεν έγινε καμία αλλαγή» diyerek reddeder; eski yedek sunucudaki yeni kaydı ezmez.
 - Demo çiftlik gerçek verinden ayrıdır; "Diğer → Demo çiftliği sil" gerçek verine dokunmaz.
@@ -232,7 +232,7 @@ rollback;
 2. **Hazırlık kartı:** Άλλα → **Σύνδεση λογαριασμού: τι λείπει**. **«Επιβεβαιώνω: εφαρμόστηκαν οι αλλαγές έως 0041»** düğmesine bir kez bas; Advisor için Supabase → **Advisors → Security / Performance → Refresh** («RLS Disabled in Public» yok) sonra onayla. Doğru: bütün satırlar **«Έτοιμο»**.
 3. **Giriş:** Άλλα → **Σύνδεση** → «Συνδεδεμένος: …». (Giriş tek başına hiçbir şey göndermez.)
 4. **Aç:** Άλλα → **Άνοιγμα συγχρονισμού** (düğme yalnızca her satır yeşilken açılır) → bas. Doğru: «Ανεβαίνουν τα στοιχεία…», sonra **«Ο συγχρονισμός είναι ανοιχτός.»**
-5. **Çip:** üstte **«Ο συγχρονισμός δουλεύει · τελευταίος: SS:DD»** (bir tur başarılı olunca; önce «Αναμονή πρώτου συγχρονισμού»). **«N μη συγχρονισμένα»** = bekleyen kayıt; **«Εκτός σύνδεσης»** = sinyal yok; **«Δεν στάλθηκε. Θα ξαναδοκιμάσουμε.»** = son tur olmadı, kendiliğinden dener.
+5. **Çip:** üstte **«Ο συγχρονισμός δουλεύει · τελευταίος: SS:DD»** (bir tur başarılı olunca; önce «Δεν έχει σταλεί τίποτα ακόμα»). **«N δεν έχουν σταλεί ακόμα»** = henüz gönderilmemiş kayıt (yaptığınız iş sayısı; bir ilaçlama tek kayıttır); **«Εκτός σύνδεσης»** = sinyal yok; **«Δεν στάλθηκε. Θα ξαναδοκιμάσουμε.»** = son tur olmadı, kendiliğinden dener.
 6. **Kontrol:** Supabase → **Table Editor** → `parcels`, `job_spray`: sayılar telefonla aynı olmalı.
 7. **Kırmızı kutu «Ο διακομιστής δεν δέχτηκε αυτές τις εγγραφές»:** her satır ne olduğunu, nedenini ve ne yapılacağını yazar; **kayıt telefonda durur, kaybolmaz**. Ekrandaki metni bana yaz; «Το είδα» yalnızca satırı kaldırır.
 8. **Sorun olursa geri dönüş:** (a) **Άλλα → Αποσύνδεση**: senkron durur, telefonda hiçbir şey silinmez, bekleyenler sırada kalır; düzelince yeniden giriş + aynı düğme **kaldığı yerden** devam eder. (b) Telefon verisi bozulursa §3 (yedekten dön; sıra: önce giriş + eşitleme, sonra yedek). (c) Sunucu tarafı için §10.3 (Supabase Backups). Üretime hiçbir yapay zeka dokunmaz.
@@ -296,3 +296,12 @@ where s.phi_source = 'label' and pl.crop_id <> l.crop_id;
 **Sonuç ne demek:**
 - **Hiç satır yok** → sorun yok; yüklemeye geçilebilir.
 - **Satır var** → eski bir ilaçlama kaydı, işindeki ürünlerden **başkasının** etiketinden bekleme süresi almış (ör. marul + roka işi, rokanın etiketi). O satırlardaki bekleme süresi o ekim için **yanlış olabilir**. **Yüklemeyi başlatma:** satır sayısını ve `id` listesini bana gönder; ben o ekimlerin hasat ve giriş kilidini nasıl etkilediğine bakıp sana tek tek yazarım. 0032'den sonra bu ekimler zaten **kapalı** sayılır (kendi ürününün imzalı etiketi yoksa «bilinmiyor = kapalı»); yani risk, **fazla kapalı** olma yönündedir, erken açılma yönünde değil.
+
+## 16. Telefon kaybolursa (kendin yaparsın; Claude üretime dokunmaz)
+1. **Telefonu kilitle.** Apple Kimliği ile başka bir cihazdan **Bul** (Find My) → telefonu **Kayıp Modu**'na al. Hattı kapattırmak için operatörü ara.
+2. **Aloni oturumunu sunucuda kapat.** Yeni telefonda (ya da başka bir cihazda) Aloni'yi aç, **aynı e-posta** ile gir (e-postaya gelen kod), **Άλλα → Αποσύνδεση**'ye bas, sonra istersen yeniden gir. Bu, o hesabın **bütün telefonlardaki** oturumlarını sunucuda kapatır; kayıp telefon da dahil. Bağlantı yoksa uygulama «hesap sunucuda kapanmadı» der: sinyal olunca yeniden gir, düğmeye bir kez daha bas.
+3. **Biraz bekle.** Supabase belgesine göre kapatılan oturumun daha önce verilmiş kısa süreli anahtarı süresi dolana kadar çalışabilir (varsayılan en fazla 1 saat). Yeni anahtar alamaz.
+4. **Telefondaki veri:** Aloni kayıtları telefonun içinde durur ve uygulama uzaktan silme yapmaz. Koruması telefonun kilidi ve Kayıp Modu'dur. Verin sunucuda eşitlenmişse yedeği §3 ve §13'teki gibi yeni telefona dönersin.
+5. **İşçinin telefonuysa:** işçi kendi e-postasıyla başka bir telefonda girip aynı «Αποσύνδεση»'yi yapar. Yapamıyorsa Claude'a yaz; işçi kaydını uygulamada arşivlemek onun telefonunda giriş ekranını gösterir, ama sunucudaki oturumunu **kendiliğinden** kapattığını söylemiyoruz.
+6. **Supabase panelinde** Authentication → Users sayfasında hesabı görürsün. **Kullanıcıyı silme:** silmek oturumu kendiliğinden kapatmaz ve geri alınmaz; önce Claude'a sor.
+7. **Telefonda açık diğer hesaplar** (Gmail, GitHub, Bitwarden, Cloudflare): her birinde hesap güvenliği ayarlarından kayıp cihazın oturumunu kapat; parolalar ve kodlar için §6.1'deki zarf.

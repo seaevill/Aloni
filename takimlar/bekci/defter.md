@@ -125,3 +125,27 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-01 (#879): Var olan bir uyarıyı değiştiren PR'da eski davranışın hangi koşulda göründüğünü (burada yalnızca bekleyen kayıt, her çiftlikte) yeni koşulla karşılaştır; kapsam madde metniyle uyuşuyorsa özellik kaybı sayma, genişleme/daralmayı not et. Kaynağı ana dalın birleşim tabanına döndürürken origin/main değil merge-base kullan, yoksa başkasının değişiklikleri karışır.
 
 - 2026-12-01 (#896): Yeni bir güvenlik sınırı (gerçek çiftlikte sahte veri yok) için yalnız kapıdaki koşulu okumak yetmez; o yolu kilitleyen bir test var mı diye `git grep` ile ara, yoksa SHOULD yaz. Ortak node_modules repo kökündedir: kazı çalışma ağacına hem kök hem app/ için bağlantı koy.
+
+- bekçi #916 · Gösterim-only işte kanıt, farkta gate/SQL/supply dosyalarının değişmediğini göstermektir; regex genişletmesi, korunan yasaklar (kilit, calm rozeti, data-state) yerinde durunca gevşetme sayılmaz.
+
+- 2026-12-02 · bekçi #922 · Veritabanı PR'ında önce açıklamada geri alma yolunu ara; kod doğru olsa bile kural 10 eksikse RED.
+
+- 2026-12-02 · bekçi #931/#936 · «Yalnız aşağı gider» mandalında iki şeyi kodda ara: baseline ve bütçe birlikte yükselirse test geçer mi, ölçülen içerik boşalınca (daha az kaydırma) yeşil kalır mı; bilinen-ihlal listesinde önce güvenlik öznelerini (rei, unknown-wait) grep'le; taban ilerlediyse birleştirmeden önce güncelle ve CI'ı yeniden koştur.
+
+- 2026-12-02 · bekçi #950 · «Tasarım gereği değişti» diye düzenlenen testin iddialarını satır satır eskisiyle karşılaştır, silinen koşulun yeni testte sınandığını doğrula; çıkış/kilit gibi durumlarda uyarının yenilemeden sonra da kalıp kalmadığına bak.
+
+- 2026-12-02 · bekçi #951 · «Dosyayı değiştirir» diyen içe aktarmada elle yazılan her şeyin (iptal listesi dahil) kalıp kalmadığını ve iki kaynaktan aynı verinin çift sayılıp sayılmadığını ayrı ayrı sına; sayıyı gevşeten e2e değişikliğinde toplamın bilinen değerini sabitle (bekçi «SHOULD» dese de gevşetme birleşmez).
+
+- 2026-12-02 · bekçi #952 · Kalıcı uyarı bayrağının dürüstlüğü yazma sırasıyla belirlenir: sunucuya sormadan önce yaz, yalnız gerçek «closed» cevabında ya da başarılı girişte sil.
+
+- 2026-12-02 · bekçi #958 · Testteki «bilinen gürültü» süzgeci kök nedeni saklar: önce nedeni bul, sonra süzgeci sil; süzgeci genişletme.
+
+- 2026-12-02 · bekçi #959 · Geri bildirim mesajı kullanıcının baktığı satıra konur; listenin altındaki mesaj uzun listede görünmez, test ekran sınırını da ölçmeli.
+
+- 2026-12-02 · bekçi #960 · Aynı büyüklüğü gösteren her ekran tek ortak biçimleyiciyi kullanır; ham sayıyı şablona vermek ekranlar arası tutarsızlık doğurur.
+
+- 2026-12-01 (#918, #919): Belge PR'ında "olduğu gibi/kelimesi kelimesine" iddiasını `tail -n +N dosya | cmp - orijinal` ile bayt düzeyinde doğrula; rapordaki sayıları arşiv dalının kanıt dosyalarında tek tek ara ve kanıt sayısıyla rapor sayısı ayrışırsa (94 ≠ 93) kaynağı belirt.
+
+- 2026-12-01 (#920): "Başladı" ile "bitti" ayrımı getiren PR'da yazma noktasını (`markBackupDone`) grep ile say: tek çağıran onay fonksiyonuysa koruma delinemez; test düzenlemelerinde yalnız eklenen assert satırlarına bak, silinen yoksa gevşetme yoktur.
+
+- 2026-12-02 (#964): Zamanlamaya bağlı bir test düzeltmesinde bekleme yardımcısının sonsuz animasyonda asılıp asılmadığını kaynakta `infinite` aramasıyla doğrula; `expect.poll` zaman aşımıyla düştüğü için asılmaz, kırmızı düğüm görülmediyse PR gövdesinin bunu söylemesi yeterli kanıt sayılır.

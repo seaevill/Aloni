@@ -1,4 +1,5 @@
-import { isIos } from '../backup/warnings';
+import { onIos, isStandalone } from '../backup/warnings';
+import { StorageLine } from './Backup';
 import './InstallSheet';
 import { ListRow } from './ds/Surfaces';
 import { Bell } from './Bell';
@@ -25,15 +26,15 @@ import { nameOf, retry } from './screens';
 import { useRows, type Rows } from './useRows';
 import { dayOf, parseDays, type Day } from '../weather/strip';
 import { WeatherStrip } from './WeatherCard';
-import { doneRecords, lastHarvestOf } from '../summary/today';
+import { doneRecords, jobsWithoutRecord, lastHarvestOf } from '../summary/today';
 import { lastCutDay, skippedToday, whatHappened } from '../summary/what-happened';
 import { TodayDone, usePhoneDestinationState } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
 import { LoadsLine, type LoadRows } from './LoadsBoard';
 import { AppBar, BigNum, Chip, CropIcon, type Tone } from './ds';
 import { Icon } from './icons/Icon';
-import { reiToday } from '../summary/rei';
-import { reiText as reiTextOf } from './ReiLines';
+import { reiByParcel, reiToday } from '../summary/rei';
+import { reiText as reiTextOf, reiWhen } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { nextDay } from '../orders/tomorrow';
 import { useWeather } from './useWeather';
@@ -99,9 +100,10 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
   const last = l.state === 'free' ? lastHarvestOf(l.id, harvests) : undefined;   // dv-8: the free row says when this planting was last cut and how many crates (only from the logged harvests)
   const lastLine = last === undefined ? '' : [t('cut.last', { d: formatDate(athensDayOfInstant(last.at)) }), last.crates === undefined ? '' : tn('harvest.count', last.crates)].filter((x) => x !== '').join(' · ');
-  const badge = <span data-testid="cut-line"><Chip tone={LINE[l.state].tone}>{lineText(l)}</Chip></span>;   // dv-38a: the same status chip as the lists (icon + word + fill)
+  const badge = <span data-testid="cut-line">{l.rei ? <Chip tone={LINE.from.tone}>{reiWhen(l.rei, t)}</Chip> : <Chip tone={LINE[l.state].tone}>{lineText(l)}</Chip>}</span>;   // hata-50: a planting on a field with a re-entry line shows that wording, never «ελεύθερη»   // dv-38a: the same status chip as the lists (icon + word + fill)
+  // hata-77: a row held only by its field's re-entry line opens the wait sheet too (it shows that line), not the crop
   return (
-    <button type="button" class="card cutline" data-testid="cut" data-state={l.state} onClick={() => (explain ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
+    <button type="button" class="card cutline" data-testid="cut" data-state={l.rei ? 'from' : l.state} onClick={() => (explain || l.rei !== undefined ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
       <span class="cut-art"><CropIcon slug={slug} size="var(--tile-sm)" /></span>
       <span class="cut-body">
         <span class="field-head"><strong>{l.crop}</strong><span class="muted">{l.parcel}</span>{ring && <WaitRing daysLeft={ring.daysLeft} percent={ring.percent} />}{!explain && badge}</span>
@@ -117,8 +119,8 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */
 /** The Κοπή block (dv-8, hata-18): the header carries the big «Για κοπή σήμερα» number (it opens the cut sheet); the free plantings come first and open; the waiting and the unknown ones sit behind ONE count row (open by itself when nothing is free) and keep their lock and text; fields without a planting are one muted line. Same rows, same states: presentation only. */
 function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows }) {
-  const attention = ct.lines.filter((l) => l.state !== 'free');
-  const free = ct.lines.filter((l) => l.state === 'free');
+  const attention = ct.lines.filter((l) => l.state !== 'free' || l.rei !== undefined);   // hata-50: a «free» planting on a field with a re-entry line sits in the fold with its re-entry wording (the big number counts the same rows as the sheet's «Χωρίς αναμονή»)
+  const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
   const slugOf = (cropId: string): string => text(loadRows.crops.find((c) => c.id === cropId)?.slug);   // the crop's drawing (a slug without one gets the neutral leaf)
   const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
   return (
@@ -130,7 +132,7 @@ function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; ring
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
       {attention.length > 0 && (
         <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
-          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from') ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
+          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
           {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
           {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
         </details>
@@ -174,6 +176,7 @@ export function Today() {
   const lateDays = jobGroups.overdue.map((j) => daysLate(text(j.planned_for), athensToday(new Date()) ?? '')).filter((n): n is number => n !== undefined);
   const ready = phone.loaded && [harvestRows, sprays, jobs, links, workers].every((q) => q.rows !== null);   // dl-1: every table the sentences read has loaded (they load one by one: a half-loaded day would say «no cut» or leave the last-cut line out)
   const happened = whatHappened({ records: doneToday, name: named, skipped: skippedToday(hub.skippedToday, links.rows ?? [], plantings.rows ?? []), lateDays, lastCutDay: lastCutDay(harvestRows.rows ?? [], athensToday(new Date()) ?? '') });
+  const doneJobs = jobsWithoutRecord(hub.doneToday, sprays.rows ?? [], harvestRows.rows ?? [], athensToday(new Date()) ?? '');   // hata-56: a closed job and its record are one row
   const openJobs = [...jobGroups.overdue, ...jobGroups.today, ...jobGroups.tomorrow, ...jobGroups.later];
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const demo = activeFarm.value !== realFarmId.value;
@@ -192,12 +195,12 @@ export function Today() {
     const crops_ = [...new Set(live(plantings).filter((x) => x.parcel_id === p.id).map((x) => nameOf(crops.rows?.find((c2) => c2.id === x.crop_id) ?? {})))].join(', ');
     return { weather: fieldWeather(weatherOf.get(p.id) ?? [], athensToday(new Date()) ?? ''), p, state: c.state, at: c.state === 'from' ? c.at : '', late: c.state === 'from' && c.late === true, source: c.state === 'from' ? t(c.source === 'manual' ? 'cut.source.manual' : 'cut.source.label') : '', crops: crops_ };
   });
-  const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? []);
-  const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
-  const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const today = athensToday(new Date()) ?? '';
   const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
-  const showInstall = isIos(navigator.userAgent, navigator.maxTouchPoints) && !(matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true);      // iPhone Safari that is not on the Home Screen yet
+  const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei));
+  const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
+  const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
+  const showInstall = onIos() && !isStandalone();      // iPhone Safari that is not on the Home Screen yet
   return (
     <section class="today">
       <AppBar heading={t('today.title')}
@@ -237,6 +240,7 @@ export function Today() {
           <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
         </section>
       )}
+      <StorageLine />
       {loaded && has && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>
@@ -266,14 +270,14 @@ export function Today() {
         <section data-testid="today-who">
           <h3>{t('ui.wh.title')}</h3>
           {happened.recorded && ready && <div class="what-happened" data-testid="what-happened">{happened.sentences.map((s) => <p key={s.id} data-sentence={s.id}>{s.text}</p>)}</div>}
-          {ready && hub.doneToday.length + doneToday.length > 0 && (
+          {ready && doneJobs.length + doneToday.length > 0 && (
             <details class="fold who-more" data-testid="today-who-more">
-              <summary><span>{t('ui.wh.more', { n: hub.doneToday.length + doneToday.length })}</span><span aria-hidden="true" class="chev" /></summary>
-              {hub.doneToday.length > 0 && <div data-testid="jobs-done">{hub.doneToday.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
+              <summary><span>{t('ui.wh.more', { n: doneJobs.length + doneToday.length })}</span><span aria-hidden="true" class="chev" /></summary>
+              {doneJobs.length > 0 && <div data-testid="jobs-done">{doneJobs.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
               {doneToday.length > 0 && <div class="card"><TodayDone records={doneToday} /></div>}
             </details>
           )}
-          {ready && hub.doneToday.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
+          {ready && doneJobs.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
         </section>
       )}
       {loaded && has && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}

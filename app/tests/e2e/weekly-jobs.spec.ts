@@ -25,7 +25,7 @@ test('season Demo: the weekly report lists no done job twice and none as «άγ�
   expect(jobs.filter((l) => l.includes('άγνωστο')), 'no job line is «άγνωστο»').toEqual([]);
   const sprayTimes = new Set(sprays.map((s) => s.split(' · ').pop()));
   expect(jobs.filter((l) => sprayTimes.has(l.split(' · ').pop())), 'a spray is listed once, under Ψεκασμοί').toEqual([]);
-  expect(errors.filter((e) => !/icon-192|net::ERR/.test(e))).toEqual([]);
+  expect(errors).toEqual([]);
 });
 
 // A done job that is not a spray is named by its kind + crop + parcel (the parcel is found through its planting link), and is never «άγνωστο».

@@ -6,7 +6,8 @@ import { t, type I18nKey } from '../i18n';
 import { RESEND_WAIT_S, cleanCode, codeError, resendLeft, type CodeError } from '../auth/code';
 import { claimInvitations, requestCode, session, tokenFor, verifyCode, type Session } from '../auth/gotrue';
 import { loadSession, saveSession } from '../auth/store';
-import { rememberWorkerPhone } from '../auth/role';
+import { clearSignedOutMarks, rememberWorkerPhone, signOutNotReached as notReached } from '../auth/role';
+import { signOut } from '../auth/signout-flow';
 import { setSyncFlag } from '../sync/golive';
 import { unsentOps } from '../repo';
 import { syncEnabled } from '../sync/golive';
@@ -33,7 +34,7 @@ export function SignIn() {
   const ask = async () => { try { await requestCode(BACKEND, email); setSent(true); setFailed(undefined); setElapsed(0); } catch (e) { setFailed(codeError(e)); } };
   const enter = async () => {
     const digits = cleanCode(code); if (!digits) return;
-    try { const s = await verifyCode(BACKEND, email, digits, Date.now()); await save(s);
+    try { const s = await verifyCode(BACKEND, email, digits, Date.now()); await clearSignedOutMarks(); await save(s);
       const farms = await claimInvitations(BACKEND, s.access_token);
       if (farms[0]) await rememberWorkerPhone();                      // a claimed invitation = a WORKER membership: this phone is a worker phone from now on
       if (farms[0] && (await adoptFarm(db, farms[0])) === 'adopted') { realFarmId.value = farms[0]; activeFarm.value = farms[0]; dataVersion.value++; await setSyncFlag(db, true); } // a worker's fresh phone takes the farm's id
@@ -47,10 +48,10 @@ export function SignIn() {
       {asking && unsent > 0 ? (
         <>
           <p class="msg" role="alert" data-testid="signout-warn">{t('ui.account.why.unsent', { n: unsent })}</p>
-          <button class="btn danger" data-testid="signout-confirm" onClick={() => { setAsking(false); void save(undefined); }}>{t('signin.out')}</button>
+          <button class="btn danger" data-testid="signout-confirm" onClick={() => { setAsking(false); void signOut(session.value!); }}>{t('signin.out')}</button>
           <button class="btn secondary" data-testid="signout-cancel" onClick={() => setAsking(false)}>{t('ui.work.cancel')}</button>
         </>
-      ) : <button class="btn secondary" data-testid="signout" onClick={() => { if (unsent > 0) setAsking(true); else void save(undefined); }}>{t('signin.out')}</button>}
+      ) : <button class="btn secondary" data-testid="signout" onClick={() => { if (unsent > 0) setAsking(true); else void signOut(session.value!); }}>{t('signin.out')}</button>}
     </section>
   );
   const wait = resendLeft(elapsed);
@@ -65,6 +66,7 @@ export function SignIn() {
       {sent && <label class="field">{t('signin.code')}<input class="input" inputMode="numeric" pattern="[0-9]*" value={code} autoComplete="one-time-code" onInput={(e) => setCode((e.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 6))} /></label>}
       {sent && <button class="btn" data-testid="signin-verify" disabled={!cleanCode(code)} onClick={() => void enter()}>{t('signin.verify')}</button>}
       {sent && <button class="btn secondary" data-testid="signin-resend" disabled={wait > 0} onClick={() => void ask()}>{resendLabel}</button>}
+      {notReached.value && <p class="msg" role="status" data-testid="signout-offline">{t('ui.signout.notreached')}</p>}
       {failed && <p class="msg error" role="alert" data-testid="signin-error">{errorText}</p>}
     </section>
   );

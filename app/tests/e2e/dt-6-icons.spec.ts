@@ -30,8 +30,8 @@ test('56: no colour emoji anywhere: the lock on a harvest chip and on the worker
 test('57: a shortage of crates and a setup to-do are not a red lock: red is for «do not harvest» only', async ({ page }) => {
   await demo(page);
   await page.getByTestId('loads-line').click();
-  await expect(page.getByTestId('tomorrow-chip').first()).toBeVisible();
-  for (const chip of await page.getByTestId('tomorrow-chip').all()) expect(await chip.evaluate((e) => e.classList.contains('blocked')), await chip.innerText()).toBe(false);
+  await expect(page.getByTestId('tomorrow-facts').first()).toBeVisible();   // hata-67: the board shows facts (no «short» chip any more); nothing on it is a red lock either
+  expect(await page.getByTestId('sheet-loads').locator('.blocked').count()).toBe(0);
   await page.getByTestId('sheet-close').click();
   await openSettings(page);
   const missing = page.locator('[data-testid="readiness"] li[data-ok="no"] .badge');

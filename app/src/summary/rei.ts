@@ -13,6 +13,9 @@ const athensDayOf = (iso: unknown): string | undefined => {
   return Number.isNaN(d.getTime()) ? undefined : ATHENS_DAY.format(d);
 };
 
+/** hata-50: the field's re-entry line by parcel id. Display only: a planting on a field that has a line is never drawn as «free» (the per-planting harvest gate itself is unchanged). */
+export const reiByParcel = (lines: readonly ReiLine[]): ReadonlyMap<string, ReiLine> => new Map(lines.map((l) => [l.parcelId, l] as const));
+
 export function reiToday(parcels: readonly Row[], now: string, today: string, plantings: readonly Row[], links: readonly Row[], sprayRows: readonly Row[], labels: readonly Row[]): ReiLine[] {
   const out: ReiLine[] = [];
   const sprays = effectiveSprays(sprayRows);

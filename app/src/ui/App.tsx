@@ -23,7 +23,7 @@ import { Onboarding, useOnboarding } from './Onboarding';
 import { AUTH_ENABLED, DEMO_FARM_ID } from '../config';
 import { session } from '../auth/gotrue';
 import { deviceRole, deviceRoleLoaded, loadDeviceRole } from '../auth/role';
-import { SignIn } from './SignIn';
+import { SignIn } from './SignInLazy';
 import { useRows } from './useRows';
 import { useEffect, useState } from 'preact/hooks';
 import { settled } from './settle';
@@ -68,8 +68,8 @@ export function App() {
   const roster = useRows('workers');
   const isWorkerAccount = AUTH_ENABLED && !!session.value && !!roster.rows?.some((w) => !w.deleted_at && w.user_id === session.value?.user_id); // a roster worker's own account: no owner screens
   if (!workerViewRead || (AUTH_ENABLED && !deviceRoleLoaded.value)) return null;     // the stored role is read first: a worker phone never flashes the owner screens
-  // a WORKER phone (it claimed an invitation) is never the owner app: signed in as a roster worker = her screens, anything else (session gone, removed from the roster) = the sign-in screen only
-  if (AUTH_ENABLED && deviceRole.value === 'worker' && !isWorkerAccount) return <><UpdateBar /><main data-testid="worker-signedout"><SignIn /></main><Toast /></>;
+  // an OWNER phone that signed out («Αποσύνδεση», hata-74) is the same: sign-in screen only (the Demo farm stays open: no real data). A WORKER phone (it claimed an invitation) is never the owner app: signed in as a roster worker = her screens, anything else (session gone, removed from the roster) = the sign-in screen only
+  if (AUTH_ENABLED && (deviceRole.value === 'worker' ? !isWorkerAccount : deviceRole.value === 'owner' && !session.value && activeFarm.value !== DEMO_FARM_ID)) return <><UpdateBar /><main data-testid="worker-signedout"><SignIn /></main><Toast /></>;
   if (isWorkerAccount || workerView.value !== undefined) return <><UpdateBar /><WorkerApp /><SheetHost forWorker /><Toast /></>;
   if (onboarding) return <main><Onboarding done={endOnboarding} /></main>;   // owner first run only: never reached by the worker route above
   return (

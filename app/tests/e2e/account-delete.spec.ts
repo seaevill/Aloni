@@ -29,6 +29,9 @@ test('the sheet explains both flows and the 3-year records; the wipe button stay
   const download = page.waitForEvent('download');
   await sheet.getByTestId('account-backup').click();
   expect((await download).suggestedFilename()).toMatch(/^aloni-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  await expect(sheet.getByTestId('account-backup-done')).toHaveCount(0);                              // hata-52: a download that started is not yet a backup
+  await expect(wipe).toBeDisabled();
+  await sheet.getByTestId('backup-confirm-yes').click();
   await expect(sheet.getByTestId('account-backup-done')).toBeVisible();
   await expect(wipe).toBeEnabled();                                                                   // backup + name: now it opens
   await sheet.getByTestId('account-typed').fill('Το κτήμα');

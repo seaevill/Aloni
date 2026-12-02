@@ -16,13 +16,6 @@ export function barSlots(values: ReadonlyArray<number | null>, w: number, h: num
 }
 
 export interface Week { orders: number | null; eligible: number | null; unknown: number | null }
-/** Short / extra / even, only when BOTH numbers are known. Held and unknown supply never count as eligible. */
-export function weekDelta(orders: number | null, eligible: number | null): { kind: 'short' | 'extra' | 'even'; n: number } | undefined {
-  if (orders === null || eligible === null) return undefined;
-  if (orders > eligible) return { kind: 'short', n: orders - eligible };
-  if (orders < eligible) return { kind: 'extra', n: eligible - orders };
-  return { kind: 'even', n: eligible - orders };
-}
 /** The largest KNOWN number across the weeks (the bars' scale); undefined when nothing is known. */
 export function weekScale(weeks: readonly Week[]): number | undefined {
   const all = weeks.flatMap((w) => [w.orders, w.eligible, w.unknown]).filter((v): v is number => v !== null && Number.isFinite(v));

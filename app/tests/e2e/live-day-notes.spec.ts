@@ -15,11 +15,12 @@ test('owner and worker share notes for tomorrow; the worker one is tagged by the
   await owner.evaluate(() => { location.hash = '#/own/today/sheet/jobs/all'; });
   await owner.reload();
   const sheet = owner.getByTestId('sheet-jobs');
+  await expect(sheet.getByTestId('note-visibility')).toHaveText('Το βλέπουν όλοι οι εργάτες');   // hata-69: the owner is told, under the box, who reads the note
   await sheet.getByTestId('note-text').fill('Ποτίστε το σπανάκι');
   await sheet.getByTestId('note-add').click();
   await expect.poll(() => srv.all('day_notes').length, { timeout: 30_000 }).toBe(1);
   expect(srv.all('day_notes')[0]).toMatchObject({ text: 'Ποτίστε το σπανάκι', from_worker: false });
-  expect('from_worker' in ((await owner.evaluate(() => new Promise<Record<string, unknown>>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('outbox').objectStore('outbox').getAll(); q.onsuccess = () => res((q.result as Array<{ table: string; row: Record<string, unknown> }>).find((o) => o.table === 'day_notes')!.row); }; }))))).toBe(false);   // the phone never sends it
+  expect('from_worker' in srv.wire.find((w) => w.table === 'day_notes')!.row).toBe(false);   // the phone never sends it (read from what went over the wire: the outbox keeps no payload after the ack)
 
   await worker.goto('/');
   await signIn(worker, 'worker@example.org');

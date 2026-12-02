@@ -4,7 +4,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 
 // Real data in (the data controller details), export a file, open the app on a "new phone" (a fresh browser profile), restore, same data.
-test('export a backup and restore it on a new phone', async ({ page, browser }) => {
+test('export a backup and restore it on a new phone', async ({ page, browser, baseURL }) => {
   await iphone(page);
   await openSettings(page);
   await expect(page.getByTestId('backup-note')).toContainText('ποτέ');
@@ -24,11 +24,12 @@ test('export a backup and restore it on a new phone', async ({ page, browser }) 
   const path = test.info().outputPath(file);
   await (await download).saveAs(path);
   expect(file).toMatch(/^aloni-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  await page.getByTestId('backup-confirm-yes').click();                                // hata-52: the backup counts only after «Το αποθήκευσα»
   expect(JSON.parse(readFileSync(path, 'utf8')).settings.map((s: { key: string }) => s.key)).toEqual(['controller']);
   await expect(page.getByTestId('backup-stale')).toHaveCount(0);
   await expect(page.getByTestId('backup-note')).not.toContainText('ποτέ');
 
-  const phone2 = await (await browser.newContext({ baseURL: 'http://localhost:4173', viewport: { width: 375, height: 667 } })).newPage();
+  const phone2 = await (await browser.newContext({ baseURL, viewport: { width: 375, height: 667 } })).newPage();
   await iphone(phone2);
   await openSettings(phone2);
   await phone2.locator('input[type=file]').setInputFiles(path);

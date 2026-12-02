@@ -22,17 +22,18 @@ export function todaySummary(today: string, sprays: readonly Row[], harvests: re
   return { done, crates: String(sum), harvests: cut.length, overdue };
 }
 
-/** The crates cut (logged harvests, whole crates) in the last `days` days up to `nowIso`; an entry with an unreadable crate count or time counts for nothing. */
-export function cutCrates(harvests: readonly Row[], nowIso: string, days: number): number {
-  const since = new Date(Date.parse(nowIso) - days * 86_400_000).toISOString();
-  let sum = Number('0');
-  for (const h of harvests) {
-    const n = parseWhole<'Crates'>(typeof h.crates_str === 'string' ? h.crates_str : '');
-    const at = typeof h.harvested_at === 'string' ? h.harvested_at : '';
-    if (n.known && at >= since && at <= nowIso) sum += n.value;
-  }
-  return sum;
+/** THE window of every «cut in N days» number (hata-78): the last `days` Athens calendar days, today included, as day keys (`first`..`last`, both inclusive). Nothing else may count days in its own way (no rolling 24×N hours). `undefined` = `nowIso` is not a time. */
+export function athensWindow(nowIso: string, days: number): { first: string; last: string } | undefined {
+  const last = dayOf(nowIso);
+  if (last === '') return undefined;
+  return { first: dayOf(new Date(Date.parse(`${last}T12:00:00Z`) - (days - 1) * 86_400_000).toISOString()), last };
 }
+/** Is this instant on one of the window's Athens days? An instant nobody can read is outside. */
+export const inWindow = (iso: unknown, w: { first: string; last: string } | undefined): boolean => { const d = dayOf(iso); return w !== undefined && d !== '' && d >= w.first && d <= w.last; };
+
+/** hata-81: a harvest with a readable crate count but a time nobody can read. It belongs to no day, so every «in N days» number leaves it out; this is how the screens SAY so (a count when it is above 0, nothing when 0, never a 0 of crates). */
+export const lacksTime = (h: Row): boolean => !h.deleted_at && dayOf(h.harvested_at) === '' && parseWhole<'Crates'>(typeof h.crates_str === 'string' ? h.crates_str : '').known;
+export const noTimeCount = (harvests: readonly Row[]): number => harvests.filter(lacksTime).length;
 
 /** Whole crates LOGGED per Athens day for the last `days` days up to `nowIso`, oldest first. A day with no readable log is `null` (a gap), never 0: nobody logged it. A logged «0» stays 0. */
 export function cratesPerDay(harvests: readonly Row[], nowIso: string, days: number): Array<number | null> {
@@ -74,6 +75,14 @@ export interface DoneRecord {
   worker: string; product: string; productId: string;
   /** exact crates as typed; undefined = not readable (the screen writes why) */ crates: string | undefined;
   /** only what the record itself says; no `destination` on the record = unknown (old record) */ destination: 'store' | 'dispatch' | undefined;
+}
+
+/** The jobs closed today that have NO record of their own today: a closed job and its spray or harvest record are one event, and the record row is the one that says what was done. A spray and a harvest are two records, so both stay. */
+export function jobsWithoutRecord(doneJobs: readonly Row[], sprays: readonly Row[], harvests: readonly Row[], today: string): Row[] {
+  const withRecord = new Set<string>();
+  for (const s of effectiveSprays([...sprays])) if (dayOf(s.sprayed_at) === today && typeof s.job_id === 'string') withRecord.add(s.job_id);
+  for (const h of harvests) if (!h.deleted_at && dayOf(h.harvested_at) === today && typeof h.job_id === 'string') withRecord.add(h.job_id);
+  return doneJobs.filter((j) => !withRecord.has(String(j.id)));
 }
 
 const destinationOf = (h: Row, phoneDest: Readonly<Record<string, { d?: unknown }>>): 'store' | 'dispatch' | undefined => {

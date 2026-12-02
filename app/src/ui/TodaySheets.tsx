@@ -3,8 +3,11 @@ import { formatDate, t } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
 import { cropSummary, harvestTable, type HarvestLine } from '../summary/drill';
 import { cutToday, cutFreeWhy } from '../summary/cutlist';
+import { reiByParcel, reiToday } from '../summary/rei';
+import { reiWhen } from './ReiLines';
 import { dayOf } from '../summary/today';
 import { athensDayOfInstant, instantOf } from '../spray/time';
+import { athensToday } from '../plantings/planting';
 import { StatTile } from './ds/DataViz';
 import { CropIcon } from './illustrations/crops/CropIcon';
 import { Icon } from './icons/Icon';
@@ -25,6 +28,7 @@ const cropRowOf = (crops: Row[] | null, slug: string | undefined): Row | undefin
 export function CratesSheet({ id, close }: SheetProps) {
   const harvests = useRows('job_harvest'); const plantings = useRows('plantings'); const parcels = useRows('parcels'); const crops = useRows('crops');
   const days = id === '28' ? 28 : 7;
+  const loaded = [harvests, plantings, parcels, crops].every((r) => r.rows !== null || r.failed);   // hata-78: until the rows are in, the sheet says nothing about them (it used to claim «unknown, not zero» for a frame)
   const tbl = harvestTable(harvests.rows ?? [], plantings.rows ?? [], parcels.rows ?? [], crops.rows ?? [], new Date().toISOString(), days);
   const line = (l: HarvestLine) => {
     const crop = cropRowOf(crops.rows, l.crop);
@@ -32,11 +36,11 @@ export function CratesSheet({ id, close }: SheetProps) {
   };
   return (
     <DetailSheet heading={t(days === 28 ? 'ui.sheet.crates28' : 'ui.sheet.crates7')} icon={<Icon name="crate" />} onClose={close} testid="sheet-crates">
-      <StatTile caption={t('ui.sheet.crates.total')} value={tbl.total === undefined ? undefined : formatQty(tbl.total)} />
-      {tbl.total === undefined && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crates.none')}</p>}
-      {tbl.rows.map(line)}
-      {tbl.unreadable.length > 0 && <p class="ds-muted" data-testid="sheet-unreadable">{t('ui.sheet.crates.unreadable', { n: formatQty(tbl.unreadable.length) })}</p>}
-      {tbl.unreadable.map(line)}
+      {loaded && <StatTile caption={t('ui.sheet.crates.total')} value={tbl.total === undefined ? undefined : formatQty(tbl.total)} />}
+      {loaded && tbl.total === undefined && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crates.none')}</p>}
+      {loaded && tbl.rows.map(line)}
+      {loaded && tbl.unreadable.length > 0 && <p class="ds-muted" data-testid="sheet-unreadable">{t('ui.sheet.crates.unreadable', { n: formatQty(tbl.unreadable.length) })}</p>}
+      {loaded && tbl.unreadable.map(line)}
       {days === 7 && <ListRow heading={t('ui.sheet.crates28')} onClick={() => openSheet('crates', '28')} testid="crates-28-open" />}
     </DetailSheet>
   );
@@ -69,8 +73,11 @@ export function CropsSheet({ close }: SheetProps) {
 /** «Κοπή σήμερα» / «Χωράφια χωρίς αναμονή»: which plantings are free, which wait (until when) and which are unknown (why). Same rule as the harvest gate. */
 export function CutSheet({ close }: SheetProps) {
   const parcels = useRows('parcels'); const plantings = useRows('plantings'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
-  const ct = cutToday(live(parcels.rows), live(plantings.rows), links.rows ?? [], sprays.rows ?? [], (id) => nameOf((crops.rows ?? []).find((c) => c.id === id) ?? {}), instantOf(new Date()) ?? '', labels.rows ?? []);
-  const free = ct.lines.filter((l) => l.state === 'free'); const wait = ct.lines.filter((l) => l.state === 'from'); const unknown = ct.lines.filter((l) => l.state === 'unknown');
+  const now = instantOf(new Date()) ?? '';
+  const reiLines = reiToday(live(parcels.rows), now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);
+  const ct = cutToday(live(parcels.rows), live(plantings.rows), links.rows ?? [], sprays.rows ?? [], (id) => nameOf((crops.rows ?? []).find((c) => c.id === id) ?? {}), now, labels.rows ?? [], reiByParcel(reiLines));
+  const free = ct.lines.filter((l) => l.state === 'free' && !l.rei); const reiHeld = ct.lines.filter((l) => l.state === 'free' && l.rei);
+  const wait = ct.lines.filter((l) => l.state === 'from'); const unknown = ct.lines.filter((l) => l.state === 'unknown');   // hata-50: a free planting on a field with a re-entry line is listed under the re-entry heading, not «Χωρίς αναμονή»
   const group = (head: string, why: string, rows: typeof ct.lines, trailing: (l: (typeof ct.lines)[number]) => string) => rows.length > 0 && (
     <section data-testid="sheet-group">
       <h3>{head}</h3>{why !== '' && <p class="ds-muted">{why}</p>}
@@ -81,6 +88,7 @@ export function CutSheet({ close }: SheetProps) {
     <DetailSheet heading={t('ui.sheet.cut')} icon={<Icon name="sickle" />} onClose={close} testid="sheet-cut">
       {ct.lines.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.cut.none')}</p>}
       {group(t('ui.sheet.cut.free'), cutFreeWhy(free) ? t('ui.sheet.cut.free.why') : '', free, () => '')}
+      {group(t('rei.today.aria'), '', reiHeld, (l) => (l.rei ? reiWhen(l.rei, t) : ''))}
       {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait, (l) => formatDate(athensDayOfInstant(l.at)))}
       {group(t('ui.sheet.cut.unknown'), t('ui.sheet.cut.unknown.why'), unknown, () => t('ui.unknown'))}
     </DetailSheet>

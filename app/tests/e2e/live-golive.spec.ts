@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
+import { settleHistory } from './helpers/sheet';
 
 // The go-live wizard against the MOCK backend (the e2e build): the button is closed until every item is ok; signing in alone sends NOTHING; pressing it sends an empty call first, then
 // the queued records, then pulls; a server error switches nothing on.
@@ -38,6 +39,7 @@ async function prepare(page: Page) {
       tx.oncomplete = () => done();
     };
   }));
+  await settleHistory(page);                                                     // the saved form leaves with history.back(); a reload before that lands is aborted (net::ERR_ABORTED, hata-60)
   await page.reload();
 }
 
@@ -97,6 +99,9 @@ test('without a fresh backup the wizard offers «Αντίγραφο τώρα»: 
   const download = page.waitForEvent('download');
   await page.getByTestId('golive-backup-now').click();
   expect((await download).suggestedFilename()).toMatch(/^aloni-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  await expect(page.getByTestId('golive-backup')).toHaveAttribute('data-ok', 'no');           // hata-52: a download that started is not yet a backup
+  await expect(page.getByTestId('golive-start')).toBeDisabled();
+  await page.getByTestId('backup-confirm-yes').click();
   await expect(page.getByTestId('golive-backup')).toHaveAttribute('data-ok', 'yes');
   await expect(page.getByTestId('golive-start')).toBeEnabled();
   await expect(page.getByTestId('golive-backup-now')).toHaveCount(0);                         // nothing to offer once the backup is fresh

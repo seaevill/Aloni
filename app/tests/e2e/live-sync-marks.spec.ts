@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { settleHistory } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
 
 // E3 sync trust: every record says where it is. A parcel the server confirmed says «στάλθηκε»; a parcel written in airplane mode says «μη συγχρονισμένο» and flips to «στάλθηκε» when the signal comes back;
@@ -24,6 +25,7 @@ async function addParcel(page: Page, name: string) {
   if (await page.getByTestId('empty-state').count()) await page.getByTestId('empty-state').locator('button').click(); else await page.getByTestId('parcel-add').click();
   await page.locator('input.input').nth(0).fill(name); await page.locator('input.input').nth(1).fill('0,5');
   await page.getByTestId('parcel-save').click();
+  await settleHistory(page);                                                         // the saved form leaves with history.back(); the page is loaded again right after (hata-60)
 }
 
 async function goLive(page: Page) {
@@ -54,6 +56,14 @@ test('airplane mode: a record says «on the phone», then «sent» when the sign
   await expect(page.getByTestId('mark-sent')).toHaveCount(2, { timeout: 20_000 }); // the signal is back: it was sent
   await expect(page.getByTestId('mark-phone')).toHaveCount(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+  // ev-51: a record the server has is kept in the queue as a stub (no payload), and a reload still says «sent» from that stub alone
+  const kept = await page.evaluate(() => new Promise<Array<{ status: string; row: unknown }>>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('outbox').objectStore('outbox').getAll(); q.onsuccess = () => res(q.result as never); }; }));
+  expect(kept.filter((o) => o.status === 'acked').length).toBeGreaterThanOrEqual(2);
+  expect(kept.filter((o) => o.status === 'acked' && o.row != null)).toHaveLength(0);
+  await page.reload();
+  await page.locator('nav.tabs [data-tab="parcels"]').click();
+  await expect(page.getByTestId('mark-sent')).toHaveCount(2);
+  await expect(page.getByTestId('mark-phone')).toHaveCount(0);
 });
 
 test('a refused record says so; a tap explains it in plain Greek and says it is still on the phone', async ({ page }) => {

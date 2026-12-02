@@ -12,6 +12,41 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-02 11:06 Atina — yönetici koşusu 20261202-0906
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu, 09:00'dan sonraki ilk koşu; kod işi yerine günlük tasarım incelemesi yapıldı. Hiçbir geliştirme ajanı çalışmadı.
+2. **Senin için faydası:** Dün sabahtan bu yana birleşen ekran değişiklikleri (Σήμερα, Παραγγελίες, müşteri sayfası, işçi ekranı) tasarım planıyla karşılaştırıldı; plandan uzak kalan yerler aşağıda.
+3. **Ne denendi, ne başarısız oldu:** Ekranlar 375 px, tam sezon Demo ile açılıp ölçüldü (bu ortamda iPhone tarayıcısı yok; ölçüm Chromium ile). Ekran yüksekliği bekçisi ve «ilk ekran» testleri yerelde 6/6 yeşil. Main yeşil (son birleşme #967, bütün kontroller başarılı). Başarısız bir şey yok.
+4. **Önerim:** Sıradaki onaylı iş **hata-61** (geri tuşu kaydı, test); bir sonraki koşu onu alır.
+5. **Senden gereken karar:** (a) #922 (hata-63, SQL) birleştirme ve yükleme senin elinde; (b) #934 (Σήμερα B) için önce/sonra resmi yok, önizleme adresinden `?today=b` ile bakman gerekiyor; (c) Παραγγελίες sekmesi 5.133 px uzunluğunda ve planda bunun için bir boy hedefi yok. Bir hedef ve kısaltma işi açılsın mı?
+
+**Tasarım tutanağı (2 Aralık):**
+- «Σήμερα»: sıra plana uygun (Συνθήκες kartı: hava, 5 gün, Επανείσοδος, «Άγνωστη αναμονή», Μητρώο satırı → iki düğme → Κοπή → yükleme satırı → Εργασίες → «Τι έγινε σήμερα»). Yükseklik 2.013 px (hedef ≤ 1.800), ilk iş 1.145 px'te (hedef ≤ 1.000). Bütçeyle aynı, büyüme yok.
+- «Σήμερα» ve Παραγγελίες (sapma): «σε αναμονή» satırları koyu kırmızı ve kilitli çiziliyor. Planda koyu kırmızı ve kilit yalnız «kesme / girme» demek, bekleme için açık renk ve kum saati var → dv-30.
+- Παραγγελίες (dv-11, hata-76/79/84/88/89): plandaki sıra tutuyor, haftalık çubuklarda «λείπουν» sayısı yok (uygun). Sayfa 5.133 px ve çok sayıda «άγνωστο» satırı var, boy bütçesi yok → karar (c).
+- İşçi ekranı: 3.146 px (hedef ≤ 2.000), ilk kendi işi 1.212 px'te (hedef ≤ 450). Hâlâ sekme çubuğu ve işçi seçici var, veri kartı açık. hata-65 Επανείσοδος satırını en üste aldı (plana uygun), boy bütçesi bu yüzden kayıtlı olarak arttı → dv-22 (ertelendi).
+- Αποθήκη 6.694 px (hedef ≤ 3.500) → dv-17. Ürün sayfası 982 px (hedef ≤ 2.000, uygun). Tarla sayfası 3.002 px (hedef ≤ 2.800) → dv-20.
+- Açık önizleme [#934](https://github.com/seaevill/Aloni/pull/934) (Σήμερα B): tüm kontroller yeşil. Bu önizlemede önce/sonra resmi yok; önizleme kuralı resim istiyor. Sıra değiştirilmedi. Bu kayıt resim içermez.
+
+PR'lar: [#922](https://github.com/seaevill/Aloni/pull/922) (seni bekliyor), [#934](https://github.com/seaevill/Aloni/pull/934) (önizleme). Kod işi: 2 Aralık 2/4 (değişmedi). Yoğun mod bitti, zincirleme yok. Birleşti ≠ canlıda.
+
+## 2026-12-02 08:58 Atina — yönetici koşusu 20261202-0607
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Bulutta bazen gece saatlerinde kırmızı çıkan «Σήμερα hava satırı sayıları» testi artık beş sabit saatte (öğle, Atina gece yarısının iki yanı, kış ve yaz) deneniyor ve saatlik satırları okumadan önce bekliyor. Tarla kaydından sonra sayfayı yeniden açan yedi teste de «geri hareketi bitsin» beklemesi eklendi.
+2. **Senin için faydası:** Gece koşuları bu testler yüzünden boşuna durmasın; kırmızı görünce gerçek bir sorun olsun.
+3. **Ne denendi, ne başarısız oldu:** Asıl kırmızı burada yeniden üretilemedi (sabit saat, ilerleyen saat, yavaşlatılmış işlemci denendi); sebebi kanıtlanmadı ve bu açıkça yazıldı. Bekçi testleri kendisi çalıştırdı: 25/25 geçti, ONAY. Bulutta ilk denemede, bu işin dokunmadığı «%200 yazı boyutu» testi zaman aşımına düştü; yeniden çalıştırınca geçti. Bu bir düzeltme kanıtı değil, o test de ara sıra düşüyor olabilir. Sonunda bütün kontroller yeşil, birleşti.
+4. **Önerim:** «%200 yazı boyutu» testi bir daha düşerse ayrı bir bakım işi açalım. Sıradaki onaylı iş **hata-61** (geri tuşu kaydı, test). **hata-86** senin K2 kararını bekliyor (siparişler nereye yazılıyor: Κλούβες, Aloni ya da ikisi?), o yüzden atlandı.
+5. **Senden gereken karar:** **#922 (hata-63, arşivlenen işçinin erişimini kapatan SQL)** hazır: bekçi ONAY, bütün kontroller yeşil. Ama Codex botu son commit'e hiç yorum yazmamış. Birleştirmeyi ve «Supabase migrate (manual)» ile yüklemeyi sen yaparsın; Codex yorumunu beklemek ister misin? Ayrıca K2 kararı ve #934 (Σήμερα B önizlemesi).
+
+PR'lar: [#966](https://github.com/seaevill/Aloni/pull/966) (hata-87, birleşti), [#922](https://github.com/seaevill/Aloni/pull/922) (hata-63, seni bekliyor). Kod işi: 2 Aralık 2/4. Yoğun mod 1 Aralık'ta bitti, zincirleme yok. Birleşti ≠ canlıda.
+
+## 2026-12-02 06:15 Atina — yönetici koşusu 20261202-0306
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey değişmedi. Ara sıra sebepsiz kırmızı çıkan bir otomatik test düzeltildi: «Ανάλυση εδάφους» (toprak analizi) formunun okunabilirlik denetimi (İngilizce ekranda).
+2. **Senin için faydası:** Gece koşuları bu test yüzünden boşuna durmuyor; kırmızı görünce gerçek bir sorun var demek.
+3. **Ne denendi, ne başarısız oldu:** Takım sebebi buldu: «Kaydet»e basılırken sayfa biraz kayıyor, üstteki küçük başlık çok kısa bir sürede (0,2 saniye) beliriyor; denetim tam o anda yapılınca yazıyı soluk ölçüyordu. Bulut testinde bu an dondurularak gösterildi. Düzeltme: denetim artık başlık tam belirince yapılıyor; aynı kural, aynı yazılar, aynı diller (hiçbir şey gevşetilmedi). Bekçi ONAY verdi, tüm kontroller yeşil, birleşti. Dürüstlük notu: eski kırmızı koşudaki yazının hangisi olduğu kayıtta yoktu, sebep bu denemeyle eşleştirildi; birkaç gece izlenecek.
+4. **Önerim:** Aynı risk okunabilirlik denetimi yapan diğer 16 testte de olabilir; bekleme adımını ortak yardımcıya taşımak (onayın gerekli, aşağıda). Sıradaki onaylı iş **hata-86** (aynı sipariş hem Aloni'de hem Κλούβες'te yazılırsa).
+5. **Senden gereken karar:** Yukarıdaki 16 test için yeni iş eklensin mi? Ayrıca #922 (hata-63, eski işçinin erişimi, SQL) ve #934 (Σήμερα B önizlemesi) seni bekliyor.
+
+PR'lar: [#964](https://github.com/seaevill/Aloni/pull/964) (hata-83, birleşti). Kod işi: 2 Aralık 1/4. Yoğun mod 1 Aralık'ta bitti, bu koşu zincirlemedi. Birleşti ≠ canlıda.
+
 ## 2026-12-01 07:50 Atina — yönetici koşusu 20261201-0511
 1. **Uygulamada ne değişti:** Ekranın üstündeki «yedek alınmadı» uyarısı artık daha akıllı. Gerçek çiftlikte telefonda kayıt varken son yedek hiç yoksa ya da 7 günden eskiyse çıkıyor. Uyarıya dokununca doğrudan yedek sayfası («Αντίγραφο δεδομένων») açılıyor. Demo çiftlikte hiç görünmüyor. Yeni Yunanca söz yok, uygulamadaki mevcut sözler kullanıldı.
 2. **Senin için faydası:** Telefon bozulur ya da kaybolursa ilaçlama ve hasat kayıtların gitmesin diye yedeği unuttuğunda uygulama haber veriyor ve yedeğe tek dokunuşla götürüyor. Önceden uyarı yalnız gönderilmemiş kayıt varken çıkıyordu ve Demo'da da gereksiz görünüyordu.
