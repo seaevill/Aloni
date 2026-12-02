@@ -323,7 +323,7 @@ select (w.deleted_at is null) as live_roster_row, count(*) as rows_without_link
 - **`live_roster_row = false` satırı var** → arşivlediğin bazı işçilerin sunucudaki erişimi hâlâ açık olabilir ve 0043 bunları kapatamaz (hesabı bulamaz). Sayıyı bana gönder; onarım ayrı bir SQL dosyasıyla yapılır.
 
 ## 18. 0043 yüklenmeden ÖNCE: kimin erişimi kapanacak? (salt okunur; sen çalıştırırsın)
-**Ne zaman:** #922 birleştikten sonra, «Supabase migrate (manual)» **apply**'dan hemen önce. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Hiçbir şeyi değiştirmez. **İsimleri bana gönderme**; yalnızca kendin bak.
+**Ne zaman:** #922'yi birleştirmeden önce; istersen «Supabase migrate (manual)» **apply**'dan hemen önce bir kez daha. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Hiçbir şeyi değiştirmez. **İsimleri bana gönderme**; yalnızca kendin bak.
 
 ```sql
 select m.farm_id, m.user_id, w.name, w.deleted_at from public.farm_members m join public.workers w on w.farm_id = m.farm_id and w.user_id = m.user_id and w.deleted_at is not null
