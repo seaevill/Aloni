@@ -30,13 +30,11 @@ export function fabShift(a: { left: number; right: number; top: number; bottom: 
 }
 
 /** One round «＋» on Σήμερα in the thumb zone (bottom right, above the tab bar, 56 px): one press opens a short list of the four things the owner adds most; each row is a 56 px target. */
-export function QuickAdd({ onSpray, onHarvest, onObserve, onJob, sheet }: { onSpray: () => void; onHarvest: () => void; onObserve: () => void; onJob: () => void; /** preview B: no floating «＋»; the page's own button opens the same list (this is its state) */ sheet?: { open: boolean; set: (v: boolean) => void } }) {
-  const [own, setOwn] = useState(false);
-  const open = sheet ? sheet.open : own; const setOpen = sheet ? sheet.set : setOwn;
+export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: () => void; onHarvest: () => void; onObserve: () => void; onJob: () => void }) {
+  const [open, setOpen] = useState(false);
   const fab = useRef<HTMLButtonElement>(null);
   // While the page's own spray / harvest / job buttons (marked data-fab-yield) pass under the «＋», it hops just above or below them (the nearest spot that is free and above the tab bar), so it never covers their label. Nothing is removed.
   useEffect(() => {
-    if (sheet) return undefined;   // no floating button, nothing to place
     let queued = false; let gone = false;
     const check = () => {
       queued = false;
@@ -57,11 +55,11 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob, sheet }: { onSp
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(soon) : null;
     ro?.observe(document.body);
     return () => { gone = true; window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', soon); ro?.disconnect(); };
-  }, [!sheet]);
+  }, []);
   const go = (f: () => void) => () => { setOpen(false); f(); };
   return (
     <>
-      {!sheet && <button type="button" ref={fab} class="quick-fab" data-testid="quick-open" aria-label={t('ui.quick.open')} onClick={() => setOpen(true)}><Icon name="plus" /></button>}
+      <button type="button" ref={fab} class="quick-fab" data-testid="quick-open" aria-label={t('ui.quick.open')} onClick={() => setOpen(true)}><Icon name="plus" /></button>
       {open && (
         <DetailSheet heading={t('ui.quick.title')} onClose={() => setOpen(false)} testid="quick-menu" history={false}>
           <ListRow testid="quick-spray" icon={<IconTile name="sprayer" />} heading={t('ui.quick.spray')} onClick={go(onSpray)} />

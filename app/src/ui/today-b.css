@@ -23,3 +23,6 @@
 .b-wx { display:flex; align-items:center; gap:var(--s-3); width:100%; min-height:var(--tap); padding:var(--s-3) 0; border:0; background:none; color:var(--fg); font:inherit; font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:600; text-align:start; box-sizing:border-box; }
 .b-wx > span:nth-of-type(2) { flex:1; min-width:0; overflow-wrap:anywhere; }
 
+
+/* the old blocks this layout replaces stay in the page (their code is untouched) and are only hidden */
+html[data-b] .today > .cond, html[data-b] .today > .pair, html[data-b] .today .loads-line, html[data-b] .today .quick-fab { display:none; }

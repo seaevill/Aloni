@@ -113,3 +113,4 @@ export function CropSheet({ id, close }: SheetProps) {
     </DetailSheet>
   );
 }
+import './TodayB';   // Σήμερα preview B: loaded with this chunk, it starts itself only when the address has ?today=b (the first-load budget has no room for a hook in Today.tsx)

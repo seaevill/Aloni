@@ -2,6 +2,7 @@ import { langFromSearch } from '../auth/invite-link';
 import { effect, signal } from '@preact/signals';
 import el from './el.json';
 import uiEl from './ui.el.json';
+import type tbEl from './tb.el.json';   // the Σήμερα preview B texts: typed here, loaded with that chunk only (JS budget)
 import { TZ } from '../config';
 import { fill, pluralKey, type Params } from './plural';
 
@@ -75,7 +76,7 @@ export function setLang(l: Lang) {
 }
 
 /** Every translation key, typed from the Greek file: a typo or a missing key is a compile error. */
-export type I18nKey = keyof typeof el | keyof typeof uiEl;
+export type I18nKey = keyof typeof el | keyof typeof uiEl | keyof typeof tbEl;
 
 const lookup = (key: string) => dictionaries[lang.value][key] ?? dictionaries.el[key] ?? key;
 

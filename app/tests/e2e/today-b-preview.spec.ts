@@ -33,19 +33,19 @@ for (const width of [320, 375, 390, 430]) {
     }
     if (width >= 375) for (const id of ['b-orders', 'b-jobs']) expect(Math.max(...bottoms(await boxes(page, `[data-testid="${id}"]`))), `${id} inside ${FOLD} px`).toBeLessThanOrEqual(FOLD);
     // no overlap between the first-screen blocks, no sideways scroll
-    const blocks = [...await boxes(page, '[data-testid="rei-line"]'), ...await boxes(page, '[data-testid="b-unknown-group"]'), ...await boxes(page, '[data-testid="b-ledger"] > *'), ...await boxes(page, '.b-pair > *'), ...await boxes(page, '[data-testid="b-weather"]')];
+    const blocks = [...await boxes(page, '[data-testid="b-rei"]'), ...await boxes(page, '[data-testid="b-unknown-group"]'), ...await boxes(page, '[data-testid="b-ledger"] > *'), ...await boxes(page, '.b-pair > *'), ...await boxes(page, '[data-testid="b-weather"]')];
     for (let i = 0; i < blocks.length; i += 1) for (let j = i + 1; j < blocks.length; j += 1) expect(meet(blocks[i]!, blocks[j]!), `blocks ${i} and ${j} overlap`).toBe(false);
     expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'no sideways scroll').toBe(true);
     const text = await page.locator('main').innerText();
     expect(text).not.toMatch(/λείπ(ουν|ει)/);
-    await expect(page.getByTestId('quick-open')).toHaveCount(0);   // nothing floats over Σήμερα in this preview
+    await expect(page.getByTestId('quick-open')).toBeHidden();   // nothing floats over Σήμερα in this preview
     await expect(page.getByTestId('b-held')).toContainText(/\d{2}:\d{2}/);   // the first wait end carries its time
   });
 }
 
 test('B: a planting on Πευκάκια (re-entry line) is never «ελεύθερη»; the numbers come with their rows', async ({ page }) => {
   await seasonDemoB(page, 375);
-  await expect(page.locator('[data-testid="rei-line"]', { hasText: 'Πευκάκια' })).toHaveCount(1);
+  await expect(page.locator('[data-testid="b-rei"]', { hasText: 'Πευκάκια' })).toHaveCount(1);
   const rows = page.getByTestId('cut').filter({ hasText: 'Πευκάκια' });
   expect(await rows.count()).toBeGreaterThan(0);
   expect(await rows.allInnerTexts()).not.toEqual(expect.arrayContaining([expect.stringMatching(/ελεύθερ/i)]));
