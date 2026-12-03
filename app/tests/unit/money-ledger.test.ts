@@ -23,6 +23,57 @@ describe('parseCents: euro text → whole cents, never guessed', () => {
   });
 });
 
+describe('parseCents: Greek thousands dot with a decimal comma (ev-43)', () => {
+  it('reads «1.250,50» when the comma proves the dot is a thousands mark', () => {
+    expect(parseCents('1.250,50')).toEqual({ known: true, value: 125050 });
+    expect(parseCents('12.345,6')).toEqual({ known: true, value: 1234560 });
+    expect(parseCents('1.250,5')).toEqual({ known: true, value: 125050 });
+    expect(parseCents(' 1.250,50 ')).toEqual({ known: true, value: 125050 });
+    expect(parseCents('999.999,99')).toEqual({ known: true, value: MAX_CENTS });
+    expect(parseCents('1250,50')).toEqual({ known: true, value: 125050 });   // as before
+    expect(parseCents('1.000,00')).toEqual({ known: true, value: 100000 });
+  });
+  it('keeps every cent: integer digits only, no float on the way (0,1 + 0,2 style values)', () => {
+    expect(parseCents('0,1')).toEqual({ known: true, value: 10 });
+    expect(parseCents('0,2')).toEqual({ known: true, value: 20 });
+    expect(parseCents('0,30')).toEqual({ known: true, value: 30 });
+    expect((parseCents('0,1') as { value: number }).value + (parseCents('0,2') as { value: number }).value).toBe((parseCents('0,3') as { value: number }).value);
+    expect(parseCents('9.999,99')).toEqual({ known: true, value: 999999 });
+    expect(parseCents('99.999,99')).toEqual({ known: true, value: 9999999 });
+    expect(parseCents('123.456,78')).toEqual({ known: true, value: 12345678 });
+  });
+  it('without a comma «1.250» stays refused (1 or 1250?), and malformed grouping is never guessed', () => {
+    for (const bad of ['1.000', '1.250', '12.345', '1.250.000', '1.25,50', '12.34.567,00', '1..250,50', '1.250,', '.250,50', '1.2500,50', '01.250,50', '0.250,50', '1.250,555', '1.250,50,5', '1,250.50', '1.250,50 €', '-1.250,50', '1.250,00.5', '1 250,50', '1.250,5a', '1.2,50', '1000.250,50', '1.000.000,00']) expect(parseCents(bad).known, bad).toBe(false);
+  });
+  it('the refusal keeps its reason', () => {
+    expect(parseCents('1.25,50')).toEqual({ known: false, reason: 'invalid' });
+    expect(parseCents('1.250')).toEqual({ known: false, reason: 'invalid' });
+  });
+});
+
+describe('formatMoney: thousands dot is a string operation, the same in every engine (ev-43)', () => {
+  it('groups every size, all by hand (no Intl: el-GR prints «1250,50» for 4 digits in some ICU builds)', () => {
+    lang.value = 'el';
+    expect(formatMoney(125050)).toBe('1.250,50\u00A0€');
+    expect(formatMoney(99999999)).toBe('999.999,99\u00A0€');
+    expect(formatMoney(100000)).toBe('1.000,00\u00A0€');
+    expect(formatMoney(99999)).toBe('999,99\u00A0€');
+    expect(formatMoney(123456789)).toBe('1.234.567,89\u00A0€');
+    expect(formatMoney(-125050)).toBe('−1.250,50\u00A0€');
+    lang.value = 'en';
+    expect(formatMoney(125050)).toBe('1,250.50\u00A0€');
+    lang.value = 'el';
+  });
+  it('round trip: what the owner reads on screen types back to the same cents', () => {
+    lang.value = 'el';
+    for (const c of [1, 5, 99, 100, 4550, 99999, 100000, 125050, 1234560, 9999999, MAX_CENTS]) {
+      const shown = formatMoney(c).replace(/\u00A0€$/, '');
+      expect(parseCents(shown), shown).toEqual({ known: true, value: c });
+      expect(parseCents(formatMoney(c, { group: false }).replace(/\u00A0€$/, '')), shown).toEqual({ known: true, value: c });
+    }
+  });
+});
+
 describe('formatMoney: cents → text, nothing rounded', () => {
   it('prints two decimals with the language separator and a real minus', () => {
     lang.value = 'el';

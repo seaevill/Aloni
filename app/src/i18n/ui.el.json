@@ -674,7 +674,7 @@
   "ui.money.note": "Σημείωση",
   "ui.money.amount": "Ποσό σε €",
   "ui.money.save": "Αποθήκευση",
-  "ui.money.err.amount": "Γράψε ποσό όπως 45,50 ή 1200 (όχι 1.000: είναι ασαφές).",
+  "ui.money.err.amount": "Γράψε ποσό όπως 45,50, 1.250,50 ή 1200 (όχι 1.000: είναι ασαφές).",
   "ui.money.err.category": "Διάλεξε κατηγορία.",
   "ui.money.err.day": "Η ημερομηνία δεν υπάρχει.",
   "ui.money.history": "Ιστορικό",

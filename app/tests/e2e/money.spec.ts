@@ -82,3 +82,29 @@ test('Ταμείο: a cancelled entry is listed under «Ακυρωμένες ε�
   await expect(net).toHaveText('292,60 €');
   await expect(page.getByTestId('money-cancelled')).toHaveCount(0);
 });
+
+// ev-43: «1.250,50» (thousands dot + decimal comma) is read; «1.250» without a comma stays refused; big amounts show the Greek thousands dot.
+test('Ταμείο: «1.250,50» is accepted and shown with the thousands dot, «1.250» and a bad grouping stay refused (375 px)', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-16T10:00:00Z'));
+  await page.goto('/');
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-money').click();
+  const net = page.getByTestId('money-total').locator('.ds-bignum-value');
+  await expect(net).toHaveText('292,60 €');
+
+  await page.getByTestId('money-add-in').click();
+  await page.getByTestId('money-cat-sale').click();
+  for (const bad of ['1.250', '1.25,50', '1..250,50']) {
+    await page.getByTestId('money-amount').fill(bad);
+    await page.getByTestId('money-save').click();
+    await expect(page.getByTestId('money-error'), bad).toBeVisible();
+  }
+  await page.getByTestId('money-amount').fill('1.250,50');
+  await page.getByTestId('money-save').click();
+  await expect(net).toHaveText('1.543,10 €');                                        // 292,60 + 1.250,50, to the cent
+  await expect(page.getByTestId('money-entry').filter({ hasText: '1.250,50' })).toHaveCount(1);
+  await expect(page.getByTestId('money-in')).toContainText('1.940,50');             // 480 + 210 + 1.250,50, summed as cents
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
+});
