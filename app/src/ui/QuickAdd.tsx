@@ -30,6 +30,20 @@ export function fabShift(a: { left: number; right: number; top: number; bottom: 
   return free[0];
 }
 
+const area = (a: { left: number; right: number; top: number; bottom: number }, r: { left: number; right: number; top: number; bottom: number }, d: number) => Math.max(0, Math.min(a.right, r.right) - Math.max(a.left, r.left)) * Math.max(0, Math.min(a.bottom + d, r.bottom) - Math.max(a.top + d, r.top));
+
+/** hata-103: where the «＋» goes when fabShift found no free spot. It never hides (it is the owner's only way to Παρατήρηση): of the places that stay on screen above the tab bar (where CSS puts it, the screen edges, and every edge of a box) it takes the one that covers the least safety text (`keep`: REI / PHI / «άγνωστο» lines), then the least of the page's buttons, then the shortest move. The covered button stays reachable: the page scrolls under the «＋». */
+export function fabFallback(a: { left: number; right: number; top: number; bottom: number }, rects: { left: number; right: number; top: number; bottom: number }[], keep: { left: number; right: number; top: number; bottom: number }[], tabTop: number): number | undefined {
+  const limit = tabTop - GAP; const all = [...rects, ...keep];
+  const covered = (list: typeof rects, d: number): number => { let n = 0; for (const r of list) n += area(a, r, d); return n; };
+  const cost = (d: number) => ({ k: covered(keep, d), p: covered(rects, d), m: Math.abs(d) });
+  const best = [0, GAP - a.top, limit - a.bottom, ...all.flatMap((r) => [r.top - GAP - a.bottom, r.bottom + GAP - a.top])]
+    .filter((d) => a.top + d >= GAP && a.bottom + d <= limit)
+    .map((d) => ({ d, c: cost(d) }))
+    .sort((x, y) => (x.c.k !== y.c.k ? x.c.k - y.c.k : x.c.p !== y.c.p ? x.c.p - y.c.p : x.c.m - y.c.m))[0];
+  return best?.d;   // none on screen (the screen is shorter than the «＋»): it stays where CSS puts it
+}
+
 /** Whether the short add list is open. Shared so that another layout of Σήμερα (the ?today=b preview) opens the SAME list directly, without a parallel add flow; the «＋» below stays the one place that draws it. */
 export const quickAddOpen = signal(false);
 
@@ -46,10 +60,13 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       const f = fab.current; const nav = document.querySelector('nav.tabs'); if (gone || !f || !nav) return;
       f.style.removeProperty('--fab-dy');   // measure where CSS puts it, then hop
       const own = f.getBoundingClientRect(); const rects = [...document.querySelectorAll('[data-fab-yield]')].flatMap(yieldBoxes).map((r) => ({ left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }));      // a little room: WebKit lets a wrapped line run past its button
-      const dy = fabShift(own, rects, nav.getBoundingClientRect().top);
-      if (dy !== undefined) f.style.setProperty('--fab-dy', dy + 'px');
-      f.classList.remove('quick-fab-away');
-      f.classList.toggle('quick-fab-away', rects.some((r) => hits(f.getBoundingClientRect(), r, 0)));      // still on one of those buttons after the hop (no free spot): the «＋» steps out of the way until the page moves on
+      const tabTop = nav.getBoundingClientRect().top;
+      const dy = fabShift(own, rects, tabTop);
+      const over = dy === undefined && rects.some((r) => hits(own, r, 0));   // hata-103: no free spot. The «＋» stays (never hidden) and sits over the page where it covers the least
+      const keep = over ? [...document.querySelectorAll('[data-fab-keep]')].map((e) => e.getBoundingClientRect()).map((r) => ({ left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD })) : [];
+      const to = over ? fabFallback(own, rects, keep, tabTop) : dy;
+      if (to !== undefined && to !== 0) f.style.setProperty('--fab-dy', to + 'px');
+      f.toggleAttribute('data-fab-over', over);
       f.dataset.fabFor = placedFor();
     };
     const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };

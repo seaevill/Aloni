@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { fabShift } from '../../src/ui/QuickAdd';
+import { fabFallback, fabShift } from '../../src/ui/QuickAdd';
 
 const box = (left: number, top: number, right: number, bottom: number) => ({ left, top, right, bottom });
 const fab = box(300, 520, 356, 576);
@@ -31,5 +31,28 @@ describe('fabShift (hata-2): the «＋» hops clear of the page buttons', () => 
   });
   it('a button on the left half does not move it', () => {
     expect(fabShift(fab, [box(16, 500, 170, 600)], 610)).toBeUndefined();
+  });
+});
+
+describe('fabFallback (hata-103): with no free spot the «＋» stays, over the page, clear of safety text', () => {
+  const wall = box(0, 0, 375, 610);
+  it('with nothing to keep clear of it stays where CSS puts it', () => {
+    expect(fabShift(fab, [wall], 610)).toBeUndefined();
+    expect(fabFallback(fab, [wall], [], 610)).toBe(0);
+  });
+  it('moves off a line of safety text that sits on its place, and stays on screen above the tab bar', () => {
+    const keep = box(290, 510, 366, 586);
+    const d = fabFallback(fab, [wall], [keep], 610);
+    expect(d).toBeDefined(); expect(d).not.toBe(0);
+    expect(fab.top + d! >= 8 && fab.bottom + d! <= 610 - 8).toBe(true);
+    expect(fab.top + d! >= keep.bottom || fab.bottom + d! <= keep.top).toBe(true);
+  });
+  it('never leaves the screen whatever the safety text does (escape attempt)', () => {
+    for (let top = -80; top < 700; top += 7) {
+      const d = fabFallback(fab, [wall], [box(0, top, 375, top + 90)], 610);
+      expect(d).toBeDefined();
+      expect(fab.top + d!).toBeGreaterThanOrEqual(8);
+      expect(fab.bottom + d!).toBeLessThanOrEqual(610 - 8);
+    }
   });
 });
