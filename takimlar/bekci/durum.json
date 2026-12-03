@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1043",
-    "sha": "86cf778868c50620fc3cf39f861ab438a3c76f39",
-    "takim": "aloni-gelistirme (hata-130)",
-    "karar": "ONAY. Birikimli liste (main 180/24'ten bu kayda, 4 ONAY + 0 RED = 184/24): #1041 ONAY 78136d3, #1041 ONAY 97d9ae0 (notların uygulanması), #1042 ONAY 58fc061 (hata-129), #1043 ONAY 86cf778 (hata-130)."
+    "pr": "1045",
+    "sha": "1d3705b537692f470a904a2bedf3a1de378c1c84",
+    "takim": "aloni-gelistirme (hata-131)",
+    "karar": "ONAY. Birikimli liste (main 184/24'ten bu kayda, 2 ONAY + 1 RED = 186/25): #1044 ONAY 93e21f0; #1045 RED e0e41e4 (bilinmeyen önceki uygulama sayısında kayda kanıtlanmamış max_apps_exceeded yazılıyor, denetim defterine ve makine çıktısına gidiyordu), #1045 ONAY 1d3705b."
   },
   "denetim_sayaci": {
-    "onay": 184,
-    "red": 24
+    "onay": 186,
+    "red": 25
   }
 }
