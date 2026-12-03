@@ -9,9 +9,9 @@ import { cratesByCrop, mondayOf, weekUpTo, parseBackup, suggestCropMap, type Klo
 import { sowHint, supplyByCrop, type SowHint } from '../orders/available';
 import { copyText, dispatchDay, dispatchText } from '../orders/dispatch';
 import { athensToday } from '../plantings/planting';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 
-const SOW_TEXT: Record<SowHint, () => string> = { ready: () => '', held: () => t('orders.sow.held'), none: () => t('orders.sow.none') };
+const SOW_TEXT: Record<SowHint, () => string> = { ready: () => '', held: () => t('orders.sow.held'), unknown: () => '', none: () => t('orders.sow.none') };
 const DAY = 86_400_000;
 /** For the plural word only: one crate or less reads «κλούβα», anything above it «κλούβες» (1½ κλούβες, ½ κλούβα). */
 const oneOrMore = (n: number): number => (n <= 1 ? 1 : 2);
@@ -54,13 +54,13 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
   const now = cratesByCrop(thisWeek === undefined ? undefined : orders?.weeks[thisWeek], map);
   const sameDay = (new Date(`${today}T00:00:00Z`).getUTCDay() + 6) % 7;      // today's place in the week, 0 = Monday (calendar part, no rounding): last week is counted only up to it (like with like)
   const before = cratesByCrop(lastWeek === undefined || !orders ? undefined : weekUpTo(orders, lastWeek, sameDay), map);
-  const supply = supplyByCrop(new Date().toISOString(), crops.rows ?? [], plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], harvests.rows ?? [], labels.rows ?? []);
+  const supply = supplyByCrop(new Date().toISOString(), crops.rows ?? [], plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], harvests.rows ?? [], labels.rows ?? [], anyFailed(crops, plantings, links, sprays, labels));      // hata-129: a table that could not be read makes every crop's supply unknown, never free
   const slugs = CATALOG.filter((c) => now.bySlug[c.slug] !== undefined || before.bySlug[c.slug] !== undefined);
   const date = shiftDay(today, offset);
   const clients = dispatchDay(orders, map, date);
   const dispatchTxt = dispatchText(clients, { header: t('dispatch.header', { day: dayLabel(date).replace(/\u00A0/g, ' ') }), total: (q, n) => tn('dispatch.total', oneOrMore(n), { q }) });
   const copy = async () => setCopied(await copyText(dispatchTxt, { share: typeof navigator.share === 'function' ? (d) => navigator.share(d) : undefined, clipboard: navigator.clipboard }));
-  const heldSlug = (slug: string | undefined): boolean => { const s = slug === undefined ? undefined : supply[slug]; return s !== undefined && s.free === 0 && s.held + s.unknown > 0; }; // nothing free but something held or unknown: shown in red, never counted as supply
+  const heldSlug = (slug: string | undefined): boolean => { const s = slug === undefined ? undefined : supply[slug]; return s !== undefined && s.free === 0 && (s.unreadable === true || s.held + s.unknown > 0); }; // nothing free but something held or unknown: shown in red, never counted as supply
   const weeksAhead = thisWeek === undefined ? [] : [0, 1, 2, 3].map((k) => shiftDay(thisWeek, 7 * k));
   const perWeek = weeksAhead.map((w) => cratesByCrop(orders?.weeks[w], map));
   const fourSlugs = CATALOG.filter((c) => perWeek.some((w) => w.bySlug[c.slug] !== undefined));
@@ -124,10 +124,10 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
           <section class="card" key={c.slug} data-testid={`orders-${c.slug}`}>
             <strong>{cropName(c, lang.value)}</strong>
             <p data-testid={`orders-${c.slug}-week`}>{t('orders.line.week', { a: crates(now.bySlug[c.slug]), b: crates(before.bySlug[c.slug]) })}</p>
-            <p data-testid={`orders-${c.slug}-free`}>{t('orders.line.free', { n: crates(s?.free), c: crates(s?.cut7) })}</p>
+            <p data-testid={`orders-${c.slug}-free`}>{t('orders.line.free', { n: crates(s?.unreadable ? undefined : s?.free), c: crates(s?.cut7) })}</p>
             {s && s.noTime > 0 && <p class="muted" data-testid={`orders-${c.slug}-notime`}>{tn('ui.harvest.notime', s.noTime)}</p>}
-            {s && s.held + s.unknown > 0 && <p class="muted" data-testid={`orders-${c.slug}-held`}>{t('orders.held', { n: formatCrates(s.held + s.unknown) })}</p>}
-            {hint !== 'ready' && <p class="msg" role="status" data-testid={`orders-${c.slug}-sow`}>{SOW_TEXT[hint]()}</p>}
+            {s && !s.unreadable && s.held + s.unknown > 0 && <p class="muted" data-testid={`orders-${c.slug}-held`}>{t('orders.held', { n: formatCrates(s.held + s.unknown) })}</p>}
+            {hint !== 'ready' && hint !== 'unknown' && <p class="msg" role="status" data-testid={`orders-${c.slug}-sow`}>{SOW_TEXT[hint]()}</p>}
           </section>
         );
       })}

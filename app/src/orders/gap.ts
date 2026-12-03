@@ -17,7 +17,7 @@ export interface CropFacts {
 }
 
 export function cropFacts(slug: string, ordered: number, cutToday: number, line: StoreLine | undefined, supply: CropSupply | undefined): CropFacts {
-  return { slug, ordered, inStore: line !== undefined && line.store > 0 ? line.left : undefined, cutToday, noCut: supply !== undefined && supply.free === 0 && supply.held + supply.unknown > 0 };
+  return { slug, ordered, inStore: line !== undefined && line.store > 0 ? line.left : undefined, cutToday, noCut: supply !== undefined && supply.free === 0 && (supply.unreadable === true || supply.held + supply.unknown > 0) };
 }
 
 const sumOf = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, Number('0'));
