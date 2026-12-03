@@ -2387,9 +2387,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1029): işçi kabuğunda reddedilen kayıt satırı (role=alert): sayı, ne reddedildi, «sahibe söyleyin; kayıt kaybolmadı». claim_job «taken» sayım dışı (kendi satırı var). Yalnız red varken çizilir (ilk karede yer kaplamaz), sahip listesiyle aynı SYNC_CONNECTED kapısı, yeniden yüklemede durur; kayıt silinmez, yeniden gönderilmez. Kırmızı-önce e2e gerçek outbox → apply_ops 42501 → markRejected yolunu sürer (yalnız sunucu taklit). hi.json'a ajanın yazdığı tek cümle (rejected.fix.tell_owner; hi-coverage testi zorunlu kıldı; DECISIONS 2026-11-19 «προς έλεγχο» kuralı içinde); rejected.what.* Hintçede Yunancaya düşer. Bütçeler yükseltilmedi; ilk yük +105 B. Eksik (sonraki iş): docs/i18n/hi-review.md satırı ve hi-print.html yeniden üretimi.",
+        "pr": 1029
+      },
       "gosterim": false
     },
     {

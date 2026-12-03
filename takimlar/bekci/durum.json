@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "yok (kanıt doğrulaması, dal 1203-hata-90-observation-red)",
-    "sha": "6e0a39cd07bf0247cfca995050ff66c9ae54eb4c",
-    "takim": "aloni-gelistirme (hata-90 kanıtı)",
-    "karar": "DOĞRULANDI (hata-90 kanıtı, bekçinin kendi yerel PostgreSQL'inde). Bu kayıtta sayılan koşular: #1025 RED (57d77cf, «okumadan önce yazılan korunur» iddiası yanlış), #1025 ONAY (2bf2c55), #1025 ONAY (93ada64, kayıt birleştirmesi); #1026 ONAY (352a91e), #1026 ONAY (2ac86ff, DECISIONS düzeltmesi); #1027 RED (e511b3e, CI: season-calendar testi Demo yüklenirken açılan sayfanın kapanması); hata-90 kanıtı DOĞRULANDI."
+    "pr": "1029",
+    "sha": "14bc6c8aa6fbf42e20d7a57e451e85b3f0717a4c",
+    "takim": "aloni-gelistirme (hata-125)",
+    "karar": "ONAY. Bu kayıtta sayılan koşular: #1025 RED (57d77cf), #1025 ONAY (2bf2c55), #1025 ONAY (93ada64); #1026 ONAY (352a91e), #1026 ONAY (2ac86ff); #1027 RED (e511b3e, CI: season-calendar); hata-90 kanıtı DOĞRULANDI; #1029 ONAY (14bc6c8)."
   },
   "denetim_sayaci": {
-    "onay": 162,
+    "onay": 163,
     "red": 18
   }
 }
