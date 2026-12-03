@@ -110,8 +110,8 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
         <span class="field-head"><strong>{l.crop}</strong><span class="muted">{l.parcel}</span>{ring && <WaitRing daysLeft={ring.daysLeft} percent={ring.percent} />}{!explain && badge}</span>
         {lastLine !== '' && <small data-testid="cut-last">{lastLine}</small>}
         {explain && badge}
-        {l.state === 'from' && l.source === 'manual' && <small data-testid="cut-source-manual">{sourceText(l.source)}</small>}
-        {l.late && <span class="badge warn" data-testid="cut-late">{t('cut.late')}</span>}
+        {l.state === 'from' && l.source === 'manual' && <small data-testid="cut-source-manual" data-fab-keep>{sourceText(l.source)}</small>}
+        {l.late && <span class="badge warn" data-testid="cut-late" data-fab-keep>{t('cut.late')}</span>}
       </span>
     </button>
   );
@@ -133,8 +133,8 @@ function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; ring
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
       {attention.length > 0 && (
         <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
-          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
-          {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
+          <summary data-testid="today-held" data-fab-keep><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
+          {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source" data-fab-keep>{sourceText('label')}</small>}
           {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
         </details>
       )}
@@ -233,7 +233,7 @@ export function Today() {
             </div>
           )}
           {urgent && (
-            <div class="cond-line urgent-line" data-testid="urgent" aria-label={t('today.urgent')}>
+            <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep aria-label={t('today.urgent')}>
               <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
               <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
               <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
