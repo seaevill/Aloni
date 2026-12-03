@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1005",
-    "sha": "d303f51fbe459abedc9d0671379370c1b60549ca",
-    "takim": "aloni-gelistirme (ev-43)",
-    "karar": "ONAY (main birleştirmesi sonrası yeniden teyit; kod 6d8f6ab ile bayt bayt aynı, CI yeşil). Bu kayıtta sayılan koşular: #1003 RED, RED, ONAY; #1004 ONAY; #1005 RED (yalnız CI), ONAY, ONAY; #1006 ONAY."
+    "pr": "1008",
+    "sha": "f311a2b744766701d26c3a1ef005faad1756b2d8",
+    "takim": "aloni-gelistirme (ev-48)",
+    "karar": "ONAY (üçüncü inceleme; O4 WebKit bütçesi içinde, CI yeşil). Bu kayıtta sayılan koşular: #1008 RED (dal çakışık, CI yok), RED (O4 kaydırma), ONAY; #1009 ONAY."
   },
   "denetim_sayaci": {
-    "onay": 142,
-    "red": 11
+    "onay": 144,
+    "red": 13
   }
 }

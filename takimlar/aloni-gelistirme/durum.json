@@ -2602,11 +2602,11 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR açık (#1009), bekçi bekliyor. Genel satır «άγνωστο» (el/tr/en), neden yalnız ürün satırında; `changed` için uygulamanın mevcut «Άλλαξε μετά την υπογραφή» ifadesi kullanıldı (yeni terim yok, bekleyen_kararlar gerekmedi). Birim + e2e önce kırmızı; ilk yükleme 207.208 gzip (bütçe 209.000). Gösterim; kapı değişmedi.",
+        "sonuc": "Birleşti (#1009, 90a7c2d): «Δείτε γιατί» genel satırı nötr «Τέλος αναμονής: άγνωστο», neden yalnız ürün satırında; imzadan sonra değişmiş etiket için ayrı neden «η ετικέτα άλλαξε μετά την υπογραφή» (uygulamanın labeluse.status.changed ifadesi; yeni terim yok). Sınıflama uygulamanın kendi statusOf fonksiyonunu kullanır.",
         "pr": 1009
       },
       "gosterim": true
@@ -2615,6 +2615,30 @@
       "id": "hata-105",
       "baslik": "[Hata, düşük] İngilizce ekranda tutarlar «1,250.50 €» gösteriliyor ama tutar girişi yalnız Yunanca biçimi («1.250,50» / «1250,50») kabul ediyor; ekranda görüneni aynen geri yazan İngilizce kullanıcı reddediliyor. CLAUDE.md «Greek date/number formats» der: ya her dilde Yunanca biçim gösterilsin ya da girişteki örnek/ipucu gösterilen biçimle tutarlı olsun. Belirsiz girdi yine kabul edilmez (DECISIONS 2026-11-17).",
       "kaynak": "ev-43 geliştirici notu (#1005), 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-106",
+      "baslik": "[Erişilebilirlik] ev-48 ile Ayarlar'daki «Η επίδειξη φορτώθηκε.» satırı (role=status) kalktı; Demo yüklenince Σήμερα açılıyor ama ekran okuyucuya «yüklendi» diyen canlı bölge yok (demo-banner yalnız role=note) ve odak kayboluyor. Σήμερα açıldığında bir kez duyurulan role=status (yalnız Demo yüklemesinden hemen sonra) ve odağın anlamlı bir yere gitmesi; e2e: duyuru metni bir kez, sonra yok. Yunanca yalnız sözlükten.",
+      "kaynak": "bekçi #1008 notu, 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-107",
+      "baslik": "[Test hijyeni, küçük] app/tests/unit/wait-cause.test.ts içinde iki test birebir kopya («changed» ve «unsigned next to changed» ikişer kez); kopyalar silinsin, kapsam değişmesin.",
+      "kaynak": "bekçi #1009 notu, 2026-12-03",
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
@@ -2780,11 +2804,11 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 3,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR #1008 açık. Parça 1 (hasat formunda «Επιστροφή» çubuğu) zaten main'de: HarvestForm sahip tarafında BackBar var, dt-4-headers.spec.ts «harvest form» bunu sınıyor; işçi formu bir sekme olduğu için çubuk yok (bilerek). Parça 2: tek CrateCounter bileşeni (sahip: yazılabilir sayı, işçi: salt gösterim; aynı düğmeler/kimlikler/72 px; kurallar aynı: +1/+5/+10, −1 alt sınır 1, üst sınır 9999). Parça 3: kendi kaydı için bildirim yok (iş satırı tek adımda bitmiş doğduysa created_at=updated_at → sahibe 'done' bildirimi gitmez; işçi tamamladıysa gider). Parça 4: ayarlardan Demo yüklenince Σήμερα açılır (yalnız kullanıcı hâlâ ayarlardaysa; yüklenirken alt çubuktan başka sekmeye dokunmak kazanır). Kırmızı önce: notices+crate-counter birim, ev-48-after-demo, harvest-steps ikili sayaç, bell kendi ilaçlama (temel yapıda kırmızı doğrulandı). İlk-yükleme 207.217 (sınır 209.000; main 207.175). Bekçi 2. RED (O4 kaydırma bütçesi, CI WebKit: 482, WebKit bütçesi 450): sayaç yazılabilir sayı için başlığı sayının altına, 72 px'lik satırın içine aldı (aynı bileşen, aynı kurallar/kimlikler/72 px düğmeler); form 32 px kısaldı, bütçe dosyasına dokunulmadı.",
+        "sonuc": "Birleşti (#1008, c31b949), iki bekçi RED'inden sonra (1: dal çakışık, CI koşmadı; 2: task-budgets O4 WebKit kaydırması 482 > 450±%5). Parça 1 zaten main'deydi (HarvestForm BackBar). Parça 2: sahip ve işçi hasat formunda tek CrateCounter (aynı stepCrates kuralları, 72 px düğmeler; sahip değişkeninde açıklama satırı sayaç satırının içinde, form ev-48 öncesinden 3 px kısa). Parça 3: doğuştan bitmiş iş (created_at = updated_at) sahibe «yapıldı» bildirimi vermez; işçi iş satırı açamadığı için işçinin tamamlaması bildirim vermeye devam eder. Parça 4: Demo yüklenince Σήμερα açılır (yalnız başarılı yüklemede).",
         "pr": 1008
       }
     },
