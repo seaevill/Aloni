@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-4: on the four tabs (and Άλλα) with the full-season Demo, no visible text is smaller than 14 px or heavier than 700, every size is a step of the scale, and the page really uses the system font.
 const SCALE = [34, 28, 20, 17, 16, 14];
@@ -34,7 +35,7 @@ test('no text below 14 px or above weight 700, every size on the scale, system f
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   for (const tab of ['today', 'crops', 'parcels', 'stock', 'more']) {
     await goTab(page, tab);

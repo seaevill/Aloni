@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-21 (docs/design/v2/PLAN.md §5, council S12): the Φυτά and Χωράφια lists. A crop row: the crop's picture, its name, ONE status chip, the crates cut in the last 7 days (only when a readable number is logged: never a zero)
 // and the names of the fields it grows on. A field row: the chip says «1 από 2 ελεύθερες» when only some plantings are free; the word «Έτοιμο για κοπή» is gone («Χωρίς αναμονή»). A waiting planting is never counted as free.
@@ -11,7 +12,7 @@ async function season(page: Page, tab: 'crops' | 'parcels'): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, tab);
 }

@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { setup, spray } from './helpers/farm';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-8 (+ hata-18): the Κοπή block of Σήμερα. The big «Για κοπή σήμερα» number is the block's header; the plantings that are free to cut come first and OPEN
 // (crop · field · last harvest · crates); the waiting and the unknown ones sit behind ONE count row and keep their drawn lock + text when it is opened; fields without a planting are ONE muted line.
@@ -12,7 +13,7 @@ async function seasonDemo(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();

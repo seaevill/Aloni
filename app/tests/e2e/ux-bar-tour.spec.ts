@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { goTab, openOrders } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
+import { loadDemoAndSettle } from './helpers/demo';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 
 // UX bar on the screens ux-bar.spec.ts never opens (ev-13): detail screens, sheets, forms and the worker tabs, with the full-season Demo.
@@ -49,7 +50,7 @@ test('UX bar on detail screens, sheets, forms and worker tabs with the season De
   const seen: string[] = [];
   const visited: string[] = [];
   const at = async (name: string) => { visited.push(name); seen.push(...(await audit(page, name))); };
-  await goTab(page, 'more'); await page.getByTestId('open-settings').click(); await page.getByTestId('demo-season-load').click();
+  await goTab(page, 'more'); await page.getByTestId('open-settings').click(); await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
 
   // tomorrow's orders (a Κλούβες file for the Demo farm's crops) so that «Αύριο φεύγουν» has rows to open

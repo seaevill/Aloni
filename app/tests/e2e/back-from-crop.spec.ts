@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-37: a crop page opened from a planting row on a field's page goes BACK to that field's page (not to the Φυτά list); the Φυτά → crop → back path stays as it was.
 
@@ -9,7 +10,7 @@ async function demo(page: Page): Promise<string[]> {
   await fixClock(page);
   const errors = await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();   // the Demo season: fields with plantings
+  await loadDemoAndSettle(page, 'demo-season-load');   // the Demo season: fields with plantings
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   return errors;
 }

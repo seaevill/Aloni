@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-2: the floating «＋» on Σήμερα must never sit on top of the page's own buttons (spray, harvest, plan a job) while it can be tapped.
 // Walk the whole page from top to bottom: at every scroll step the «＋» is either out of the way hops clear of them; its rectangle never meets any of those buttons.
@@ -53,7 +54,7 @@ for (const width of [320, 375, 390]) {
     await page.setViewportSize({ width, height: 667 });
     await page.goto('/');
     await openSettings(page);
-    await page.getByTestId('demo-season-load').click();
+    await loadDemoAndSettle(page, 'demo-season-load');
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
     for (const id of TEXT) await expect(page.getByTestId(id), `${id} is on the page`).toBeAttached();

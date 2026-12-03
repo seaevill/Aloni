@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openOrders, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 import { closeSheetAndSettle } from './helpers/sheet';
 import { Count } from './helpers/tap-count';
 import { overBudget, type BudgetFile, type Measured } from '../helpers/tap-budget';
@@ -22,7 +23,7 @@ async function ownerStart(page: Page, instant = NOON): Promise<Count> {
   await fixClock(page, instant);
   await iphone(page);
   await openSettings(page);
-  await tid(page, 'demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(tid(page, 'demo-banner')).toBeVisible();
   await goTab(page, 'today');
   await expect(tid(page, 'cut-today')).toBeVisible();

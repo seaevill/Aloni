@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-57 (QA F8): offline, the chip sat over the title of Σήμερα («Σήμερ») and, scrolled, over the content. It has its own place now: it never overlaps the title or any text.
 type Box = { x: number; y: number; w: number; h: number };
@@ -30,7 +31,7 @@ for (const width of [320, 375, 390, 430]) {
       await page.addInitScript((l) => { try { localStorage.setItem('lang', l); } catch { /* none */ } }, lang);
       await iphone(page);
       await openSettings(page);
-      await page.getByTestId('demo-season-load').click();
+      await loadDemoAndSettle(page, 'demo-season-load');
       await page.locator('nav.tabs [data-tab="today"]').click();
       await expect(page.getByTestId('today-counts')).toBeVisible();
       await context.setOffline(true);

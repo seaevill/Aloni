@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dl-1 (1/10), docs/i18n/VOICE.md §2 rows 1–6: Σήμερα speaks in sentences. The Κοπή block says what the app does NOT know («Αν είναι ώριμες, δεν το ξέρουμε»), the held count says what it counts,
 // the loads line is a sentence with a subject. el, tr and en together; the 7-day tile (on Παραγγελίες since dv-11) says «cut» and whose records it counts.
@@ -18,7 +19,7 @@ async function seasonDemo(page: Page, lang: L, width = 375): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();

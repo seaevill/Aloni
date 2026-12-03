@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { setup, spray } from './helpers/farm';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-20, the parcel page order (docs/design/v2/PLAN.md §5, council S11): the drawing and the name as the page header → the key facts → Φυτεύσεις rows (each opens the crop page)
 // → ONE Χρονολόγιο that also holds the sprayings (every spray line names the crop; 10 lines, then «Όλο το ιστορικό ›») → Λίπανση/Άρδευση and Κοπή/καθαρισμός → Απόδοση, Νερό
@@ -13,7 +14,7 @@ async function seasonParcel(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'parcels');
   await page.getByTestId('parcel-open').filter({ hasText: 'Πευκάκια' }).first().click();

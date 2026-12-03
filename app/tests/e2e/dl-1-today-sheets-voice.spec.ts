@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { setup } from './helpers/farm';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dl-1 (2/10), docs/i18n/VOICE.md §2 rows 7–12: the Σήμερα sheets and the empty «who» line speak in sentences. They say what was looked for and what the app does NOT know
 // («Αν είναι ώριμες, δεν το ξέρουμε»); a missing harvest is «not written», never 0. el, tr and en together.
@@ -37,7 +38,7 @@ async function seasonDemo(page: Page, lang: L, width = 375): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();

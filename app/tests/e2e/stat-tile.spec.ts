@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-16: the stat tile. Label on top, the big value, seven bars (never a line); a missing value says «άγνωστο», never 0 or a dash; the weather sheet shows its four values as tiles.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -22,7 +23,7 @@ test('gallery: seven slots, a gap is no bar, no line chart is left', async ({ pa
 test('Παραγγελίες (season Demo): the 7-day tile is a stat tile with seven bars, its caption and no line', async ({ page }) => {
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="orders"]').click();
   const tile = page.getByTestId('today-cut7-big');

@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings, goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { pickWorkerLang } from './helpers/worker-lang';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-65: the worker's re-entry lines show on EVERY tab (Δουλειές, Συγκομιδή, Σημείωση), in the first screen (812 px), also before the privacy card is acknowledged.
 // Display only: the same ReiLines component and keys; no gate changes.
@@ -11,7 +12,7 @@ async function worker(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();

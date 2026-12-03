@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // tp-2: the backup-age row on Σήμερα (real farm with something to lose; one tap to the backup page; never on the Demo).
 async function saveController(page: import('@playwright/test').Page): Promise<void> {
@@ -37,7 +38,7 @@ test('escape attempt: on the Demo farm the row never shows, even with no backup'
   await saveController(page);
   await expect(page.getByTestId('backup-stale')).toBeVisible();
   await openSettings(page);
-  await page.getByTestId('demo-load').click();
+  await loadDemoAndSettle(page);
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('backup-stale')).toHaveCount(0);
 });

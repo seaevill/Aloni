@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-46: the plantings listed in a crop's sheet on Σήμερα used to look like rows and do nothing. A row is a real button (44 px) that opens the SAME planting sheet the crop page opens
 // (field, area, status); Back or close returns to the crop sheet, and one more close to Σήμερα. The plain Demo's plantings have a typed area (no «unknown»).
@@ -17,7 +18,7 @@ async function toToday(page: Page, lang: L, season: boolean): Promise<void> {
   await iphone(page);
   if (season) {
     await openSettings(page);
-    await page.getByTestId('demo-season-load').click();
+    await loadDemoAndSettle(page, 'demo-season-load');
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
   } else await page.getByTestId('empty-state').locator('button').nth(1).click();

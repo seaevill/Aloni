@@ -3621,9 +3621,13 @@
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "pr-acik",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Kısım 2: alt çubuk Demo yüklenirken yeniden kurulmuyor (nav.tabs ve sekme düğmesi aynı DOM öğesi, MutationObserver yalnız kendi dokunuşumuzun aria-current değişimini görüyor); yüklemeye bastıktan 0-500 ms sonra yapılan sekme dokunuşu hemen açılıyor, yükleme aynı sekmede Demo çiftliğine geçerek bitiyor: ürün değişmedi. hata-45 WebKit'in sentetik fare olayı yapaylığı. Kısım 1: 57 spec loadDemoAndSettle'a geçti + demo-load-bar-kept.spec.ts koruma testi; Chromium yedeğinde 295 yeşil, tsc/eslint temiz, src ve supabase değişmedi.",
+        "pr": 1006
+      },
       "gosterim": false
     },
     {

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-71 (graphic designer F6): in Daylight mode («Φως ημέρας», html[data-sun], text 112.5 %) at 320 px every bottom-tab label broke inside its word («Σήμερ/α», «Παραγγελίε/ς») and Σήμερα
 // scrolled sideways by 3 px because the four weather tiles did not fit. Labels stay whole on one line, the page does not scroll sideways. Colours are not touched.
@@ -10,7 +11,7 @@ test('Daylight mode at 320 px: tab labels never break inside a word, and no tab 
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.getByTestId('sun-on').click();
   await expect(page.locator('html')).toHaveAttribute('data-sun', '');

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dl-1 (3/10), CI WebKit: the block was drawn from the rows that had loaded SO FAR. The harvests load on their own, so for a moment it said «Σήμερα δεν έχει γραφτεί καμία κοπή» without the
 // last-cut line (and could say «no cut» while the harvests were still on their way). It must appear once, complete, only after every table it reads has loaded.
@@ -10,7 +11,7 @@ test('the block is never drawn from half-loaded data (slow phone): every version
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.addInitScript(() => {
     const seen: string[] = []; const w = window as unknown as { __wh: string[]; __none: number; __both: number; __counts: string[] }; w.__wh = seen; w.__none = 0; w.__both = 0; w.__counts = [];
