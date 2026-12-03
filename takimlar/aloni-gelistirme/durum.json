@@ -2468,6 +2468,22 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1036, 89c2ae6, ilk turda ONAY; ana dal birleştirmesiyle yeniden onay). Sağ kolun hipotezi (Demo yüklemesi + #1027 çiftlik değişimi) ÇÜRÜDÜ: CI sayfa görüntülerinde gerçek çiftlik formu sağlam, eksik olan yalnız reddedilen kayıttan hemen sonra yazılan değer (spray-bbch «1» kaldı, gecikme nedeni boş). Neden: SprayForm.focusFirstError odağı bir sonraki animasyon karesinde hata mesajına taşıyor; kare kişi bir alana dokunduktan sonra gelirse odak ve ilk yazılan harfler kaçıyor (gerçek kullanıcıda da olabilir). Düzeltme tek satır: bir alanda (input/textarea/select) odak varsa mesaja odak taşınmaz. Kanıt Chromium'da kare elle tutularak: yeni spray-late-frame.spec.ts düzeltmesiz 5/5 kırmızı, düzeltmeyle 5/5 yeşil (bekçi); odak yokken mesaj yine odak alır. CI'da karenin geç geldiği GÖZLENMEDİ (görüntüden çıkarım). Yanlış «kaydedildi» yok; çiftlik uyuşmazlığında form mesajsız kapanır (BLOCKERS AÇIK, Yunanca cümle Bora'da). hata-99-worker-pill ilişkisiz. Bekçi SHOULD: alanda odak kalırsa mesaj artık kaydırılıp gösterilmez; iPhone Safari'de kanıtsız.",
+        "pr": 1036
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2f",
+      "baslik": "[Test kararlılığı, WebKit CI] Yeniden denemede geçen/iki denemede düşen testler artıyor. En sık: dt-6-icons.spec.ts:15 (kilit çizimi 0; #1028 39224ad, #1030 cc0eab1 iki denemede, main 1b07b16, #1036 e318b94). Ayrıca spray.spec.ts:98 (TR axe color-contrast), offline-note-no-cover.spec.ts:58, task-budgets.spec.ts:135, hata-99-worker-pill-page-end.spec.ts:26, harvest-chip-clip.spec.ts:36, orders-per-farm.spec.ts:11. Son ~20 koşudan sayım tablosu; dt-6 için WebKit CI'da probe PR'ı (birleştirilmez, kapatılır) ile kök nedeni kanıtla; kanıtlanırsa düzelt (uygulama hatasıysa önce kırmızı test; test yarışıysa uygulamanın sinyali; gevşetme/süre/yeniden deneme yok); kanıtlanamayanlar BLOCKERS'ta kanıtla kalır.",
+      "kaynak": "CI okumaları (#1030, #1033, #1036, main), sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
@@ -4226,7 +4242,8 @@
     "2 Aralık akşam (pe-5): Σήμερα B'yi ?today=b ile dene. Varsayılan olsun mu; olursa «Το πιο σημαντικό σήμερα» cümlesi kalsın mı; telefonda uygulama içinden B'ye geçen bir anahtar ister misin?",
     "2 Aralık gece (hata-98, #990): eşitleme çipindeki yeni cümle onayın: «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» (yeni sözcük yalnız «απασχολημένος»; geri kalanı onaylı sync metinlerinden). Hintçe karşılığı Hintçe bilen biri okumalı.",
     "3 Aralık (hata-86, #1034): Παραγγελίες müşteri listesindeki hafta toplamı aynı siparişi iki kez sayabilir (Aloni'de yazılan + Κλούβες içe aktarması). Önerilen uyarı cümlesi (sözlükte yok): el «Ίσως μετράται δύο φορές (Κλούβες και Aloni)» / tr «İki kez sayılıyor olabilir (Κλούβες ve Aloni)» / en «May be counted twice (Κλούβες and Aloni)». Onay mı, başka söz mü?",
-    "3 Aralık (sağ kol): güvenlik/veri hatalarında engelsiz iş kalmadı. 1 Aralık raporundaki (docs/urun/2026-12-01-urun-mukemmelligi.md) Dalga 2 (var olan ekranları bağlamak, sunucu değişikliği yok: sabah kesim listesi «λείπουν N» + «Κοπή», müşteri kartında «Φορτώθηκε» 12:00 sonrası da, işçi notunda işçi/tarla çipi, eşitleme çipi kayıt sayar, ilaçlama formunda yarınki sipariş + imzalı PHI) başlasın mı? Onaya dek erteleme_pe1 geçerli."
+    "3 Aralık (sağ kol): güvenlik/veri hatalarında engelsiz iş kalmadı. 1 Aralık raporundaki (docs/urun/2026-12-01-urun-mukemmelligi.md) Dalga 2 (var olan ekranları bağlamak, sunucu değişikliği yok: sabah kesim listesi «λείπουν N» + «Κοπή», müşteri kartında «Φορτώθηκε» 12:00 sonrası da, işçi notunda işçi/tarla çipi, eşitleme çipi kayıt sayar, ilaçlama formunda yarınki sipariş + imzalı PHI) başlasın mı? Onaya dek erteleme_pe1 geçerli.",
+    "3 Aralık (q-2e, #1036; hata-114 P3): açık ilaçlama formu varken çiftlik değişirse («Αφαίρεση επίδειξης» sonrası «Αναίρεση») form kapanır ve hiçbir şey yazılmaz — doğru, ama hiçbir mesaj yok; taslak sessizce gider. Kısa bir Yunanca cümle gerekiyor (sözlükte yok, uydurulmadı). Öneri yazılmadı; Bora ya da mühendis metni verirse eklenir (kırmızı test hata-115 S6 spec'inin yanına)."
   ],
   "gunluk": {
     "tarih": "2026-12-03",
