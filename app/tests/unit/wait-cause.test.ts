@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import type { Row } from '../../src/db/schema';
 import { unknownWaitCauses } from '../../src/summary/wait-cause';
 import { plantingWait } from '../../src/summary/wait';
-import { buildLabelUse } from '../../src/labels/label-use';
+import { buildLabelUse, statusOf } from '../../src/labels/label-use';
 import { signedLabelFor } from '../helpers/labels';
 
 // ev-41: when a wait is unknown the sheet names the product(s) behind it and says which value is missing, ONLY as far as the records say. Nothing is guessed.
@@ -29,6 +29,26 @@ describe('unknownWaitCauses', () => {
   it('a label with the waiting value missing: cause missing_value (never a default)', () => {
     expect(causes([spray('s1', 'pq')], [unsignedLabel('pq', '')])).toEqual([{ productId: 'pq', cause: 'missing_value' }]);
   });
+  it('hata-104: a signed label edited after signing: cause changed (its own reason, not «unsigned»); still never a default', () => {
+    const edited: Row = { ...signedLabelFor('pq', 'cx'), phi_days: '1' };
+    expect(statusOf(edited)).toBe('changed');
+    expect(causes([spray('s1', 'pq')], [edited])).toEqual([{ productId: 'pq', cause: 'changed' }]);
+    expect(plantingWait('x1', NOW, [link('j1')], [spray('s1', 'pq')], pls, [edited]).state).toBe('unknown');   // the gate is as before: not signed any more = unknown
+  });
+  it('hata-104: an unsigned label next to a changed one keeps cause unsigned (the nearer fix is to sign)', () => {
+    const edited: Row = { ...signedLabelFor('pq', 'cx'), id: 'lu-2', phi_days: '1' };
+    expect(causes([spray('s1', 'pq')], [unsignedLabel('pq', '7'), edited])).toEqual([{ productId: 'pq', cause: 'unsigned' }]);
+  });
+  it('hata-104: a signed label edited after signing: cause changed (its own reason, not «unsigned»); the gate is as before (unknown)', () => {
+    const edited: Row = { ...signedLabelFor('pq', 'cx'), phi_days: '1' };
+    expect(statusOf(edited)).toBe('changed');
+    expect(causes([spray('s1', 'pq')], [edited])).toEqual([{ productId: 'pq', cause: 'changed' }]);
+    expect(plantingWait('x1', NOW, [link('j1')], [spray('s1', 'pq')], pls, [edited]).state).toBe('unknown');
+  });
+  it('hata-104: an unsigned label next to a changed one keeps cause unsigned (the nearer fix is to sign)', () => {
+    const edited: Row = { ...signedLabelFor('pq', 'cx'), id: 'lu-2', phi_days: '1' };
+    expect(causes([spray('s1', 'pq')], [unsignedLabel('pq', '7'), edited])).toEqual([{ productId: 'pq', cause: 'unsigned' }]);
+  });
   it('two products, only one is the reason: only that one is named; the same product twice is named once', () => {
     const labels = [signedLabelFor('ok', 'cx')];
     expect(causes([spray('s1', 'ok'), spray('s2', 'bad'), spray('s3', 'bad', { sprayed_at: '2026-11-11T08:00:00Z' })], labels)).toEqual([{ productId: 'bad', cause: 'no_label' }]);
@@ -48,6 +68,16 @@ describe('wording (ev-41)', () => {
     for (const lang of ['el', 'tr', 'en'] as const) {
       const ui = (await import(`../../src/i18n/ui.${lang}.json`)).default as Record<string, string>;
       for (const [k, v] of Object.entries(ui)) if (k.startsWith('ui.wait.')) expect(v, `${lang} ${k}`).not.toMatch(/δαχτυλ|halka|\bring\b/i);
+    }
+  });
+  it('hata-104: the general «ends» line is neutral (it states no reason a per-product line could contradict); the changed reason reuses the app\'s existing «changed after signing» wording', async () => {
+    const want = { el: 'άγνωστο', tr: 'bilinmiyor', en: 'unknown' } as const;
+    const chg = { el: /άλλαξε μετά την υπογραφή/i, tr: /imzadan sonra değişti/i, en: /changed after signing/i } as const;
+    for (const lang of ['el', 'tr', 'en'] as const) {
+      const ui = (await import(`../../src/i18n/ui.${lang}.json`)).default as Record<string, string>;
+      expect(ui['ui.wait.ends.unknown'], lang).toBe(want[lang]);
+      expect(ui['ui.wait.cause.changed'], lang).toMatch(chg[lang]);
+      expect(ui['ui.wait.cause.changed'], lang).toContain('{p}');
     }
   });
 });
