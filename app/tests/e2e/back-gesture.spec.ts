@@ -21,6 +21,7 @@ test('the demo farm and the tab survive a reload (with the demo banner); the own
   await page.getByTestId('empty-state').locator('button').nth(1).click();           // the demo farm
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await openStock(page);
+  await expect(page).toHaveURL(/#\/demo\/stock/);                                    // q-2d: the address names Αποθήκη a render after the tap (App.tsx effect); a reload before that comes back to #/demo/more (also before #1027: 3/150 and 1/150 in the trace)
   await expect(page.getByTestId('demo-banner').first()).toBeVisible();
   await page.reload();
   await expect(page).toHaveURL(/#\/demo\/stock/);                                       // retried: the address is read after the app restored its state, not at the first instant after reload
