@@ -17,7 +17,9 @@ export function fractionText(q: number): string {
 }
 
 export interface DispatchItem { productId: string; name: string; qty: number; slug: string | undefined }
-export interface DispatchClient { clientId: string; name: string; items: DispatchItem[]; total: number }
+/** `source`: a client id `own:…` was typed on this phone (or is its server row); any other id came from the Κλούβες import. `twin` (hata-86): the same customer has a line for the same crop on this day from BOTH sources, so the order may be counted twice.
+ * The app cannot know which one is right: nothing is merged or dropped, the card only says so. */
+export interface DispatchClient { clientId: string; name: string; items: DispatchItem[]; total: number; source?: 'phone' | 'klouves'; twin?: boolean }
 
 /** hata-82: a line typed here (`own-crop:<slug>`) and a line of the Κλούβες import or the Demo (`d-sp`) are the same crop through the map, so for one client and day they read as ONE row (crates added, the first product's name kept). A product with no crop stays its own row. */
 function oneRowPerCrop(list: DispatchItem[]): DispatchItem[] {
@@ -39,7 +41,11 @@ export function dispatchDay(orders: KlouvesOrders | undefined, map: Readonly<Rec
   for (const [clientId, items] of Object.entries(day)) {
     const list = oneRowPerCrop(Object.entries(items).filter(([, q]) => q > 0).map(([productId, qty]) => ({ productId, name: pname(productId), qty, slug: map[productId] })));
     if (list.length === 0) continue;
-    out.push({ clientId, name: cname(clientId), items: list, total: list.reduce((a, i) => a + i.qty, 0) });
+    out.push({ clientId, name: cname(clientId), items: list, total: list.reduce((a, i) => a + i.qty, 0), source: clientId.startsWith('own:') ? 'phone' : 'klouves', twin: false });
+  }
+  for (const c of out) {
+    const other = out.find((o) => o.clientId === (c.clientId.startsWith('own:') ? c.clientId.slice(4) : `own:${c.clientId}`));
+    c.twin = other !== undefined && c.items.some((i) => i.slug !== undefined && other.items.some((x) => x.slug === i.slug));
   }
   return out.sort((a, b) => a.name.localeCompare(b.name, 'el'));
 }

@@ -81,7 +81,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
           {clients.length === 0 && <p class="muted" data-testid="dispatch-none">{t('dispatch.none')}</p>}
           {clients.map((c) => (
             <div class="card" key={c.clientId} data-testid="dispatch-client">
-              <strong>{c.name}</strong>
+              <strong>{c.name}</strong>{c.twin && c.source === 'klouves' && <span class="badge unsigned" data-testid="dispatch-twin">{t('ui.cust.imported')}</span>}
               {c.items.map((i) => (
                 <small key={i.productId} data-testid="dispatch-item">{t('dispatch.line', { name: i.name, qty: formatCrates(i.qty) })}{i.slug === undefined && <span class="badge unsigned">{t('dispatch.unmapped')}</span>}{heldSlug(i.slug) && <span class="badge blocked" data-testid="dispatch-held">{t('dispatch.held')}</span>}</small>
               ))}
