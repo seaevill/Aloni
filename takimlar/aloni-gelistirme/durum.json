@@ -413,9 +413,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR #1034 (1bdaf61) açık, CI yeşil, bekçi incelemesinde. Pano aynı müşteri × gün × ürün hem yazılan (own:) hem Κλούβες satırında varsa içe aktarılan karta mevcut «από Κλούβες» işaretini koyar; hiçbir sayı birleştirilmez ya da düşürülmez. Hafta toplamı (customerWeek) hâlâ iki id'yi topluyor: «iki kez sayılıyor olabilir» cümlesi sözlük kararı istiyor (bekleyen_kararlar).",
+        "pr": 1034
+      },
       "gosterim": false
     },
     {
@@ -2442,6 +2446,22 @@
       "gosterim": false
     },
     {
+      "id": "q-2d",
+      "baslik": "[Test kararlılığı / olası gerileme] #1027 (hata-115) birleştikten sonra WebKit CI'da iki spec iki denemede de düştü: back-gesture.spec.ts:19 (main d84e4b6: beklenen #/demo/stock, gelen #/demo/more) ve dt-6-icons.spec.ts:15 (#1030 cc0eab1: kilit çizimi 0). Önce #1027 öncesi/sonrası sayımla kanıtla; gerçek uygulama gerilemesiyse önce kırmızı test, uygulama düzeltilir; yalnız test yarışıysa uygulamanın kendi sinyali beklenir (iddia gevşetilmez, süre artırılmaz, yeniden deneme eklenmez).",
+      "kaynak": "#1030 RED (CI), main d84e4b6 push CI, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1033, c0764dd, ilk turda ONAY). back-gesture:19 bir test yarışı ve #1027'den önce de vardı: openStock() dokunmadan hemen döner, spec App.tsx adres efekti #/demo/stock'u yazmadan reload eder, sayfa #/demo/more ile açılır (zaman damgalı iz, 309a276^ ve main aynı sıra). Chromium sayımları: 309a276^ 4/200 ve 3/120, 309a276 2/200, main 1/200; bekçi: eski spec 3/200, düzeltilmiş 0/200. Düzeltme: reload öncesi tek satır toHaveURL(/#\\/demo\\/stock/) (daha sıkı; adres hiç yazılmazsa kırmızı olur). WebKit CI'da eski spec iki ayrı koşuda (d84e4b6, #1035) iki denemede de düştü; WebKit penceresinin neden bu kadar geniş olduğu ÖLÇÜLMEDİ, BLOCKERS satırı ana dalda temiz WebKit tekrarına dek AÇIK. dt-6-icons:15 tekrar üretilemedi (main 0/300, 8x CPU 0/60), kod değişmedi, BLOCKERS'ta AÇIK satır. Uygulama gerilemesi bulunmadı: Αποθήκη'deyken Demo yüklenince Άλλα'ya geçiş yok (bekçi denemesi; Αποθήκη'de açık sheet denenmedi). Aynı yeşil koşuda ilgisiz hata-99-worker-pill-page-end.spec.ts:26 ilk denemede düştü, yeniden denemede geçti (kayıt için).",
+        "pr": 1033
+      },
+      "gosterim": false
+    },
+    {
       "id": "hata-91",
       "baslik": "[Olay] iPhone'da uygulama logo ekranında kalıyor (2 Aralık sabahı). Neden (Chromium'da yeniden üretildi): Cloudflare tek sayfa geri dönüşü eksik bir dosya için index.html'i 200 ile veriyordu; servis işçisi bir yayın sırasında kurulunca HTML'i /assets/index-*.js diye önbelleğe aldı, modül hiç çalışmadı, logo kalktığı tek yer (main.tsx initDb().finally) çalışmadı.",
       "kaynak": "Bora 2 Aralık 2026 (sohbet): «logo ekranı var uygulamaya girmiyor»",
@@ -4192,16 +4212,18 @@
     "2 Aralık (ilk yükleme bütçesi): #974'ten sonra pay 19 bayt (208.981 / 209.000). Sınır yükseltilmedi; ekip tembel yüklemeyle yer açıyor. Sınırı bilerek yükseltmek istersen söyle; yoksa her yeni ilk ekran kodu önce yer açacak.",
     "2 Aralık akşam (hata-93, #988): erişimi kapanan işçi ekranındaki üç Yunanca cümle onayın: «Δεν έχετε πλέον πρόσβαση» · «Ο λογαριασμός σας δεν είναι πια ενεργός σε αυτό το κτήμα. Ό,τι δεν είχε σταλεί μένει στο τηλέφωνο και δεν σβήνεται.» · «Επικοινωνήστε με τον ιδιοκτήτη του κτήματος.» (sözlükteki κτήμα, ιδιοκτήτης, τηλέφωνο ile kuruldu). Hintçe metni Hintçe bilen biri okumalı.",
     "2 Aralık akşam (pe-5): Σήμερα B'yi ?today=b ile dene. Varsayılan olsun mu; olursa «Το πιο σημαντικό σήμερα» cümlesi kalsın mı; telefonda uygulama içinden B'ye geçen bir anahtar ister misin?",
-    "2 Aralık gece (hata-98, #990): eşitleme çipindeki yeni cümle onayın: «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» (yeni sözcük yalnız «απασχολημένος»; geri kalanı onaylı sync metinlerinden). Hintçe karşılığı Hintçe bilen biri okumalı."
+    "2 Aralık gece (hata-98, #990): eşitleme çipindeki yeni cümle onayın: «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» (yeni sözcük yalnız «απασχολημένος»; geri kalanı onaylı sync metinlerinden). Hintçe karşılığı Hintçe bilen biri okumalı.",
+    "3 Aralık (hata-86, #1034): Παραγγελίες müşteri listesindeki hafta toplamı aynı siparişi iki kez sayabilir (Aloni'de yazılan + Κλούβες içe aktarması). Önerilen uyarı cümlesi (sözlükte yok): el «Ίσως μετράται δύο φορές (Κλούβες και Aloni)» / tr «İki kez sayılıyor olabilir (Κλούβες ve Aloni)» / en «May be counted twice (Κλούβες and Aloni)». Onay mı, başka söz mü?",
+    "3 Aralık (sağ kol): güvenlik/veri hatalarında engelsiz iş kalmadı. 1 Aralık raporundaki (docs/urun/2026-12-01-urun-mukemmelligi.md) Dalga 2 (var olan ekranları bağlamak, sunucu değişikliği yok: sabah kesim listesi «λείπουν N» + «Κοπή», müşteri kartında «Φορτώθηκε» 12:00 sonrası da, işçi notunda işçi/tarla çipi, eşitleme çipi kayıt sayar, ilaçlama formunda yarınki sipariş + imzalı PHI) başlasın mı? Onaya dek erteleme_pe1 geçerli."
   ],
   "gunluk": {
-    "tarih": "2026-12-02",
-    "kod_isi": 2
+    "tarih": "2026-12-03",
+    "kod_isi": 0
   },
   "son_kosu": {
-    "tarih": "2026-12-02",
-    "is": "yönetici koşusu 20261202-0906 — günlük tasarım incelemesi (09:00 sonrası ilk koşu)",
-    "sonuc": "Kod işi yok, ekip ajanı çalışmadı. Main 9a40abf yeşil. 375 px tam sezon Demo ölçümü (Chromium, yerel): Σήμερα 2.013 px, işçi 3.146 px, Αποθήκη 6.694 px, Παραγγελίες 5.133 px; screen-heights ve first-screen yerelde 6/6 yeşil. Sıra değiştirilmedi. Açık önizleme #934 (resim yok). 2 Aralık kod işi 2/4."
+    "tarih": "2026-12-03",
+    "is": "yönetici koşusu 20261203-1507 — günlük tasarım incelemesi (3 Aralık'ta 09:00 sonrası ilk yönetici koşusu)",
+    "sonuc": "Kod işi yok, ekip ajanı çalışmadı. Kilit sag-kol koşusundan (11:43 UTC, 150 dakikadan eski) devralındı; son insan/ajan değişikliği 13:36 UTC (#1034). Main 0d19b8f yeşil. 375 px tam sezon Demo ölçümü (Chromium, yerel): Σήμερα 2.013 px, işçi 3.058 px (dün 3.146), Αποθήκη 6.694 px, tarla 3.002 px, ürün 982 px; screen-heights ve first-screen yerelde 6/6 yeşil. Sıra değiştirilmedi. Açık önizleme yok. Sağ kolun açık işleri (#1030 kayıt, #1033 q-2d, #1034 hata-86) dokunulmadan bırakıldı. 3 Aralık yönetici kod işi 0/4."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

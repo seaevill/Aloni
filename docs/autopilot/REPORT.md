@@ -12,6 +12,23 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-03 17:10 Atina — yönetici koşusu 20261203-1507
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bugün 09:00'dan sonraki ilk yönetici koşusu olduğu için kod işi yerine günlük tasarım incelemesi yapıldı; hiçbir geliştirme ajanı çalışmadı. Dünden beri ana oturumun birleştirdiği ekran değişiklikleri aşağıdaki tutanakta.
+2. **Senin için faydası:** Son 24 saatte birleşen ekran değişikliklerinin tasarım planından uzaklaşıp uzaklaşmadığı ölçüldü; ekranlar uzamamış, işçi ekranı biraz kısalmış.
+3. **Ne denendi, ne başarısız oldu:** Ekranlar 375 px, tam sezon Demo ile açılıp ölçüldü (iPhone tarayıcısı burada yok; Chromium). Ekran boyu bekçisi ve «ilk ekran» testleri yerelde 6/6 yeşil. Main yeşil (son birleşme #1032, bütün kontroller başarılı). Başarısız bir şey yok.
+4. **Önerim:** Sıradaki onaylı iş **hata-86** (aynı sipariş iki kez sayılabilir). Ana oturum bunu zaten hazırladı: [#1034](https://github.com/seaevill/Aloni/pull/1034), bütün kontroller yeşil, bekçi kararı henüz yok. Ana oturum bırakırsa bir sonraki koşu onu bekçiye verip birleştirebilir; yeni bir kopya yapılmayacak.
+5. **Senden gereken karar:** (a) #922 (hata-63, SQL) birleştirme ve yükleme hâlâ senin elinde; (b) Παραγγελίες sekmesine boy hedefi konsun mu (dünkü soru, cevap yok).
+
+**Tasarım tutanağı (3 Aralık):**
+- «Σήμερα»: sıra plana uygun. Boy 2.013 px (hedef ≤ 1.800), Συνθήκες kartı alt kenarı yaklaşık 470 px (hedef ≤ 520, uygun), ilk iş 1.145 px'te (hedef ≤ 1.000). Dünle aynı; hata-110 kayıttan sonra kademeli büyümeyi giderdi ([önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-110-today-before.png) / [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-110-today-after.png)).
+- Bekleme sayfası (ev-41, hata-104): ürün adı ve etiket bağlantısı görünüyor, «δαχτυλίδι» kalktı ([ev-41 önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-41-before.png) / [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-41-after.png); [hata-104 sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-104-changed-after.png)). Plana uygun.
+- Sapma (dünden kalan): «Άγνωστη αναμονή» satırı Σήμερα'da hâlâ kilit simgesiyle. Planda kilit yalnız «girme / kesme» için, bekleme için kum saati → dv-30 (ertelendi).
+- Hasat sayacı (ev-48): tek sandık sayacı ([sahip sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-48-harvest-owner-after.png), [işçi sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-48-harvest-worker-after.png)). Plana uygun.
+- İşçi ekranı: 3.058 px (dün 3.146; hedef ≤ 2.000), ilk kendi işi 1.212 px'te (hedef ≤ 450). Veri kartı ve işçi seçici hâlâ üstte → dv-22 (ertelendi). Αποθήκη 6.694 px (hedef ≤ 3.500) → dv-17. Tarla 3.002 px (hedef ≤ 2.800) → dv-20.
+- Resimsiz birleşen ekran işleri: hata-31/32/33, hata-93, hata-98, hata-99, hata-103, hata-115, hata-125 («resim yok»). Açık önizleme yok. Sıra değiştirilmedi; bu kayıt resim içermez.
+
+Not: Kilit ana oturumdan kalmıştı (11:43 UTC, 150 dakikadan eski), devralındı. Ana oturumun açık PR'larına ([#1030](https://github.com/seaevill/Aloni/pull/1030) kayıt, kırmızı e2e 1/3; [#1033](https://github.com/seaevill/Aloni/pull/1033); [#1034](https://github.com/seaevill/Aloni/pull/1034)) dokunulmadı. Kod işi: 3 Aralık 0/4. Zincirleme yok (yoğun mod 1 Aralık'ta bitti). Birleşti ≠ canlıda.
+
 ## 2026-12-02 11:06 Atina — yönetici koşusu 20261202-0906
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu, 09:00'dan sonraki ilk koşu; kod işi yerine günlük tasarım incelemesi yapıldı. Hiçbir geliştirme ajanı çalışmadı.
 2. **Senin için faydası:** Dün sabahtan bu yana birleşen ekran değişiklikleri (Σήμερα, Παραγγελίες, müşteri sayfası, işçi ekranı) tasarım planıyla karşılaştırıldı; plandan uzak kalan yerler aşağıda.
