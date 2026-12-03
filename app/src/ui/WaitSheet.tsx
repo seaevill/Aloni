@@ -20,7 +20,7 @@ import type { Row } from '../db/schema';
 
 // «Αναμονή»: the sheet behind a cut card. A running wait gets the ring (days left, percent elapsed); an unknown wait says WHY and shows no ring; a finished wait says so. All from the recorded spraying and the SIGNED label of the
 // planting's own crop, by the same gate as the harvest check. Nothing here shortens a waiting period or gives a dose.
-const CAUSE = { no_label: 'ui.wait.cause.no_label', unsigned: 'ui.wait.cause.unsigned', missing_value: 'ui.wait.cause.missing_value', other: 'ui.wait.cause.other' } as const;      // literal keys (the dead-key test reads them)
+const CAUSE = { no_label: 'ui.wait.cause.no_label', unsigned: 'ui.wait.cause.unsigned', changed: 'ui.wait.cause.changed', missing_value: 'ui.wait.cause.missing_value', other: 'ui.wait.cause.other' } as const;      // literal keys (the dead-key test reads them)
 const day = (iso: string | undefined): string => { const d = athensDayOfInstant(iso); return d === '' ? '' : formatDate(d); };
 
 function WaitSheet({ id, close }: SheetProps) {

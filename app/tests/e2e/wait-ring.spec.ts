@@ -1,4 +1,4 @@
-import { expect, test } from '@playwright/test';
+import { expect, test, type Page } from '@playwright/test';
 import { setup, spray } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 
@@ -105,4 +105,51 @@ test('unknown wait names the product and its cause, and the button opens the pro
   await page.getByTestId('wait-product-open').click();                                  // the sheet's own close returns there too
   await page.getByTestId('product-source').getByTestId('sheet-close').click();
   await expect(page.getByTestId('sheet-wait')).toBeVisible();
+});
+
+// hata-104: the general «Τέλος αναμονής» line is neutral («άγνωστο»); the reason lives only in the per-product line. A label edited after it was signed says so with the words the labels screen already uses.
+async function openWaitSheet(page: Page, signed: boolean, shot: string) {
+  await iphone(page);
+  await setup(page, signed);
+  await spray(page);
+  await page.getByTestId('spray-save').click();
+  if (signed) {                                                                       // edit the signed label AFTER signing (a changed value, the signature untouched): state «changed»
+    await page.evaluate(() => new Promise<void>((done, fail) => {
+      const r = indexedDB.open('aloni');
+      r.onerror = () => fail(r.error);
+      r.onsuccess = () => { const tx = r.result.transaction('label_uses', 'readwrite'); const s = tx.objectStore('label_uses'); const all = s.getAll();
+        all.onsuccess = () => { for (const row of all.result) s.put({ ...row, phi_days: String(Number(row.phi_days) + 3) }); };
+        tx.oncomplete = () => { r.result.close(); done(); }; };
+    }));
+    await page.reload();
+  }
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await page.getByTestId('cut').first().click();
+  const sheet = page.getByTestId('sheet-wait');
+  await expect(sheet).toBeVisible();
+  if (process.env.SHOTS) {
+    await expect(page.getByTestId('toast')).toHaveCount(0, { timeout: 15000 });
+    await sheet.locator('.ds-row').last().scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `../docs/design/v2/shots/hata-104-${shot}-${process.env.SHOTS}.png` });
+  }
+  return sheet;
+}
+
+test('hata-104: unsigned label: the general line says only «άγνωστο»; the reason is in the product line', async ({ page }) => {
+  const sheet = await openWaitSheet(page, false, 'unsigned');
+  await expect(sheet.getByTestId('sheet-cause')).toContainText('δεν είναι υπογεγραμμένη');
+  const body = await sheet.innerText();
+  expect(body).toMatch(/Τέλος αναμονής\s*\n?\s*άγνωστο\s*(\n|$)/);
+  expect(body).not.toContain('άγνωστο: λείπει ετικέτα');
+});
+
+test('hata-104: a signed label edited after signing: its own reason line, the general line stays neutral', async ({ page }) => {
+  const sheet = await openWaitSheet(page, true, 'changed');
+  await expect(sheet.getByTestId('sheet-cause')).toHaveCount(1);
+  await expect(sheet.getByTestId('sheet-cause')).toContainText('Kocide 2000');
+  await expect(sheet.getByTestId('sheet-cause')).toContainText('άλλαξε μετά την υπογραφή');
+  await expect(sheet.getByTestId('sheet-cause')).not.toContainText('δεν είναι υπογεγραμμένη');
+  const body = await sheet.innerText();
+  expect(body).not.toContain('λείπει ετικέτα');
+  expect(body).not.toMatch(/ασφαλ|safe/i);
 });
