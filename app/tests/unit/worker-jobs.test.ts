@@ -44,3 +44,24 @@ describe('the worker completes an assigned spray', () => {
     expect(c.ok && [c.spray.flags, c.spray.late_reason, c.spray.phi_until]).toEqual([['late_entry'], 'Ξέχασα', '2026-11-08T08:00:00Z']);
   });
 });
+
+// hata-133: the worker's «Έγινε» writes a spray record too, so the label's maximum applications must not go unjudged there. The worker is never asked for a reason (the owner reviews): the record is kept, never lost.
+describe('hata-133: the worker\'s «Έγινε» and the label\'s maximum applications (the label says 3)', () => {
+  const done = (prior?: number | 'unknown', lbl: Row = label()) => completeSprayJob(job(), lbl, [planting], worker, '2026-11-20T08:00:00Z', '', now, 'sp1', undefined, undefined, prior);
+  it('escape attempt: a fourth application is still recorded (never refused, no reason asked of the worker) and carries the existing «exceeded» mark', () => {
+    const c = done(3);
+    expect(c.ok).toBe(true);
+    expect(c.ok && c.spray.flags).toContain('max_apps_exceeded');
+    expect(c.ok && c.spray.note).toBe('[max_apps]');
+    expect(c.ok && c.job.status).toBe('done');
+  });
+  it('escape attempt: an unreadable earlier count is recorded as unknown, never as «exceeded» and never as zero', () => {
+    const c = done('unknown');
+    expect(c.ok).toBe(true);
+    expect(c.ok && c.spray.flags).not.toContain('max_apps_exceeded');
+    expect(c.ok && c.spray.note).toBe('[max_apps_unknown]');
+  });
+  it('inside the label, or an unsigned label, or no count given: no mark, no note', () => {
+    for (const c of [done(2), done(0), done(9, { ...label(), sign_off: undefined }), done(undefined)]) { expect(c.ok).toBe(true); expect(c.ok && c.spray.flags).not.toContain('max_apps_exceeded'); expect(c.ok && 'note' in c.spray).toBe(false); }
+  });
+});
