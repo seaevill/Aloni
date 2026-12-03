@@ -2410,6 +2410,30 @@
       "not": "Ön koşul: hata-90 migration'ı birleşti ve Bora yükledi (RUNBOOK kontrolü)."
     },
     {
+      "id": "hata-127",
+      "baslik": "[Belge, Hintçe] docs/i18n/hi-review.md (Hintçe kontrol tablosu) eksik: 155 Hintçe anahtara karşılık 81 satır; sync.refused.* ve hata-125'in yeni cümlesi rejected.fix.tell_owner yok; docs/i18n/hi-print.html de yeniden üretilmedi (scripts/hi-print.mjs «hi.json değişince çalıştır» der). Tabloyu hi.json'daki her işçi anahtarıyla eksiksiz yap (Hintçe, Yunanca, Türkçe yan yana, son sütun boş), hi-print.html'i betikle yeniden üret, üretim tarihini güncelle. Hintçe metin değiştirilmez, yeni Hintçe yazılmaz. Tablonun hi.json ile eşleştiğini gösteren küçük bir test eklenebilirse ekle (önce kırmızı).",
+      "kaynak": "#1029 bekçi notu, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "q-2c",
+      "baslik": "[Test kararlılığı] crate-label-offline.spec.ts:13 WebKit CI'da yalnız belge değişen bir commit'te iki denemede de düştü (#1028 39224ad, iş 144176826961: `today-who-more` 20 sn bulunamadı); aynı spec öncesi ve sonrası yeşil. Olası neden (kanıtlanmadı): spec hasadı doğrudan IndexedDB'ye yazıyor, dataVersion artmıyor; Σήμερα satırları okumanın zamanlamasına bağlı. Önce nedeni kanıtla (zamanlamayı zorlayan bir deneme, ör. okumayı geciktir/öne al; kırmızıyı göster), sonra testi uygulamanın kendi yoluyla güçlendir (iddia gevşetilmez, bekleme süresi artırılmaz). Kanıtlanamazsa BLOCKERS satırı kalır ve iş kanıtla kapanır.",
+      "kaynak": "#1028 CI, BLOCKERS 2026-12-03, sağ kol",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
       "id": "hata-91",
       "baslik": "[Olay] iPhone'da uygulama logo ekranında kalıyor (2 Aralık sabahı). Neden (Chromium'da yeniden üretildi): Cloudflare tek sayfa geri dönüşü eksik bir dosya için index.html'i 200 ile veriyordu; servis işçisi bir yayın sırasında kurulunca HTML'i /assets/index-*.js diye önbelleğe aldı, modül hiç çalışmadı, logo kalktığı tek yer (main.tsx initDb().finally) çalışmadı.",
       "kaynak": "Bora 2 Aralık 2026 (sohbet): «logo ekranı var uygulamaya girmiyor»",
@@ -3876,9 +3900,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1027, bir RED turundan sonra): etkin çiftlik değişince açık sayfa (sheet) normal closeSheet() yoluyla kapanır ve çiftliğe bağlı ekran (<Screen key=çiftlik>) yeniden kurulur; Άλλα yeniden kurulmaz (ayar akışları onun içinde), onun çiftliğe bağlı alt ekranları (Info, WeeklyReport, Money, Register, Workers, Photos) çiftlikle anahtarlıdır. SprayForm açıldığı çiftliği tutar, kayıtta farklıysa hiçbir şey yazmaz (sprayWrite.ts; yasal kayıt). Kırmızı-önce e2e gerçek «Αφαίρεση επίδειξης» → «Αναίρεση» yolunu sürer: main'de 6 kırmızı (S6 ilaçlama Demo'ya 7→8, S2 para, S3 müşteri, S4 iş sayfası, HarvestForm, JobForm), düzeltmeyle 7/7 yeşil. İlk RED: season-calendar testi Demo yüklenirken açılan sayfanın kapanması (amaçlı davranış değişikliği); 40 spec'e Demo şeridi beklemesi eklendi, hiçbir iddia değişmedi. Kayıtlı veri kaybı yok. ObservationForm e2e'siz (5 sn bildirimi «+» düğmesini örtüyor), aynı mekanizmayla kapanır.",
+        "pr": 1027
+      },
       "gosterim": false
     }
   ],
