@@ -115,7 +115,8 @@ export function WorkerApp() {
   const doneLine = finished.some((j) => j.status === 'done') ? workerSentLine({ connected: SYNC_CONNECTED, waiting: finished.some((j) => j.status === 'done' && unsyncedIds.value.has(j.id)) }) : undefined;
   const plantingsOf = (job: Row) => (links.rows ?? []).filter((l) => l.job_id === job.id).map((l) => plantings.rows?.find((p) => p.id === l.planting_id)).filter((p): p is Row => !!p);
   const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) });
-  const lockOf = (job: Row): Lock => reiLockJob([...new Set(plantingsOf(job).map((p) => text(p.parcel_id)))], instantOf(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []); // ANY field of the job locks it
+  const unreadable = links.failed || sprays.failed || labels.failed || plantings.failed;   // hata-128: a re-entry table the phone could not read is not an empty one: the lock is «unknown», never «none»
+  const lockOf = (job: Row): Lock => unreadable ? { state: 'unknown' } : reiLockJob([...new Set(plantingsOf(job).map((p) => text(p.parcel_id)))], instantOf(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []); // ANY field of the job locks it
   /** «Ψεκασμός · Μαϊντανός · Λάκκα · Πέμ 26 Νοε»: what, where and when come BEFORE the product; a part that is not known is left out, never invented. */
   const freeLine = (j: Row): string => [t('worker.kind.spray'), ...plantingsOf(j).map(plantingName), typeof j.planned_for === 'string' ? formatDate(j.planned_for) : ''].filter(Boolean).join(' · ');
   const finishedLine = (j: Row): string => [j.status === 'done' ? t('worker.status.done') : t('worker.status.skipped'), j.done_at ? formatDateTime(text(j.done_at)) : ''].filter(Boolean).join(' · ');
