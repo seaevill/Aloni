@@ -21,9 +21,9 @@ function SprayCalcSheet({ id, close }: SheetProps) {
   const farm = activeFarm.value;
   const products = useRows('products'); const labels = useRows('label_uses'); const crops = useRows('crops'); const plantings = useRows('plantings'); const parcels = useRows('parcels');
   const [cropId, setCropId] = useState(''); const [plantingId, setPlantingId] = useState(''); const [area, setArea] = useState('');
-  const { tank, water, setTank, setWater } = useSprayCalcDefaults(farm);
+  const { tank, water, ready, setTank, setWater } = useSprayCalcDefaults(farm);
   const product = (products.rows ?? []).find((p) => p.id === id);
-  if (!products.rows || !labels.rows) return null;
+  if (!products.rows || !labels.rows || !ready) return null;
   if (!product) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
   const uses = labels.rows.filter((l) => l.product_id === id && !l.deleted_at);
   const cropIds = [...new Set(uses.map((l) => text(l.crop_id)))];

@@ -10,6 +10,7 @@ interface Fx { deps?: unknown[]; run: () => void | (() => void); cleanup?: void 
 interface Host { slots: unknown[]; fx: Fx[]; i: number; j: number; pending: Fx[] }
 const h = vi.hoisted(() => ({ cur: undefined as unknown, dbs: [] as unknown[] }));
 vi.mock('preact/hooks', () => ({
+  useRef: <T,>(v: T) => { const host = h.cur as Host; const k = host.i; host.i += 1; return (host.slots[k] ??= { current: v }) as { current: T }; },
   useState: <T,>(init: T) => {
     const host = h.cur as Host; const k = host.i; host.i += 1;
     if (!(k in host.slots)) host.slots[k] = init;
@@ -100,5 +101,45 @@ describe('hata-113: the sheet keeps the grower\'s own values, per farm', () => {
     expect(m.last).toMatchObject({ tank: '', water: '' });
     expect(await saved(B)).toBeUndefined();
     expect(await saved(A)).toEqual({ tank: '600', water: '80' });
+  });
+
+  it('the fields are not offered before this farm\'s read has finished (ready=false), and a change before that is a no-op that writes nothing; ready=true after the read', async () => {
+    await db.settings.put({ key: key(A), value: { tank: '600', water: '80' } });
+    const m = await mounted(A);
+    const first = m.render();
+    expect(first.ready).toBe(false);
+    first.setTank('999');                                             // cannot happen on screen (the sheet draws nothing until ready); must still be harmless
+    m.render(); await m.settle();
+    expect(await saved(A)).toEqual({ tank: '600', water: '80' });
+    const after = m.render();
+    expect(after).toMatchObject({ ready: true, tank: '600', water: '80' });
+    await m.settle();
+    expect(await saved(A)).toEqual({ tank: '600', water: '80' });
+  });
+
+  it('after a farm switch ready is false until THAT farm\'s read is done', async () => {
+    const m = await mounted(A);
+    m.render(); await m.settle(); expect(m.render().ready).toBe(true);
+    m.switchTo(B); expect(m.render().ready).toBe(false);
+    await m.settle(); expect(m.render().ready).toBe(true);
+  });
+
+  it('two fields changed in the same tick both survive', async () => {
+    await db.settings.put({ key: key(A), value: { tank: '600', water: '80' } });
+    const m = await mounted(A);
+    m.render(); await m.settle(); const r = m.render();
+    r.setTank('500'); r.setWater('70');
+    m.render(); await m.settle();
+    expect(await saved(A)).toEqual({ tank: '500', water: '70' });
+    expect(m.render()).toMatchObject({ tank: '500', water: '70' });
+  });
+
+  it('a failed read still opens the fields, empty, and writes nothing', async () => {
+    const m = await mounted(A);
+    (db.settings as unknown as { get: unknown }).get = async () => { throw new Error('idb'); };
+    m.render(); await m.settle();
+    expect(m.render()).toMatchObject({ ready: true, tank: '', water: '' });
+    await m.settle();
+    expect(await db.settings.count()).toBe(0);
   });
 });
