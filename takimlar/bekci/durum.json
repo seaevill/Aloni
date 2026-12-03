@@ -5,10 +5,10 @@
     "pr": "1036",
     "sha": "e318b9478f85681823810b9d3a3351fb6352885d",
     "takim": "aloni-gelistirme (q-2e)",
-    "karar": "ONAY. Birikimli liste (main 173/24'ten bu kayda, 2 ONAY + 0 RED = 175/24): #1036 ONAY 18ec985 (içerik), #1036 ONAY e318b94 (ana dal birleştirmesi + BLOCKERS çözümü)."
+    "karar": "ONAY. Birikimli liste (main 173/24'ten bu kayda, 3 ONAY + 0 RED = 176/24): #1030 ONAY 0f8ad13 (4. tur; #1030 birleştikten sonra sayılmamıştı, #1037 bekçisi buldu), #1036 ONAY 18ec985 (içerik), #1036 ONAY e318b94 (ana dal birleştirmesi + BLOCKERS çözümü)."
   },
   "denetim_sayaci": {
-    "onay": 175,
+    "onay": 176,
     "red": 24
   }
 }
