@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1018",
-    "sha": "ab26f619d19ffed0244d69fd1a7c4bfd3835d223",
-    "takim": "aloni-gelistirme (hata-108)",
-    "karar": "ONAY. Bu kayıtta sayılan koşular: #1017 ONAY; #1018 ONAY (main birleştirmesinden sonra ab26f61'de teyit)."
+    "pr": "1020",
+    "sha": "bc6311e4789502115a1f75cb7ff4dfff61424175",
+    "takim": "aloni-gelistirme (hata-110)",
+    "karar": "ONAY. Bu kayıtta sayılan koşular: #1019 ONAY (kayıt); #1020 ONAY."
   },
   "denetim_sayaci": {
-    "onay": 152,
+    "onay": 154,
     "red": 16
   }
 }
