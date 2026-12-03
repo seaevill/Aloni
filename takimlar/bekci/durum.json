@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1049",
-    "sha": "1c053b03203952d73357ccbbd3e31d8966000b5f",
-    "takim": "aloni-gelistirme (hata-135)",
-    "karar": "ONAY. Birikimli liste (main 186/25'ten bu kayda, 7 ONAY + 0 RED = 193/25): #1046 ONAY 3b3b52f; #1048 ONAY fbdc2b6 (hata-133); #1047 ONAY 24043be, #1047 ONAY c9d89db (ana dal birleştirmesi), #1047 ONAY 445aeda (c9d89db CI kırmızısından sonra; CI kırmızısı bekçi kararı değil, sayaca girmez); #1049 ONAY db54481, #1049 ONAY 1c053b0 (ana dal birleştirmesi)."
+    "pr": "1051",
+    "sha": "c2401056783d538156750a37389063e1b6f98761",
+    "takim": "aloni-gelistirme (hata-134)",
+    "karar": "ONAY. Birikimli liste (main 193/25'ten bu kayda, 2 ONAY + 0 RED = 195/25): #1050 ONAY 5f9256b; #1051 ONAY c240105 (hata-134)."
   },
   "denetim_sayaci": {
-    "onay": 193,
+    "onay": 195,
     "red": 25
   }
 }
