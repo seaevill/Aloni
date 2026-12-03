@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1023",
-    "sha": "f5dcf59326e5075ba1e140ff8b7ce144722b4da5",
-    "takim": "aloni-gelistirme (hata-111)",
-    "karar": "ONAY. Bu kayıtta sayılan koşular: #1022 ONAY; #1023 ONAY (kayıt PR'ı; bekçi ayrıca REI satırı doğuran ilaçlama kaydını ölçtü: 0 px). #1023 main ile çakışınca kapatıldı, içeriği (hata-111 kaydı ve defter satırı) bu kayıt PR'ına alındı."
+    "pr": "1024",
+    "sha": "163d55a7493041b700d34601d028a602f12eabe7",
+    "takim": "aloni-gelistirme (kayıt #6)",
+    "karar": "ONAY. Bu kayıtta sayılan koşular: #1024 ONAY (kayıt: hata-111/112 tamam, hata-113/114 sırada; #1023 içeriği bayt bayt aynı taşındı)."
   },
   "denetim_sayaci": {
-    "onay": 156,
+    "onay": 157,
     "red": 16
   }
 }
