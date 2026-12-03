@@ -203,3 +203,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-03 (#1022): «Kullanıcı yolu yok» iddiasını küresel öğelerle sına: geri al bildirimi (Toast) sekme değişince kapanmaz; Άλλα'da yapılan bir işlem 5 sn içinde başka ekrandan «Αναίρεση» ile geri alınabilir ve çiftliği o ekran açıkken değiştirir.
 
 - 2026-12-03 (#1023): Kodsuz kapatmada geliştiricinin ölçmediği senaryoyu kendin ölç (ör. ilaçlama kaydı yeni bir Επανείσοδος satırı doğuruyor mu, ilk karede mi çiziliyor); sonuç cümlesi zayıf ölçümü (kısmalı gözlem, 2 kare) olduğundan iyimser anlatıyorsa not et.
+
+- 2026-12-03 (#1024): Kapatılıp kayıt PR'ına taşınan bir PR'da taşınan satırı kaynağıyla bayt bayt karşılaştır (`git diff` çıktılarını eşitle); kayıt metni yeniden yazıldıysa yeni metnin daha dürüst mü yoksa iddiayı büyüten mi olduğuna bak.

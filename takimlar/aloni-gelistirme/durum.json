@@ -3823,6 +3823,21 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Kodsuz kapatıldı (tarama, kayıt PR'ı): rapor docs/reviews/2026-12-03-hata-114-farm-switch-audit.md. Çiftliği bir veri ekranı açıkken değiştiren tek gerçek yol küresel «Αναίρεση» (Demo'yu kaldırdıktan sonra geri al; loadDemo çiftliği Demo yapar). Bu yolla 4 ölçümde gerçek kayıt Demo'ya düştü: ilaçlama kaydı (S6), para kaydı (S2), müşteri adı-telefonu (S3), not (S4). Demo eşitlenmez ve kaldırılınca silinir: sessiz veri kaybı. Diğer ekranlar yalnız bir okumalık pencere (~30-110 ms) eski veri gösteriyor: kuramsal, DECISIONS satırıyla kapatıldı. Önerilen 9 ayrı iş yerine tek kök çözüm sıraya alındı: hata-115."
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-115",
+      "baslik": "[P0 Veri, güvenlik kuralı 4] Çiftlik değişince açık kalan form/sayfa taslağı yeni çiftliğe yazılıyor (hata-114 ölçümü: Αναίρεση yoluyla gerçek ilaçlama kaydı, para kaydı, müşteri adı-telefonu ve not Demo'ya düştü). Kök çözüm tek yerde: etkin çiftlik değişince açık sayfa (sheet) kapanır ve çiftliğe bağlı ekran yeniden kurulur; hiçbir taslak hiçbir çiftliğe yazılmaz. Ek emniyet: SprayForm kaydederken açıldığı çiftlik ile şimdiki çiftliği karşılaştırır, farklıysa hiçbir şey yazmaz (yasal kayıt). Önce kırmızı testler. Άλλα'daki ayar akışları aynen çalışır. Doz/PHI/REI/etiket mantığına ve SprayCalcSheet'e (hata-113) dokunma.",
+      "kaynak": "hata-114 taraması (rapor docs/reviews/2026-12-03-hata-114-farm-switch-audit.md), sağ kol 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
