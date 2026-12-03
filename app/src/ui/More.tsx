@@ -42,13 +42,14 @@ export function More() {
   useEffect(() => { openRegister.value = false; }, []);
   useEffect(() => { if (openBackup.value) { openBackup.value = false; setView('settings'); } }, [openBackup.value]);
   useBack(view !== 'main', () => setView('main'));
+  const farm = activeFarm.value;      // hata-115: Άλλα itself is NOT rebuilt on a farm switch (its settings screen is where the switch happens: the picker, the Demo load and removal, restore, sign-in); its farm-bound sub-screens are, so no draft or open photo outlives the farm it belongs to
   if (view === 'settings') return <MoreSettings onBack={() => setView('main')} />;
-  if (view === 'info') return <Info onBack={() => setView('main')} />;
-  if (view === 'weekly') return <WeeklyReport onBack={() => setView('main')} />;
-  if (view === 'money') return <Money onBack={() => setView('main')} />;
-  if (view === 'register') return <Register onBack={() => setView('main')} />;
-  if (view === 'workers') return <Workers onBack={() => setView('main')} />;
-  if (view === 'photos') return <Photos onBack={() => setView('main')} />;
+  if (view === 'info') return <Info key={farm} onBack={() => setView('main')} />;
+  if (view === 'weekly') return <WeeklyReport key={farm} onBack={() => setView('main')} />;
+  if (view === 'money') return <Money key={farm} onBack={() => setView('main')} />;
+  if (view === 'register') return <Register key={farm} onBack={() => setView('main')} />;
+  if (view === 'workers') return <Workers key={farm} onBack={() => setView('main')} />;
+  if (view === 'photos') return <Photos key={farm} onBack={() => setView('main')} />;
   return (
     <section class="more-v2">
       <AppBar heading={t('more.title')} />
