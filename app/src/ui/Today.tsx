@@ -192,14 +192,15 @@ export function Today() {
   if (history) return <History readOnly={demo} onBack={() => setHistory(false)} />;
 
   const now = instantOf(new Date()) ?? '';
+  const unreadable = anyFailed(crops, plantings, links, sprays, labelRows);   // hata-130: the same five tables as the loads line (hata-129): a table the phone could not read is not an empty one
   const cards: FieldCard[] = live(parcels).map((p) => {
-    const c = cutFromParcel(p.id, now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
+    const c = cutFromParcel(p.id, now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable);
     const crops_ = [...new Set(live(plantings).filter((x) => x.parcel_id === p.id).map((x) => nameOf(crops.rows?.find((c2) => c2.id === x.crop_id) ?? {})))].join(', ');
     return { weather: fieldWeather(weatherOf.get(p.id) ?? [], athensToday(new Date()) ?? ''), p, state: c.state, at: c.state === 'from' ? c.at : '', late: c.state === 'from' && c.late === true, source: c.state === 'from' ? t(c.source === 'manual' ? 'cut.source.manual' : 'cut.source.label') : '', crops: crops_ };
   });
   const today = athensToday(new Date()) ?? '';
-  const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
-  const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei));
+  const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable || parcels.failed);
+  const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei), unreadable);
   const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
   const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const showInstall = onIos() && !isStandalone();      // iPhone Safari that is not on the Home Screen yet
@@ -250,7 +251,7 @@ export function Today() {
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
         </div>
       )}
-      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable: anyFailed(crops, plantings, links, sprays, labelRows) }} />}
+      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">

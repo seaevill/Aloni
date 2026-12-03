@@ -17,7 +17,7 @@ import { nameOf } from './screens';
 import { openSheet, openSheetFrom } from './nav';
 import { openCropSheet } from './TodaySheetsLazy';
 import type { SheetProps } from './sheets';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 import type { Row } from '../db/schema';
 
 // Σήμερα drill-downs (docs/plan/bora-feedback-2026-11-21.md §1): every number or card opens a sheet that says where it comes from. Unknown is written WITH its reason, never blank and never 0.
@@ -74,8 +74,9 @@ export function CropsSheet({ close }: SheetProps) {
 export function CutSheet({ close }: SheetProps) {
   const parcels = useRows('parcels'); const plantings = useRows('plantings'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
   const now = instantOf(new Date()) ?? '';
-  const reiLines = reiToday(live(parcels.rows), now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);
-  const ct = cutToday(live(parcels.rows), live(plantings.rows), links.rows ?? [], sprays.rows ?? [], (id) => nameOf((crops.rows ?? []).find((c) => c.id === id) ?? {}), now, labels.rows ?? [], reiByParcel(reiLines));
+  const unreadable = anyFailed(crops, plantings, links, sprays, labels);   // hata-130
+  const reiLines = reiToday(live(parcels.rows), now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable || parcels.failed);
+  const ct = cutToday(live(parcels.rows), live(plantings.rows), links.rows ?? [], sprays.rows ?? [], (id) => nameOf((crops.rows ?? []).find((c) => c.id === id) ?? {}), now, labels.rows ?? [], reiByParcel(reiLines), unreadable);
   const free = ct.lines.filter((l) => l.state === 'free' && !l.rei); const reiHeld = ct.lines.filter((l) => l.state === 'free' && l.rei);
   const wait = ct.lines.filter((l) => l.state === 'from'); const unknown = ct.lines.filter((l) => l.state === 'unknown');   // hata-50: a free planting on a field with a re-entry line is listed under the re-entry heading, not «Χωρίς αναμονή»
   const group = (head: string, why: string, rows: typeof ct.lines, trailing: (l: (typeof ct.lines)[number]) => string) => rows.length > 0 && (

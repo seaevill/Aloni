@@ -88,7 +88,8 @@ export type Cut = { state: 'free' } | { state: 'unknown' } | { state: 'from'; at
  * «Κοπή από …» for a parcel, from the waiting periods of ALL its plantings: one unknown waiting period makes the whole parcel «unknown» (blocked); otherwise
  * the LATEST end; with nothing running (or nothing sprayed) it is free. It uses only the stored label values (signed, or Bora's own entry): never a default.
  */
-export function cutFromParcel(parcelId: string, now: string, plantings: readonly Row[], links: readonly Row[], sprayRows: readonly Row[], labels: readonly Row[]): Cut {
+export function cutFromParcel(parcelId: string, now: string, plantings: readonly Row[], links: readonly Row[], sprayRows: readonly Row[], labels: readonly Row[], unreadable = false): Cut {
+  if (unreadable) return { state: 'unknown' };   // hata-130: the tables could not be read: unknown, never free
   let latest: string | undefined;
   let source: Source = 'label';
   let late = false;

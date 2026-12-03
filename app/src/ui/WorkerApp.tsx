@@ -177,7 +177,7 @@ export function WorkerApp() {
       {!online.value && <p class="chip offline-chip" role="status" data-testid="worker-offline"><Icon name="offline" size="var(--icon-sm)" /><span>{t('sync.offline')}</span></p>}
       {refused.length > 0 && <p class="msg error" role="alert" data-testid="worker-refused"><strong>{refusedLine}</strong><br />{t('rejected.fix.tell_owner')}</p>}
       {/* hata-65: the re-entry lines sit at the top of EVERY tab, above the privacy card (a worker who is harvesting is the person exposed) */}
-      <ReiLines lines={reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [])} say={ts} id="worker-rei" lineId="worker-rei-line" />
+      <ReiLines lines={reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable || parcels.failed)} say={ts} id="worker-rei" lineId="worker-rei-line" />
       <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>
         <summary data-testid="worker-data-summary">{t('worker.data.title')}</summary>
         {DATA_LINES.map((k) => <p key={k}>{t(k)}</p>)}
