@@ -25,6 +25,8 @@ test('first session, then no signal: the crate label of a harvest still opens', 
       };
     };
   }), HARVEST);
+  // q-2c: setup() ends ON Σήμερα, which has already read its tables; this write goes behind the app's back (no dataVersion++), so a tab click on the tab already open re-reads nothing. Leave and come back, as the owner does: Σήμερα is drawn again and reads the harvest.
+  await page.locator('nav.tabs [data-tab="parcels"]').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await page.waitForLoadState('networkidle');       // the warm-up imports (every lazy chunk, the crate label included) have finished while online
   await context.setOffline(true);
