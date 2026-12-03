@@ -2642,9 +2642,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR açıldı. Birebir kopya (ad ve gövde) tek test silindi: «unsigned next to changed». «changed» çifti birebir değil (adların kuyruğu farklı, bir satırda yorum var; assertion'lar aynı) olduğu için kural gereği ikisi de duruyor; ikincisini silmek istenirse tek satırlık ek iş. wait-cause.test.ts 12→11 test, 21→20 expect; tüm unit: 1601 geçti, yalnız stable-build.test.ts sandbox'ta vite modülü bulunamadığı için düştü (bu işle ilgisiz).",
+        "pr": 1013
+      },
       "gosterim": false
     },
     {
