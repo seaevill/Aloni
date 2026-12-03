@@ -75,3 +75,34 @@ test('a card that is free to cut opens its crop, not the wait sheet; the wait sh
   await page.reload();
   await expect(page.getByTestId('sheet-wait')).toBeVisible();
 });
+
+// ev-41: the sheet names the product behind an unknown wait (by the name in the farm's data), says what is missing, never says «δαχτυλίδι», and opens that product's label page; Back returns to the sheet.
+test('unknown wait names the product and its cause, and the button opens the product label page; Back returns to the sheet', async ({ page }) => {
+  await iphone(page);
+  await setup(page, false);
+  await spray(page);
+  await page.getByTestId('spray-save').click();
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await page.getByTestId('cut').first().click();
+  const sheet = page.getByTestId('sheet-wait');
+  await expect(sheet).toBeVisible();
+  if (process.env.SHOTS) {                                                              // SHOTS=before / after: the toast gone, the sheet scrolled to its last row
+    await expect(page.getByTestId('toast')).toHaveCount(0, { timeout: 15000 });
+    await sheet.locator('.ds-row').last().scrollIntoViewIfNeeded();
+    await page.screenshot({ path: `../docs/design/v2/shots/ev-41-${process.env.SHOTS}.png` });
+  }
+  const cause = sheet.getByTestId('sheet-cause');
+  await expect(cause).toHaveCount(1);
+  await expect(cause).toContainText('Kocide 2000');
+  await expect(cause).toContainText('δεν είναι υπογεγραμμένη');                       // the label is complete but unsigned: said as it is
+  expect(await sheet.innerText()).not.toMatch(/δαχτυλίδι/);
+  await sheet.getByTestId('wait-product-open').click();
+  await expect(page.getByTestId('product-source')).toBeVisible();
+  await expect(page.getByTestId('product-source')).toContainText('Kocide 2000');
+  await page.waitForFunction(() => location.hash.includes('/sheet/product/'));
+  await page.goBack();
+  await expect(page.getByTestId('sheet-wait')).toBeVisible();
+  await page.getByTestId('wait-product-open').click();                                  // the sheet's own close returns there too
+  await page.getByTestId('product-source').getByTestId('sheet-close').click();
+  await expect(page.getByTestId('sheet-wait')).toBeVisible();
+});

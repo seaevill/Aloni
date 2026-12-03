@@ -2,6 +2,7 @@ import { formatDate, t } from '../i18n';
 import { harvestGate } from '../spray/harvest';
 import { athensDayOfInstant, instantOf } from '../spray/time';
 import { plantingWait, runningSince, waitRing } from '../summary/wait';
+import { unknownWaitCauses } from '../summary/wait-cause';
 import { Chip } from './ds/Chip';
 import { DetailSheet, SheetFact } from './ds/DetailSheet';
 import { WaitRing } from './ds/WaitRing';
@@ -9,7 +10,7 @@ import { ListRow } from './ds/Surfaces';
 import { CropIcon } from './illustrations/crops/CropIcon';
 import { Icon } from './icons/Icon';
 import { nameOf } from './screens';
-import { openSheet } from './nav';
+import { openProductFrom, openSheet } from './nav';
 import { reiToday } from '../summary/rei';
 import { reiText } from './ReiLines';
 import { athensToday } from '../plantings/planting';
@@ -19,10 +20,11 @@ import type { Row } from '../db/schema';
 
 // «Αναμονή»: the sheet behind a cut card. A running wait gets the ring (days left, percent elapsed); an unknown wait says WHY and shows no ring; a finished wait says so. All from the recorded spraying and the SIGNED label of the
 // planting's own crop, by the same gate as the harvest check. Nothing here shortens a waiting period or gives a dose.
+const CAUSE = { no_label: 'ui.wait.cause.no_label', unsigned: 'ui.wait.cause.unsigned', missing_value: 'ui.wait.cause.missing_value', other: 'ui.wait.cause.other' } as const;      // literal keys (the dead-key test reads them)
 const day = (iso: string | undefined): string => { const d = athensDayOfInstant(iso); return d === '' ? '' : formatDate(d); };
 
 function WaitSheet({ id, close }: SheetProps) {
-  const plantings = useRows('plantings'); const parcels = useRows('parcels'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
+  const plantings = useRows('plantings'); const parcels = useRows('parcels'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses'); const products = useRows('products');
   if (!plantings.rows || !crops.rows) return null;
   const planting = plantings.rows.find((p) => p.id === id);
   if (!planting) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
@@ -34,6 +36,7 @@ function WaitSheet({ id, close }: SheetProps) {
   const since = w.state === 'running' ? runningSince(id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows, labels.rows ?? []) : undefined;
   const ring = w.state === 'running' && since !== undefined && w.until !== undefined ? waitRing(since, w.until, now) : undefined;
   const rei = parcel ? reiToday([parcel], now, athensToday(new Date()) ?? '', plantings.rows, links.rows ?? [], sprays.rows ?? [], labels.rows ?? [])[0] : undefined;   // hata-77: the field's own re-entry line (display only; the gate above is unchanged)
+  const causes = w.state === 'unknown' ? unknownWaitCauses(id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows, labels.rows ?? []).map((c) => ({ ...c, product: (products.rows ?? []).find((p) => p.id === c.productId && !p.deleted_at) })) : [];   // ev-41: the product(s) behind an unknown wait, by the name in the farm's data
   const source = !gate.ok && gate.source === 'manual' ? t('ui.wait.source.manual') : t('ui.wait.source.label');
   const heading = crop ? nameOf(crop) : t('ui.unknown');
   return (
@@ -41,7 +44,8 @@ function WaitSheet({ id, close }: SheetProps) {
       <p class="ds-muted">{parcel ? nameOf(parcel) : t('ui.unknown')}</p>
       {ring && <div class="ds-ring-block"><WaitRing big daysLeft={ring.daysLeft} percent={ring.percent} /></div>}
       {w.state === 'running' && w.until !== undefined && <Chip tone="warn">{t('ui.wait.until', { d: day(w.until) })}</Chip>}
-      {w.state === 'unknown' && <><Chip tone="unknown">{t('ui.wait.unknown.chip')}</Chip><p class="ds-muted" data-testid="sheet-why">{t('ui.wait.unknown.why')}</p></>}
+      {w.state === 'unknown' && <><Chip tone="unknown">{t('ui.wait.unknown.chip')}</Chip><p class="ds-muted" data-testid="sheet-why">{t('ui.wait.unknown.why')}</p>
+        {causes.map((c) => <p key={`${c.productId}-${c.cause}`} class="ds-muted" data-testid="sheet-cause">{t(CAUSE[c.cause], { p: c.product ? nameOf(c.product) : t('ui.unknown') })}</p>)}</>}
       {w.state === 'free' && w.lastSprayAt !== undefined && <Chip tone="ready">{t('ui.wait.over')}</Chip>}
       {rei && <p class="badge blocked bi" data-testid="sheet-rei"><Icon name="lock" size="var(--icon-sm)" /> {reiText(rei, t)}</p>}
       {w.state === 'running' && !ring && <p class="ds-muted" data-testid="sheet-why">{t('ui.wait.noring')}</p>}
@@ -49,6 +53,7 @@ function WaitSheet({ id, close }: SheetProps) {
       <SheetFact name={t('ui.wait.ends')} value={w.state === 'running' ? day(w.until) : undefined} unknown={w.state === 'unknown' ? t('ui.wait.ends.unknown') : t('ui.wait.ends.none')} />
       {w.state === 'running' && <SheetFact name={t('ui.wait.source')} value={source} />}
       <p class="ds-muted">{t('ui.wait.note')}</p>
+      {causes.filter((c) => c.product).map((c) => <ListRow key={String(c.productId)} testid="wait-product-open" heading={t('ui.wait.open.product', { p: nameOf(c.product as Row) })} onClick={() => openProductFrom(String(c.productId), { kind: 'wait', id })} />)}
       {crop && <ListRow heading={t('ui.wait.open.crop')} onClick={() => openSheet('crop', String(crop.id))} />}
     </DetailSheet>
   );
