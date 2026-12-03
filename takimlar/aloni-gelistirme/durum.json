@@ -790,7 +790,7 @@
         "sonuc": "Main d980e15 (yalnız belge; kod 2fa5e95'te yeşil) kırmızı: e2e 1/3 job 141587619505, harvest.spec.ts:26 setup() satır 40–41 iki denemede: imza kaydından sonra «Επιστροφή» tıklandı, sayfa ürün detayında kaldı, stock-open 60 sn bulunamadı (harvest.spec.ts:10'daki 6f0585a düşüşüyle aynı desen, ikisi de setup(true)). Takım Chromium'da 28/28 + 5 yeniden üretme denemesiyle kırmızıyı üretemedi (WebKit bu ortamda kurulamıyor). Kök neden kanıtlanamadı, kod değişmedi, PR yok. İkinci başarısız deneme → engelli.",
         "pr": null
       },
-      "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690. 2026-11-29 ikinci kanıt (yine PR'da, main'de değil): PR #735 SHA 84156cd, CI run 46249061477, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (eksik kod listesi boş); main e344c12'de geçti. Tek yeniden koşuda yeşil. 2026-11-29 üçüncü kanıt, bu kez MAIN'de: main b20770d (#739, yalnız belge), CI run 46257286833, job 141328747211, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste; ekranda «8 εγγραφές χρειάζονται συμπλήρωση» çizilmişti). Önceki main 24c4f05'te geçti. Main kırmızı; günlük sınır (12) dolu olduğu için 20261129-1218 koşusu düzeltme almadı. Yarın §4 adım 1 (main kırmızı) ya da adım 4 (main'de yeni kanıt) ile alınmalı. 2026-11-29 dördüncü kanıt, yine MAIN'de: main 2c84b77 (#740, yalnız belge), CI run 46262435507, job 141344950452, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste). Main hâlâ kırmızı; günlük sınır (12) dolu olduğu için 20261129-1318 koşusu da düzeltme almadı. 2026-11-29 beşinci kanıt (PR'da, main'de değil): kayıt PR'ı #743 SHA 3ea2975 (yalnız belge, kod main 78abb3d ile aynı), CI run 46277788608, job 141392953351, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde; aynı kod main 78abb3d'de geçti. 2026-11-29 altıncı kanıt (PR'da, main'de değil): kayıt PR'ı #745 SHA c8fa7b4 (yalnız belge, kod main a9ccfb9 ile aynı), CI run 46289154432, job 141428789322, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (Expected -6 / Received +1); aynı kod main a9ccfb9'da geçti."
+      "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690. 2026-11-29 ikinci kanıt (yine PR'da, main'de değil): PR #735 SHA 84156cd, CI run 46249061477, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (eksik kod listesi boş); main e344c12'de geçti. Tek yeniden koşuda yeşil. 2026-11-29 üçüncü kanıt, bu kez MAIN'de: main b20770d (#739, yalnız belge), CI run 46257286833, job 141328747211, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste; ekranda «8 εγγραφές χρειάζονται συμπλήρωση» çizilmişti). Önceki main 24c4f05'te geçti. Main kırmızı; günlük sınır (12) dolu olduğu için 20261129-1218 koşusu düzeltme almadı. Yarın §4 adım 1 (main kırmızı) ya da adım 4 (main'de yeni kanıt) ile alınmalı. 2026-11-29 dördüncü kanıt, yine MAIN'de: main 2c84b77 (#740, yalnız belge), CI run 46262435507, job 141344950452, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste). Main hâlâ kırmızı; günlük sınır (12) dolu olduğu için 20261129-1318 koşusu da düzeltme almadı. 2026-11-29 beşinci kanıt (PR'da, main'de değil): kayıt PR'ı #743 SHA 3ea2975 (yalnız belge, kod main 78abb3d ile aynı), CI run 46277788608, job 141392953351, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde; aynı kod main 78abb3d'de geçti. 2026-11-29 altıncı kanıt (PR'da, main'de değil): kayıt PR'ı #745 SHA c8fa7b4 (yalnız belge, kod main a9ccfb9 ile aynı), CI run 46289154432, job 141428789322, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (Expected -6 / Received +1); aynı kod main a9ccfb9'da geçti. 2026-12-03 yeni kanıt (PR'da): hata-99-worker-pill-page-end.spec.ts:26 CI koşusu 47046740038'de (#1017, aa8edfc) ilk denemede düştü, yeniden denemede geçti; aynı kod main'de yeşil. Kök neden aranmadı (yalnız izleme)."
     },
     {
       "id": "q-2b",
@@ -3731,11 +3731,11 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR #1018: Crops (Φυτά) sekmesi tembel parça; ilk yükleme main 206.224 → dal 196.989 B gz (−9.235 B, aynı makine); CI'da ≈198.2 kB (pay ≈10,8 kB). Çevrimdışı e2e (ilk oturum + gerçek SW) ve yeniden dene yolu yeşil; bütçe 209.000 değişmedi.",
+        "sonuc": "Birleşti (#1018): Φυτά sekmesi tembel parça (lazyScreen), ilk ekrandan hemen sonra ısıtılır; ilk yükleme −9.235 B gz (yerel 206.224 → 196.989; pay ≈1,5 → ≈10,8 kB). Bütçe 209.000 değişmedi. Parça SW önbelleğinde (yapı testi + gerçek SW ile çevrimdışı açılış e2e); parça inmezse mevcut «tekrar dene». content/crop-ranges/index.ts → crop-ranges.ts (ikinci index-*.js oluşmasın). Gerekirse sıradaki adaylar: Αποθήκη (−3,4 kB), Άλλα (−5,8 kB).",
         "pr": 1018
       },
       "gosterim": false
@@ -3747,13 +3747,25 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "Kök neden: iki ayrı test akışı yarışı, uygulama değişmedi. (1) hata-47:115: kapanan sayfanın history.back()'i, testin elle yazdığı adresten sonra inip eski adresi geri koyuyordu; geciktirilmiş back ile kırmızı (60/150/300/1200 ms), trackBacks/settleBacks ile yeşil. (2) hata-64: kayıttan sonra Σήμερα ~0,5 sn kademeli uzuyor (history-open 4 px sonra 66 px iner), uçuştaki dokunuş kaybolur; zorlanmış kayma aynı CI görüntüsünü veriyor, test artık sinyalleri ve konumun durmasını bekliyor. WebKit'te kanıtlanmadı: CI tekrarı gerek. Reddedilen varsayım: Ιστορικό'yi geç back kapatıyor (44 rastgele gecikmeli koşu + sabit gecikmeler: kapanmadı).",
+        "sonuc": "Birleşti (#1017, yalnız test akışı; uygulamada yarış yok): (1) hata-47-tappable-rows:115 kanıtlandı: sayfa kapanınca uygulamanın istediği history.back() bir mikro görev sonra iner; test arada location.hash yazınca geç gelen geri eski adresi geri koyuyordu → trackBacks/settleBacks (yalnız sayar, sınırlı bekler). (2) hata-64-history-destination:10: kayıttan sonra Σήμερα ~0,5 sn kademeli uzuyor, «history-open» ~70 px kayıyor, dokunuş kayboluyor (ölçüldü, WebKit'te kanıtlanmadı) → aşama sinyalleri + settleLayout. Gevşetme yok. Sağ kolun «geç geri Ιστορικό'yu kapatıyor» tahmini 44 koşuyla çürütüldü. BLOCKERS satırı temiz WebKit tekrarına kadar duruyor.",
         "pr": 1017
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-110",
+      "baslik": "[Kullanılabilirlik] Kayıttan sonra Σήμερα ~0,5 sn kademeli uzuyor (hata-109 ölçümü: «what-happened» cümlesi ≈+405 ms, yükleme satırı «loads-line» ≈+520 ms; «history-open» satırı önce 4 px sonra 66 px aşağı kayıyor). Bu arada dokunan sahip yanlış satıra basar ya da dokunuşu kaybolur. Düzeltme: aşamalar aynı karede çizilsin ya da yer önceden ayrılsın; hiçbir bilgi gizlenmez, sıra değişmez. Bitti sayılır: hasat kaydından sonra «harvest-saved» görünür görünmez ölçülen satır konumu +1 sn'ye kadar sabit (e2e, rAF ölçümü, kırmızı önce); tap-budgets ve ilk yükleme bütçesi geçer; 375 px önce/sonra resmi.",
+      "kaynak": "hata-109 (#1017) geliştirici bulgusu, sağ kol 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     }
   ],

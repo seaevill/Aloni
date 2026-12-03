@@ -193,3 +193,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-03 (#1015): Kodsuz kapatma PR'ında geliştiricinin kanıtını main kaynağında satır satır doğrula (ör. hash yazımı kalmadı mı, uygulama yalnız popstate mi dinliyor: grep); yalnız koşu sayısına güvenme.
 
 - 2026-12-03 (#1014): «Kararsız test» iddiası için aynı testin bu değişikliğe dokunmayan başka bir dalın CI koşusunda da düştüğünü göster (koşu numarasıyla); yeniden koşturmanın yeşili kanıt değildir, kararı yeni SHA'nın ilk tam koşusuna dayandır.
+
+- 2026-12-03 (#1017): Test yardımcısı «bekle» ekliyorsa sınırını ve zaman aşımında yüksek sesle düştüğünü doğrula (expect.poll iyi; tavansız rAF döngüsü yalnız test zaman aşımıyla düşer, mesajı belirsiz); history.back sarmalayıcısı orijinali senkron çağırmalı.
+
+- 2026-12-03 (#1018): Tembel parça PR'ında üç şeyi ayrı doğrula: parça SW önbellek listesinde (yapı testi), çevrimdışı açılış e2e'si önbellek dışı bırakınca kırmızı oluyor mu, parça inmezse mevcut «tekrar dene» yolu. Dosya yeniden adlandırması bir testin ad sezgisini atlatmak içinse testin asıl iddiasının hâlâ geçerli olduğunu oku.
