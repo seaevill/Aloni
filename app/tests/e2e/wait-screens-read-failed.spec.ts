@@ -65,7 +65,7 @@ for (const table of TABLES) {
       await goTab(page, 'more'); await goTab(page, 'crops');
       await each(chips, async (i) => { await expect(chips.nth(i), 'chip ' + i).toHaveText(/Άγνωστη αναμονή|Χωρίς φύτευση/); });   // a crop with a planting is unknown; a crop with none says so
       await page.getByTestId('crop-open').first().click();
-      await expect(page.getByTestId('crop-status')).toContainText('Για κοπή: 0 από');
+      await expect(page.getByTestId('crop-status')).toContainText('Για κοπή: — άγνωστο από');
       await expect(page.getByTestId('crop-status')).toContainText('Άγνωστη αναμονή');
       await each(page.getByTestId('planting-wait'), async (i) => { await expect(page.getByTestId('planting-wait').nth(i)).toContainText('άγνωστο'); });
     });

@@ -37,7 +37,8 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
   const waits = mine.map(waitOf);
   const next = waits.flatMap((w) => (w.state === 'running' && w.until !== undefined ? [w.until] : [])).sort()[0];
   const unknownCount = waits.filter((w) => w.state === 'unknown').length;
-  const status = [t('ui.crop.status.cut', { n: formatQty(waits.filter((w) => w.state === 'free').length), m: formatQty(mine.length) }),
+  const sprayUnknown = anyFailed(plantings, links, sprays);   // hata-134: «no sprays yet» is a claim about rows the phone could not read
+  const status = [t('ui.crop.status.cut', { n: unreadable ? t('value.unknown') : formatQty(waits.filter((w) => w.state === 'free').length), m: formatQty(mine.length) }),   // hata-134: unreadable tables = no count at all, never «0»
     next === undefined ? '' : t('ui.crop.status.next', { d: formatDate(athensDayOfInstant(next)) }),
     unknownCount === 0 ? '' : t('ui.crop.status.unknown', { n: formatQty(unknownCount) })].filter((x) => x !== '').join(' · ');
   return (
@@ -53,8 +54,9 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
       {mine.length > 0 && <p class="crop-status" data-testid="crop-status">{status}</p>}
       <CropPlantings slug={text(crop.slug)} mine={mine} plantings={plantings.rows ?? []} parcels={parcels.rows ?? []} demo={demo} waitOf={waitOf} onEdit={onEdit} />
       <h2>{t('detail.lastspray')}</h2>
-      {!last && <p class="muted" data-testid="detail-nospray">{t('spray.empty')}</p>}
-      {last && (
+      {sprayUnknown && <p class="muted" data-testid="detail-spray-unknown">{t('value.unknown')}</p>}
+      {!sprayUnknown && !last && <p class="muted" data-testid="detail-nospray">{t('spray.empty')}</p>}
+      {!sprayUnknown && last && (
         <div class="card" data-testid="detail-lastspray">{nameOf(products.rows?.find((p) => p.id === last.product_id) ?? {})}
           <small>{formatDateTime(text(last.sprayed_at))}</small>
           {waitLine(last, 'phi_days') ? <small>{waitLine(last, 'phi_days')}</small> : <small>{t('spray.phi.unknown')}</small>}

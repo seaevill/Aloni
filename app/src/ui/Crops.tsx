@@ -61,6 +61,7 @@ export function Crops() {
   const fieldsOf = (c: Row): string => [...new Set(live.filter((p) => p.crop_id === c.id).map((p) => parcels.rows?.find((r) => r.id === p.parcel_id)).filter((r): r is Row => r !== undefined && !r.deleted_at).map((r) => String(r.name)))].join(', ');
   /** ONE chip per crop: no planting, an unknown waiting period, a running one, or ready to cut (the worst case wins; unknown is never «ready»). */
   const chipOf = (c: Row): { tone: Tone; key: 'ui.crops.chip.none' | 'ui.crops.chip.unknown' | 'ui.crops.chip.wait' | 'ui.crops.chip.free' | 'ui.crops.chip.planned' } => {
+    if (plantings.failed) return { tone: 'unknown', key: 'ui.crops.chip.unknown' };   // hata-134: no plantings read is not «no planting»
     const ws = live.filter((p) => p.crop_id === c.id).map(waitOf);
     if (ws.length === 0) return { tone: 'info', key: 'ui.crops.chip.none' };
     if (ws.some((w) => w.state === 'unknown')) return { tone: 'unknown', key: 'ui.crops.chip.unknown' };
@@ -93,7 +94,7 @@ export function Crops() {
         </button>
       ) : undefined} />
       {canAdd && live.length > 0 && <button class="btn" data-testid="planting-add" onClick={() => setAdding(true)}>{t('planting.add')}</button>}
-      <Status q={{ ...crops, rows: shown && shown.length === 0 ? [] : shown ?? null }} message={t('list.empty')}
+      <Status q={{ rows: plantings.failed ? null : shown && shown.length === 0 ? [] : shown ?? null, failed: crops.failed || plantings.failed }} message={t('list.empty')}
         action={canAdd ? { label: t('planting.add'), run: () => setAdding(true) } : undefined} />
       {shown && <div class="season-list-tools">
         {shown.length > 0 && <RecordSearch query={query} onQuery={setQuery} empty={filtered?.length === 0} />}
