@@ -108,3 +108,28 @@ test('Ταμείο: «1.250,50» is accepted and shown with the thousands dot, �
   await expect(page.getByTestId('money-in')).toContainText('1.940,50');             // 480 + 210 + 1.250,50, summed as cents
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });
+
+// hata-105: money reads the SAME in every language («1.250,50 €»), so an English reader can type back what the screen shows; the English dot form stays refused.
+test('Ταμείο in English: the screen shows «1.250,50 €» and typing exactly that back is accepted', async ({ page }) => {
+  await page.clock.setFixedTime(new Date('2026-11-16T10:00:00Z'));
+  await page.goto('/');
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByRole('button', { name: 'EN', exact: true }).click();
+  await page.getByTestId('open-money').click();
+  const net = page.getByTestId('money-total').locator('.ds-bignum-value');
+  await expect(net).toHaveText('292,60 €');                                          // Greek form, not «292.60 €»
+  await page.getByTestId('money-add-in').click();
+  await page.getByTestId('money-amount').fill('1,250.50');                           // the old English display form: refused, never guessed
+  await page.getByTestId('money-cat-other_in').click();
+  await page.getByTestId('money-save').click();
+  await expect(page.getByTestId('money-error')).toBeVisible();
+  await page.getByTestId('money-amount').fill('1.250,50');
+  await page.getByTestId('money-save').click();
+  await expect(net).toHaveText('1.543,10 €');                                        // 292,60 + 1.250,50
+  await expect(page.getByTestId('money-in')).toContainText('1.940,50 €');            // 480 + 210 + 1.250,50
+  await page.getByTestId('money-entry').filter({ hasText: '1.250,50' }).click();
+  await page.getByTestId('money-correct').click();
+  await expect(page.getByTestId('money-amount')).toHaveValue('1250,50');             // the edit box gets the plain number back, also readable by the parser
+});

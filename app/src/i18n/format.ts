@@ -2,7 +2,8 @@
 // the stored value is printed as it is, and only the decimal separator changes
 // (comma in Greek/Turkish/Hindi, dot in English). No thousands separator on doses/quantities/areas: they are small, and «1.250» would be
 // ambiguous next to the Greek decimal comma.
-// Money (formatMoney) is the exception: it groups the thousands from text, never from a float (dt-3).
+// Money (formatMoney) is the exception: it groups the thousands from text, never from a float (dt-3), and it has ONE form in every language (Greek: «1.250,50 €», hata-105),
+// because the amount box (parseCents) reads only that form: what an English reader sees can be typed back.
 // A value that is not a plain decimal (NaN, text, null) prints «— άγνωστο» = unknown = blocked,
 // never a made-up number. Tests: app/tests/unit/format.test.ts.
 import type { Decimal, Known } from '@aloni/rules-core';
@@ -33,7 +34,6 @@ function plain(v: string | number | null | undefined): string | null {
 }
 
 const separator = () => (lang.value === 'en' ? '.' : ',');   // Hindi too: one worker card must not show «0,1 kg/στρ.» next to «2.5» (dt-3)
-const grouping = () => (lang.value === 'en' ? ',' : '.');
 const localise = (s: string) => s.replace('.', separator()).replace(/^-/, '\u2212'); // a real minus sign, not a hyphen: «−0,75»
 
 /** A dose exactly as stored: «0.625» → «0,625», «0.250» → «0,250» (trailing zeros are kept). Only a Known<Decimal> is accepted: an unknown dose prints «— άγνωστο». */
@@ -56,7 +56,7 @@ export function formatArea(v: string | number | null | undefined): string {
   return `${localise(s)}\u00A0${unit}`; // one line: the number never separates from the unit
 }
 
-/** Money from whole euro CENTS: 102535 → «1.025,35 €», −120000 → «−1.200,00 €» (English: «1,025.35 €»). Integer in, text out: nothing is rounded, the thousands are grouped by a string operation. `group:false` gives the plain number for an edit box. A non-integer or unsafe value prints «— άγνωστο». */
+/** Money from whole euro CENTS: 102535 → «1.025,35 €», −120000 → «−1.200,00 €» (the same in every language: the amount box reads only this form). Integer in, text out: nothing is rounded, the thousands are grouped by a string operation. `group:false` gives the plain number for an edit box. A non-integer or unsafe value prints «— άγνωστο». */
 export function formatMoney(cents: number, opts: { group?: boolean } = {}): string {
   if (!Number.isSafeInteger(cents)) return t('value.unknown');
   const s = numberToPlain(cents);
@@ -64,8 +64,8 @@ export function formatMoney(cents: number, opts: { group?: boolean } = {}): stri
   const neg = s.startsWith('-');
   const digits = (neg ? s.slice(1) : s).padStart(3, '0');
   const whole = digits.slice(0, digits.length - 2); const frac = digits.slice(digits.length - 2);
-  const shown = opts.group === false ? whole : whole.replace(/\B(?=(\d{3})+$)/g, grouping());
-  return `${neg ? '−' : ''}${shown}${separator()}${frac}\u00A0€`;
+  const shown = opts.group === false ? whole : whole.replace(/\B(?=(\d{3})+$)/g, '.');
+  return `${neg ? '−' : ''}${shown},${frac}\u00A0€`;
 }
 
 /** Crates, one way everywhere: quarters as the farmer writes them (1½, ¼), any other value with its own digits (never rounded). */

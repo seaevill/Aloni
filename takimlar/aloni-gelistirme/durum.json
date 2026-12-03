@@ -2618,9 +2618,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR açık (#1014), bekçi bekliyor. Karar: ekrandaki para her dilde Yunanca biçimde (1.250,50 €); ayrıştırıcı genişletilmedi, «1.250» / «1,250» / «1,250.50» yine reddedilir. CSV ve yazdırma zaten Yunanca biçimdeydi, değişmedi. Doz/miktar/alan İngilizce noktayı korur. İlk yükleme main'e göre +4 bayt gzip.",
+        "pr": 1014
+      },
       "gosterim": false
     },
     {

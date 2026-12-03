@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it } from 'vitest';
 import { fmtDay, fmtDayTime, lang, t } from '../../src/i18n';
-import { bindFormulation, formatCrates, formatDerived, formatFixed, formatMoney, formatQty, formatTemp } from '../../src/i18n/format';
+import { bindFormulation, formatCrates, formatArea, formatDerived, formatFixed, formatMoney, formatQty, formatTemp } from '../../src/i18n/format';
 
 afterEach(() => { lang.value = 'el'; });
 const NB = ' ';
@@ -10,9 +10,14 @@ describe('dt-3 money: thousands dots, built from text (no float)', () => {
     [100000, '1.000,00\u00A0€'], [-120000, '−1.200,00\u00A0€'], [102535, '1.025,35\u00A0€'], [515395, '5.153,95\u00A0€'],
     [99999, '999,99\u00A0€'], [100000000, '1.000.000,00\u00A0€'], [5, '0,05\u00A0€'], [0, '0,00\u00A0€'], [-5, '−0,05\u00A0€'],
   ])('el %i → %s', (cents, out) => expect(formatMoney(cents)).toBe(out));
-  it('English groups with a comma and keeps the dot decimal; Hindi follows the Greek form', () => {
-    lang.value = 'en'; expect(formatMoney(102535)).toBe('1,025.35\u00A0€');
-    lang.value = 'hi'; expect(formatMoney(102535)).toBe('1.025,35\u00A0€');
+  it('hata-105: money has ONE form in every language (Greek: «1.025,35 €»), so what an English or Turkish reader sees types back', () => {
+    for (const l of ['el', 'en', 'tr', 'hi'] as const) {
+      lang.value = l;
+      expect(formatMoney(102535), l).toBe('1.025,35\u00A0€'); expect(formatMoney(-120000), l).toBe('−1.200,00\u00A0€'); expect(formatMoney(5), l).toBe('0,05\u00A0€');
+    }
+  });
+  it('hata-105: doses, quantities and areas keep the English dot (only money is one form)', () => {
+    lang.value = 'en'; expect(formatQty(2.5)).toBe('2.5'); expect(formatArea('0.625')).toBe('0.625\u00A0str.');
   });
   it('an edit box gets the plain number back (no grouping dots to mis-parse)', () => {
     expect(formatMoney(102535, { group: false })).toBe('1025,35\u00A0€');
