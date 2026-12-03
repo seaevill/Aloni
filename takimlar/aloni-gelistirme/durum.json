@@ -4,21 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "ev-43",
-    "baslik": "[P2] Ταμείο: virgül varsa «1.250,50» kabul edilsin (belirsiz değil); virgülsüz «1.000» reddedilmeye devam eder (DECISIONS 2026-11-17); büyük tutarlar binlik noktayla gösterilir; kuruş kesin testleri. ~120 satır.",
-    "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 1-usability U15",
-    "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
-    "sahip": "aloni-gelistirme",
-    "tur": "ozellik",
-    "durum": "pr-acik",
-    "deneme": 1,
-    "son_deneme": {
-      "tarih": "2026-12-03",
-      "sonuc": "PR açıldı; birim ve e2e (Chromium yerel) yeşil, CI bekleniyor",
-      "pr": 1005
-    }
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "pe-2",
@@ -2600,6 +2586,34 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1003, 885500c), iki bekçi RED'inden sonra: «+» artık hiç gizlenmiyor; boş yer yoksa sayfanın üstünde kalır ve güvenlik yazılarını (REI satırı, acil satır, «beklemede/bilinmiyor» sayısı, bekleme halkası, geç/kaynak yazıları, ?today=b satırları) örtmez; kesim çipi örtüşmesi sınırlı (≤4 adım, ≤%25). Koruma testi iki Demo düzeninde 12 işaretin her biri için count>0 ve tek tek silince kırmızı (mutasyon tablosu PR'da). ?today=b'de yüzen «+» zaten çizilmiyor, b-add Παρατήρηση'yi tek dokunuşta açar.",
+        "pr": 1003
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-104",
+      "baslik": "[Kullanılabilirlik, metin] «Δείτε γιατί» sayfasında ev-41'in ürün başına neden satırının yanında eski genel satır «Τέλος αναμονής: άγνωστο: λείπει ετικέτα» (ui.wait.ends.unknown) duruyor; neden «imzasız» ya da «değer eksik» ise bu satır çelişkili okunur. Ayrıca imzadan sonra değişmiş etiket (durum `changed`) da «δεν είναι υπογεγραμμένη» diye çıkıyor (doğru yönde ama kaba). Genel satır nötr olsun («άγνωστο», nedeni aşağıda); `changed` için sözlükte terim yoksa bekleyen_kararlar'a «προς έλεγχο» yazılır, uydurulmaz. Gösterim; kapı değişmez.",
+      "kaynak": "bekçi #1004 notları, 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "hata-105",
+      "baslik": "[Hata, düşük] İngilizce ekranda tutarlar «1,250.50 €» gösteriliyor ama tutar girişi yalnız Yunanca biçimi («1.250,50» / «1250,50») kabul ediyor; ekranda görüneni aynen geri yazan İngilizce kullanıcı reddediliyor. CLAUDE.md «Greek date/number formats» der: ya her dilde Yunanca biçim gösterilsin ya da girişteki örnek/ipucu gösterilen biçimle tutarlı olsun. Belirsiz girdi yine kabul edilmez (DECISIONS 2026-11-17).",
+      "kaynak": "ev-43 geliştirici notu (#1005), 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
@@ -2669,12 +2683,12 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR açıldı: Δείτε γιατί sayfası bilinmeyen beklemeye yol açan ürünü adıyla ve nedenini (etiket yok / imzasız / değer eksik / belirlenemiyor) söylüyor, «δαχτυλίδι» kalktı, ürün sayfasına düğme var (Back sayfaya döner); unit + e2e önce kırmızı, sonra yeşil; ilk yükleme 206.175 → 206.767 (sınır 209.000). Bekçi ve CI bekleniyor; birleşmedi.",
-        "pr": "https://github.com/seaevill/Aloni/pull/1004"
+        "sonuc": "Birleşti (#1004, 119c268): «Δείτε γιατί» sayfası bilinmeyen beklemeye yol açan ürünü çiftlik verisindeki adıyla ve nedeniyle söyler (etiket yok / imzasız / değer eksik / «η αιτία δεν προσδιορίζεται»; tahmin yok), «Ετικέτα: <ürün>» düğmesi ürün sayfasını açar, Back/✕ geri döner; «δαχτυλίδι» el/tr/en'den kalktı; yalnız sahip. İlk yükleme 206.767 (+583).",
+        "pr": 1004
       }
     },
     {
@@ -2688,6 +2702,21 @@
       "deneme": 0,
       "son_deneme": null,
       "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-20 (tarla sayfası sırası, ilaçlama satırında ürün adı) + dv-21 (liste: «1 από 2 ελεύθερες», «Χωρίς αναμονή»). Kayıt silinmedi; işi o madde yapar."
+    },
+    {
+      "id": "ev-43",
+      "baslik": "[P2] Ταμείο: virgül varsa «1.250,50» kabul edilsin (belirsiz değil); virgülsüz «1.000» reddedilmeye devam eder (DECISIONS 2026-11-17); büyük tutarlar binlik noktayla gösterilir; kuruş kesin testleri. ~120 satır.",
+      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 1-usability U15",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1005, 11d6131): Ταμείο «1.250,50» kabul eder (virgül varsa ve her grup tam 3 hane ise); virgülsüz «1.250»/«1.000» reddedilmeye devam eder (DECISIONS 2026-11-17 korundu); bozuk gruplama ve tam genişlik rakamlar reddedilir; kuruş tamsayı, formatMoney Intl'siz. Not: PR'daki before-375.png yeni ipucu metnini gösteriyor, gerçek «önce» değil.",
+        "pr": 1005
+      }
     },
     {
       "id": "ev-44",
@@ -3621,11 +3650,11 @@
       "onay": "Bora 29 Kasım 2026: düşen testlerin kök neden düzeltmesine izin («Evet, ikisine de»).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "Kısım 2: alt çubuk Demo yüklenirken yeniden kurulmuyor (nav.tabs ve sekme düğmesi aynı DOM öğesi, MutationObserver yalnız kendi dokunuşumuzun aria-current değişimini görüyor); yüklemeye bastıktan 0-500 ms sonra yapılan sekme dokunuşu hemen açılıyor, yükleme aynı sekmede Demo çiftliğine geçerek bitiyor: ürün değişmedi. hata-45 WebKit'in sentetik fare olayı yapaylığı. Kısım 1: 57 spec loadDemoAndSettle'a geçti + demo-load-bar-kept.spec.ts koruma testi; Chromium yedeğinde 295 yeşil, tsc/eslint temiz, src ve supabase değişmedi.",
+        "sonuc": "Birleşti (#1006, 8a7e92d): Demo yüklenirken alt çubuk yeniden kurulmuyor (aynı DOM öğesi; Chromium'da kanıtlı, WebKit'te doğrulanmadı) → gerçek kullanıcının dokunuşu kaybolmuyor, ürün kodu değişmedi; koruma testi demo-load-bar-kept.spec.ts (çubuk farm'a göre key'lenirse kırmızı, bekçi denedi); 57 test loadDemoAndSettle'a geçti, hiçbir assertion gevşemedi.",
         "pr": 1006
       },
       "gosterim": false
