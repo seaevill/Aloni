@@ -5,7 +5,7 @@ import { t } from '../i18n';
 import { isStandalone } from '../backup/warnings';
 import { BackBar } from './BackBar';
 import { Backup } from './Backup';
-import { DemoLoadError, runDemo } from './demoAction';
+import { DemoLoadError, demoLoaded, focusToday, FRAMES, runDemo } from './demoAction';
 import { GoLive } from './GoLive';
 import { tab } from './nav';
 import { Notifications } from './Notifications';
@@ -22,7 +22,8 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
   useEffect(() => () => { here.current = false; }, []);
   // ev-48 (U24): a finished load opens Σήμερα of the Demo farm (the result, not a small line in a long settings page). Only while the farmer is still on this screen: a bottom-bar tap made while it loads wins (hata-48).
   // Opening Σήμερα closes this screen like any tab tap does: its history entry is handed back by backstack.ts, and the address follows the open tab (hata-44, hata-100).
-  const load = async (kind: 'demo' | 'season', run: () => Promise<void>) => { setBusy(kind); try { if (await runDemo('settings', run) && here.current && tab.value === 'more') tab.value = 'today'; } finally { setBusy(''); } };   // dt-8 (63): «Φόρτωση…» on the button while it works
+  const load = async (kind: 'demo' | 'season', run: () => Promise<void>) => { setBusy(kind); try { if (await runDemo('settings', run) && here.current && tab.value === 'more') { tab.value = 'today'; demoLoaded.value = 'today'; focusToday(FRAMES); } }   // hata-106: Σήμερα says «loaded» once and takes the focus on its heading
+ finally { setBusy(''); } };   // dt-8 (63): «Φόρτωση…» on the button while it works
   const openedFrom = [t(isStandalone() ? 'more.openedFrom.home' : 'more.openedFrom.safari'), t('more.openedFrom.note')].join(' ');
   const demoLabel = t(hasDemo.value ? 'more.resetDemo' : 'more.loadDemo');
   const pick = (id: string) => { activeFarm.value = id; dataVersion.value++; };

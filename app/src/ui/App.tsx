@@ -19,6 +19,7 @@ import { LeaveBar } from './LeaveBar';
 import { guarding, leaveAsk, tabReset } from './backstack';
 import { typed } from '../pwa/update';
 import { Toast } from './Toast';
+import { DemoLoadedLive } from './demoAction';
 import { Onboarding, useOnboarding } from './Onboarding';
 import { AUTH_ENABLED, DEMO_FARM_ID } from '../config';
 import { session } from '../auth/gotrue';
@@ -90,6 +91,7 @@ export function App() {
     <>
       <main><UpdateBar /><LeaveBar /><DemoRibbon unlessBar /><SyncChip /><RejectedList /><BackupBanner /><Screen /></main>
       <Toast />
+      <DemoLoadedLive />
       <SheetHost />
       <nav class="tabs" aria-label={t('nav.main')}>
         {TABS.map(({ id, icon, label }) => (
