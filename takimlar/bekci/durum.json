@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1028",
-    "sha": "fa19129d50a7809b8eb2d4fb5afe556cc2630f6f",
-    "takim": "aloni-gelistirme (kayıt #8)",
-    "karar": "ONAY. Bu kayıtta sayılan koşular: #1027 ONAY (6245a67), #1027 ONAY (bcccd17, kayıt birleştirmesi); #1028 RED (9cfaff0, RUNBOOK §19 yorumu arşivli işçileri saymıyordu + raporda Türkçe satır), #1028 RED (39224ad, yalnız CI: crate-label-offline, yeniden koşturulmadı), #1028 ONAY (fa19129)."
+    "pr": "1032",
+    "sha": "7f004b71015d0896755b70b8c3c3691e870a0901",
+    "takim": "aloni-gelistirme (q-2c)",
+    "karar": "ONAY. Bu kayıtta sayılan koşular: #1027 ONAY (6245a67), #1027 ONAY (bcccd17); #1028 RED (9cfaff0), #1028 RED (39224ad, yalnız CI), #1028 ONAY (fa19129); #1030 RED (a64d0d2, yalnız CI: crate-label-offline ikinci düşüş + «81 satır» sayısı); #1031 RED (e51493d, test ✓ işaretini yasaklıyordu), #1031 ONAY (7e2bacf); #1032 RED (6b69bee, BLOCKERS «kanıtlandı» diyordu), #1032 ONAY (1b6cfd4), #1032 ONAY (7f004b7, kayıt birleştirmesi)."
   },
   "denetim_sayaci": {
-    "onay": 166,
-    "red": 20
+    "onay": 169,
+    "red": 23
   }
 }

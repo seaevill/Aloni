@@ -2416,9 +2416,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1031, bir RED turundan sonra): docs/i18n/hi-review.md artık hi.json'daki 155 anahtarın hepsini içeriyor (önce 80 satır; artık olmayan worker.demoNote satırı silindi); tablo ve hi-print.html scripts/hi-print.mjs ile üretiliyor, «Doğru mu?» işaretleri anahtarla taşınıyor. Hiçbir metin değişmedi. Yeni test her anahtarın tek satırı olduğunu ve hücrelerin JSON ile aynı olduğunu denetler; tablo içinde çözülemeyen satır testi düşürür. İlk RED: test son sütunun boş olmasını istiyordu (işçinin ✓ yazması CI'ı kırardı); düzeltildi, ✓ ve serbest düzeltme geçiyor.",
+        "pr": 1031
+      },
       "gosterim": false
     },
     {
@@ -2428,9 +2432,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1032, bir RED turundan sonra): mekanizma kanıtlandı: setup() Σήμερα'da biter, spec hasadı dataVersion artırmadan doğrudan IndexedDB'ye yazar, açık sekmeye yeniden dokunmak yalnız tabReset++ yapar ve okumaz; Chromium'da değişmemiş spec 20/20 kırmızı (spec'in eklendiği fb92120a'da da 5/5), sekme sıçramasıyla (Τεμάχια → Σήμερα, çevrimiçiyken) 20/20 yeşil. İddia, süre ve yeniden deneme değişmedi. KANITLANMADI: WebKit CI'ın neden ~40 commit yeşil kalıp 39224ad ve a64d0d2'de düştüğü; BLOCKERS satırı WebKit'te temiz bir tekrar görülene kadar AÇIK. İlk RED: satır «kapandı, kanıtlandı» diyordu.",
+        "pr": 1032
+      },
       "gosterim": false
     },
     {
