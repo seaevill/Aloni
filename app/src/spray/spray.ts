@@ -67,6 +67,7 @@ export function buildSpray(input: SprayInput, ctx: SprayContext, farmId: string,
   const late = !ctx.historic && parseInstant(input.sprayedAt).known && isLate(input.sprayedAt, nowIso);
   const labelNow = ctx.label && ctx.label.product_id === input.productId && ctx.plantings.every((p) => p.crop_id === ctx.label?.crop_id) ? ctx.label : undefined;
   const over = !ctx.historic && ctx.priorApps !== undefined && exceedsMax(labelNow, ctx.priorApps); // no count given = not judged (never assumed 0)
+  const unchecked = over && ctx.priorApps === 'unknown'; // hata-131: the earlier sprays could not be READ: the reason is required, but «exceeded» is NOT claimed (nobody knows) and is never written as a flag
   errors.overReason = over && (input.overReason ?? '').trim() === '';
   const outside = !ctx.historic && !!dose && !!input.doseUnit && doseOutsideLabel(labelNow, dose, input.doseUnit);
   errors.doseReason = outside && (input.doseReason ?? '').trim() === '';
@@ -77,7 +78,7 @@ export function buildSpray(input: SprayInput, ctx: SprayContext, farmId: string,
   const state = label ? statusOf(label) : 'none';
   if (state !== 'signed') flags.push(LABEL_FLAG[state]);
   if (late) flags.push('late_entry');
-  if (over) flags.push('max_apps_exceeded');
+  if (over && !unchecked) flags.push('max_apps_exceeded');
   const signed = label ? signedUseOf(label) : undefined;
 
   if (label) { // dose against the label's own dose, when the label has one in the same unit
@@ -93,7 +94,7 @@ export function buildSpray(input: SprayInput, ctx: SprayContext, farmId: string,
     ...(input.mixId ? { mix_id: input.mixId } : {}),
     ...((input.bbch ?? '').trim() ? { bbch: (input.bbch ?? '').trim() } : {}), ...((input.prescription ?? '').trim() ? { prescription_no: (input.prescription ?? '').trim() } : {}),
     ...(label ? { label_use_id: label.id } : {}), ...(input.lotKey ? { lot_key: input.lotKey } : {}), ...(qty ? { qty_str: qty } : {}),
-    ...(water?.known ? { water_l: water.value } : {}), ...(input.note.trim() || over || outside ? { note: [input.note.trim(), over ? `[max_apps] ${(input.overReason ?? '').trim()}` : '', outside ? `[dose] ${(input.doseReason ?? '').trim()}` : ''].filter(Boolean).join('\n') } : {}),
+    ...(water?.known ? { water_l: water.value } : {}), ...(input.note.trim() || over || outside ? { note: [input.note.trim(), over ? `[${unchecked ? 'max_apps_unknown' : 'max_apps'}] ${(input.overReason ?? '').trim()}` : '', outside ? `[dose] ${(input.doseReason ?? '').trim()}` : ''].filter(Boolean).join('\n') } : {}),
     ...(late ? { late_reason: (input.lateReason ?? '').trim() } : {}),
   };
   if (signed?.known) { // only a SignedLabelUse feeds the waiting periods
