@@ -46,7 +46,7 @@ test('owner and worker harvest forms share one counter: same buttons, names, siz
   await expect(page.getByTestId('today-counts')).toBeVisible();
   const read = () => page.evaluate(() => {
     const rows = ['harvest-less', 'harvest-more', 'harvest-more5', 'harvest-more10'].map((id) => { const b = document.querySelector(`[data-testid="${id}"]`) as HTMLElement; return { id, text: b.textContent, label: b.getAttribute('aria-label'), height: Math.round(b.getBoundingClientRect().height), row: b.parentElement?.className }; });
-    return { rows, caption: document.querySelector('.counter ~ p.caption')?.textContent ?? '' };
+    return { rows, caption: document.querySelector('.counter .caption, .counter ~ p.caption')?.textContent ?? '' };
   });
   await page.getByTestId('harvest-open').click();
   const owner = await read();
