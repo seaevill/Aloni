@@ -183,7 +183,9 @@ export function Today() {
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const demo = activeFarm.value !== realFarmId.value;
   const loaded = rows.every((q) => q.rows);
+  const readFailed = rows.some((q) => q.failed);
   const has = live(parcels).length + live(plantings).length + live(products).length + live(lots).length + (demo ? live(crops).length : 0) > 0;
+  const canRecord = rows.every((q) => q.rows || q.failed) && (has || readFailed);   // hata-135: a table the phone could not read hides the blocks built from it, NOT the buttons that record: the forms judge their own reads (unknown / blocked)
   if (sharing && Share) return <Share onClose={() => setSharing(false)} />;
   if (observing) return <ObservationForm onDone={(saved) => { setObserving(false); setObserved(saved); }} />;
   if (planning) return <JobForm startDay={plannedDay} onDone={(saved) => { setPlanning(false); setPlannedDay(undefined); setPlanned(saved); }} />;
@@ -210,7 +212,7 @@ export function Today() {
         subtitle={<><span data-testid="brand">{APP_NAME_EL}</span>{' · '}<span data-testid="today-date">{today ? formatDate(today) : ''}</span>{' · '}<span data-testid="today-farm">{farmLabel(activeFarm.value)}</span></>}
         actions={loaded && has ? <><Bell id="owner" /><button type="button" class="share-btn" data-testid="share-open" aria-label={t('ui.share.button')} onClick={openShare}><Icon name="share" /></button></> : undefined} />
       {showInstall && <ListRow icon={<Icon name="share" />} heading={t('ui.install.card')} meta={t('ui.install.card.meta')} onClick={() => openSheet('install', 'all')} testid="install-open" />}
-      {rows.some((q) => q.failed) && <ErrorState onRetry={retry} />}
+      {readFailed && <ErrorState onRetry={retry} />}
       {/* the confirmation of the record just saved sits on the FIRST screen (queue item 8b): the farmer comes back here at the top and must see it without scrolling */}
       {observed && <p class="msg" role="status" data-testid="observe-saved">{t('ui.quick.saved')}</p>}
       {observed && <SavedWhere testid="observe-saved-where" />}
@@ -245,7 +247,7 @@ export function Today() {
         </section>
       )}
       <StorageLine />
-      {loaded && has && (
+      {canRecord && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
@@ -284,9 +286,9 @@ export function Today() {
           {ready && doneJobs.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
         </section>
       )}
-      {loaded && has && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
+      {canRecord && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       {/* «today-counts» is the marker ~100 specs wait for («Σήμερα is drawn with its data»); since dv-6 it wraps the last row, the planting count itself lives in the Φυτά header */}
-      {loaded && has && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.all')}</span><span aria-hidden="true" class="chev" /></button></div>}
+      {canRecord && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.all')}</span><span aria-hidden="true" class="chev" /></button></div>}
     </section>
   );
 }
