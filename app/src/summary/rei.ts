@@ -16,8 +16,13 @@ const athensDayOf = (iso: unknown): string | undefined => {
 /** hata-50: the field's re-entry line by parcel id. Display only: a planting on a field that has a line is never drawn as «free» (the per-planting harvest gate itself is unchanged). */
 export const reiByParcel = (lines: readonly ReiLine[]): ReadonlyMap<string, ReiLine> => new Map(lines.map((l) => [l.parcelId, l] as const));
 
-export function reiToday(parcels: readonly Row[], now: string, today: string, plantings: readonly Row[], links: readonly Row[], sprayRows: readonly Row[], labels: readonly Row[]): ReiLine[] {
+/** hata-130: `unreadable` = the phone could not READ the tables the lock is drawn from. Which field was sprayed is then not known, so EVERY field gets an «unknown» line (no field at all: one line without a name); never «no line». */
+export function reiToday(parcels: readonly Row[], now: string, today: string, plantings: readonly Row[], links: readonly Row[], sprayRows: readonly Row[], labels: readonly Row[], unreadable = false): ReiLine[] {
   const out: ReiLine[] = [];
+  if (unreadable) {
+    const mine = parcels.filter((x) => !x.deleted_at);
+    return mine.length === 0 ? [{ parcelId: '', parcel: '', state: 'unknown', until: '' }] : mine.map((p) => ({ parcelId: String(p.id), parcel: typeof p.name === 'string' ? p.name : '', state: 'unknown' as const, until: '' }));
+  }
   const sprays = effectiveSprays(sprayRows);
   for (const p of parcels.filter((x) => !x.deleted_at)) {
     const pid = String(p.id);

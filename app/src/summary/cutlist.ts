@@ -1,6 +1,6 @@
 import type { Row } from '../db/schema';
 import type { ReiLine } from './rei';
-import { harvestGate, type Source } from '../spray/harvest';
+import { harvestGate, type Gate, type Source } from '../spray/harvest';
 import { effectiveSprays } from '../spray/spray';
 
 // «Κοπή σήμερα»: one line per growing planting. Free only when the stored label values say so; a missing waiting period is «unknown», never free.
@@ -25,7 +25,7 @@ export interface CutToday {
 /** The sheet may say «the signed label shows the waiting is over» only when every free line was sprayed (a free, sprayed planting is free only through a signed label); otherwise the sentence over-promises and stays off. */
 export const cutFreeWhy = (free: readonly CutLine[]): boolean => free.length > 0 && free.every((l) => l.state === 'free' && l.sprayed);
 
-export function cutToday(parcels: readonly Row[], plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], cropName: (id: unknown) => string, now: string, labels: readonly Row[], rei: ReadonlyMap<string, ReiLine> = new Map()): CutToday {
+export function cutToday(parcels: readonly Row[], plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], cropName: (id: unknown) => string, now: string, labels: readonly Row[], rei: ReadonlyMap<string, ReiLine> = new Map(), unreadable = false): CutToday {
   const lines: CutLine[] = [];
   const noPlanting: Row[] = [];
   let freeParcels = Number('0'); let heldParcels = Number('0');
@@ -36,7 +36,7 @@ export function cutToday(parcels: readonly Row[], plantings: readonly Row[], lin
     for (const pl of mine) {
       const jobs = new Set(links.filter((l) => l.planting_id === pl.id).map((l) => l.job_id));
       const sprayed = effectiveSprays(sprays).some((r) => jobs.has(r.job_id));
-      const g = harvestGate(String(pl.id), now, links, sprays, plantings, labels);
+      const g: Gate = unreadable ? { ok: false, reason: 'unknown' } : harvestGate(String(pl.id), now, links, sprays, plantings, labels);   // hata-130: a table the phone could not read is not an empty one
       const base = { id: String(pl.id), parcelId: String(p.id), parcel: text(p.name), crop: cropName(pl.crop_id), cropId: text(pl.crop_id) };
       if (g.ok) { if (GROWING.has(text(pl.status))) lines.push({ ...base, state: 'free', at: '', source: 'label', late: false, sprayed, ...(rei.has(base.parcelId) ? { rei: rei.get(base.parcelId) } : {}) }); continue; }
       held = true;      // EVERY planting is gated, whatever its status: a sprayed planting that is «planned» or «finished» but not yet cut is never hidden
