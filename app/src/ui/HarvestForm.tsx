@@ -51,7 +51,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const at = athensInstant(when) ?? '';
   // hata-128: a table the phone could not READ is not an empty table. If the spray rows, their links to plantings, the label values or the plantings themselves failed to read, no waiting period is known: every planting is
   // «unknown» (blocked) and nothing can be saved. (`?? []` below only stands in while a read is still running: the chips are not drawn until every read has answered.)
-  const unreadable = links.failed || sprays.failed || labelRows.failed || plantings.failed;
+  const unreadable = links.failed || sprays.failed || labelRows.failed || plantings.failed || crops.failed || parcels.failed;   // hata-135: a planting the phone cannot NAME (crops) or place (parcels) is not offered as free either
   const UNKNOWN: Gate = { ok: false, reason: 'unknown' };
   const gateOf = (id: string): Gate => (unreadable ? UNKNOWN : harvestGate(id, instantOf(new Date()) ?? '', links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []));
   const gate = planting ? gateOf(planting) : undefined;
