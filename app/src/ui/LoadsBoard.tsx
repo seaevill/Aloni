@@ -18,7 +18,7 @@ import type { Row } from '../db/schema';
 import { DetailSheet } from './ds';
 import { openSheet } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
-import { useRows } from './useRows';
+import { useReader, useRows } from './useRows';
 import { Icon } from './icons/Icon';
 import { FactsLine } from './LoadFacts';
 import './TomorrowSheet';
@@ -44,12 +44,27 @@ export function loadsDay(now: Date): { day: string; isToday: boolean } {
 export type LoadsPick = 'today' | 'tomorrow';
 const pickedDay = (now: Date, pick: LoadsPick): { day: string; isToday: boolean } => { const today = athensToday(now) ?? ''; return pick === 'today' ? { day: today, isToday: true } : { day: nextDay(today), isToday: false }; };
 
+type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord> };
+/** hata-110: the last read, per farm. Σήμερα shows its loads line again after every save (the form replaces the whole screen); a line that started empty and appeared 0.2 s later pushed everything below it down by its height. The screen now starts from the last read and the re-read replaces it in place. */
+let lastLoads: { farm: string; ver: number; data: LoadsData } | undefined;
+/** The orders import, the destinations and the store outs of this farm; undefined only until the very first read. Re-read when the data changes; Σήμερα keeps one mounted (`useLoadsData()`) so the form's save can wait for it. */
+export function useLoadsData(): LoadsData | undefined {
+  const farm = activeFarm.value; const ver = dataVersion.value;
+  const reader = useReader();
+  const [data, setData] = useState<LoadsData | undefined>(lastLoads?.farm === farm ? lastLoads.data : undefined);
+  useEffect(() => {
+    if (lastLoads?.farm === farm && lastLoads.ver === ver) { reader.ver = Math.max(reader.ver, ver); setData(lastLoads.data); return undefined; }
+    let live = true;
+    void (async () => { const r = await loadOrders(db, farm); const dest = await loadDestinations(db, farm); const outs = await loadOuts(db, farm); const next = { ...r, dest, outs }; if (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver) lastLoads = { farm, ver, data: next }; reader.ver = Math.max(reader.ver, ver); if (live) setData(next); })();
+    return () => { live = false; };
+  }, [farm, ver]);
+  return data;
+}
+
 /** The loads from the Κλούβες import of THIS farm; undefined until it is read. The Athens clock moves the day (and the 12:00 switch) by itself. */
 export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
-  const [data, setData] = useState<{ orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord> } | undefined>(undefined);
+  const data = useLoadsData();
   const [tick, setTick] = useState(Date.now());
-  const farm = activeFarm.value;
-  useEffect(() => { let live = true; void (async () => { const r = await loadOrders(db, farm); const dest = await loadDestinations(db, farm); const outs = await loadOuts(db, farm); if (live) setData({ ...r, dest, outs }); })(); return () => { live = false; }; }, [farm, dataVersion.value]);
   useEffect(() => { const id = setInterval(() => setTick(Date.now()), 60_000); return () => clearInterval(id); }, []);
   if (!data) return undefined;
   if (!data.orders?.days) return { kind: 'noimport' };

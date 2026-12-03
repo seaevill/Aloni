@@ -17,7 +17,7 @@ import { CropIcon } from './ds';
 import { Icon } from './icons/Icon';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
-import { useRows } from './useRows';
+import { dataSettled, useRows } from './useRows';
 import { useFormMode, leaveAtTop } from './useFormMode';
 import { BackBar } from './BackBar';
 import { CrateCounter, MAX_CRATES } from './CrateCounter';
@@ -96,6 +96,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     await put(db, 'job_harvest', { ...r.row, ...(actorId ? { actor_id: actorId } : {}), ...where }, 'insert');
     if (dest !== undefined) await saveDestination(db, farmId, String(r.row.id), { d: dest, name: recvName, phone: recvPhone }, big);   // big = the worker's screen: no receiver details are kept (hata-68)
     dataVersion.value++;
+    if (!big) await dataSettled();   // hata-110: Σήμερα comes back with every table already re-read (the form's busy guard holds the button meanwhile), not drawn from the old rows and grown in stages
     if (big) { setSavedN((n) => n + 1); setSavedLine(cratesN.known ? tn('harvest.saved.line', cratesN.value, { crop: chosen ? cropOf(chosen) : '' }) : ''); setPlanting(''); setCrates(''); setNote(''); setDest(undefined); setRecvName(''); setRecvPhone(''); setWhen(athensLocalNow(new Date()) ?? ''); setFailed(0); }
     if (!big) leaveAtTop();      // Σήμερα shows «saved» at its top: open it there (hata-51)
     onDone(true);
