@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-6: the four KPI tiles and «Φυτεύσεις: N» leave Σήμερα. Nothing is lost: the field and crop counts sit in the header of the Χωράφια and Φυτά lists (each opens the same sheet as before),
 // the 28-day crates sheet opens from the 7-day sheet, and the single «Χωράφια χωρίς αναμονή» tile is gone (the cut number and its sheet stay).
@@ -11,7 +12,7 @@ async function seasonDemo(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();

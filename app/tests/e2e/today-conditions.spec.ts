@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-7: the conditions card is the first thing on Σήμερα; Υγρασία (humidity) existed only on the four weather tiles, so the weather sheet gets it first (nothing is lost).
 test.use({ viewport: { width: 375, height: 812 } });
@@ -39,7 +40,7 @@ test('Σήμερα (season Demo): the conditions card comes first, small, with e
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   const card = page.getByTestId('conditions');

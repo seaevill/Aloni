@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { settleHistory } from './helpers/sheet';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-38b (Bora, 2026-12-01: «Aslında bu. tasarım çok güzel modern ve şık duruyor»): the parcel page takes the mockup's look. The drawing is a full-width page header with the crops' names on it, the key facts sit under it,
 // and every Φυτεύσεις row starts with the crop's drawing (32 px) and carries its status (the app's own words) as a chip with a drawn icon. Visual only: same records, same texts.
@@ -142,7 +143,7 @@ async function seasonParcel(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'parcels');
   await page.getByTestId('parcel-open').filter({ hasText: 'Πευκάκια' }).first().click();

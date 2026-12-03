@@ -4,6 +4,7 @@ import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { openWho } from './helpers/who';
 import { TEST_NOW } from '../helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dl-1 (3/10), VOICE.md §3: «Τι έγινε σήμερα» on Σήμερα, from the Demo season farm's own records, in el and tr. A harvest that says nowhere where it went never gets a guessed place.
 type L = 'el' | 'tr';
@@ -21,7 +22,7 @@ async function demo(page: Page, lang: L): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();

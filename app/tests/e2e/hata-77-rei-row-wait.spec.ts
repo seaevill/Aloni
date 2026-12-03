@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings, goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-77 (bekçi NIT on #916): since hata-50 a planting on a field with a running re-entry period (REI) is drawn in the held fold of Σήμερα with the REI sentence. Tapping that row opened the crop sheet,
 // which does not say why the planting is not «free». It now opens the wait sheet («Αναμονή»), which also shows the field's re-entry line with its end. Display only: no gate changes.
@@ -10,7 +11,7 @@ test('season Demo: tapping a cut row held only by the field\'s re-entry opens th
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'today');
   await expect(page.getByTestId('cut-line').filter({ hasText: 'Επανείσοδος' }).first()).toBeAttached();

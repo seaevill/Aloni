@@ -4,6 +4,7 @@ import { fixClock } from './helpers/clock';
 import { closeSheetAndSettle } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
 import { setup } from './helpers/farm';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-47: two more lists that looked tappable and opened nothing (hata-46 found the same in the crop sheet).
 // (1) The fields listed in «Χωράφια N» (the parcels sheet) are real buttons that open the field's own sheet; Back returns to the list.
@@ -19,7 +20,7 @@ async function demo(page: Page, lang: L, season = false): Promise<void> {
   await iphone(page);
   if (season) {      // the season Demo has jobs planned on plantings
     await openSettings(page);
-    await page.getByTestId('demo-season-load').click();
+    await loadDemoAndSettle(page, 'demo-season-load');
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
   } else await page.getByTestId('empty-state').locator('button').nth(1).click();

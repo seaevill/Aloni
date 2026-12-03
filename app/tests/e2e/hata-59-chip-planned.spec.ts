@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings, goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-59 (evidence B3): in the season Demo the chip «Μαϊντανός Προγραμματισμένη» (a planned planting, shown under «Όλες οι άλλες φυτείες») was 164 px wide while its text needed 192 px:
 // the text ran out of the chip at 320, 375 and 390 px, in the owner form and in the worker's «Συγκομιδή». The chip must hold its whole text, and no word may break in the middle.
@@ -12,7 +13,7 @@ for (const width of [320, 375, 390]) {
       await fixClock(page);
       await iphone(page);
       await openSettings(page);
-      await page.getByTestId('demo-season-load').click();
+      await loadDemoAndSettle(page, 'demo-season-load');
       await expect(page.getByTestId('demo-banner')).toBeVisible();
       await goTab(page, 'today');
       await expect(page.getByTestId('today-counts')).toBeVisible();

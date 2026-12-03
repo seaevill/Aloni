@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings, goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-50 (display only): a planting on a field with a visible re-entry line (rei-line) is never labelled «ελεύθερη» / free; the field's own re-entry wording shows instead.
 // The per-planting harvest gate is NOT changed (spray.test.ts pins it): chips stay selectable, nothing is blocked.
@@ -10,7 +11,7 @@ async function season(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'today');
   await expect(page.getByTestId('rei-line').first()).toBeVisible();

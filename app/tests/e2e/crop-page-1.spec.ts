@@ -3,13 +3,14 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { setup, spray } from './helpers/farm';
+import { loadDemoAndSettle } from './helpers/demo';
 
 async function seasonCropPage(page: Page): Promise<void> {
   await page.setViewportSize({ width: 375, height: 812 });
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).first().click();

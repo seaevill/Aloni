@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openOrders, openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-66 (evidence O8-noon): after 12:00 Athens the loads board and its crop sheets switched to tomorrow, so today's loads could not be marked «Φορτώθηκε» and the store count stayed too high.
 // The crop sheet now follows the day the user is looking at (Σήμερα / Αύριο), not the clock; 12:00 still decides which day is shown FIRST.
@@ -12,7 +13,7 @@ async function seasonDemo(page: Page, instant: string): Promise<void> {
   await page.clock.setFixedTime(new Date(instant));
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 const storeSpinach = (page: Page) => page.getByTestId('store-row').filter({ hasText: 'Σπανάκι' }).first();

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-19 (crop page, part 2): «Ιστορικό καλλιέργειας» folds the harvest pace, the year compare and the seed; «Συμβουλές» and «Οδηγός καλλιέργειας» are the last two rows.
 test('Σπανάκι: the history section is folded, opens the three cards, and the tips and guide are the last rows', async ({ page }) => {
@@ -9,7 +10,7 @@ test('Σπανάκι: the history section is folded, opens the three cards, and 
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).first().click();

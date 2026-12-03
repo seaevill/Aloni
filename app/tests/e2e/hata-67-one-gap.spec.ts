@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openOrders, openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-67 (evidence B8, council Q2): for the same crop and day the board said «Λείπουν 20» and the crop sheet it opens said «Καλύπτεται από την αποθήκη». Now ONE function (orders/gap.ts) feeds the board,
 // the crop sheet and the Σήμερα line, and until Bora chooses the formula every screen shows per-crop FACTS (ordered · in store · cut today), never a shortfall number and never a total across crops.
@@ -12,7 +13,7 @@ async function seasonDemo(page: Page, instant = NOON_30): Promise<void> {
   await page.clock.setFixedTime(new Date(instant));
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 const norm = (s: string): string => s.replace(/\s+/g, ' ').trim();

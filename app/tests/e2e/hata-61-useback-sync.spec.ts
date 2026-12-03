@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { closeSheetAndSettle } from './helpers/sheet';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-61: a sheet's own history entry is pushed in the commit that draws it (a layout effect), not after the paint. The page below taps the row and reads the history in the MutationObserver callback that sees the sheet
 // appear: that callback runs in the microtask right after the commit and BEFORE any passive effect (those wait for the next frame), so the read is deterministic: no sleep, no polling. With the old effect it saw no entry.
@@ -12,7 +13,7 @@ async function lateJobPage(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('jobs-overdue').getByTestId('job-planned').first()).toBeVisible();

@@ -4,6 +4,7 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { overBudget, type BudgetFile, type Measured } from '../helpers/screen-budget';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-1, the screen-height ratchet: with the full-season Demo at 375×812 the page height and the top of the named sections of six screens are measured and compared with the committed
 // budget (tests/fixtures/screen-heights.json). More than 2 % growth is red. A budget only goes down; raising one needs a «screen-heights: <key>» line in docs/DECISIONS.md (unit test).
@@ -41,7 +42,7 @@ async function seasonDemo(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 

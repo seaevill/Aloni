@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-15 (design v2): every button wears the shared look. With the full-season Demo at 375 px, on the screens of the tour: at most ONE primary button per view, every .btn is at least 48 px high,
 // has a name, centres its icon with its label, is not just a colour (secondary has a line, tertiary an underline, destructive text); the harvest form has no target under 56 px.
@@ -40,7 +41,7 @@ test('buttons: one primary per view, 48 px minimum, named, icons centred, never 
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   const bad: string[] = []; const visited: string[] = [];
   const at = async (name: string) => {
@@ -70,7 +71,7 @@ test('the harvest form: every target is at least 56 px, one primary button', asy
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'today');
   await page.getByTestId('harvest-open').click();
@@ -102,7 +103,7 @@ test('richer buttons: tinted secondary with icon, deep-green gradient primary, f
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'today');
   const look = (id: string) => page.getByTestId(id).first().evaluate((b) => { const cs = getComputedStyle(b); const ico = b.querySelector('.btn-ico svg'); return { cls: b.className, bg: cs.backgroundColor, image: cs.backgroundImage, shadow: cs.boxShadow, border: cs.borderTopWidth, color: cs.color, icon: !!ico, rank: b.classList.contains('secondary') }; });

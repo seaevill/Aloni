@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openCustomers, openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -9,7 +10,7 @@ async function openClientA(page: Page): Promise<void> {
   await page.clock.setFixedTime(new Date('2026-11-26T10:00:00Z'));
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await openCustomers(page);
   await page.getByTestId('customer').filter({ hasText: 'Πελάτης Α' }).click();

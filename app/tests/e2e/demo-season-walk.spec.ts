@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { goTab } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // QUEUE 35: with the season Demo every tab and every sub-page opens at 320 / 375 / 390 px without a console error or sideways scroll. SHOTS=1 also writes the 375 px screenshots to docs/design/demo-season-2026-11-26/.
 const DIR = '../docs/design/demo-season-2026-11-26';
@@ -25,7 +26,7 @@ for (const [language, width] of RUNS) {
     };
     const lower = async (name: string) => { await page.evaluate(() => window.scrollTo(0, 900)); await visit(name); await page.evaluate(() => window.scrollTo(0, 0)); };
     const tab = (id: string) => goTab(page, id);
-    await tab('more'); await page.getByTestId('open-settings').click(); await (language === 'classic' ? page.getByTestId('demo-load') : page.getByTestId('demo-season-load')).click(); await expect(page.getByTestId('demo-banner')).toBeVisible();
+    await tab('more'); await page.getByTestId('open-settings').click(); await loadDemoAndSettle(page, language === 'classic' ? 'demo-load' : 'demo-season-load'); await expect(page.getByTestId('demo-banner')).toBeVisible();
     await tab('today'); await visit('today'); await lower('today-lower');
     for (const id of ['num-cut']) { await page.getByTestId(id).click(); await visit(`today-${id}`); await page.getByTestId('sheet-close').first().click(); }
     await tab('orders'); await page.getByTestId('today-cut7-big').click(); await visit('orders-today-cut7-big'); await page.getByTestId('sheet-close').first().click(); await visit('orders'); await tab('today');

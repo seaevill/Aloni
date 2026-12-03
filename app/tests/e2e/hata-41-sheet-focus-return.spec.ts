@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-41: the shared DetailSheet did not give the focus back to the element that opened it when it closed (keyboard and screen-reader users were dropped on the page). Every way of closing
 // (the ✕, the scrim, Escape, the browser's Back) now returns the focus to the opener; a sheet opened from a sheet returns step by step; an opener that is gone sends the focus to the page's heading
@@ -24,7 +25,7 @@ async function loadSeason(page: Page, withHeldFrames = false): Promise<void> {
   if (withHeldFrames) await page.addInitScript(holdFrames);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
 }

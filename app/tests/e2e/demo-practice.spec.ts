@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // T14: the demo farm is writable (practice) and can be reset; nothing of it is queued for sync.
 test('demo: the spray and job forms open, and «Επαναφορά επίδειξης» restores the original', async ({ page }) => {
@@ -14,7 +15,7 @@ test('demo: the spray and job forms open, and «Επαναφορά επίδει�
   await page.getByRole('button', { name: 'Ακύρωση' }).first().click();
   await openSettings(page);
   await expect(page.getByTestId('demo-load')).toHaveText('Επαναφορά επίδειξης');
-  await page.getByTestId('demo-load').click();
+  await loadDemoAndSettle(page);
   await expect(page.getByRole('status').filter({ hasText: /επίδειξη/i }).first()).toBeVisible();
   const outbox = await page.evaluate(async () => {
     const dbs = await indexedDB.databases(); let n = 0;
@@ -62,7 +63,7 @@ test('demo: a harvest is recorded for real, and the reset restores the original 
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await page.getByRole('button', { name: /Έξοδος/ }).click();
   await openSettings(page);
-  await page.getByTestId('demo-load').click();                                               // «Επαναφορά επίδειξης»
+  await loadDemoAndSettle(page);                                               // «Επαναφορά επίδειξης»
   await expect(page.getByRole('status').filter({ hasText: /επίδειξη/i }).first()).toBeVisible();
   expect(await count(page, 'job_harvest')).toBe(before);                                     // exactly the original
 });

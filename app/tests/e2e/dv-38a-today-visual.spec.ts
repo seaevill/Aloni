@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-38a (Bora, 2026-12-01: «Aslında bu. tasarım çok güzel modern ve şık duruyor»): Σήμερα takes the mockup's richness. The weather card is four tiles (icon, value, caption) and ONE row of five days;
 // every Κοπή row starts with the crop's drawing and its status chip with a drawn icon. Visual only: the same values, the same states.
@@ -99,7 +100,7 @@ async function seasonToday(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();

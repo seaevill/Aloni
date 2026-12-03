@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings, goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { pickWorkerLang } from './helpers/worker-lang';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // tp-1: the worker's page opens with the SAME re-entry line the owner has on Σήμερα (ev-24): every field sprayed today whose re-entry period still runs, above the jobs.
 // Signed label only; a missing/unsigned one says «άγνωστο» and never a time.
@@ -11,7 +12,7 @@ async function workerNikos(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 const openWorker = async (page: Page) => { await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click(); await expect(page.getByTestId('worker-app')).toBeVisible(); };
