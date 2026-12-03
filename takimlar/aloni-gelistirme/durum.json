@@ -2516,6 +2516,38 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1042, fd332cb, ilk turda ONAY). supplyByCrop(..., unreadable): crops/plantings/job_plantings/job_spray/label_uses okumalarından biri başarısızsa ürün arzı bilinmeyen (free 0, noCut, sowHint unknown); Παραγγελίες kartı, yükleme panosu ve Σήμερa sheet'i aynı anyFailed() girdisinden «— άγνωστο» der, hiçbir yerde «karşılandı» çıkmaz (gap.ts yalnız olgular, eksik/karşılandı alanı yok). Eskiden pano bu durumda tamamen boştu. Kırmızı önce: supply-unreadable.test.ts main'de 3/6, supply-read-failed.spec.ts main'de 4/4 kırmızı; düzeltmeyle 6/6 ve 20/20 (bekçi). Okumalar başarılıyken 142 e2e yeşil. Yeni Yunanca yok. Bekçi SHOULD/NIT: «Δεν κόβονται» okunamamada «hiç kesilemez» der (güvenli taraf), «— άγνωστο φυτεύσεις» Yunancası garip ve pano satırında üç kez tekrar → sözlük sorusu (bekleyen_kararlar).",
+        "pr": 1042
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-130",
+      "baslik": "[Güvenlik kuralı 1] Σήμερα (A ve B), kesim sayfası ve işçi ekranı REI satırı başarısız okumada boş satırla çalışıyordu (cutToday / reiToday / cutFromParcel, WorkerApp ReiLines): ekim «kesilebilir/serbest» çiziliyor, yeniden giriş satırı hiç çıkmıyordu. Bilinmeyen = engelli/«άγνωστο»; anyFailed() ile aynı beş tablo; okumalar başarılıyken davranış aynı.",
+      "kaynak": "#1040 tarama, #1042 öncelik listesi, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1043, 0771e8a, ilk turda ONAY). cutToday/cutFromParcel/reiToday'e `unreadable` bayrağı (varsayılan false); kapsamdaki tüm çağıranlar veriyor (bekçi grep ile doğruladı). Okunamazsa Σήμερα A: hiçbir ekim «ελεύθερη» değil, her canlı tarla «<tarla> · Επανείσοδος: άγνωστο»; B: «Επανείσοδος: άγνωστο»; kesim sayfası: «Χωρίς αναμονή» grubu yok; işçi: her tarla için «Επανείσοδος: άγνωστο». Kırmızı önce: rei-cut-read-failed.spec.ts main'de kırmızı, düzeltmeyle 24/24 (bekçi, --repeat-each=3); başarılı okumada 194 e2e yeşil, screen-heights yeşil. Uygulamada test kancası yok. urgentPlanting okunamamada History açar, «serbest» sayfa açmaz (bekçi kodla kanıtladı). Bekçi SHOULD: «Για κοπή σήμερα» okunamamada 0 (güvenli ama «άγνωστο» daha açık), acil düğme WaitSheet yerine History'ye gider, HarvestForm.tsx:60 reiToday bayraksız (yalnız görüntü), işçi testinde kontrol adımı yok → hata-131.",
+        "pr": 1043
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-131",
+      "baslik": "[Güvenlik kuralı 1] Başarısız okumada kalan üç yer: (1) SprayForm priorApps: job_spray okunamazsa önceki uygulama sayısı 0 → azami uygulama sınırı (ROT/maxApps) uyarısı ve gerekçe zorunluluğu hiç tetiklenmiyor; bilinmeyen güvenli tarafa konmalı, ilaç/doz seçilmez; (2) HarvestForm.tsx:60 reiToday bayraksız (REI satırı eksik); (3) «Για κοπή σήμερα» (Today num-cut, TodayB b-nowait) okunamamada 0 yerine «άγνωστο». Önce kırmızı test, mevcut anahtarlar.",
+      "kaynak": "#1043 bekçi SHOULD'ları ve geliştirici listesi, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
@@ -4276,7 +4308,8 @@
     "3 Aralık (hata-86, #1034): Παραγγελίες müşteri listesindeki hafta toplamı aynı siparişi iki kez sayabilir (Aloni'de yazılan + Κλούβες içe aktarması). Önerilen uyarı cümlesi (sözlükte yok): el «Ίσως μετράται δύο φορές (Κλούβες και Aloni)» / tr «İki kez sayılıyor olabilir (Κλούβες ve Aloni)» / en «May be counted twice (Κλούβες and Aloni)». Onay mı, başka söz mü?",
     "3 Aralık (sağ kol): güvenlik/veri hatalarında engelsiz iş kalmadı. 1 Aralık raporundaki (docs/urun/2026-12-01-urun-mukemmelligi.md) Dalga 2 (var olan ekranları bağlamak, sunucu değişikliği yok: sabah kesim listesi «λείπουν N» + «Κοπή», müşteri kartında «Φορτώθηκε» 12:00 sonrası da, işçi notunda işçi/tarla çipi, eşitleme çipi kayıt sayar, ilaçlama formunda yarınki sipariş + imzalı PHI) başlasın mı? Onaya dek erteleme_pe1 geçerli.",
     "3 Aralık (q-2e, #1036; hata-114 P3): açık ilaçlama formu varken çiftlik değişirse («Αφαίρεση επίδειξης» sonrası «Αναίρεση») form kapanır ve hiçbir şey yazılmaz — doğru, ama hiçbir mesaj yok; taslak sessizce gider. Kısa bir Yunanca cümle gerekiyor (sözlükte yok, uydurulmadı). Öneri yazılmadı; Bora ya da mühendis metni verirse eklenir (kırmızı test hata-115 S6 spec'inin yanına).",
-    "3 Aralık (hata-128, #1040): telefon bekleme/ilaçlama kayıtlarını okuyamadığında hasat engelleniyor (doğru), ama gösterilen metin harvest.blocked.unknown «…Καταχωρίστε την αναμονή από την ετικέτα στον ψεκασμό.» kişiyi geçmiş ilaçlamayı değiştirmeye yönlendirebilir; asıl neden telefonun okuyamaması. Ayrı bir «veriler okunamadı» cümlesi gerekiyor (sözlükte yok, uydurulmadı; geliştiricinin örneği «Δεν ήταν δυνατή η ανάγνωση των δεδομένων αναμονής» yalnız öneri). Bora ya da mühendis metni verirse eklenir."
+    "3 Aralık (hata-128, #1040): telefon bekleme/ilaçlama kayıtlarını okuyamadığında hasat engelleniyor (doğru), ama gösterilen metin harvest.blocked.unknown «…Καταχωρίστε την αναμονή από την ετικέτα στον ψεκασμό.» kişiyi geçmiş ilaçlamayı değiştirmeye yönlendirebilir; asıl neden telefonun okuyamaması. Ayrı bir «veriler okunamadı» cümlesi gerekiyor (sözlükte yok, uydurulmadı; geliştiricinin örneği «Δεν ήταν δυνατή η ανάγνωση των δεδομένων αναμονής» yalnız öneri). Bora ya da mühendis metni verirse eklenir.",
+    "3 Aralık (hata-129, #1042): telefon ilaç/bekleme kayıtlarını okuyamadığında sipariş ekranları mevcut sözlerle «— άγνωστο» diyor; ama kart «Έτοιμες για κοπή: — άγνωστο φυτεύσεις …» (garip Yunanca), pano satırı «— άγνωστο» sözünü üç kez tekrar ediyor ve üstte «Δεν κόβονται: …» (hiç kesilemez) yazıyor, oysa doğrusu «bilinmiyor». Daha iyi tek bir Yunanca cümle sözlük kararı ister (uydurulmadı)."
   ],
   "gunluk": {
     "tarih": "2026-12-03",
