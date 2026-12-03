@@ -7,7 +7,7 @@ import { put } from '../repo';
 import { saveDestination, type Destination } from '../stock/destination';
 import { serverDestination } from '../stock/destination-words';
 import { serverRecordsOn } from '../owner-records/mode';
-import { buildHarvest, harvestGate, isPlanned } from '../spray/harvest';
+import { buildHarvest, harvestGate, isPlanned, type Gate } from '../spray/harvest';
 import { athensToday } from '../plantings/planting';
 import { reiByParcel, reiToday } from '../summary/rei';
 import { reiWhen } from './ReiLines';
@@ -49,7 +49,12 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const [savedN, setSavedN] = useState(0);      // counts the saves: a second identical line must scroll into view again
   useEffect(() => { if (savedN > 0) document.querySelector<HTMLElement>('[data-testid="harvest-saved-line"]')?.scrollIntoView({ block: 'start' }); }, [savedN]);   // the worker's form stays open and long: bring the line into view (hata-51)
   const at = athensInstant(when) ?? '';
-  const gate = planting ? harvestGate(planting, instantOf(new Date()) ?? '', links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []) : undefined;
+  // hata-128: a table the phone could not READ is not an empty table. If the spray rows, their links to plantings, the label values or the plantings themselves failed to read, no waiting period is known: every planting is
+  // «unknown» (blocked) and nothing can be saved. (`?? []` below only stands in while a read is still running: the chips are not drawn until every read has answered.)
+  const unreadable = links.failed || sprays.failed || labelRows.failed || plantings.failed;
+  const UNKNOWN: Gate = { ok: false, reason: 'unknown' };
+  const gateOf = (id: string): Gate => (unreadable ? UNKNOWN : harvestGate(id, instantOf(new Date()) ?? '', links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []));
+  const gate = planting ? gateOf(planting) : undefined;
   const blocked = gate && !gate.ok ? gate : undefined;
   // hata-50 (display only): the field's re-entry line, the same rows as Σήμερα. A planting the per-planting gate calls free is still never drawn as free while its field has such a line; nothing is blocked.
   const reiOf = reiByParcel(reiToday((parcels.rows ?? []).filter((x) => !x.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []));
@@ -73,7 +78,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   };
   const markOf = (p: Row): string => {
     if (isPlanned(p)) return t('planting.status.planned');      // planned, not sown yet: nothing to cut
-    const g = harvestGate(String(p.id), instantOf(new Date()) ?? '', links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []);
+    const g = gateOf(String(p.id));
     if (g.ok) { const r = reiOf.get(text(p.parcel_id)); return r ? reiWhen(r, t) : ''; }
     return g.reason === 'running' && g.until ? t('harvest.chip.until', { d: formatDateTime(g.until) }) : t('harvest.chip.unknown');
   };
@@ -94,7 +99,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   useEffect(() => { if (failed > 0) document.querySelector<HTMLElement>('main [data-error]')?.focus(); }, [failed]);
   const save = async () => {
     const r = buildHarvest({ plantingId: planting, crates, harvestedAt: at, note, cutBy }, links.rows ?? [], sprays.rows ?? [], farmId, new Date().toISOString(), crypto.randomUUID(), plantings.rows ?? [], labelRows.rows ?? []);
-    if (!r.ok || (big && dest === undefined)) { setFailed((n) => n + 1); return; }
+    if (unreadable || !r.ok || (big && dest === undefined)) { setFailed((n) => n + 1); return; }   // hata-128: also when a waiting-period table could not be read
     const where = dest !== undefined && await serverRecordsOn(db) ? { destination: serverDestination(dest) } : {};   // the server column exists (0036) once the owner confirmed it; before that the answer stays on this phone
     await put(db, 'job_harvest', { ...r.row, ...(actorId ? { actor_id: actorId } : {}), ...where }, 'insert');
     if (dest !== undefined) await saveDestination(db, farmId, String(r.row.id), { d: dest, name: recvName, phone: recvPhone }, big);   // big = the worker's screen: no receiver details are kept (hata-68)
