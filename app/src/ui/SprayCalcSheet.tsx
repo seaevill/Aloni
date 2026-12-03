@@ -1,19 +1,18 @@
-import { useEffect, useState } from 'preact/hooks';
-import { activeFarm, db } from '../db';
+import { useState } from 'preact/hooks';
+import { activeFarm } from '../db';
 import { t, type I18nKey } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
-import { putLocal } from '../repo';
 import { sprayCalc, type Amount, type DoseLine } from '../spraycalc/spraycalc';
 import type { Row } from '../db/schema';
 import { DetailSheet } from './ds';
 import { nameOf } from './screens';
 import { registerSheet, type SheetProps } from './sheets';
+import { useSprayCalcDefaults } from './spray-calc-defaults';
 import { useRows } from './useRows';
 import './spray-calc.css';
 
 // Προϊόν › «Υπολογισμός ψεκαστικού»: the dose of a SIGNED label × the area, exactly, in the label's own unit. No signed label = no number. The app chooses no product, no dose and no water rate:
 // the water (litres per στρέμμα) and the tank volume are typed by the grower and kept on this phone. Information only.
-const key = (farm: string): string => `spray_calc:${farm}`;
 const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
 const WHICH: Record<DoseLine['which'], I18nKey> = { single: 'ui.scalc.dose.single', min: 'ui.scalc.dose.min', max: 'ui.scalc.dose.max' };
 const amountText = (a: Amount): string => (a.known ? t('ui.scalc.amount', { n: formatQty(a.amount), unit: a.unit }) : t('ui.scalc.unknown.water'));
@@ -22,9 +21,7 @@ function SprayCalcSheet({ id, close }: SheetProps) {
   const farm = activeFarm.value;
   const products = useRows('products'); const labels = useRows('label_uses'); const crops = useRows('crops'); const plantings = useRows('plantings'); const parcels = useRows('parcels');
   const [cropId, setCropId] = useState(''); const [plantingId, setPlantingId] = useState(''); const [area, setArea] = useState('');
-  const [tank, setTank] = useState(''); const [water, setWater] = useState('');
-  useEffect(() => { void (async () => { const v = (await db.settings.get(key(farm)))?.value as { tank?: string; water?: string } | undefined; setTank(v?.tank ?? ''); setWater(v?.water ?? ''); })(); }, [farm]);
-  useEffect(() => { void putLocal(db, key(farm), { tank, water }); }, [farm, tank, water]);
+  const { tank, water, setTank, setWater } = useSprayCalcDefaults(farm);
   const product = (products.rows ?? []).find((p) => p.id === id);
   if (!products.rows || !labels.rows) return null;
   if (!product) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
