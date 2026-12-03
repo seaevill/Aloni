@@ -27,7 +27,7 @@ import { TOPO_KEYS } from './ParcelForm';
 import { STATUS_KEYS } from './PlantingForm';
 import { nameOf } from './screens';
 import { cropFromParcelId, openCropId, tab } from './nav';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 import { useWeather } from './useWeather';
 import './parcel-page.css';
 
@@ -47,9 +47,10 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
   useEffect(reloadCuts, [parcel.id]);
   const mine = (plantings.rows ?? []).filter((p) => p.parcel_id === parcel.id && !p.deleted_at);
   const now = instantOf(new Date()) ?? '';
-  const cut = cutFromParcel(parcel.id, now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
-  const free = parcelFreeCount(String(parcel.id), now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []);
-  const rei = reiToday([parcel], now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [])[0];
+  const unreadable = anyFailed(crops, plantings, links, sprays, labelRows);   // hata-132: a table the phone could not read is not an empty one: the wait is «unknown», never «free» (the same five tables as hata-130)
+  const cut = cutFromParcel(parcel.id, now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable);
+  const free = parcelFreeCount(String(parcel.id), now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable);
+  const rei = reiToday([parcel], now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable)[0];
   const marks = plantingMarks(text(parcel.area_str), mine.map((p) => ({ id: text(p.id), area: text(p.area_str) })));
   const labels = Object.fromEntries(mine.map((p) => [text(p.id), nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}) || t('value.unknown')]));   // dv-38b: the crops' names go ON the drawing
   const [unfit, setUnfit] = useState<string[]>([]);   // the plantings whose name does not fit their strip: a numbered circle on the drawing + the same number in the legend under it
@@ -77,7 +78,7 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
   const statusKey = (p: Row): I18nKey | undefined => (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)];   // the app's own status words; a status it does not know gets no chip
   const cutLine = cut.state === 'free' ? t('cut.free') : cut.state === 'unknown' ? t('cut.unknown') : t('cut.from', { d: formatDateTime(cut.at) });
   const lastSpray = last[0];
-  const lastSprayLine = lastSpray ? [nameOf(products.rows?.find((p) => p.id === lastSpray.product_id) ?? {}) || t('value.unknown'), formatDateTime(text(lastSpray.sprayed_at))].join(' · ') : t('spray.empty');
+  const lastSprayLine = unreadable ? t('value.unknown') : lastSpray ? [nameOf(products.rows?.find((p) => p.id === lastSpray.product_id) ?? {}) || t('value.unknown'), formatDateTime(text(lastSpray.sprayed_at))].join(' · ') : t('spray.empty');
   const topoKey = (TOPO_KEYS as Record<string, I18nKey>)[text(parcel.topo_class)];
   const rows: Array<[I18nKey, string]> = [
     ['detail.topo', topoKey ? t(topoKey) : t('ui.unknown')],

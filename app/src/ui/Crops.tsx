@@ -19,7 +19,7 @@ import { cropsInUse } from '../summary/counts';
 import { nameOf, Status } from './screens';
 import { EmptyState } from './states';
 import { Icon } from './icons/Icon';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 import { matchesRecord, RecordSearch } from './cx/RecordSearch';
 import './crops-v2.css';
 
@@ -52,7 +52,8 @@ export function Crops() {
   const live = plantings.rows?.filter((p) => !p.deleted_at) ?? [];
   const now = instantOf(new Date()) ?? '';
   const canAdd = !demo && liveParcels.length > 0;
-  const waitOf = (p: Row) => plantingWait(String(p.id), now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? []);
+  const unreadable = anyFailed(crops, plantings, links, sprays, labels);   // hata-132: a table the phone could not read is not an empty one: the wait is «unknown», never «free» (the same five tables as hata-130)
+  const waitOf = (p: Row) => plantingWait(String(p.id), now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? [], unreadable);
   const today = athensToday(new Date()) ?? '';
   /** The crates logged in the last 7 days for one crop: only a readable logged number counts; nothing logged = no number at all (never a zero). */
   const cratesOf = (c: Row): number | undefined => recentPace(String(c.id), plantings.rows ?? [], harvests.rows ?? [], today, 7)?.crates;
