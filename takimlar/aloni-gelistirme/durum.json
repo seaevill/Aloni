@@ -3763,9 +3763,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR açıldı: kayıt, Σήμερα'nın bütün okuyucuları yeni veri sürümünü okuyana kadar bekliyor (dataSettled, useSubmit düğmeyi kilitli tutar); yükleme satırının verisi modül önbelleğinden başlıyor. rAF e2e main'de kırmızı (history-open 70 px), düzeltmeyle yeşil; ilk yükleme +253 B.",
+        "pr": 1020
+      },
       "gosterim": false
     }
   ],
