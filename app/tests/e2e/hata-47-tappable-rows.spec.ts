@@ -1,7 +1,7 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { fixClock } from './helpers/clock';
-import { closeSheetAndSettle } from './helpers/sheet';
+import { closeSheetAndSettle, settleBacks, trackBacks } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
 import { setup } from './helpers/farm';
 import { loadDemoAndSettle } from './helpers/demo';
@@ -113,16 +113,19 @@ for (const lang of ['el', 'tr'] as const) {
 }
 
 test('the field sheet address survives a reload; an id that does not exist says so', async ({ page }) => {
+  await trackBacks(page);
   await demo(page, 'el');
   const rows = await openFields(page);
   await rows.first().click();
   const name = (await page.getByTestId('sheet-parcel').locator('h2').innerText()).trim();
   await expect.poll(() => page.evaluate(() => location.hash)).toMatch(/\/sheet\/parcel\/[A-Za-z0-9_-]+$/);
+  await settleBacks(page);                                             // hata-109: a Back still on its way (the list sheet handing its entry over) would land on the reloaded page
   await page.reload();
   await expect(page.getByTestId('sheet-parcel').locator('h2')).toHaveText(name);
   await page.getByTestId('sheet-close').click();                       // to the list, then out: typing an address over an open sheet is read by its Back handler as a Back
   await expect(page.getByTestId('sheet-parcels')).toBeVisible();
   await closeSheetAndSettle(page);
+  await settleBacks(page);                                             // hata-109: the Back the close asked for lands a moment later; landing AFTER the typed address it would put the old address back (the sheet-notfound never showed)
   await page.evaluate(() => { location.hash = '#/demo/parcels/sheet/parcel/no-such-field'; });
   await page.reload();
   await expect(page.getByTestId('sheet-notfound')).toBeVisible();
