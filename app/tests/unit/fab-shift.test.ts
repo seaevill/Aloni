@@ -55,4 +55,21 @@ describe('fabFallback (hata-103): with no free spot the «＋» stays, over the 
       expect(fab.bottom + d!).toBeLessThanOrEqual(610 - 8);
     }
   });
+  it('fits a gap exactly as tall as the plus (chips stacked down the whole column, as at 320 px): flush, covering none of them', () => {
+    const chips = [20, 108, 196, 284, 372, 460, 548].map((top) => box(64, top, 330, top + 32));   // 88 px apart, 56 px between them
+    const d = fabFallback(fab, [wall], chips, 610)!;
+    const covers = chips.filter((c) => c.left < fab.right && fab.left < c.right && c.top < fab.bottom + d && fab.top + d < c.bottom);
+    expect(covers).toEqual([]);
+  });
+  it('prefers a spot with the usual margin over a flush one when both cover nothing', () => {
+    const d = fabFallback(fab, [wall], [box(290, 300, 366, 340)], 610)!;
+    const top = fab.top + d; const bottom = fab.bottom + d;
+    expect(top >= 340 + 8 || bottom <= 300 - 8 || d === 0).toBe(true);
+  });
+  it('with no clear spot it covers a soft box (a cut chip) before any other marked box, even when that covers more of the plus', () => {
+    const held = box(16, 20, 366, 30);                                          // a thin marked line at the top of the column: the cheapest thing to cover by area
+    const chips = [70, 126, 182, 238, 294, 350, 406, 462, 518].map((top) => ({ ...box(64, top, 366, top + 50), soft: true }));   // chips 50 tall, 6 apart: no gap anywhere
+    const d = fabFallback(fab, [wall], [held, ...chips], 610)!;
+    expect(fab.left < held.right && held.left < fab.right && held.top < fab.bottom + d && fab.top + d < held.bottom).toBe(false);
+  });
 });

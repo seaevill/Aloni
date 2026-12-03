@@ -24,6 +24,7 @@ import { Icon } from './icons/Icon';
 import './today-b.css';
 
 // Σήμερα «B» (preview, ?today=b): the first screen in the order the council fixed: safety lines (never behind a tap), the unknown waits (at most three, then «+N»), ONE container of three number rows, two buttons, the weather numbers.
+// hata-103: every line that states a re-entry, an unknown wait or a held planting carries data-fab-keep (the «＋» of the old layout is hidden here, but the mark keeps the next layout honest; fab-keep-guard.spec.ts walks this page too).
 // Nothing new is computed: every number comes from the functions the old layout already uses. Orders show FACTS (ordered, in store, cut today) and never a shortfall: the netting formula is Bora's decision (council Q2).
 Object.assign(dictionaries.el, tbEl);
 const TB: Record<Exclude<Lang, 'el' | 'hi'>, () => Promise<{ default: Record<string, string> }>> = { tr: () => import('../i18n/tb.tr.json'), en: () => import('../i18n/tb.en.json') };
@@ -94,18 +95,18 @@ export function TodayB() {
     <>
       {rei.length > 0 && (
         <div data-testid="b-rei-group" aria-label={t('rei.today.aria')}>
-          {rei.map((l) => <div class="b-rei" key={l.parcelId} data-testid="b-rei" data-state={l.state} data-safety="rei"><Icon name="lock" /><span>{reiText(l, t)}</span></div>)}
+          {rei.map((l) => <div class="b-rei" key={l.parcelId} data-testid="b-rei" data-fab-keep data-state={l.state} data-safety="rei"><Icon name="lock" /><span>{reiText(l, t)}</span></div>)}
         </div>
       )}
       {shown.length > 0 && (
         <div class="b-unk" data-testid="b-unknown-group">
           {shown.map((l) => (
-            <button type="button" class="b-unk-row" key={l.id} data-testid="b-unknown" data-safety="unknown" onClick={() => openSheet('wait', l.id)}>
+            <button type="button" class="b-unk-row" key={l.id} data-testid="b-unknown" data-fab-keep data-safety="unknown" onClick={() => openSheet('wait', l.id)}>
               <Icon name="question" size="var(--icon-sm)" /><span>{t('ui.todb.unknown', { crop: l.crop, parcel: l.parcel })}</span><Chev />
             </button>
           ))}
           {unknown.length > shown.length && (
-            <button type="button" class="b-unk-row" data-testid="b-unknown-more" aria-label={t('ui.todb.unknown.more', { n: unknown.length - shown.length })} onClick={() => openSheet('cut', 'today')}>
+            <button type="button" class="b-unk-row" data-testid="b-unknown-more" data-fab-keep aria-label={t('ui.todb.unknown.more', { n: unknown.length - shown.length })} onClick={() => openSheet('cut', 'today')}>
               <span>{moreText}</span><Chev />
             </button>
           )}
@@ -114,7 +115,7 @@ export function TodayB() {
       <div class="b-group" data-testid="b-ledger">
         <LedgerRow testid="b-orders" num={orders.num} heading={orders.heading} facts={orders.facts} onClick={() => openSheet('loads', 'all')} />
         <LedgerRow testid="b-jobs" num={String(late.length)} heading={tn('ui.todb.jobs', late.length)} facts={late[0] ? lateLine(late[0]) : undefined} onClick={() => openSheet('jobs', 'all')} />
-        <LedgerRow testid="b-nowait" num={formatQty(free.length)} heading={t('ui.todb.nowait')} facts={held.length === 0 ? undefined : <><Icon name="hourglass" size="var(--icon-sm)" /><span data-testid="b-held">{heldText}</span></>} onClick={() => openSheet('cut', 'today')} />
+        <LedgerRow testid="b-nowait" num={formatQty(free.length)} heading={t('ui.todb.nowait')} facts={held.length === 0 ? undefined : <><Icon name="hourglass" size="var(--icon-sm)" /><span data-testid="b-held" data-fab-keep>{heldText}</span></>} onClick={() => openSheet('cut', 'today')} />
       </div>
       <div class="b-pair">
         <button type="button" class="b-fill" data-testid="b-loads" onClick={() => openSheet('loads', 'today')}><span>{t('ui.todb.loads')}</span><Icon name="chevron" /></button>
