@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1034",
-    "sha": "3b6bdbcece703abe38826c75d380ae92c9b058dc",
-    "takim": "aloni-gelistirme (hata-86)",
-    "karar": "ONAY. Birikimli liste (main 163/18'den bu kayda, 10 ONAY + 6 RED = 173/24): #1027 ONAY 6245a67, #1027 ONAY bcccd17 (ana dal birleştirmesi); #1028 RED 9cfaff0, #1028 RED 39224ad (yalnız CI), #1028 ONAY fa19129; #1030 RED a64d0d2 (CI + «81»); #1031 RED e51493d (tablo testi ✓ yasaklıyordu), #1031 ONAY 7e2bacf; #1032 RED 6b69bee (BLOCKERS «kapandı» diyordu), #1032 ONAY 1b6cfd4, #1032 ONAY 7f004b7 (ana dal birleştirmesi); #1030 RED cc0eab1 (yalnız CI: dt-6-icons:15); #1033 ONAY 72e0e9c; #1030 ONAY 837f033 (3. tur); #1034 ONAY 1bdaf61, #1034 ONAY 3b6bdbc (ana dal birleştirmesi + DECISIONS açık boşluk)."
+    "pr": "1036",
+    "sha": "e318b9478f85681823810b9d3a3351fb6352885d",
+    "takim": "aloni-gelistirme (q-2e)",
+    "karar": "ONAY. Birikimli liste (main 173/24'ten bu kayda, 2 ONAY + 0 RED = 175/24): #1036 ONAY 18ec985 (içerik), #1036 ONAY e318b94 (ana dal birleştirmesi + BLOCKERS çözümü)."
   },
   "denetim_sayaci": {
-    "onay": 173,
+    "onay": 175,
     "red": 24
   }
 }
