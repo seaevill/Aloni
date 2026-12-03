@@ -9,3 +9,22 @@ import { expect, type Page } from '@playwright/test';
 export async function settleMotion(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => document.getAnimations().length), { message: 'no transition or animation is still running' }).toBe(0);
 }
+
+/**
+ * hata-109: waits until the element has stopped moving down the page: its top (page coordinates) is the same on `frames` animation frames in a row. After a record is saved, Σήμερα is drawn again and grows in stages for about half a second
+ * (the sentences about the day, the done rows, then the loads line, each read from the phone's database), which pushes a row near the bottom down by 4 px and then by 66 px. A tap that is in flight when the page moves gets its press on
+ * the row and its release on whatever slid under the finger, and the browser sends the click to their common ancestor: the row never opens (hata-45 found the same after a Demo load; WebKit CI, hata-64 spec). Call it after the
+ * screen's own «done» signals (the rows the save adds), never instead of them. Nothing is skipped or relaxed: the tap that follows is the same tap.
+ */
+export async function settleLayout(page: Page, testId: string, frames = 20): Promise<void> {
+  await page.getByTestId(testId).first().evaluate((el, n) => new Promise<void>((done) => {
+    const top = (): number => Math.round(el.getBoundingClientRect().top + window.scrollY);
+    let last = top(); let same = 0;
+    const tick = (): void => {
+      const now = top();
+      same = now === last ? same + 1 : 0; last = now;
+      if (same >= n) done(); else requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }), frames);
+}

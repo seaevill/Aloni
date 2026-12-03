@@ -3747,9 +3747,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Kök neden: iki ayrı test akışı yarışı, uygulama değişmedi. (1) hata-47:115: kapanan sayfanın history.back()'i, testin elle yazdığı adresten sonra inip eski adresi geri koyuyordu; geciktirilmiş back ile kırmızı (60/150/300/1200 ms), trackBacks/settleBacks ile yeşil. (2) hata-64: kayıttan sonra Σήμερα ~0,5 sn kademeli uzuyor (history-open 4 px sonra 66 px iner), uçuştaki dokunuş kaybolur; zorlanmış kayma aynı CI görüntüsünü veriyor, test artık sinyalleri ve konumun durmasını bekliyor. WebKit'te kanıtlanmadı: CI tekrarı gerek. Reddedilen varsayım: Ιστορικό'yi geç back kapatıyor (44 rastgele gecikmeli koşu + sabit gecikmeler: kapanmadı).",
+        "pr": 1017
+      },
       "gosterim": false
     }
   ],
