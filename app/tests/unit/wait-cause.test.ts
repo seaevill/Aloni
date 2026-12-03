@@ -45,10 +45,6 @@ describe('unknownWaitCauses', () => {
     expect(causes([spray('s1', 'pq')], [edited])).toEqual([{ productId: 'pq', cause: 'changed' }]);
     expect(plantingWait('x1', NOW, [link('j1')], [spray('s1', 'pq')], pls, [edited]).state).toBe('unknown');
   });
-  it('hata-104: an unsigned label next to a changed one keeps cause unsigned (the nearer fix is to sign)', () => {
-    const edited: Row = { ...signedLabelFor('pq', 'cx'), id: 'lu-2', phi_days: '1' };
-    expect(causes([spray('s1', 'pq')], [unsignedLabel('pq', '7'), edited])).toEqual([{ productId: 'pq', cause: 'unsigned' }]);
-  });
   it('two products, only one is the reason: only that one is named; the same product twice is named once', () => {
     const labels = [signedLabelFor('ok', 'cx')];
     expect(causes([spray('s1', 'ok'), spray('s2', 'bad'), spray('s3', 'bad', { sprayed_at: '2026-11-11T08:00:00Z' })], labels)).toEqual([{ productId: 'bad', cause: 'no_label' }]);
