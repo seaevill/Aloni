@@ -84,7 +84,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const freshLots = myLots.filter((l) => !(typeof l.expiry === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(l.expiry) && l.expiry < today0));   // not expired (an unreadable or missing expiry is not «expired»)
   useEffect(() => { if (productId && lotKey === undefined && freshLots.length === 1) setLotKey(String(freshLots[0]!.lot_key)); }, [productId, myLots.length]);   // only when there is exactly ONE lot that is not expired
   const focusFirstError = () => { requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>('.msg.error[role="alert"]'); const typing = document.activeElement instanceof HTMLElement && document.activeElement.matches('input, textarea, select'); /* q-2e: a frame that lands late must not pull focus (and the first typed characters) away from a field the person has already tapped */ if (el && !typing) { el.scrollIntoView({ block: 'center' }); el.focus(); } }); };
-  const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
+  const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}) || t('value.unknown'), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
   const save = async (more: boolean) => {
     const rec = more ? rMix : r;
     if (!rec.ok) { setFailed(true); focusFirstError(); return; }
@@ -153,9 +153,10 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       <h2 class="step" data-done={unit !== undefined && dose.trim() !== '' ? 'yes' : 'no'}>{t('spray.unit')}</h2>
       <div class="seg two spray-choices" role="group" data-testid="spray-units" aria-label={t('spray.unit')}>{DOSE_UNITS.map((u) => <button key={u} aria-pressed={unit === u} onClick={() => setUnit(u)}>{t(UNIT_KEYS[u])}</button>)}</div>
       {totalHint && <p class="muted" data-testid="spray-total-hint">{t('spray.hint.total', { area: formatQty(totalHint.area), dose: formatQty(totalHint.dose), u: totalHint.u, total: formatQty(totalHint.total) })}</p>}
-      {productId && myLots.length > 0 && (
+      {productId && (myLots.length > 0 || lots.failed) && (
         <>
           <h2>{t('spray.lot')}</h2>
+          {lots.failed && <p class="muted" data-testid="spray-lot-unknown">{t('value.unknown')}</p>}   {/* hata-134: lots the phone could not read are not «no lots»; the record is still allowed (the lot is optional) */}
           <div class="seg two">{myLots.map((l) => <button key={l.id} aria-pressed={lotKey === l.lot_key} onClick={() => setLotKey(lotKey === l.lot_key ? undefined : String(l.lot_key))}>{text(l.batch) || text(l.expiry)}</button>)}</div>
         </>
       )}
