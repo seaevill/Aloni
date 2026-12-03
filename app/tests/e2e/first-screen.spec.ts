@@ -4,6 +4,7 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { compare, SUBJECTS, violationKey, type FirstScreenFile } from '../helpers/first-screen';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-29, the first-screen contract: on Σήμερα in the full-season Demo, at 320/375/390/430 × 812 px, in el/tr/en, at 07:00, 12:30 and 18:00 (Athens), every REI line, the unknown-wait line, the held/unknown count,
 // the first free cut row, the order gap and the first job lie inside the first screen, above the tab bar. What is not true today is in tests/fixtures/first-screen.json («known»); that list may only shrink.
@@ -36,7 +37,7 @@ async function season(page: Page, instant: string): Promise<void> {
   await fixClock(page, instant);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'today');
   await expect(page.getByTestId('cut-today')).toBeVisible();

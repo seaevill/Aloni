@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-38c (Bora, 2026-12-01: «Aslında bu. tasarım çok güzel modern ve şık duruyor»): the crop page takes the mockup's look, as Σήμερα (dv-38a) and the parcel page (dv-38b) did. Every Φυτεύσεις row starts with the
 // crop's drawing (32 px) and carries its status (the app's own words) as a chip with a drawn icon. Visual only: same records, same texts, same reachability.
@@ -59,7 +60,7 @@ async function seasonCrop(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).first().click();

@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-100 (the flake of today-b-preview «B with many unknown waits»): a screen that leaves by a tab tap hands its history entry back with history.back(). That traversal lands later, on the entry that was UNDER the screen,
 // and that entry still carries the address of the moment the screen opened («#/own/more»). When the landing came after the effect that writes the address, the address stayed on the old farm and tab, and a reload came back on «Άλλα» of the real farm.
@@ -19,7 +20,7 @@ test('hata-100: after the Back of a leaving screen lands, the address still name
   });
   await iphone(page);
   await openSettings(page);          // the settings screen pushes its own entry, addressed «#/own/more»
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();      // the screen leaves: its entry is handed back with the slow history.back()
   await expect(page).toHaveURL(/#\/demo\/today$/);

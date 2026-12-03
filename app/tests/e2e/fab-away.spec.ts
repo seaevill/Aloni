@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-38: the «＋» (quick add) steps out of the page's way. fab-overlap.spec.ts walks the page and proves the VISIBLE plus never covers a button; it never proves the two behaviours themselves:
 //   (a) the plus HOPS above/below a page button that sits on it (a free spot exists) and stays usable there,
@@ -43,7 +44,7 @@ for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 667 });
     await page.goto('/');
     await openSettings(page);
-    await page.getByTestId('demo-season-load').click();
+    await loadDemoAndSettle(page, 'demo-season-load');
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
     await expect(page.getByTestId('harvest-open')).toBeAttached();
@@ -131,7 +132,7 @@ for (const [width, height] of [[320, 568], [320, 667], [375, 667]] as const) {
     await page.setViewportSize({ width, height });
     await page.goto('/');
     await openSettings(page);
-    await page.getByTestId('demo-season-load').click();
+    await loadDemoAndSettle(page, 'demo-season-load');
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
     await expect(page.getByTestId('harvest-open')).toBeAttached();

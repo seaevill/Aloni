@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-64: a harvest recorded with «Αποθήκη» showed «άγνωστο – παλιά καταγραφή» in Ιστορικό, because the answer lives on this phone until the server column is on and Ιστορικό read only the row.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -10,7 +11,7 @@ test('a harvest saved with «Αποθήκη» (season Demo) shows «Αποθήκ
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await page.getByTestId('harvest-open').click();

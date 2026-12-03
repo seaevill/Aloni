@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // Preview «B» of Σήμερα (?today=b, 2 Dec 2026 council): the first screen at 320/375/390/430 px. Safety items stay inside the first 755 px, the order and job rows too (375 and wider), nothing overlaps,
 // no «λείπουν» total, and a field under re-entry never reads «ελεύθερη». The old layout (no query) is untouched: the rest of the suite covers it.
@@ -20,7 +21,7 @@ async function seasonDemoB(page: Page, width: number, l: L = 'el', at: string = 
   await page.addInitScript((x) => { try { localStorage.setItem('lang', x); } catch { /* ignore */ } }, l);
   await page.goto('/?today=b');
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('b-ledger')).toBeVisible();
@@ -180,7 +181,7 @@ test('without ?today=b the old Σήμερα is drawn (the switch is off)', async
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('conditions')).toBeVisible();
   await expect(page.getByTestId('b-ledger')).toHaveCount(0);

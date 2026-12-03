@@ -3,6 +3,7 @@ import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { openOrders, openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-11 (design v2): Παραγγελίες is the fifth owner tab (loads board, dispatch, store, 7-day crates, customers); Άλλα loses two rows; workers never get the tab, nor customer names or prices.
 test.use({ serviceWorkers: 'block' });      // no service worker: a reload cannot be cut short by it
@@ -13,7 +14,7 @@ const FILE = { name: 'k.json', mimeType: 'application/json', buffer: Buffer.from
 
 async function seasonDemo(page: Page): Promise<void> {
   await page.setViewportSize({ width: 375, height: 812 }); await fixClock(page); await iphone(page); await openSettings(page);
-  await page.getByTestId('demo-season-load').click(); await expect(page.getByTestId('demo-banner')).toBeVisible();
+  await loadDemoAndSettle(page, 'demo-season-load'); await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 
 test('five tabs; Παραγγελίες opens the day in one tap: board, dispatch, store, crates, customers, in that order', async ({ page }) => {

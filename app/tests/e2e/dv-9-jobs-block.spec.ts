@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { openWho } from './helpers/who';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-9, Σήμερα 4/5: the Εργασίες block. Late and today's jobs are cards; tomorrow and later are ONE row «Αύριο N · Αργότερα N ›» that opens the jobs sheet; «+ Ανάθεση» sits in the block header;
 // the jobs done today and the records made today are ONE list under ONE heading; «Όλο το ιστορικό ›» is the last row. Nothing is lost: every open job opens from the jobs sheet with one tap.
@@ -12,7 +13,7 @@ async function seasonDemo(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();

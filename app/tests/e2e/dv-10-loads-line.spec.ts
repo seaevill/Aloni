@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { closeSheetAndSettle } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-10, Σήμερα 5/5: the loads. ONE line closes the Κοπή block («Για αύριο παραγγέλθηκαν: Άνηθος 1½ · … ›» since hata-67; it used to say «λείπουν N κλούβες», two formulas, B8), before 12:00 Athens «Για σήμερα …»); the board «Αύριο φεύγουν» is no longer in the body of Σήμερα,
 // it is one tap behind the line. The numbers are the ordered counts of the board (hata-67: facts, no shortfall).
@@ -11,7 +12,7 @@ async function seasonDemo(page: Page, instant: string): Promise<void> {
   await page.clock.setFixedTime(new Date(instant));
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();

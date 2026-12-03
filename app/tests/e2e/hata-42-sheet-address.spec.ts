@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { closeSheetAndSettle } from './helpers/sheet';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-42 found it, hata-44 fixed it. The address (`#/…/sheet/job/<id>`) follows the open sheet. It used to be rewritten by an effect AFTER the render, so for a moment after a close it still named the sheet, and a reload
 // (or a PWA restart) in that window reopened the sheet that was just closed (ar-20-job-detail.spec timed out on it). hata-44: the address is now written at the moment the sheet opens and closes (nav.ts, from the sheet signal),
@@ -14,7 +15,7 @@ async function openLateJob(page: import('@playwright/test').Page): Promise<void>
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await page.getByTestId('jobs-overdue').getByTestId('job-planned').first().click();

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-5: with the full-season Demo, no serious or critical axe finding on the five tabs, the weather sheet, a product sheet and a crop page (fertiliser plan); links and buttons take the text colour;
 // one focus ring everywhere; the sheet body can be reached with the keyboard.
@@ -11,7 +12,7 @@ async function season(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 const serious = async (page: Page, at: string): Promise<string[]> => (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => `${at}: ${v.id} (${v.impact})`);

@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { closeSheetAndSettle } from './helpers/sheet';
+import { loadDemoAndSettle } from './helpers/demo';
 
 // ar-20: tapping an overdue (or today's) job card on Σήμερα opens its detail: why it is late (the worker's reason, or that none was written), how it was to be done (as stored), the stored weather of its day next to today's,
 // «if sprayed now, cut from» ONLY from a signed label, and NO verdict on soil or spraying (that is the agronomist's call). The clock is fixed: today is 2026-11-20 in Athens.
@@ -12,7 +13,7 @@ async function seasonDemo(page: Page): Promise<void> {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
-  await page.getByTestId('demo-season-load').click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('jobs-overdue')).toBeVisible();
