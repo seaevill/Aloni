@@ -17,3 +17,22 @@ export async function closeSheetAndSettle(page: Page): Promise<void> {
 export async function settleHistory(page: Page): Promise<void> {
   await expect.poll(() => page.evaluate(() => (history.state as { aloni?: number } | null)?.aloni === undefined), { message: 'the closed screen\'s history entry is gone' }).toBe(true);
 }
+
+/**
+ * hata-109: counts the Backs the app asks for (`history.back()`, backstack.ts `leave`) and the `popstate` events that land them. A screen that closes hands its history entry back with `history.back()`, and the browser lands it a
+ * moment later (a few ms on a quiet machine, much more on a loaded WebKit runner). Install it BEFORE the first navigation; it only counts, it changes nothing the app does. Pair it with `settleBacks`.
+ */
+export async function trackBacks(page: Page): Promise<void> {
+  await page.addInitScript(() => {
+    const counts = { asked: 0, landed: 0 };
+    (window as unknown as { __backs: typeof counts }).__backs = counts;
+    const back = history.back.bind(history);
+    history.back = () => { counts.asked += 1; back(); };
+    window.addEventListener('popstate', () => { counts.landed += 1; });
+  });
+}
+
+/** Waits until every Back the app asked for since `trackBacks` has landed. Needed before a test writes the address itself (`location.hash = …`) or reloads: a Back that lands after that undoes the address (hata-109: «sheet-notfound» never showed). */
+export async function settleBacks(page: Page): Promise<void> {
+  await expect.poll(() => page.evaluate(() => { const c = (window as unknown as { __backs?: { asked: number; landed: number } }).__backs; return c ? c.asked - c.landed : 0; }), { message: 'every Back the app asked for has landed' }).toBe(0);
+}
