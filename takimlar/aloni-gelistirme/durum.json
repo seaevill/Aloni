@@ -1,10 +1,24 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-02",
+  "guncelleme": "2026-12-03",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "ev-43",
+    "baslik": "[P2] Ταμείο: virgül varsa «1.250,50» kabul edilsin (belirsiz değil); virgülsüz «1.000» reddedilmeye devam eder (DECISIONS 2026-11-17); büyük tutarlar binlik noktayla gösterilir; kuruş kesin testleri. ~120 satır.",
+    "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 1-usability U15",
+    "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+    "sahip": "aloni-gelistirme",
+    "tur": "ozellik",
+    "durum": "pr-acik",
+    "deneme": 1,
+    "son_deneme": {
+      "tarih": "2026-12-03",
+      "sonuc": "PR açıldı; birim ve e2e (Chromium yerel) yeşil, CI bekleniyor",
+      "pr": 1005
+    }
+  },
   "sirada": [
     {
       "id": "pe-2",
@@ -2670,17 +2684,6 @@
       "deneme": 0,
       "son_deneme": null,
       "not": "2026-11-28 gece (tasarım planı, docs/design/v2/PLAN.md §8): dv-20 (tarla sayfası sırası, ilaçlama satırında ürün adı) + dv-21 (liste: «1 από 2 ελεύθερες», «Χωρίς αναμονή»). Kayıt silinmedi; işi o madde yapar."
-    },
-    {
-      "id": "ev-43",
-      "baslik": "[P2] Ταμείο: virgül varsa «1.250,50» kabul edilsin (belirsiz değil); virgülsüz «1.000» reddedilmeye devam eder (DECISIONS 2026-11-17); büyük tutarlar binlik noktayla gösterilir; kuruş kesin testleri. ~120 satır.",
-      "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 1-usability U15",
-      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "ertelendi",
-      "deneme": 0,
-      "son_deneme": null
     },
     {
       "id": "ev-44",
