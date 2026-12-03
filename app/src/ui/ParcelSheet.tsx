@@ -14,7 +14,7 @@ import { nameOf } from './screens';
 import { openSheet, openSheetFrom } from './nav';
 import type { SheetProps } from './sheets';
 import { ParcelSketch } from './ParcelSketch';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 import { useWeather } from './useWeather';
 
 const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
@@ -30,12 +30,13 @@ export function ParcelSheet({ id, close }: SheetProps) {
   const back = () => openSheet('parcels', 'all');
   const mine = (plantings.rows ?? []).filter((p) => p.parcel_id === parcel.id && !p.deleted_at);
   const now = instantOf(new Date()) ?? ''; const today = athensToday(new Date()) ?? '';
-  const cut = cutFromParcel(parcel.id, now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);
-  const rei = reiToday([parcel], now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [])[0];
+  const unreadable = anyFailed(crops, plantings, links, sprays, labels);   // hata-132: a table the phone could not read is not an empty one: the wait is «unknown», never «free» (the same five tables as hata-130)
+  const cut = cutFromParcel(parcel.id, now, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable);
+  const rei = reiToday([parcel], now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable)[0];
   const marks = plantingMarks(text(parcel.area_str), mine.map((p) => ({ id: text(p.id), area: text(p.area_str) })));
   const jobIds = new Set((links.rows ?? []).filter((l) => mine.some((p) => p.id === l.planting_id)).map((l) => l.job_id));
   const last = effectiveSprays((sprays.rows ?? []).filter((s) => jobIds.has(s.job_id))).sort((a, b) => text(b.sprayed_at).localeCompare(text(a.sprayed_at)))[0];
-  const lastLine = last ? [nameOf(products.rows?.find((p) => p.id === last.product_id) ?? {}) || t('value.unknown'), formatDateTime(text(last.sprayed_at))].join(' · ') : t('spray.empty');
+  const lastLine = unreadable ? t('value.unknown') : last ? [nameOf(products.rows?.find((p) => p.id === last.product_id) ?? {}) || t('value.unknown'), formatDateTime(text(last.sprayed_at))].join(' · ') : t('spray.empty');
   const wx = dayOf(parseDays(weather.find((w) => w.parcel_id === parcel.id)?.days), today);
   const wxLine = wx && wx.tmin !== undefined && wx.tmax !== undefined ? [t('wx.temp', { min: tempNumber(wx.tmin), max: tempNumber(wx.tmax) }), wx.rain !== undefined ? t('wx.rain', { mm: formatQty(wx.rain) }) : ''].filter((x) => x !== '').join(' · ') : t('today.weather.none');
   return (

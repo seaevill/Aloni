@@ -31,6 +31,7 @@ async function openSignedLabel(page: Page, table: string, broken: boolean): Prom
   const groups = page.locator('.spray-v2 .spray-choices');
   await groups.nth(0).locator('button').first().click();
   const products = groups.nth(1).locator('button');
+  await expect(products.first()).toBeVisible();   // hata-132: count only once the choices are drawn
   const n = await products.count();
   for (let i = 0; i < n; i += 1) {
     await products.nth(i).click();
