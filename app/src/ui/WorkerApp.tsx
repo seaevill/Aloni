@@ -35,7 +35,8 @@ import { nameOf } from './screens';
 import { workerSentLine } from '../sync/saved-where';
 import { online } from './sync';
 import { showHeldUndo } from './Toast';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
+import { priorApps } from '../spray/apps';
 import { workerSelf, workerView } from './nav';
 import { ReiLines } from './ReiLines';
 import { reiToday } from '../summary/rei';
@@ -148,7 +149,7 @@ export function WorkerApp() {
     setStartError(false);
     if (real) { return hold(job, { completion: { farm, jobId: job.id, at, start, note, lateReason } }); return; }
     const label = (labels.rows ?? []).find((l) => l.id === job.label_use_id);
-    const c = at ? completeSprayJob(job, label, plantingsOf(job), me, at, note, new Date().toISOString(), crypto.randomUUID(), lateReason, start) : undefined;
+    const c = at ? completeSprayJob(job, label, plantingsOf(job), me, at, note, new Date().toISOString(), crypto.randomUUID(), lateReason, start, anyFailed(sprays, links) ? 'unknown' : priorApps(sprays.rows ?? [], links.rows ?? [], plantingsOf(job).map((p) => String(p.id)), String(job.product_id))) : undefined;   // hata-133: the maximum is judged here too (unreadable = unknown, never 0); the worker is not asked, the owner sees the mark
     if (c?.ok) return hold(job, { writes: [{ table: 'jobs', row: c.job }, { table: 'job_spray', row: c.spray, op: 'insert' }] });
   };
   const confirmSkip = (job: Row, reason: SkipReason) => {

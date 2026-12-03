@@ -29,7 +29,7 @@ export interface SprayInput {
   /** Why a dose outside the label's own range (or in another unit) is used (required then). */
   doseReason?: string;
 }
-export interface SprayContext { /** A worker's «Έγινε» (the RPC knows only the end time) and the demo seed carry no start: it is then left EMPTY and the audit export asks to fill it in. */ startOptional?: boolean; /** Sprays of this product already in force on the most-sprayed chosen planting. */ priorApps?: number | 'unknown'; label: Row | undefined; plantings: readonly Row[]; lot: Row | undefined; lotBalance: string | undefined; today: string; /** Demo seed only: history is written without a reason. */ historic?: true }
+export interface SprayContext { /** A worker's «Έγινε» (the RPC knows only the end time) and the demo seed carry no start: it is then left EMPTY and the audit export asks to fill it in. */ startOptional?: boolean; /** Sprays of this product already in force on the most-sprayed chosen planting. */ priorApps?: number | 'unknown'; /** A worker's «Έγινε»: the worker is not asked for a reason about the label's maximum (the owner reviews it); the record is still written and marked, never refused. */ ownerReviewsMax?: true; label: Row | undefined; plantings: readonly Row[]; lot: Row | undefined; lotBalance: string | undefined; today: string; /** Demo seed only: history is written without a reason. */ historic?: true }
 /** An end time older than this (before the record) is a LATE entry: allowed (a forgotten spraying must still reach the legal record), but it needs a reason and is marked. */
 export const LATE_AFTER_DAYS = 7;
 export const isLate = (sprayedAt: string, nowIso: string): boolean => Date.parse(sprayedAt) < Date.parse(nowIso) - LATE_AFTER_DAYS * 86400000;
@@ -68,7 +68,7 @@ export function buildSpray(input: SprayInput, ctx: SprayContext, farmId: string,
   const labelNow = ctx.label && ctx.label.product_id === input.productId && ctx.plantings.every((p) => p.crop_id === ctx.label?.crop_id) ? ctx.label : undefined;
   const over = !ctx.historic && ctx.priorApps !== undefined && exceedsMax(labelNow, ctx.priorApps); // no count given = not judged (never assumed 0)
   const unchecked = over && ctx.priorApps === 'unknown'; // hata-131: the earlier sprays could not be READ: the reason is required, but «exceeded» is NOT claimed (nobody knows) and is never written as a flag
-  errors.overReason = over && (input.overReason ?? '').trim() === '';
+  errors.overReason = over && ctx.ownerReviewsMax !== true && (input.overReason ?? '').trim() === '';
   const outside = !ctx.historic && !!dose && !!input.doseUnit && doseOutsideLabel(labelNow, dose, input.doseUnit);
   errors.doseReason = outside && (input.doseReason ?? '').trim() === '';
   if (Object.values(errors).some(Boolean) || !dose || !input.doseUnit) return { ok: false, errors };
@@ -94,7 +94,7 @@ export function buildSpray(input: SprayInput, ctx: SprayContext, farmId: string,
     ...(input.mixId ? { mix_id: input.mixId } : {}),
     ...((input.bbch ?? '').trim() ? { bbch: (input.bbch ?? '').trim() } : {}), ...((input.prescription ?? '').trim() ? { prescription_no: (input.prescription ?? '').trim() } : {}),
     ...(label ? { label_use_id: label.id } : {}), ...(input.lotKey ? { lot_key: input.lotKey } : {}), ...(qty ? { qty_str: qty } : {}),
-    ...(water?.known ? { water_l: water.value } : {}), ...(input.note.trim() || over || outside ? { note: [input.note.trim(), over ? `[${unchecked ? 'max_apps_unknown' : 'max_apps'}] ${(input.overReason ?? '').trim()}` : '', outside ? `[dose] ${(input.doseReason ?? '').trim()}` : ''].filter(Boolean).join('\n') } : {}),
+    ...(water?.known ? { water_l: water.value } : {}), ...(input.note.trim() || over || outside ? { note: [input.note.trim(), over ? `[${unchecked ? 'max_apps_unknown' : 'max_apps'}] ${(input.overReason ?? '').trim()}`.trim() : '', outside ? `[dose] ${(input.doseReason ?? '').trim()}` : ''].filter(Boolean).join('\n') } : {}),
     ...(late ? { late_reason: (input.lateReason ?? '').trim() } : {}),
   };
   if (signed?.known) { // only a SignedLabelUse feeds the waiting periods
