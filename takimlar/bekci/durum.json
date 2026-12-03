@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-02",
+  "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "997",
-    "sha": "af29d99786ca6b9240d61c9e70c55bf9bc19dd23",
-    "takim": "aloni-gelistirme (hata-100)",
-    "karar": "ONAY (popstate yalnız replaceState, gösterilen çiftlik/sekme değişmez; WebKit çağrı sayısı main ile aynı; yeni test main'de kırmızı). Aynı gece ayrıca ONAY: #994, #995, #996, #998. Sayaçlar bu oturum için güncellenmedi (sağ kol kaydı)."
+    "pr": "1005",
+    "sha": "d303f51fbe459abedc9d0671379370c1b60549ca",
+    "takim": "aloni-gelistirme (ev-43)",
+    "karar": "ONAY (main birleştirmesi sonrası yeniden teyit; kod 6d8f6ab ile bayt bayt aynı, CI yeşil). Bu kayıtta sayılan koşular: #1003 RED, RED, ONAY; #1004 ONAY; #1005 RED (yalnız CI), ONAY, ONAY; #1006 ONAY."
   },
   "denetim_sayaci": {
-    "onay": 137,
-    "red": 8
+    "onay": 142,
+    "red": 11
   }
 }
