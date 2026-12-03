@@ -2520,7 +2520,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "Birleşti (#1042, fd332cb, ilk turda ONAY). supplyByCrop(..., unreadable): crops/plantings/job_plantings/job_spray/label_uses okumalarından biri başarısızsa ürün arzı bilinmeyen (free 0, noCut, sowHint unknown); Παραγγελίες kartı, yükleme panosu ve Σήμερa sheet'i aynı anyFailed() girdisinden «— άγνωστο» der, hiçbir yerde «karşılandı» çıkmaz (gap.ts yalnız olgular, eksik/karşılandı alanı yok). Eskiden pano bu durumda tamamen boştu. Kırmızı önce: supply-unreadable.test.ts main'de 3/6, supply-read-failed.spec.ts main'de 4/4 kırmızı; düzeltmeyle 6/6 ve 20/20 (bekçi). Okumalar başarılıyken 142 e2e yeşil. Yeni Yunanca yok. Bekçi SHOULD/NIT: «Δεν κόβονται» okunamamada «hiç kesilemez» der (güvenli taraf), «— άγνωστο φυτεύσεις» Yunancası garip ve pano satırında üç kez tekrar → sözlük sorusu (bekleyen_kararlar).",
+        "sonuc": "Birleşti (#1042, fd332cb, ilk turda ONAY). supplyByCrop(..., unreadable): crops/plantings/job_plantings/job_spray/label_uses okumalarından biri başarısızsa ürün arzı bilinmeyen (free 0, noCut, sowHint unknown); Παραγγελίες kartı, yükleme panosu ve Σήμερα sheet'i aynı anyFailed() girdisinden «— άγνωστο» der, hiçbir yerde «karşılandı» çıkmaz (gap.ts yalnız olgular, eksik/karşılandı alanı yok). Eskiden pano bu durumda tamamen boştu. Kırmızı önce: supply-unreadable.test.ts main'de 3/6, supply-read-failed.spec.ts main'de 4/4 kırmızı; düzeltmeyle 6/6 ve 20/20 (bekçi). Okumalar başarılıyken 142 e2e yeşil. Yeni Yunanca yok. Bekçi SHOULD/NIT: «Δεν κόβονται» okunamamada «hiç kesilemez» der (güvenli taraf), «— άγνωστο φυτεύσεις» Yunancası garip ve pano satırında üç kez tekrar → sözlük sorusu (bekleyen_kararlar).",
         "pr": 1042
       },
       "gosterim": false
@@ -2548,7 +2548,35 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "tamam",
+      "deneme": 2,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1045, 4688100, bir RED turundan sonra). (1) SprayForm priorApps: job_spray/job_plantings okunamazsa önceki uygulama sayısı 'unknown' (0 değil); imzalı etiketin azami sayısı varsa gerekçe zorunlu, gerekçesiz kayıt reddedilir; kayıt asla engellenmez, ilaç/doz seçilmez. 1. tur RED (e0e41e4): bilinmeyen durumda kayda max_apps_exceeded işareti ve [max_apps] notu yazılıyordu; bu işaret denetim defterine (register.ts) ve AB 2023/564 makine çıktısına (machine.ts warning_code) kanıtlanmamış «aşıldı» olarak gidiyordu (eklemeli, 3 yıl saklanan kayıt; güvenlik kuralı 1, Anayasa 2). Düzeltme (1d3705b): bilinmeyen durumda işaret yazılmaz, not `[max_apps_unknown] <gerekçe>` (yalnız veri belirteci); sayısal yol aynı. Kaçış testi gerçek registerLines/warningLines üzerinden: eski spray.ts ile 2 kırmızı, düzeltmeyle 60/60 (bekçi). (2) HarvestForm.tsx:60 reiToday bayrağı (yalnız savunma, form zaten engelli). (3) «Για κοπή σήμερα» (num-cut, b-nowait) okunamamada «— άγνωστο»; rei-cut-read-failed iddiası 0 → «— άγνωστο» (daha sıkı, value.unknown ile bayt bayt aynı) + okunur kontrol adımları. 6 uygulama dosyası main haline alınınca 8 doğru kırmızı, PR 36/36 (bekçi). Açık: ekran metinleri spray.over.reason/error bilinmeyen durumda da «υπέρβασης/ξεπερνά» der (Yunanca Bora'da, bekleyen_kararlar); işçi «Έγινε» yolu priorApps vermiyor (hata-133).",
+        "pr": 1045
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-132",
+      "baslik": "[Güvenlik kuralı 1] Başarısız okumada kalan ekranlar: WaitSheet ve ParcelSheet bekleme hesabı, Parcels/ParcelDetail «serbest» sayıları, Crops/CropDetail, Today acil düğmesinin okunamamada History yerine «άγνωστο» WaitSheet açması, job_harvest okunamazsa «κόπηκαν σε 7 ημέρες» 0 yerine «άγνωστο», hata-130 işçi spec'ine «başarılı okumada άγνωστο yok» kontrol adımı. 450 satıra sığmazsa güvenlikle en ilgili olanlar (bekleme ve tarla serbest sayıları) önce; kalanı hata-133+ adayı.",
+      "kaynak": "#1040 taraması, #1043 ve #1045 bekçi notları, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-133",
+      "baslik": "[Güvenlik kuralı 1, önce incele] İşçinin ilaçlama işini «Έγινε» ile kapatma yolu SprayContext'e priorApps vermiyor (#1045 bekçi SHOULD): o yolda yazılan ilaçlama kaydında etiketin azami uygulama sayısı (ROT/maxApps) hiç denetlenmiyor olabilir. Önce kanıtla: bu yol bir ilaçlama kaydı (job_spray) yazıyor mu, yazıyorsa sınır sahibin işi planlarken mi denetleniyor, yoksa hiç mi? Gerçek bir boşluksa önce kırmızı test; bilinmeyen güvenli tarafa (gerekçe zorunlu ya da sahibe bırakılır), işçiye yeni metin gerekiyorsa uydurma, raporla. Kayıt doğruluğu: kanıtlanmamış «aşıldı» yazılmaz (hata-131 dersi).",
+      "kaynak": "#1045 bekçi SHOULD, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -4309,7 +4337,8 @@
     "3 Aralık (sağ kol): güvenlik/veri hatalarında engelsiz iş kalmadı. 1 Aralık raporundaki (docs/urun/2026-12-01-urun-mukemmelligi.md) Dalga 2 (var olan ekranları bağlamak, sunucu değişikliği yok: sabah kesim listesi «λείπουν N» + «Κοπή», müşteri kartında «Φορτώθηκε» 12:00 sonrası da, işçi notunda işçi/tarla çipi, eşitleme çipi kayıt sayar, ilaçlama formunda yarınki sipariş + imzalı PHI) başlasın mı? Onaya dek erteleme_pe1 geçerli.",
     "3 Aralık (q-2e, #1036; hata-114 P3): açık ilaçlama formu varken çiftlik değişirse («Αφαίρεση επίδειξης» sonrası «Αναίρεση») form kapanır ve hiçbir şey yazılmaz — doğru, ama hiçbir mesaj yok; taslak sessizce gider. Kısa bir Yunanca cümle gerekiyor (sözlükte yok, uydurulmadı). Öneri yazılmadı; Bora ya da mühendis metni verirse eklenir (kırmızı test hata-115 S6 spec'inin yanına).",
     "3 Aralık (hata-128, #1040): telefon bekleme/ilaçlama kayıtlarını okuyamadığında hasat engelleniyor (doğru), ama gösterilen metin harvest.blocked.unknown «…Καταχωρίστε την αναμονή από την ετικέτα στον ψεκασμό.» kişiyi geçmiş ilaçlamayı değiştirmeye yönlendirebilir; asıl neden telefonun okuyamaması. Ayrı bir «veriler okunamadı» cümlesi gerekiyor (sözlükte yok, uydurulmadı; geliştiricinin örneği «Δεν ήταν δυνατή η ανάγνωση των δεδομένων αναμονής» yalnız öneri). Bora ya da mühendis metni verirse eklenir.",
-    "3 Aralık (hata-129, #1042): telefon ilaç/bekleme kayıtlarını okuyamadığında sipariş ekranları mevcut sözlerle «— άγνωστο» diyor; ama kart «Έτοιμες για κοπή: — άγνωστο φυτεύσεις …» (garip Yunanca), pano satırı «— άγνωστο» sözünü üç kez tekrar ediyor ve üstte «Δεν κόβονται: …» (hiç kesilemez) yazıyor, oysa doğrusu «bilinmiyor». Daha iyi tek bir Yunanca cümle sözlük kararı ister (uydurulmadı)."
+    "3 Aralık (hata-129, #1042): telefon ilaç/bekleme kayıtlarını okuyamadığında sipariş ekranları mevcut sözlerle «— άγνωστο» diyor; ama kart «Έτοιμες για κοπή: — άγνωστο φυτεύσεις …» (garip Yunanca), pano satırı «— άγνωστο» sözünü üç kez tekrar ediyor ve üstte «Δεν κόβονται: …» (hiç kesilemez) yazıyor, oysa doğrusu «bilinmiyor». Daha iyi tek bir Yunanca cümle sözlük kararı ister (uydurulmadı).",
+    "3 Aralık (hata-131, #1045): telefon önceki ilaçlamaları okuyamadığında ilaçlama formu gerekçe istiyor ve kayda «kontrol edilemedi» (veri notu `[max_apps_unknown]`) yazıyor — doğru; ama ekrandaki gerekçe başlığı «Λόγος υπέρβασης ορίου εφαρμογών» ve hata metni «Αυτή η εφαρμογή ξεπερνά το όριο…» bu durumda da «aşıldı» diyor. Bilinmeyen durum için ayrı bir Yunanca cümle gerekiyor (sözlükte yok, uydurulmadı); Bora ya da ziraat mühendisi metni verirse eklenir."
   ],
   "gunluk": {
     "tarih": "2026-12-03",
