@@ -53,7 +53,10 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const blocked = gate && !gate.ok ? gate : undefined;
   // hata-50 (display only): the field's re-entry line, the same rows as Σήμερα. A planting the per-planting gate calls free is still never drawn as free while its field has such a line; nothing is blocked.
   const reiOf = reiByParcel(reiToday((parcels.rows ?? []).filter((x) => !x.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []));
-  const live = plantings.rows?.filter((p) => !p.deleted_at) ?? [];
+  // q-2f: the six tables below are read one by one; chips drawn before the last read are shown without their crop name or their lock / «until» mark (a locked chip looks free for a moment).
+  // Draw none until every read has answered (a failed read counts as answered: that case is unchanged).
+  const settled = [labelRows, plantings, crops, parcels, links, sprays].every((r) => r.rows !== null || r.failed);
+  const live = settled ? (plantings.rows?.filter((p) => !p.deleted_at) ?? []) : [];
   const name = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name) });
   const parcelOf = (p: Row): string => text(parcels.rows?.find((x) => x.id === p.parcel_id)?.name);
   const cratesN = parseWhole<'Crates'>(crates);
