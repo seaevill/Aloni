@@ -13,6 +13,7 @@ test('Daylight mode at 320 px: tab labels never break inside a word, and no tab 
   await openSettings(page);
   await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
+  await openSettings(page);                                      // ev-48: the load opens Σήμερα; the daylight switch is on the settings page
   await page.getByTestId('sun-on').click();
   await expect(page.locator('html')).toHaveAttribute('data-sun', '');
   for (const tab of ['today', 'crops', 'parcels', 'orders', 'more']) {

@@ -20,9 +20,8 @@ test('hata-100: after the Back of a leaving screen lands, the address still name
   });
   await iphone(page);
   await openSettings(page);          // the settings screen pushes its own entry, addressed «#/own/more»
-  await loadDemoAndSettle(page, 'demo-season-load');
+  await loadDemoAndSettle(page, 'demo-season-load');      // ev-48: a finished load opens Σήμερα by itself, so the screen leaves right here: its entry is handed back with the slow history.back() (it used to need a tap on «Σήμερα»)
   await expect(page.getByTestId('demo-banner')).toBeVisible();
-  await page.locator('nav.tabs [data-tab="today"]').click();      // the screen leaves: its entry is handed back with the slow history.back()
   await expect(page).toHaveURL(/#\/demo\/today$/);
   await page.waitForFunction(() => (window as unknown as { __pops: number }).__pops >= 1);      // the traversal has landed on the entry under the screen
   await expect(page, 'the address follows the app after the traversal, not the entry it landed on').toHaveURL(/#\/demo\/today$/);

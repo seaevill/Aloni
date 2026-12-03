@@ -8,7 +8,8 @@ test('season Demo: each Σήμερα count opens its source, and the totals agre
   const errors = await iphone(page);
   await openSettings(page);
   await page.getByTestId('demo-season-load').click();
-  await expect(page.getByText('Η επίδειξη φορτώθηκε.')).toBeVisible();
+  await expect(page.locator('nav.tabs [data-tab="today"]')).toHaveAttribute('aria-current', 'page');      // ev-48: a finished load opens Σήμερα of the Demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   const sheet = page.locator('[data-testid^="sheet-"]').first();
   const close = async () => { await page.getByTestId('sheet-close').first().click(); await expect(sheet).toHaveCount(0); };

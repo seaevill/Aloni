@@ -13,9 +13,10 @@ test('season Demo: ten photos with a source line each, lazy; the classic Demo sh
   await page.getByRole('button', { name: /Πίσω|Επιστροφή/ }).first().click();
   await page.getByTestId('open-settings').click();
   await page.getByTestId('demo-season-load').click();
-  await expect(page.getByText('Η επίδειξη φορτώθηκε.')).toBeVisible();                              // the season is in
+  await expect(page.locator('nav.tabs [data-tab="today"]')).toHaveAttribute('aria-current', 'page');      // ev-48: a finished load opens Σήμερα of the Demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();                              // the season is in
   expect(fetched).toEqual([]);                                                                    // nothing fetched at load
-  await page.getByRole('button', { name: /Πίσω|Επιστροφή/ }).first().click();
+  await page.locator('nav.tabs [data-tab="more"]').click();                                       // the load left the settings page: Άλλα opens its menu
   await page.getByTestId('open-photos').click();
   await expect(page.getByTestId('demo-photo')).toHaveCount(10);
   const sources = await page.getByTestId('demo-photo-source').allInnerTexts();

@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, deleteDemo, farmLabel, hasDemo, legacyKept, loadDemo, loadDemoSeason, realFarmId } from '../db';
 import { DEMO_FARM_ID } from '../config';
 import { t } from '../i18n';
@@ -7,6 +7,7 @@ import { BackBar } from './BackBar';
 import { Backup } from './Backup';
 import { DemoLoadError, runDemo } from './demoAction';
 import { GoLive } from './GoLive';
+import { tab } from './nav';
 import { Notifications } from './Notifications';
 import { Readiness } from './Readiness';
 import { SettingsBox } from './SettingsBox';
@@ -16,9 +17,12 @@ import { setSun, sunMode } from './sunmode';
 
 /** Άλλα → «Ρυθμίσεις και σύνδεση»: everything that used to sit under the menu on the same page (screen, farm, Demo, sign-in, backup, notifications), moved here unchanged so Άλλα itself stays short (is-9). */
 export function MoreSettings({ onBack }: { onBack: () => void }) {
-  const [msg, setMsg] = useState('');
   const [busy, setBusy] = useState<'' | 'demo' | 'season'>('');
-  const load = async (kind: 'demo' | 'season', run: () => Promise<void>) => { setBusy(kind); setMsg(''); try { if (await runDemo('settings', run)) setMsg(t('more.demoLoaded')); } finally { setBusy(''); } };   // dt-8 (63): «Φόρτωση…» on the button while it works, the answer right under it
+  const here = useRef(true);
+  useEffect(() => () => { here.current = false; }, []);
+  // ev-48 (U24): a finished load opens Σήμερα of the Demo farm (the result, not a small line in a long settings page). Only while the farmer is still on this screen: a bottom-bar tap made while it loads wins (hata-48).
+  // Opening Σήμερα closes this screen like any tab tap does: its history entry is handed back by backstack.ts, and the address follows the open tab (hata-44, hata-100).
+  const load = async (kind: 'demo' | 'season', run: () => Promise<void>) => { setBusy(kind); try { if (await runDemo('settings', run) && here.current && tab.value === 'more') tab.value = 'today'; } finally { setBusy(''); } };   // dt-8 (63): «Φόρτωση…» on the button while it works
   const openedFrom = [t(isStandalone() ? 'more.openedFrom.home' : 'more.openedFrom.safari'), t('more.openedFrom.note')].join(' ');
   const demoLabel = t(hasDemo.value ? 'more.resetDemo' : 'more.loadDemo');
   const pick = (id: string) => { activeFarm.value = id; dataVersion.value++; };
@@ -43,7 +47,6 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
       <h2>{t('ui.more.group.demo')}</h2>
       <button class="btn" data-testid="demo-load" disabled={busy !== ''} aria-busy={busy === 'demo'} onClick={() => void load('demo', loadDemo)}>{busy === 'demo' ? t('ui.loading') : demoLabel}</button>
       <button class="btn secondary" data-testid="demo-season-load" disabled={busy !== ''} aria-busy={busy === 'season'} onClick={() => void load('season', loadDemoSeason)}>{busy === 'season' ? t('ui.loading') : t('more.demoSeason')}</button>
-      {msg && <p class="msg" role="status" data-testid="demo-msg">{msg}</p>}
       <DemoLoadError where="settings" />
       {hasDemo.value && (
         <button class="btn danger" onClick={async () => { if (await runDemo('settings', deleteDemo)) showUndo(t('more.demoRemoved'), () => void runDemo('settings', loadDemo)); }}>{t('more.removeDemo')}</button>

@@ -14,7 +14,8 @@ const loadSeason = async (page: Page) => {
   await iphone(page);
   await openSettings(page);
   await page.getByTestId('demo-season-load').click();
-  await expect(page.getByText('Η επίδειξη φορτώθηκε.')).toBeVisible();
+  await expect(page.locator('nav.tabs [data-tab="today"]')).toHaveAttribute('aria-current', 'page');      // ev-48: a finished load opens Σήμερα of the Demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
 };
 

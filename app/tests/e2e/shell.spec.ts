@@ -42,7 +42,8 @@ test('demo farm: load, see data, switch language, remove', async ({ page }) => {
   await expect(page.getByTestId('empty-state')).toBeVisible();
   await openSettings(page);
   await page.getByRole('button', { name: 'Φόρτωση επίδειξης' }).click();
-  await expect(page.getByRole('status')).toContainText('φορτώθηκε');
+  await expect(page.locator('nav.tabs [data-tab="today"]')).toHaveAttribute('aria-current', 'page');      // ev-48: a finished load opens Σήμερα of the Demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();
   await page.locator('nav.tabs [data-tab="today"]').click();
   await goTab(page, 'parcels');                                                                  // dv-6: the counts sit in the headers of the Χωράφια and Φυτά lists
   await expect(page.getByTestId('kpi-parcels')).toContainText(/Χωράφια\s*5/);

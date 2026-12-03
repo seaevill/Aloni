@@ -16,13 +16,14 @@ test('Settings: the Demo load says it failed, and the button works again', async
   const load = page.getByTestId('demo-load');
   await load.click();
   await expect(page.getByTestId('demo-error')).toHaveText('Κάτι πήγε στραβά. Δοκιμάστε ξανά.');
-  await expect(page.getByTestId('demo-msg')).toHaveCount(0);        // no «φορτώθηκε» on a failure
+  await expect(page.getByTestId('demo-banner')).toHaveCount(0);      // no Demo and no Σήμερα on a failure: the settings page stays
   await expect(load).toBeEnabled();
   await expect(page.getByTestId('demo-season-load')).toBeEnabled();
   // the retry is the same button; once the chunk can be fetched it works and the error goes
   await page.unroute(/\/assets\/demo-load[^/]*\.js/);
   await load.click();
-  await expect(page.getByTestId('demo-msg')).toBeVisible();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // ev-48: a finished load opens Σήμερα of the Demo farm
+  await expect(page.locator('nav.tabs [data-tab="today"]')).toHaveAttribute('aria-current', 'page');
   await expect(page.getByTestId('demo-error')).toHaveCount(0);
 });
 
