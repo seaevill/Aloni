@@ -3791,9 +3791,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR #1022 açık (49e213e4). Önce kırmızı: tests/unit/loads-farm-switch.test.ts main kodunda 4 testten 2'si düşüyor (çiftlik değişiminin ilk karesinde önceki çiftliğin yüklemeleri çiziliyordu); düzeltmeyle 4/4. useLoadsData durumu artık {çiftlik, veri}; başka çiftliğin verisi hiç döndürülmez (yok ise boş/yükleniyor). tsc, eslint, vitest 1612 geçti, hata-110-today-no-shift ve dv-10-loads-line 7/7. Aynı desen başka ekranlarda PR gövdesinde listelendi, düzeltilmedi (ilk bakılacak: SprayCalcSheet.tsx:27, yazıyor).",
+        "pr": 1022
+      },
       "gosterim": false
     }
   ],

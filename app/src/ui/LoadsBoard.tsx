@@ -51,14 +51,17 @@ let lastLoads: { farm: string; ver: number; data: LoadsData } | undefined;
 export function useLoadsData(): LoadsData | undefined {
   const farm = activeFarm.value; const ver = dataVersion.value;
   const reader = useReader();
-  const [data, setData] = useState<LoadsData | undefined>(lastLoads?.farm === farm ? lastLoads.data : undefined);
+  // hata-112 (safety rule 4): the state remembers WHICH farm its data is from. `useState(initial)` only reads its initial value on the first mount, and Σήμερα keeps this hook mounted while the farm changes (Demo <-> the real farm), so a bare
+  // `data` would be drawn for the new farm for one frame. Data of another farm is never returned: the render falls back to this farm's own last read, or to «not read yet» (the empty/loading state).
+  const [held, setHeld] = useState<{ farm: string; data: LoadsData } | undefined>(lastLoads?.farm === farm ? { farm, data: lastLoads.data } : undefined);
   useEffect(() => {
-    if (lastLoads?.farm === farm && lastLoads.ver === ver) { reader.ver = Math.max(reader.ver, ver); setData(lastLoads.data); return undefined; }
+    if (lastLoads?.farm === farm && lastLoads.ver === ver) { reader.ver = Math.max(reader.ver, ver); setHeld({ farm, data: lastLoads.data }); return undefined; }
     let live = true;
-    void (async () => { const r = await loadOrders(db, farm); const dest = await loadDestinations(db, farm); const outs = await loadOuts(db, farm); const next = { ...r, dest, outs }; if (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver) lastLoads = { farm, ver, data: next }; reader.ver = Math.max(reader.ver, ver); if (live) setData(next); })();
+    void (async () => { const r = await loadOrders(db, farm); const dest = await loadDestinations(db, farm); const outs = await loadOuts(db, farm); const next = { ...r, dest, outs }; if (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver) lastLoads = { farm, ver, data: next }; reader.ver = Math.max(reader.ver, ver); if (live) setHeld({ farm, data: next }); })();
     return () => { live = false; };
   }, [farm, ver]);
-  return data;
+  if (held?.farm === farm) return held.data;
+  return lastLoads?.farm === farm ? lastLoads.data : undefined;
 }
 
 /** The loads from the Κλούβες import of THIS farm; undefined until it is read. The Athens clock moves the day (and the 12:00 switch) by itself. */
