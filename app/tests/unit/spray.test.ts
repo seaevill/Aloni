@@ -306,6 +306,21 @@ describe('the signed label\'s maximum applications (the label says 3)', () => {
     expect(build(input(), ctx({ label: labelRow(), priorApps: 9 })).flags).not.toContain('max_apps_exceeded');
     expect(build(input(), ctx({ label: undefined, priorApps: 9 })).flags).not.toContain('max_apps_exceeded');
   });
+
+  // hata-131 (safety rule 1): sprays or their links the phone could not READ are not «no earlier sprays». The count is then unknown and sits on the safe side: past the maximum (a reason is required), never 0.
+  it('escape attempt: an unreadable spray table never counts as zero earlier applications', async () => {
+    const { priorApps, exceedsMax } = await import('../../src/spray/apps');
+    expect(exceedsMax(signedLabel(), priorApps([], [], ['pl1'], 'prod'))).toBe(false);          // control: a readable, empty table is zero
+    expect(exceedsMax(signedLabel(), priorApps(three, links, ['pl1'], 'prod'))).toBe(true);     // control: three earlier ones, the label says 3
+    expect(exceedsMax(signedLabel(), 'unknown')).toBe(true);                                    // unreadable: never zero
+    expect(exceedsMax(labelRow(), 'unknown')).toBe(false);                                      // an unsigned label still has no usable maximum: nothing is invented
+    expect(exceedsMax(undefined, 'unknown')).toBe(false);
+    expect(buildSpray(input(), ctx({ priorApps: 'unknown' }), F, now, ids)).toMatchObject({ ok: false, errors: { overReason: true } });
+    const r = build(input({ overReason: 'tables unreadable, checked on paper' }), ctx({ priorApps: 'unknown' }));
+    expect(r.flags).toContain('max_apps_exceeded');
+    expect(r.spray.note).toBe('[max_apps] tables unreadable, checked on paper');
+    expect(build(input(), ctx({ label: labelRow(), priorApps: 'unknown' })).flags).not.toContain('max_apps_exceeded');
+  });
 });
 
 describe('one record = one crop (m5-0021 finding 2)', () => {

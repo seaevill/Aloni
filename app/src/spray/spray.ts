@@ -29,7 +29,7 @@ export interface SprayInput {
   /** Why a dose outside the label's own range (or in another unit) is used (required then). */
   doseReason?: string;
 }
-export interface SprayContext { /** A worker's «Έγινε» (the RPC knows only the end time) and the demo seed carry no start: it is then left EMPTY and the audit export asks to fill it in. */ startOptional?: boolean; /** Sprays of this product already in force on the most-sprayed chosen planting. */ priorApps?: number; label: Row | undefined; plantings: readonly Row[]; lot: Row | undefined; lotBalance: string | undefined; today: string; /** Demo seed only: history is written without a reason. */ historic?: true }
+export interface SprayContext { /** A worker's «Έγινε» (the RPC knows only the end time) and the demo seed carry no start: it is then left EMPTY and the audit export asks to fill it in. */ startOptional?: boolean; /** Sprays of this product already in force on the most-sprayed chosen planting. */ priorApps?: number | 'unknown'; label: Row | undefined; plantings: readonly Row[]; lot: Row | undefined; lotBalance: string | undefined; today: string; /** Demo seed only: history is written without a reason. */ historic?: true }
 /** An end time older than this (before the record) is a LATE entry: allowed (a forgotten spraying must still reach the legal record), but it needs a reason and is marked. */
 export const LATE_AFTER_DAYS = 7;
 export const isLate = (sprayedAt: string, nowIso: string): boolean => Date.parse(sprayedAt) < Date.parse(nowIso) - LATE_AFTER_DAYS * 86400000;

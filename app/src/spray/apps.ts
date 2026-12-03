@@ -13,8 +13,11 @@ export function priorApps(sprays: readonly Row[], links: readonly Row[], plantin
   return counts.reduce((m, c) => (c > m ? c : m), 0);
 }
 
-/** true only when the label is SIGNED (so its maximum is the agronomist's) and one more application would pass it. An unsigned or incomplete label has no usable maximum: not judged here. */
-export function exceedsMax(label: Row | undefined, prior: number): boolean {
+/**
+ * true only when the label is SIGNED (so its maximum is the agronomist's) and one more application would pass it. An unsigned or incomplete label has no usable maximum: not judged here.
+ * hata-131: `'unknown'` = the phone could not READ the earlier sprays (or their links). That is not «none yet»: against a signed maximum it counts as past it, so the reason is asked for.
+ */
+export function exceedsMax(label: Row | undefined, prior: number | 'unknown'): boolean {
   const signed = label ? signedUseOf(label) : undefined;
-  return !!signed?.known && prior + 1 > signed.value.maxApps;
+  return !!signed?.known && (prior === 'unknown' || prior + 1 > signed.value.maxApps);
 }
