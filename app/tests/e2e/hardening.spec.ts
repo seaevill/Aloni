@@ -22,6 +22,7 @@ const language = async (page: Page, l: string) => { await page.evaluate(() => (d
 test('demo, OFFLINE: Σήμερα with «Κοπή ανά χωράφι», the register and the worker view all work without a connection, in el/tr/en, within the UX bar', async ({ page, context }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.evaluate(async () => !!(await navigator.serviceWorker.ready).active);
   await context.setOffline(true);
   for (const lang of ['EL', 'TR', 'EN']) {

@@ -33,6 +33,7 @@ for (const width of [320, 375]) {
     await page.setViewportSize({ width, height: 812 });
     await iphone(page);
     await page.getByTestId('empty-state').locator('button').nth(1).click();
+    await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
     for (const lang of ['EL', 'TR', 'EN']) {
       await goTab(page, 'more');
       await page.getByRole('button', { name: lang, exact: true }).click();

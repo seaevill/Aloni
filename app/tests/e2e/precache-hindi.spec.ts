@@ -19,6 +19,7 @@ test('the first install does not carry the Hindi font; the rule that caches it o
 test('Hindi on the worker screen really uses the Hindi font', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();            // the Demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
   await pickWorkerLang(page, /hi|हिन्दी/i);

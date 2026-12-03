@@ -18,6 +18,7 @@ for (const width of [375, 320]) {
 test('number and unit stay together', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="parcels"]').click();
   const t = await page.getByTestId('parcel-open').first().innerText();
   expect(t).toMatch(/\d στρ\./);
@@ -27,6 +28,7 @@ test('at 300 px the buttons stack in one column; the stock filter is one scrolla
   await page.setViewportSize({ width: 300, height: 700 });
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   const cols = await page.locator('main .seg').first().evaluate((e) => getComputedStyle(e).gridTemplateColumns.split(' ').length);
   expect(cols).toBe(1);

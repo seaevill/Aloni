@@ -5,6 +5,7 @@ import { iphone } from './helpers/iphone';
 test('worker view in Hindi: crop names «पालक · Σπανάκι», dose with the Greek comma', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByRole('button', { name: 'हिन्दी' }).first().click();
   await page.getByTestId('open-worker-view').click();
@@ -24,6 +25,7 @@ test('worker view in Hindi: the repeating-jobs heading comes from Hindi keys, no
   await page.clock.setFixedTime(new Date('2026-11-23T10:00:00Z'));          // a Monday in Athens: the Demo has a Monday rule
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByRole('button', { name: 'हिन्दी' }).first().click();
   await page.getByTestId('open-worker-view').click();

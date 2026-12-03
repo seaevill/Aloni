@@ -6,6 +6,7 @@ import { iphone } from './helpers/iphone';
 test('the free rows are open; the rows that need attention open from one count row, each keeping its state', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();                    // the demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   const group = page.getByTestId('cut-held-group');
   await expect(group).toBeVisible();
   await expect(group.locator('summary')).toContainText(/\d/);                                // «N σε αναμονή ή άγνωστο»

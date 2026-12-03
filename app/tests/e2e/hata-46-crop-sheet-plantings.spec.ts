@@ -22,6 +22,7 @@ async function toToday(page: Page, lang: L, season: boolean): Promise<void> {
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
   } else await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.getByTestId('cut').filter({ hasText: SPINACH[lang] }).first().click();
   await expect(page.getByTestId('sheet-crop')).toBeVisible();
 }

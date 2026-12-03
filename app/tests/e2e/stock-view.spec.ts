@@ -5,6 +5,7 @@ import { iphone } from './helpers/iphone';
 test('Αποθήκη (prototype layout): app bar, type filters narrow the list, the waiting period shows only from approved labels', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();          // the demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await openStock(page);
   await expect(page.getByTestId('appbar')).toBeVisible();
   await expect(page.getByTestId('product').first()).toBeVisible();

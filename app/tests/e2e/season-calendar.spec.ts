@@ -4,6 +4,7 @@ test('opens a Greek twelve-month calendar for the Demo farm from Φυτά', asyn
   await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('season-calendar-open').click();
   const calendar = page.getByTestId('season-calendar');

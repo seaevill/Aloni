@@ -15,6 +15,7 @@ for (const screen of screens) {
     await fixClock(page);
     await page.goto('/');
     await page.getByTestId('empty-state').locator('button').nth(1).click();
+    await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
     await goTab(page, screen.tab);
     const opener = page.getByTestId(screen.open).first();
     await expect(opener).toBeVisible();

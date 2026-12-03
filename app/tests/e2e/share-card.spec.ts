@@ -28,6 +28,7 @@ test('owner: share icon on Σήμερα -> preview (1080 x 1350) -> download fal
 test('the optional handle line is kept on this phone only and the picture is redrawn with it', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.getByTestId('share-open').click();
   const first = await page.getByTestId('share-preview').getAttribute('src');
   await page.getByTestId('share-handle').fill('@bora.farm');
@@ -39,6 +40,7 @@ test('the worker view has no share button; a farm with nothing yet has none eith
   await iphone(page);
   await expect(page.getByTestId('share-open')).toHaveCount(0);                          // empty farm: nothing to show
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
   await expect(page.getByTestId('worker-app')).toBeVisible();

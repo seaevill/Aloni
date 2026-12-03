@@ -7,6 +7,7 @@ test('the demo farm shows tomorrow\'s fictional orders with one status chip per 
   await fixClock(page);                                                                      // dv-10: after 12:00 in Athens the board is about tomorrow
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();                    // the demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.getByTestId('loads-line').click();                                              // dv-10: the board is one tap behind the line in the Κοπή block
   const board = page.getByTestId('tomorrow');
   await expect(board).toBeVisible();

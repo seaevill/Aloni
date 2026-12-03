@@ -6,6 +6,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 test('Demo Φυτά: picture + name + one chip per row, six rows in the first screen, plantings behind a tap', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await expect(page.getByRole('heading', { level: 1, name: 'Φυτά', exact: true })).toBeVisible();
   const rows = page.getByTestId('crop-open');

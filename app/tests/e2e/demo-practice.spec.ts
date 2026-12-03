@@ -7,6 +7,7 @@ import { loadDemoAndSettle } from './helpers/demo';
 test('demo: the spray and job forms open, and «Επαναφορά επίδειξης» restores the original', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.getByTestId('spray-open').click();
   await expect(page.getByTestId('spray-save')).toBeVisible();
   await page.getByRole('button', { name: 'Ακύρωση' }).click();
