@@ -2580,6 +2580,18 @@
       "gosterim": false
     },
     {
+      "id": "hata-103",
+      "baslik": "[Kullanılabilirlik, saha kaydı] Sahibin Παρατήρηση (gözlem) girişinin tek yolu Σήμερα'daki «+» menüsü; «+» kendine boş yer bulamazsa gizleniyor (quick-fab-away) ve o anda gözlem kaydedilemiyor. Bugün gerçek Σήμερα'da hiç gizlenmiyor (ölçüldü, #1001 testi bunu sabitliyor). Gizlemek yerine her zaman yukarı kaydır ya da ikinci bir giriş ekle; yeni özellik değil, ulaşılabilirlik.",
+      "kaynak": "hata-38 bulgusu ve bekçi #1001 SHOULD, 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
       "id": "pe-4",
       "baslik": "[Önizleme, ikinci denetim A07] #934 (Σήμερα B) güncel main'e uyarlanır: «＋ Καταγραφή» gizli FAB'ı tıklamak yerine ortak ekleme akışını doğrudan açar (bekçi şartı); «Φόρτωση σήμερα» 12:00 sonrası etiket ve açılan gün aynı (#928); 320–430 px, el/tr/en, ekran okuyucu, çok uyarı senaryosu. Varsayılan yapılmaz (K1).",
       "kaynak": "İkinci bağımsız denetim paketi 2026-12-02 (docs/urun/2026-12-02-ikinci-denetim/)",
@@ -3321,9 +3333,13 @@
       "onay": "Bora 1 Aralık 2026 ~05:45 Atina: «Devam et» (gece raporundan hemen sonra); gece tam yetkisinin devamı olarak okundu (sağ kolun okuması).",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1000, 632a868): weekUpTo geçersiz/negatif/NaN/kesirli/aralık dışı günde «bilinmiyor» (undefined) döner; tek çağıran Orders.tsx «άγνωστο» gösterir, hiçbir zaman 0 değil. Hatayı «doğru» diye sabitleyen eski hata-20 testi değiştirildi (karar değil, hataydı).",
+        "pr": 1000
+      }
     },
     {
       "id": "hata-36",
@@ -3373,9 +3389,13 @@
       "onay": "Bora 29 Kasım 2026: hata düzeltme izni («Evet, ikisine de»); dv-11 kapsamının takibi.",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1001, 356c8d9): «+» düğmesinin kaçma/gizlenme davranışına kendi e2e'si (320/375 px, kontrollü kutu; gerçek Σήμερa'da hiç gizlenmiyor). Gizleme koşulu kapatılınca 2, kayma kaldırılınca 5 test kırmızı. Bulgu: sahibin Παρατήρηση'ye tek girişi bu «+» → hata-103.",
+        "pr": 1001
+      }
     },
     {
       "id": "dv-38",
