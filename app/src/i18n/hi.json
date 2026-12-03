@@ -103,6 +103,7 @@
   "worker.title": "खेत के काम",
   "lang.review": "इस अनुवाद की जाँच बाकी है (προς έλεγχο)",
   "sync.rejected.dismiss": "देख लिया",
+  "rejected.fix.tell_owner": "मालिक को बताइए; रिकॉर्ड खोया नहीं है।",
   "sync.rejected.title": "सर्वर ने ये रिकॉर्ड स्वीकार नहीं किए",
   "invite.title": "खेत से जुड़ने का न्योता",
   "worker.start": "छिड़काव शुरू होने का समय",

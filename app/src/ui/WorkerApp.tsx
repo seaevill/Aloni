@@ -9,7 +9,7 @@ import { athensToday } from '../plantings/planting';
 import { COMPLETE } from '../worker/remote';
 import { cancelHeld, commitHeld, holdAction, type Held } from '../worker/held';
 import { RPC_PREFIX } from '../repo';
-import { formatDate, formatDateTime, lang, t, ts, type I18nKey, LANGS, LANG_META, ensureLang, restoreOwnerLang, setWorkerLang, workerLang } from '../i18n';
+import { formatDate, formatDateTime, lang, t, tn, ts, type I18nKey, LANGS, LANG_META, ensureLang, restoreOwnerLang, setWorkerLang, workerLang } from '../i18n';
 import { UNIT_KEYS } from './LabelUseForm';
 import { formatDose } from '../i18n/format';
 import { known, type Decimal } from '@aloni/rules-core';
@@ -39,6 +39,7 @@ import { useRows } from './useRows';
 import { workerSelf, workerView } from './nav';
 import { ReiLines } from './ReiLines';
 import { reiToday } from '../summary/rei';
+import { explainRejection } from '../sync/rejection';
 
 const LANG_NAME = { el: 'lang.name.el', tr: 'lang.name.tr', en: 'lang.name.en', hi: 'lang.name.hi' } as const;
 const DATA_LINES = ['worker.data.who', 'worker.data.what', 'worker.data.why', 'worker.data.noloc', 'worker.data.rights', 'worker.data.full'] as const;
@@ -80,6 +81,10 @@ export function WorkerApp() {
   const [claiming, setClaiming] = useState<string[]>([]); // open jobs whose «Το αναλαμβάνω» waits in the outbox for the signal (the SERVER decides who is first)
   useEffect(() => { void db.outbox.where('status').equals('pending').toArray().then((r) => setClaiming(r.filter((o) => o.table === `${RPC_PREFIX}claim_job`).map((o) => o.row_id))); }, [pendingOps.value, dataVersion.value]);
   const lostClaims = new Set(rejectedOps.value.filter((o) => o.table === `${RPC_PREFIX}claim_job` && o.reason === 'taken').map((o) => o.row_id));   // the server said «taken»: someone else was first
+  // hata-125: every OTHER refusal (a refused observation, harvest, …) is said on the worker's phone too; «taken» keeps its own line under the job. Nothing is deleted or re-sent.
+  const refused = SYNC_CONNECTED ? rejectedOps.value.filter((o) => !(o.table === `${RPC_PREFIX}claim_job` && o.reason === 'taken')) : [];
+  const refusedWhat = [...new Set(refused.map((o) => explainRejection(o.table, o.reason, o.code).what).filter((w): w is string => w !== undefined))].map((k) => t(k as I18nKey)).join(', ');
+  const refusedLine = [tn('sync.refused', refused.length), refusedWhat].filter(Boolean).join(' · ');
   useEffect(() => { void db.outbox.where('status').equals('pending').toArray().then((r) => setQueued(r.filter((o) => o.table === `${RPC_PREFIX}${COMPLETE}`).map((o) => o.row_id))); }, [pendingOps.value, dataVersion.value]);
   useEffect(() => { void db.outbox.where('status').equals('pending').toArray().then((r) => setHarvestWaiting(r.some((o) => o.table === 'job_harvest'))); }, [pendingOps.value, dataVersion.value]);
   const [when, setWhen] = useState(athensLocalNow(new Date()) ?? ''); const [startWhen, setStartWhen] = useState(''); const [startError, setStartError] = useState(false);   // the start is REQUIRED (the server asks for it) and never pre-filled
@@ -169,6 +174,7 @@ export function WorkerApp() {
       </div>
       <div class="worker-head"><h1>{t('worker.title')}</h1><Bell id={`worker-${text(me.id)}`} /></div>
       {!online.value && <p class="chip offline-chip" role="status" data-testid="worker-offline"><Icon name="offline" size="var(--icon-sm)" /><span>{t('sync.offline')}</span></p>}
+      {refused.length > 0 && <p class="msg error" role="alert" data-testid="worker-refused"><strong>{refusedLine}</strong><br />{t('rejected.fix.tell_owner')}</p>}
       {/* hata-65: the re-entry lines sit at the top of EVERY tab, above the privacy card (a worker who is harvesting is the person exposed) */}
       <ReiLines lines={reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [])} say={ts} id="worker-rei" lineId="worker-rei-line" />
       <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>
