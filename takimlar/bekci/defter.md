@@ -199,3 +199,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-03 (#1018): Tembel parça PR'ında üç şeyi ayrı doğrula: parça SW önbellek listesinde (yapı testi), çevrimdışı açılış e2e'si önbellek dışı bırakınca kırmızı oluyor mu, parça inmezse mevcut «tekrar dene» yolu. Dosya yeniden adlandırması bir testin ad sezgisini atlatmak içinse testin asıl iddiasının hâlâ geçerli olduğunu oku.
 
 - 2026-12-03 (#1020): Kaydı «bekletip» kapatan değişiklikte önce sırayı oku: yazım (Dexie + outbox) beklemeden önce mi bitiyor, bekleme sınırlı ve atmaz mı, düğme kilidi finally'de mi bırakılıyor. Modül düzeyinde önbellek görünce anahtarı (çiftlik kimliği) ve işçi ekranının onu hiç içe aktarmadığını doğrula.
+
+- 2026-12-03 (#1022): «Kullanıcı yolu yok» iddiasını küresel öğelerle sına: geri al bildirimi (Toast) sekme değişince kapanmaz; Άλλα'da yapılan bir işlem 5 sn içinde başka ekrandan «Αναίρεση» ile geri alınabilir ve çiftliği o ekran açıkken değiştirir.
+
+- 2026-12-03 (#1023): Kodsuz kapatmada geliştiricinin ölçmediği senaryoyu kendin ölç (ör. ilaçlama kaydı yeni bir Επανείσοδος satırı doğuruyor mu, ilk karede mi çiziliyor); sonuç cümlesi zayıf ölçümü (kısmalı gözlem, 2 kare) olduğundan iyimser anlatıyorsa not et.
