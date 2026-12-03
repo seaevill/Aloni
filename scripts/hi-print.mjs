@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 // Builds docs/i18n/hi-print.html from the app's own texts (no hand-typed translation): page 1 = the printable el/hi «Πρώτη μέρα» card for a new worker, then the full el | tr | hi table of every worker text (for the Hindi reviewer).
-// Run: node scripts/hi-print.mjs   (after any change to app/src/i18n/{el,tr,hi}.json)
+// It also rewrites the Hindi reviewer's table docs/i18n/hi-review.md: one row per hi.json key (hi | el | tr), the last column («Doğru mu?») kept from the old file, the header text untouched except the date and key count. The test app/tests/unit/hi-review-table.test.ts fails when the two drift.
+// Run: node scripts/hi-print.mjs [YYYY-MM-DD]   (after any change to app/src/i18n/{el,tr,hi}.json)
 import { readFileSync, writeFileSync } from 'node:fs';
 const load = (l) => JSON.parse(readFileSync(new URL(`../app/src/i18n/${l}.json`, import.meta.url), 'utf8'));
 const el = load('el'), tr = load('tr'), hi = load('hi');
@@ -50,3 +51,17 @@ ${all}
 `;
 writeFileSync(new URL('../docs/i18n/hi-print.html', import.meta.url), html);
 console.log('docs/i18n/hi-print.html written');
+
+// docs/i18n/hi-review.md: every hi.json key, in hi.json order. Texts are copied as they are (only «|» and line breaks are escaped so the table holds).
+const reviewUrl = new URL('../docs/i18n/hi-review.md', import.meta.url);
+const old = readFileSync(reviewUrl, 'utf8').split('\n');
+const marks = new Map(old.flatMap((l) => { const m = /^\| ([A-Za-z][\w.]*) \| /.exec(l); return m && m[1] !== 'Anahtar' ? [[m[1], l.replace(/\|\s*$/, '').split(' | ').slice(4).join(' | ').trim()]] : []; }));
+const cell = (s) => String(s).replace(/\|/g, '\\|').replace(/\r?\n/g, ' ');
+const keys = Object.keys(hi);
+for (const k of keys) { if (!(k in el) || !(k in tr)) throw new Error(`«${k}» is in hi.json but not in el.json/tr.json`); }
+const today = process.argv[2] ?? new Date().toISOString().slice(0, 10);
+const head = old.slice(0, old.findIndex((l) => l.startsWith('| Anahtar')) + 2).join('\n')
+  .replace(/üretildiği tarih: [0-9-]+(, \d+ anahtar)?\)/, `üretildiği tarih: ${today}, ${keys.length} anahtar)`);
+const body = keys.map((k) => `| ${k} | ${cell(hi[k])} | ${cell(el[k])} | ${cell(tr[k])} | ${marks.get(k) ?? ''}`.trimEnd() + ' |').join('\n');
+writeFileSync(reviewUrl, `${head}\n${body}\n`);
+console.log(`docs/i18n/hi-review.md written (${keys.length} rows)`);
