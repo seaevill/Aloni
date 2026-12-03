@@ -70,6 +70,7 @@ test('the cut sheet («Κοπή σήμερα») lists no planting as free when j
   await goTab(page, 'more'); await goTab(page, 'today');
   await page.getByTestId('num-cut').click();
   await expect(page.getByTestId('sheet-cut')).toBeVisible();
+  await expect(page.getByTestId('sheet-cut').getByTestId('sheet-group').first(), 'the sheet draws its frame first and its groups when the reads answer (hata-132: a one-shot snapshot of the headings was empty in CI)').toBeVisible();
   const heads = await page.getByTestId('sheet-cut').getByTestId('sheet-group').locator('h3').allInnerTexts();
   expect(heads.some((h) => h.includes('Χωρίς αναμονή')), 'no «free» group in the sheet').toBe(false);
   expect(heads.length, 'the planting rows are drawn (unknown is an answer, not a blank sheet)').toBeGreaterThan(0);

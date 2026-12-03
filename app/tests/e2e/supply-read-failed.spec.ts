@@ -39,6 +39,7 @@ for (const table of ['job_spray', 'job_plantings', 'label_uses']) {
     await expect(page.getByTestId('orders-spinach-free')).toContainText('άγνωστο');      // the per-crop card (main drew a number here)
     await expect(page.getByTestId('orders-spinach-free')).not.toContainText(/Έτοιμες για κοπή: [0-9]/);
     const rows = page.getByTestId('tomorrow-row');
+    await expect(rows.first()).toBeVisible();   // hata-132: count only once the board rows are drawn
     const n = await rows.count();
     expect(n, 'the board is drawn («unknown» is an answer, not a blank screen)').toBeGreaterThan(0);
     for (let i = 0; i < n; i += 1) {
