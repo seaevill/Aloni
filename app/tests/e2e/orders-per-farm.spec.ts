@@ -18,6 +18,9 @@ test('an import in «Το κτήμα μου» is not visible in the demo farm, a
   await page.locator('nav.tabs [data-tab="more"]').click();      // dv-11: Παραγγελίες is a tab, not a screen with a back button
   await page.getByTestId('open-settings').click();
   await page.getByRole('button', { name: 'Φόρτωση επίδειξης' }).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // ev-48: the load opens Σήμερα; the farm switch is on the settings page
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-settings').click();
   await page.getByRole('button', { name: 'Κτήμα επίδειξης' }).click();
   await page.getByRole('button', { name: /Επιστροφή/ }).first().click();
   await openOrders(page);

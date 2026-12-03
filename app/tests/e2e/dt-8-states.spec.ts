@@ -29,18 +29,15 @@ test('32: no zero-and-dash noise: a part that says 0 is left out of the task cou
   for (const rain of await page.getByTestId('wx-rain').allInnerTexts()) expect(rain.trim()).not.toMatch(/^0(,0+)?\s?mm$/);
 });
 
-test('63: loading the Demo season: the answer sits right under the buttons (it used to appear 300 px lower), the button is idle again after', async ({ page }) => {
+test('63: loading the Demo season: the button says «Φόρτωση…» while it works, and the finished load opens Σήμερα of the Demo farm (ev-48: it used to stay on the settings page with a small line under the buttons)', async ({ page }) => {
   await iphone(page);
   await openSettings(page);
   const season = page.getByTestId('demo-season-load');
   const seen = await season.evaluate(async (b) => { (b as HTMLButtonElement).click(); await new Promise((r) => setTimeout(r, 0)); return `${b.getAttribute('aria-busy')}|${b.textContent ?? ''}`; });
-  const msg = page.getByTestId('demo-msg');
-  await expect(msg).toBeVisible();
   expect(seen.startsWith('true|Φόρτωση…') || seen.startsWith('false|'), `the button either says «Φόρτωση…» or already finished: ${seen}`).toBe(true);
-  const [b, m] = await Promise.all([season.boundingBox(), msg.boundingBox()]);
-  expect(m!.y - (b!.y + b!.height), 'the message is right under the buttons').toBeLessThan(80);
-  await expect(season).toHaveAttribute('aria-busy', 'false');
-  await expect(season).toBeEnabled();
+  await expect(page.locator('nav.tabs [data-tab="today"]')).toHaveAttribute('aria-current', 'page');
+  await expect(page.getByTestId('demo-banner')).toBeVisible();
+  await expect(page.getByTestId('demo-season-load'), 'the settings page is left').toHaveCount(0);
 });
 
 test('64: offline: the chip has its own line in the flow with an icon (hata-57: it never floats over the title)', async ({ page, context }) => {

@@ -2780,9 +2780,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "ertelendi",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 3,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR #1008 açık. Parça 1 (hasat formunda «Επιστροφή» çubuğu) zaten main'de: HarvestForm sahip tarafında BackBar var, dt-4-headers.spec.ts «harvest form» bunu sınıyor; işçi formu bir sekme olduğu için çubuk yok (bilerek). Parça 2: tek CrateCounter bileşeni (sahip: yazılabilir sayı, işçi: salt gösterim; aynı düğmeler/kimlikler/72 px; kurallar aynı: +1/+5/+10, −1 alt sınır 1, üst sınır 9999). Parça 3: kendi kaydı için bildirim yok (iş satırı tek adımda bitmiş doğduysa created_at=updated_at → sahibe 'done' bildirimi gitmez; işçi tamamladıysa gider). Parça 4: ayarlardan Demo yüklenince Σήμερα açılır (yalnız kullanıcı hâlâ ayarlardaysa; yüklenirken alt çubuktan başka sekmeye dokunmak kazanır). Kırmızı önce: notices+crate-counter birim, ev-48-after-demo, harvest-steps ikili sayaç, bell kendi ilaçlama (temel yapıda kırmızı doğrulandı). İlk-yükleme 207.217 (sınır 209.000; main 207.175). Bekçi 2. RED (O4 kaydırma bütçesi, CI WebKit: 482, WebKit bütçesi 450): sayaç yazılabilir sayı için başlığı sayının altına, 72 px'lik satırın içine aldı (aynı bileşen, aynı kurallar/kimlikler/72 px düğmeler); form 32 px kısaldı, bütçe dosyasına dokunulmadı.",
+        "pr": 1008
+      }
     },
     {
       "id": "ev-49",

@@ -34,4 +34,19 @@ describe('notices', () => {
     const n = notices(rows, { role: 'owner', seenAt: seen }, new Set(['was-open', 'still-open']));
     expect(n.map((x) => [x.kind, x.jobId])).toEqual([['claimed', 'was-open']]);
   });
+
+  // ev-48 (U23): the person who made a record is not told about it. A spray the owner records on his own phone is written as ONE finished job (created and last changed in the same moment); a job a worker
+  // finished was planned first and changed later. Only the second one is news for the owner. The rule is on the row alone: nothing is guessed from a name.
+  it('owner: a spray he recorded himself (job born finished) is NOT a notice; the same job finished by a worker later still is', () => {
+    const born = '2026-11-21T09:00:00.000Z';
+    const rows = [
+      job({ id: 'mine', status: 'done', worker_id: 'w1', created_at: born, updated_at: born, done_at: born }),
+      job({ id: 'theirs', status: 'done', worker_id: 'w1', created_at: '2026-11-21T06:00:00.000Z', updated_at: '2026-11-21T09:30:00.000Z', done_at: '2026-11-21T09:29:00.000Z' }),
+    ];
+    expect(notices(rows, { role: 'owner', seenAt: seen }).map((x) => [x.kind, x.jobId])).toEqual([['done', 'theirs']]);
+  });
+  it('a record changed after it was made (a later update stamp) is never treated as the author\'s own: others are still told', () => {
+    const rows = [job({ id: 'x', status: 'done', created_at: '2026-11-21T09:00:00.000Z', updated_at: '2026-11-21T09:00:00.001Z', done_at: '2026-11-21T09:00:00.000Z' })];
+    expect(notices(rows, { role: 'owner', seenAt: seen })).toHaveLength(1);
+  });
 });

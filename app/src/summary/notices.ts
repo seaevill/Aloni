@@ -9,6 +9,9 @@ export interface NoticeWho { role: 'owner' | 'worker'; workerId?: string; seenAt
 const iso = (v: unknown): string | undefined => (typeof v === 'string' && Number.isFinite(Date.parse(v)) ? v : undefined);
 const later = (a: string, b: string): boolean => Date.parse(a) > Date.parse(b);
 
+/** ev-48: a job written finished in one step and never changed since (created and last changed in the same moment) is the owner's own record (the spray form on his phone): the author is not told about it. A job a worker finished was planned first. */
+const bornFinished = (j: Row): boolean => typeof j.created_at === 'string' && j.created_at === j.updated_at;
+
 /** `prevOpen` = the ids of the OPEN jobs (planned, nobody on them) as the owner last saw them: a job that was open then and has a worker now was TAKEN from the board («Ανέλαβε ο …»). */
 export function notices(jobs: readonly Row[], who: NoticeWho, prevOpen: ReadonlySet<string> = new Set()): Notice[] {
   const { seenAt } = who;
@@ -16,7 +19,7 @@ export function notices(jobs: readonly Row[], who: NoticeWho, prevOpen: Readonly
   const live = jobs.filter((j) => !j.deleted_at);
   const out: Notice[] = [];
   if (who.role === 'owner') {
-    for (const j of live) { const at = iso(j.done_at); if (j.status === 'done' && at && later(at, seenAt)) out.push({ kind: 'done', jobId: String(j.id), at }); }
+    for (const j of live) { const at = iso(j.done_at); if (j.status === 'done' && at && later(at, seenAt) && !bornFinished(j)) out.push({ kind: 'done', jobId: String(j.id), at }); }
     for (const j of live) { const at = iso(j.updated_at); if (j.status === 'planned' && j.worker_id && prevOpen.has(String(j.id)) && at) out.push({ kind: 'claimed', jobId: String(j.id), at }); }
   } else if (who.workerId) {
     for (const j of live) { const at = iso(j.created_at); if (j.status === 'planned' && (j.worker_id === who.workerId || !j.worker_id) && at && later(at, seenAt)) out.push({ kind: 'new', jobId: String(j.id), at }); }

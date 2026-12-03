@@ -16,7 +16,8 @@ test('demo: the spray and job forms open, and «Επαναφορά επίδει�
   await openSettings(page);
   await expect(page.getByTestId('demo-load')).toHaveText('Επαναφορά επίδειξης');
   await loadDemoAndSettle(page);
-  await expect(page.getByRole('status').filter({ hasText: /επίδειξη/i }).first()).toBeVisible();
+  await expect(page.locator('nav.tabs [data-tab="today"]')).toHaveAttribute('aria-current', 'page');      // ev-48: a finished load opens Σήμερα of the Demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();
   const outbox = await page.evaluate(async () => {
     const dbs = await indexedDB.databases(); let n = 0;
     for (const d of dbs) {
@@ -64,6 +65,7 @@ test('demo: a harvest is recorded for real, and the reset restores the original 
   await page.getByRole('button', { name: /Έξοδος/ }).click();
   await openSettings(page);
   await loadDemoAndSettle(page);                                               // «Επαναφορά επίδειξης»
-  await expect(page.getByRole('status').filter({ hasText: /επίδειξη/i }).first()).toBeVisible();
+  await expect(page.locator('nav.tabs [data-tab="today"]')).toHaveAttribute('aria-current', 'page');      // ev-48: a finished load opens Σήμερα of the Demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();
   expect(await count(page, 'job_harvest')).toBe(before);                                     // exactly the original
 });

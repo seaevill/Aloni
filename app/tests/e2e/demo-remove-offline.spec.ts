@@ -12,6 +12,7 @@ test('first session, then no signal: the Demo farm can still be removed', async 
   const errors = await iphone(page);
   await openSettings(page);
   await loadDemoAndSettle(page);
+  await openSettings(page);                                      // ev-48: the load opens Σήμερα; «Διαγραφή επίδειξης» is on the settings page
   await page.waitForLoadState('networkidle');
   await context.setOffline(true);
   const remove = page.getByRole('button', { name: 'Διαγραφή επίδειξης' });

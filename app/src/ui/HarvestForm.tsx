@@ -20,6 +20,7 @@ import { nameOf } from './screens';
 import { useRows } from './useRows';
 import { useFormMode, leaveAtTop } from './useFormMode';
 import { BackBar } from './BackBar';
+import { CrateCounter, MAX_CRATES } from './CrateCounter';
 
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
@@ -30,7 +31,6 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 /** Language-free symbols (see WorkerApp). */
 const MARK = { ok: '✓' } as const;
 const MAIN = new Set(['growing', 'harvesting']);
-const MAX_CRATES = 9999;
 
 export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false }: { onDone: (saved: boolean) => void; farmId?: string; actorId?: string; big?: boolean }) {
   useFormMode(true);
@@ -89,7 +89,6 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   ));
   const cratesError = failed > 0 ? (!cratesN.known ? t('harvest.error.crates') : cratesN.value < 1 ? t('harvest.error.zero') : cratesN.value > MAX_CRATES ? t('harvest.error.max', { max: MAX_CRATES }) : '') : '';
   useEffect(() => { if (failed > 0) document.querySelector<HTMLElement>('main [data-error]')?.focus(); }, [failed]);
-  const step = (d: 1 | -1 | 5 | 10) => { const n = parseWhole<'Crates'>(crates); const cur = n.known ? n.value : 0; setCrates(cur + d < 1 ? '' : `${Math.min(cur + d, MAX_CRATES)}`); }; // the counter buttons: +1 / −1, never below 1
   const save = async () => {
     const r = buildHarvest({ plantingId: planting, crates, harvestedAt: at, note, cutBy }, links.rows ?? [], sprays.rows ?? [], farmId, new Date().toISOString(), crypto.randomUUID(), plantings.rows ?? [], labelRows.rows ?? []);
     if (!r.ok || (big && dest === undefined)) { setFailed((n) => n + 1); return; }
@@ -101,7 +100,6 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     if (!big) leaveAtTop();      // Σήμερα shows «saved» at its top: open it there (hata-51)
     onDone(true);
   };
-  const shown = parseWhole<'Crates'>(crates).known ? crates.trim() : '0'; // the counter shows 0 until a number is chosen
   const reason = blocked ? (blocked.reason === 'unknown' ? ts('harvest.blocked.unknown') : blocked.reason === 'running' ? ts(blocked.by === 'rei' ? 'harvest.blocked.rei' : 'harvest.blocked.running', { d: formatDateTime(blocked.until ?? '') }) : ts('harvest.blocked.time')) : '';
   const chosenRei = chosen ? reiOf.get(text(chosen.parcel_id)) : undefined;
   const reiNote = chosenRei === undefined ? '' : chosenRei.state === 'running' ? ts('worker.lock.running', { d: formatDateTime(chosenRei.until) }) : ts('worker.lock.unknown');
@@ -118,32 +116,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       {!blocked && chosen && reiOf.has(text(chosen.parcel_id)) && <p class="badge blocked bi" role="status" data-testid="harvest-rei"><Icon name="lock" size="var(--icon-sm)" /> {reiNote}</p>}
       {blocked && <p class="badge blocked bi" role="alert" data-testid="harvest-blocked"><Icon name="lock" size="var(--icon-sm)" /> {reason}</p>}
       {chosen && <p class="caption" data-testid="harvest-chosen"><strong>{labelOf(chosen)}</strong><small>{parcelOf(chosen)}</small></p>}
-      {big ? (
-        <>
-          <div class="counter">
-            <button data-testid="harvest-less" aria-label={t('harvest.less')} onClick={() => step(-1)}>{t('harvest.minus')}</button>
-            <output data-testid="harvest-count" aria-live="polite">{shown}</output>
-            <button data-testid="harvest-more" aria-label={t('harvest.more')} onClick={() => step(1)}>{t('harvest.plus')}</button>
-          </div>
-          <div class="seg two jumps" data-testid="harvest-jumps">
-            <button class="big" data-testid="harvest-more5" onClick={() => step(5)}>{t('harvest.more5')}</button>
-            <button class="big" data-testid="harvest-more10" onClick={() => step(10)}>{t('harvest.more10')}</button>
-          </div>
-          <p class="caption muted">{t('harvest.counter')}</p>
-        </>
-      ) : (
-        <>
-          <label class="field">{t('harvest.crates')}
-            <input class="input" value={crates} inputMode="numeric" autoComplete="off" data-testid="harvest-crates" onInput={(e) => setCrates((e.target as HTMLInputElement).value)} />
-          </label>
-          <div class="seg steps">
-            <button onClick={() => step(-1)}>{t('harvest.less')}</button>
-            <button data-testid="harvest-more" onClick={() => step(1)}>{t('harvest.more')}</button>
-            <button data-testid="harvest-more5" onClick={() => step(5)}>{t('harvest.more5')}</button>
-            <button data-testid="harvest-more10" onClick={() => step(10)}>{t('harvest.more10')}</button>
-          </div>
-        </>
-      )}
+      <CrateCounter value={crates} onChange={setCrates} typed={!big} />
       {actorId === undefined && (
         <>
           <h2>{t('harvest.cutby')}</h2>

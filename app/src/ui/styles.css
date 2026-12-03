@@ -78,6 +78,10 @@ html[data-sun] .btn.secondary { background-color:var(--white); border:var(--bw-2
 .counter { display:grid; grid-template-columns:var(--tap-big) minmax(0,1fr) var(--tap-big); gap:var(--sp-12); align-items:center; margin:0 0 var(--sp-4); }
 .counter button { min-height:var(--tap-big); min-width:0; padding:0; font:inherit; font-size:var(--fs-count); font-weight:700; border-radius:var(--r-md); border:var(--bw-2) solid var(--green); background:var(--card); color:var(--green); }
 .counter output { display:block; text-align:center; font-size:var(--fs-count); font-weight:700; line-height:1.1; }
+.counter .cell { display:grid; align-content:center; min-width:0; }   /* the owner's typed number with its caption under it: the row stays as tall as the buttons */
+.counter .cell .input { min-height:var(--tap); }
+.counter .cell .caption { margin:var(--none); font-size:var(--fs-14); line-height:var(--lh-tight); }
+.counter .input { margin-top:var(--none); min-height:var(--tap-big); text-align:center; font-size:var(--fs-count); font-weight:700; padding:0 var(--sp-4); }
 .caption { text-align:center; margin:0 0 var(--sp-12); }
 .status-line { margin:var(--sp-4) 0 0; color:var(--muted); font-size:var(--fs-14); }
 /* worker decision buttons (theme 2026-11): «Έγινε» = filled forest, «Δεν έγινε» = red outline; apart by fill, border colour and word, not by colour alone */
