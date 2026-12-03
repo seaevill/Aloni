@@ -19,7 +19,7 @@ import { Lines, badgeText } from './LabelUses';
 import { UNIT_KEYS } from './LabelUseForm';
 import { BackBar } from './BackBar';
 import { nameOf } from './screens';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 import { missingKeys, missingMessage } from './missing';
 import './spray-v2.css';
 
@@ -64,7 +64,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const balance = lot ? balanceOf((moves.rows ?? []).filter((m) => m.lot_key === lotKey)) : undefined;
   const sprayedAt = athensInstant(when) ?? '';
   const input: SprayInput = { plantingIds: sel, productId, applicatorId: workerId, sprayedAt, startedAt: athensInstant(startWhen), bbch, prescription, mixId: inMix > 0 ? mixDraft : undefined, dose, doseUnit: unit, lotKey, qty, qtyUnknown, water, note, lateReason, overReason, doseReason };
-  const prior = priorApps(sprays.rows ?? [], links.rows ?? [], sel, productId);
+  const prior = anyFailed(sprays, links) ? 'unknown' as const : priorApps(sprays.rows ?? [], links.rows ?? [], sel, productId);   // hata-131: a table the phone could not read is not «no earlier sprays»: unknown counts as past the signed maximum (reason asked), never 0
   const typedDose = parseDecimal(dose);
   const outside = typedDose.known && unit !== undefined && doseOutsideLabel(label, typedDose.value, unit); // the reason field appears only for a dose outside the label
   const over = exceedsMax(label, prior); // the reason field appears only when this spraying passes the signed label's maximum

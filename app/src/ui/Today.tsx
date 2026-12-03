@@ -128,7 +128,7 @@ function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; ring
     <section data-testid="cut-today" aria-label={t('cut.today')}>
       <div class="cut-head" data-testid="cut-head" data-fab-yield>
         <div class="cut-title"><h2>{t('ui.today.forCut')}</h2><p class="muted cut-note" data-testid="cut-note">{t('ui.today.forCut.note')}</p></div>
-        <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><strong>{formatQty(free.length)}</strong><span>{tn('ui.today.plantings', free.length)}</span><span aria-hidden="true" class="chev" /></button>
+        <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><strong>{loadRows.unreadable === true ? t('value.unknown') : formatQty(free.length)}</strong>{loadRows.unreadable !== true && <span>{tn('ui.today.plantings', free.length)}</span>}<span aria-hidden="true" class="chev" /></button>
       </div>
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
       {attention.length > 0 && (

@@ -57,7 +57,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const gate = planting ? gateOf(planting) : undefined;
   const blocked = gate && !gate.ok ? gate : undefined;
   // hata-50 (display only): the field's re-entry line, the same rows as Σήμερα. A planting the per-planting gate calls free is still never drawn as free while its field has such a line; nothing is blocked.
-  const reiOf = reiByParcel(reiToday((parcels.rows ?? []).filter((x) => !x.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? []));
+  const reiOf = reiByParcel(reiToday((parcels.rows ?? []).filter((x) => !x.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable || parcels.failed));   // hata-131: the same flag as the gate above (display only: the form is already blocked then)
   // q-2f: the six tables below are read one by one; chips drawn before the last read are shown without their crop name or their lock / «until» mark (a locked chip looks free for a moment).
   // Draw none until every read has answered (a failed read counts as answered: that case is unchanged).
   const settled = [labelRows, plantings, crops, parcels, links, sprays].every((r) => r.rows !== null || r.failed);

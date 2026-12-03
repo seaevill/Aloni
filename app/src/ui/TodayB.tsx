@@ -116,7 +116,7 @@ export function TodayB() {
       <div class="b-group" data-testid="b-ledger">
         <LedgerRow testid="b-orders" num={orders.num} heading={orders.heading} facts={orders.facts} onClick={() => openSheet('loads', 'all')} />
         <LedgerRow testid="b-jobs" num={String(late.length)} heading={tn('ui.todb.jobs', late.length)} facts={late[0] ? lateLine(late[0]) : undefined} onClick={() => openSheet('jobs', 'all')} />
-        <LedgerRow testid="b-nowait" num={formatQty(free.length)} heading={t('ui.todb.nowait')} facts={held.length === 0 ? undefined : <><Icon name="hourglass" size="var(--icon-sm)" /><span data-testid="b-held" data-fab-keep>{heldText}</span></>} onClick={() => openSheet('cut', 'today')} />
+        <LedgerRow testid="b-nowait" num={unreadable ? t('value.unknown') : formatQty(free.length)} heading={t('ui.todb.nowait')} facts={held.length === 0 ? undefined : <><Icon name="hourglass" size="var(--icon-sm)" /><span data-testid="b-held" data-fab-keep>{heldText}</span></>} onClick={() => openSheet('cut', 'today')} />
       </div>
       <div class="b-pair">
         <button type="button" class="b-fill" data-testid="b-loads" onClick={() => openSheet('loads', 'today')}><span>{t('ui.todb.loads')}</span><Icon name="chevron" /></button>

@@ -306,6 +306,42 @@ describe('the signed label\'s maximum applications (the label says 3)', () => {
     expect(build(input(), ctx({ label: labelRow(), priorApps: 9 })).flags).not.toContain('max_apps_exceeded');
     expect(build(input(), ctx({ label: undefined, priorApps: 9 })).flags).not.toContain('max_apps_exceeded');
   });
+
+  // hata-131 (safety rule 1): sprays or their links the phone could not READ are not «no earlier sprays». The count is then unknown and sits on the safe side: past the maximum (a reason is required), never 0.
+  it('escape attempt: an unreadable spray table never counts as zero earlier applications', async () => {
+    const { priorApps, exceedsMax } = await import('../../src/spray/apps');
+    expect(exceedsMax(signedLabel(), priorApps([], [], ['pl1'], 'prod'))).toBe(false);          // control: a readable, empty table is zero
+    expect(exceedsMax(signedLabel(), priorApps(three, links, ['pl1'], 'prod'))).toBe(true);     // control: three earlier ones, the label says 3
+    expect(exceedsMax(signedLabel(), 'unknown')).toBe(true);                                    // unreadable: never zero
+    expect(exceedsMax(labelRow(), 'unknown')).toBe(false);                                      // an unsigned label still has no usable maximum: nothing is invented
+    expect(exceedsMax(undefined, 'unknown')).toBe(false);
+    expect(buildSpray(input(), ctx({ priorApps: 'unknown' }), F, now, ids)).toMatchObject({ ok: false, errors: { overReason: true } });
+    const r = build(input({ overReason: 'tables unreadable, checked on paper' }), ctx({ priorApps: 'unknown' }));
+    expect(r.flags).not.toContain('max_apps_exceeded');   // nobody knows it was exceeded: never written to the record as a fact
+    expect(r.spray.note).toBe('[max_apps_unknown] tables unreadable, checked on paper');
+    expect(build(input(), ctx({ label: labelRow(), priorApps: 'unknown' })).flags).not.toContain('max_apps_exceeded');
+    expect(build(input({ overReason: 'x' }), ctx({ priorApps: 3 })).flags).toContain('max_apps_exceeded');   // the real exceeded path is unchanged
+  });
+});
+
+describe('hata-131: an unchecked maximum is never exported as «exceeded»', () => {
+  it('escape attempt: with an unknown earlier count the register and the machine export carry no «exceeded» flag or warning code; the real exceeded case still does', async () => {
+    const { registerLines } = await import('../../src/export/register');
+    const { warningLines } = await import('../../src/export/machine');
+    const fmt = { when: String, num: String, name: () => 'n', flag: (f: string) => f, label: String, unit: String };
+    const exported = (prior: number | 'unknown') => {
+      const r = build(input({ overReason: 'checked on paper' }), ctx({ priorApps: prior }));
+      const d = { sprays: [r.spray], links: [{ id: 'l1', farm_id: F, job_id: r.spray.job_id, planting_id: 'pl1', area_str_treated: '1' }], plantings: [planting()], parcels: [], crops: [], products: [], workers: [] };
+      return { flags: registerLines(d, fmt).map((l) => l.flags).join('|'), note: registerLines(d, fmt).map((l) => l.note).join('|'), codes: warningLines(d).map((w) => w.warning_code) };
+    };
+    const unknown = exported('unknown');
+    expect(unknown.flags).not.toContain('max_apps_exceeded');
+    expect(unknown.codes).not.toContain('max_apps_exceeded');
+    expect(unknown.note).toBe('[max_apps_unknown] checked on paper');   // the reason is kept, as «could not be checked»
+    const real = exported(3);
+    expect(real.flags).toContain('max_apps_exceeded');
+    expect(real.codes).toContain('max_apps_exceeded');
+  });
 });
 
 describe('one record = one crop (m5-0021 finding 2)', () => {
