@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1029",
-    "sha": "14bc6c8aa6fbf42e20d7a57e451e85b3f0717a4c",
-    "takim": "aloni-gelistirme (hata-125)",
-    "karar": "ONAY. Bu kayıtta sayılan koşular: #1025 RED (57d77cf), #1025 ONAY (2bf2c55), #1025 ONAY (93ada64); #1026 ONAY (352a91e), #1026 ONAY (2ac86ff); #1027 RED (e511b3e, CI: season-calendar); hata-90 kanıtı DOĞRULANDI; #1029 ONAY (14bc6c8)."
+    "pr": "1034",
+    "sha": "3b6bdbcece703abe38826c75d380ae92c9b058dc",
+    "takim": "aloni-gelistirme (hata-86)",
+    "karar": "ONAY. Birikimli liste (main 163/18'den bu kayda, 10 ONAY + 6 RED = 173/24): #1027 ONAY 6245a67, #1027 ONAY bcccd17 (ana dal birleştirmesi); #1028 RED 9cfaff0, #1028 RED 39224ad (yalnız CI), #1028 ONAY fa19129; #1030 RED a64d0d2 (CI + «81»); #1031 RED e51493d (tablo testi ✓ yasaklıyordu), #1031 ONAY 7e2bacf; #1032 RED 6b69bee (BLOCKERS «kapandı» diyordu), #1032 ONAY 1b6cfd4, #1032 ONAY 7f004b7 (ana dal birleştirmesi); #1030 RED cc0eab1 (yalnız CI: dt-6-icons:15); #1033 ONAY 72e0e9c; #1030 ONAY 837f033 (3. tur); #1034 ONAY 1bdaf61, #1034 ONAY 3b6bdbc (ana dal birleştirmesi + DECISIONS açık boşluk)."
   },
   "denetim_sayaci": {
-    "onay": 163,
-    "red": 18
+    "onay": 173,
+    "red": 24
   }
 }
