@@ -33,6 +33,7 @@ for (const table of TABLES) {
     await seasonDemo(page, table);
     await expect(page.getByTestId('rei-line').first()).toBeVisible();   // control: with every table readable the Demo already has a re-entry line
     await expect(page.getByTestId('rei-line').first()).not.toContainText('άγνωστο');
+    await expect(page.getByTestId('num-cut').locator('strong')).not.toContainText('άγνωστο');   // hata-131 control: a readable table gives a number
     await brk(page);
     await goTab(page, 'more'); await goTab(page, 'today');
     await expect(page.getByTestId('cut-today')).toBeVisible();
@@ -40,7 +41,7 @@ for (const table of TABLES) {
     const rows = page.getByTestId('cut');
     for (let i = 0; i < await rows.count(); i += 1) await expect(rows.nth(i), 'cut row ' + i).not.toHaveAttribute('data-state', 'free');
     await expect(page.getByTestId('cut-line').filter({ hasText: 'ελεύθερη' })).toHaveCount(0);
-    await expect(page.getByTestId('num-cut').locator('strong')).toHaveText('0');
+    await expect(page.getByTestId('num-cut').locator('strong')).toHaveText('— άγνωστο');   // hata-131: «0» would read as «nothing to cut»
     const rei = page.getByTestId('rei-line');
     await expect(rei.first()).toBeVisible();
     for (let i = 0; i < await rei.count(); i += 1) { await expect(rei.nth(i), 'rei line ' + i).toContainText('Επανείσοδος: άγνωστο'); await expect(rei.nth(i)).toHaveAttribute('data-state', 'unknown'); }
@@ -51,11 +52,12 @@ for (const table of TABLES) {
     await page.locator('nav.tabs [data-tab="today"]').click();
     await expect(page.getByTestId('b-ledger')).toBeVisible();
     await expect(page.getByTestId('b-rei').first()).not.toContainText('άγνωστο');   // control
+    await expect(page.getByTestId('b-nowait').locator('.b-num')).not.toContainText('άγνωστο');   // hata-131 control: a readable table gives a number
     await brk(page);
     await page.reload();   // B stays mounted across the tabs: a reload makes it read again with the table refused from the first read
     await expect(page.getByTestId('b-ledger')).toBeVisible();
     await expect(page.getByTestId('b-unknown').first()).toBeVisible();
-    await expect(page.getByTestId('b-nowait').locator('.b-num')).toHaveText('0');
+    await expect(page.getByTestId('b-nowait').locator('.b-num')).toHaveText('— άγνωστο');   // hata-131: «0» would read as «nothing to cut»
     const rei = page.getByTestId('b-rei');
     await expect(rei.first()).toBeVisible();
     for (let i = 0; i < await rei.count(); i += 1) { await expect(rei.nth(i), 'b rei ' + i).toContainText('Επανείσοδος: άγνωστο'); await expect(rei.nth(i)).toHaveAttribute('data-state', 'unknown'); }
