@@ -4159,13 +4159,13 @@
     "2 Aralık gece (hata-98, #990): eşitleme çipindeki yeni cümle onayın: «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» (yeni sözcük yalnız «απασχολημένος»; geri kalanı onaylı sync metinlerinden). Hintçe karşılığı Hintçe bilen biri okumalı."
   ],
   "gunluk": {
-    "tarih": "2026-12-02",
-    "kod_isi": 2
+    "tarih": "2026-12-03",
+    "kod_isi": 0
   },
   "son_kosu": {
-    "tarih": "2026-12-02",
-    "is": "yönetici koşusu 20261202-0906 — günlük tasarım incelemesi (09:00 sonrası ilk koşu)",
-    "sonuc": "Kod işi yok, ekip ajanı çalışmadı. Main 9a40abf yeşil. 375 px tam sezon Demo ölçümü (Chromium, yerel): Σήμερα 2.013 px, işçi 3.146 px, Αποθήκη 6.694 px, Παραγγελίες 5.133 px; screen-heights ve first-screen yerelde 6/6 yeşil. Sıra değiştirilmedi. Açık önizleme #934 (resim yok). 2 Aralık kod işi 2/4."
+    "tarih": "2026-12-03",
+    "is": "yönetici koşusu 20261203-1507 — günlük tasarım incelemesi (3 Aralık'ta 09:00 sonrası ilk yönetici koşusu)",
+    "sonuc": "Kod işi yok, ekip ajanı çalışmadı. Kilit sag-kol koşusundan (11:43 UTC, 150 dakikadan eski) devralındı; son insan/ajan değişikliği 13:36 UTC (#1034). Main 0d19b8f yeşil. 375 px tam sezon Demo ölçümü (Chromium, yerel): Σήμερα 2.013 px, işçi 3.058 px (dün 3.146), Αποθήκη 6.694 px, tarla 3.002 px, ürün 982 px; screen-heights ve first-screen yerelde 6/6 yeşil. Sıra değiştirilmedi. Açık önizleme yok. Sağ kolun açık işleri (#1030 kayıt, #1033 q-2d, #1034 hata-86) dokunulmadan bırakıldı. 3 Aralık yönetici kod işi 0/4."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
