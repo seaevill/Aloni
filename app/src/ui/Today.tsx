@@ -101,7 +101,7 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
   const last = l.state === 'free' ? lastHarvestOf(l.id, harvests) : undefined;   // dv-8: the free row says when this planting was last cut and how many crates (only from the logged harvests)
   const lastLine = last === undefined ? '' : [t('cut.last', { d: formatDate(athensDayOfInstant(last.at)) }), last.crates === undefined ? '' : tn('harvest.count', last.crates)].filter((x) => x !== '').join(' · ');
-  const badge = <span data-testid="cut-line">{l.rei ? <Chip tone={LINE.from.tone}>{reiWhen(l.rei, t)}</Chip> : <Chip tone={LINE[l.state].tone}>{lineText(l)}</Chip>}</span>;   // hata-50: a planting on a field with a re-entry line shows that wording, never «ελεύθερη»   // dv-38a: the same status chip as the lists (icon + word + fill)
+  const badge = <span data-testid="cut-line" data-fab-keep="chip">{l.rei ? <Chip tone={LINE.from.tone}>{reiWhen(l.rei, t)}</Chip> : <Chip tone={LINE[l.state].tone}>{lineText(l)}</Chip>}</span>;   // hata-50: a planting on a field with a re-entry line shows that wording, never «ελεύθερη»   // dv-38a: the same status chip as the lists (icon + word + fill)
   // hata-77: a row held only by its field's re-entry line opens the wait sheet too (it shows that line), not the crop
   return (
     <button type="button" class="card cutline" data-testid="cut" data-state={l.rei ? 'from' : l.state} onClick={() => (explain || l.rei !== undefined ? openSheet('wait', l.id) : openCropSheet(l.cropId))}>
@@ -110,8 +110,8 @@ function CutRow({ l, rings, harvests, slug }: { l: CutToday['lines'][number]; ri
         <span class="field-head"><strong>{l.crop}</strong><span class="muted">{l.parcel}</span>{ring && <WaitRing daysLeft={ring.daysLeft} percent={ring.percent} />}{!explain && badge}</span>
         {lastLine !== '' && <small data-testid="cut-last">{lastLine}</small>}
         {explain && badge}
-        {l.state === 'from' && l.source === 'manual' && <small data-testid="cut-source-manual">{sourceText(l.source)}</small>}
-        {l.late && <span class="badge warn" data-testid="cut-late">{t('cut.late')}</span>}
+        {l.state === 'from' && l.source === 'manual' && <small data-testid="cut-source-manual" data-fab-keep>{sourceText(l.source)}</small>}
+        {l.late && <span class="badge warn" data-testid="cut-late" data-fab-keep>{t('cut.late')}</span>}
       </span>
     </button>
   );
@@ -133,8 +133,8 @@ function CutTodaySection({ ct, rings, harvests, loadRows }: { ct: CutToday; ring
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
       {attention.length > 0 && (
         <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
-          <summary data-testid="today-held"><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
-          {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source">{sourceText('label')}</small>}
+          <summary data-testid="today-held" data-fab-keep><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
+          {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source" data-fab-keep>{sourceText('label')}</small>}
           {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
         </details>
       )}
@@ -229,11 +229,11 @@ export function Today() {
           <WeatherStrip perParcel={[...weatherOf.values()]} />
           {rei.length > 0 && (
             <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-state={l.state}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
+              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
             </div>
           )}
           {urgent && (
-            <div class="cond-line urgent-line" data-testid="urgent" aria-label={t('today.urgent')}>
+            <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep aria-label={t('today.urgent')}>
               <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
               <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
               <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>

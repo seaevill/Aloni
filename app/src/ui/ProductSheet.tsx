@@ -12,7 +12,7 @@ import tr from '../content/product-source/tr.json';
 import { productKnowledge } from '../content/products';
 import { Card, Chip, DetailSheet, ListRow, SheetFact } from './ds';
 import type { I18nKey, Lang } from '../i18n';
-import { openSheet } from './nav';
+import { openSheet, productFrom } from './nav';
 import './SprayCalcSheet';
 import { registerSheet, type SheetProps } from './sheets';
 import { nameOf } from './screens';
@@ -100,6 +100,7 @@ function ProductSheetById({ id, close }: SheetProps) {
   const product = (products.rows ?? []).find((p) => p.id === id);
   if (!products.rows) return null;
   if (!product) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
-  return <ProductSheet product={product} onClose={close} />;
+  const back = productFrom.value?.product === id ? productFrom.value.from : undefined;   // ev-41: Close and Back return to the sheet that opened this page (the wait sheet)
+  return <ProductSheet product={product} onClose={back ? () => openSheet(back.kind, back.id) : close} />;
 }
 registerSheet('product', ProductSheetById);

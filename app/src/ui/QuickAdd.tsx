@@ -30,6 +30,22 @@ export function fabShift(a: { left: number; right: number; top: number; bottom: 
   return free[0];
 }
 
+const area = (a: { left: number; right: number; top: number; bottom: number }, r: { left: number; right: number; top: number; bottom: number }, d: number) => Math.max(0, Math.min(a.right, r.right) - Math.max(a.left, r.left)) * Math.max(0, Math.min(a.bottom + d, r.bottom) - Math.max(a.top + d, r.top));
+
+/** hata-103: where the «＋» goes when fabShift found no free spot. It never hides (it is the owner's only way to Παρατήρηση): of the places that stay on screen above the tab bar (where CSS puts it, the screen edges, and every edge of a box, with the margin or flush) it takes the one that covers the least safety text (the cut chips, data-fab-keep="chip", count after every other mark), then the least of the page's buttons, then the one with a margin, then the shortest move. `keep` is every element marked data-fab-keep: the REI lines, the urgent line, the «held / unknown» count, the wait rings, the late and source texts, the cut chips. Anything that states a REI / PHI / wait / «άγνωστο» / blocked / unsigned state must carry that mark (app/tests/e2e/fab-keep-guard.spec.ts fails when one does not). The mark is a promise to minimise, not to avoid: when no spot clears every marked box the plus still takes the smallest overlap, and the page scrolls under it. */
+export function fabFallback(a: { left: number; right: number; top: number; bottom: number }, rects: { left: number; right: number; top: number; bottom: number }[], keep: { left: number; right: number; top: number; bottom: number; soft?: boolean }[], tabTop: number): number | undefined {
+  const limit = tabTop - GAP; const all = [...rects, ...keep];
+  const covered = (list: typeof rects, d: number): number => { let n = 0; for (const r of list) n += area(a, r, d); return n; };
+  const strong = keep.filter((r) => r.soft !== true); const soft = keep.filter((r) => r.soft === true);   // soft = the cut chips (data-fab-keep="chip"): covered only when no spot clears every other marked box
+  const cost = (d: number) => ({ k: covered(strong, d), s: covered(soft, d), p: covered(rects, d), m: Math.abs(d) });
+  const to = (r: { left: number; right: number; top: number; bottom: number }) => [{ d: r.top - GAP - a.bottom, tight: false }, { d: r.bottom + GAP - a.top, tight: false }, { d: r.top - a.bottom, tight: true }, { d: r.bottom - a.top, tight: true }];   // beside a box with the usual margin, or flush with it (a gap exactly as tall as the plus, as between the stacked chips at 320 px)
+  const best = [{ d: 0, tight: false }, { d: GAP - a.top, tight: false }, { d: limit - a.bottom, tight: false }, ...all.flatMap(to)]
+    .filter((x) => a.top + x.d >= GAP && a.bottom + x.d <= limit)
+    .map((x) => ({ d: x.d, tight: x.tight, c: cost(x.d) }))
+    .sort((x, y) => (x.c.k !== y.c.k ? x.c.k - y.c.k : x.c.s !== y.c.s ? x.c.s - y.c.s : x.c.p !== y.c.p ? x.c.p - y.c.p : x.tight !== y.tight ? Number(x.tight) - Number(y.tight) : x.c.m - y.c.m))[0];
+  return best?.d;   // none on screen (the screen is shorter than the «＋»): it stays where CSS puts it
+}
+
 /** Whether the short add list is open. Shared so that another layout of Σήμερα (the ?today=b preview) opens the SAME list directly, without a parallel add flow; the «＋» below stays the one place that draws it. */
 export const quickAddOpen = signal(false);
 
@@ -46,10 +62,13 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       const f = fab.current; const nav = document.querySelector('nav.tabs'); if (gone || !f || !nav) return;
       f.style.removeProperty('--fab-dy');   // measure where CSS puts it, then hop
       const own = f.getBoundingClientRect(); const rects = [...document.querySelectorAll('[data-fab-yield]')].flatMap(yieldBoxes).map((r) => ({ left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }));      // a little room: WebKit lets a wrapped line run past its button
-      const dy = fabShift(own, rects, nav.getBoundingClientRect().top);
-      if (dy !== undefined) f.style.setProperty('--fab-dy', dy + 'px');
-      f.classList.remove('quick-fab-away');
-      f.classList.toggle('quick-fab-away', rects.some((r) => hits(f.getBoundingClientRect(), r, 0)));      // still on one of those buttons after the hop (no free spot): the «＋» steps out of the way until the page moves on
+      const tabTop = nav.getBoundingClientRect().top;
+      const dy = fabShift(own, rects, tabTop);
+      const over = dy === undefined && rects.some((r) => hits(own, r, 0));   // hata-103: no free spot. The «＋» stays (never hidden) and sits over the page where it covers the least
+      const keep = over ? [...document.querySelectorAll('[data-fab-keep]')].map((e) => ({ r: e.getBoundingClientRect(), soft: e.getAttribute('data-fab-keep') === 'chip' })).filter((x) => x.r.width > 0 && x.r.height > 0).map((x) => ({ left: x.r.left, right: x.r.right, top: x.r.top, bottom: x.r.bottom, soft: x.soft })) : [];   // the marked boxes as they are (no PAD: stacked chips leave a gap exactly as tall as the plus)
+      const to = over ? fabFallback(own, rects, keep, tabTop) : dy;
+      if (to !== undefined && to !== 0) f.style.setProperty('--fab-dy', to + 'px');
+      f.toggleAttribute('data-fab-over', over);
       f.dataset.fabFor = placedFor();
     };
     const soon = () => { if (!queued) { queued = true; requestAnimationFrame(check); } };

@@ -2669,9 +2669,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "ertelendi",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR açıldı: Δείτε γιατί sayfası bilinmeyen beklemeye yol açan ürünü adıyla ve nedenini (etiket yok / imzasız / değer eksik / belirlenemiyor) söylüyor, «δαχτυλίδι» kalktı, ürün sayfasına düğme var (Back sayfaya döner); unit + e2e önce kırmızı, sonra yeşil; ilk yükleme 206.175 → 206.767 (sınır 209.000). Bekçi ve CI bekleniyor; birleşmedi.",
+        "pr": "https://github.com/seaevill/Aloni/pull/1004"
+      }
     },
     {
       "id": "ev-42",
