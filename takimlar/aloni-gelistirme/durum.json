@@ -2564,9 +2564,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "calisiyor",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 2,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1047, b58b249; bekçi ONAY 24043be, ana dal birleştirmesi c9d89db yeniden onay; c9d89db CI'ı KIRMIZI, yeniden koşturulmadı → test düzeltmesi 445aeda, yeniden onay). Okunamamada (anyFailed ile aynı beş tablo): WaitSheet «Αναμονή: άγνωστη» + gerçekler «— άγνωστο», REI «άγνωστο»; ParcelSheet/ParcelDetail «Κοπή από: άγνωστο. Η συγκομιδή είναι μπλοκαρισμένη.» (mevcut cut.unknown), «N από M ελεύθερες» yok; Parcels kart «Άγνωστη αναμονή», başlık «Χωρίς αναμονή: — άγνωστο»; Crops «Άγνωστη αναμονή»; CropDetail «Άγνωστη αναμονή: N»; Σήμερα acil düğmesi History yerine «άγνωστη» WaitSheet açar. plantingWait/parcelWait/parcelFreeCount'un tüm çağıranları bayrağı veriyor (cx/WeeklyReport hata bandıyla kapalı kalıyor). Kırmızı önce: wait-screens-read-failed main'de 11 kırmızı, PR 26/26; birim 3 kırmızı → 4/4 (bekçi). CI KIRMIZISI (c9d89db, job 144627590178): hata-130'un kesim sayfası testi (rei-cut-read-failed:67) sayfa çerçevesi görünür olur olmaz tek seferlik başlık okuyordu, gruplar okumalar bitince çiziliyor (TodaySheets.tsx:82); test tarafı 600 ms gecikmeyle eski spec kırmızı, yeni yeşil (geliştirici); düzeltme yalnız test: ilk grubu bekle (iki kardeş spec de), «serbest grup yok» artık boş listede geçmiyor; 300/300 ve bekçi 110/110. Madde 5 (job_harvest cut7) yapılmadı → hata-134.",
+        "pr": 1047
+      },
       "gosterim": false
     },
     {
@@ -2576,7 +2580,51 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1048, 0c27746, ilk turda ONAY). KANITLANDI: etiketin azami uygulama sayısı işçinin «Έγινε» yolunda HİÇBİR YERDE denetlenmiyordu: sahip planlarken buildJob (spray/plan.ts) max_apps'e bakmıyor; yerel/Demo yolu completeSprayJob priorApps vermiyordu; gerçek çiftlikte kaydı sunucu RPC'si complete_spray_job (0032) yazıyor ve orada da max_apps yok (bekçi okuyarak doğruladı). Düzeltme YALNIZ Demo/yerel yolda: priorApps (okunamazsa 'unknown'), ownerReviewsMax (işçiden gerekçe istenmez, kayıt reddedilmez); kesin aşımda mevcut max_apps_exceeded + [max_apps], bilinmeyende yalnız [max_apps_unknown]. Gerçek çiftlikte (WorkerApp.tsx:150 yalnız RPC kuyruğa alır) sınır HÂLÂ DENETLENMİYOR → hata-136 (SQL). Kırmızı önce: worker-jobs.test.ts 2 kırmızı → 9/9 (bekçi); e2e 117/118 (worker-day-one paralel yükte bir kez, tek başına iki kez yeşil).",
+        "pr": 1048
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-134",
+      "baslik": "[Güvenlik kuralı 1, metin tutarlılığı] Okunamamada kalan yanlış/sessiz cümleler: CropDetail job_spray okunamazken «Δεν υπάρχουν ψεκασμοί ακόμα.» diyor (ParcelDetail «— άγνωστο»); CropDetail «Για κοπή: 0 από N» (num-cut gibi «— άγνωστο» olmalı); plantings okunamazsa Crops listesi her üründe «Χωρίς φύτευση»; Φυτά/Χωράφια listeleri crops/parcels okunamazsa yalnız hata bandı + boş liste; job_harvest okunamazsa «κόπηκαν σε 7 ημέρες» 0 (Orders.tsx:127, LoadsBoard); SprayForm stock_lots/crops okunamazken sessiz (stok düşümü, lot_expired/stock_negative atlanır; ekim düğmeleri ürün adsız); speclere plantings/crops durumları ve ilaçlama formunda «kayıt engelli/yazılabilir» sınırı. Mevcut anahtarlar; yeni Yunanca uydurulmaz. 450 satıra sığmazsa böl.",
+      "kaynak": "#1047 ve #1049 bekçi SHOULD'ları, #1042/#1047 geliştirici listeleri, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-135",
+      "baslik": "[Dayanıklılık] #1047 bekçisi: crops okunamazsa uygulama kilitleniyor (alt çubuk tıklanamıyor). Önce kanıtla, kök neden; okunamayan temel tablo uygulamayı ve kayıt akışını kilitlemesin; hiçbir şey «serbest» görünmesin.",
+      "kaynak": "#1047 bekçi SHOULD 4, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1049, ca92a63, ilk turda ONAY; ana dal birleştirmesiyle yeniden onay). Alt çubuk kilidi ÜRETİLEMEDİ (geliştirici ve bekçi, Chromium; WebKit denenmedi). Gerçek kayıp: parcels/plantings/products/stock_lots/crops'tan biri okunamazsa Σήμερα yalnız hata bandını çiziyor, ψεκασμός/συγκομιδή düğmeleri, «+» ve geçmiş satırı `loaded && has` yüzünden hiç çizilmiyordu (kayıt yapılamıyordu). Düzeltme: düğmeler hata bandının altında da çizilir (Today.tsx +6/−4); HarvestForm unreadable'a crops/parcels eklendi (çipler «άγνωστο», kaydet kapalı, save() reddeder). Kırmızı önce: today-core-unreadable.spec.ts son sürümü main'de 10/11 kırmızı, PR 22/22 (bekçi). Bekçi güvenlik denemesi: hasat engelli; products/plantings okunamazsa ilaçlama kaydı yazılamaz; stock_lots/crops/parcels okunamazsa ilaçlama kaydı yazılabilir (doz/etiket/PHI/REI bu tablolardan gelmez, parti zaten isteğe bağlı) ama form sessiz → hata-134. #1047 üstünde 169/169 yeşil.",
+        "pr": 1049
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-136",
+      "baslik": "[SQL, güvenlik kuralı 1; Bora birleştirir ve yükler] Gerçek çiftlikte işçinin «Έγινε» ilaçlama kaydını sunucu RPC'si complete_spray_job (0032) yazıyor ve etiketin azami uygulama sayısını hiç denetlemiyor (hata-133 kanıtı, bekçi doğruladı). Yeni, daha yüksek numaralı migration (uygulanmış dosyalara dokunulmaz): imzalı etiket ve max_apps doluysa, aynı ürünün aynı ekimlerdeki etkin (düzeltilmemiş, silinmemiş, yazılmakta olan hariç) job_spray sayısı + 1 > max_apps ise yalnız flags'e max_apps_exceeded eklenir; satır asla reddedilmez, gerekçe istenmez; etiket yok/imzasız/max boşsa bayrak yazılmaz. Önce gerçek authenticated sahip/işçi rolleriyle kırmızı test, bağımsız inceleme, Codex «no major issues» son commit'te. SQL sırası: #922 (0043) → #973 (0044) → hata-90 düzeltmesi → bu; aynı anda tek SQL PR'ı.",
+      "kaynak": "hata-133 (#1048) kanıtı ve bekçi SQL değerlendirmesi, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
