@@ -413,11 +413,11 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR #1034 (1bdaf61) açık, CI yeşil, bekçi incelemesinde. Pano aynı müşteri × gün × ürün hem yazılan (own:) hem Κλούβες satırında varsa içe aktarılan karta mevcut «από Κλούβες» işaretini koyar; hiçbir sayı birleştirilmez ya da düşürülmez. Hafta toplamı (customerWeek) hâlâ iki id'yi topluyor: «iki kez sayılıyor olabilir» cümlesi sözlük kararı istiyor (bekleyen_kararlar).",
+        "sonuc": "Birleşti (#1034, 7ea9182, ilk turda ONAY; #1033 sonrası ana dal birleştirmesiyle yeniden onay). Sevkiyat panosunda aynı müşteri × gün × ürün hem yazılan (own:<id>) hem Κλούβες satırında (<id>) varsa içe aktarılan karta mevcut «από Κλούβες» işareti konur; hiçbir sayı birleştirilmez ya da düşürülmez, iki kart ve iki sayı kalır. Kırmızı önce: dispatch-twin.test.ts main'de 1/3 kırmızı, e2e (375 px) main'de kırmızı (sayı 0, beklenen 1); bekçi kendi derlemesinde doğruladı. Yeni Yunanca metin yok. Açık kalan: işaret yalnız kaynağı söyler, «iki kez sayılıyor olabilir» demez; Πελάτες hafta toplamı (customerWeek) hâlâ iki id'yi topluyor; uyarı cümlesi Bora'nın sözlük kararını bekliyor (bekleyen_kararlar, DECISIONS satırı). Bekçi SHOULD: işaret `unsigned` stilini (saat simgesi) kullanıyor, «bekliyor» gibi okunabilir.",
         "pr": 1034
       },
       "gosterim": false
@@ -2456,9 +2456,21 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "Birleşti (#1033, c0764dd, ilk turda ONAY). back-gesture:19 bir test yarışı ve #1027'den önce de vardı: openStock() dokunmadan hemen döner, spec App.tsx adres efekti #/demo/stock'u yazmadan reload eder, sayfa #/demo/more ile açılır (zaman damgalı iz, 309a276^ ve main aynı sıra). Chromium sayımları: 309a276^ 4/200 ve 3/120, 309a276 2/200, main 1/200; bekçi: eski spec 3/200, düzeltilmiş 0/200. Düzeltme: reload öncesi tek satır toHaveURL(/#\\/demo\\/stock/) (daha sıkı; adres hiç yazılmazsa kırmızı olur). WebKit CI'da eski spec iki ayrı koşuda (d84e4b6, #1035) iki denemede de düştü; WebKit penceresinin neden bu kadar geniş olduğu ÖLÇÜLMEDİ, BLOCKERS satırı ana dalda temiz WebKit tekrarına dek AÇIK. dt-6-icons:15 tekrar üretilemedi (main 0/300, 8x CPU 0/60), kod değişmedi, BLOCKERS'ta AÇIK satır. Uygulama gerilemesi bulunmadı: Αποθήκη'deyken Demo yüklenince Άλλα'ya geçiş yok (bekçi denemesi; Αποθήκη'de açık sheet denenmedi). Aynı yeşil koşuda ilgisiz hata-99-worker-pill-page-end.spec.ts:26 ilk denemede düştü, yeniden denemede geçti (kayıt için).",
+        "sonuc": "Birleşti (#1033, c0764dd, ilk turda ONAY). back-gesture:19 bir test yarışı ve #1027'den önce de vardı: openStock() dokunmadan hemen döner, spec App.tsx adres efekti #/demo/stock'u yazmadan reload eder, sayfa #/demo/more ile açılır (zaman damgalı iz, 309a276^ ve main aynı sıra). Chromium sayımları: 309a276^ 4/200 ve 3/120, 309a276 2/200, main 1/200; bekçi: eski spec 3/200, düzeltilmiş 0/200. Düzeltme: reload öncesi tek satır toHaveURL(/#\\/demo\\/stock/) (daha sıkı; adres hiç yazılmazsa kırmızı olur). WebKit CI'da eski spec iki ayrı koşuda (d84e4b6, #1035) iki denemede de düştü; WebKit penceresinin neden bu kadar geniş olduğu ÖLÇÜLMEDİ; back-gesture:19 için ayrı BLOCKERS satırı (AÇIK) ana dalda beş temiz WebKit koşusuna dek kalır (ilki main c0764dd: ilk denemede geçti). dt-6-icons:15 tekrar üretilemedi (main 0/300, 8x CPU 0/60), kod değişmedi, BLOCKERS'ta AÇIK satır. Uygulama gerilemesi bulunmadı: Αποθήκη'deyken Demo yüklenince Άλλα'ya geçiş yok (bekçi denemesi; Αποθήκη'de açık sheet denenmedi). Aynı yeşil koşuda ilgisiz hata-99-worker-pill-page-end.spec.ts:26 ilk denemede düştü, yeniden denemede geçti (kayıt için).",
         "pr": 1033
       },
+      "gosterim": false
+    },
+    {
+      "id": "q-2e",
+      "baslik": "[Test kararlılığı / olası güvenlik] WebKit CI'da uygulama kodu değişmeyen commit'lerde ilaçlama formu spec'leri ilk denemede düştü, yeniden denemede geçti: spray-more.spec.ts:7 (kayıttan sonra spray-saved yok) ve spray.spec.ts:122 (kayıttan önce form kaybolmuş gibi) #1030 837f033 job 144459073218; ayrıca hata-99-worker-pill-page-end.spec.ts:26 #1033 72e0e9c. Hipotez (kanıtlanmadı): spec Demo yüklemesi etkin çiftliği oturtmadan formu açıyor, #1027 sonra sheet'i kapatıyor ya da sprayWrite.ts çiftlik korumasıyla hiçbir şey yazmıyor. Önce kanıtla (iz + sayım). En önemli soru: gerçek kullanıcı bir ilaçlamayı kaydedip «kaydedildi» sanırken kayıt yazılmayabilir mi? Öyleyse uygulama hatası: önce kırmızı test, sessiz kalmasın. Yalnız test yarışıysa uygulamanın kendi sinyali beklenir (iddia gevşetilmez, süre artırılmaz, yeniden deneme eklenmez).",
+      "kaynak": "#1030 bekçi notu ve sağ kol CI okuması, 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
