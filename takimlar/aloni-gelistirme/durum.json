@@ -2484,6 +2484,38 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1039, 13ab27f, ilk turda ONAY). Sayım (son 45 CI koşusu, geliştiricinin sayımı; bekçi yalnız dt-6:15, harvest-chip-clip:36/:46 ve hata-99:26'yı bağımsız yeniden saydı, ±1): dt-6-icons:15 9 ilk deneme + 1 iki deneme, hata-99-worker-pill:26 10–11, back-gesture:19 7, harvest-chip-clip:36 6 ve :46 4, hata-47:115 4, task-budgets:135 2, offline-note-no-cover:58 2, crate-label-offline:13 2 (iki deneme), tek seferlikler. Probe PR #1038 (birleşmedi, kapatıldı; yalnız test dosyası) WebKit CI job 144501938924'te 60 tekrar: her seferinde 3 kare (tarihler → ürün adları → kilit + «έως…»), 3. kare 35–76 ms sonra (medyan 51), ilk çipte kilit 39/60'ta 0. KÖK NEDEN KANITLANDI: HarvestForm altı tabloyu ayrı useRows okumalarıyla okuyup çipleri her okumadan sonra çiziyordu, kilitli çip ~50 ms serbest görünüyordu (uygulama kusuru; kayıt etkilenmedi). Aynı kök harvest-chip-clip:36/:46. Düzeltme: altı okuma cevap verene (ya da başarısız olana) dek çip çizilmez; yeni harvest-chips-whole.spec.ts ara görüntü sayar (süre ölçmez): main'in HarvestForm'uyla 10/10 kırmızı, düzeltmeyle 20/20 yeşil (bekçi). BLOCKERS dt-6 satırı ana dalda beş temiz WebKit koşusuna dek AÇIK; hata-99:26, task-budgets:135, offline-note:58, orders-per-farm:11, spray:98 (TR axe color-contrast) «sayıldı, AÇIKLANMADI» satırında. Bekçi SHOULD 1 → hata-128.",
+        "pr": 1039
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-128",
+      "baslik": "[Güvenlik kuralı 1] Hasat formunda job_plantings ya da job_spray (ve label_uses, plantings) okuması BAŞARISIZ olursa `rows ?? []` ile harvestGate ok:true dönüyordu: çipler serbest çiziliyor, hasat kaydı izinli; işçi ekranında iş kilitsiz, «Έγινε» açık. Bilinmeyen = engelli/«άγνωστο». Önce kırmızı test; mevcut anahtarlarla düzelt; aynı desenin başka güvenlik kapılarında olup olmadığını tara.",
+      "kaynak": "#1039 bekçi SHOULD 1, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1040, 7cc27a2, ilk turda ONAY). HarvestForm: links/sprays/label_uses/plantings okumalarından biri başarısızsa her ekim bilinmeyen: çip kilit + «άγνωστο» (harvest.chip.unknown), engel satırı harvest.blocked.unknown, kaydet kapalı ve save() reddeder. WorkerApp lockOf: okunamayınca unknown → worker.lock.unknown, «Έγινε» kilitli. Yeni Yunanca yok. Kırmızı önce: harvest-read-failed.spec.ts (test tarafı init-script tek tablonun IDB okumasını reddettirir; gerçek useRows .catch yolu) main'de 5/5 kırmızı, düzeltmeyle 15/15 yeşil (bekçi); okumalar başarılıyken 109 spec yeşil. Tarama (yalnız kod okuması, test edilmedi; bekçi yalnız orders/available.ts ve Today'i kodla doğruladı): aynı `?? []` deseni ~30 yerde (Today/TodayB/TodaySheets kesim/REI, Parcels/Crops/CropDetail/ParcelDetail/ParcelSheet/WaitSheet, orders/available.ts arz, LoadsBoard, SprayForm priorApps, WorkerApp ReiLines, Register/Sprays listeleri) → arz hata-129, kalanlar hata-130 adayı. Bekçi SHOULD: plantings okunamazsa form boş görünür ve kaydet «ekim seçin» der; harvest.blocked.unknown metni okunamama durumunda yanlış yönlendirir (bekleyen_kararlar).",
+        "pr": 1040
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-129",
+      "baslik": "[Güvenlik kuralı 1 + QA P0-2] Arz hesabı (orders/available.ts supplyByCrop; Orders.tsx:57, LoadsBoard.tsx:76, TodayB) başarısız okumaya bakmıyor: job_spray/job_plantings/label_uses okunamazsa PHI'li ekim serbest arz sayılır, «καλύπτεται» yanlış çıkabilir (bekçi #1040'ta kodu okuyarak doğruladı). Okumalardan biri başarısızsa o ürünün arzı bilinmeyen: sayı yerine mevcut «άγνωστο», asla «karşılanıyor»; tek saf yerde, pano = ürün sayfası = Σήμερα aynı cevap (hata-67). Önce kırmızı test (saf fonksiyon + 375 px e2e).",
+      "kaynak": "#1040 tarama + bekçi doğrulaması, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
@@ -4243,7 +4275,8 @@
     "2 Aralık gece (hata-98, #990): eşitleme çipindeki yeni cümle onayın: «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» (yeni sözcük yalnız «απασχολημένος»; geri kalanı onaylı sync metinlerinden). Hintçe karşılığı Hintçe bilen biri okumalı.",
     "3 Aralık (hata-86, #1034): Παραγγελίες müşteri listesindeki hafta toplamı aynı siparişi iki kez sayabilir (Aloni'de yazılan + Κλούβες içe aktarması). Önerilen uyarı cümlesi (sözlükte yok): el «Ίσως μετράται δύο φορές (Κλούβες και Aloni)» / tr «İki kez sayılıyor olabilir (Κλούβες ve Aloni)» / en «May be counted twice (Κλούβες and Aloni)». Onay mı, başka söz mü?",
     "3 Aralık (sağ kol): güvenlik/veri hatalarında engelsiz iş kalmadı. 1 Aralık raporundaki (docs/urun/2026-12-01-urun-mukemmelligi.md) Dalga 2 (var olan ekranları bağlamak, sunucu değişikliği yok: sabah kesim listesi «λείπουν N» + «Κοπή», müşteri kartında «Φορτώθηκε» 12:00 sonrası da, işçi notunda işçi/tarla çipi, eşitleme çipi kayıt sayar, ilaçlama formunda yarınki sipariş + imzalı PHI) başlasın mı? Onaya dek erteleme_pe1 geçerli.",
-    "3 Aralık (q-2e, #1036; hata-114 P3): açık ilaçlama formu varken çiftlik değişirse («Αφαίρεση επίδειξης» sonrası «Αναίρεση») form kapanır ve hiçbir şey yazılmaz — doğru, ama hiçbir mesaj yok; taslak sessizce gider. Kısa bir Yunanca cümle gerekiyor (sözlükte yok, uydurulmadı). Öneri yazılmadı; Bora ya da mühendis metni verirse eklenir (kırmızı test hata-115 S6 spec'inin yanına)."
+    "3 Aralık (q-2e, #1036; hata-114 P3): açık ilaçlama formu varken çiftlik değişirse («Αφαίρεση επίδειξης» sonrası «Αναίρεση») form kapanır ve hiçbir şey yazılmaz — doğru, ama hiçbir mesaj yok; taslak sessizce gider. Kısa bir Yunanca cümle gerekiyor (sözlükte yok, uydurulmadı). Öneri yazılmadı; Bora ya da mühendis metni verirse eklenir (kırmızı test hata-115 S6 spec'inin yanına).",
+    "3 Aralık (hata-128, #1040): telefon bekleme/ilaçlama kayıtlarını okuyamadığında hasat engelleniyor (doğru), ama gösterilen metin harvest.blocked.unknown «…Καταχωρίστε την αναμονή από την ετικέτα στον ψεκασμό.» kişiyi geçmiş ilaçlamayı değiştirmeye yönlendirebilir; asıl neden telefonun okuyamaması. Ayrı bir «veriler okunamadı» cümlesi gerekiyor (sözlükte yok, uydurulmadı; geliştiricinin örneği «Δεν ήταν δυνατή η ανάγνωση των δεδομένων αναμονής» yalnız öneri). Bora ya da mühendis metni verirse eklenir."
   ],
   "gunluk": {
     "tarih": "2026-12-03",
