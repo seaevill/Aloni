@@ -11,7 +11,7 @@ import { CropIcon } from './ds';
 import { nameOf } from './screens';
 import { openSheet } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
-import { useRows } from './useRows';
+import { useReader, useRows } from './useRows';
 import './ProductSheet';
 import { lazyScreen } from './lazyScreen';
 
@@ -21,7 +21,8 @@ registerSheet('crate', lazyScreen<SheetProps>(() => import('./CrateLabelSheet').
 /** The answers the harvest form saved on this phone (harvest id → where it went); reloaded after every save. `loaded` is false until the first read has finished (a record's destination may only be there). */
 export function usePhoneDestinationState(): { dest: Record<string, DestinationRecord>; loaded: boolean } {
   const [state, setState] = useState<{ dest: Record<string, DestinationRecord>; loaded: boolean }>({ dest: {}, loaded: false });
-  useEffect(() => { void loadDestinations(db, activeFarm.value).then((dest) => setState({ dest, loaded: true })); }, [activeFarm.value, dataVersion.value]);
+  const reader = useReader();
+  useEffect(() => { const ver = dataVersion.value; void loadDestinations(db, activeFarm.value).then((dest) => { reader.ver = Math.max(reader.ver, ver); setState({ dest, loaded: true }); }); }, [activeFarm.value, dataVersion.value]);
   return state;
 }
 export const usePhoneDestinations = (): Record<string, DestinationRecord> => usePhoneDestinationState().dest;
