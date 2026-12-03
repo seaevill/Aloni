@@ -24,7 +24,7 @@ import { SprayForm } from './SprayForm';
 import { EmptyState, ErrorState, SavedWhere } from './states';
 import { DemoLoadError, runDemo } from './demoAction';
 import { nameOf, retry } from './screens';
-import { useRows, type Rows } from './useRows';
+import { anyFailed, useRows, type Rows } from './useRows';
 import { dayOf, parseDays, type Day } from '../weather/strip';
 import { WeatherStrip } from './WeatherCard';
 import { doneRecords, jobsWithoutRecord, lastHarvestOf } from '../summary/today';
@@ -250,7 +250,7 @@ export function Today() {
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
         </div>
       )}
-      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [] }} />}
+      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable: anyFailed(crops, plantings, links, sprays, labelRows) }} />}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">

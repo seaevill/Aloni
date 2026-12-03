@@ -13,7 +13,7 @@ import { instantOf } from '../spray/time';
 import { jobHub } from '../summary/jobs';
 import { TodayRegister } from './TodayRegister';
 import { nameOf } from './screens';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 import { useWeather } from './useWeather';
 import { reiText } from './ReiLines';
 import { CATALOG, cropName } from '../crops/catalog';
@@ -61,7 +61,7 @@ export function TodayB() {
   useEffect(() => { document.documentElement.dataset.b = '1'; return () => { delete document.documentElement.dataset.b; }; }, []);   // switches the hiding of the old blocks on (today-b.css)
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const jobs = useRows('jobs'); const workers = useRows('workers'); const parcels = useRows('parcels'); const products = useRows('products'); const lots = useRows('stock_lots');
-  const loads = useLoads({ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [] });
+  const loads = useLoads({ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [], unreadable: anyFailed(crops, plantings, links, sprays, labels) });
   const now = instantOf(new Date()) ?? ''; const today = athensToday(new Date()) ?? '';
   const live = (q: { rows: readonly Row[] | null }): Row[] => (q.rows ?? []).filter((r) => !r.deleted_at);
   const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);

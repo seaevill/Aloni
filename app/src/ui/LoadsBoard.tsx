@@ -18,17 +18,17 @@ import type { Row } from '../db/schema';
 import { DetailSheet } from './ds';
 import { openSheet } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
-import { useReader, useRows } from './useRows';
+import { anyFailed, useReader, useRows } from './useRows';
 import { Icon } from './icons/Icon';
 import { FactsLine } from './LoadFacts';
 import './TomorrowSheet';
 
 // dv-10: «Φεύγουν σήμερα/αύριο» (loads). Σήμερα carries ONE line in the Κοπή block (the first crops with their ordered counts); the board with one card per crop is the sheet that line opens.
 // Before 12:00 (Athens) the day is TODAY, from 12:00 on it is TOMORROW (ev-25). hata-67: every number comes from `orders/gap.ts` (ordered · in store · cut today); a planting held by a waiting period never counts as supply. Information only.
-export interface LoadRows { crops: readonly Row[]; plantings: readonly Row[]; links: readonly Row[]; sprays: readonly Row[]; harvests: readonly Row[]; labels: readonly Row[] }
+export interface LoadRows { crops: readonly Row[]; plantings: readonly Row[]; links: readonly Row[]; sprays: readonly Row[]; harvests: readonly Row[]; labels: readonly Row[]; /** hata-129: a table behind the waiting periods could not be read: every crop's supply is unknown, never counted */ unreadable?: boolean }
 /** One crop of the board: the facts (gap.ts) plus the planting counts the board has always shown (held and unknown ones never count as supply). */
-const NO_SUPPLY = { free: Number('0'), held: Number('0'), unknown: Number('0') };
-export interface BoardRow extends CropFacts { free: number; held: number; unknown: number }
+const NO_SUPPLY: { free: number; held: number; unknown: number; unreadable?: true } = { free: Number('0'), held: Number('0'), unknown: Number('0') };
+export interface BoardRow extends CropFacts { free: number; held: number; unknown: number; unreadable?: true | undefined }
 export type Loads = { kind: 'noimport' } | { kind: 'board'; date: string; isToday: boolean; rows: BoardRow[]; unmapped: number; /** crops ordered whose plantings are ALL held or unknown (slugs) */ noCut: string[]; /** loads of today without a «Φορτώθηκε»; 0 for any other day */ unmarked: number };
 
 /** True before 12:00 in Athens (the two-digit hour is compared as text: «09» < «12»). */
@@ -73,12 +73,12 @@ export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
   if (!data.orders?.days) return { kind: 'noimport' };
   const now = new Date(tick);
   const { day, isToday } = pick === undefined ? loadsDay(now) : pickedDay(now, pick);
-  const supply = supplyByCrop(now.toISOString(), rows.crops, rows.plantings, rows.links, rows.sprays, rows.harvests, rows.labels);
+  const supply = supplyByCrop(now.toISOString(), rows.crops, rows.plantings, rows.links, rows.sprays, rows.harvests, rows.labels, rows.unreadable === true);
   const board = tomorrowBoard(data.orders, data.map, day);
   const today = athensToday(now) ?? '';
   const store = storeStock(today, rows.harvests, rows.plantings, rows.crops, data.dest, outBySlug(data.outs));
   const facts = board.hasOrders ? loadFacts({ ordered: board.ordered, cutToday: cutTodayBySlug(today, rows.harvests, rows.plantings, rows.crops), store, supply }) : [];
-  const boardRows = facts.map((f): BoardRow => { const sp = supply[f.slug] ?? NO_SUPPLY; return { ...f, free: sp.free, held: sp.held, unknown: sp.unknown }; });
+  const boardRows = facts.map((f): BoardRow => { const sp = supply[f.slug] ?? NO_SUPPLY; return { ...f, free: sp.free, held: sp.held, unknown: sp.unknown, unreadable: sp.unreadable }; });
   return { kind: 'board', date: board.date, isToday, rows: boardRows, unmapped: board.unmapped, noCut: noCutSlugs(facts), unmarked: unmarkedLoads(isToday ? dispatchDay(data.orders, data.map, day) : [], day, data.outs) };
 }
 
@@ -116,8 +116,9 @@ const InlineFrame = ({ heading, children }: { heading: string; children?: Compon
 /** The board of the day's loads: the sheet the Σήμερα line opens, or (inline) the first block of the Παραγγελίες tab. */
 export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
-  const ready = crops.rows && plantings.rows && links.rows && sprays.rows && harvests.rows && labels.rows;
-  const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [] };
+  const unreadable = anyFailed(crops, plantings, links, sprays, labels);      // hata-129: a failed read is an answer («unknown»), not a reason to draw nothing
+  const ready = (unreadable || (crops.rows && plantings.rows && links.rows && sprays.rows && labels.rows)) && harvests.rows;
+  const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [], unreadable };
   const [pick, setPick] = useState<LoadsPick | undefined>(id === 'today' ? 'today' : undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it; the sheet id «today» (the «Φόρτωση σήμερα» button of the B preview) opens today's board whatever the hour
   const loads = useLoads(rows, pick);
   if (!ready || !loads) return null;
@@ -143,7 +144,7 @@ export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'clos
           <div class="card" key={r.slug} data-testid="tomorrow-row">
             <div class="field-head"><button type="button" class="row" data-testid="tomorrow-open" onClick={() => openSheet('tomorrow', cropSheetId(r.slug))}><strong>{cropLabel(r.slug)}</strong></button></div>
             <FactsLine facts={r} />
-            <small data-testid="tomorrow-supply">{t('tomorrow.supply', { free: r.free, held: r.held, unknown: r.unknown })}</small>
+            <small data-testid="tomorrow-supply">{r.unreadable ? t('tomorrow.supply', { free: t('value.unknown'), held: t('value.unknown'), unknown: t('value.unknown') }) : t('tomorrow.supply', { free: r.free, held: r.held, unknown: r.unknown })}</small>
           </div>
         ))}
         {loads.kind === 'board' && loads.unmapped > 0 && <p class="muted" data-testid="tomorrow-unmapped">{t('tomorrow.unmapped', { n: loads.unmapped })}</p>}

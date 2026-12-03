@@ -38,3 +38,6 @@ export function useRows(table: FarmTable): Rows {
   }, [table, farm, ver]);
   return state;
 }
+
+/** hata-129: true when ANY of these reads failed. A table the phone could not read is not an empty table: whoever draws a waiting-period result from it must say «unknown». */
+export const anyFailed = (...qs: readonly Rows[]): boolean => qs.some((q) => q.failed);
