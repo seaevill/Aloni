@@ -3707,9 +3707,13 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Kod değişikliği yok (yalnız kayıt PR'ı): yarış zaten kapanmış. main 4120b216'da test artık location.hash yazmıyor; history.replaceState ile adresi yazıyor (hata-44/#942 ile geldi, hash yazımı popstate tetikleyip açık sayfayı kapatıyordu). Test 20 kez (--repeat-each=20, 4 işçi) 20/20 yeşil, ayrıca dosyanın tamamı 35/35 (tek işçi, 5 tekrar), Chromium yedeği. Önceki hâlde kırmızı üretilemedi. closeSheetAndSettle yardımcısı başka testlerde kullanılıyor; bu testin kanıtı (sayfa adresi yenilemeden sonra sayfayı geri getirir) değişmedi.",
+        "pr": 1015
+      },
       "gosterim": false
     }
   ],
