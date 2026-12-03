@@ -61,16 +61,22 @@ describe('formatMoney: thousands dot is a string operation, the same in every en
     expect(formatMoney(123456789)).toBe('1.234.567,89\u00A0€');
     expect(formatMoney(-125050)).toBe('−1.250,50\u00A0€');
     lang.value = 'en';
-    expect(formatMoney(125050)).toBe('1,250.50\u00A0€');
+    expect(formatMoney(125050)).toBe('1.250,50\u00A0€');   // hata-105: the same form in English
     lang.value = 'el';
   });
-  it('round trip: what the owner reads on screen types back to the same cents', () => {
-    lang.value = 'el';
-    for (const c of [1, 5, 99, 100, 4550, 99999, 100000, 125050, 1234560, 9999999, MAX_CENTS]) {
-      const shown = formatMoney(c).replace(/\u00A0€$/, '');
-      expect(parseCents(shown), shown).toEqual({ known: true, value: c });
-      expect(parseCents(formatMoney(c, { group: false }).replace(/\u00A0€$/, '')), shown).toEqual({ known: true, value: c });
+  it('round trip: what the owner reads on screen types back to the same cents, in every language (hata-105)', () => {
+    for (const l of ['el', 'en', 'tr', 'hi'] as const) {
+      lang.value = l;
+      for (const c of [1, 5, 99, 100, 4550, 99999, 100000, 125050, 1234560, 9999999, MAX_CENTS]) {
+        const shown = formatMoney(c).replace(/\u00A0€$/, '');
+        expect(parseCents(shown), `${l} ${shown}`).toEqual({ known: true, value: c });
+        expect(parseCents(formatMoney(c, { group: false }).replace(/\u00A0€$/, '')), `${l} ${shown}`).toEqual({ known: true, value: c });
+      }
     }
+    lang.value = 'el';
+  });
+  it('hata-105: widening nothing: the English-shaped «1,250.50» and bare «1.250» / «1,250» are still refused', () => {
+    for (const bad of ['1,250.50', '1.250', '1,250']) expect(parseCents(bad).known, bad).toBe(false);
   });
 });
 
@@ -82,7 +88,7 @@ describe('formatMoney: cents → text, nothing rounded', () => {
     expect(formatMoney(0)).toBe('0,00 €');
     expect(formatMoney(-120000)).toBe('−1.200,00\u00A0€');   // dt-3: thousands dots
     lang.value = 'en';
-    expect(formatMoney(4550)).toBe('45.50 €');
+    expect(formatMoney(4550)).toBe('45,50\u00A0€');   // hata-105: English reads the Greek form too
     lang.value = 'el';
   });
   it('a non-integer or unsafe value is unknown, never a made-up amount', () => {
