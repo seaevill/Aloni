@@ -70,6 +70,7 @@ test('the cut sheet («Κοπή σήμερα») lists no planting as free when j
   await goTab(page, 'more'); await goTab(page, 'today');
   await page.getByTestId('num-cut').click();
   await expect(page.getByTestId('sheet-cut')).toBeVisible();
+  await expect(page.getByTestId('sheet-cut').getByTestId('sheet-group').first(), 'the sheet draws its frame first and its groups when the reads answer (hata-132: a one-shot snapshot of the headings was empty in CI)').toBeVisible();
   const heads = await page.getByTestId('sheet-cut').getByTestId('sheet-group').locator('h3').allInnerTexts();
   expect(heads.some((h) => h.includes('Χωρίς αναμονή')), 'no «free» group in the sheet').toBe(false);
   expect(heads.length, 'the planting rows are drawn (unknown is an answer, not a blank sheet)').toBeGreaterThan(0);
@@ -83,4 +84,13 @@ test('worker: an unreadable job_spray table makes the re-entry line «άγνωσ
   const lines = page.getByTestId('worker-rei-line');
   await expect(lines.first()).toBeVisible();
   for (let i = 0; i < await lines.count(); i += 1) { await expect(lines.nth(i), 'worker line ' + i).toContainText('Επανείσοδος: άγνωστο'); await expect(lines.nth(i)).toHaveAttribute('data-state', 'unknown'); }
+});
+
+test('worker: control (hata-132): with every table readable the worker\'s re-entry line is not «άγνωστο»', async ({ page }) => {
+  await seasonDemo(page, 'job_spray');   // the same page, the refusal not switched on (no brk)
+  await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
+  await expect(page.getByTestId('worker-app')).toBeVisible();
+  const lines = page.getByTestId('worker-rei-line');
+  await expect(lines.first()).toBeVisible();
+  for (let i = 0; i < await lines.count(); i += 1) await expect(lines.nth(i), 'worker line ' + i).not.toContainText('άγνωστο');
 });

@@ -17,7 +17,7 @@ import { ParcelDetail } from './ParcelDetail';
 import { UnsyncedMark } from './states';
 import { showUndo } from './Toast';
 import type { Row } from '../db/schema';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 import { matchesRecord, RecordSearch } from './cx/RecordSearch';
 import { nameOf, Status } from './screens';
 import type { I18nKey } from '../i18n';
@@ -43,7 +43,8 @@ export function Parcels() {
   const live = q.rows?.filter((r) => !r.deleted_at) ?? [];
   const filtered = live.filter((r) => matchesRecord(query, String(r.name)));
   const nowIso = instantOf(new Date()) ?? '';
-  const freeOf = (r: Row) => parcelFreeCount(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);
+  const unreadable = anyFailed(crops, plantings, links, sprays, labels);   // hata-132: a table the phone could not read is not an empty one: the wait is «unknown», never «free» (the same five tables as hata-130)
+  const freeOf = (r: Row) => parcelFreeCount(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable);
   /** fields where every plantable planting is free to cut: the same count as the header line «Χωρίς αναμονή: N» */
   const freeParcels = live.filter((r) => { const f = freeOf(r); return f.total > 0 && f.free === f.total; }).length;
   const archive = async (r: Row) => {
@@ -56,14 +57,14 @@ export function Parcels() {
       <AppBar heading={t('parcels.title')} aside={q.rows ? (
         <button type="button" class="list-count" data-testid="kpi-parcels" onClick={() => openSheet('parcels', 'all')}>
           <span><small>{t('today.kpi.parcels')}</small> <strong>{formatQty(live.length)}</strong></span>
-          <small data-testid="parcels-free">{t('ui.parcels.free', { n: formatQty(freeParcels) })}</small>
+          <small data-testid="parcels-free">{t('ui.parcels.free', { n: unreadable ? t('value.unknown') : formatQty(freeParcels) })}</small>
         </button>
       ) : undefined} />
       {demo ? <p class="muted" data-testid="parcel-demo-note">{t('parcel.demoActive')}</p> : live.length > 0 && <button class="btn" data-testid="parcel-add" onClick={() => setAdding(true)}>{t('parcel.add')}</button>}
       <Status q={{ ...q, rows: q.rows && live.length === 0 ? [] : q.rows }} message={t('list.empty')} action={demo ? undefined : { label: t('parcel.add'), run: () => setAdding(true) }} />
       {live.length > 0 && <RecordSearch query={query} onQuery={setQuery} empty={filtered.length === 0} />}
       {filtered.map((r) => {
-        const wait = parcelWait(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []);
+        const wait = parcelWait(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable);
         const short = SHORT[wait.state];
         const fc = freeOf(r);
         const mixed = fc.free > 0 && fc.free < fc.total;     // «1 από 2 ελεύθερες»: some plantings are free, the field as a whole still waits (its tone and the line below say how)

@@ -6,11 +6,13 @@ import { effectiveSprays } from '../spray/spray';
 // the SIGNED label of the planting's own crop for the spray's own product decides; no such label = unknown = closed. Nothing is worked out separately here, and nothing is defaulted.
 /** `planned`: every live planting is only planned (not sown yet): nothing to cut, so never «free». */
 export type WaitState = 'free' | 'running' | 'unknown' | 'planned';
-export interface Wait { lastSprayAt: string | undefined; state: WaitState; until?: string }
+/** `unreadable`: a table behind the waiting period could not be read, so nothing is known (hata-132): the state is «unknown» and `lastSprayAt` is not «no spraying» but not known either. */
+export interface Wait { lastSprayAt: string | undefined; state: WaitState; until?: string; unreadable?: true }
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const newest = (xs: readonly string[]): string | undefined => xs.reduce<string | undefined>((a, b) => (a === undefined || b > a ? b : a), undefined);
 
-export function plantingWait(plantingId: string, now: string, links: readonly Row[], sprays: readonly Row[], plantings: readonly Row[], labels: readonly Row[]): Wait {
+export function plantingWait(plantingId: string, now: string, links: readonly Row[], sprays: readonly Row[], plantings: readonly Row[], labels: readonly Row[], unreadable = false): Wait {
+  if (unreadable) return { lastSprayAt: undefined, state: 'unknown', unreadable: true };   // hata-132: the tables could not be read: unknown, never free (a failed read arrives as an empty list)
   const jobs = new Set(links.filter((l) => l.planting_id === plantingId).map((l) => text(l.job_id)));
   const lastSprayAt = newest(effectiveSprays(sprays.filter((s) => jobs.has(text(s.job_id)))).map((s) => text(s.sprayed_at)).filter((d) => d !== ''));
   if (plantings.find((x) => x.id === plantingId)?.status === 'planned') return { lastSprayAt, state: 'planned' };
@@ -21,7 +23,8 @@ export function plantingWait(plantingId: string, now: string, links: readonly Ro
 }
 
 /** The parcel as a whole: unknown if ANY live planting is unknown, else running until the latest end, else free; the newest spraying over its plantings. */
-export function parcelWait(parcelId: string, now: string, plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], labels: readonly Row[]): Wait {
+export function parcelWait(parcelId: string, now: string, plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], labels: readonly Row[], unreadable = false): Wait {
+  if (unreadable) return { lastSprayAt: undefined, state: 'unknown', unreadable: true };   // hata-132: also when the plantings themselves could not be read (an empty field list would say «free»)
   const waits = plantings.filter((p) => p.parcel_id === parcelId && !p.deleted_at).map((p) => plantingWait(text(p.id), now, links, sprays, plantings, labels));
   const lastSprayAt = newest(waits.flatMap((w) => (w.lastSprayAt === undefined ? [] : [w.lastSprayAt])));
   if (waits.length > 0 && waits.every((w) => w.state === 'planned')) return { lastSprayAt, state: 'planned' };      // only planned plantings: not «ready to cut»
@@ -34,9 +37,9 @@ export function parcelWait(parcelId: string, now: string, plantings: readonly Ro
  * «1 από 2 ελεύθερες»: of the live plantings of a field that could be cut at all (not planned, not finished), how many have no waiting period running. The very same gate decides, planting by planting:
  * a planting that waits, or whose wait is unknown, is never counted as free. Only a count; nothing is decided here.
  */
-export function parcelFreeCount(parcelId: string, now: string, plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], labels: readonly Row[]): { free: number; total: number } {
+export function parcelFreeCount(parcelId: string, now: string, plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], labels: readonly Row[], unreadable = false): { free: number; total: number } {
   const cuttable = plantings.filter((p) => p.parcel_id === parcelId && !p.deleted_at && p.status !== 'planned' && p.status !== 'finished');
-  const free = cuttable.filter((p) => plantingWait(text(p.id), now, links, sprays, plantings, labels).state === 'free').length;
+  const free = unreadable ? 0 : cuttable.filter((p) => plantingWait(text(p.id), now, links, sprays, plantings, labels).state === 'free').length;   // hata-132: nothing is counted as free when a table could not be read
   return { free, total: cuttable.length };
 }
 

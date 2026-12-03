@@ -17,7 +17,7 @@ import { SeedCard } from './SeedCard';
 import { CropGuide } from './CropGuide';
 import { waitLine } from './Sprays';
 import { nameOf } from './screens';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
 
 const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
 
@@ -31,7 +31,8 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
   const jobIds = new Set((links.rows ?? []).filter((l) => mine.some((p) => p.id === l.planting_id)).map((l) => l.job_id));
   const last = effectiveSprays((sprays.rows ?? []).filter((s) => jobIds.has(s.job_id))).sort((a, b) => text(b.sprayed_at).localeCompare(text(a.sprayed_at)))[0];
   const now = instantOf(new Date()) ?? '';
-  const waitOf = (p: Row) => plantingWait(String(p.id), now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? []);
+  const unreadable = anyFailed(plantings, links, sprays, labels);   // hata-132: a table the phone could not read is not an empty one: the wait is «unknown», never «free» (the same tables as hata-130, minus the crops list this page does not read)
+  const waitOf = (p: Row) => plantingWait(String(p.id), now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? [], unreadable);
   // «Για κοπή: 1 από 2 φυτεύσεις · επόμενη ελεύθερη 13 Δεκ»: only FREE plantings count; a running wait gives the next day; an unknown wait is named, never counted as free
   const waits = mine.map(waitOf);
   const next = waits.flatMap((w) => (w.state === 'running' && w.until !== undefined ? [w.until] : [])).sort()[0];
