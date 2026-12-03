@@ -26,9 +26,16 @@ export const MAX_CRATES = 9999;
 export const MAX_CENTS = 99_999_999;          // 999.999,99 €: anything bigger is a typing error
 const DAY = /^\d{4}-\d{2}-\d{2}$/;
 
-/** «45,50» / «45.5» / «1200» → 4550 / 4550 / 120000 cents. Never guessed: «1.000» (thousands or decimals?), more than 2 decimals, 0, signs and text are refused. */
+// «1.250,50» (ev-43): dots are thousands marks ONLY when a decimal comma proves it and every group is exactly 3 digits. Without the comma «1.250» stays refused (1,25 or 1250?).
+const GROUPED = /^[1-9]\d{0,2}(?:\.\d{3})+,\d+$/;
+function ungroup(input: string): string {
+  const s = input.trim();
+  return s.includes('.') && s.includes(',') && GROUPED.test(s) ? s.replace(/\./g, '') : s;   // anything else with both marks reaches parseDecimal and is refused
+}
+
+/** «45,50» / «45.5» / «1200» → 4550 / 4550 / 120000 cents; «1.250,50» → 125050. Never guessed: «1.000» (thousands or decimals?), more than 2 decimals, 0, signs and text are refused. */
 export function parseCents(input: string): Known<number> {
-  const d = parseDecimal(input);
+  const d = parseDecimal(ungroup(input));
   if (!d.known) return d;
   const [int, frac = ''] = d.value.split('.');
   if (frac.length > 2) return { known: false, reason: 'invalid' };

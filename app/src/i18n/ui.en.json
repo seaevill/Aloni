@@ -679,7 +679,7 @@
   "ui.money.note": "Note",
   "ui.money.amount": "Amount in €",
   "ui.money.save": "Save",
-  "ui.money.err.amount": "Type an amount like 45.50 or 1200 (not 1.000: it can be read two ways).",
+  "ui.money.err.amount": "Type an amount like 45.50, 1.250,50 or 1200 (not 1.000: it can be read two ways).",
   "ui.money.err.category": "Choose a category.",
   "ui.money.err.day": "That date does not exist.",
   "ui.money.history": "History",

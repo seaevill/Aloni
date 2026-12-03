@@ -679,7 +679,7 @@
   "ui.money.note": "Not",
   "ui.money.amount": "Tutar (€)",
   "ui.money.save": "Kaydet",
-  "ui.money.err.amount": "45,50 veya 1200 gibi yaz (1.000 değil: iki türlü okunur).",
+  "ui.money.err.amount": "45,50, 1.250,50 veya 1200 gibi yaz (1.000 değil: iki türlü okunur).",
   "ui.money.err.category": "Bir kategori seç.",
   "ui.money.err.day": "Bu tarih yok.",
   "ui.money.history": "Geçmiş",
