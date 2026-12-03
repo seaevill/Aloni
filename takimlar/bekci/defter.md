@@ -181,3 +181,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-03 (#1006): Toplu yardımcı geçişinde yardımcının tam neyi beklediğini kaynaktaki koşula kadar oku; yeni koruma testini mutasyonla (ör. key={activeFarm}) kırmızıya çevirerek doğrula.
 
 - 2026-12-03 (#1005): CI'da ilgisiz bir shard düştüyse kod incelemesini bitir ama ONAY'ı yeşil yeniden koşuya bağla; «flaky» demek için yeşil koşu kanıtı gerekir.
+
+- 2026-12-03 (#1008): mergeable_state «dirty» ise CI hiç koşmaz; yalnız «Workers Builds» görünmesi yeşil CI değildir.
+
+- 2026-12-03 (#1008): Bütçe testlerinde CI'ın hangi tarayıcıyı koştuğunu önce ci.yml'den doğrula ve o tarayıcının bütçe girdisini esas al; yerel yedek tarayıcının sınırını değil.
