@@ -2646,9 +2646,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR açıldı. Birebir kopya (ad ve gövde) tek test silindi: «unsigned next to changed». «changed» çifti birebir değil (adların kuyruğu farklı, bir satırda yorum var; assertion'lar aynı) olduğu için kural gereği ikisi de duruyor; ikincisini silmek istenirse tek satırlık ek iş. wait-cause.test.ts 12→11 test, 21→20 expect; tüm unit: 1601 geçti, yalnız stable-build.test.ts sandbox'ta vite modülü bulunamadığı için düştü (bu işle ilgisiz).",
+        "pr": 1013
+      },
       "gosterim": false
     },
     {
@@ -2884,9 +2888,14 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "ertelendi",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "KAPATILDI, kod değişmedi (yalnız belge PR'ı; birleşince durum «tamam», yapılmadı). Ölçüm (yerel yapı, kaynak haritasından): update-*.js diye bir parça artık yok, ilk yükleme TEK `index` parçası (≈210 kB gz yerelde; CI ≈207,4 kB). İçinde Dexie ≈32,7 kB gz (~%16). Dexie ilk boyamadan ayrılamaz: main.tsx `await initDb()` bitmeden ilk ekranı çizmez, Σήμερα/işçi ekranı her şeyi db/repo sinyallerinden okur, yazma yolu (repo → Dexie) yüklenmeden kayıt kuyruğa alınamaz (kural c: sessiz kayıp yok) ve ilk oturum çevrimdışı garantisi (22 Kas) ilk ekranın veriye bağlı olmasına dayanır. Eşitleme motoru (engine+http+media+sync-apply+from-server+boot+runner) toplam ≈4,4 kB gz; bunun tamamını taşımak için run.ts/golive/backup/Rejected/GoLive sinyalleri ayrı dosyalara bölünmeli (bugün ui/states.tsx, App.tsx, Backup, Rejected statik import ediyor). Bundan sonra bile kazanç ≈4,4 kB < 5 kB hedef, 450 satır riski var ve eşitleme güvenliğine (kural c) dokunur; ayrıca üretim derlemesi LIVE kapalıyken eşitleme kodunu ağaç-silkelemeyle atmak bütçe testini kandırır (VITE_LIVE=true derlemesinde kazanç yok). Bütçe 209.000 aynı kaldı. Başka kazanç aranacaksa kaynak haritası ölçümü yeniden yapılmalı (bu koşuda ölçülmedi).",
+        "pr": 1012
+      },
+      "gosterim": false
     },
     {
       "id": "tp-7",
