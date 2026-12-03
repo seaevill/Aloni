@@ -86,7 +86,7 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
   const text = list === '' ? t(loads.isToday ? 'loads.none.today' : 'tomorrow.none') : t(loads.isToday ? 'loads.line.today' : 'loads.line.tomorrow', { list });
   return (
     <button type="button" class="row loads-line" data-testid="loads-line" data-fab-yield="text" data-state={list === '' ? 'none' : 'ordered'} onClick={() => openSheet('loads', 'all')}>
-      <span class="loads-text">{loads.noCut.length > 0 && <span aria-hidden="true" class="loads-ico"><Icon name="clock" size="var(--icon-sm)" /></span>}<span>{text}</span></span>
+      <span class="loads-text">{loads.noCut.length > 0 && <span aria-hidden="true" class="loads-ico" data-fab-keep><Icon name="clock" size="var(--icon-sm)" /></span>}<span>{text}</span></span>
       <span aria-hidden="true" class="chev" />
     </button>
   );
