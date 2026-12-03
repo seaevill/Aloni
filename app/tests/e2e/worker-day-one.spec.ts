@@ -14,6 +14,7 @@ test.describe('Hindi phone', () => {
 test('worker view: own language, owner stays Greek, the data notice is shown once', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
   await expect(page.getByTestId('worker-data')).toHaveAttribute('open', '');

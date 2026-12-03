@@ -8,7 +8,7 @@ import { lazyScreen } from './lazyScreen';
 import './StoreStock';      // registers the «store» sheet: an address that reloads on it must find it before the lazy tab has loaded
 import { RejectedList } from './Rejected';
 import { SyncChip } from './states';
-import { hashOf, parseHash, sheet, tab, workerView, type FarmKey, type Tab } from './nav';
+import { closeSheet, hashOf, parseHash, sheet, tab, workerView, type FarmKey, type Tab } from './nav';
 import { SheetHost } from './ds/SheetHost';
 import './WhatsNewSheet';
 import { WorkerApp } from './WorkerApp';
@@ -27,7 +27,7 @@ import { SignIn } from './SignInLazy';
 import { NoAccess } from './NoAccessLazy';
 import { noAccessFarm } from '../sync/access';
 import { useRows } from './useRows';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { settled } from './settle';
 import { activeFarm, db, realFarmId } from '../db';
 import { putLocal } from '../repo';
@@ -80,6 +80,14 @@ export function App() {
     go();
   };
   useEffect(() => { void loadDeviceRole(); }, []);
+  // hata-115 (safety rule 4): a farm switch with a screen open (the «Αναίρεση» of «Διαγραφή επίδειξης» switches to the Demo from ANY screen) must not carry a draft into the new farm: the open sheet closes (through closeSheet, which
+  // hands its history entry back like any close) and the screen is built again below (`key`), so nothing typed under the old farm is ever saved under the new one. Not before the stored worker view is read: that read sets the farm at start-up.
+  const farmSeen = useRef<string | undefined>(undefined);
+  useLayoutEffect(() => {
+    if (!workerViewRead) return;
+    const was = farmSeen.current; farmSeen.current = activeFarm.value;
+    if (was !== undefined && was !== activeFarm.value && sheet.value !== undefined) closeSheet();
+  }, [activeFarm.value, workerViewRead]);
   const [onboarding, endOnboarding] = useOnboarding();
   const roster = useRows('workers');
   const isWorkerAccount = AUTH_ENABLED && !!session.value && !!roster.rows?.some((w) => !w.deleted_at && w.user_id === session.value?.user_id); // a roster worker's own account: no owner screens
@@ -91,7 +99,7 @@ export function App() {
   if (onboarding) return <main><Onboarding done={endOnboarding} /></main>;   // owner first run only: never reached by the worker route above
   return (
     <>
-      <main><UpdateBar /><LeaveBar /><DemoRibbon unlessBar /><SyncChip /><RejectedList /><BackupBanner /><Screen /></main>
+      <main><UpdateBar /><LeaveBar /><DemoRibbon unlessBar /><SyncChip /><RejectedList /><BackupBanner /><Screen key={tab.value === 'more' ? 'more' : activeFarm.value} /></main>
       <Toast />
       <DemoLoadedLive />
       <SheetHost />

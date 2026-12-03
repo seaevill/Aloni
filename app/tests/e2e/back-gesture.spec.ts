@@ -19,6 +19,7 @@ test('Back closes the open parcel and stays in the app on the Χωράφια lis
 test('the demo farm and the tab survive a reload (with the demo banner); the own farm is one tap away', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();           // the demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await openStock(page);
   await expect(page.getByTestId('demo-banner').first()).toBeVisible();
   await page.reload();

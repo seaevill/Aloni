@@ -6,6 +6,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 test('badges draw their icon instead of printing a text glyph', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   const blocked = page.locator('.badge.blocked').first();
   await expect(blocked).toBeVisible();
   for (const sel of ['.badge.blocked', '.badge.unsigned', '.badge.neutral']) {

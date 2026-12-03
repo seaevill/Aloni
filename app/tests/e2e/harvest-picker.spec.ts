@@ -5,6 +5,7 @@ import { iphone } from './helpers/iphone';
 test('worker harvest picker: unique chips, error with focus, filled chosen chip', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
   await page.getByTestId('worker-tab-harvest').click();

@@ -9,6 +9,7 @@ test('the weekly report opens on the Demo farm and presents a printable date ran
   await fixClock(page);
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   const open = page.getByTestId('open-weekly-report');
   await expect(open).toHaveAccessibleName('Εβδομαδιαία αναφορά');

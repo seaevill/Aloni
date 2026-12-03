@@ -8,6 +8,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 test('demo: «Κοπή σήμερα» and the first job are in the first screen', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   const cut = page.getByTestId('cut-today');
   await expect(cut).toBeVisible();
   const box = await cut.boundingBox();

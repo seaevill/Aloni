@@ -77,6 +77,7 @@ test('parcel detail (prototype): the facts, the boundary sketch or its absence, 
 test('crop detail (prototype): plantings of the crop and its last spraying with the waiting period; back to the list', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();               // the demo farm
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').first().click();
   const d = page.getByTestId('crop-detail');

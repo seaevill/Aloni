@@ -24,6 +24,7 @@ test('the print button opens the browser print action and exposes a Greek draft 
   });
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-register').click();
   await page.getByTestId('register-print').click();

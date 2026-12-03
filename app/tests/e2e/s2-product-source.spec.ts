@@ -9,6 +9,7 @@ test('the Demo stock product opens recorded label and balance facts', async ({ p
   await fixClock(page);
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await openStock(page);
   const open = page.getByTestId('product-source-open').filter({ hasText: 'χαλκού' });
   expect((await open.boundingBox())?.height).toBeGreaterThanOrEqual(56);

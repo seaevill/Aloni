@@ -15,7 +15,7 @@ const openSpray = async (page: Page): Promise<void> => { await page.getByTestId(
 test('68: a form opens at the top and Back puts the page where it was', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 560 });   // short screen: Today is long enough to scroll
   await demo(page);
-  await page.getByTestId('spray-open').scrollIntoViewIfNeeded();
+  await page.evaluate(() => window.scrollTo(0, 300));      // hata-115: scrolled by hand. scrollIntoViewIfNeeded only scrolled while the page was still settling after the Demo load (the button sits at y 408, in view at 560 px); the Demo load now builds Σήμερα again
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(150);      // the page really is scrolled
   await page.evaluate(() => { window.addEventListener('pointerdown', () => { (window as unknown as { __tapY: number }).__tapY = Math.round(window.scrollY); }, { capture: true, once: true }); });   // the click may still scroll the button clear of the bar: the place that counts is the one at the tap
   await page.getByTestId('spray-open').click();

@@ -8,6 +8,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 test('demo: hero, weather, the cut number and both big buttons are in the first screen; the 7-day number is on Παραγγελίες; held and unknown are named, never added', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await expect(page.getByTestId('num-cut')).toBeVisible();
   const tabBar = (await page.locator('nav.tabs').boundingBox())!.y;
   for (const id of ['urgent', 'num-cut', 'spray-open', 'harvest-open']) {

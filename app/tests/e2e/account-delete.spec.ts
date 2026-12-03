@@ -49,6 +49,7 @@ test('the sheet explains both flows and the 3-year records; the wipe button stay
 test('the Demo farm has nothing to delete and says so', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-info').click();
   await page.getByTestId('account-open').click();

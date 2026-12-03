@@ -7,6 +7,7 @@ test('Demo records can be filtered by Latin transliteration or accentless Greek'
   await fixClock(page);
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="crops"]').click();
   const search = page.getByRole('searchbox', { name: 'Αναζήτηση' });
   await expect(search).toBeVisible();

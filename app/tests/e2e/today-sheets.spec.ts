@@ -37,6 +37,7 @@ for (const [label, at] of HOURS) test(`demo ${label}: the 7-day number opens the
 test('Χωράφια / Καλλιέργειες / the two big numbers each open their list; a crop row opens the crop sheet with plantings, today and logged crates, and the target reason', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();                               // hata-115: the load has finished (a sheet that is open when the farm switches is closed by the switch)
   await page.locator('nav.tabs [data-tab="parcels"]').click();                               // dv-6: the counts sit in the list headers
   await page.getByTestId('kpi-parcels').click();
   await expect(page.getByTestId('sheet-parcels').locator('.ds-row')).toHaveCount(5);          // the Demo farm has five parcels
@@ -81,6 +82,7 @@ test('real farm with nothing logged: the sheet says WHY the total is unknown (no
 test('a sheet address survives a reload: the same sheet comes back', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();                               // hata-115: the load has finished (a sheet that is open when the farm switches is closed by the switch)
   await page.locator('nav.tabs [data-tab="parcels"]').click();
   await page.getByTestId('kpi-parcels').click();
   await expect(page.getByTestId('sheet-parcels')).toBeVisible();

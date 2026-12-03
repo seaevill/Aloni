@@ -4,7 +4,7 @@ import { addDecimal, known, mulDecimal, type Decimal } from '@aloni/rules-core';
 import { t, type I18nKey } from '../i18n';
 import { bindFormulation, formatDose, formatQty } from '../i18n/format';
 import { DOSE_UNITS, readUse, statusOf } from '../labels/label-use';
-import { putMany } from '../repo';
+import { writeSpray } from './sprayWrite';
 import { balanceOf, effectiveLots } from '../stock/stock';
 import { athensToday } from '../plantings/planting';
 import { exceedsMax, priorApps } from '../spray/apps';
@@ -37,6 +37,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
  */
 export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const { busy, submit } = useSubmit();
+  const [openedFor] = useState(() => activeFarm.value);   // hata-115: the farm this form was opened for; a record is never written to another one
   const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const products = useRows('products');
   const labels = useRows('label_uses'); const sprays = useRows('job_spray'); const links = useRows('job_plantings'); const lots = useRows('stock_lots'); const moves = useRows('stock_movements'); const workers = useRows('workers');
   const live = (q: { rows: Row[] | null }) => q.rows?.filter((r) => !r.deleted_at) ?? [];
@@ -70,8 +71,8 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const late = sprayedAt !== '' && isLate(sprayedAt, new Date().toISOString()); // the reason field appears only for a late entry
   const ids = { job: crypto.randomUUID(), spray: crypto.randomUUID(), movement: crypto.randomUUID(), plantingLinks: sel.map(() => crypto.randomUUID()) };
   const sprayCtx = { priorApps: prior, label, plantings: chosen, lot, lotBalance: balance, today: athensToday(new Date()) ?? '' };
-  const r = buildSpray(input, sprayCtx, activeFarm.value, new Date().toISOString(), ids);
-  const rMix = buildSpray({ ...input, mixId: mixDraft }, sprayCtx, activeFarm.value, new Date().toISOString(), ids);   // the same record as the FIRST product of a tank mix
+  const r = buildSpray(input, sprayCtx, openedFor, new Date().toISOString(), ids);
+  const rMix = buildSpray({ ...input, mixId: mixDraft }, sprayCtx, openedFor, new Date().toISOString(), ids);   // the same record as the FIRST product of a tank mix
   const pickLabelDefaults = (_l: Row | undefined) => undefined;   // NOTHING is filled in for the owner: the label's dose is shown beside the field and a tap on «Ίδια με την ετικέτα» copies it (T6)
   const lu = label ? readUse(label) : undefined;
   const labelDose = lu && lu.dose.known ? { min: formatDose(known(lu.dose.value.min)), max: formatDose(known(lu.dose.value.max)), single: lu.dose.value.kind === 'single', unit: lu.dose.value.unit } : undefined;
@@ -87,10 +88,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const save = async (more: boolean) => {
     const rec = more ? rMix : r;
     if (!rec.ok) { setFailed(true); focusFirstError(); return; }
-    await putMany(db, [
-      { table: 'jobs', row: rec.job, op: 'insert' }, ...rec.jobPlantings.map((row) => ({ table: 'job_plantings', row, op: 'insert' as const })),
-      { table: 'job_spray', row: rec.spray, op: 'insert' }, ...(rec.movement ? [{ table: 'stock_movements', row: rec.movement, op: 'insert' as const }] : []),
-    ]);
+    if (!(await writeSpray(db, rec, openedFor, activeFarm.value))) { onDone(false); return; }      // the farm changed under the open form: nothing is written, the form closes
     dataVersion.value++;
     if (!more) { onDone(true); return; }
     // tank mix: the plantings, the times and the applicator stay; the next product starts empty (its own label, dose, lot and waiting periods)

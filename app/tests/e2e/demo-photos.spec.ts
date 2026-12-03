@@ -7,6 +7,7 @@ test('season Demo: ten photos with a source line each, lazy; the classic Demo sh
   page.on('request', (r) => { if (r.url().includes('/demo-photos/')) fetched.push(r.url()); });
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();                        // classic Demo
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-photos').click();
   await expect(page.getByTestId('demo-photos')).toHaveCount(0);

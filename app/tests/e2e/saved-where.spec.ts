@@ -31,6 +31,7 @@ test('offline: harvest and observation are saved and each confirmation says «sa
 test('the Demo farm is never sent anywhere: its confirmation has no «will be sent» line', async ({ page }) => {
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();     // «load the demo» from the welcome screen
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.getByTestId('quick-open').click();
   await page.getByTestId('quick-observe').click();
   await page.getByRole('button', { name: 'Κάτω Κάμπος' }).click();

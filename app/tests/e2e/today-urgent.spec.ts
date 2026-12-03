@@ -6,6 +6,7 @@ test('the urgent card opens the wait explanation of its own planting', async ({ 
   await page.clock.setFixedTime(new Date('2026-11-23T10:00:00Z'));
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await expect(page.getByTestId('urgent')).toContainText('Άγνωστη αναμονή');
   await expect(page.getByTestId('urgent-action')).toHaveText('Δείτε γιατί');
   await page.getByTestId('urgent-action').click();

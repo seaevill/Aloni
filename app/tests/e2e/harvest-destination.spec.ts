@@ -6,6 +6,7 @@ test.use({ viewport: { width: 375, height: 812 } });
 test('the worker says where the crates went: two big tiles, a direct dispatch asks for NO receiver name or phone (hata-68: owner only); the choice stays on the phone and never on the synced row', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
   await page.getByTestId('worker-tab-harvest').click();

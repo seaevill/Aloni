@@ -85,6 +85,7 @@ test('the harvest form: every target is at least 56 px, one primary button', asy
 test('escape attempt: the probe catches a second primary button, a 40 px button and a nameless one', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.evaluate(() => {
     const main = document.querySelector('main')!;
     for (const [id, css] of [['p1', ''], ['p2', ''], ['low', 'min-height:0;height:40px']] as const) { const b = document.createElement('button'); b.className = 'btn'; b.dataset.testid = id; b.textContent = id; if (css) b.setAttribute('style', css); main.append(b); }
