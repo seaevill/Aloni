@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1014",
-    "sha": "83452ec5991f16220ccd244d65807f1b4ea25724",
-    "takim": "aloni-gelistirme (hata-105)",
-    "karar": "ONAY. Bu kayıtta sayılan koşular: #1011 ONAY; #1012 RED (durum.json 195 kayıt çiftlenmiş), ONAY; #1013 RED (defter satırı yok), ONAY; #1014 ONAY (fbebedb), RED (main birleştirmesinden sonra e2e 2/3 kararsız çift; yeniden koşturma düzeltme sayılmadı, hata-109), ONAY; #1015 ONAY."
+    "pr": "1018",
+    "sha": "ab26f619d19ffed0244d69fd1a7c4bfd3835d223",
+    "takim": "aloni-gelistirme (hata-108)",
+    "karar": "ONAY. Bu kayıtta sayılan koşular: #1017 ONAY; #1018 ONAY (main birleştirmesinden sonra ab26f61'de teyit)."
   },
   "denetim_sayaci": {
-    "onay": 150,
+    "onay": 152,
     "red": 16
   }
 }
