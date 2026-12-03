@@ -205,3 +205,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-03 (#1023): Kodsuz kapatmada geliştiricinin ölçmediği senaryoyu kendin ölç (ör. ilaçlama kaydı yeni bir Επανείσοδος satırı doğuruyor mu, ilk karede mi çiziliyor); sonuç cümlesi zayıf ölçümü (kısmalı gözlem, 2 kare) olduğundan iyimser anlatıyorsa not et.
 
 - 2026-12-03 (#1024): Kapatılıp kayıt PR'ına taşınan bir PR'da taşınan satırı kaynağıyla bayt bayt karşılaştır (`git diff` çıktılarını eşitle); kayıt metni yeniden yazıldıysa yeni metnin daha dürüst mü yoksa iddiayı büyüten mi olduğuna bak.
+
+- 2026-12-03 (#1025): Kanca testinde preact/hooks taklidi setState ile yeniden çizmiyorsa eski kapanış (stale closure) hataları görünmez; «okuma dönmeden yazılan değer korunur» gibi bir iddiayı kendi küçük sınamanla (okumadan önce yaz, sonra okuma dönsün; yaz ve hemen kapat) dene.
+- 2026-12-03 (#1027): Küresel bir «çiftlik değişince sayfayı kapat» etkisi eklenen PR'da, geliştiricinin bir testte düzelttiği yarışın aynı örüntüsünü bütün spec'lerde ara (Demo yükle → hemen sayfa aç); CI'nın tek shard'ında deterministik düşüş görürsen yeniden koşturma, örüntüyü göster.
+- 2026-12-03 (hata-90 kanıtı): Bir kanıtı doğrularken kontrol deneylerini kendin kur (aynı rolle düz INSERT, ON CONFLICT'li INSERT, sahip ile aynı op) ve önerilen düzeltmeyi geri alınan bir işlemde dene; tanım korumasının (md5) yeni fonksiyonu gerçekten kapsayıp kapsamadığına ayrıca bak.

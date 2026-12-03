@@ -2371,9 +2371,43 @@
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null,
-      "not": "SQL sırası (Bora «birer birer»): #922 (0043) ve ev-38 (0044) Bora'nın birleştirmesini bekliyor; bu iş onlardan sonra gelir, numarası o zaman verilir. Kırmızı test SQL dosyasından önce yazılır ve PR'a girer.",
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "KANITLANDI (yalnız kanıt, PR yok; bekçi kendi yerel PostgreSQL'inde bağımsız doğruladı). İşçinin Παρατήρηση kaydı apply_ops'ta 42501 ile reddediliyor: apply_one (SECURITY INVOKER) `on conflict (id) do nothing` ile yazıyor (0012:65), bu SELECT ister; observations_select yalnız sahibe açık (0019:106-109), işçide yalnız INSERT var (0004:79). Sahip kontrolü applied; işçinin düz INSERT'i çalışıyor; yalnız işçiye kendi satırını okuma hakkı eklenince applied (neden doğrulandı). İlk eşitlemeden (0009) beri her işçi gözlemi reddedilmiş olabilir; üretimdeki sayı bilinmiyor (RUNBOOK §19, Bora çalıştırır). Telefon: kayıt silinmiyor, outbox'ta «rejected» kalıyor ama işçi «kaydedildi» görüyor (hata-125). Kırmızı test dalda: 1203-hata-90-observation-red 6e0a39c (supabase/tests/hata90_worker_observation.sql). Önerilen düzeltme (yazılmadı): insert dalında ON CONFLICT yerine düz insert + yalnız `<tablo>_pkey` için unique_violation yutulur; işçiye okuma hakkı verilmez. Rapor: docs/reviews/2026-12-03-hata-90-proof.md.",
+        "pr": null,
+        "dal": "1203-hata-90-observation-red"
+      },
+      "not": "SQL sırası (Bora «birer birer»): #922 (0043) ve ev-38 (0044) Bora'nın birleştirmesini bekliyor; bu iş onlardan sonra gelir, numarası o zaman verilir. Kırmızı test SQL dosyasından önce yazılır ve PR'a girer. · 2026-12-03 (kanıt sonrası): migration EN YENİ apply_one tanımından türetilir (0043/#922 ve 0044/#973 dalı; ev-38 `conflict:` 40001 dahil), search_path «public, private» korunur, apply_one için kendi md5/prosecdef/proconfig tanım koruması eklenir (0037'nin koruması apply_one'ı kapsamıyor). Dalın kırmızı testi PR'a girer. Reddedilmiş eski gözlemlerin yeniden gönderilmesi hata-126.",
       "gosterim": false
+    },
+    {
+      "id": "hata-125",
+      "baslik": "[Veri görünürlüğü, işçi] Sunucunun reddettiği kayıt işçi telefonunda hiç görünmüyor: RejectedList ve SyncChip yalnız sahip kabuğunda (App.tsx:94), işçi App.tsx:90'da erken dönüyor; işçi «kaydedildi» bildirimini görüyor (WorkerApp.tsx:158), kayıt telefonda «rejected» kalıyor ve kimse fark etmiyor (hata-90'ın kanıtında işçinin her Παρατήρηση kaydı böyle reddediliyor). İşçi kabuğunda reddedilen kayıt sayısını ve ne yapılacağını gösteren tek satır; önce kırmızı test. Yeni Yunanca metin yok: mevcut sync.refused.one/other, rejected.what.*, rejected.fix.tell_owner, rejected.kept kullanılır. claim_job «taken» akışı (WorkerApp.tsx:82) aynen kalır. Kayıt silinmez, yeniden gönderilmez.",
+      "kaynak": "hata-90 kanıtı (telefon tarafı), sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1029): işçi kabuğunda reddedilen kayıt satırı (role=alert): sayı, ne reddedildi, «sahibe söyleyin; kayıt kaybolmadı». claim_job «taken» sayım dışı (kendi satırı var). Yalnız red varken çizilir (ilk karede yer kaplamaz), sahip listesiyle aynı SYNC_CONNECTED kapısı, yeniden yüklemede durur; kayıt silinmez, yeniden gönderilmez. Kırmızı-önce e2e gerçek outbox → apply_ops 42501 → markRejected yolunu sürer (yalnız sunucu taklit). hi.json'a ajanın yazdığı tek cümle (rejected.fix.tell_owner; hi-coverage testi zorunlu kıldı; DECISIONS 2026-11-19 «προς έλεγχο» kuralı içinde); rejected.what.* Hintçede Yunancaya düşer. Bütçeler yükseltilmedi; ilk yük +105 B. Eksik (sonraki iş): docs/i18n/hi-review.md satırı ve hi-print.html yeniden üretimi.",
+        "pr": 1029
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-126",
+      "baslik": "[Veri, hata-90 migration'ına bağlı] hata-90 düzeltmesi üretime YÜKLENDİKTEN sonra, işçi telefonlarında «rejected» kalan gözlem (observations) op'ları bir kez yeniden gönderilsin: yalnız tablo observations ve kod 42501 / «row-level security» nedeniyle reddedilenler; başka hiçbir ret yeniden denenmez; aynı op iki kez sunucuya yazılmaz (op id korunur, sunucu «duplicate» der). Önce kırmızı test. Migration yüklenmeden birleşmez (yoksa yine reddedilir ve ekran yanlış umut verir).",
+      "kaynak": "hata-90 kanıtı, sağ kol 2026-12-03",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false,
+      "not": "Ön koşul: hata-90 migration'ı birleşti ve Bora yükledi (RUNBOOK kontrolü)."
     },
     {
       "id": "hata-91",
@@ -3811,9 +3845,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1025, bir RED turundan sonra): depo/su değerleri useSprayCalcDefaults kancasında; yalnız kullanıcı değiştirince ve okunduğu çiftliğin anahtarına kaydedilir; sayfa o çiftliğin okuması bitmeden çizilmez (okumadan önce yazma yolu yok); aynı vuruşta iki alan ref ile korunur; okuma hatasında alanlar boş açılır, hiçbir şey yazılmaz. Birim testleri (gerçek kanca) eski kancada kırmızı, yenide 9/9. İlk RED: «okumadan önce yazılan korunur» iddiası yanlıştı (eski kapanış). Αναίρεση yolu e2e'si koruma testi, kırmızı-önce değil (açıkça yazıldı). İlk yük +164 B.",
+        "pr": 1025
+      },
       "gosterim": false
     },
     {

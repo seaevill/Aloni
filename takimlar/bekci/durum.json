@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1024",
-    "sha": "163d55a7493041b700d34601d028a602f12eabe7",
-    "takim": "aloni-gelistirme (kayıt #6)",
-    "karar": "ONAY. Bu kayıtta sayılan koşular: #1024 ONAY (kayıt: hata-111/112 tamam, hata-113/114 sırada; #1023 içeriği bayt bayt aynı taşındı)."
+    "pr": "1029",
+    "sha": "14bc6c8aa6fbf42e20d7a57e451e85b3f0717a4c",
+    "takim": "aloni-gelistirme (hata-125)",
+    "karar": "ONAY. Bu kayıtta sayılan koşular: #1025 RED (57d77cf), #1025 ONAY (2bf2c55), #1025 ONAY (93ada64); #1026 ONAY (352a91e), #1026 ONAY (2ac86ff); #1027 RED (e511b3e, CI: season-calendar); hata-90 kanıtı DOĞRULANDI; #1029 ONAY (14bc6c8)."
   },
   "denetim_sayaci": {
-    "onay": 157,
-    "red": 16
+    "onay": 163,
+    "red": 18
   }
 }
