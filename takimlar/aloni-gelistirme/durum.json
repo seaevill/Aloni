@@ -136,7 +136,7 @@
     },
     {
       "id": "hata-70",
-      "baslik": "[Hata, görünürlük] «Bilinmeyen» kesik kenarı #dedcd2 = 1,37:1 (en az 3:1) ve Güneş modunda da değişmiyor; kırmızı Σήμερa'da 3 anlamda (REI, bekleyen özeti, sipariş açığı saati). Kenar #7a4f00 (7,1:1) Güneş modu dahil; sipariş simgesi mürekkep renginde kasa; kontrast koruması metin dışı çiftlere (≥3:1) ve Güneş moduna genişler. Kaynak: grafik tasarımcı F2/F4.",
+      "baslik": "[Hata, görünürlük] «Bilinmeyen» kesik kenarı #dedcd2 = 1,37:1 (en az 3:1) ve Güneş modunda da değişmiyor; kırmızı Σήμερα'da 3 anlamda (REI, bekleyen özeti, sipariş açığı saati). Kenar #7a4f00 (7,1:1) Güneş modu dahil; sipariş simgesi mürekkep renginde kasa; kontrast koruması metin dışı çiftlere (≥3:1) ve Güneş moduna genişler. Kaynak: grafik tasarımcı F2/F4.",
       "kaynak": "pe-2 kanıt ve uzman kurulu 2026-12-01/02 (arşiv dalı 1201-pe-kanit; council: scratchpad, sabah raporuna girer)",
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
@@ -544,7 +544,7 @@
     },
     {
       "id": "hata-52",
-      "baslik": "[Hata, veri] Yedeğin indirilmesi BAŞLAR başlamaz «yedek alındı» sayılıyor (backup/export.ts:11-13 → markBackupDone): iPhone kaydetme penceresi iptal edilse de Σήμερa yedek hatırlatması 7 gün kalkıyor (kalite F2). Yedek ancak dosya kaydedildiği doğrulanınca (paylaşım sonucu ya da «Το αποθήκευσα» dokunuşu, dosya adı ve boyutuyla) sayılmalı. Kırmızı test önce.",
+      "baslik": "[Hata, veri] Yedeğin indirilmesi BAŞLAR başlamaz «yedek alındı» sayılıyor (backup/export.ts:11-13 → markBackupDone): iPhone kaydetme penceresi iptal edilse de Σήμερα yedek hatırlatması 7 gün kalkıyor (kalite F2). Yedek ancak dosya kaydedildiği doğrulanınca (paylaşım sonucu ya da «Το αποθήκευσα» dokunuşu, dosya adı ve boyutuyla) sayılmalı. Kırmızı test önce.",
       "kaynak": "pe-1 kanıt paketi 2026-12-01 (arşiv dalı 1201-pe-kanit, docs/urun/pe-2026-12/)",
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
@@ -3478,7 +3478,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "Birleşti (#1001, 356c8d9): «+» düğmesinin kaçma/gizlenme davranışına kendi e2e'si (320/375 px, kontrollü kutu; gerçek Σήμερa'da hiç gizlenmiyor). Gizleme koşulu kapatılınca 2, kayma kaldırılınca 5 test kırmızı. Bulgu: sahibin Παρατήρηση'ye tek girişi bu «+» → hata-103.",
+        "sonuc": "Birleşti (#1001, 356c8d9): «+» düğmesinin kaçma/gizlenme davranışına kendi e2e'si (320/375 px, kontrollü kutu; gerçek Σήμερα'da hiç gizlenmiyor). Gizleme koşulu kapatılınca 2, kayma kaldırılınca 5 test kırmızı. Bulgu: sahibin Παρατήρηση'ye tek girişi bu «+» → hata-103.",
         "pr": 1001
       }
     },
@@ -3763,13 +3763,37 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR açıldı: kayıt, Σήμερα'nın bütün okuyucuları yeni veri sürümünü okuyana kadar bekliyor (dataSettled, useSubmit düğmeyi kilitli tutar); yükleme satırının verisi modül önbelleğinden başlıyor. rAF e2e main'de kırmızı (history-open 70 px), düzeltmeyle yeşil; ilk yükleme +253 B.",
+        "sonuc": "Birleşti (#1020): sahip hasat formu kaydı yazdıktan (Dexie + outbox) SONRA ekrandaki bütün okuyucular yeni sürümü okuyana kadar bekler (dataSettled, en çok 1,5 sn; düğme kilitli), sonra Σήμερα ilk karede tam ve doğru cümleyle çizilir; yükleme satırı çiftlik kimliğiyle anahtarlı modül önbelleğinden başlar. Önce: «history-open» 70 px kayıyordu ve ilk karede yanlış «Σήμερα δεν έχει γραφτεί καμία κοπή» cümlesi görünüyordu. Form ≈0,2–0,3 sn daha açık kalır. İlk yükleme +253 B.",
         "pr": 1020
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-111",
+      "baslik": "[Kullanılabilirlik] hata-110'un düzeltmesi (kayıt yazıldıktan sonra await dataSettled(), sonra onDone) yalnız sahip hasat formunda; sahip ilaçlama (SprayForm), iş (Δουλειά) ve gözlem (Παρατήρηση) formlarında aynı «veri sürümü++ + onDone» deseni var: Σήμερα eski satırlardan çizilip kademeli uzayabilir. Her form için önce ölç (rAF e2e, hata-110-today-no-shift deseni); kayıyorsa aynı tek satırlık bekleme, kaymıyorsa o form için dokunma. Kayıt beklemeden ÖNCE yazılmış olmalı; düğme kilitli; hiçbir şey gizlenmez.",
+      "kaynak": "hata-110 (#1020) geliştirici notu, sağ kol 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-112",
+      "baslik": "[Güvenlik kuralı 4, küçük] Çiftlik değiştirilirken (Demo ↔ gerçek çiftlik) LoadsLine bağlı kalırsa useState başlangıcı yalnız ilk bağlanmada çalıştığı için bir kare boyunca önceki çiftliğin yüklemeleri görünebilir (bekçi #1020 notu; main'de de vardı). Önce kırmızı e2e/birim: çiftlik değişiminden sonraki ilk karede önceki çiftliğin verisi yok; düzeltme: veri çiftlik kimliği eşleşmezse çizilmez (boş/yükleniyor). Başka ekranlarda aynı desen (çiftliğe bağlı yerel state) varsa listele, yalnız LoadsLine'ı düzelt.",
+      "kaynak": "bekçi #1020 notu, sağ kol 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     }
   ],
