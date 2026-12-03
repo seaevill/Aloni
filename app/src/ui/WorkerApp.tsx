@@ -96,10 +96,14 @@ export function WorkerApp() {
   useEffect(() => { if (obsFailed > 0) document.querySelector<HTMLElement>('[data-testid="observe-error"]')?.focus(); }, [obsFailed]);
   if (!me || (real && !(AUTH_ENABLED && session.value))) return null;
 
-  const mine = (jobs.rows ?? []).filter((j) => j.kind === 'spray' && j.worker_id === me.id && !held.includes(j.id));
+  // q-2g: the nine tables above are read one by one; a job card drawn before the last read has no product, no field and no lock, and the page grows as each read answers (and «no jobs» shows first).
+  // Draw no job until every read has answered (a failed read counts as answered: that case is unchanged).
+  const settled = [workers, jobs, links, plantings, sprays, crops, products, labels, parcels].every((r) => r.rows !== null || r.failed);
+  const jobRows = settled ? (jobs.rows ?? []) : [];
+  const mine = jobRows.filter((j) => j.kind === 'spray' && j.worker_id === me.id && !held.includes(j.id));
   const open_ = mine.filter((j) => j.status === 'planned' && !queued.includes(j.id));
   // the shared board (Demo practice view): an open job nobody has yet. Taking it sets the worker on the job; the first to take it wins (the job is read again right before the write).
-  const free = (jobs.rows ?? []).filter((j) => j.kind === 'spray' && j.status === 'planned' && !j.deleted_at && !j.worker_id);
+  const free = jobRows.filter((j) => j.kind === 'spray' && j.status === 'planned' && !j.deleted_at && !j.worker_id);
   const take = async (job: Row) => {
     if (real) { if (!claiming.includes(String(job.id))) { await putRpc(db, farm, 'claim_job', String(job.id), { p_job: job.id }); dataVersion.value++; } return; }   // real farm: the server alone decides who was first; the job moves to «mine» when the answer comes back
     const now = (await db.jobs.get(job.id));
@@ -192,7 +196,7 @@ export function WorkerApp() {
       {tabId === 'jobs' && (
         <>
           <h2>{t('worker.jobs')}</h2>
-          {open_.length === 0 && <p class="muted" data-testid="worker-nojobs">{t('worker.noJobs')}</p>}
+          {settled && open_.length === 0 && <p class="muted" data-testid="worker-nojobs">{t('worker.noJobs')}</p>}
           {JOB_GROUPS.map(([gk, glabel]) => groups[gk].length > 0 && (<section key={gk}><h3 class={gk === 'overdue' ? 'late' : undefined} data-testid={`worker-group-${gk}`}>{t(glabel)} <span class="count">{groups[gk].length}</span></h3>
           {groups[gk].map((j) => (
             <div class={lockOf(j).state === 'none' ? 'card job' : 'card job locked'} key={j.id} data-testid="worker-job"><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
