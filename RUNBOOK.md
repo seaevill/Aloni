@@ -331,3 +331,17 @@ select m.farm_id, m.user_id, w.name, w.deleted_at from public.farm_members m joi
    and not exists (select 1 from public.invitations a where a.farm_id = m.farm_id and a.accepted_by = m.user_id and a.accepted_at > w.deleted_at);
 ```
 **Sonuç ne demek:** listede çıkanlar, 0043 yüklenince **erişimi kapanacak** (arşivlediğin) işçilerdir; açık davetleri biter, planlı işleri üzerlerinden alınır (geçmiş kayıt durur). **Hepsi ayrılmış işçilerse** bana «hepsi ayrılmış» yaz. **Hâlâ çalışan biri varsa yüklemeyi başlatma**, bana «biri hâlâ çalışıyor» yaz.
+
+## 19. İşçinin gözlemleri (Παρατήρηση) sunucuya ulaşıyor mu? (salt okunur; sen çalıştırırsın)
+**Neden:** 2026-12-03'te ekip, işçi telefonundan gönderilen **gözlem** kayıtlarının sunucu tarafından reddedildiğini yerel bir veritabanında kanıtladı (hata-90). İşçinin telefonu «kaydedildi» der ama kayıt sana hiç gelmez. Düzeltme yeni bir SQL dosyası ister ve #922 (0043) ile #973 (0044) yüklendikten **sonra** sıraya girer. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`). İsim göstermez, yalnızca sayı verir.
+
+```sql
+select (select count(*) from public.farm_members where role = 'worker' and active) as active_workers,
+       (select count(*) from public.observations o
+          join public.farm_members m on m.farm_id = o.farm_id and m.user_id = o.created_by and m.role = 'worker') as worker_observations,
+       (select count(*) from public.observations) as all_observations;
+```
+**Sonuç ne demek:**
+- **`active_workers = 0`** → hiçbir işçi kendi hesabıyla bağlanmamış; kaybolan gözlem yok.
+- **`active_workers` 0'dan büyük, `worker_observations = 0`** → işçilerin girdiği gözlemler (girdilerse) sana ulaşmamış. İşçilere «Παρατήρηση» girip girmediklerini sor. Girdilerse kayıtlar **hâlâ onların telefonunda** duruyor: işçi telefonlarında uygulamayı **silme**, tarayıcı verisini **temizleme**. Düzeltme yüklendikten sonra o kayıtların yeniden gönderilmesi ayrı bir iş olarak hazırlanacak.
+- Üç sayıyı bana gönder; başka bir şey yapma.
