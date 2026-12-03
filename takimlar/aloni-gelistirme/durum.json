@@ -2602,9 +2602,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR açık (#1009), bekçi bekliyor. Genel satır «άγνωστο» (el/tr/en), neden yalnız ürün satırında; `changed` için uygulamanın mevcut «Άλλαξε μετά την υπογραφή» ifadesi kullanıldı (yeni terim yok, bekleyen_kararlar gerekmedi). Birim + e2e önce kırmızı; ilk yükleme 207.208 gzip (bütçe 209.000). Gösterim; kapı değişmedi.",
+        "pr": 1009
+      },
       "gosterim": true
     },
     {
