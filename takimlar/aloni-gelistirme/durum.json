@@ -3779,9 +3779,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Kodsuz kapatıldı (#1023, kayıt): hata-110 rAF ölçümüyle (375 px, sezon Demo, kaydın kendi işaretinden +1 sn) Παρατήρηση, Δουλειά ve Νέος ψεκασμός sonrası Σήμερα 0 px kaydı (6× CPU kısmada iş ve ilaçlama yine 0 px; gözlemin kısmalı ölçümü zayıf, açıkça yazıldı). Düzeneğin duyarlılığı gösterildi (hasattaki bekleme kaldırılınca hata-110 testi kırmızı). Hasattaki kayma genel desenden değil, hasata özgü aşamalı cümle ve yükleme satırından geliyormuş.",
+        "pr": 1023
+      },
       "gosterim": false
     },
     {
@@ -3791,13 +3795,37 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR #1022 açık (49e213e4). Önce kırmızı: tests/unit/loads-farm-switch.test.ts main kodunda 4 testten 2'si düşüyor (çiftlik değişiminin ilk karesinde önceki çiftliğin yüklemeleri çiziliyordu); düzeltmeyle 4/4. useLoadsData durumu artık {çiftlik, veri}; başka çiftliğin verisi hiç döndürülmez (yok ise boş/yükleniyor). tsc, eslint, vitest 1612 geçti, hata-110-today-no-shift ve dv-10-loads-line 7/7. Aynı desen başka ekranlarda PR gövdesinde listelendi, düzeltilmedi (ilk bakılacak: SprayCalcSheet.tsx:27, yazıyor).",
+        "sonuc": "Birleşti (#1022): useLoadsData durumu {farm, data}; veri yalnız çiftlik kimliği şimdikiyle eşleşince çizilir, yoksa o çiftliğin önbelleği ya da hiçbir şey. Birim testi (gerçek hook, çiftlik değişimi boyunca her çizim) main'de 2/4 kırmızı, düzeltmeyle 4/4. PR «kullanıcı yolu yok» dedi; bekçi dar bir yol buldu (Άλλα'da Demo'yu kaldır → 5 sn içinde Σήμερα'ya geç → «Αναίρεση»: loadDemo Σήμερα bağlıyken çiftliği değiştirir); düzeltme tam bunu kapatıyor, e2e'si hata-113 ile. hata-110 kaymasızlığı korundu. Aynı desenin başka yerleri PR gövdesinde listeli (hata-114).",
         "pr": 1022
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-113",
+      "baslik": "[Veri, küçük] app/src/ui/SprayCalcSheet.tsx:26-27: kaydetme etkisi `[farm, tank, water]` yükleme bitmeden çalışıyor. (a) Sayfa açılınca ilk çizimde tank='' su='' ile putLocal yapılıyor; okuma dönmeden sayfa kapanırsa çiftçinin yazdığı depo hacmi ve dekar başı su silinir (kanıtlanmadı, koddan okundu). (b) Sayfa açıkken çiftlik değişirse eski çiftliğin değerleri yeni çiftliğin anahtarına yazılır (güvenlik kuralı 4; bekçi #1022: «büyük olasılıkla, yarışa bağlı»). Kullanıcı yolu: Άλλα'da Demo'yu kaldır → 5 sn içinde başka ekrana geç → «Αναίρεση» (geri al bildirimi küresel). Bu yol için LoadsLine'ın (hata-112) e2e'sini de ekle (MutationObserver ile her çizim; ilk karede gerçek çiftliğin yükleme satırı yok). Önce kırmızı test (birim: aç-hemen-kapat sonrası kayıtlı değer duruyor; çiftlik değişiminde yeni çiftliğin değeri değişmiyor); düzeltme: yalnız o çiftlik için yükleme bittikten sonra ve kullanıcı değiştirince kaydet. Doz hesabına (sprayCalc) dokunma.",
+      "kaynak": "hata-112 (#1022) geliştirici notu + sağ kol kod okuması, 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-114",
+      "baslik": "[Güvenlik kuralı 4, tarama] #1022 PR gövdesindeki liste: çiftliğe bağlı veriyi çiftlik kimliği olmadan state'te tutan ekranlar (useRows.ts:27-39, useWeather, TodayDone, StoreStock, HarvestHistory, TomorrowSheet, Photos, WaterCard, CropPace, Money, Customers, RecurringJobs, SeedCard, FertPlanCard, FieldWorkCard, KaekCard, WorkerCard, TomorrowNotes). Önce yalnız ölç ve sınıfla: (1) çiftlik değişimi sırasında bağlı kalabiliyor mu (gerçek kullanıcı yolu), (2) eski çiftliğin verisini YAZIYOR mu (en kritik), (3) yalnız bir kare mi gösteriyor. Yazan ya da kullanıcı yoluyla görünen her biri için ayrı küçük iş öner (kırmızı test önce); yalnız teorik olanları tek DECISIONS satırıyla kapat. Bu işte kod değişmez (tarama + kuyruk önerisi).",
+      "kaynak": "hata-112 (#1022) geliştirici listesi, sağ kol 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     }
   ],
