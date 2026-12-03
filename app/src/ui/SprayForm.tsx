@@ -83,7 +83,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const today0 = athensToday(new Date()) ?? '';
   const freshLots = myLots.filter((l) => !(typeof l.expiry === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(l.expiry) && l.expiry < today0));   // not expired (an unreadable or missing expiry is not «expired»)
   useEffect(() => { if (productId && lotKey === undefined && freshLots.length === 1) setLotKey(String(freshLots[0]!.lot_key)); }, [productId, myLots.length]);   // only when there is exactly ONE lot that is not expired
-  const focusFirstError = () => { requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>('.msg.error[role="alert"]'); if (el) { el.scrollIntoView({ block: 'center' }); el.focus(); } }); };
+  const focusFirstError = () => { requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>('.msg.error[role="alert"]'); const typing = document.activeElement instanceof HTMLElement && document.activeElement.matches('input, textarea, select'); /* q-2e: a frame that lands late must not pull focus (and the first typed characters) away from a field the person has already tapped */ if (el && !typing) { el.scrollIntoView({ block: 'center' }); el.focus(); } }); };
   const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
   const save = async (more: boolean) => {
     const rec = more ? rMix : r;
