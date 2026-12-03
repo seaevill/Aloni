@@ -3779,9 +3779,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Ölçüldü, kod değişmedi (yalnız belge PR'ı): hata-110 deseniyle (rAF, kaydedildi işaretinden +1 sn, 375 px, Chromium, sabit saat, sezon Demo) sahip Gözlem, Δουλειά ve Νέος ψεκασμός formlarında «history-open» ve «below-notice» satırlarının kayması 0 px (her biri 2 tekrar, 6 kat CPU kısmada da 0 px). Aynı ölçüm hasatta, bekleme kaldırılınca 4 px verdi: yöntem duyarlı. Eşik 1 px olduğundan üç forma da dokunulmadı, test eklenmedi.",
+        "pr": 0
+      },
       "gosterim": false
     },
     {
