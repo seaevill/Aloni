@@ -185,3 +185,11 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-03 (#1008): mergeable_state «dirty» ise CI hiç koşmaz; yalnız «Workers Builds» görünmesi yeşil CI değildir.
 
 - 2026-12-03 (#1008): Bütçe testlerinde CI'ın hangi tarayıcıyı koştuğunu önce ci.yml'den doğrula ve o tarayıcının bütçe girdisini esas al; yerel yedek tarayıcının sınırını değil.
+
+- 2026-12-03 (#1012): durum.json değişen PR'da önce `sirada` kayıt sayısını, benzersiz id sayısını ve sırayı main ile karşılaştır; ajan dosyayı yeniden yazınca 195 kayıt çiftlenmişti, satır farkı küçük görünmeyince ilk ipucu pr-size'dı.
+
+- 2026-12-03 (#1007, #1011): gh api'de `{owner}/{repo}` yer tutucusu repo taşındığı için 403 verebilir; her zaman açık `repos/seaevill/Aloni/...` yolu kullan.
+
+- 2026-12-03 (#1015): Kodsuz kapatma PR'ında geliştiricinin kanıtını main kaynağında satır satır doğrula (ör. hash yazımı kalmadı mı, uygulama yalnız popstate mi dinliyor: grep); yalnız koşu sayısına güvenme.
+
+- 2026-12-03 (#1014): «Kararsız test» iddiası için aynı testin bu değişikliğe dokunmayan başka bir dalın CI koşusunda da düştüğünü göster (koşu numarasıyla); yeniden koşturmanın yeşili kanıt değildir, kararı yeni SHA'nın ilk tam koşusuna dayandır.

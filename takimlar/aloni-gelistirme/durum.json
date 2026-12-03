@@ -2618,11 +2618,11 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR açık (#1014), bekçi bekliyor. Karar: ekrandaki para her dilde Yunanca biçimde (1.250,50 €); ayrıştırıcı genişletilmedi, «1.250» / «1,250» / «1,250.50» yine reddedilir. CSV ve yazdırma zaten Yunanca biçimdeydi, değişmedi. Doz/miktar/alan İngilizce noktayı korur. İlk yükleme main'e göre +4 bayt gzip.",
+        "sonuc": "Birleşti (#1014): para her dilde tek biçimde gösterilir «1.250,50 €» (İngilizce ekranda da; önce «1,250.50 €»). Ayrıştırıcı genişletilmedi: «1,250.50», «1.250», «1,250» yine reddedilir. Doz, miktar ve alan İngilizce ekranda noktalı kalır (test). İki eski birim testi uyumsuzluğu kodluyordu, DECISIONS gerekçesiyle değişti. İlk yükleme +4 B.",
         "pr": 1014
       },
       "gosterim": false
@@ -2634,9 +2634,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "Birleşti (#1011, f3d4234): Demo yüklenince Σήμερα'da her zaman takılı duran gizli role=status bölgesi bir kez «Η επίδειξη φορτώθηκε.» der (more.demoLoaded anahtarı geri geldi), odak Σήμερα başlığına gider; e2e: duyuru bir kez, sonra boş. İlk yükleme 207.442 B gz (bütçe 209.000).",
+        "pr": 1011
+      },
       "gosterim": false
     },
     {
@@ -2646,11 +2650,11 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "PR açıldı. Birebir kopya (ad ve gövde) tek test silindi: «unsigned next to changed». «changed» çifti birebir değil (adların kuyruğu farklı, bir satırda yorum var; assertion'lar aynı) olduğu için kural gereği ikisi de duruyor; ikincisini silmek istenirse tek satırlık ek iş. wait-cause.test.ts 12→11 test, 21→20 expect; tüm unit: 1601 geçti, yalnız stable-build.test.ts sandbox'ta vite modülü bulunamadığı için düştü (bu işle ilgisiz).",
+        "sonuc": "Birleşti (#1013): birebir kopya «unsigned next to changed» testi silindi (12→11 test). «changed» çiftinin adları farklı, gövdesi aynı; bekçi izniyle bırakıldı (kapsam aynı, yalnız not).",
         "pr": 1013
       },
       "gosterim": false
@@ -2888,11 +2892,11 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "KAPATILDI, kod değişmedi (yalnız belge PR'ı; birleşince durum «tamam», yapılmadı). Ölçüm (yerel yapı, kaynak haritasından): update-*.js diye bir parça artık yok, ilk yükleme TEK `index` parçası (≈210 kB gz yerelde; CI ≈207,4 kB). İçinde Dexie ≈32,7 kB gz (~%16). Dexie ilk boyamadan ayrılamaz: main.tsx `await initDb()` bitmeden ilk ekranı çizmez, Σήμερα/işçi ekranı her şeyi db/repo sinyallerinden okur, yazma yolu (repo → Dexie) yüklenmeden kayıt kuyruğa alınamaz (kural c: sessiz kayıp yok) ve ilk oturum çevrimdışı garantisi (22 Kas) ilk ekranın veriye bağlı olmasına dayanır. Eşitleme motoru (engine+http+media+sync-apply+from-server+boot+runner) toplam ≈4,4 kB gz; bunun tamamını taşımak için run.ts/golive/backup/Rejected/GoLive sinyalleri ayrı dosyalara bölünmeli (bugün ui/states.tsx, App.tsx, Backup, Rejected statik import ediyor). Bundan sonra bile kazanç ≈4,4 kB < 5 kB hedef, 450 satır riski var ve eşitleme güvenliğine (kural c) dokunur; ayrıca üretim derlemesi LIVE kapalıyken eşitleme kodunu ağaç-silkelemeyle atmak bütçe testini kandırır (VITE_LIVE=true derlemesinde kazanç yok). Bütçe 209.000 aynı kaldı. Başka kazanç aranacaksa kaynak haritası ölçümü yeniden yapılmalı (bu koşuda ölçülmedi).",
+        "sonuc": "Kodsuz kapatıldı (#1012, belge): ilk yükleme artık tek `index` parçası (update-*.js yok); Dexie ≈32,7 kB gz ilk boyamada zorunlu (main.tsx initDb'yi bekler), ayrılabilir tek parça eşitleme motoru ≈4,4 kB gz (hedef ≥5 kB altında, eşitleme güvenliğine dokunur). Bütçe 209.000 değişmedi. Ayrıntı DECISIONS 2026-12-03.",
         "pr": 1012
       },
       "gosterim": false
@@ -3711,13 +3715,37 @@
       "onay": "Bora 1 Aralık 2026 (sohbet): «tam yetkiye sahipsin»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-03",
-        "sonuc": "Kod değişikliği yok (yalnız kayıt PR'ı): yarış zaten kapanmış. main 4120b216'da test artık location.hash yazmıyor; history.replaceState ile adresi yazıyor (hata-44/#942 ile geldi, hash yazımı popstate tetikleyip açık sayfayı kapatıyordu). Test 20 kez (--repeat-each=20, 4 işçi) 20/20 yeşil, ayrıca dosyanın tamamı 35/35 (tek işçi, 5 tekrar), Chromium yedeği. Önceki hâlde kırmızı üretilemedi. closeSheetAndSettle yardımcısı başka testlerde kullanılıyor; bu testin kanıtı (sayfa adresi yenilemeden sonra sayfayı geri getirir) değişmedi.",
+        "sonuc": "Kodsuz kapatıldı (#1015, kayıt): açık sayfanın üstüne location.hash yazma kalıbı #942 (hata-44) ile history.replaceState'e dönmüştü (popstate yok, yarış yok); güncel main'de test 20/20 (4 işçi) ve dosya 35/35 (tek işçi) yeşil. Testin kanıtı aynı.",
         "pr": 1015
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-108",
+      "baslik": "[Operasyon, ilk yükleme] Bütçe payı ≈1,5 kB kaldı (CI 207.442 / 209.000); bir sonraki özellik PR'ı bütçeyi kırabilir. Önce modül başına ölç (rolldown kaynak haritası, main ile aynı yapı; ev-54 defter notundaki yanlış atfa dikkat), en büyük 15 modülü PR gövdesine yaz. Sonra ilk boyamada gerekmeyen bir ekranı (ör. Ταμείο, Αρχείο ψεκασμών, Ρυθμίσεις alt sayfaları) tembel yüklemeye al: yalnız ≥3 kB gz kazanç VE 22 Kasım çevrimdışı ilk oturum kuralı (parça SW önbelleğinde, uçak modunda açılıyor: e2e) VE logo takılması yok (boot-watchdog) ise. Bütçe yükseltilmez, test gevşetilmez. Koşullar tutmazsa sayılarla kodsuz kapat.",
+      "kaynak": "ev-54 (#1012) sonucu, sağ kol 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-109",
+      "baslik": "[Test, kök neden] WebKit CI'da ara sıra aynı koşuda birlikte düşen çift: hata-64-history-destination.spec.ts:10 (iki denemede de: Ιστορικό açılmıyor, 60 sn «harvest-breakdown-open Σπανάκι» bekliyor, sayfa Σήμερα'da kalıyor) + hata-47-tappable-rows.spec.ts:115 (yeniden denemede geçiyor). Kanıt: CI koşuları 47012300707 (ev-43, 01:31Z) ve 47036924803 (#1014, 69a2a59); aynı kod main'de ve önceki SHA'da yeşil. İki denemenin birlikte düşmesi parça (shard) bileşimine ya da zamana bağlılık düşündürüyor (kanıtlanmadı). Önce hata bağlamını oku (history-open hangi öğe, harvest-saved bildirimi tıklamayı mı yutuyor, fixClock), sonra kök nedeni düzelt. Gevşetme, ek yeniden deneme, uzun zaman aşımı yok (QUALITY 3b). Üretilemezse kanıtla BLOCKERS'ta kalır.",
+      "kaynak": "bekçi #1014 RED (CI), sağ kol 2026-12-03",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     }
   ],
