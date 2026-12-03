@@ -1,6 +1,5 @@
 import { t, type I18nKey } from '../i18n';
 import { Icon, type IconName } from './icons/Icon';
-import { Crops } from './Crops';
 import { Parcels, Today } from './screens';
 import { Stock } from './Stock';
 import { BackupBanner } from './Backup';
@@ -47,6 +46,9 @@ const TABS: Array<{ id: Tab; icon: IconName; label: I18nKey }> = [
 
 // Παραγγελίες is the fifth owner tab (dv-11); its screen is a separate chunk, imported right after the first screen like the other lazy screens.
 const OrdersTab = lazyScreen(() => import('./OrdersTab').then((m) => m.OrdersTab));
+
+// hata-108: the Φυτά tab screen (with its detail, calendar, pace and guide, ≈9 kB gz) is the same: out of the first load, imported right after the first screen, precached, and a failed fetch shows the retry button.
+const Crops = lazyScreen(() => import('./Crops').then((m) => m.Crops));
 
 export function App() {
   const screen = { today: Today, crops: Crops, parcels: Parcels, orders: OrdersTab, stock: Stock, more: More }[tab.value];
