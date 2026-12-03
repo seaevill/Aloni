@@ -3731,9 +3731,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-03",
+        "sonuc": "PR #1018: Crops (Φυτά) sekmesi tembel parça; ilk yükleme main 206.224 → dal 196.989 B gz (−9.235 B, aynı makine); CI'da ≈198.2 kB (pay ≈10,8 kB). Çevrimdışı e2e (ilk oturum + gerçek SW) ve yeniden dene yolu yeşil; bütçe 209.000 değişmedi.",
+        "pr": 1018
+      },
       "gosterim": false
     },
     {
