@@ -18,7 +18,11 @@ async function openWorker(page: Page, width: number) {
 }
 
 // every target in the worker app: id, width, height (an element with no size is not on screen)
-const measure = (page: Page) => page.getByTestId('worker-app').evaluate((app) => Array.from(app.querySelectorAll('button, summary, input:not([hidden])')).map((el) => {
+const measure = async (page: Page) => {
+  await page.waitForFunction(() => document.getAnimations().length === 0);   // q-2i: no press/release transition is still scaling a button (see the test below)
+  return measureNow(page);
+};
+const measureNow = (page: Page) => page.getByTestId('worker-app').evaluate((app) => Array.from(app.querySelectorAll('button, summary, input:not([hidden])')).map((el) => {
   const r = el.getBoundingClientRect();
   return { id: (el as HTMLElement).dataset.testid ?? `${el.tagName}:${(el.textContent ?? '').trim().slice(0, 16)}`, w: r.width, h: r.height };
 }).filter((s) => s.w > 0));
@@ -37,6 +41,18 @@ test('worker layout check catches a target under 72 px', async ({ page }) => {
   });
   expect(tooSmall(await measure(page))).toEqual(['smuggled 60']);
   expect(Object.keys(EXCEPTIONS).every((id) => id.length > 0 && EXCEPTIONS[id]!.length > 10), 'every exception has a written reason').toBe(true);
+});
+
+// q-2i: a released tray button is scaled back from its pressed .96 by a transition (ds/motion.css), and getBoundingClientRect counts the transform: 69.12 px mid-way, 71.x later, 72 once it rests.
+// The layout box (offsetHeight) is 72 the whole time, so the target is never smaller; the measurement waits for the browser's own signal (no transition running), it is not rounded or loosened.
+test('a worker button just released is measured at rest: 72 px, not mid-press', async ({ page }) => {
+  await openWorker(page, 390);
+  const tab = page.getByTestId('worker-tab-observe');
+  await tab.hover();   // waits until the button is stable (the page can still be settling), then the pointer rests on it
+  await page.mouse.down();
+  await expect.poll(() => tab.evaluate((el) => el.getBoundingClientRect().height)).toBeLessThan(MIN);   // held down: the press scale is on
+  await page.mouse.up();
+  expect(tooSmall(await measure(page)), 'released and measured at rest').toEqual([]);
 });
 
 for (const width of [320, 375, 390]) {
