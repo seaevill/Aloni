@@ -5,7 +5,7 @@ import { setup, spray } from './helpers/farm';
 // q-2e: after a refused save the spray form moves focus to the first error message in the NEXT animation frame. On a slow phone (or a slow CI runner) that frame can land after the person has already tapped
 // a field to correct it: focus was pulled away from the field and the first characters typed were lost (WebKit CI 2026-12-03: spray-more.spec.ts:7 and spray.spec.ts:122, the typed value was missing from a form that was otherwise intact).
 // Here the frame is held back by hand and let go right after the field is tapped: the late frame must leave focus where the person put it.
-// q-2l: the hold used to start at page load and to hand back `held.push(cb)` (1, 2, 3 ...) as the frame id. Preact cancels the id of its own frame 100 ms later, and those small numbers are ALSO the ids of the real frame requests
+// q-2l: the hold used to start at page load and to hand back `held.push(cb)` (1, 2, 3 ...) as the frame id. Preact (hooks, afterNextFrame) cancels the id of its own frame 35 ms later, and those small numbers are ALSO the ids of the real frame requests
 // Playwright makes for its «stable» check of a click: a cancel met Playwright's pending request, its check never came back, and the click waited 60 s (WebKit CI, spray-late-frame.spec.ts, setup()). So: the hold starts only after setup()
 // (the farm is built exactly as in every other spec), the ids it hands out are numbers no real frame request has (from 1e9), and a cancel of such an id drops the held frame, as a real browser would.
 test('a late frame after a refused save does not pull focus away from the field the person has just tapped', async ({ page }) => {
