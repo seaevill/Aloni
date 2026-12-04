@@ -13,6 +13,7 @@ import { reiByParcel, reiToday } from '../summary/rei';
 import { reiWhen } from './ReiLines';
 import { athensInstant, athensLocalNow, instantOf } from '../spray/time';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { CropIcon } from './ds';
 import { Icon } from './icons/Icon';
 import type { Row } from '../db/schema';
@@ -34,7 +35,7 @@ const MAIN = new Set(['growing', 'harvesting']);
 
 export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false }: { onDone: (saved: boolean) => void; farmId?: string; actorId?: string; big?: boolean }) {
   useFormMode(true);
-  const { busy, submit } = useSubmit();
+  const { busy, failed: saveFailed, submit } = useSubmit(true);
   const labelRows = useRows('label_uses'); const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const workers = useRows('workers');
   const roster = (workers.rows ?? []).filter((w) => !w.deleted_at);
   const [cutBy, setCutBy] = useState(actorId ?? '');       // a worker's own phone sends her roster entry; the owner picks
@@ -154,6 +155,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       <label class="field">{t('harvest.note')}
         <input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} />
       </label>
+      <SaveFailed failed={saveFailed} />
       <button class={big ? 'btn big' : 'btn'} data-testid="harvest-save" data-picked={planting ? '' : undefined} disabled={busy || blocked !== undefined} onClick={() => void submit(save)}>{t('harvest.save')}</button>
       <button class={big ? 'btn secondary big' : 'btn secondary'} data-testid="harvest-cancel" onClick={() => onDone(false)}>{t('product.cancel')}</button>
     </section>

@@ -1,4 +1,5 @@
 import { Bell } from './Bell';
+import { SaveFailed } from './SaveFailed';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { AUTH_ENABLED, DEMO_FARM_ID, SYNC_CONNECTED } from '../config';
@@ -64,11 +65,11 @@ export function WorkerApp() {
   const farm = activeFarm.value;
   const people = workers.rows?.filter((w) => !w.deleted_at && (real ? w.user_id === session.value?.user_id : w.name !== 'Bora')) ?? [];
   const me = people.find((w) => w.id === workerView.value) ?? people[0];
-  const [noticeSeen, setNoticeSeen] = useState(true);
+  const [noticeSeen, setNoticeSeen] = useState(true); const [ackFailed, setAckFailed] = useState(false);
   useEffect(() => { const w = workerLang(); if (w) void ensureLang(w).then(() => { lang.value = w; }).catch(() => undefined); return restoreOwnerLang; }, []);      // the worker's language lives only while this view is open
   useEffect(() => { workerSelf.value = me ? text(me.id) : undefined; }, [text(me?.id)]);
   useEffect(() => { void db.settings.get(`notice_seen_at:${text(me?.id)}`).then((r) => setNoticeSeen(r !== undefined)).catch(() => setNoticeSeen(false)); }, [text(me?.id)]);   // hata-142: a read that is refused = unknown = NOT seen: the card stays open (a worker who did confirm may see it again; accepted)
-  const ackNotice = async () => { await putLocal(db, `notice_seen_at:${text(me?.id)}`, new Date().toISOString()); setNoticeSeen(true); };
+  const ackNotice = async () => { try { await putLocal(db, `notice_seen_at:${text(me?.id)}`, new Date().toISOString()); setAckFailed(false); setNoticeSeen(true); } catch { setAckFailed(true); } };   // hata-143: a refused write is said, the card stays open (it was never confirmed)
   const [langOpen, setLangOpen] = useState(false);   // the four languages hide behind ONE button
   const [tabId, setTabId] = useState<'jobs' | 'harvest' | 'observe'>('jobs');
   const [lateReason, setLateReason] = useState(''); // «λόγος καθυστέρησης» for a time more than 7 days back
@@ -186,6 +187,7 @@ export function WorkerApp() {
       <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>
         <summary data-testid="worker-data-summary">{t('worker.data.title')}</summary>
         {DATA_LINES.map((k) => <p key={k}>{t(k)}</p>)}
+        {!noticeSeen && <SaveFailed failed={ackFailed} />}
         {!noticeSeen && <button class="btn secondary big" data-testid="worker-data-ack" onClick={() => void ackNotice()}>{t('worker.data.ack')}</button>}
       </details>
       {!real && <DemoRibbon />}

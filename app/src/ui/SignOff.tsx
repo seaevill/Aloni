@@ -8,6 +8,7 @@ import { athensToday } from '../plantings/planting';
 import { put } from '../repo';
 import type { Row } from '../db/schema';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 
 /** Records that an agronomist approved EXACTLY these label values (name + real date), with a note and an optional photo of the label or the signature. The app does not check the claim; editing any value removes it. */
 export function SignOff({ row, onDone }: { row: Row; onDone: () => void }) {
@@ -27,7 +28,7 @@ export function SignOff({ row, onDone }: { row: Row; onDone: () => void }) {
     setPhotoFailed(r.result === 'error');
     if (r.id) setPhotoId(r.id);
   };
-  const { busy, submit } = useSubmit();
+  const { busy, failed: saveFailed, submit } = useSubmit(true);
   const save = () => submit(async () => {
     const tooLong = note.trim().length > NOTE_MAX;
     const signed = tooLong ? undefined : withSignOff(row, by, on, new Date().toISOString(), { note, ...(photoId ? { photoId } : {}) });
@@ -55,6 +56,7 @@ export function SignOff({ row, onDone }: { row: Row; onDone: () => void }) {
       <button class="btn secondary" data-testid="signoff-photo" onClick={() => file.current?.click()}>{t('signoff.photo')}</button>
       {photoId && <div class="photos"><MediaThumb id={photoId} /></div>}
       {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
+      <SaveFailed failed={saveFailed} />
       <button class="btn" data-testid="signoff-save" disabled={busy} onClick={() => void save()}>{t('product.save')}</button>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </div>
