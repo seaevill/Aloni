@@ -49,7 +49,7 @@ export function RegisterFillIn({ data, readOnly, onParcel }: { data: RegisterDat
                   <span>{label}</span>
                   {!readOnly && i.target === 'parcel' && parcel && <button class="btn secondary" data-testid="register-fill-go" onClick={() => onParcel(parcel)}>{t('spray.correct.open')}</button>}
                   {!readOnly && i.target === 'spray' && spray && open !== id && <button class="btn secondary" data-testid="register-fill-go" onClick={() => setOpen(id)}>{t('spray.correct.open')}</button>}
-                  {!readOnly && i.target === 'product-reg' && product && open !== id && <button class="btn secondary" data-testid="register-fill-go" onClick={() => { setOpen(id); setReg(''); }}>{t('spray.correct.open')}</button>}
+                  {!readOnly && i.target === 'product-reg' && product && open !== id && <button class="btn secondary" data-testid="register-fill-go" onClick={() => { setOpen(id); setReg(''); setFailedFor(''); }}>{t('spray.correct.open')}</button>}
                   {open === id && i.target === 'spray' && spray && <SprayCorrection spray={spray} onDone={() => setOpen('')} />}
                   {open === id && i.target === 'product-reg' && product && (
                     <div class="register-fill-edit">
