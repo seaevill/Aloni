@@ -2608,7 +2608,35 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1087, bb652af, ilk turda ONAY 0129c90). Test adımının nedeni KANITLANDI (WebKit CI, probe #1086 kapatıldı, birleşmedi, 6 iş): adres açık sayfaya yazılıp sayfa yeniden yüklenince (a) 40 koşudan 1'inde yazılan adres için popstate 2464 ms'de geldi, 3 ms sonra replaceState → #/demo/parcels yazıldı, yeni belge 2480 ms'de o adresle başladı (main hata görüntüsüyle aynı); (b) çıplak döngüde 4200 yeniden yüklemenin 21'i önceki adresle başladı. Bağlantı olarak açınca 30/30 ve 1800 yüklemede 0 bayat. Spec artık bilinmeyen adresi bağlantı olarak açar; geçerli adresin yeniden yüklemeden sağ çıkması hâlâ test ediliyor, `sheet-notfound` iddiası aynı (bekçi: gevşetme değil). Mutasyon (ParcelSheet eksik tarlada null) bekçi derlemesinde 3/3 kırmızı, mutasyonsuz 80/80. 3 ms'lik yeniden yazan fonksiyon kanıtlanmadı; bekçi koddan: `backstack.ts:22-24` her popstate'i Geri sayar ve `writeSheet` (`nav.ts:45-49`) sayfasız adres yazar — Chromium probe'unda açık sayfada adres değiştirilince yazılan adres düşürüldü → hata-144. DECISIONS'taki «uygulama kusuru değil» ifadesi kanıttan güçlüydü → tarihli düzeltme. Bekçi SHOULD: aynı «adres yaz + yeniden yükle» kalıbını kullanan kardeş spec'ler (bu PR'ın CI'ında worker-sheet-guard.spec.ts:64 ilk denemede düştü, iş 144944898188 shard 3/3) → q-2o.",
+        "pr": 1087
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2o",
+      "baslik": "[Test kararlılığı, ana dal riski] «Açık sayfaya adres yaz + yeniden yükle» kalıbını kullanan kardeş spec'ler q-2n'deki WebKit yarışına açık (adres 3 ms sonra geri yazılabiliyor; yeniden yükleme önceki adresle başlayabiliyor, 21/4200): worker-sheet-guard (typeAddress, satır 20), hata-46-crop-sheet-plantings, live-worker, live-day-notes, season-target, dv-11-orders-tab, whatsnew (#1087 bekçisinin listesi; her biri tek tek okunup doğrulanacak). Kanıt: #1087'nin kendi CI'ında worker-sheet-guard.spec.ts:64 ilk denemede düştü (iş 144944898188, e2e shard 3/3; `sheet-notices` 10 sn'de görünmedi, ekranda işçi ekranı ve sayfa yok), yeniden denemede geçti. Her spec'i bağlantı olarak açmaya (goto about:blank → goto adres) ya da uygulamanın kararlı sinyalini beklemeye taşı; iddialar aynı kalır; gevşetme, zaman aşımı, yeniden deneme yok; her biri için mutasyon kontrolü. Yeniden yüklemeden sağ çıkmayı test eden adımlar geçerli adresle korunur.",
+      "kaynak": "#1087 bekçi SHOULD S1, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-144",
+      "baslik": "[Uygulama, gezinme; ürün kararı gerekiyor] Açık bir pencerede yalnız adresin # kısmı değişince (Safari adres çubuğunda elle düzeltme, aynı pencereye düşen # bağlantısı ya da bildirim hedefi) uygulama bunu «Geri» sayar: `app/src/ui/backstack.ts:22-24` her popstate'te üst sayfayı kapatır, `writeSheet` (`nav.ts:45-49`) sayfasız adres yazar ve kişinin geldiği adres düşer (#1087 bekçisi Chromium'da gösterdi: açık tarla sayfasında başka sayfa adresi yazıldı, adres `…/sheet/parcels/all` oldu). Nadir ama gerçek. Karar Bora'nın: (a) yok say (bugünkü gibi ama adresi geri yazma), (b) adresteki sayfayı aç. Sağ kol önerisi: (b), çünkü paylaşılan bağlantı ya da bildirim kişiyi doğru yere götürmeli. Karardan sonra: önce kırmızı test (açık sayfada hash değişimi → beklenen sayfa), uygulama düzeltmesi, Geri hareketi bozulmamalı (mevcut backstack testleri yeşil).",
+      "kaynak": "#1087 bekçi SHOULD S2, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2936,9 +2964,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "calisiyor",
+      "deneme": 2,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "PR #1085 iki kez RED (anayasa: son düzeltme turu sürüyor; üçüncü RED Bora'ya). RED 1 (f6df5c9): yeni sunucu testi WebKit'te kırmızı (sayfa hatası süzgeci Chromium metnine bağlıydı) ve bekçi probe'u: okuma zincirinin İLK okuması (klouves_orders:) reddedilince ekran «kaydedildi» + boş liste, ardından aynı müşteri/ürün/gün için farklı sipariş (3) kayıtlı 12'nin üstüne yazdı (toplam ekrandaki bayat durumdan hesaplanıyordu; main'de de aynı ama «kaydedilmedi» diyordu). RED 2 (0140332): ekleme artık tek Dexie işleminde depodan toplar (addLocalOrder) ve okuma reddinde liste üstünde mevcut hata bandı çıkar — ama (a) lint W01 (store.ts:42 doğrudan db.settings.put), (b) bekçi probe F: kayıtlı 8 iken bayat listede 5 görünen satır 4'e düzeltilince depoda 4 kaldı (3 kasa sessizce kayboldu; bant satırları gizlemiyor), probe G: iptal bayat satırda 8'i boşalttı, SHOULD (probe E): bayat boş listede 12'yi yeniden yazınca 24. Son tur: kaydedilen sonuç ekran durumuna konur (liste kendi yazmamızdan sonra hiç bayat kalmaz), düzelt/iptal depodan ya da bant varken kapalı, lint yerelde koşulur.",
+        "pr": 1085
+      },
       "gosterim": false
     },
     {

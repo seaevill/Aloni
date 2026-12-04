@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1082",
-    "sha": "9850c760f7b68911dbd9b96aad2193785ef1bd08",
-    "takim": "aloni-gelistirme (hata-143d)",
-    "karar": "ONAY (2 SHOULD, 3 NIT). Birikimli liste (main 228/28'den bu kayda, 2 ONAY + 0 RED = 230/28): #1082 ONAY 9850c76 (hata-143d 1. parça; ilk görevlendirme 85d8001 içindi, karar ana dal birleştirmesinden sonra tek; SHOULD: «aynı satır yeniden yazılır» yanlış → DECISIONS düzeltmesi + hata-143h; yerel sipariş kasaları toplama → hata-143h); #1083 ONAY bf4548d (kayıt)."
+    "pr": "1087",
+    "sha": "0129c90ea6a0a4e20c04b2e7e179e9bd4cc1a252",
+    "takim": "aloni-gelistirme (q-2n)",
+    "karar": "ONAY (4 SHOULD, 1 NIT). Birikimli liste (main 230/28'den bu kayda, 2 ONAY + 3 RED = 232/31): #1084 RED 7336167 (kayıt PR'ı; notes-read-failed:29 retries 0 kalıcı kırmızı → q-2m), #1084 ONAY 435d9fd; #1085 RED f6df5c9 (hata-143h; WebKit süzgeci + ilk okuma reddinde farklı sipariş kayıtlı kasaların üstüne yazıyor), #1085 RED 0140332 (lint W01 + düzelt bayat satırdan 3 kasayı sessizce kaybettiriyor; ikinci RED, son tur sürüyor); #1087 ONAY 0129c90 (q-2n)."
   },
   "denetim_sayaci": {
-    "onay": 230,
-    "red": 28
+    "onay": 232,
+    "red": 31
   }
 }
