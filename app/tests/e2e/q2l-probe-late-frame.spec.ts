@@ -31,7 +31,7 @@ async function timedClick(page: Page, loc: Locator, label: string, log: string[]
 }
 
 for (const variant of ['A-hold-from-start', 'B-hold-after-setup'] as const) {
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 200; i++) {
     test(`q2l-probe ${variant} #${i}`, async ({ page }) => {
       const log: string[] = [];
       await install(page, variant.startsWith('A'));
