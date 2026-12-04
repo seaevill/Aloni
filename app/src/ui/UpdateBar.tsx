@@ -11,8 +11,11 @@ export function UpdateBar() {
     if (!offlineReady.value) return undefined;
     const dismiss = () => { offlineReady.value = false; };
     const timer = setTimeout(dismiss, OFFLINE_NOTE_MS);
-    document.addEventListener('pointerdown', dismiss, { capture: true, once: true });     // a touch anywhere clears it (it never takes the touch: pointer-events none)
-    return () => { clearTimeout(timer); document.removeEventListener('pointerdown', dismiss, { capture: true }); };
+    // a touch anywhere clears it (it never takes the touch: pointer-events none). It clears when the touch ENDS (click, or pointercancel when the touch became a scroll), not when it starts: on the worker screen the note holds room open at the
+    // page end (styles.css, hata-99), and giving that room back on POINTERDOWN shrank the page under a finger that was still down, so the release landed beside the button (q-2k)
+    document.addEventListener('click', dismiss, { capture: true, once: true });
+    document.addEventListener('pointercancel', dismiss, { capture: true, once: true });
+    return () => { clearTimeout(timer); document.removeEventListener('click', dismiss, { capture: true }); document.removeEventListener('pointercancel', dismiss, { capture: true }); };
   }, [offlineReady.value]);
   return (
     <>
