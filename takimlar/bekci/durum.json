@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-03",
+  "guncelleme": "2026-12-04",
   "son_denetim": {
-    "pr": "1093",
-    "sha": "ca31431ec9a759a5f0054d76f68e9d61a00af871",
-    "takim": "aloni-gelistirme (q-2o)",
-    "karar": "ONAY (içerik), birleştirme koşulu yok: e2e shard 3/3 bu PR'ın dokunmadığı write-refused-worker-skip-take:26'da kırmızı → q-2p. Birikimli liste (main 234/32'den bu kayda, 2 ONAY + 1 RED = 236/33): #1091 ONAY f9ff698 (kayıt; atıf düzeltmesi: üçüncü RED kuralı AJAN-KIMLIGI adım 4); #1093 RED bb0cac0 (yalnız birleştirilebilirlik: çakışmalı, CI yok), #1093 ONAY ca31431 (içerik)."
+    "pr": "1104",
+    "sha": "6d378949e940c0f161b47a208d772433a6ee12a1",
+    "takim": "aloni-gelistirme (q-2q)",
+    "karar": "ONAY (1 SHOULD, 4 NIT). Birikimli liste (main 244/34'ten bu kayda, 2 ONAY + 0 RED = 246/34): #1103 ONAY ba6831e (kayıt); #1104 ONAY 6d37894 (q-2q 1. madde; SHOULD: müşteri listesi «hazır» işareti → q-2s)."
   },
   "denetim_sayaci": {
-    "onay": 236,
-    "red": 33
+    "onay": 246,
+    "red": 34
   }
 }

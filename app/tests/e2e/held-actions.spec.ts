@@ -31,16 +31,15 @@ test('a skip: reload after 2 seconds and the skip is recorded (the job is not ba
   await page.reload();                                                           // the app is closed inside the 10 seconds
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect.poll(skipped).toBe(before + 1);
-  // undo: nothing is written
+  // undo: nothing is written. The worker screen draws its cards only after nine reads have settled (q-2g): wait for the first card, THEN count, so the undo part never runs against a screen that is still empty (q-2q).
   const jobs = page.getByTestId('worker-job');
+  await expect(jobs.first()).toBeVisible();                                     // the Demo has a second open job after the skip: no conditional skip, the undo part always runs
   const n = await jobs.count();
-  if (n > 0) {
-    await page.getByTestId('job-skip').first().click(); await page.getByTestId('skip-rain').click();
-    await page.getByTestId('toast').getByRole('button').click();
-    await page.clock.runFor(500);
-    expect(await skipped()).toBe(before + 1);
-    await expect(jobs).toHaveCount(n);
-  }
+  await page.getByTestId('job-skip').first().click(); await page.getByTestId('skip-rain').click();
+  await page.getByTestId('toast').getByRole('button').click();
+  await page.clock.runFor(500);
+  expect(await skipped()).toBe(before + 1);
+  await expect(jobs).toHaveCount(n);
 });
 
 test('an observation: reload after 2 seconds and it is one row; the toast does not cover the next job\'s buttons', async ({ page }) => {
