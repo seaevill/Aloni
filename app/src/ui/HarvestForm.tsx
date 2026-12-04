@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm } from '../db';
 import { formatDate, formatDateTime, t, tn, ts } from '../i18n';
 import { formatArea } from '../i18n/format';
-import { put } from '../repo';
+import { put, refreshPending } from '../repo';
 import { saveDestination, type Destination } from '../stock/destination';
 import { serverDestination } from '../stock/destination-words';
 import { serverRecordsOn } from '../owner-records/mode';
@@ -102,8 +102,13 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     const r = buildHarvest({ plantingId: planting, crates, harvestedAt: at, note, cutBy }, links.rows ?? [], sprays.rows ?? [], farmId, new Date().toISOString(), crypto.randomUUID(), plantings.rows ?? [], labelRows.rows ?? []);
     if (unreadable || !r.ok || (big && dest === undefined)) { setFailed((n) => n + 1); return; }   // hata-128: also when a waiting-period table could not be read
     const where = dest !== undefined && await serverRecordsOn(db) ? { destination: serverDestination(dest) } : {};   // the server column exists (0036) once the owner confirmed it; before that the answer stays on this phone
-    await put(db, 'job_harvest', { ...r.row, ...(actorId ? { actor_id: actorId } : {}), ...where }, 'insert');
-    if (dest !== undefined) await saveDestination(db, farmId, String(r.row.id), { d: dest, name: recvName, phone: recvPhone }, big);   // big = the worker's screen: no receiver details are kept (hata-68)
+    // hata-143b: the record and «where it went» are ONE transaction: a refusal of either writes NOTHING, so the form that stays open can never be tapped into a second (duplicate) append-only record
+    try {
+      await db.transaction('rw', [db.job_harvest, db.outbox, db.settings], async () => {
+        await put(db, 'job_harvest', { ...r.row, ...(actorId ? { actor_id: actorId } : {}), ...where }, 'insert');
+        if (dest !== undefined) await saveDestination(db, farmId, String(r.row.id), { d: dest, name: recvName, phone: recvPhone }, big);   // big = the worker's screen: no receiver details are kept (hata-68)
+      });
+    } catch (e) { await refreshPending(db).catch(() => undefined); throw e; }   // the aborted transaction wrote nothing; the counters computed inside it must not stay
     dataVersion.value++;
     if (!big) await dataSettled();   // hata-110: Σήμερα comes back with every table already re-read (the form's busy guard holds the button meanwhile), not drawn from the old rows and grown in stages
     if (big) { setSavedN((n) => n + 1); setSavedLine(cratesN.known ? tn('harvest.saved.line', cratesN.value, { crop: chosen ? cropOf(chosen) : '' }) : ''); setPlanting(''); setCrates(''); setNote(''); setDest(undefined); setRecvName(''); setRecvPhone(''); setWhen(athensLocalNow(new Date()) ?? ''); setFailed(0); }
