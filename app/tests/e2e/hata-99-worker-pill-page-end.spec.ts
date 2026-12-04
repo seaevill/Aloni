@@ -18,6 +18,9 @@ async function openWorker(page: Page, width: number, lang?: RegExp) {
   await expect(page.getByTestId('worker-app')).toBeVisible();
   if (lang) await pickWorkerLang(page, lang);
   await expect(page.getByTestId('demo-banner')).toBeVisible();
+  // q-2j: the notes box (TomorrowNotes) reads its own mode before it draws and arrives LAST, 8-50 ms after the job cards, under everything else: +224 px (Greek, 375 px) that the page grows AFTER the scroll to the end
+  // (probe, Chromium: scrollHeight 2303 at the scroll call, 2527 a few ms later, `notes` / `note-text` the only thing added). The recurring-jobs section reads one setting and is drawn before the notes box's two reads end. Measure when the app says the box is drawn (q-2h).
+  await expect(page.getByTestId('note-text')).toBeVisible();
 }
 const scrollEnd = (page: Page) => page.evaluate(() => new Promise<void>((done) => { window.scrollTo(0, 99999); requestAnimationFrame(() => requestAnimationFrame(() => done())); }));
 
