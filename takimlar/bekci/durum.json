@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-04",
   "son_denetim": {
-    "pr": "1112",
-    "sha": "ee8f0566be2f42cf9a18aa95c2d12f68157f739c",
-    "takim": "aloni-gelistirme (hata-143j)",
-    "karar": "ONAY (yalnız ana dal birleştirmesi). Birikimli liste (main 251/36'dan bu kayda, 3 ONAY + 0 RED = 254/36): #1111 ONAY 08b8f0e (kayıt; not: Workers:93 ve showUndo listesi eksikti → #1112 ve hata-143k); #1112 ONAY bcda523 (içerik; birleştirme kapısı kırmızı: dokunulmamış write-refused-owner-records:113 → q-2t), #1112 ONAY ee8f056 (ana dal birleştirmesi, CI yeşil)."
+    "pr": "1115",
+    "sha": "2f10196760fadcfb2e937f312fd6305fc91a44a1",
+    "takim": "aloni-gelistirme (q-2t)",
+    "karar": "ONAY. Birikimli liste (main 254/36'dan bu kayda, 2 ONAY + 0 RED = 256/36): #1114 ONAY 4de8c50 (kayıt); #1115 ONAY 2f10196 (q-2t; SHOULD: OrdersTab kayması → hata-146; yan gözlem order-correction:68 Chromium → q-2u)."
   },
   "denetim_sayaci": {
-    "onay": 254,
+    "onay": 256,
     "red": 36
   }
 }
