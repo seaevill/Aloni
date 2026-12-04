@@ -3,6 +3,7 @@ import { formatDate, t } from '../i18n';
 import { formatCrates } from '../i18n/format';
 import type { LocalLine } from '../orders/customers';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 
 // hata-76: the order lines on a client's page. An own line that is still open can be corrected (the number REPLACES the old one) or cancelled (it stays in the list, marked «ακυρώθηκε»; nothing is deleted).
 // Imported (Κλούβες) lines and lines already sent or cancelled have no buttons. Owner-only: this screen is behind the owner's «Άλλα → Πελάτες».
@@ -14,7 +15,7 @@ const doneOn = (d: Done | undefined, o: OrderLine): boolean => d !== undefined &
 
 export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly OrderLine[]; onCorrect: (line: OrderLine, crates: string) => Promise<boolean>; onCancel: (line: OrderLine) => Promise<void> }) {
   const [act, setAct] = useState<Act | undefined>(undefined); const [val, setVal] = useState(''); const [bad, setBad] = useState(false); const [done, setDone] = useState<Done | undefined>(undefined);
-  const { busy, submit: guard } = useSubmit();
+  const { busy, failed, submit: guard } = useSubmit(true);   // hata-143d: a refused correction / cancel keeps the form open and says so
   const open = (a: Act, v = ''): void => { setAct(a); setVal(v); setBad(false); setDone(undefined); };
   const doneText = (): string => (done?.kind === 'corrected' ? t('ui.cust.corrected') : t('ui.cust.cancelled.done'));
   const doneIdx = lines.findIndex((o) => doneOn(done, o));   // -1: the line is gone from the list, the message stays under it
@@ -36,6 +37,7 @@ export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly Ord
               <div>
                 <label class="field">{t('ui.cust.edit.crates')}<input class="input" inputMode="numeric" value={val} autoComplete="off" data-testid="order-edit-crates" onInput={(e) => setVal((e.target as HTMLInputElement).value)} /></label>
                 {bad && <p class="msg error" role="alert" data-testid="order-edit-error">{t('ui.cust.err.crates')}</p>}
+                <SaveFailed failed={failed} />
                 <div class="actions2">
                   <button class="btn" data-testid="order-edit-save" disabled={busy} onClick={() => void guard(async () => { if (await onCorrect(o, val)) { setAct(undefined); setDone({ kind: 'corrected', key: o.key, d: o.d, crop: o.crop }); } else setBad(true); })}>{t('ui.cust.save')}</button>
                   <button class="btn secondary" data-testid="order-edit-close" onClick={() => setAct(undefined)}>{t('ui.sheet.close')}</button>
@@ -46,6 +48,7 @@ export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly Ord
             {mine?.kind === 'cancel' && (
               <div>
                 <p role="alert">{t('ui.cust.cancel.ask')}</p>
+                <SaveFailed failed={failed} />
                 <div class="actions2">
                   <button class="btn" data-testid="order-cancel-yes" disabled={busy} onClick={() => void guard(async () => { await onCancel(o); setAct(undefined); setDone({ kind: 'cancelled', key: o.key, d: o.d, crop: o.crop }); })}>{t('ui.cust.cancel.yes')}</button>
                   <button class="btn secondary" data-testid="order-cancel-no" onClick={() => setAct(undefined)}>{t('ui.cust.cancel.no')}</button>

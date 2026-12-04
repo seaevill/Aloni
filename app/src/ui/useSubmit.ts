@@ -10,6 +10,11 @@ import { recordError } from '../diag/errorlog';
  * hata-143: with `report` a REFUSED write is caught here instead of ending as an uncaught rejection that the screen never shows: `failed` turns true (the form draws `<SaveFailed>`), the error goes to the
  * local error log, and the entered values stay where they are (the form is still open). It is for the forms that write a legal record; the others keep the old behaviour until they are swept (hata-143b).
  */
+/** A refused write goes to the local error log (never thrown again, never shown beyond the screen's own message). */
+export function logRefused(e: unknown): void {
+  void recordError(db, { kind: 'rejection', message: e instanceof Error ? e.message : String(e), stack: e instanceof Error ? e.stack ?? '' : '' }, new Date().toISOString()).catch(() => undefined);
+}
+
 export function useSubmit(report = false): { busy: boolean; failed: boolean; submit: (fn: () => Promise<unknown> | unknown) => Promise<void> } {
   const running = useRef(false);
   const [busy, setBusy] = useState(false);
@@ -20,7 +25,7 @@ export function useSubmit(report = false): { busy: boolean; failed: boolean; sub
     try { await fn(); } catch (e) {
       if (!report) throw e;
       setFailed(true);
-      void recordError(db, { kind: 'rejection', message: e instanceof Error ? e.message : String(e), stack: e instanceof Error ? e.stack ?? '' : '' }, new Date().toISOString()).catch(() => undefined);
+      logRefused(e);
     } finally { running.current = false; setBusy(false); }
   };
   return { busy, failed, submit };

@@ -1,5 +1,6 @@
 import { useSubmit } from './useSubmit';
-import { useEffect, useState } from 'preact/hooks';
+import { SaveFailed } from './SaveFailed';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { t } from '../i18n';
 import { formatCrates } from '../i18n/format';
@@ -78,7 +79,7 @@ export const telHref = (phone: string): string => 'tel:' + phone.replace(/(?!^\+
 
 function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Customer) => Promise<void> }) {
   const [name, setName] = useState(''); const [phone, setPhone] = useState(''); const [note, setNote] = useState(''); const [bad, setBad] = useState(false);
-  const { busy, submit: guard } = useSubmit();
+  const { busy, failed, submit: guard } = useSubmit(true);   // hata-143d: a refused save keeps the typed name, phone and note, and says so
   const submit = async () => { if (name.trim() === '') { setBad(true); return; } await onSave({ id: crypto.randomUUID(), name: name.trim(), phone: phone.trim(), note: note.trim() }); };
   return (
     <section data-testid="customer-new">
@@ -88,6 +89,7 @@ function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Custo
       {bad && <p class="msg error" role="alert" data-testid="customer-name-error">{t('ui.cust.err.name')}</p>}
       <label class="field">{t('ui.cust.phone')}<input class="input" type="tel" value={phone} autoComplete="off" data-testid="customer-phone" onInput={(e) => setPhone((e.target as HTMLInputElement).value)} /></label>
       <label class="field">{t('ui.cust.note')}<input class="input" value={note} autoComplete="off" data-testid="customer-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
+      <SaveFailed failed={failed} />
       <button class="btn" data-testid="customer-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button>
     </section>
   );
@@ -113,16 +115,17 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
     const row = orderRows.find((r) => r.id === l.key); const b = row && cancelCustomerOrder(row, stamp());
     if (b?.ok) { await put(db, 'customer_orders', b.row, 'update'); await changed(orders); }
   };
-  const { busy, submit: guard } = useSubmit();
+  const { busy, failed, submit: guard } = useSubmit(true);
+  const orderId = useRef(crypto.randomUUID());   // ONE id per order: if the write went through but the screen then failed, the next tap writes the SAME row, not a second order
   const submit = async () => {
     setSaved(false);
     if (slug === '') { setErr('crop'); return; }
     if (server) {                                                  // the order is a SERVER row (synced between phones); the screens read it back through loadOrders
       const crop = cropRows.find((c) => c.slug === slug);
-      const built = crop ? buildCustomerOrder({ customerId: customer.id, cropId: String(crop.id), crates, day }, farm, new Date().toISOString(), crypto.randomUUID()) : undefined;
+      const built = crop ? buildCustomerOrder({ customerId: customer.id, cropId: String(crop.id), crates, day }, farm, new Date().toISOString(), orderId.current) : undefined;
       if (!built?.ok) { setErr(built === undefined ? 'crop' : built.reason === 'day' ? 'day' : 'crates'); return; }
       await put(db, 'customer_orders', built.row, 'insert');
-      setErr(undefined); await onSaved(orders, map); setCrates(''); setSaved(true); return;
+      setErr(undefined); await onSaved(orders, map); orderId.current = crypto.randomUUID(); setCrates(''); setSaved(true); return;
     }
     const r = addCustomerOrder(orders, map, { customerId: customer.id, customerName: customer.name, slug, cropName: cropName(slug), day, crates });
     if (!r.ok) { setErr(r.reason); return; }
@@ -145,6 +148,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       {err === 'crates' && <p class="msg error" role="alert" data-testid="order-error">{t('ui.cust.err.crates')}</p>}
       {err === 'day' && <p class="msg error" role="alert" data-testid="order-error">{t('ui.cust.err.day')}</p>}
       {saved && <p class="msg" role="status" data-testid="order-saved">{t('ui.cust.saved')}</p>}
+      <SaveFailed failed={failed} />
       <button class="btn" data-testid="order-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button>
       <h2>{t('ui.cust.orders')}</h2>
       {lines.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}

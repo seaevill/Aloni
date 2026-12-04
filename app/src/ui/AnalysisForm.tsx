@@ -2,10 +2,11 @@ import { useRef, useState } from 'preact/hooks';
 import { dataVersion, db, realFarmId } from '../db';
 import { buildAnalysis, EC_UNITS, TABLES, type EcUnit, type Kind } from '../analyses/analysis';
 import { t, type I18nKey } from '../i18n';
-import { storePhoto } from '../media/photo';
 import { archived } from '../parcels/parcel';
 import { put } from '../repo';
 import { useSubmit } from './useSubmit';
+import { usePhotoPick } from './usePhotoPick';
+import { SaveFailed } from './SaveFailed';
 import type { Row } from '../db/schema';
 import { MediaThumb } from './Photos';
 import { showUndo } from './Toast';
@@ -16,20 +17,15 @@ const NONE = { date: false, ph: false, ec: false, ecUnit: false };
 
 /** Add a soil or water analysis for a parcel: date (chosen), optional lab / pH / EC (with the report's unit) / notes / report photo. Offline, saves at once. */
 export function AnalysisForm({ parcel, kind, onDone }: { parcel: Row; kind: Kind; onDone: () => void }) {
-  const { busy, submit } = useSubmit();
+  const { busy, failed: saveFailed, submit } = useSubmit(true);
   const [v, setV] = useState({ sampledOn: '', lab: '', ph: '', ec: '', notes: '' });
   const [ecUnit, setEcUnit] = useState<EcUnit | undefined>(undefined);
-  const [photoId, setPhotoId] = useState<string | undefined>(undefined);
+  const { photoId, failed: photoFailed, pick, reset: resetPhoto } = usePhotoPick();
   const [bad, setBad] = useState(NONE);
   const file = useRef<HTMLInputElement>(null);
   const set = (k: keyof typeof v) => (e: Event) => setV({ ...v, [k]: (e.target as HTMLInputElement).value });
-  const pick = async (e: Event) => {
-    const el = e.target as HTMLInputElement;
-    const f = el.files?.[0];
-    el.value = '';
-    if (f) setPhotoId((await storePhoto(db, realFarmId.value, f, new Date().toISOString())).id);
-  };
   const save = async () => {
+    resetPhoto();
     const r = buildAnalysis({ parcelId: parcel.id, ...v, ecUnit, photoId }, realFarmId.value, new Date().toISOString(), crypto.randomUUID());
     if (!r.ok) { setBad({ date: r.date, ph: r.ph, ec: r.ec, ecUnit: r.ecUnit }); return; }
     await put(db, TABLES[kind], r.row, 'insert');
@@ -68,6 +64,7 @@ export function AnalysisForm({ parcel, kind, onDone }: { parcel: Row; kind: Kind
       <input ref={file} type="file" accept="image/*" hidden aria-hidden="true" tabIndex={-1} onChange={(e) => void pick(e)} />
       <button class="btn secondary" onClick={() => file.current?.click()}>{t('analysis.photo')}</button>
       {photoId && <div class="photos"><MediaThumb id={photoId} /></div>}
+      <SaveFailed failed={saveFailed || photoFailed} />
       <button class="btn" data-testid="analysis-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </section>

@@ -1,10 +1,10 @@
 import { useRef, useState } from 'preact/hooks';
 import { dataVersion, db, realFarmId } from '../db';
 import { t } from '../i18n';
-import { storePhoto } from '../media/photo';
 import { putMany } from '../repo';
 import { buildAdjustment, buildReceipt, type Direction } from '../stock/stock';
 import { useSubmit } from './useSubmit';
+import { usePhotoPick } from './usePhotoPick';
 import { SaveFailed } from './SaveFailed';
 import type { Row } from '../db/schema';
 import { MediaThumb } from './Photos';
@@ -18,16 +18,11 @@ export function ReceiveForm({ product, onDone }: { product: Row; onDone: () => v
   const [batch, setBatch] = useState('');
   const [expiry, setExpiry] = useState('');
   const [qty, setQty] = useState('');
-  const [photoId, setPhotoId] = useState<string | undefined>(undefined);
+  const { photoId, failed: photoFailed, pick, reset: resetPhoto } = usePhotoPick();
   const [bad, setBad] = useState({ expiry: false, qty: false });
   const file = useRef<HTMLInputElement>(null);
-  const pick = async (e: Event) => {
-    const el = e.target as HTMLInputElement;
-    const f = el.files?.[0];
-    el.value = '';
-    if (f) setPhotoId((await storePhoto(db, realFarmId.value, f, new Date().toISOString())).id);
-  };
   const save = async () => {
+    resetPhoto();
     const r = buildReceipt({ productId: product.id, batch, expiry, qty, photoId }, realFarmId.value, new Date().toISOString(), { lot: crypto.randomUUID(), movement: crypto.randomUUID() });
     if (!r.ok) { setBad({ expiry: r.expiry, qty: r.qty !== undefined }); return; }
     await putMany(db, [{ table: 'stock_lots', row: r.lot, op: 'insert' }, { table: 'stock_movements', row: r.movement, op: 'insert' }]); // one step: a lot never exists without its first movement
@@ -52,7 +47,7 @@ export function ReceiveForm({ product, onDone }: { product: Row; onDone: () => v
       <input ref={file} type="file" accept="image/*" hidden aria-hidden="true" tabIndex={-1} onChange={(e) => void pick(e)} />
       <button class="btn secondary" onClick={() => file.current?.click()}>{t('stock.field.photo')}</button>
       {photoId && <div class="photos"><MediaThumb id={photoId} /></div>}
-      <SaveFailed failed={saveFailed} />
+      <SaveFailed failed={saveFailed || photoFailed} />
       <button class="btn" data-testid="receive-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </section>
