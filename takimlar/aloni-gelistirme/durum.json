@@ -3177,6 +3177,22 @@
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
       "durum": "calisiyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "PR #1132 açık, bekçi ONAY e03d78e; bekçinin MUST'u gereği hata-148 bu kayıtla kuyruğa girdikten SONRA birleştirilecek. Neden kanıtlandı: ilk `main button.btn` doğru düğme (`parcel-add`); basış scrollY 0'da `parcel-add`'e, bırakış 2-9 ms sonra scrollY 189'da `parcel-open`'a iniyor (tık ortak ataya gidiyor, form açılmıyor). Sebep UYGULAMA davranışı: `useFormMode.ts:21` kaydırma geri yükleme döngüsü önceki ekran gittikten sonra 40 kare boyunca `scrollTo(0,356)` çağırıyor (→ hata-148). Test tarafı düzeltme: `helpers/parcel-add.ts` `fillNewParcel` — sekme geçişinden sonra `scrollTo` 10 kare sessiz kalana dek bekler, `parcel-add`'e test kimliğiyle basar, alanları etiketle doldurur; zaman aşımı/yeniden deneme yok. Yük altında (8 işçi + CPU) main 7/120 ve 10/120 (bekçi) kırmızı → head 0/120; bekleme kaldırılınca 6/120 ve 10/120 kırmızı. (2) `dismissRejected` artık yalnız rpc ya da eksik op'u siliyor; birim test main'de kırmızı. Diğer `main button.btn` kullanıcıları taze sayfada demo-yükle düğmesine basıyor, döngü başlamıyor — değiştirilmedi (gerekçeli).",
+        "pr": 1132
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-148",
+      "baslik": "[Kullanılabilirlik, gerçek kullanıcı senaryosu kanıtlı (probe)] Alt ekrandan sekmeye geçişte kaydırma döngüsü iptal edilmiyor: `app/src/ui/useFormMode.ts:21` ekran çıkarken kurulan geri yükleme döngüsü (`back`, en çok 40 kare ≈ 0,7 sn) ekranın Geri ile mi sekme geçişiyle mi gittiğine bakmıyor ve iptal edilmiyor; önceki ekranın kaydırma konumu yeni sekmeye sızıyor. #1132 bekçisinin yüksüz Chromium probe'u: Άλλα menüsünü aşağı kaydır (300-356 px) → sekmeleri görünen bir alt ekran aç (Ρυθμίσεις) → Geri'ye basmadan Χωράφια/Καλλιέργειες/Σήμερα'ya dokun: yeni sekme 0'da açılıp kendiliğinden ~300 px'e atlıyor; sayfa kısaysa (1 tarla, 993 px) döngü 40 kare her karede `scrollTo` çağırıyor, kişinin 100 ms'de tepeye kaydırması 251 ms'de 326'ya geri çekiliyor; yanlış öğeye dokunma tek karelik pencere (olası, düşük). Geri düğmesiyle çıkışta sorun yok. İstenen (bekçi MUST): (a) kırmızı test = bu senaryo (beklenen: sekme scrollY 0'da açılır, sekme geçişinde `scrollTo(0,y)` çağrısı yok); (b) uygulama düzeltmesi: döngü yalnız Geri'de başlasın ya da sekme değişiminde iptal edilsin; (c) aynı PR'da `app/tests/e2e/helpers/parcel-add.ts`'deki `settleScrollDriver` beklemesi ve sayacı kaldırılsın (örtü olmaktan çıksın) ve #1132'nin yük testi yeniden koşulsun. DECISIONS'a kişinin gördüğü etki yazılsın (#1132 bekçi SHOULD 1).",
+      "kaynak": "#1132 bekçi MUST 1 + SHOULD 1, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
