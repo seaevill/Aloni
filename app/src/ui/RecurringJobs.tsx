@@ -15,6 +15,7 @@ export const weekdayName = (weekday: number): string => formatDate(WEEK[weekday 
 
 export function RecurringJobs() {
   const { busy, failed, submit } = useSubmit(true);   // hata-143i
+  const gone = useSubmit(true);   // hata-143j: the remove buttons
   const farm = activeFarm.value;
   const [rules, setRules] = useState<Rule[]>([]); const [adding, setAdding] = useState(false); const [weekday, setWeekday] = useState(1); const [title, setTitle] = useState(''); const [bad, setBad] = useState(false);
   const load = async () => setRules(await loadRules(db, farm));
@@ -36,10 +37,11 @@ export function RecurringJobs() {
             <strong>{t('ui.rec.every', { day: weekdayName(r.weekday) })}</strong>
             <span>{r.title}</span>
             {next !== undefined && <small data-testid="rec-next">{t('ui.rec.next', { day: formatDate(next) })}</small>}
-            <button type="button" class="btn quiet" data-testid="rec-remove" onClick={() => void removeRule(db, farm, r.id).then(load).then(() => showUndo(t('ui.removed'), async () => { await restoreRule(db, farm, r); void load(); }))}>{t('ui.rec.remove')}</button>
+            <button type="button" class="btn quiet" data-testid="rec-remove" disabled={gone.busy} onClick={() => void gone.submit(async () => { await removeRule(db, farm, r.id); await load(); showUndo(t('ui.removed'), async () => { await restoreRule(db, farm, r); void load(); }); })}>{t('ui.rec.remove')}</button>
           </div>
         );
       })}
+      <SaveFailed failed={gone.failed} />
       {!adding && <button type="button" class="btn secondary" data-testid="rec-add" onClick={() => setAdding(true)}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.rec.add')}</button>}
       {adding && <div class="rec-form" data-testid="rec-form">
         <div class="chips" role="group" aria-label={t('ui.rec.day')}>

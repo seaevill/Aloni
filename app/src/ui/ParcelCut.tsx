@@ -5,6 +5,8 @@ import { formatQty } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import { CUT_METHODS, addCut, removeCut, resprout, type CutMethod, type CutRecord } from '../cuts/cuts';
 import { Icon } from './icons/Icon';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
 import './parcel-cut.css';
 
 // Χωράφι › «Κοπή / καθαρισμός»: one tap to record that the parcel was cut or cleaned (e.g. wild chicory shredded with the tractor); the counter «νέα βλάστηση: ημέρα N» counts from that day.
@@ -14,8 +16,9 @@ export const METHOD_KEYS: Record<CutMethod, I18nKey> = { shredder: 'ui.cut.metho
 export function ParcelCut({ parcelId, cuts, onChange }: { parcelId: string; cuts: readonly CutRecord[]; onChange: () => void }) {
   const today = athensToday(new Date()) ?? '1970-01-01';
   const [open, setOpen] = useState(false); const [method, setMethod] = useState<CutMethod>('shredder'); const [day, setDay] = useState(today);
+  const { busy, failed, submit } = useSubmit(true);   // hata-143j: a refused write used to be swallowed; the form stays open with what was chosen and says so
   const sprout = resprout(cuts, parcelId, today);
-  const save = async () => { try { await addCut(db, activeFarm.value, { parcel_id: parcelId, day, method }, crypto.randomUUID()); setOpen(false); onChange(); } catch { /* the Save button is disabled for a bad day */ } };
+  const save = async () => { await addCut(db, activeFarm.value, { parcel_id: parcelId, day, method }, crypto.randomUUID()); setOpen(false); onChange(); };   // the Save button is disabled for a bad day, so a throw here is a refused write
   const mine = cuts.filter((c) => c.parcel_id === parcelId).sort((a, b) => b.day.localeCompare(a.day));
   return (
     <section class="card parcel-cut-card" data-testid="parcel-cut">
@@ -30,7 +33,8 @@ export function ParcelCut({ parcelId, cuts, onChange }: { parcelId: string; cuts
           {CUT_METHODS.map((m) => <button key={m} type="button" class="tag-btn" aria-pressed={method === m} data-testid={`cut-method-${m}`} onClick={() => setMethod(m)}>{t(METHOD_KEYS[m])}</button>)}
         </div>
         <label class="field"><span class="ds-muted">{t('ui.cut.date')}</span><input class="input" type="date" max={today} value={day} data-testid="cut-day" onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>
-        <button type="button" class="btn" data-testid="cut-save" disabled={day === '' || day > today} onClick={() => void save()}>{t('ui.cut.save')}</button>
+        <SaveFailed failed={failed} />
+        <button type="button" class="btn" data-testid="cut-save" disabled={busy || day === '' || day > today} onClick={() => void submit(save)}>{t('ui.cut.save')}</button>
       </div>}
       {mine.length > 0 && <button type="button" class="btn quiet" data-testid="cut-undo" onClick={() => void removeCut(db, activeFarm.value, (mine[0] as CutRecord).id).then(onChange)}>{t('ui.cut.undo')}</button>}
       <small data-testid="cut-local">{t('ui.cut.local')}</small>
