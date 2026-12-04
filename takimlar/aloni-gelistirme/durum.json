@@ -3144,13 +3144,25 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "calisiyor",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 3,
       "son_deneme": {
         "tarih": "2026-12-04",
-        "sonuc": "1. parça birleşti (#1124, 26786e7; bekçi ONAY 54e2ae6). GoLive `run`: main'de `sync_enabled` yazması kayıtlar yüklendikten sonra reddedilirse `busy` sonsuza dek açık kalıyor, düğme pasif, mesaj yok — düzeltildi (`useSubmit(true)` + `<SaveFailed>`; yeniden deneme idempotent, mock testinde tarla satırı toplam 1 kez gidiyor; bayrak kapalıyken «canlı» denmiyor). AccountSheet `wipe`: `deleteDatabase` reddinde Dexie bağlantıyı kapalı bırakıyor, açık uygulama kendi verisini okuyup yazamıyordu (sanılandan ağır) — reddedilince veritabanı yeniden açılıyor, localStorage dokunulmuyor; Dexie 4.4.7 `disableAutoOpen` sayesinde başarılı silmeden sonra boş veritabanı yeniden yaratılamaz. BackupConfirm: «yapıldı» yalnız yazma başarılıysa, hatırlatma susturulmuyor. ErrorReport `clear`: reddi söylüyor. Main'de 4/4 kırmızı doğru sebeple → 4/4; app 60/60 + live (yalnız mock, `localhost:4174/mock`) 20/20; bekçi mutasyonları M2, M4-M7 kırmızı, M1 (sonuç sırası) ve M3 (`disabled`) yeşil → NIT. 2. parça çalışıyor: ΚΑΕΚ ikinci yazma + `'nochange'`, FertPlanCard fotoğraf, #1122 NIT'leri. Hâlâ kalan: Rejected:25 (canlı derleme + `outbox.update`); `useBackupExport.start` sessiz ret (düşük risk); ortak `rowsOf` test yardımcısı IndexedDB bağlantısını kapatmıyor; başka sekme açıkken `deleteDatabase` `blocked` kalıyor ve düğme meşgul kalıyor (önceden de askıdaydı).",
-        "pr": 1124
+        "sonuc": "Üç parçada birleşti; izleyenler hata-143m'de. 1. parça #1124 (26786e7, ONAY 54e2ae6): GoLive `busy` sonsuza dek, wipe reddinde Dexie kapalı kalması, BackupConfirm, ErrorReport. 2. parça #1126 (71acd80, ONAY c699559): ΚΑΕΚ ikinci yazma (form iki yazmadan sonra kapanır, satırın numarası görünür, sonraki dokunuş temizliği bitirir) ve `'nochange'` temizliği; FertPlanCard fotoğraf `useSubmit(true)`; FertPlan kaldırma ve FieldWork kaydet/kaldır yeniden okuma reddinde saklananı gösteriyor (ikinci kayıt yok; UUID dokunuş başına bir kez); kayıt doldurmada satır açılınca eski hata temizleniyor. Main'de 6/6 kırmızı → 6/6, 120/120, ilgili 96/96; bekçi mutasyonları A-D, F kırmızı, E (FieldWork kaldırma yedeği) yeşil → SHOULD. 3. parça #1127 (841f829, ONAY cb73048): Rejected «Το είδα» (`outbox.update` Dexie'de `put` olarak biter; reddedilince satır kalır, kayıt silinmez, op `dismissed` olarak tutulur) ve `useBackupExport.start` reddi söylüyor («tamam» yalnız `confirmBackupSaved`'dan sonra); ortak `rowsOf` test yardımcısı bağlantısını kapatıyor (kapatmazsa wipe testi 20 sn'de kırmızı — gerçek `deleteDatabase`'i engelliyordu); GoLive `ok:false` + reddedilen bayrak testi. Main'de doğru sebeple kırmızı → 3/3; `rowsOf` kullanan 77/77 + live 7/7.",
+        "pr": 1127
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-143m",
+      "baslik": "[Veri bütünlüğü; ÖNCE (1)] hata-143k/143l bekçilerinin izleyenleri: (1) #1127 SHOULD 1 (kod okuması, koşturulmadı): `dismissRejected` (`sync-apply.ts:26-29`) idempotent değil — `outbox.update` → `dismissed` saklanıp ardından `refreshPending` okuması reddedilirse ekran «Κάτι πήγε στραβά» der ve satır kalır; mesajın davet ettiği yeniden deneme `else` dalına düşüp (`status !== 'rejected'`) `dismissed` op'unu SİLER; o op kaydın «yalnız telefonda» işaretini ve silme (wipe) korumasını tutuyor (kayıt satırı kalır). Main'de de sessizce var. Önce kırmızı test (yazma iner, okuma reddedilir, ikinci dokunuş), düzeltme: `dismissed` zaten yapılmış sayılsın (silme yok, yalnız yenile). (2) #1126 SHOULD 1: FieldWorkCard kaldırma yolunun yeniden okuma reddi testsiz (bekçi mutasyonu E 15/15 yeşil); SHOULD 2: fert kaldırma testi yalnız bir bildirim görüyor — geri alma tıklanıp satırın döndüğü sınanmalı. (3) #1126 NIT 1: fotoğraf bağlantısı inip okuma reddedilirse yeniden seçim dosyayı ikinci kez saklar (kullanılmayan görüntü); NIT 3: satır yazması iner, temizlik ve `finally` yenileme reddedilirse eski değer ekranda kalır. (4) #1124 NIT 3: başka sekme açıkken `deleteDatabase` `blocked` kalıyor, sil düğmesi meşgul kalıyor (tek sekme dışında doğrulanmadı). (5) #1127 NIT 2 / #1124 NIT 2: `disabled={busy}` testsiz (çift dokunuşu `useSubmit` `running` ref'i zaten engelliyor). Kalıp: önce kırmızı test, test tarafında ret, `retries: 0`, kontrol adımı, mutasyon, 450 satır, yeni Yunanca metin gerekirse dur.",
+      "kaynak": "#1124, #1126, #1127 bekçileri, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
@@ -3204,7 +3216,7 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
