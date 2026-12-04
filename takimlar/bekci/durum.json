@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1071",
-    "sha": "ff154e218a224b217b62048f3fadc9c4bcb9f36c",
-    "takim": "aloni-gelistirme (hata-143)",
-    "karar": "ONAY (3 SHOULD, 2 NIT). Birikimli liste (main 217/27'den bu kayda, 2 ONAY + 0 RED = 219/27): #1070 ONAY e0ac153 (kayıt); #1071 ONAY ff154e2 (hata-143 1. parça; SHOULD: HasatForm kısmi başarı kopya yolu yeni değil ama gövde iddiası yanlıştı → 143b ilk madde; iş onayı c sınıfı; etiket kullanımı/imza spec'siz)."
+    "pr": "1074",
+    "sha": "ef03b38444cde78b92f9c14049e06d81b98c228d",
+    "takim": "aloni-gelistirme (hata-143b)",
+    "karar": "ONAY (3 SHOULD, 2 NIT). Birikimli liste (main 219/27'den bu kayda, 2 ONAY + 0 RED = 221/27): #1073 ONAY 00a7e4c (kayıt); #1074 ONAY ef03b38 (hata-143b; hasat kopya yolu kapandı, kanıt main'de 2 kırmızı → head 4/4, mutasyon kırmızı; SHOULD: 4. madde ve confirmSkip → hata-143e)."
   },
   "denetim_sayaci": {
-    "onay": 219,
+    "onay": 221,
     "red": 27
   }
 }

@@ -13,7 +13,9 @@ import { EditTrail } from './EditTrail';
 import { FertPlanCard } from './FertPlanCard';
 import { ParcelSketch } from './ParcelSketch';
 import { STATUS_KEYS } from './PlantingForm';
+import { SaveFailed } from './SaveFailed';
 import { showUndo } from './Toast';
+import { useSubmit } from './useSubmit';
 import { useWeather } from './useWeather';
 
 const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === 'number' ? String(v) : '');
@@ -29,9 +31,10 @@ export function PlantingSheet({ p, plantings, parcels, demo, onClose, onEdit }: 
   const weather = useWeather();
   const today = athensToday(new Date());
   const parcel = parcels.find((x) => x.id === p.parcel_id);
+  const { busy, failed, submit } = useSubmit(true);   // hata-143c: the sheet closes only once the archive is written; a refused write keeps it open and says so
   const archive = async () => {
-    onClose();
-    await put(db, 'plantings', archived(p, new Date().toISOString())); dataVersion.value++;
+    await put(db, 'plantings', archived(p, new Date().toISOString()));
+    onClose(); dataVersion.value++;
     showUndo(t('planting.archived'), async () => { await put(db, 'plantings', restored(p, new Date().toISOString())); dataVersion.value++; });
   };
   const marks = parcel ? plantingMarks(text(parcel.area_str), plantings.filter((x) => x.parcel_id === p.parcel_id && !x.deleted_at).map((x) => ({ id: text(x.id), area: text(x.area_str) }))) : [];
@@ -56,7 +59,8 @@ export function PlantingSheet({ p, plantings, parcels, demo, onClose, onEdit }: 
       </details>
       {!demo && onEdit && <button class="row" data-testid="planting-edit" onClick={() => onEdit(p)}><span>{t('edit.open')}</span><span aria-hidden="true" class="chev" /></button>}
       <EditTrail row={p} />
-      {!demo && <button class="btn quiet" onClick={() => void archive()}>{t('planting.archive')}</button>}
+      {!demo && <SaveFailed failed={failed} />}
+      {!demo && <button class="btn quiet" disabled={busy} onClick={() => void submit(archive)}>{t('planting.archive')}</button>}
     </DetailSheet>
   );
 }
