@@ -3,7 +3,7 @@ import { useEffect, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm } from '../db';
 import { formatDate, formatDateTime, t, tn, ts } from '../i18n';
 import { formatArea } from '../i18n/format';
-import { put } from '../repo';
+import { put, refreshPending } from '../repo';
 import { saveDestination, type Destination } from '../stock/destination';
 import { serverDestination } from '../stock/destination-words';
 import { serverRecordsOn } from '../owner-records/mode';
@@ -13,6 +13,7 @@ import { reiByParcel, reiToday } from '../summary/rei';
 import { reiWhen } from './ReiLines';
 import { athensInstant, athensLocalNow, instantOf } from '../spray/time';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { CropIcon } from './ds';
 import { Icon } from './icons/Icon';
 import type { Row } from '../db/schema';
@@ -34,7 +35,7 @@ const MAIN = new Set(['growing', 'harvesting']);
 
 export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false }: { onDone: (saved: boolean) => void; farmId?: string; actorId?: string; big?: boolean }) {
   useFormMode(true);
-  const { busy, submit } = useSubmit();
+  const { busy, failed: saveFailed, submit } = useSubmit(true);
   const labelRows = useRows('label_uses'); const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const workers = useRows('workers');
   const roster = (workers.rows ?? []).filter((w) => !w.deleted_at);
   const [cutBy, setCutBy] = useState(actorId ?? '');       // a worker's own phone sends her roster entry; the owner picks
@@ -101,8 +102,13 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     const r = buildHarvest({ plantingId: planting, crates, harvestedAt: at, note, cutBy }, links.rows ?? [], sprays.rows ?? [], farmId, new Date().toISOString(), crypto.randomUUID(), plantings.rows ?? [], labelRows.rows ?? []);
     if (unreadable || !r.ok || (big && dest === undefined)) { setFailed((n) => n + 1); return; }   // hata-128: also when a waiting-period table could not be read
     const where = dest !== undefined && await serverRecordsOn(db) ? { destination: serverDestination(dest) } : {};   // the server column exists (0036) once the owner confirmed it; before that the answer stays on this phone
-    await put(db, 'job_harvest', { ...r.row, ...(actorId ? { actor_id: actorId } : {}), ...where }, 'insert');
-    if (dest !== undefined) await saveDestination(db, farmId, String(r.row.id), { d: dest, name: recvName, phone: recvPhone }, big);   // big = the worker's screen: no receiver details are kept (hata-68)
+    // hata-143b: the record and «where it went» are ONE transaction: a refusal of either writes NOTHING, so the form that stays open can never be tapped into a second (duplicate) append-only record
+    try {
+      await db.transaction('rw', [db.job_harvest, db.outbox, db.settings], async () => {
+        await put(db, 'job_harvest', { ...r.row, ...(actorId ? { actor_id: actorId } : {}), ...where }, 'insert');
+        if (dest !== undefined) await saveDestination(db, farmId, String(r.row.id), { d: dest, name: recvName, phone: recvPhone }, big);   // big = the worker's screen: no receiver details are kept (hata-68)
+      });
+    } catch (e) { await refreshPending(db).catch(() => undefined); throw e; }   // the aborted transaction wrote nothing; the counters computed inside it must not stay
     dataVersion.value++;
     if (!big) await dataSettled();   // hata-110: Σήμερα comes back with every table already re-read (the form's busy guard holds the button meanwhile), not drawn from the old rows and grown in stages
     if (big) { setSavedN((n) => n + 1); setSavedLine(cratesN.known ? tn('harvest.saved.line', cratesN.value, { crop: chosen ? cropOf(chosen) : '' }) : ''); setPlanting(''); setCrates(''); setNote(''); setDest(undefined); setRecvName(''); setRecvPhone(''); setWhen(athensLocalNow(new Date()) ?? ''); setFailed(0); }
@@ -154,6 +160,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       <label class="field">{t('harvest.note')}
         <input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} />
       </label>
+      <SaveFailed failed={saveFailed} />
       <button class={big ? 'btn big' : 'btn'} data-testid="harvest-save" data-picked={planting ? '' : undefined} disabled={busy || blocked !== undefined} onClick={() => void submit(save)}>{t('harvest.save')}</button>
       <button class={big ? 'btn secondary big' : 'btn secondary'} data-testid="harvest-cancel" onClick={() => onDone(false)}>{t('product.cancel')}</button>
     </section>

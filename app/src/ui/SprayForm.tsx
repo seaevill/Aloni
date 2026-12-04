@@ -13,6 +13,7 @@ import { parseDecimal } from '@aloni/rules-core';
 import { buildSpray, isLate, type Flag, type SprayInput } from '../spray/spray';
 import { athensInstant, athensLocalNow, instantOf } from '../spray/time';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { StartChips } from './StartChips';
 import type { Row } from '../db/schema';
 import { Lines, badgeText } from './LabelUses';
@@ -36,7 +37,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
  * shown as marks and saved on the record. The waiting period comes only from a signed label; otherwise it is unknown and the harvest stays blocked.
  */
 export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
-  const { busy, submit } = useSubmit();
+  const { busy, failed: saveFailed, submit } = useSubmit(true);
   const [openedFor] = useState(() => activeFarm.value);   // hata-115: the farm this form was opened for; a record is never written to another one
   const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const products = useRows('products');
   const labels = useRows('label_uses'); const sprays = useRows('job_spray'); const links = useRows('job_plantings'); const lots = useRows('stock_lots'); const moves = useRows('stock_movements'); const workers = useRows('workers');
@@ -193,6 +194,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       {failed && !r.ok && r.errors.doseReason && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-dose-error">{t('spray.dose.error')}</p>}
       {failed && !r.ok && r.errors.doseUnit && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-unit-error">{t('spray.error.unit')}</p>}
       {failed && !r.ok && r.errors.water && <p class="msg error" role="alert" tabIndex={-1}>{t('spray.error.water')}</p>}
+      <SaveFailed failed={saveFailed} />
       <button class="btn" data-testid="spray-save" onClick={() => void submit(() => save(false))} disabled={busy}>{t('spray.save')}</button>
       <button class="btn secondary" data-testid="spray-save-mix" onClick={() => void submit(() => save(true))} disabled={busy}>{t('spray.mix.more')}</button>
       <button class="btn secondary" onClick={() => onDone(false)}>{t('product.cancel')}</button>

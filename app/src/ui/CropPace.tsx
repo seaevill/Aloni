@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { SaveFailed } from './SaveFailed';
 import { activeFarm, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { formatDerived, formatQty } from '../i18n/format';
@@ -17,17 +18,17 @@ const one = (n: number): string => formatDerived(n, 1);          // a derived nu
 export function CropPace({ crop, plantings, harvests }: { crop: Row; plantings: readonly Row[]; harvests: readonly Row[] }) {
   const farm = activeFarm.value; const id = String(crop.id);
   const [plans, setPlans] = useState<Plans>({}); const [editing, setEditing] = useState(false);
-  const [crates, setCrates] = useState(''); const [end, setEnd] = useState('');
+  const [crates, setCrates] = useState(''); const [end, setEnd] = useState(''); const [bad, setBad] = useState(false);   // hata-143: the write was refused
   useEffect(() => { void (async () => setPlans(((await db.settings.get(key(farm)))?.value as Plans | undefined) ?? {}))(); }, [farm]);
   const today = athensToday(new Date()) ?? '1970-01-01';
   const plan = plans[id];
   const pace = harvestPace(plan, today);
   const recent = recentPace(id, plantings, harvests, today, 21);
   const stats = cropStats(id, plantings, harvests);
-  const save = async (next: Plans) => { setPlans(next); await putLocal(db, key(farm), next); };
+  const save = async (next: Plans) => { await putLocal(db, key(farm), next); setPlans(next); };   // hata-143: shown only once it is written
   const open = () => { setCrates(plan?.crates ?? ''); setEnd(plan?.end ?? ''); setEditing(true); };
-  const submit = async () => { const p = harvestPace({ crates, end }, today); if (!p.known) return; await save({ ...plans, [id]: { crates: crates.trim(), end } }); setEditing(false); };
-  const clear = async () => { const { [id]: _gone, ...rest } = plans; const before = plans; await save(rest); setEditing(false); showUndo(t('ui.removed'), async () => { await save(before); }); };
+  const submit = async () => { const p = harvestPace({ crates, end }, today); if (!p.known) return; try { await save({ ...plans, [id]: { crates: crates.trim(), end } }); setBad(false); setEditing(false); } catch { setBad(true); } };
+  const clear = async () => { const { [id]: _gone, ...rest } = plans; const before = plans; try { await save(rest); } catch { setBad(true); return; } setBad(false); setEditing(false); showUndo(t('ui.removed'), async () => { await save(before); }); };
   const check = harvestPace({ crates, end }, today);
   const editLabel = t(pace.known ? 'ui.pace.change' : 'ui.pace.set');
   const yieldNote = stats.yield ? t(isFew(stats.yield.n) ? 'ui.own.few' : 'ui.own.from', { k: formatQty(stats.yield.n) }) : '';
@@ -48,6 +49,7 @@ export function CropPace({ crop, plantings, harvests }: { crop: Row; plantings: 
           <label class="field"><span class="ds-muted">{t('ui.pace.crates.label')}</span><input class="input" inputMode="decimal" value={crates} autoComplete="off" data-testid="pace-crates" onInput={(e) => setCrates((e.target as HTMLInputElement).value)} /></label>
           <label class="field"><span class="ds-muted">{t('ui.pace.end.label')}</span><input class="input" type="date" value={end} data-testid="pace-end" onInput={(e) => setEnd((e.target as HTMLInputElement).value)} /></label>
           {(crates !== '' || end !== '') && !check.known && <p class="msg error" role="alert" data-testid="pace-error">{t('ui.pace.err')}</p>}
+          <SaveFailed failed={bad} />
           <button type="button" class="btn" data-testid="pace-save" disabled={!check.known} onClick={() => void submit()}>{t('ui.pace.save')}</button>
           {plan && <button type="button" class="btn quiet" data-testid="pace-clear" onClick={() => void clear()}>{t('ui.pace.clear')}</button>}
         </div>}
