@@ -2,20 +2,22 @@ import { ErrorReport } from './ErrorReport';
 import { openSheet } from './nav';
 import './AccountSheet';
 import './AgronomistSheet';
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { db, realFarmId } from '../db';
 import { t } from '../i18n';
 import { EMPTY_CONTROLLER, canInviteWorkers, loadController, saveController, type Controller } from '../legal/controller';
 import { BackBar } from './BackBar';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 
 /** Settings → Information: draft legal texts. The owner enters the data controller details once; they live in the database, never in the repo. */
 export function Info({ onBack }: { onBack: () => void }) {
   const [c, setC] = useState<Controller>(EMPTY_CONTROLLER);
   const [saved, setSaved] = useState<Controller | undefined>(undefined);
   const [msg, setMsg] = useState('');
-  useEffect(() => { void loadController(db).then((x) => { if (x) { setC(x); setSaved(x); } }); }, []);
+  const read = useRead(async () => { const x = await loadController(db); if (x) { setC(x); setSaved(x); } }, []);   // hata-149: a refused read is not «not set»: no fields and no Save until it has been read (the empty form would overwrite the stored details)
 
   const unset = t('info.controller.unset');
   const shown = (v: string | undefined) => (v && v.trim() ? v : unset);
@@ -35,6 +37,7 @@ export function Info({ onBack }: { onBack: () => void }) {
 
       <h2>{t('info.controller.title')}</h2>
       <p class="muted">{t('info.controller.note')}</p>
+      {read.failed ? <div data-testid="controller-unread"><ErrorState onRetry={read.retry} /></div> : read.loaded && <>
       {field('name', 'info.controller.name', 'text')}
       {field('address', 'info.controller.address', 'text')}
       {field('phone', 'info.controller.phone', 'tel')}
@@ -42,6 +45,7 @@ export function Info({ onBack }: { onBack: () => void }) {
       <SaveFailed failed={guard.failed} />
       {msg && <p class="msg" role="status">{msg}</p>}
       <p class="card" data-testid="invite-status">{invite.allowed ? t('info.invite.open') : t('info.invite.closed')}</p>
+      </>}
 
       <h2>{t('info.privacy.title')}</h2>
       <p class="card" data-testid="info-privacy">{t('info.privacy.body', { controller_name: shown(saved?.name), controller_address: shown(saved?.address), controller_phone: shown(saved?.phone) })}</p>

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { AUTH_ENABLED, SYNC_CONNECTED } from '../config';
 import { session } from '../auth/gotrue';
 import { backupStale } from '../backup/warnings';
@@ -10,6 +10,8 @@ import { BUSINESS_KEY, READINESS_KEY, readinessOf, type Business, type Confirmed
 import { liveEndpoint } from '../sync/boot';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import { canGoLive, goLive, goLiveItems, setSyncFlag, syncEnabled, type GoLiveKey, type GoLiveResult } from '../sync/golive';
 
 const LABELS: Record<GoLiveKey, I18nKey> = {
@@ -24,13 +26,11 @@ export function GoLive() {
   const { busy, failed, submit } = useSubmit(true);   // hata-143l: a refused write of the switch frees the button and says so (it used to stay «busy» for ever, saying nothing)
   const exp = useBackupExport();
   const ver = dataVersion.value; const signedIn = session.value !== undefined; const last = lastBackupAt.value;
-  useEffect(() => {
-    void (async () => {
-      const controller = await loadController(db);
-      const business = (await db.settings.get(BUSINESS_KEY))?.value as Business | undefined;
-      const confirmed = (await db.settings.get(READINESS_KEY))?.value as Confirmed | undefined;
-      setItems(goLiveItems(readinessOf({ controller, business, confirmed }).items, { signedIn, backupFresh: !backupStale(last, Date.now(), true) }));
-    })();
+  const read = useRead(async () => {   // hata-149: a refused read used to end as an unseen rejection; now the card says so, the old list is hidden and the switch stays off
+    const controller = await loadController(db);
+    const business = (await db.settings.get(BUSINESS_KEY))?.value as Business | undefined;
+    const confirmed = (await db.settings.get(READINESS_KEY))?.value as Confirmed | undefined;
+    setItems(goLiveItems(readinessOf({ controller, business, confirmed }).items, { signedIn, backupFresh: !backupStale(last, Date.now(), true) }));
   }, [ver, signedIn, last]);
   if (!AUTH_ENABLED || !SYNC_CONNECTED) return null;
   if (syncEnabled.value) return <section class="card" data-testid="golive-on"><strong>{t('golive.title')}</strong><p class="msg" role="status">{t('golive.on')}</p></section>;
@@ -43,14 +43,15 @@ export function GoLive() {
     await setSyncFlag(db, r.ok);   // on only when everything worked; otherwise it stays OFF (nothing local was changed). Refused → the switch stays off; the records have already left the queue, so the next tap sends nothing twice
     dataVersion.value += 1;
   });
-  const ready = canGoLive(items);
+  const ready = canGoLive(items) && !read.failed;
   return (
     <section class="card" data-testid="golive">
       <strong>{t('golive.title')}</strong>
       <p class="muted">{t('golive.note')}</p>
-      <ul class="checklist">
+      {read.failed && <ErrorState onRetry={read.retry} />}
+      {!read.failed && <ul class="checklist">
         {items.map((i) => { const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge todo', word: t('ready.missing') }; return <li key={i.key} data-testid={`golive-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>; })}
-      </ul>
+      </ul>}
       {items.some((i) => i.key === 'backup' && !i.ok) && <button class="btn secondary" data-testid="golive-backup-now" onClick={() => void exp.start()}>{t('golive.backup.now')}</button>}
       {exp.panel}
       <button class="btn" data-testid="golive-start" disabled={!ready || busy} onClick={() => void run()}>{t('golive.start')}</button>
