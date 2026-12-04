@@ -57,7 +57,8 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
     ? (rows.rows ?? []).filter((r) => !r.deleted_at && r.status !== 'deleted' && typeof r.for_day === 'string' && typeof r.text === 'string').map((r) => ({ id: String(r.id), day: String(r.for_day), text: String(r.text), byWorker: typeof r.from_worker === 'boolean' ? r.from_worker : byWorker }))
     : local;
   const shown = notes.filter((n) => n.day >= today).sort((a, b) => a.day.localeCompare(b.day));
-  if (failed) return <section data-testid="notes"><h3>{t('ui.notes.title')}</h3><ErrorState onRetry={() => setAttempt((a) => a + 1)} /></section>;
+  // hata-140: on the server the list is the day_notes table of this phone; a table that did not read is not «no notes» (the same band, no field, no button; «Δοκιμή ξανά» reads both again)
+  if (failed || (server && rows.failed)) return <section data-testid="notes"><h3>{t('ui.notes.title')}</h3><ErrorState onRetry={() => { setAttempt((a) => a + 1); dataVersion.value++; }} /></section>;
   if (server === null) return null;
   const showVisible = server && !byWorker;   // hata-69: the owner is told who reads his note. Only on the server: before that the notes stay on this phone and «all workers see this» would be untrue
   return (
