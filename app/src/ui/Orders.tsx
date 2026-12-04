@@ -9,6 +9,7 @@ import { cratesByCrop, mondayOf, weekUpTo, parseBackup, suggestCropMap, type Klo
 import { sowHint, supplyByCrop, type SowHint } from '../orders/available';
 import { copyText, dispatchDay, dispatchText } from '../orders/dispatch';
 import { athensToday } from '../plantings/planting';
+import { SaveFailed } from './SaveFailed';
 import { anyFailed, useRows } from './useRows';
 
 const SOW_TEXT: Record<SowHint, () => string> = { ready: () => '', held: () => t('orders.sow.held'), unknown: () => '', none: () => t('orders.sow.none') };
@@ -25,7 +26,7 @@ const COPY_NOTE = { shared: '', copied: 'dispatch.copied', manual: 'dispatch.man
 export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterDispatch?: ComponentChildren }) {
   const [orders, setOrders] = useState<KlouvesOrders | undefined>(undefined);
   const [map, setMap] = useState<Record<string, string>>({});
-  const [bad, setBad] = useState(false); const [note, setNote] = useState(0);
+  const [bad, setBad] = useState(false); const [note, setNote] = useState(0); const [mapFailed, setMapFailed] = useState(false);
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const [offset, setOffset] = useState(0); const [copied, setCopied] = useState<keyof typeof COPY_NOTE | ''>('');
   const farm = activeFarm.value;
@@ -46,7 +47,8 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
   };
   const choose = async (productId: string, slug: string) => {
     const next = { ...map }; if (slug) next[productId] = slug; else delete next[productId];
-    setMap(next); await saveMap(db, farm, next);
+    try { await saveMap(db, farm, next); } catch { setMapFailed(true); return; }      // hata-143c: the matching changes on screen only once it is stored; a refused write leaves it as it was and says so
+    setMapFailed(false); setMap(next);
   };
   const today = athensToday(new Date()) ?? '';
   const thisWeek = mondayOf(today);
@@ -144,6 +146,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
               </select>
             </label>
           ))}
+          <SaveFailed failed={mapFailed} />
         </details>
       )}
     </section>
