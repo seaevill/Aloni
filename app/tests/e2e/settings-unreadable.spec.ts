@@ -17,15 +17,17 @@ const BREAK = (table: string) => `(() => {
   }
 })();`;
 
-async function demoThenBroken(page: Page, table = 'settings'): Promise<string[]> {
+async function demoThenBroken(page: Page, table = 'settings'): Promise<{ errors: string[]; url: string }> {
   await page.addInitScript(BREAK(table));
   await fixClock(page);
   const errors = await iphone(page);
   await openSettings(page);
   await loadDemoAndSettle(page, 'demo-season-load');
   await page.evaluate(() => sessionStorage.setItem('__breakRead', '1'));
-  errors.length = 0;   // only what happens from the broken start-up on counts
-  return errors;
+  const url = page.url();
+  await page.goto('about:blank');   // the OLD document (the Demo page) is left first: its own background reads hit the refused table too and are not the start-up under test
+  errors.length = 0;   // only what the NEW, booting document does counts
+  return { errors, url };
 }
 const stopped = async (page: Page): Promise<void> => {
   await expect(page.getByTestId('error-state')).toBeVisible();
@@ -35,7 +37,8 @@ const stopped = async (page: Page): Promise<void> => {
 };
 
 test('control: with the settings readable the reload comes back to the Demo farm and its record buttons', async ({ page }) => {
-  await demoThenBroken(page);
+  const { url } = await demoThenBroken(page);
+  await page.goto(url);
   await page.evaluate(() => sessionStorage.removeItem('__breakRead'));
   await page.reload();
   await expect(page.getByTestId('demo-banner')).toBeVisible();
@@ -44,14 +47,14 @@ test('control: with the settings readable the reload comes back to the Demo farm
 });
 
 test('reload with the address (#/demo/today): settings unreadable → the error band only, no first-run screen, no record button', async ({ page }) => {
-  const errors = await demoThenBroken(page);
-  await page.reload();
+  const { errors, url } = await demoThenBroken(page);
+  await page.goto(url);
   await stopped(page);
   expect(errors, 'no uncaught page error').toEqual([]);
 });
 
 test('opened without an address (home-screen start): settings unreadable → the same', async ({ page }) => {
-  const errors = await demoThenBroken(page);
+  const { errors } = await demoThenBroken(page);
   await page.goto('/');
   await stopped(page);
   expect(errors, 'no uncaught page error').toEqual([]);
@@ -79,7 +82,7 @@ test('the farm that was open is not overwritten by the failed start: after the r
 });
 
 test('the farms table unreadable is the same: no new «Το κτήμα μου» is made up, the error band stops the app, the retry brings the Demo farm back', async ({ page }) => {
-  const errors = await demoThenBroken(page, 'farms');
+  const { errors } = await demoThenBroken(page, 'farms');
   await page.goto('/');
   await stopped(page);
   expect(errors, 'no uncaught page error').toEqual([]);
