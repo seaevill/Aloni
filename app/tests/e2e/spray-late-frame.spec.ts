@@ -9,20 +9,28 @@ const VARIANT = process.env.Q2L_VARIANT ?? 'A';   // PROBE (q-2l r2): A = hold f
 test('a late frame after a refused save does not pull focus away from the field the person has just tapped', async ({ page }) => {
   const T0 = Date.now(); const log = (m: string) => console.log(`[q2l] ${VARIANT} +${Date.now() - T0}ms ${m}`);
   await page.addInitScript((variant) => {
-    const held: FrameRequestCallback[] = [];
+    // A = hold from page start, as on main (the id handed back is the length of the list); B = the same, but only after setup(); C = hold from page start with ids that cannot be a real frame id, and a cancel that drops held frames
+    const held: Array<[number, FrameRequestCallback]> = [];
     const native = window.requestAnimationFrame.bind(window);
-    const q = { native, calls: 0, heldNow: () => held.length, stacks: {} as Record<string, number>, hold: variant === 'A' };
+    const nativeCancel = window.cancelAnimationFrame.bind(window);
+    const cancels: Array<[number, number]> = [];
+    const q = { native, calls: 0, fakeMax: 0, hold: variant !== 'B', cancels, heldNow: () => held.length };
+    let n = variant === 'C' ? 1e9 : 0;
     (window as unknown as { __q2l: typeof q }).__q2l = q;
     window.requestAnimationFrame = (cb) => {
       q.calls++;
       if (!q.hold) return native(cb);
-      const s = (new Error().stack || '').split('\n').slice(1, 3).map((x) => x.trim().slice(0, 70)).join(' | ');
-      q.stacks[s] = (q.stacks[s] || 0) + 1;
-      return held.push(cb);
+      const id = variant === 'C' ? ++n : held.length + 1;   // A and B: exactly what `held.push(cb)` returned on main
+      held.push([id, cb]); q.fakeMax = Math.max(q.fakeMax, id);
+      return id;
     };
-    (window as unknown as { __frame: () => void }).__frame = () => { while (held.length) held.shift()!(performance.now()); };
+    window.cancelAnimationFrame = (id) => {
+      cancels.push([Math.round(performance.now()), id]); if (cancels.length > 400) cancels.shift();
+      if (variant === 'C' && id > 1e9) { const i = held.findIndex((h) => h[0] === id); if (i >= 0) held.splice(i, 1); return; }
+      nativeCancel(id);
+    };
+    (window as unknown as { __frame: () => void }).__frame = () => { while (held.length) held.shift()![1](performance.now()); };
   }, VARIANT);
-  page.on('console', (m) => { if (m.text().startsWith('[q2l-page]')) log(m.text()); });
   const errors = await iphone(page);
   let done = false;
   const watchdog = setTimeout(async () => {
@@ -30,22 +38,21 @@ test('a late frame after a refused save does not pull focus away from the field 
     const race = <T>(p: Promise<T>, ms = 3000) => Promise.race([p, new Promise<string>((r) => setTimeout(() => r('TIMEOUT'), ms))]);
     log('WATCHDOG: setup still running after 20 s');
     log('page: ' + JSON.stringify(await race(page.evaluate(async () => {
-      const q = (window as unknown as { __q2l: { native: (cb: () => void) => number; calls: number; heldNow: () => number; stacks: Record<string, number> } }).__q2l;
+      type Q = { native: (cb: () => void) => number; calls: number; fakeMax: number; cancels: Array<[number, number]>; heldNow: () => number };
+      const q = (window as unknown as { __q2l: Q }).__q2l;
+      const nextReal = q.native(() => {});   // the id the browser hands out NOW: Playwright's last frame request has an id just below it
       const nativeFrame = await Promise.race([new Promise((r) => q.native(() => r('frame'))), new Promise((r) => setTimeout(() => r('NO FRAME in 2 s'), 2000))]);
-      return { vis: document.visibilityState, focus: document.hasFocus(), calls: q.calls, held: q.heldNow(), stacks: q.stacks, nativeFrame, form: document.body.hasAttribute('data-form'), note: !!document.querySelector('.offline-note'), url: location.hash };
+      return { vis: document.visibilityState, focus: document.hasFocus(), calls: q.calls, held: q.heldNow(), fakeMax: q.fakeMax, nextReal, cancelsTotal: q.cancels.length, cancelsNearReal: q.cancels.filter((c) => c[1] >= nextReal - 8 && c[1] <= nextReal).map((c) => c.join(':')).join(','), lastCancels: q.cancels.slice(-12).map((c) => c.join(':')).join(','), nativeFrame, now: Math.round(performance.now()), url: location.hash };
     }), 6000)));
-    for (const id of ['crops', 'parcels']) {
-      const loc = page.locator(`nav.tabs [data-tab="${id}"]`);
-      log(`box ${id}: ` + JSON.stringify(await race(Promise.all([loc.boundingBox({ timeout: 2000 }), new Promise((r) => setTimeout(r, 120)).then(() => loc.boundingBox({ timeout: 2000 }))]))));
-    }
     const t = Date.now();
-    log('trial click crops: ' + String(await race(page.locator('nav.tabs [data-tab="crops"]').click({ trial: true, timeout: 3000 }).then(() => 'OK ' + (Date.now() - t) + 'ms', (e) => String(e.message).replace(/\s+/g, ' ').slice(0, 400)), 5000)));
-    const t2 = Date.now();
-    log('screenshot: ' + String(await race(page.screenshot({ timeout: 3000 }).then(() => 'OK ' + (Date.now() - t2) + 'ms', (e) => 'FAIL ' + String(e.message).slice(0, 120)), 5000)));
+    log('trial click of the stalled button: ' + String(await race(page.getByTestId('empty-state').locator('button').click({ trial: true, timeout: 3000 }).then(() => 'OK ' + (Date.now() - t) + 'ms', (e) => String(e.message).replace(/\s+/g, ' ').slice(0, 300)), 5000)));
+    const t1 = Date.now();
+    log('trial click crops tab: ' + String(await race(page.locator('nav.tabs [data-tab="crops"]').click({ trial: true, timeout: 3000 }).then(() => 'OK ' + (Date.now() - t1) + 'ms', (e) => String(e.message).replace(/\s+/g, ' ').slice(0, 300)), 5000)));
   }, Number(process.env.Q2L_WD ?? 20000));
   await setup(page, true);
   done = true; clearTimeout(watchdog); log('setup done');
   if (VARIANT === 'B') await page.evaluate(() => { (window as unknown as { __q2l: { hold: boolean } }).__q2l.hold = true; });
+  log('hold on; fake ids so far up to ' + await page.evaluate(() => (window as unknown as { __q2l: { fakeMax: number } }).__q2l.fakeMax));
   await spray(page);
   const more = page.getByTestId('spray-more');
   await more.locator('summary').click();

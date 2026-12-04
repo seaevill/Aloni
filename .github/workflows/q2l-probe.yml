@@ -14,8 +14,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [A, B]
-        rep: [1, 2, 3, 4, 5]
+        variant: [A, C]
+        rep: [1, 2, 3, 4]
     env:
       Q2L_VARIANT: ${{ matrix.variant }}
       CI: 'true'
@@ -45,8 +45,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        variant: [A, B]
-        job: [1, 2, 3]
+        variant: [A, C]
+        job: [1, 2]
     env:
       Q2L_VARIANT: ${{ matrix.variant }}
       CI: 'true'
@@ -76,36 +76,25 @@ jobs:
           done
         working-directory: app
 
-  repeat:
-    # the spec's first test alone on a fresh worker (--workers=1), repeated
-    name: repeat-each 120, workers 1, variant ${{ matrix.variant }}
+  exp:
+    # does a page that cancels frame ids it made up stop Playwright's own «stable» check of a click? (WebKit, a bare page)
+    name: cancel experiment, WebKit
     runs-on: ubuntu-latest
     container:
       image: mcr.microsoft.com/playwright:v1.65.1-noble
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        variant: [A, B]
+    timeout-minutes: 30
     env:
-      Q2L_VARIANT: ${{ matrix.variant }}
       CI: 'true'
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          fetch-depth: 0
       - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: 22
           cache: npm
-      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
       - run: npm ci
-      - name: build and serve once
+      - name: modes none, sweep, preact (x5 each)
         run: |
-          VITE_DS_GALLERY=true npm run build > /tmp/build.log 2>&1
-          (nohup npm run preview > /tmp/preview.log 2>&1 &)
-          for i in $(seq 1 60); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
-        working-directory: app
-      - name: first test of the spec, 120 times, one worker
-        run: npx playwright test --config=playwright.probe.config.ts --trace off --retries=0 --workers=1 --repeat-each=120 tests/e2e/spray-late-frame.spec.ts:9 2>&1 | grep -E "✘|\[q2l\] .*(WATCHDOG|page:|box|trial|screenshot)|passed|failed|flaky" | cut -c1-900
+          for r in 1 2 3 4 5; do for m in none sweep preact; do
+            Q2L_EXP_MODE=$m npx playwright test --config=playwright.exp.config.ts 2>&1 | grep -E "\[exp\]|passed|failed" | cut -c1-1200
+          done; done
         working-directory: app
