@@ -1,4 +1,5 @@
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, db } from '../db';
 import { formatDate, t } from '../i18n';
@@ -13,13 +14,17 @@ const WEEK = ['2026-11-23', '2026-11-24', '2026-11-25', '2026-11-26', '2026-11-2
 export const weekdayName = (weekday: number): string => formatDate(WEEK[weekday - 1] as string).split('\u00A0')[0] as string;
 
 export function RecurringJobs() {
-  const { busy, submit } = useSubmit();
+  const { busy, failed, submit } = useSubmit(true);   // hata-143i
   const farm = activeFarm.value;
   const [rules, setRules] = useState<Rule[]>([]); const [adding, setAdding] = useState(false); const [weekday, setWeekday] = useState(1); const [title, setTitle] = useState(''); const [bad, setBad] = useState(false);
   const load = async () => setRules(await loadRules(db, farm));
   useEffect(() => { void load(); }, [farm]);
   const today = athensToday(new Date()) ?? '';
-  const save = async () => { try { await addRule(db, farm, { weekday, title, scope: 'all' }, crypto.randomUUID()); setBad(false); setAdding(false); setTitle(''); await load(); } catch { setBad(true); } };
+  const save = async () => {
+    if (title.trim() === '') { setBad(true); return; }
+    await addRule(db, farm, { weekday, title, scope: 'all' }, crypto.randomUUID());      // a refused write throws to the guard: the form stays open with the title and says so
+    setBad(false); setAdding(false); setTitle(''); await load();
+  };
   return (
     <section data-testid="recurring">
       <h3>{t('ui.rec.title')}</h3>
@@ -42,6 +47,7 @@ export function RecurringJobs() {
         </div>
         <label class="field"><span class="ds-muted">{t('ui.rec.what')}</span><input class="input" value={title} autoComplete="off" data-testid="rec-title" onInput={(e) => setTitle((e.target as HTMLInputElement).value)} /></label>
         {bad && <p class="msg error" role="alert" data-testid="rec-error">{t('ui.rec.err')}</p>}
+        <SaveFailed failed={failed} />
         <button type="button" class="btn" data-testid="rec-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.rec.save')}</button>
       </div>}
       <small data-testid="rec-local">{t('ui.rec.local')}</small>

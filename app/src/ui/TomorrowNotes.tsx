@@ -8,6 +8,7 @@ import { buildDayNote } from '../owner-records/records';
 import { serverNotesOn } from '../owner-records/mode';
 import { useRows } from './useRows';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { Icon } from './icons/Icon';
 import { ErrorState } from './states';
 
@@ -42,7 +43,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
       await delLocal(db, key(farm)); setLocal([]); dataVersion.value++;
     })();
   }, [server, local.length, farm]);
-  const { busy, submit } = useSubmit();
+  const { busy, failed: refused, submit } = useSubmit(true);   // hata-143i: a refused write keeps the typed note and says so
   const add = () => submit(async () => {
     if (text.trim() === '') { setBad(true); return; }
     setBad(false);
@@ -50,7 +51,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
       const r = buildDayNote({ day: nextDay(today), text }, farm, new Date().toISOString(), crypto.randomUUID());
       if (!r.ok) { setBad(true); return; }
       await put(db, 'day_notes', r.row, 'insert'); dataVersion.value++;
-    } else { await putLocal(db, key(farm), [...local, { id: crypto.randomUUID(), day: nextDay(today), text: text.trim(), byWorker }]); await load(); }
+    } else { const next = [...local, { id: crypto.randomUUID(), day: nextDay(today), text: text.trim(), byWorker }]; await putLocal(db, key(farm), next); setLocal(next); }   // no second read: a read that failed after the write must not read as «not saved» (a second tap would add the note twice)
     setText('');
   });
   const notes: Note[] = server
@@ -68,6 +69,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
       <label class="field"><span class="ds-muted">{t('ui.notes.placeholder')}</span><input class="input" value={text} maxLength={280} autoComplete="off" data-testid="note-text" onInput={(e) => setText((e.target as HTMLInputElement).value)} /></label>
       {showVisible && <small class="muted" data-testid="note-visibility">{t('ui.notes.visible')}</small>}
       {bad && <p class="msg error" role="alert" data-testid="note-error">{t('ui.notes.err')}</p>}
+      <SaveFailed failed={refused} />
       <button class="btn secondary" data-testid="note-add" disabled={busy} onClick={() => void add()}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.notes.add')}</button>
     </section>
   );

@@ -6,6 +6,8 @@ import { t, tn } from '../i18n';
 import { put } from '../repo';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
 
 const joinDot = (parts: readonly string[]): string => parts.filter((x) => x !== '').join(' · ');
 const total = (g: readonly CauseGroup[]): number => new Set(g.flatMap((x) => x.sprayIds)).size;
@@ -15,13 +17,14 @@ export function RegisterFillByCause({ data, readOnly, onParcel }: { data: Regist
   const [open, setOpen] = useState<'' | 'auth' | 'iacs'>('');
   const [typing, setTyping] = useState('');
   const [reg, setReg] = useState('');
+  const { busy, failed, submit } = useSubmit(true);
   const { auth, iacs } = fillInByCause(data);
   if (auth.length === 0 && iacs.length === 0) return null;
-  const saveReg = async (product: Row) => {
+  const saveReg = (product: Row) => submit(async () => {
     if (reg.trim() === '') return;
     await put(db, 'products', { ...product, reg_no: reg.trim() });
     dataVersion.value++; setTyping(''); setReg('');
-  };
+  });
   const head = (kind: 'auth' | 'iacs', label: string, n: number) => (
     <button type="button" class="btn secondary register-cause-head" data-testid={`register-cause-${kind}`} aria-expanded={open === kind} onClick={() => setOpen(open === kind ? '' : kind)}>
       <span>{joinDot([label, tn('register.fillcount', n)])}</span>
@@ -40,7 +43,8 @@ export function RegisterFillByCause({ data, readOnly, onParcel }: { data: Regist
             {typing === g.id && (
               <div class="register-fill-edit">
                 <input class="input" value={reg} autoComplete="off" aria-label={t('register.fill.auth')} data-testid="register-cause-reg" onInput={(e) => setReg((e.target as HTMLInputElement).value)} />
-                <button class="btn" data-testid="register-cause-reg-save" disabled={reg.trim() === ''} onClick={() => void saveReg(product)}>{t('product.save')}</button>
+                <button class="btn" data-testid="register-cause-reg-save" disabled={busy || reg.trim() === ''} onClick={() => void saveReg(product)}>{t('product.save')}</button>
+                <SaveFailed failed={failed} />
               </div>
             )}
           </div>

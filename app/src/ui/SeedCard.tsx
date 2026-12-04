@@ -2,9 +2,11 @@ import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, db } from '../db';
 import { t, type I18nKey } from '../i18n';
 import { formatArea, formatDerived } from '../i18n/format';
-import { loadRates, removeRate, seedKg, setRate, type Seed } from '../seed/seed';
+import { loadRates, rateOk, removeRate, seedKg, setRate, type Seed } from '../seed/seed';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
 import './seed.css';
 
 // Φυτά › a crop › «Σπόρος»: the seed needed for each planting = the seed rate the grower (or his agronomist) wrote × the planting's area. The app proposes no rate; no rate = unknown. Kept on this phone.
@@ -15,9 +17,14 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : typeof v === '
 export function SeedCard({ crop, plantings, parcels }: { crop: Row; plantings: readonly Row[]; parcels: readonly Row[] }) {
   const farm = activeFarm.value; const id = String(crop.id);
   const [rate, setRateState] = useState<string>(); const [edit, setEdit] = useState(false); const [draft, setDraft] = useState(''); const [bad, setBad] = useState(false);
+  const { busy, failed, submit } = useSubmit(true);   // hata-143i
   const reload = async () => setRateState((await loadRates(db, farm))[id]);
   useEffect(() => { void reload(); }, [farm, id]);
-  const save = async () => { try { await setRate(db, farm, id, draft); setBad(false); setEdit(false); await reload(); } catch { setBad(true); } };
+  const save = async () => {
+    if (!rateOk(draft)) { setBad(true); return; }
+    await setRate(db, farm, id, draft);       // a refused write throws to the guard: the form stays open with the number, «Κάτι πήγε στραβά» says so
+    setBad(false); setEdit(false); setRateState(draft.trim());
+  };
   const rows = plantings.map((p) => ({ p, kg: seedKg(rate, text(p.area_str)) }));
   const total = rows.every((r) => r.kg.known) && rows.length > 0 ? rows.reduce((sum, r) => (r.kg.known ? sum + r.kg.kg : sum), 0) : undefined;
   const rateText = rate === undefined ? t('ui.seed.rate.none') : t('ui.seed.rate', { v: rate });
@@ -37,7 +44,8 @@ export function SeedCard({ crop, plantings, parcels }: { crop: Row; plantings: r
       {edit && <div class="seed-form" data-testid="seed-form">
         <label class="field"><span class="ds-muted">{t('ui.seed.label')}</span><input class="input" inputMode="decimal" value={draft} autoComplete="off" data-testid="seed-input" onInput={(e) => setDraft((e.target as HTMLInputElement).value)} /></label>
         {bad && <p class="msg error" role="alert" data-testid="seed-error">{t('ui.seed.err')}</p>}
-        <button type="button" class="btn" data-testid="seed-save" onClick={() => void save()}>{t('ui.seed.save')}</button>
+        <SaveFailed failed={failed} />
+        <button type="button" class="btn" data-testid="seed-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.seed.save')}</button>
         {rate !== undefined && <button type="button" class="btn quiet" data-testid="seed-remove" onClick={() => void removeRate(db, farm, id).then(() => { setEdit(false); return reload(); })}>{t('ui.seed.remove')}</button>}
       </div>}
       <small data-testid="seed-note">{t('ui.seed.note')}</small>

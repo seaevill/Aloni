@@ -10,6 +10,7 @@ import { validBoundary, type Boundary } from '../map/geo';
 import { ParcelWalk } from './ParcelWalk';
 import { ParcelMap } from './ParcelMap';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import type { Row } from '../db/schema';
 import { showUndo } from './Toast';
 import { BackBar } from './BackBar';
@@ -18,7 +19,7 @@ export const TOPO_KEYS: Record<Topo, I18nKey> = { plain: 'parcel.topo.plain', sl
 
 /** Add a parcel: name + typed στρ. (+ optional GPS pin and terrain). No map needed, works offline, saves at once. */
 export function ParcelForm({ onDone, existing }: { onDone: () => void; existing?: Row }) {
-  const { busy, submit } = useSubmit();
+  const { busy, failed, submit } = useSubmit(true);
   const [name, setName] = useState(typeof existing?.name === 'string' ? existing.name : '');
   const [area, setArea] = useState(commaText(existing?.area_str));
   const [topo, setTopo] = useState<Topo | undefined>(TOPO.find((k) => k === existing?.topo_class));
@@ -94,6 +95,7 @@ export function ParcelForm({ onDone, existing }: { onDone: () => void; existing?
       {pin && <p class="muted" data-testid="pin">{t('parcel.pin.set', { lat: formatQty(pin.lat), lng: formatQty(pin.lng), acc: formatQty(pin.accuracy_m) })}</p>}
       {pinFailed && <p class="muted" role="status">{t('parcel.pin.error')}</p>}
 
+      <SaveFailed failed={failed} />
       <button class="btn" data-testid="parcel-save" onClick={() => void submit(save)} disabled={busy}>{t('parcel.save')}</button>
       <button class="btn secondary" onClick={onDone}>{t('parcel.cancel')}</button>
     </section>
