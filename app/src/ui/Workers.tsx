@@ -56,8 +56,8 @@ function Invite({ worker, controller }: { worker: Row; controller: Controller | 
 }
 
 export function Workers({ onBack }: { onBack: () => void }) {
-  const { busy, submit } = useSubmit();
-  const arch = useSubmit(true);   // hata-143e: a refused archive says so (the add button above keeps its old behaviour: hata-143d)
+  const { busy, failed, submit } = useSubmit(true);   // hata-143j: a refused add keeps the typed name and says so
+  const arch = useSubmit(true);   // hata-143e: a refused archive says so 
   const [tried, setTried] = useState('');
   const [controller, setController] = useState<Controller | undefined>(undefined);
   useEffect(() => { if (AUTH_ENABLED) void loadController(db).then(setController); }, []);
@@ -92,6 +92,7 @@ export function Workers({ onBack }: { onBack: () => void }) {
             <input class="input" data-kind="name" value={name} autoComplete="off" data-testid="worker-name" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
           </label>
           {bad && <p class="msg error" role="alert">{t('workers.error.name')}</p>}
+          <SaveFailed failed={failed} />
           <button class="btn" data-testid="worker-add" onClick={() => void submit(add)} disabled={busy}>{t('workers.add')}</button>
         </>
       )}

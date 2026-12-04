@@ -3,11 +3,12 @@ import { activeFarm, dataVersion, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
-import { delLocal, put, putLocal } from '../repo';
+import { put, putLocal } from '../repo';
+import { moveLocalNotes } from '../owner-records/move-notes';
 import { buildDayNote } from '../owner-records/records';
 import { serverNotesOn } from '../owner-records/mode';
 import { useRows } from './useRows';
-import { useSubmit } from './useSubmit';
+import { logRefused, useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 import { Icon } from './icons/Icon';
 import { ErrorState } from './states';
@@ -22,7 +23,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
   const rows = useRows('day_notes');
   const [server, setServer] = useState<boolean | null>(null);
   const [local, setLocal] = useState<Note[]>([]); const [text, setText] = useState(''); const [bad, setBad] = useState(false);
-  const [failed, setFailed] = useState(false); const [attempt, setAttempt] = useState(0);
+  const [failed, setFailed] = useState(false); const [moveFailed, setMoveFailed] = useState(false); const [attempt, setAttempt] = useState(0);
   const load = async () => setLocal(((await db.settings.get(key(farm)))?.value as Note[] | undefined) ?? []);
   // hata-138: where the notes live (the phone's settings) and the phone's own notes are ONE read: if the phone could not read it the box says so (the existing error band) and offers no field and no button,
   // because a phone copy that did not read looks empty and a note typed then would have replaced the notes that are on the phone. Nothing is guessed; «Δοκιμή ξανά» reads again.
@@ -39,8 +40,8 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
   useEffect(() => {          // the first time on the server (owner): the notes typed on this phone move up once, then the phone copy is removed
     if (!server || workerOnRealFarm || local.length === 0) return;
     void (async () => {
-      for (const n of local) { const r = buildDayNote({ day: n.day, text: n.text }, farm, new Date().toISOString(), n.id); if (r.ok) await put(db, 'day_notes', r.row, 'insert'); }
-      await delLocal(db, key(farm)); setLocal([]); dataVersion.value++;
+      try { await moveLocalNotes(db, farm, key(farm), local, new Date().toISOString()); setLocal([]); dataVersion.value++; setMoveFailed(false); }   // hata-143j: all or nothing; a refusal keeps the phone copy and says so, the next load tries again
+      catch (e) { setMoveFailed(true); logRefused(e); }
     })();
   }, [server, local.length, farm]);
   const { busy, failed: refused, submit } = useSubmit(true);   // hata-143i: a refused write keeps the typed note and says so
@@ -69,7 +70,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
       <label class="field"><span class="ds-muted">{t('ui.notes.placeholder')}</span><input class="input" value={text} maxLength={280} autoComplete="off" data-testid="note-text" onInput={(e) => setText((e.target as HTMLInputElement).value)} /></label>
       {showVisible && <small class="muted" data-testid="note-visibility">{t('ui.notes.visible')}</small>}
       {bad && <p class="msg error" role="alert" data-testid="note-error">{t('ui.notes.err')}</p>}
-      <SaveFailed failed={refused} />
+      <SaveFailed failed={refused || moveFailed} />
       <button class="btn secondary" data-testid="note-add" disabled={busy} onClick={() => void add()}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-sm)" /></span>{t('ui.notes.add')}</button>
     </section>
   );
