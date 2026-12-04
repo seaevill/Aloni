@@ -1,5 +1,6 @@
 import type { AppDB, Row } from '../db/schema';
-import { delLocal, put, putLocal } from '../repo';
+import { archived, restored } from '../parcels/parcel';
+import { delLocal, put, putLocal, refreshPending } from '../repo';
 import { scrubWorkerCardOps } from '../repo/sync-apply';
 
 // A worker leaves the roster: what the owner typed on the worker's card (surname, phone) is erased, as the privacy notice promises («other data is deleted when the working relationship ends»).
@@ -24,4 +25,28 @@ export async function eraseWorkerCard(db: AppDB, farm: string, workerId: string,
 export async function restoreWorkerCard(db: AppDB, erased: ErasedCard, nowIso: string): Promise<void> {
   if (erased.local) await putLocal(db, localKey(erased.farm, erased.workerId), erased.local.value);
   for (const c of erased.rows) await put(db, 'worker_cards', { ...c, updated_at: nowIso });
+}
+
+// hata-143g: the roster row and the card are ONE change. Only Dexie work runs inside the transaction (every table the path touches is declared: the roster, the cards, the settings key, the outbox), so a refused write
+// on either side leaves BOTH as they were (no archived worker with a surname and phone left behind, no local key deleted by a failed attempt that the Undo then cannot bring back).
+const SCOPE = (db: AppDB) => [db.workers, db.worker_cards, db.settings, db.outbox];
+
+/** Archives the worker AND erases the card, together or not at all. Returns what the 5-second undo needs. */
+export async function archiveWorker(db: AppDB, worker: Row, nowIso: string): Promise<ErasedCard> {
+  try {
+    return await db.transaction('rw', SCOPE(db), async () => {
+      await put(db, 'workers', archived(worker, nowIso));
+      return eraseWorkerCard(db, String(worker.farm_id), String(worker.id), nowIso);
+    });
+  } finally { await refreshPending(db); }   // put() refreshed the pending count inside the transaction; after a rollback it is read again
+}
+
+/** The undo of archiveWorker: the roster row and the card values come back together. */
+export async function unarchiveWorker(db: AppDB, worker: Row, erased: ErasedCard, nowIso: string): Promise<void> {
+  try {
+    await db.transaction('rw', SCOPE(db), async () => {
+      await put(db, 'workers', restored(worker, nowIso));
+      await restoreWorkerCard(db, erased, nowIso);
+    });
+  } finally { await refreshPending(db); }
 }
