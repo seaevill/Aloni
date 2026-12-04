@@ -59,7 +59,13 @@ test('a touch anywhere dismisses the «ready offline» note at once and still re
   await demo(page, 375);
   await page.evaluate(() => window.__aloniTest?.offlineReady());
   await expect(page.getByTestId('offline-ready')).toBeVisible();
+  // q-2k: the page's real service worker can announce «ready offline» again a few ms after the tap and put the note back, so «gone» is read from the removal recorded as it happens, not from the page afterwards
+  await page.evaluate(() => {
+    const w = window as unknown as { __noteRemoved: boolean };
+    w.__noteRemoved = false;
+    new MutationObserver((ms) => { for (const m of ms) for (const n of Array.from(m.removedNodes)) if (n instanceof Element && n.matches('[data-testid="offline-ready"]')) w.__noteRemoved = true; }).observe(document.body, { childList: true, subtree: true });
+  });
   await goTab(page, 'more');
-  await expect(page.getByTestId('offline-ready')).toHaveCount(0, { timeout: 1500 });
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __noteRemoved: boolean }).__noteRemoved), { timeout: 1500 }).toBe(true);
   await expect(page.getByTestId('open-settings')).toBeVisible();
 });

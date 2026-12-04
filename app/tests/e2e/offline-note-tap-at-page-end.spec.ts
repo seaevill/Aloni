@@ -19,9 +19,15 @@ test('worker screen at the page end: a tap on «Προσθήκη» while the «r
   const add = page.getByTestId('note-add');
   await expect(add).toBeInViewport();
   const box = (await add.boundingBox())!;
+  // the page's real service worker may announce «ready offline» again a few ms after the tap and put the note back, so «gone» is not read from the page afterwards: the removal itself is recorded as it happens
+  await page.evaluate(() => {
+    const w = window as unknown as { __noteRemoved: boolean };
+    w.__noteRemoved = false;
+    new MutationObserver((ms) => { for (const m of ms) for (const n of Array.from(m.removedNodes)) if (n instanceof Element && n.matches('[data-testid="offline-ready"]')) w.__noteRemoved = true; }).observe(document.body, { childList: true, subtree: true });
+  });
   await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
   await page.mouse.down();
   await page.mouse.up();
   await expect(page.getByTestId('note-error')).toBeVisible();      // the empty note was refused: the button got its click
-  await expect(page.getByTestId('offline-ready')).toHaveCount(0, { timeout: 1500 });   // and the touch still dismissed the note
+  await expect.poll(() => page.evaluate(() => (window as unknown as { __noteRemoved: boolean }).__noteRemoved), { timeout: 1500 }).toBe(true);   // and the touch still dismissed the note
 });
