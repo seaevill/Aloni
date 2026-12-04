@@ -31,7 +31,8 @@ export async function loadOrders(db: AppDB, farmId: string): Promise<{ orders: K
   }
   return { orders: o, map: m };
 }
-export async function saveOrders(db: AppDB, farmId: string, orders: KlouvesOrders, map: Record<string, string>): Promise<void> { await putLocal(db, ordersKey(farmId), orders); await putLocal(db, mapKey(farmId), map); }
+/** The import and its crop matching go together or not at all (hata-143i: a refusal between the two puts left the new orders under the OLD matching). */
+export const saveOrders = (db: AppDB, farmId: string, orders: KlouvesOrders, map: Record<string, string>): Promise<void> => db.transaction('rw', db.settings, async () => { await putLocal(db, ordersKey(farmId), orders); await putLocal(db, mapKey(farmId), map); });
 export async function saveMap(db: AppDB, farmId: string, map: Record<string, string>): Promise<void> { await putLocal(db, mapKey(farmId), map); }
 
 /** An import made before this change sat under one unkeyed key: it belongs to the REAL farm (never to the demo). */

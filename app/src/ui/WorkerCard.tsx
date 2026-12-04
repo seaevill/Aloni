@@ -9,6 +9,8 @@ import { DetailSheet } from './ds';
 import { nameOf } from './screens';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
+import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 
 // Εργάτες → a name opens the worker's card: name, surname, phone. NO birth date (Bora's decision, 2026-11-21). Owner only (the worker screens have no way to open it), kept on this phone per farm; the server table is the owner-only one of 0037.
 interface Card { surname: string; phone: string }
@@ -21,6 +23,7 @@ function WorkerCardSheet({ id, close }: SheetProps) {
   const [saved, setSaved] = useState(false);
   const [server, setServer] = useState(false);
   const cards = useRows('worker_cards');
+  const { busy, failed, submit } = useSubmit(true);   // hata-143i: before the early returns below (hooks keep their order)
   useEffect(() => {
     void (async () => {
       const on = await serverRecordsOn(db); setServer(on);
@@ -34,6 +37,7 @@ function WorkerCardSheet({ id, close }: SheetProps) {
   if (!workers.rows || !card) return null;
   if (!worker) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
   const save = async () => {
+    setSaved(false);
     if (server) {
       const now = new Date().toISOString();
       if (serverCard) await put(db, 'worker_cards', { ...serverCard, surname: card.surname.trim() === '' ? null : card.surname.trim(), phone: card.phone.trim() === '' ? null : card.phone.trim(), updated_at: now }, 'update');
@@ -45,7 +49,8 @@ function WorkerCardSheet({ id, close }: SheetProps) {
     <DetailSheet heading={nameOf(worker)} onClose={close} testid="worker-card">
       <label class="field">{t('ui.wcard.surname')}<input class="input" value={card.surname} autoComplete="off" data-testid="wcard-surname" onInput={(e) => { setSaved(false); setCard({ ...card, surname: (e.target as HTMLInputElement).value }); }} /></label>
       <label class="field">{t('ui.wcard.phone')}<input class="input" type="tel" value={card.phone} autoComplete="off" data-testid="wcard-phone" onInput={(e) => { setSaved(false); setCard({ ...card, phone: (e.target as HTMLInputElement).value }); }} /></label>
-      <button class="btn" data-testid="wcard-save" onClick={() => void save()}>{t('ui.wcard.save')}</button>
+      <button class="btn" data-testid="wcard-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.wcard.save')}</button>
+      <SaveFailed failed={failed} />
       {saved && <p class="msg" role="status" data-testid="wcard-saved">{t('ui.wcard.saved')}</p>}
       {!server && <p class="muted">{t('ui.wcard.local')}</p>}
     </DetailSheet>

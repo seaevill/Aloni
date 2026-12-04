@@ -8,6 +8,7 @@ import { athensToday } from '../plantings/planting';
 import { putMany } from '../repo';
 import { buildJob } from '../spray/plan';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import type { Row } from '../db/schema';
 import { FLAG_KEYS } from './SprayForm';
 import { Lines, badgeText } from './LabelUses';
@@ -21,7 +22,7 @@ import { BackBar } from './BackBar';
 /** The owner plans a spray for a worker: plantings, product (and its label use), dose, unit, worker, day. Saved as a PLANNED job the worker sees; the worker cannot change any of it. */
 export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void; startDay?: string }) {
   useFormMode(true);
-  const { busy, submit } = useSubmit();
+  const { busy, failed: refused, submit } = useSubmit(true);
   const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const products = useRows('products'); const labels = useRows('label_uses'); const workers = useRows('workers');
   const live = (q: { rows: Row[] | null }) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const [sel, setSel] = useState<string[]>([]); const [productId, setProductId] = useState(''); const [workerId, setWorkerId] = useState('');
@@ -68,6 +69,7 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
       {failed && !r.ok && r.errors.label && !r.errors.plantings && !r.errors.product && <p class="msg error" role="alert" data-testid="job-nolabel">{t('job.error.nolabel')}</p>}
       {failed && !r.ok && missing.length > 0 && <p class="msg error" role="alert" data-testid="job-error">{missingMessage(missing)}</p>}
       {failed && !r.ok && r.errors.doseUnit && <p class="msg error" role="alert">{t('job.error.unit')}</p>}
+      <SaveFailed failed={refused} />
       <button class="btn" data-testid="job-save" onClick={() => void submit(save)} disabled={busy}>{t('job.save')}</button>
       <button class="btn secondary" onClick={() => onDone(false)}>{t('product.cancel')}</button>
     </section>

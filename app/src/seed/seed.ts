@@ -25,6 +25,8 @@ export function seedKg(rate: string | undefined, area: string): Seed {
 export async function loadRates(db: AppDB, farm: string): Promise<Rates> {
   return ((await db.settings.get(key(farm)))?.value as Rates | undefined) ?? {};
 }
+/** A rate the grower may save: a number above 0 (the screen asks this BEFORE writing, so a refused write is not told as a bad number). */
+export const rateOk = (rate: string): boolean => positive(rate.trim()) !== undefined;
 export async function setRate(db: AppDB, farm: string, cropId: string, rate: string): Promise<void> {
   if (positive(rate.trim()) === undefined) throw new Error('bad rate');
   await putLocal(db, key(farm), { ...(await loadRates(db, farm)), [cropId]: rate.trim() });
