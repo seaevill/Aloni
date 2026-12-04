@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1085",
-    "sha": "367da5bcc4789791754dfdede975f28fd46eabd4",
-    "takim": "aloni-gelistirme (hata-143h)",
-    "karar": "RED (yalnız ana dal birleştirmesinin yeniden onayı; birleştirme temiz, CI kırmızı: PR'ın kendi testi :109). Üçüncü RED → koşu durdu, Bora'ya. Birikimli liste (main 232/31'den bu kayda, 2 ONAY + 1 RED = 234/32): #1088 ONAY 2c42ec6 (kayıt); #1085 ONAY 5551526 (son düzeltme turundan sonra; SHOULD: depodan düzeltme testçe sabitlenmemiş); #1085 RED 367da5b."
+    "pr": "1093",
+    "sha": "ca31431ec9a759a5f0054d76f68e9d61a00af871",
+    "takim": "aloni-gelistirme (q-2o)",
+    "karar": "ONAY (içerik), birleştirme koşulu yok: e2e shard 3/3 bu PR'ın dokunmadığı write-refused-worker-skip-take:26'da kırmızı → q-2p. Birikimli liste (main 234/32'den bu kayda, 2 ONAY + 1 RED = 236/33): #1091 ONAY f9ff698 (kayıt; atıf düzeltmesi: üçüncü RED kuralı AJAN-KIMLIGI adım 4); #1093 RED bb0cac0 (yalnız birleştirilebilirlik: çakışmalı, CI yok), #1093 ONAY ca31431 (içerik)."
   },
   "denetim_sayaci": {
-    "onay": 234,
-    "red": 32
+    "onay": 236,
+    "red": 33
   }
 }
