@@ -11,6 +11,7 @@ import { archived, restored } from '../parcels/parcel';
 import { put } from '../repo';
 import { buildWorker } from '../workers/worker';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import type { Row } from '../db/schema';
 import { showUndo } from './Toast';
 import { useRows } from './useRows';
@@ -56,6 +57,8 @@ function Invite({ worker, controller }: { worker: Row; controller: Controller | 
 
 export function Workers({ onBack }: { onBack: () => void }) {
   const { busy, submit } = useSubmit();
+  const arch = useSubmit(true);   // hata-143e: a refused archive says so (the add button above keeps its old behaviour: hata-143d)
+  const [tried, setTried] = useState('');
   const [controller, setController] = useState<Controller | undefined>(undefined);
   useEffect(() => { if (AUTH_ENABLED) void loadController(db).then(setController); }, []);
   const [name, setName] = useState('');
@@ -71,13 +74,13 @@ export function Workers({ onBack }: { onBack: () => void }) {
     setName(''); setBad(false);
     showUndo(t('workers.saved'), async () => { await put(db, 'workers', archived(r.row, new Date().toISOString())); dataVersion.value++; }, { where: true });
   };
-  const archive = async (w: Row) => {
+  const archive = (w: Row) => { setTried(String(w.id)); return arch.submit(async () => {
     const now = new Date().toISOString();
     await put(db, 'workers', archived(w, now));
     const erased = await eraseWorkerCard(db, String(w.farm_id), String(w.id), now);   // the privacy notice: other data is deleted when the working relationship ends
     dataVersion.value++;
     showUndo(t('workers.archived'), async () => { const back = new Date().toISOString(); await put(db, 'workers', restored(w, back)); await restoreWorkerCard(db, erased, back); dataVersion.value++; });
-  };
+  }); };
   return (
     <section>
       <BackBar onBack={onBack} />
@@ -97,7 +100,8 @@ export function Workers({ onBack }: { onBack: () => void }) {
       {live.map((w) => (
         <div class="card" key={w.id} data-testid="worker"><button type="button" class="row" data-testid="worker-open" aria-label={t('ui.wcard.open', { name: String(w.name) })} onClick={() => openSheet('worker', String(w.id))}><strong>{String(w.name)}</strong><span aria-hidden="true" class="chev" /></button>
           {!demo && <Invite worker={w} controller={controller} />}
-          {!demo && <button class="btn quiet" onClick={() => void archive(w)}>{t('product.archive')}</button>}
+          {!demo && <button class="btn quiet" data-testid="worker-archive" disabled={arch.busy} onClick={() => void archive(w)}>{t('product.archive')}</button>}
+          {tried === String(w.id) && <SaveFailed failed={arch.failed} />}
         </div>
       ))}
     </section>

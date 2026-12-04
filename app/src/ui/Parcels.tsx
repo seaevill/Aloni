@@ -1,5 +1,7 @@
 import { ParcelSketch } from './ParcelSketch';
 import { useEffect, useState } from 'preact/hooks';
+import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { openParcelForm, openSheet, reopenParcelId } from './nav';
 import { useBack } from './backstack';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
@@ -31,6 +33,8 @@ export function Parcels() {
   const [editing, setEditing] = useState<Row | undefined>(undefined);
   const [shownId, setShownId] = useState<string | undefined>(undefined);
   const q = useRows('parcels');
+  const { busy, failed, submit } = useSubmit(true);   // hata-143e: a refused archive says so
+  const [tried, setTried] = useState('');
   const plantings = useRows('plantings'); const crops = useRows('crops'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const labels = useRows('label_uses');
   useBack(adding || !!analysing || !!editing || !!shownId, () => { setAdding(false); setAnalysing(undefined); setEditing(undefined); setShownId(undefined); }, adding || !!editing);
   useEffect(() => { if (reopenParcelId.value !== undefined) { setShownId(reopenParcelId.value); reopenParcelId.value = undefined; } }, [reopenParcelId.value]);   // Back from a crop page that was opened from this field's page (hata-37)
@@ -47,11 +51,11 @@ export function Parcels() {
   const freeOf = (r: Row) => parcelFreeCount(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable);
   /** fields where every plantable planting is free to cut: the same count as the header line «Χωρίς αναμονή: N» */
   const freeParcels = live.filter((r) => { const f = freeOf(r); return f.total > 0 && f.free === f.total; }).length;
-  const archive = async (r: Row) => {
+  const archive = (r: Row) => { setTried(String(r.id)); return submit(async () => {
     await put(db, 'parcels', archived(r, new Date().toISOString()));
     dataVersion.value++;
     showUndo(t('parcel.archived'), async () => { await put(db, 'parcels', restored(r, new Date().toISOString())); dataVersion.value++; });
-  };
+  }); };
   return (
     <section>
       <AppBar heading={t('parcels.title')} aside={q.rows ? (
@@ -78,7 +82,8 @@ export function Parcels() {
           </button>
           <small data-testid="parcel-wait">{waitLine(wait)}</small>
           <UnsyncedMark id={r.id} />
-          {!demo && <button class="btn quiet" onClick={() => void archive(r)}>{t('parcel.archive')}</button>}
+          {!demo && <button class="btn quiet" data-testid="parcel-archive" disabled={busy} onClick={() => void archive(r)}>{t('parcel.archive')}</button>}
+          {tried === String(r.id) && <SaveFailed failed={failed} />}
         </div>;
       })}
     </section>
