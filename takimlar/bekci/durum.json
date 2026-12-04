@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1081",
-    "sha": "adbb925d78b85456de2e890177930d64bf0548ba",
-    "takim": "aloni-gelistirme (hata-143g)",
-    "karar": "ONAY (0 MUST, 0 SHOULD, 2 NIT). Birikimli liste (main 225/28'den bu kayda, 3 ONAY + 0 RED = 228/28): #1079 ONAY 29f4558 (hata-143e WorkerApp; ilk görevlendirme eb84661 içindi, karar ana dal birleştirmesinden sonra tek); #1080 ONAY 43efce3 (kayıt); #1081 ONAY adbb925 (hata-143g; ilk görevlendirme f924526 içindi, karar ana dal birleştirmesinden sonra tek). #1082 kararı sonraki kayıtta."
+    "pr": "1082",
+    "sha": "9850c760f7b68911dbd9b96aad2193785ef1bd08",
+    "takim": "aloni-gelistirme (hata-143d)",
+    "karar": "ONAY (2 SHOULD, 3 NIT). Birikimli liste (main 228/28'den bu kayda, 2 ONAY + 0 RED = 230/28): #1082 ONAY 9850c76 (hata-143d 1. parça; ilk görevlendirme 85d8001 içindi, karar ana dal birleştirmesinden sonra tek; SHOULD: «aynı satır yeniden yazılır» yanlış → DECISIONS düzeltmesi + hata-143h; yerel sipariş kasaları toplama → hata-143h); #1083 ONAY bf4548d (kayıt)."
   },
   "denetim_sayaci": {
-    "onay": 228,
+    "onay": 230,
     "red": 28
   }
 }
