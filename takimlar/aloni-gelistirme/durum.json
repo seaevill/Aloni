@@ -2640,6 +2640,22 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1096, 00b443f, ilk turda ONAY 8a0732d). Neden KANITLANDI: iş 144984100347'nin hata anı görüntüsünde (hatadan hemen sonra) «Σημερινές δουλειές», «Αργότερα 2» ve iki kart var — sayım erken, ekran boş değil; WorkerApp dokuz okuma bitince bütün kartları tek çizimde çizer (ilk kart = hepsi). Değişiklik yalnız test tarafında: skip-take spec'i ilk `worker-job` görünmeden saymaz; müşteriler testi listenin oturmasını bekler (gizli kalmış aynı kalıp; bekçi: kartlar 1,5 sn geç çizilen derlemede eski spec CI ile aynı hatayla kırmızı, yeni yeşil; hiç çizilmezse yeni kırmızı; müşteri listesi geç gelince eski ve yeni ikisi de yeşil → ikinci bekleme zararsız ama gerekliliği gösterilmedi). Tarama: hata-145 spec'inde aynı yarış yok. Bekçi NIT: müşteri beklemesi `customer-imported`'ı da kabul ediyor (çiftlikte hem içe aktarılmış hem kendi müşterisi varsa erken geçebilir) ve held-actions.spec.ts:36 erken `count()` ile geri alma kısmını sessizce atlayabilir → q-2q.",
+        "pr": 1096
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2q",
+      "baslik": "[Test kararlılığı, düşük] (1) held-actions.spec.ts:36 işçi ekranı görünür olur olmaz `const n = await jobs.count(); if (n > 0) {...}` yapıyor: sayım erken gelirse (kartlar dokuz okumadan sonra çizilir, q-2g) geri alma kısmı SESSİZCE atlanır, test hiçbir şey kanıtlamadan yeşil geçer. Önce ilk kartı bekle; koşullu atlamayı kaldırıp Demo'da kart olduğunu iddia et. (2) write-refused-owner-records.spec.ts müşteriler beklemesi `customer-imported`'ı da kabul ediyor; içe aktarılmış ve kendi müşterisi olan bir çiftlikte liste çizilmeden geçebilir — listenin kendisini bekle. Her ikisinde mutasyon kontrolü; gevşetme yok.",
+      "kaynak": "#1096 bekçi NIT N1–N2, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
@@ -2996,7 +3012,23 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1094, d141a8d, ilk turda ONAY c9fca51). Açılış artık `worker_view` yazmıyor; yalnız bu oturumdaki değişiklik yazar (açınca {id, farm}, sahibin «Έξοδος»ı null). Saklı görünüm okunamazsa ya da 1,5 sn'de cevap gelmezse sahip ekranı DEĞİL, mevcut ErrorState + «Δοκιμή ξανά» çıkar, hiçbir şey yazılmaz; geç cevap bandı kaldırır (bekçi probe'u: 4 sn geç cevapta işçi ekranı geldi). Bant işçi rotasından sonra: gerçek liste işçisinin kendi hesabı etkilenmez. Bekçi: saklı görünüm bilinmezken sahip ekranını çizen hiçbir açılış yolu yok (hiç cevap yok, geç cevap, bant varken yeniden yükleme, sahip sayfası adresi). Kapsam: işçi görünümü düğmesi yalnız Demo'da (More.tsx:62, WorkerApp.tsx:204/293 `!real`) → bugünkü maruziyet yalnız Demo çiftliği (kurgusal veri). Kırmızı önce (bekçi kendi derlemesi): main'de 1 ve 2 kırmızı → 4/4, --repeat-each=10 40/40; mutasyon (erken null yazma) 1 ve 2 kırmızı; CI WebKit yeşil (hata-145 testleri 4/4). Bekçi notu: mekanizmalardan «yazma okumadan önce işlenir» kolu kodla görülmedi (IDB işlem sırası); gerçek tehlike büyük olasılıkla okuma ile yeniden yazma arasında sayfanın kapanması. Ürün sorusu → hata-145b.",
+        "pr": 1094
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-145b",
+      "baslik": "[Ürün kararı, Bora] İşçi görünümü ayarı okunamazsa ne olsun? Şimdi (#1094): 1,5 sn'de okunamazsa «Δοκιμή ξανά» bandı (sahip ekranı açılmaz; okuma gelince doğru ekran açılır). Yan etki: çok yavaş bir telefonda SAHİP de açılışta kısa süre bu bandı görebilir. Seçenek (b): telefon bir kez işçi görünümüne alındıysa (ayrı bir «hiç alındı» işareti saklanır) okuma başarısızken de işçi ekranında kalınır. Sağ kol önerisi: şimdiki bant (daha güvenli; bugün yalnız Demo'yu etkiler). Karar gelirse: önce kırmızı test, sonra değişiklik.",
+      "kaynak": "#1094 geliştirici sorusu + bekçi SHOULD 1, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false

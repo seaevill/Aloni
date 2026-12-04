@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1093",
-    "sha": "ca31431ec9a759a5f0054d76f68e9d61a00af871",
-    "takim": "aloni-gelistirme (q-2o)",
-    "karar": "ONAY (içerik), birleştirme koşulu yok: e2e shard 3/3 bu PR'ın dokunmadığı write-refused-worker-skip-take:26'da kırmızı → q-2p. Birikimli liste (main 234/32'den bu kayda, 2 ONAY + 1 RED = 236/33): #1091 ONAY f9ff698 (kayıt; atıf düzeltmesi: üçüncü RED kuralı AJAN-KIMLIGI adım 4); #1093 RED bb0cac0 (yalnız birleştirilebilirlik: çakışmalı, CI yok), #1093 ONAY ca31431 (içerik)."
+    "pr": "1096",
+    "sha": "8a0732dbd90167fd6a0534f35775d1ad0cb0ca03",
+    "takim": "aloni-gelistirme (q-2p)",
+    "karar": "ONAY (4 NIT). Birikimli liste (main 236/33'ten bu kayda, 3 ONAY + 0 RED = 239/33): #1094 ONAY c9fca51 (hata-145; SHOULD: yavaş okumada sahip de bant görebilir → hata-145b Bora); #1095 ONAY bc1b76a (kayıt); #1096 ONAY 8a0732d (q-2p; geliştiricinin dalı 05aab83, sağ kol ana dal birleştirmesi 8a0732d, karar 8a0732d'de)."
   },
   "denetim_sayaci": {
-    "onay": 236,
+    "onay": 239,
     "red": 33
   }
 }
