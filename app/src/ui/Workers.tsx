@@ -7,7 +7,7 @@ import { saveSession } from '../auth/store';
 import { canInviteWorkers, loadController, type Controller } from '../legal/controller';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { t } from '../i18n';
-import { archived, restored } from '../parcels/parcel';
+import { archived } from '../parcels/parcel';
 import { put } from '../repo';
 import { buildWorker } from '../workers/worker';
 import { useSubmit } from './useSubmit';
@@ -17,7 +17,7 @@ import { showUndo } from './Toast';
 import { useRows } from './useRows';
 import { BackBar } from './BackBar';
 import './WorkerCard';
-import { eraseWorkerCard, restoreWorkerCard } from '../workers/card-erase';
+import { archiveWorker, unarchiveWorker } from '../workers/card-erase';
 
 /** More → Εργάτες: the roster used to say who sprayed. A name only. Add, archive with 5 s undo; real farm only. */
 /** The invitation of one roster worker: only with a live sign-in AND the data controller's details entered (the same gate the server keeps). */
@@ -76,10 +76,9 @@ export function Workers({ onBack }: { onBack: () => void }) {
   };
   const archive = (w: Row) => { setTried(String(w.id)); return arch.submit(async () => {
     const now = new Date().toISOString();
-    await put(db, 'workers', archived(w, now));
-    const erased = await eraseWorkerCard(db, String(w.farm_id), String(w.id), now);   // the privacy notice: other data is deleted when the working relationship ends
+    const erased = await archiveWorker(db, w, now);   // the roster row and the card erase (the privacy notice: other data is deleted when the working relationship ends) are ONE transaction
     dataVersion.value++;
-    showUndo(t('workers.archived'), async () => { const back = new Date().toISOString(); await put(db, 'workers', restored(w, back)); await restoreWorkerCard(db, erased, back); dataVersion.value++; });
+    showUndo(t('workers.archived'), async () => { await unarchiveWorker(db, w, erased, new Date().toISOString()); dataVersion.value++; });
   }); };
   return (
     <section>
