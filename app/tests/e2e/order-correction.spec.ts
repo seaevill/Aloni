@@ -65,7 +65,11 @@ async function runScenario(page: Page): Promise<void> {
   await backToCustomer(page);
   await expect(page.getByTestId('customer-order-cancelled')).toHaveCount(1);    // and it is still there after leaving and coming back
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await expect(page.getByTestId('loads-line')).toHaveCount(0);                   // nothing is ordered for tomorrow any more: no board line
+  // nothing is ordered for tomorrow any more: the board line says so (hata-110 keeps the line on screen and re-reads it in place). The old `toHaveCount(0)` only passed in the instant before the first read finished (q-2u).
+  const line = page.getByTestId('loads-line');
+  await expect(line).toHaveAttribute('data-state', 'none');
+  await expect(line).toContainText('Δεν υπάρχουν παραγγελίες για αύριο.');
+  await expect(line).not.toContainText('Σπανάκι');
 }
 
 test('phone-only orders: 100 corrected to 3 reads 3 (not 103) on the page, the dispatch and the board; a cancelled line leaves them and stays marked in the history', async ({ page }) => {
