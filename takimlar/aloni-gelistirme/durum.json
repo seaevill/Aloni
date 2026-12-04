@@ -3176,11 +3176,11 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-04",
-        "sonuc": "PR #1132 açık, bekçi ONAY e03d78e; bekçinin MUST'u gereği hata-148 bu kayıtla kuyruğa girdikten SONRA birleştirilecek. Neden kanıtlandı: ilk `main button.btn` doğru düğme (`parcel-add`); basış scrollY 0'da `parcel-add`'e, bırakış 2-9 ms sonra scrollY 189'da `parcel-open`'a iniyor (tık ortak ataya gidiyor, form açılmıyor). Sebep UYGULAMA davranışı: `useFormMode.ts:21` kaydırma geri yükleme döngüsü önceki ekran gittikten sonra 40 kare boyunca `scrollTo(0,356)` çağırıyor (→ hata-148). Test tarafı düzeltme: `helpers/parcel-add.ts` `fillNewParcel` — sekme geçişinden sonra `scrollTo` 10 kare sessiz kalana dek bekler, `parcel-add`'e test kimliğiyle basar, alanları etiketle doldurur; zaman aşımı/yeniden deneme yok. Yük altında (8 işçi + CPU) main 7/120 ve 10/120 (bekçi) kırmızı → head 0/120; bekleme kaldırılınca 6/120 ve 10/120 kırmızı. (2) `dismissRejected` artık yalnız rpc ya da eksik op'u siliyor; birim test main'de kırmızı. Diğer `main button.btn` kullanıcıları taze sayfada demo-yükle düğmesine basıyor, döngü başlamıyor — değiştirilmedi (gerekçeli).",
+        "sonuc": "Birleşti (#1132, 99b5686; hata-148 kuyruğa girdikten sonra). Bekçi ONAY e03d78e. Neden kanıtlandı: ilk `main button.btn` doğru düğme (`parcel-add`); basış scrollY 0'da `parcel-add`'e, bırakış 2-9 ms sonra scrollY 189'da `parcel-open`'a iniyor (tık ortak ataya gidiyor, form açılmıyor). Sebep UYGULAMA davranışı: `useFormMode.ts:21` kaydırma geri yükleme döngüsü önceki ekran gittikten sonra 40 kare boyunca `scrollTo(0,356)` çağırıyor (→ hata-148). Test tarafı düzeltme: `helpers/parcel-add.ts` `fillNewParcel` — sekme geçişinden sonra `scrollTo` 10 kare sessiz kalana dek bekler, `parcel-add`'e test kimliğiyle basar, alanları etiketle doldurur; zaman aşımı/yeniden deneme yok. Yük altında (8 işçi + CPU) main 7/120 ve 10/120 (bekçi) kırmızı → head 0/120; bekleme kaldırılınca 6/120 ve 10/120 kırmızı. (2) `dismissRejected` artık yalnız rpc ya da eksik op'u siliyor; birim test main'de kırmızı. Diğer `main button.btn` kullanıcıları taze sayfada demo-yükle düğmesine basıyor, döngü başlamıyor — değiştirilmedi (gerekçeli).",
         "pr": 1132
       },
       "gosterim": false
@@ -3192,9 +3192,28 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1135, 5d667df; bekçi ONAY 497aaf8). `useFormMode.ts`: ekran açıldığı sekmeyi hatırlıyor (`openedIn = tab.value`); geri yükleme döngüsü yalnız sekme aynıysa başlıyor (Geri, tarayıcı geri, aynı sekmeye dokunma) ve çalışan döngü sekme değişince duruyor. Yeni spec (`scrollTo` test tarafında kaydediliyor): main'de 4/7 kırmızı (sekme 0 yerine 356/340/340'a çekiliyor; tekerlek 150 yerine 490), 3 Geri testi yeşil → head 7/7, 35/35. Örtü kaldırıldı: `helpers/parcel-add.ts`'ten `settleScrollDriver` ve sayaç silindi; bekçi yükte (8 işçi + 4 CPU) beklemesiz koştu: main 18/240 kırmızı, head 0/240 → neden uygulamadaydı, düzeltme gerçek. İlgili 127/127. Bekçi NIT 1: döngü içi koruma testsiz (iki koruma eşdeğer); NIT 2: işçi uygulamasının iç sekmeleri (`tabId`) `tab`'ı değiştirmiyor, HarvestForm işçi sekmesinden çıkınca eski döngü çalışır (kısa sayfalar, düşük risk).",
+        "pr": 1135
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-149",
+      "baslik": "[Veri bütünlüğü] Okunamayan kayıtlı ayar «kayıtlı değil» gibi gösterilip Kaydet'le eziliyordu. 2. parça (1. parça #1136 birleşti): (a) #1136 SHOULD 1 — Register ΑΦΜ kaydı taze okuma yerine ekran kopyasıyla birleştirse de testler yeşil (bekçi mutasyonu B sağ kaldı): arka planda `business` değiştirilip ΑΦΜ kaydından sonra iki alanın da durduğu test; (b) SHOULD 2 — hata-110 ilkesi iki yerde açık: Info gizlilik metni okuma reddinde «[δεν έχει οριστεί]» (~`Info.tsx:48`), Register `register-holder` satırı okuma reddinde «Εκμετάλλευση/ΑΦΜ: [δεν έχει οριστεί]» (`Register.tsx:72`); (c) NIT'ler: GoLive `ready` `read.loaded` olmalı; SettingsBox okuma reddinde boş alan; (d) henüz sınıflanmamış okumalar: WaterCard, CropPace, TargetBlock, WorkerCard, Customers, gübre planı, tekrarlanan işler, ΚΑΕΚ — her biri önce sınıflanır (okuma reddinde ne görünür, Kaydet ezer mi), ezen varsa önce kırmızı test. Kalıp: `useRead` (#1136), mevcut `ErrorState` metni, test tarafında `refuseReadKey`, `retries: 0`, mutasyon, 450 satır, yeni Yunanca metin gerekirse dur.",
+      "kaynak": "Sağ kol grep + #1136 bekçisi, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "calisiyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "1. parça birleşti (#1136, 769b44f; bekçi ONAY 2dd9fe7, ana dal birleştirmesinden sonra yalnız-birleştirme ONAY 4bcc89d). Hipotez main'de KANITLANDI (4/4 ekran eziliyor): Register ΑΦΜ `{farm_name, vat_id}` → `{vat_id:''}`; Readiness isim yazınca `{farm_name:'Νέο'}` (ΑΦΜ gitti); Info veri sorumlusu üç alan boşaldı ve davetler «kapalı» dendi; Bildirimler `{enabled:true,22:15,06:10}` → `{enabled:false,…}`. AYRICA okuma reddi olmadan bile: main'de `Register.tsx:84` ΑΦΜ kaydı `putSetting` ile `business`'ı DEĞİŞTİRİYORDU (birleştirmiyordu); outbox `settings/update` sunucuda `on conflict do update` ile satırı ezdiği için telefonda VE sunucuda «Όνομα κτήματος» siliniyordu (ΑΦΜ kalıyor). Bora'ya 2026-12-04 gece sohbette kontrol yolu söylendi: Άλλα → «Σύνδεση λογαριασμού: τι λείπει», «Όνομα κτήματος» eksikse yeniden yaz. Düzeltme: `useRead` (`loaded/failed/retry`), okuma bitene dek Kaydet kapalı ya da alan çizilmez, reddedilirse mevcut `ErrorState` («Κάτι πήγε στραβά. Δοκιμάστε ξανά.» + «Δοκιμή ξανά»); Register, Info, Readiness, Bildirimler, GoLive; ΑΦΜ kaydı taze `business` okumasıyla birleştiriyor + `useSubmit(true)`. Main 0/4 → 4/4, 80/80 ve 40/40; bekçi mutasyonları A, C, D kırmızı, B yeşil (SHOULD 1). Ertelenen (ezme yok, doğrulandı): SettingsBox, AccountSheet, CreateFarm, Workers, StockLots."
+      },
       "gosterim": false
     },
     {
