@@ -7,6 +7,8 @@ import { db, realFarmId } from '../db';
 import { t } from '../i18n';
 import { EMPTY_CONTROLLER, canInviteWorkers, loadController, saveController, type Controller } from '../legal/controller';
 import { BackBar } from './BackBar';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
 
 /** Settings → Information: draft legal texts. The owner enters the data controller details once; they live in the database, never in the repo. */
 export function Info({ onBack }: { onBack: () => void }) {
@@ -18,7 +20,8 @@ export function Info({ onBack }: { onBack: () => void }) {
   const unset = t('info.controller.unset');
   const shown = (v: string | undefined) => (v && v.trim() ? v : unset);
   const set = (k: keyof Controller) => (e: Event) => setC({ ...c, [k]: (e.target as HTMLInputElement).value });
-  const save = async () => { await saveController(db, realFarmId.value, c); setSaved(c); setMsg(t('info.controller.saved')); };
+  const guard = useSubmit(true);   // hata-143k: a refused write says so (the old «saved» line is taken away first) instead of ending as an unseen rejection
+  const save = async () => { setMsg(''); await saveController(db, realFarmId.value, c); setSaved(c); setMsg(t('info.controller.saved')); };
   const invite = canInviteWorkers(saved);
   const field = (k: keyof Controller, label: 'info.controller.name' | 'info.controller.address' | 'info.controller.phone', mode: 'text' | 'tel') => (
     <label class="field">{t(label)}<input class="input" value={c[k]} inputMode={mode} autoComplete="off" onInput={set(k)} /></label>
@@ -35,7 +38,8 @@ export function Info({ onBack }: { onBack: () => void }) {
       {field('name', 'info.controller.name', 'text')}
       {field('address', 'info.controller.address', 'text')}
       {field('phone', 'info.controller.phone', 'tel')}
-      <button class="btn" onClick={() => void save()}>{t('info.controller.save')}</button>
+      <button class="btn" disabled={guard.busy} onClick={() => void guard.submit(save)}>{t('info.controller.save')}</button>
+      <SaveFailed failed={guard.failed} />
       {msg && <p class="msg" role="status">{msg}</p>}
       <p class="card" data-testid="invite-status">{invite.allowed ? t('info.invite.open') : t('info.invite.closed')}</p>
 

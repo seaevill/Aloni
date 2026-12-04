@@ -50,7 +50,7 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
       <button class="btn secondary" data-testid="demo-season-load" disabled={busy !== ''} aria-busy={busy === 'season'} onClick={() => void load('season', loadDemoSeason)}>{busy === 'season' ? t('ui.loading') : t('more.demoSeason')}</button>
       <DemoLoadError where="settings" />
       {hasDemo.value && (
-        <button class="btn danger" onClick={async () => { if (await runDemo('settings', deleteDemo)) showUndo(t('more.demoRemoved'), () => void runDemo('settings', loadDemo)); }}>{t('more.removeDemo')}</button>
+        <button class="btn danger" onClick={async () => { if (await runDemo('settings', deleteDemo)) showUndo(t('more.demoRemoved'), () => loadDemo()); }}>{t('more.removeDemo')}</button>
       )}
       <p class="muted">{t('more.demoNote')}</p>
       <Readiness part="owner" />

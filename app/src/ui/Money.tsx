@@ -49,7 +49,7 @@ export function Money({ onBack }: { onBack: () => void }) {
   useEffect(() => { void serverRecordsOn(db).then((on) => loadCustomers(farm, on)).then(setCustomers, () => setCustomers([])); }, [farm]);   // a customer list that cannot be read only hides the names
   const who = (id: string | undefined): string => customers.find((c) => c.id === id)?.name ?? '';
   if (rows === undefined) return null;
-  const append = async (e: MoneyEntry) => { await appendMoney(db, farm, e); await reload(); };
+  const append = async (e: MoneyEntry) => { await appendMoney(db, farm, e); try { await reload(); } catch { setRows((r) => [...(r ?? []), e]); } };   // hata-143k: the row is stored; a refused RE-READ must not turn that into «failed» (a retry is a duplicate id). The screen shows what was stored: the rows it had plus this one
   if (view.kind === 'form') return <EntryForm dir={view.dir} from={view.from} today={today} customers={customers} rows={rows} onBack={() => setView({ kind: 'main' })} onSave={async (e) => { await append(e); setYear(e.day.slice(0, 4)); setView({ kind: 'main' }); }} />;
   const s = yearSummary(rows, year);
   const live = effective(rows).filter((e) => e.day.startsWith(`${year}-`));
