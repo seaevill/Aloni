@@ -63,7 +63,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const lot = myLots.find((l) => l.lot_key === lotKey);
   const balance = lot ? balanceOf((moves.rows ?? []).filter((m) => m.lot_key === lotKey)) : undefined;
   const sprayedAt = athensInstant(when) ?? '';
-  const input: SprayInput = { plantingIds: sel, productId, applicatorId: workerId, sprayedAt, startedAt: athensInstant(startWhen), bbch, prescription, mixId: inMix > 0 ? mixDraft : undefined, dose, doseUnit: unit, lotKey, qty, qtyUnknown, water, note, lateReason, overReason, doseReason };
+  const input: SprayInput = { plantingIds: sel, productId, applicatorId: workerId, sprayedAt, startedAt: athensInstant(startWhen), bbch, prescription, mixId: inMix > 0 ? mixDraft : undefined, dose, doseUnit: unit, lotKey, ...(lots.failed ? { lotUnreadable: true } : {}), qty, qtyUnknown, water, note, lateReason, overReason, doseReason };
   const prior = anyFailed(sprays, links) ? 'unknown' as const : priorApps(sprays.rows ?? [], links.rows ?? [], sel, productId);   // hata-131: a table the phone could not read is not «no earlier sprays»: unknown counts as past the signed maximum (reason asked), never 0
   const typedDose = parseDecimal(dose);
   const outside = typedDose.known && unit !== undefined && doseOutsideLabel(label, typedDose.value, unit); // the reason field appears only for a dose outside the label

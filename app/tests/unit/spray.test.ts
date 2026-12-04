@@ -421,3 +421,42 @@ describe('an unknown quantity is a flagged «δεν ξέρω» (T6)', () => {
     expect(ok.flags).toContain('quantity_unknown'); expect(ok.movement).toBeUndefined(); expect(ok.spray.qty_str).toBeUndefined();
   });
 });
+
+// hata-137 (safety rule 1): a spray written while the phone could not READ the stock lots has no lot on it, which must not read as «there was no lot». A data marker in the note says so; it is never a flag and never claims anything about stock.
+describe('hata-137: an unreadable lot table is marked in the note, never claimed as «no lot» or «stock not reduced»', () => {
+  const noLot = (over: Partial<SprayInput> = {}) => build(input({ lotKey: undefined, qty: '', ...over }), ctx({ lot: undefined, lotBalance: undefined }));
+  it('control: without the marker a spray with no lot has no note at all', () => {
+    expect(noLot().spray.note).toBeUndefined();
+  });
+  it('escape attempt: lots unreadable → the note says [lot_unknown]; no flag, no lot, no quantity, no stock movement', () => {
+    const r = noLot({ lotUnreadable: true });
+    expect(r.spray.note).toBe('[lot_unknown]');
+    expect(r.flags).toEqual([]);
+    expect(r.spray.flags).toEqual([]);
+    expect(r.spray.lot_key).toBeUndefined();
+    expect(r.movement).toBeUndefined();
+  });
+  it('the typed note and the other markers are kept, the lot marker is a line of its own', () => {
+    expect(noLot({ lotUnreadable: true, note: 'rain after' }).spray.note).toBe('rain after\n[lot_unknown]');
+  });
+  it('a chosen lot (the table was read) never carries the marker, and the stock movement is as before', () => {
+    const r = build(input({ lotUnreadable: true }), ctx());
+    expect(r.spray.note).toBeUndefined();
+    expect(r.movement).toBeDefined();
+  });
+  it('the register and the machine export print the marker as plain note text and claim nothing: no flag, no warning about the lot or the stock', async () => {
+    const { registerLines } = await import('../../src/export/register');
+    const { warningLines, machineLines } = await import('../../src/export/machine');
+    const fmt = { when: String, num: String, name: () => 'n', flag: (f: string) => f, label: String, unit: String };
+    const r = noLot({ lotUnreadable: true });
+    const d = { sprays: [r.spray], links: [{ id: 'l1', farm_id: F, job_id: r.spray.job_id, planting_id: 'pl1', area_str_treated: '1' }], plantings: [planting()], parcels: [], crops: [], products: [], workers: [] };
+    const lines = registerLines(d, fmt);
+    expect(lines.map((l) => l.note)).toEqual(['[lot_unknown]']);
+    expect(lines.map((l) => l.flags)).toEqual(['']);
+    expect(lines.map((l) => l.lot)).toEqual(['']);
+    const ref = noLot();
+    const plain = { ...d, sprays: [ref.spray] };
+    expect(warningLines(d).map((w) => w.warning_code), 'the warnings are the same as for a spray written without the marker').toEqual(warningLines(plain).map((w) => w.warning_code));
+    expect(JSON.stringify(machineLines(d, { name: 'h', vatId: 'v' }))).not.toContain('lot_unknown');
+  });
+});

@@ -20,6 +20,8 @@ import { openSheet } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
 import { anyFailed, useReader, useRows } from './useRows';
 import { Icon } from './icons/Icon';
+import { retry } from './screens';
+import { ErrorState } from './states';
 import { FactsLine } from './LoadFacts';
 import './TomorrowSheet';
 
@@ -117,11 +119,16 @@ const InlineFrame = ({ heading, children }: { heading: string; children?: Compon
 export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const unreadable = anyFailed(crops, plantings, links, sprays, labels);      // hata-129: a failed read is an answer («unknown»), not a reason to draw nothing
-  const ready = (unreadable || (crops.rows && plantings.rows && links.rows && sprays.rows && labels.rows)) && harvests.rows;
+  const ready = (unreadable || (crops.rows && plantings.rows && links.rows && sprays.rows && labels.rows)) && (harvests.rows || harvests.failed);   // hata-137: job_harvest that could not be read is an answer too (the error band below), not a sheet that draws nothing
   const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [], unreadable };
   const [pick, setPick] = useState<LoadsPick | undefined>(id === 'today' ? 'today' : undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it; the sheet id «today» (the «Φόρτωση σήμερα» button of the B preview) opens today's board whatever the hour
   const loads = useLoads(rows, pick);
   if (!ready || !loads) return null;
+  if (harvests.failed) {   // hata-137: the cut and store numbers come from job_harvest: unread, they are not drawn as «0»; the error band says so
+    const today = pick === undefined ? loadsDay(new Date()).isToday : pick === 'today';
+    const Box = inline ? (InlineFrame as unknown as typeof DetailSheet) : DetailSheet;
+    return <Box heading={t(today ? 'loads.title.today' : 'tomorrow.title')} icon={<Icon name="crate" />} onClose={close} testid="sheet-loads"><ErrorState onRetry={retry} /></Box>;
+  }
   const isToday = loads.kind === 'board' && loads.isToday;
   const noneText = t(isToday ? 'loads.none.today' : 'tomorrow.none');
   const day = loads.kind === 'board' ? loads.date : '';

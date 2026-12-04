@@ -14,6 +14,8 @@ export type Flag = 'label_none' | 'label_blocked' | 'label_unsigned' | 'label_ch
 export interface SprayInput {
   plantingIds: readonly string[]; productId: string; applicatorId: string; sprayedAt: string;
   dose: string; doseUnit: DoseUnit | undefined; lotKey: string | undefined; qty: string; /** the owner ticked «Δεν ξέρω»: the quantity taken from the lot is NOT known (flagged, no stock movement) */ qtyUnknown?: boolean; water: string; note: string;
+  /** hata-137: the phone could not READ the stock lots when this was written, so «no lot» on the record means «not known», not «none»: a `[lot_unknown]` line is put in the note (data marker only: no flag, no claim about stock). Ignored when a lot is chosen. */
+  lotUnreadable?: boolean;
   /** The START of the spraying (REQUIRED, Reg. 2023/564 «start time»): an instant, never later than the end. */
   startedAt?: string;
   /** BBCH growth stage, two digits 00–99, optional («where relevant»). */
@@ -88,13 +90,14 @@ export function buildSpray(input: SprayInput, ctx: SprayContext, farmId: string,
       else if (compareDecimal(dose, u.dose.value.min) < 0 || compareDecimal(dose, u.dose.value.max) > 0) flags.push('dose_outside_label');
     }
   }
+  const lotUnknown = input.lotUnreadable === true && !input.lotKey;
   const spray: Row = {
     id: ids.spray, farm_id: farmId, job_id: ids.job, product_id: input.productId, applicator_id: input.applicatorId, sprayed_at: input.sprayedAt,
     dose_str: dose, dose_unit: input.doseUnit, label_state: state, created_at: nowIso, ...(input.startedAt ? { started_at: input.startedAt } : {}),
     ...(input.mixId ? { mix_id: input.mixId } : {}),
     ...((input.bbch ?? '').trim() ? { bbch: (input.bbch ?? '').trim() } : {}), ...((input.prescription ?? '').trim() ? { prescription_no: (input.prescription ?? '').trim() } : {}),
     ...(label ? { label_use_id: label.id } : {}), ...(input.lotKey ? { lot_key: input.lotKey } : {}), ...(qty ? { qty_str: qty } : {}),
-    ...(water?.known ? { water_l: water.value } : {}), ...(input.note.trim() || over || outside ? { note: [input.note.trim(), over ? `[${unchecked ? 'max_apps_unknown' : 'max_apps'}] ${(input.overReason ?? '').trim()}`.trim() : '', outside ? `[dose] ${(input.doseReason ?? '').trim()}` : ''].filter(Boolean).join('\n') } : {}),
+    ...(water?.known ? { water_l: water.value } : {}), ...(input.note.trim() || over || outside || lotUnknown ? { note: [input.note.trim(), over ? `[${unchecked ? 'max_apps_unknown' : 'max_apps'}] ${(input.overReason ?? '').trim()}`.trim() : '', outside ? `[dose] ${(input.doseReason ?? '').trim()}` : '', lotUnknown ? '[lot_unknown]' : ''].filter(Boolean).join('\n') } : {}),
     ...(late ? { late_reason: (input.lateReason ?? '').trim() } : {}),
   };
   if (signed?.known) { // only a SignedLabelUse feeds the waiting periods
