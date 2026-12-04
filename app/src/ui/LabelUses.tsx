@@ -16,6 +16,7 @@ import { UnsyncedMark } from './states';
 import { useRows } from './useRows';
 import { BackBar } from './BackBar';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 
 const STATUS_KEYS: Record<Status, I18nKey> = {
   blocked: 'labeluse.status.blocked', unsigned: 'labeluse.status.unsigned', changed: 'labeluse.status.changed', signed: 'labeluse.status.signed',
@@ -53,7 +54,8 @@ export function badgeText(r: Row, st: Status): string {
 export function LabelUses({ product, onBack, readOnly = false }: { product: Row; onBack: () => void; readOnly?: boolean }) {
   const [editing, setEditing] = useState<Row | 'new' | undefined>(undefined);
   const [signing, setSigning] = useState('');
-  const { busy, submit } = useSubmit();
+  const { busy, failed, submit } = useSubmit(true);   // hata-143e: a refused archive says so
+  const [tried, setTried] = useState('');
   const uses = useRows('label_uses');
   const crops = useRows('crops');
   const mine = uses.rows?.filter((u) => u.product_id === product.id && !u.deleted_at) ?? [];
@@ -62,11 +64,11 @@ export function LabelUses({ product, onBack, readOnly = false }: { product: Row;
     const taken = new Set(mine.map((u) => String(cropOf(u.crop_id)?.slug)));
     return <LabelUseForm productId={product.id} taken={taken} existing={editing === 'new' ? undefined : editing} onDone={() => setEditing(undefined)} />;
   }
-  const archive = (r: Row) => submit(async () => {
+  const archive = (r: Row) => { setTried(String(r.id)); return submit(async () => {
     await put(db, 'label_uses', archived(r, new Date().toISOString()));
     dataVersion.value++;
     showUndo(t('labeluse.archived'), async () => { await put(db, 'label_uses', restored(r, new Date().toISOString())); dataVersion.value++; });
-  });
+  }); };
   return (
     <section>
       <BackBar onBack={onBack} />
@@ -88,7 +90,8 @@ export function LabelUses({ product, onBack, readOnly = false }: { product: Row;
             {!readOnly && (st === 'unsigned' || st === 'changed') && signing !== r.id && <button class="btn secondary" data-testid="signoff-open" onClick={() => setSigning(r.id)}>{t('signoff.record')}</button>}
             {!readOnly && signing === r.id && <SignOff row={r} onDone={() => setSigning('')} />}
             {!readOnly && <button class="btn secondary" onClick={() => setEditing(r)}>{t('labeluse.edit')}</button>}
-            {!readOnly && <button class="btn secondary" disabled={busy} onClick={() => void archive(r)}>{t('labeluse.archive')}</button>}
+            {!readOnly && <button class="btn secondary" data-testid="labeluse-archive" disabled={busy} onClick={() => void archive(r)}>{t('labeluse.archive')}</button>}
+            {tried === r.id && <SaveFailed failed={failed} />}
           </div>
         );
       })}
