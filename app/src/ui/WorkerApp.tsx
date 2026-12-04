@@ -58,7 +58,7 @@ const KIND_KEYS: Record<ObservationKind, I18nKey> = { dew: 'worker.kind.dew', fr
  * the harvest counter and an observation. The worker cannot change the product or the dose: there is no input for them.
  */
 export function WorkerApp() {
-  const obs = useSubmit();      // the observation keeps its old behaviour until it is swept (hata-143b list)
+  const obs = useSubmit(true);      // hata-143c: a refused hold of the observation is said out loud and the form keeps what was entered
   const { busy, failed: saveFailed, submit } = useSubmit(true);   // hata-143b: a refused hold of «Έγινε» is said out loud (the typed note stays)
   const workers = useRows('workers'); const jobs = useRows('jobs'); const links = useRows('job_plantings'); const plantings = useRows('plantings');
   const sprays = useRows('job_spray'); const crops = useRows('crops'); const products = useRows('products'); const labels = useRows('label_uses'); const parcels = useRows('parcels');
@@ -168,8 +168,8 @@ export function WorkerApp() {
     if (!row) { setObsFailed((n) => n + 1); return undefined; }   // hata-17: a missing field or kind is said out loud and focused, never a silent nothing
     setObsFailed(0);
     const entry: Held = { id: crypto.randomUUID(), at: new Date().toISOString(), writes: [{ table: 'observations', row, op: 'insert' }] };
-    setNote(''); setKind(undefined); setPhotoId(undefined); setPhotoAt('');           // the form is cleared AT ONCE: a second tap cannot save the same observation again
-    return holdAction(db, entry).then(() => showHeldUndo(t('worker.committed'), () => cancelHeld(db, entry.id), async () => { try { await commitHeld(db, entry.id); dataVersion.value++; } catch { /* written at the next start */ } }, HOLD_MS));
+    // hata-143c: the form is cleared only once the observation is KEPT (a refused write used to lose the note, the kind and the photo). A second tap cannot save it twice: `obs.submit` ignores a tap while the first is running.
+    return holdAction(db, entry).then(() => { setNote(''); setKind(undefined); setPhotoId(undefined); setPhotoAt(''); showHeldUndo(t('worker.committed'), () => cancelHeld(db, entry.id), async () => { try { await commitHeld(db, entry.id); dataVersion.value++; } catch { /* written at the next start */ } }, HOLD_MS); });
   };
   const TABS: Array<['jobs' | 'harvest' | 'observe', I18nKey]> = [['jobs', 'worker.tab.jobs'], ['harvest', 'worker.tab.harvest'], ['observe', 'worker.tab.observe']];
   const TAB_ICON = { jobs: 'calendar', harvest: 'crate', observe: 'camera' } as const;
@@ -277,6 +277,7 @@ export function WorkerApp() {
           {photoId && <div class="photos" data-testid="observe-thumb"><MediaThumb id={photoId} /><Chip tone="info">{photoAt}</Chip></div>}
           {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
           {obsFailed > 0 && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="observe-error">{t('ui.quick.observe.error')}</p>}
+          <SaveFailed failed={obs.failed} />
           <button class="btn big" data-testid="observe-save" onClick={() => void obs.submit(() => saveObservation())} disabled={obs.busy}>{t('worker.observe.save')}</button>
         </>
       )}
