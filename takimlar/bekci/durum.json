@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-04",
   "son_denetim": {
-    "pr": "1098",
-    "sha": "1fa71fa35899866e5bd8f5bf3a3cc34f2a420db5",
-    "takim": "aloni-gelistirme (sağ kol kayıt PR'ı #1098)",
-    "karar": "ONAY (yalnız ana dal birleştirmesi). Birikimli liste (main 239/33'ten bu kayda, 3 ONAY + 1 RED = 242/34): #1093 RED e03aaa1 (yalnız birleştirme onayı verilmedi: live-accessibility:5 iki denemede kırmızı → q-2r; #1093'ün ikinci RED'i); #1099 ONAY 46fda4c (q-2m; yalnız belge, «kanıtlanmadı» doğru); #1098 ONAY 3a9aafa (kayıt), #1098 ONAY 1fa71fa (ana dal birleştirmesi; bc9bbc7'deki başıboş çakışma işareti 1fa71fa'da silindi)."
+    "pr": "1102",
+    "sha": "3ef441ade746e89a2cc96faef8c596639cba90be",
+    "takim": "aloni-gelistirme (q-2r)",
+    "karar": "ONAY (1 NIT, 1 takip). Birikimli liste (main 242/34'ten bu kayda, 2 ONAY + 0 RED = 244/34): #1101 ONAY 32cdb3c (kayıt; not: #1093 üçüncü çağrı kuralı → Bora); #1102 ONAY 3ef441a (q-2r; reducedMotion gevşetme değil, mutasyon 10/10 kırmızı)."
   },
   "denetim_sayaci": {
-    "onay": 242,
+    "onay": 244,
     "red": 34
   }
 }
