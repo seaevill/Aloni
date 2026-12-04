@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
-import { REFUSE_WRITE, refuseWrite } from './helpers/refuse-write';
+import { REFUSE_WRITE, refuseWrite, rowsOf } from './helpers/refuse-write';
 
 // hata-143l (part 1): three small owner flows whose write could be refused without a word. A refusal now says «Κάτι πήγε στραβά. Δοκιμάστε ξανά.» where the person is looking; nothing changes; the next tap works.
 //   «Το αποθήκευσα» (BackupConfirm): the backup time is not written → the dialog stays, now with the message.
@@ -16,8 +16,6 @@ const REFUSE_DELETE = `(() => {
   const orig = indexedDB.deleteDatabase.bind(indexedDB);
   indexedDB.deleteDatabase = (name) => { if (sessionStorage.getItem('__refuseDelete') === '1') throw new DOMException('delete refused by the test', 'UnknownError'); return orig(name); };
 })();`;
-/** The rows of one store, read straight from IndexedDB; the connection is CLOSED again (an open one would block the wipe's deleteDatabase, which is what the app's «close the other tabs» message is about). */
-const rowsOf = <T = Record<string, unknown>>(page: Page, store: string): Promise<T[]> => page.evaluate((s) => new Promise<T[]>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction(s).objectStore(s).getAll(); q.onsuccess = () => { r.result.close(); res(q.result as T[]); }; }; }), store);
 const setting = async (page: Page, key: string) => (await rowsOf<{ key: string; value: unknown }>(page, 'settings')).find((r) => r.key === key)?.value;
 
 async function openAccount(page: Page) {
