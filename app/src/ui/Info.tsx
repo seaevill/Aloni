@@ -48,7 +48,7 @@ export function Info({ onBack }: { onBack: () => void }) {
       </>}
 
       <h2>{t('info.privacy.title')}</h2>
-      <p class="card" data-testid="info-privacy">{t('info.privacy.body', { controller_name: shown(saved?.name), controller_address: shown(saved?.address), controller_phone: shown(saved?.phone) })}</p>
+      {read.loaded && <p class="card" data-testid="info-privacy">{t('info.privacy.body', { controller_name: shown(saved?.name), controller_address: shown(saved?.address), controller_phone: shown(saved?.phone) })}</p>}   {/* hata-149 part 2: an unread controller is not «[δεν έχει οριστεί]»: the notice is drawn once it has been read */}
 
       <p class="card" data-testid="info-photos">{t('ui.info.privacy.photos')}</p>
       <p class="card" data-testid="info-contacts">{t('ui.info.privacy.contacts')}</p>

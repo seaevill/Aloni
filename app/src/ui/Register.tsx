@@ -83,7 +83,7 @@ export function Register({ onBack }: { onBack: () => void }) {
       {ready && <RegisterFillByCause data={data} readOnly={demo} onParcel={setEditParcel} />}
       {ready && <RegisterFillIn data={data} readOnly={demo} onParcel={setEditParcel} />}
       <p class="muted">{t('register.generated', { d: formatDateTimeYear(new Date().toISOString()) })}</p>
-      <p class="muted" data-testid="register-holder">{holderLine}</p>
+      {read.loaded && <p class="muted" data-testid="register-holder">{holderLine}</p>}   {/* hata-149 part 2: unread is not «[δεν έχει οριστεί]» (the holder and the tax number are read together, above) */}
       {read.failed ? <div class="noprint" data-testid="register-vat-unread"><ErrorState onRetry={read.retry} /></div> : !demo && read.loaded && (
         <>
         <label class="field noprint" data-testid="register-vat-field">{t('register.vat')}
@@ -120,7 +120,7 @@ export function Register({ onBack }: { onBack: () => void }) {
           </details>}
         </div>
       ))}
-      <RegisterPrint data={data} demo={demo} name={holder} address={controller?.address ?? ''} phone={controller?.phone ?? ''} vat={storedVat} />
+      {read.loaded && <RegisterPrint data={data} demo={demo} name={holder} address={controller?.address ?? ''} phone={controller?.phone ?? ''} vat={storedVat} />}
       <p class="sign">{t('register.sign')}</p>
     </section>
   );
