@@ -60,6 +60,9 @@ const KIND_KEYS: Record<ObservationKind, I18nKey> = { dew: 'worker.kind.dew', fr
 export function WorkerApp() {
   const obs = useSubmit(true);      // hata-143c: a refused hold of the observation is said out loud and the form keeps what was entered
   const { busy, failed: saveFailed, submit } = useSubmit(true);   // hata-143b: a refused hold of «Έγινε» is said out loud (the typed note stays)
+  const skip = useSubmit(true);     // hata-143e: the same for «not done» (a refused hold is said out loud, the reason form stays open)
+  const claim = useSubmit(true);    // hata-143e: and for «Το αναλαμβάνω» on the board (a refused write is said under that job, the job stays on the board)
+  const [claimFor, setClaimFor] = useState('');   // the board job whose take was refused: the message belongs under it only
   const workers = useRows('workers'); const jobs = useRows('jobs'); const links = useRows('job_plantings'); const plantings = useRows('plantings');
   const sprays = useRows('job_spray'); const crops = useRows('crops'); const products = useRows('products'); const labels = useRows('label_uses'); const parcels = useRows('parcels');
   const real = activeFarm.value !== DEMO_FARM_ID; // a signed-in WORKER on the real farm (Έγινε = a call to the server); otherwise the Demo farm's practice view
@@ -107,6 +110,10 @@ export function WorkerApp() {
   // the shared board (Demo practice view): an open job nobody has yet. Taking it sets the worker on the job; the first to take it wins (the job is read again right before the write).
   const free = jobRows.filter((j) => j.kind === 'spray' && j.status === 'planned' && !j.deleted_at && !j.worker_id);
   const take = async (job: Row) => {
+    setClaimFor('');
+    try { await takeJob(job); } catch (e) { setClaimFor(String(job.id)); throw e; }   // hata-143e: a refused write is said under this job (SaveFailed); the job stays on the board
+  };
+  const takeJob = async (job: Row) => {
     if (real) { if (!claiming.includes(String(job.id))) { await putRpc(db, farm, 'claim_job', String(job.id), { p_job: job.id }); dataVersion.value++; } return; }   // real farm: the server alone decides who was first; the job moves to «mine» when the answer comes back
     const now = (await db.jobs.get(job.id));
     if (!now || now.worker_id) { setTakenMsg(job.id); return; }
@@ -136,8 +143,8 @@ export function WorkerApp() {
     if (holding.current.has(job.id)) return;
     holding.current.add(job.id);
     const entry: Held = { id: crypto.randomUUID(), at: new Date().toISOString(), ...h };
-    setHeld([...held, job.id]);
-    try { await holdAction(db, entry); } catch (e) { holding.current.delete(job.id); setHeld((x) => x.filter((id) => id !== job.id)); throw e; }   // the open form and the note are still there: the confirm button says «not saved» (hata-143b)
+    try { await holdAction(db, entry); } catch (e) { holding.current.delete(job.id); throw e; }   // the job card, the open form and the note are still there: the form says «not saved» (hata-143b, hata-143e)
+    setHeld((x) => (x.includes(job.id) ? x : [...x, job.id]));      // hata-143e: the job leaves the list only once the action is kept (it used to leave first and come back on a refusal)
     setOpen(undefined); setNote('');      // cleared only once the action is kept
     showHeldUndo(t('worker.committed'), async () => { await cancelHeld(db, entry.id); holding.current.delete(job.id); setHeld((x) => x.filter((id) => id !== job.id)); },
       async () => { try { await commitHeld(db, entry.id); dataVersion.value++; } catch { /* the entry stays and is written at the next start */ } holding.current.delete(job.id); setHeld((x) => x.filter((id) => id !== job.id)); }, HOLD_MS);
@@ -234,7 +241,8 @@ export function WorkerApp() {
               {open?.job === j.id && open.mode === 'skip' && (
                 <>
                   <h2>{t('worker.skip.title')}</h2>
-                  <div class="seg two big">{SKIP_REASONS.map((r) => <button key={r} data-testid={`skip-${r}`} onClick={() => confirmSkip(j, r)}>{t(SKIP_KEYS[r])}</button>)}</div>
+                  <SaveFailed failed={skip.failed} />
+                  <div class="seg two big">{SKIP_REASONS.map((r) => <button key={r} data-testid={`skip-${r}`} disabled={skip.busy} onClick={() => void skip.submit(() => confirmSkip(j, r))}>{t(SKIP_KEYS[r])}</button>)}</div>
                   <button class="btn secondary big" data-testid="job-back" onClick={() => setOpen(undefined)}>{t('worker.back')}</button>
                 </>
               )}
@@ -255,7 +263,8 @@ export function WorkerApp() {
           ))}
           {free.length > 0 && <section data-testid="worker-board"><h2>{t('ui.board.title')}</h2>
             {free.map((j) => <div class="card job" key={j.id} data-testid="worker-free-job"><small class="job-what" data-testid="worker-free-what">{freeLine(j)}</small><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
-              <button class="btn secondary big" data-testid="worker-take" disabled={claiming.includes(String(j.id))} onClick={() => void take(j)}>{t('ui.board.take')}</button>
+              <button class="btn secondary big" data-testid="worker-take" disabled={claim.busy || claiming.includes(String(j.id))} onClick={() => void claim.submit(() => take(j))}>{t('ui.board.take')}</button>
+              <SaveFailed failed={claim.failed && claimFor === String(j.id)} />
               {claiming.includes(String(j.id)) && <p class="msg" role="status" data-testid="worker-take-pending">{t('ui.board.pending')}</p>}
               {(takenMsg === j.id || lostClaims.has(String(j.id))) && <p class="msg error" role="alert">{t('ui.board.taken')}</p>}
             </div>)}
