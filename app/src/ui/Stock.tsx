@@ -1,4 +1,6 @@
 import { useState } from 'preact/hooks';
+import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { useBack } from './backstack';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { formatDateLong, t } from '../i18n';
@@ -36,6 +38,8 @@ export function Stock() {
   const [open, setOpen] = useState<Row | undefined>(undefined);
   const [lots, setLots] = useState<Row | undefined>(undefined);
   const q = useRows('products');
+  const { busy, failed, submit } = useSubmit(true);   // hata-143e: a refused archive says so
+  const [tried, setTried] = useState('');
   const moves = useRows('stock_movements');
   const lotRows = useRows('stock_lots'); const labelRows = useRows('label_uses'); const cropRows = useRows('crops');
   const [filter, setFilter] = useState<string>('');
@@ -54,11 +58,11 @@ export function Stock() {
     const sg = signedUseOf(l); const crop = cropRows.rows?.find((c) => c.id === l.crop_id);
     return sg.known && crop ? [t('stock.phi.item', { crop: nameOf(crop), n: formatQty(sg.value.phiDays) })] : [];
   }).join(' · ');
-  const archive = async (r: Row) => {
+  const archive = (r: Row) => { setTried(String(r.id)); return submit(async () => {
     await put(db, 'products', archived(r, new Date().toISOString()));
     dataVersion.value++;
     showUndo(t('product.archived'), async () => { await put(db, 'products', restored(r, new Date().toISOString())); dataVersion.value++; });
-  };
+  }); };
   return (
     <section class="stock-v2">
       <AppBar heading={t('stock.title')} />
@@ -92,7 +96,8 @@ export function Stock() {
               <button class="row" data-testid="stock-open" onClick={() => setLots(r)}><span>{t('stock.open')}</span><span aria-hidden="true" class="chev" /></button>
               <button class="row" data-testid="labeluse-open" onClick={() => setOpen(r)}><span>{t('labeluse.open')}</span><span aria-hidden="true" class="chev" /></button>
             </div>
-            {!demo && <button class="btn quiet" onClick={() => void archive(r)}>{t('product.archive')}</button>}
+            {!demo && <button class="btn quiet" data-testid="product-archive" disabled={busy} onClick={() => void archive(r)}>{t('product.archive')}</button>}
+            {tried === r.id && <SaveFailed failed={failed} />}
           </div>
         );
       })}

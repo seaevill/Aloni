@@ -1,4 +1,6 @@
 import { useState } from 'preact/hooks';
+import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { dataVersion, db } from '../db';
 import { isCalendarDate } from '@aloni/rules-core';
 import { EC_UNITS, TABLES, type Kind } from '../analyses/analysis';
@@ -28,6 +30,8 @@ export function Analyses({ parcel, onBack, readOnly = false }: { parcel: Row; on
   const [adding, setAdding] = useState<Kind | undefined>(undefined);
   const soil = useRows('soil_tests');
   const water = useRows('water_tests');
+  const { busy, failed, submit } = useSubmit(true);   // hata-143e: a refused archive says so
+  const [tried, setTried] = useState('');
   if (adding) return <AnalysisForm parcel={parcel} kind={adding} onDone={() => setAdding(undefined)} />;
   const rows = [
     ...(soil.rows ?? []).map((r) => ({ kind: 'soil' as const, r })),
@@ -44,11 +48,11 @@ export function Analyses({ parcel, onBack, readOnly = false }: { parcel: Row; on
   };
   if (reading) return <reading.Explain field={reading.field} row={reading.row}
     records={rows.filter((item) => item.kind === reading.kind).map((item) => item.r)} onBack={() => setReading(undefined)} />;
-  const archive = async (kind: Kind, r: Row) => {
+  const archive = (kind: Kind, r: Row) => { setTried(String(r.id)); return submit(async () => {
     await put(db, TABLES[kind], archived(r, new Date().toISOString()));
     dataVersion.value++;
     showUndo(t('analysis.archived'), async () => { await put(db, TABLES[kind], restored(r, new Date().toISOString())); dataVersion.value++; });
-  };
+  }); };
   const cards = rows.map(({ kind, r }) => {
     const line = (name: I18nKey, value: string) => t('labeluse.line', { name: t(name), value });
     const lines = [
@@ -77,7 +81,8 @@ export function Analyses({ parcel, onBack, readOnly = false }: { parcel: Row; on
           {c.lines.map((l) => <small key={l}>{l}</small>)}
           {text(c.r.photo_id) && <div class="photos"><MediaThumb id={text(c.r.photo_id)} /></div>}
           <UnsyncedMark id={c.r.id} />
-          {!readOnly && <button class="btn secondary" onClick={() => void archive(c.kind, c.r)}>{t('analysis.archive')}</button>}
+          {!readOnly && <button class="btn secondary" data-testid="analysis-archive" disabled={busy} onClick={() => void archive(c.kind, c.r)}>{t('analysis.archive')}</button>}
+          {tried === String(c.r.id) && <SaveFailed failed={failed} />}
         </div>
       ))}
     </section>
