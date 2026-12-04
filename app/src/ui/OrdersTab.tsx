@@ -11,7 +11,7 @@ import { LoadsSheet } from './LoadsBoard';
 import { openSheet } from './nav';
 import { Orders } from './Orders';
 import { StoreStock } from './StoreStock';
-import { useRows } from './useRows';
+import { useRows, useSettled } from './useRows';
 
 /** The crates LOGGED in 7 days with a small line of the logged days (moved here from Σήμερα). Nothing here is estimated; the 28-day sheet opens from the 7-day one. */
 function CratesTile({ harvests }: { harvests: readonly DbRow[] }) {
@@ -30,13 +30,22 @@ function CratesTile({ harvests }: { harvests: readonly DbRow[] }) {
 export function OrdersTab() {
   const [view, setView] = useState<'main' | 'customers'>('main');
   useBack(view !== 'main', () => setView('main'));
-  const harvests = useRows('job_harvest');
   if (view === 'customers') return <Customers onBack={() => setView('main')} onOrders={() => setView('main')} />;
-  const customers = <List><Row testid="open-customers" leading={<Icon name="users" />} heading={t('ui.cust.open')} onClick={() => setView('customers')} /></List>;
+  return <OrdersMain onCustomers={() => setView('customers')} />;
+}
+
+/** hata-146: the blocks arrive from the phone's database in stages and each one pushes the next down (Πελάτες 227 → 2808 px, Αποθήκη rows and the 7-day tile by ~1100 px in ~110 ms: a press that landed on one button had its release on another that slid under the finger, #1113).
+ * The body keeps its place but is see-through and `inert` (nothing in it can be pressed or focused) until every reader on screen has read its data; it is shown in one go, with every button already where it stays. Mounted afresh each time the tab (or the list of customers) is left and entered. */
+function OrdersMain({ onCustomers }: { onCustomers: () => void }) {
+  const harvests = useRows('job_harvest');
+  const ready = useSettled();
+  const customers = <List><Row testid="open-customers" leading={<Icon name="users" />} heading={t('ui.cust.open')} onClick={onCustomers} /></List>;
   return (
     <section class="orders-tab" data-testid="orders-tab">
       <AppBar heading={t('ui.tab.orders')} />
-      <Orders top={<LoadsSheet close={() => undefined} inline />} afterDispatch={<><StoreStock />{harvests.rows && <CratesTile harvests={harvests.rows} />}{customers}</>} />
+      <div inert={!ready} class={ready ? undefined : 'orders-pending'} data-testid="orders-body">
+        <Orders top={<LoadsSheet close={() => undefined} inline />} afterDispatch={<><StoreStock />{harvests.rows && <CratesTile harvests={harvests.rows} />}{customers}</>} />
+      </div>
     </section>
   );
 }

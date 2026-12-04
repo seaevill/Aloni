@@ -11,7 +11,7 @@ import { copyText, dispatchDay, dispatchText } from '../orders/dispatch';
 import { athensToday } from '../plantings/planting';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
-import { anyFailed, useRows } from './useRows';
+import { anyFailed, useReader, useRows } from './useRows';
 
 const SOW_TEXT: Record<SowHint, () => string> = { ready: () => '', held: () => t('orders.sow.held'), unknown: () => '', none: () => t('orders.sow.none') };
 const DAY = 86_400_000;
@@ -31,12 +31,12 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const { failed: importFailed, submit } = useSubmit(true);   // hata-143i: a refused import is said, never an unhandled rejection
   const [offset, setOffset] = useState(0); const [copied, setCopied] = useState<keyof typeof COPY_NOTE | ''>('');
-  const farm = activeFarm.value;
+  const farm = activeFarm.value; const reader = useReader(); const ver = dataVersion.value;
   useEffect(() => {
     let live = true;
-    void loadOrders(db, farm).then((r) => { if (live) { setOrders(r.orders); setMap(r.map); } });      // this farm's own import only
+    void loadOrders(db, farm).then((r) => { if (live) { setOrders(r.orders); setMap(r.map); } }).finally(() => { reader.ver = Math.max(reader.ver, ver); });      // this farm's own import only; hata-146: the screen waits for this read before it shows the dispatch
     return () => { live = false; };
-  }, [farm, dataVersion.value]);
+  }, [farm, ver]);
   const load = async (file: File | undefined) => {
     if (!file) return;
     const parsed = parseBackup(await file.text());

@@ -12,17 +12,18 @@ import { Chip, CropIcon, DetailSheet, ListRow, SheetFact } from './ds';
 import { openSheet } from './nav';
 import { nameOf } from './screens';
 import { registerSheet, type SheetProps } from './sheets';
-import { useRows } from './useRows';
+import { useReader, useRows } from './useRows';
 
 // Αποθήκη → «Συγκομιδή στην αποθήκη»: per crop the crates that the records say went to the STORE, how long the oldest have been there, and what leaves tomorrow. A row opens the split store / direct dispatch / unknown.
 // Records without a destination are old: they are listed as «άγνωστο – παλιά καταγραφή» and never added to the store. Information only.
 function useHarvestData() {
   const harvests = useRows('job_harvest'); const plantings = useRows('plantings'); const crops = useRows('crops');
   const today = athensToday(new Date()) ?? '';
+  const reader = useReader(); const ver = dataVersion.value;      // hata-146: the screen waits for these reads (see `useSettled`)
   const [dest, setDest] = useState<Awaited<ReturnType<typeof loadDestinations>>>({});
-  useEffect(() => { void loadDestinations(db, activeFarm.value).then(setDest); }, [activeFarm.value, dataVersion.value]);
+  useEffect(() => { void loadDestinations(db, activeFarm.value).then(setDest).finally(() => { reader.ver = Math.max(reader.ver, ver); }); }, [activeFarm.value, ver]);
   const [outs, setOuts] = useState<Record<string, number>>({});
-  useEffect(() => { void loadOuts(db, activeFarm.value).then((o) => setOuts(outBySlug(o))); }, [activeFarm.value, dataVersion.value]);
+  useEffect(() => { void loadOuts(db, activeFarm.value).then((o) => setOuts(outBySlug(o))).finally(() => { reader.ver = Math.max(reader.ver, ver); }); }, [activeFarm.value, ver]);
   const lines = harvests.rows && plantings.rows && crops.rows ? storeStock(today, harvests.rows, plantings.rows, crops.rows, dest, outs) : undefined;
   return { lines, crops: crops.rows ?? [], today };
 }
@@ -34,7 +35,7 @@ export function StoreStock() {
   const { lines, crops, today } = useHarvestData();
   const [tomorrow, setTomorrow] = useState<string | undefined>(undefined);
   const harvests = useRows('job_harvest');
-  const farm = activeFarm.value;
+  const farm = activeFarm.value; const reader = useReader(); const ver = dataVersion.value;
   useEffect(() => {
     let live = true;
     void loadOrders(db, farm).then((o) => {
@@ -42,9 +43,9 @@ export function StoreStock() {
       if (!o.orders?.days) { setTomorrow(t('ui.store.tomorrow.unknown')); return; }
       const board = tomorrowBoard(o.orders, o.map, nextDay(today));
       setTomorrow(t('ui.store.tomorrow', { n: formatCrates(Object.values(board.ordered).reduce((a, q) => a + q, Number('0'))) }));
-    }).catch(() => { if (live) setTomorrow(t('ui.store.tomorrow.unknown')); });
+    }).catch(() => { if (live) setTomorrow(t('ui.store.tomorrow.unknown')); }).finally(() => { if (live) reader.ver = Math.max(reader.ver, ver); });      // only the run that was NOT replaced counts (the effect re-runs when the crops and the harvests arrive; the replaced run draws nothing)
     return () => { live = false; };
-  }, [farm, dataVersion.value, crops.length, harvests.rows?.length]);
+  }, [farm, ver, crops.length, harvests.rows?.length]);
   const shown = (lines ?? []).filter((l) => l.store > 0);
   return (
     <section data-testid="store-stock">
