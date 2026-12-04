@@ -25,6 +25,7 @@ export function SeedCard({ crop, plantings, parcels }: { crop: Row; plantings: r
     await setRate(db, farm, id, draft);       // a refused write throws to the guard: the form stays open with the number, «Κάτι πήγε στραβά» says so
     setBad(false); setEdit(false); setRateState(draft.trim());
   };
+  const removeIt = async () => { await removeRate(db, farm, id); setEdit(false); await reload(); };   // hata-143j: a refused write is said, the form stays open
   const rows = plantings.map((p) => ({ p, kg: seedKg(rate, text(p.area_str)) }));
   const total = rows.every((r) => r.kg.known) && rows.length > 0 ? rows.reduce((sum, r) => (r.kg.known ? sum + r.kg.kg : sum), 0) : undefined;
   const rateText = rate === undefined ? t('ui.seed.rate.none') : t('ui.seed.rate', { v: rate });
@@ -46,7 +47,7 @@ export function SeedCard({ crop, plantings, parcels }: { crop: Row; plantings: r
         {bad && <p class="msg error" role="alert" data-testid="seed-error">{t('ui.seed.err')}</p>}
         <SaveFailed failed={failed} />
         <button type="button" class="btn" data-testid="seed-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.seed.save')}</button>
-        {rate !== undefined && <button type="button" class="btn quiet" data-testid="seed-remove" onClick={() => void removeRate(db, farm, id).then(() => { setEdit(false); return reload(); })}>{t('ui.seed.remove')}</button>}
+        {rate !== undefined && <button type="button" class="btn quiet" data-testid="seed-remove" disabled={busy} onClick={() => void submit(removeIt)}>{t('ui.seed.remove')}</button>}
       </div>}
       <small data-testid="seed-note">{t('ui.seed.note')}</small>
     </section>
