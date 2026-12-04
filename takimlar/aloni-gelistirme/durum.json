@@ -3080,6 +3080,22 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "tamam",
+      "deneme": 2,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "1. parça birleşti (#1110, bf3fe29; ilk tur RED 3f4c21b — yeni spec'in gözlem adımı `.seg button`.first() ile parseller yüklenmeden tür düğmesine basabiliyordu, bekçi 48/50, 13/20, 9/10; düzeltme parsel adıyla seçip `aria-pressed` bekliyor → ONAY f13bc8e: 20/20, 50/50). Kalanlar hata-143j. useSubmit(true)/<SaveFailed>'e bağlananlar (hepsi useSubmit() ile reddi kaçırıyordu): JobForm, PlantingForm, ParcelForm, ProductForm, ObservationForm, RegisterFillIn, TomorrowNotes; düz `void` + koruma eklenenler: RegisterFillByCause, WorkerCard (çift dokunuşta iki sunucu kartı yazabiliyordu). SeedCard ve RecurringJobs: her hatayı yakalayıp yazma reddinde DOĞRULAMA mesajı («Γράψτε αριθμό…» / «Γράψτε τι είναι η δουλειά») gösteriyordu → doğrulama yazmadan önce, catch-all kalktı (bekçi: aynı girdiler aynı mesajla reddediliyor). Orders içe aktarma: siparişler ve ürün eşleştirmesi iki ayrı put'tu (arada ret = eski eşleştirmeyle yeni siparişler) → tek Dexie işlemi; dosya okuma/ayrıştırma işlemden önce; aynı dosya yeniden seçilebiliyor. TomorrowNotes telefon kopyası: yazmadan sonra yeniden okuma kalktı (reddedilen okuma + ikinci dokunuş = çift not). Kırmızı önce (bekçi kendi derlemesi): main uygulama koduyla 5/5 kırmızı → 5/5; mutasyon (iki put + SeedCard catch-all) iki testi kırmızı yapar; komşu 143 e2e yeşil; CI WebKit yeşil. Yeni Yunanca yok; eklemeli kayıtlar ve güvenlik kuralları korunuyor.",
+        "pr": 1110
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-143j",
+      "baslik": "[Veri bütünlüğü, düşük] hata-143i'nin kalanı (#1110 ertelenenler): (1) Rejected:25 `void dismissRejected()` (yalnız bir satırı kaldırır; canlı derleme ve `outbox.update` reddi gerekir — refuse-write yardımcısı put/add'i kapsıyor, update'i değil); (2) ayar türü işleyiciler (Info:38, SettingsBox:26, Readiness:45/48/49, TargetBlock, KaekCard, FertPlanCard, FieldWorkCard, BackupConfirm, ErrorReport, AccountSheet, GoLive); (3) ParcelCut'taki sessiz `catch {}`; (4) showUndo geri yüklemeleri (Ταμείο iptal geri al, AnalysisForm geri al); (5) tohum kartı ve tekrarlanan işlerin silme düğmeleri; (6) ProductForm ve ObservationForm fotoğraf `pick`'leri; (7) TomorrowNotes'un telefon notlarını sunucuya ilk taşıması (yarıda ret bazı notları taşınmış bırakır, yeniden deneme ConstraintError); (8) kayıt doldurma hata bayrağı satırlar arasında paylaşılıyor (Ταμείο listesiyle aynı NIT). Her biri: önce okuyup sınıflandır, önce kırmızı test, mevcut metin, 450 satır; parçalara bölünür.",
+      "kaynak": "#1110 ertelenenler + bekçi NIT, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
