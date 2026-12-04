@@ -2590,6 +2590,30 @@
       "gosterim": false
     },
     {
+      "id": "q-2m",
+      "baslik": "[Test kararlılığı, neden KANITLANMADI] notes-read-failed.spec.ts:29 (kontrol adımı, retries 0) kayıt PR'ı #1084'te (7336167, WebKit CI shard 2/3, iş 144918823129) KALICI kırmızı: `tasks-counts` tıklandıktan sonra `sheet-jobs` › `note-text` 10 sn'de bulunamadı; hata anındaki sayfa görüntüsünde Σήμερα ve Εργασίες bölümü var, AÇIK SAYFA (sheet) YOK — dokunuş sayfayı açmamış olabilir (q-2k'daki «dokunuş parmağın altından kaydı» ailesine benzer, kanıt yok). Yalnız kayıt değiştiren PR: içerikten gelmiyor. Yeniden koşturulmadı. Kök nedeni kanıtla (WebKit yoksa [probe, do not merge] PR); uygulama kusuruysa (gerçek bir dokunuş kaybolabiliyorsa) önce kırmızı test ve uygulama düzeltmesi; test yarışıysa uygulamanın sinyalini bekle; gevşetme, zaman aşımı artışı, yeniden deneme yok (QUALITY 3b).",
+      "kaynak": "#1084 bekçi RED, sağ kol iş günlüğünden doğruladı, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "q-2n",
+      "baslik": "[Test kararlılığı / olası uygulama kusuru; hata-109'un 2. turu] hata-47-tappable-rows.spec.ts:115 ana dalda İKİ DENEMEDE DE düştü: 00ee4e4 (#1078 birleşmesi), CI koşusu 47290065588, e2e shard 2/3 iş 144896127589 (13,1 sn ve 13,4 sn), satır 131: `#/demo/parcels/sheet/parcel/no-such-field` adresi yazılıp sayfa yeniden yüklenince `sheet-notfound` görünmedi; main o commit'te kırmızı (check failure). Sonraki main koşuları (1beb262, c2963c6, 99ed1e6) yeşil. hata-109'un #1017 düzeltmesi (yazılan adres ile uygulamanın geç history.back()'i yarışı) WebKit'te YETERLİ DEĞİL. Kanıtla: yeniden yüklemeden sonra adresi ne değiştiriyor (geç Back mi, yönlendirme mi, uygulama mı); gerçek bir kullanıcı bir bağlantıyla bilinmeyen tarla adresine gelince «bulunamadı» yerine başka bir şey görebiliyorsa uygulama kusurudur → önce kırmızı test. Gevşetme yok. Anayasa: hata-109 bir tur yaptı, bu 2. ve son tur; yine kanıtlanamazsa Bora'ya.",
+      "kaynak": "main 00ee4e4 CI (sağ kol iş günlüğünden), BLOCKERS 14. satır, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
       "id": "hata-128",
       "baslik": "[Güvenlik kuralı 1] Hasat formunda job_plantings ya da job_spray (ve label_uses, plantings) okuması BAŞARISIZ olursa `rows ?? []` ile harvestGate ok:true dönüyordu: çipler serbest çiziliyor, hasat kaydı izinli; işçi ekranında iş kilitsiz, «Έγινε» açık. Bilinmeyen = engelli/«άγνωστο». Önce kırmızı test; mevcut anahtarlarla düzelt; aynı desenin başka güvenlik kapılarında olup olmadığını tara.",
       "kaynak": "#1039 bekçi SHOULD 1, sağ kol 2026-12-03",
@@ -2896,7 +2920,35 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "calisiyor",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "1. parça birleşti (#1082, 22e7039, ilk turda ONAY 9850c76 — ana dal birleştirmesinden sonraki tek karar); kalanlar hata-143h (ÖNCE) ve hata-143i. Ταμείο (yeni/düzeltilmiş kayıt, «Πληρώθηκε», iptal, «Αναίρεση»), müşteriler (yeni müşteri, sipariş, düzeltme, iptal) ve stok girişi/analiz fotoğrafı useSubmit(true)/<SaveFailed>; ret olursa form ve girilen kalır, sonraki dokunuş bir kez yazar. Fotoğraf: storePhoto ret olunca {result:'error'} dönüyordu, eski kod .id okuyup fotoğrafı sessizce düşürüyordu; yeni usePhotoPick hatayı gösterir, önceki fotoğrafı korur. Para kodu (settleOf, voidOf, restoreOf, buildEntry) değişmedi: yuvarlama ve varsayılan 0 yok. Kırmızı önce (bekçi kendi derlemesi, varlık özeti doğrulandı): 7/7 kırmızı → 7/7, --repeat-each=10 70/70; mutasyon (settle düz void) yalnız settle testini kırmızı yapar; komşu 130/130; CI WebKit yeşil. Bekçi SHOULD 1: PR gövdesi ve DECISIONS'taki «yeniden denemede aynı satır yeniden yazılır» YANLIŞ — put('insert') Dexie add: yazma geçip sonra okuma/onSaved düşerse ikinci dokunuş ConstraintError verir; çift kayıt yok ama sipariş kayıtlıyken «kaydedilmedi» görünür (kod okuması, probe yok) → hata-143h; gövdeye düzeltme eklendi, DECISIONS'a tarihli düzeltme satırı. SHOULD 2: yerel (yalnız telefon) sipariş yolu kasaları TOPLAYARAK ekliyor (Customers.tsx:130-132): yazma geçip sonra okuma düşerse ikinci dokunuş iki kez ekler; main'de aynı, ama «kaydedilmedi» ikinci dokunuşu davet edebilir → hata-143h ilk madde. Para: aynı id'de appendMoney atar; settle/iptal/geri al her dokunuşta yeni uuid ile ikinci düzeltme satırı yazabilir ama effective() en yeniyi aldığı için toplam ikiye katlanmaz (main'de aynı).",
+        "pr": 1082
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-143h",
+      "baslik": "[Veri bütünlüğü, siparişler; ÖNCE] (1) Yerel (yalnız telefon) sipariş yolu kasaları toplayarak ekliyor (Customers.tsx:130-132): yazma geçer, ardından okuma ya da onSaved düşerse form «kaydedilmedi» der ve ikinci dokunuş aynı kasaları İKİ KEZ ekler (main'de de aynı; #1082'den beri uyarı ikinci dokunuşu davet ediyor). Kasa sayısı Bora'nın müşteriye yükleyeceği miktar: kopya ekleme olmamalı. Tasarımı kanıtla seç (örn. yazma ve sonrası tek işlem, ya da başarılı yazmadan sonra hata gösterilmez/form kapanır, ya da toplama yerine kimlikli satır). (2) Sunucu yolunda yazma geçip sonra okuma düşerse ikinci dokunuş ConstraintError alır ve sipariş kayıtlıyken «kaydedilmedi» görünür (#1082 bekçi SHOULD 1, kod okuması): yanıltıcı uyarı kalksın, kayıt varsa başarı gibi davranılsın. Önce kırmızı test: yazma geçer + sonraki okuma reddedilir + iki dokunuş → kasa bir kez sayılır ve uyarı yanıltmaz (test tarafında, uygulama kancası yok, retries 0). Mevcut metin, 450 satır.",
+      "kaynak": "#1082 bekçi SHOULD 1–2 + geliştirici part 2 madde 4, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-143i",
+      "baslik": "[Veri bütünlüğü, düşük] hata-143d 2. parça (#1082 gövdesindeki liste, tek tek okunmadı): düz formlar ve ayarlar — JobForm:71, PlantingForm:108, ParcelForm:97, ProductForm:77, Workers:93, RegisterFillIn:55, RegisterFillByCause:43, ObservationForm:51, TomorrowNotes:71, Info:38, SettingsBox:26, Readiness:45/48/49, WorkerCard:48, TargetBlock:79/84, KaekCard:31/32, FertPlanCard:56, FieldWorkCard:47, SeedCard:41, RecurringJobs:34, Rejected:25, BackupConfirm:13, ErrorReport:23, AccountSheet:41, GoLive:53, Orders:99 (bazıları useSubmit() kullanıyor: her biri yakalandığını kanıtlar ya da bağlanır); ParcelCut:33/35 sessiz `catch {}` (hata göster ya da neden sessiz olduğunu belgele); showUndo geri yükleme geri çağrıları (Ταμείο iptal geri al, AnalysisForm geri al) okunmadı; Ταμείο sayfasında ve sipariş satırlarında hata satırı liste başına paylaşılıyor (başka satır açılınca bir sonraki dokunuşa kadar görünebilir). Her düzeltme: önce kırmızı test, mevcut metin, 450 satır; parçalara bölünür.",
+      "kaynak": "#1082 geliştirici part 2 listesi + bekçi NIT, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
