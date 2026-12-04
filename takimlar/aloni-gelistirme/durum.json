@@ -2880,9 +2880,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1081, 99ed1e6, ilk turda ONAY adbb925 — ana dal birleştirmesinden sonraki tek karar). `archiveWorker`/`unarchiveWorker` (app/src/workers/card-erase.ts) TEK Dexie işleminde: [workers, worker_cards, settings, outbox]; put/putMany ve eraseWorkerCard (outbox temizliği dahil) bu işleme katılır, içeride Dexie dışı bekleme yok; refreshPending işlem dışında `finally`'de. Ret olursa ikisi de geri alınır: işçi arşivlenmez, kart (soyadı, telefon) ve yerel anahtar bozulmaz, hata görünür; başarılı arşivde soyadı/telefon null, deleted_at dolu, yerel anahtar silinir, outbox yükleri temizlenir (kural 5); Geri Al işçiyi, kartı ve yerel anahtarı birlikte geri getirir. Yeni depo yok; ErasedCard yalnız Geri Al kapanışının belleğinde (main'deki gibi). Kırmızı önce (bekçi kendi derlemesi, varlık özeti doğrulandı): yalnız worker_cards reddi ile main'de «beklenen 0, gelen 1» (satır 61) → head --repeat-each=10 10/10; mutasyon (eraseWorkerCard işlem dışına) aynı satırda kırmızı; birim testi dahil vitest 1655 geçti; komşu spec'ler 27/27; CI WebKit 3 shard yeşil. Kapsam dışı (main'den kötü değil): reddedilen Geri Al artık bütün olarak geri alınır ama 5 sn bildirim gittiği için yeniden denenemez.",
+        "pr": 1081
+      },
       "gosterim": false
     },
     {
@@ -2892,7 +2896,7 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2904,12 +2908,12 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-04",
-        "sonuc": "1. parça birleşti (#1078, 00ee4e4, ONAY 096aaa4 — ana dal birleştirmesinden sonraki tek karar). LabelUses, Stock (ürün), Parcels, Analyses, Workers arşiv düğmeleri useSubmit(true)/<SaveFailed>: ret olursa kart kalır, mevcut metin, sonraki dokunuş tek kez arşivler; yazma sürerken düğme kilitli (çift arşiv yok). Yalnız arşiv bayrağı değişir, hiçbir kayıt silinmez, eklemeli tablolar dokunulmadı. Kırmızı önce (bekçi kendi derlemesi): main + yalnız 5 data-testid ile 5/5 kırmızı (eksik mesaj, eksik konum değil) → --repeat-each=10 50/50; mutasyon (Parcels düz async) yalnız parsel testini kırmızı yapar; komşu spec'ler 100/100; CI WebKit 3 shard yeşil, ✘/retry yok. Bekçi SHOULD (main ile aynı, yeni yol değil): işçi arşivi iki yazma — işçi satırı, sonra işçi kartı silme; yalnız ikincisi reddedilirse işçi arşivlenir ama soyadı ve telefon kartta kalır (kural 5) → hata-143g; tekrar denemede Geri Al yerel kart değerlerini geri getiremez → hata-143g. 2. parça (WorkerApp confirmSkip + take) PR #1079'da, bekçide.",
-        "pr": 1078
+        "sonuc": "1. parça birleşti (#1078, 00ee4e4, ONAY 096aaa4 — ana dal birleştirmesinden sonraki tek karar). LabelUses, Stock (ürün), Parcels, Analyses, Workers arşiv düğmeleri useSubmit(true)/<SaveFailed>: ret olursa kart kalır, mevcut metin, sonraki dokunuş tek kez arşivler; yazma sürerken düğme kilitli (çift arşiv yok). Yalnız arşiv bayrağı değişir, hiçbir kayıt silinmez, eklemeli tablolar dokunulmadı. Kırmızı önce (bekçi kendi derlemesi): main + yalnız 5 data-testid ile 5/5 kırmızı (eksik mesaj, eksik konum değil) → --repeat-each=10 50/50; mutasyon (Parcels düz async) yalnız parsel testini kırmızı yapar; komşu spec'ler 100/100; CI WebKit 3 shard yeşil, ✘/retry yok. Bekçi SHOULD (main ile aynı, yeni yol değil): işçi arşivi iki yazma — işçi satırı, sonra işçi kartı silme; yalnız ikincisi reddedilirse işçi arşivlenir ama soyadı ve telefon kartta kalır (kural 5) → hata-143g; tekrar denemede Geri Al yerel kart değerlerini geri getiremez → hata-143g. 2. parça birleşti (#1079, 1beb262, ONAY 29f4558 — ana dal birleştirmesinden sonraki tek karar): WorkerApp `confirmSkip` («Atla») ve `take` («Το αναλαμβάνω», Demo ve gerçek çiftlik `putRpc` yolu) useSubmit(true)/<SaveFailed>; ret olursa hiçbir şey kaydedilmez, iş panoda kalır. Ek değişiklik: ortak `hold()` kartı artık yazma tutunduktan SONRA gizler (önce gizleyip retle geri getirmiyordu) — bu «Έγινε»yi de etkiler; bekçi aynı tikte 3 tık probe'u: main 94c7dae ve head'de 1 bekletilen kayıt, 1 `job_spray` satırı; probe duyarlılığı: `holding` ve onay useSubmit birlikte kaldırılınca 3 satır (iki koruma da canlı). Kırmızı önce: main'de 2/2 kırmızı → 2/2, --repeat-each=10 20/20; mutasyon (confirmSkip düz onClick) kırmızı; komşu spec'ler 112 + birleşik head'de 39; CI WebKit 3 shard yeşil. Gerçek çiftlik `take` yolunun e2e'si yok (sahte sunucu gerekir), kod okundu: ret outbox işlemini geri alır.",
+        "pr": 1079
       },
       "gosterim": false
     },
