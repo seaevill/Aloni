@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1064",
-    "sha": "dd6f78e336d57dfa2e5a6c00a329fd2feb885f4c",
-    "takim": "aloni-gelistirme (q-2j)",
-    "karar": "ONAY. Birikimli liste (main 207/26'dan bu kayda, 3 ONAY + 0 RED = 210/26): #1062 ONAY d0847ee; #1063 ONAY ad24eba (hata-141); #1064 ONAY dd6f78e (q-2j)."
+    "pr": "1066",
+    "sha": "a678de984430e722db00f87e16f9fa6ed3238ed8",
+    "takim": "aloni-gelistirme (hata-140)",
+    "karar": "ONAY. Birikimli liste (main 210/26'dan bu kayda, 2 ONAY + 0 RED = 212/26): #1065 ONAY 9f1cc2b; #1066 ONAY a678de9 (hata-140)."
   },
   "denetim_sayaci": {
-    "onay": 210,
+    "onay": 212,
     "red": 26
   }
 }
