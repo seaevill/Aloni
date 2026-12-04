@@ -43,7 +43,7 @@ test('customer orders: first steps', async ({ page }) => {
     console.log('Q2T LOST\n' + (await page.evaluate(() => (window as unknown as { __q: string[] }).__q)).join('\n') + '\nTESTIDS ' + tops);
   } else {
     const log = await page.evaluate(() => (window as unknown as { __q: string[] }).__q);
-    const down = log.find((l) => l.includes(' pointerdown ')); const dt = down ? Number(down.split(' ')[0]) : -1;
+    const down = log.filter((l) => l.includes(' pointerdown ')).pop(); const dt = down ? Number(down.split(' ')[0]) : -1;
     const moves = log.filter((l) => / row=/.test(l) && Number(l.split(' ')[0]) <= dt + 200);
     console.log(`Q2T ok pointerdown=${dt}ms row-changes<=down+200: ${moves.length} last=${moves[moves.length - 1] ?? 'none'} | ${down ?? ''}`);
   }
