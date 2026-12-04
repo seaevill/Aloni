@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1078",
-    "sha": "096aaa4ddc8cfbf7d181c99831ee6ea5953bf07c",
-    "takim": "aloni-gelistirme (hata-143e)",
-    "karar": "ONAY (2 SHOULD, 1 NIT). Birikimli liste (main 221/27'den bu kayda, 4 ONAY + 1 RED = 225/28): #1075 ONAY b0751dc (kayıt); #1077 RED 41796b5 (BLOCKERS 19. satır bozuk, 144707331857'nin iki denemede de düştüğü yazılmamış, PR çakışmalı olduğu için CI hiç çalışmamış), #1077 ONAY 7619450 (q-2l; belge değişikliği, ağır işler tasarım gereği atlandı, check/sql/Workers Builds yeşil); #1076 ONAY 9a995b2 (hata-143c; dv-11 tek yeniden deneme tekrarlanamadı); #1078 ONAY 096aaa4 (hata-143e 1. parça; ilk görevlendirme 7178315 içindi, karar verilmeden ana dal birleştirmesine yönlendirildi — tek karar). #1079 kararı sonraki kayıtta."
+    "pr": "1081",
+    "sha": "adbb925d78b85456de2e890177930d64bf0548ba",
+    "takim": "aloni-gelistirme (hata-143g)",
+    "karar": "ONAY (0 MUST, 0 SHOULD, 2 NIT). Birikimli liste (main 225/28'den bu kayda, 3 ONAY + 0 RED = 228/28): #1079 ONAY 29f4558 (hata-143e WorkerApp; ilk görevlendirme eb84661 içindi, karar ana dal birleştirmesinden sonra tek); #1080 ONAY 43efce3 (kayıt); #1081 ONAY adbb925 (hata-143g; ilk görevlendirme f924526 içindi, karar ana dal birleştirmesinden sonra tek). #1082 kararı sonraki kayıtta."
   },
   "denetim_sayaci": {
-    "onay": 225,
+    "onay": 228,
     "red": 28
   }
 }
