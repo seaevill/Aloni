@@ -2974,6 +2974,18 @@
       "gosterim": false
     },
     {
+      "id": "hata-145",
+      "baslik": "[Güvenlik / gizlilik, ÖNCE; hata-40 ailesi] İşçi görünümündeki telefon (sahibin telefonu «Προβολή εργάτη»ye alınmış: işçi stok, sipariş, fiyat görmemeli) açılışta SAHİP ekranına dönebiliyor. Kod (main): `app/src/ui/App.tsx:64` her açılışta `worker_view`'u `workerView.value === undefined` iken hemen `null` yazar; saklı değeri okuyan `:63` henüz bitmemiş olabilir. Yazma okumadan önce işlenirse ya da sayfa iki yazma arasında kapanırsa saklı işçi görünümü silinir ve bir sonraki açılış sahip ekranıyla başlar. Kanıt (q-2o geliştiricisi, #1093): WebKit CI probe #1090'da worker-sheet-guard bağlantıyla açılışta 310 koşudan 4'ünde sahip ekranı (açılışta saklı worker_view null), yerel Chromium yük altında 60'ta 5. Düzeltme önerisi: saklı görünüm okunmadan (`workerViewRead`) hiçbir şey yazılmasın; okuma başarısızsa da null yazılmasın (bilinmiyor ≠ sahip). Önce kırmızı test (test tarafında worker_view okumasını geciktir/okuma ile yazmanın sırasını zorla; uygulama kancası yok, retries 0): işçi görünümü kaydedilmiş telefon her açılışta işçi ekranıyla başlar, saklı değer null'a dönmez. Mevcut metin, 450 satır; #1093'teki test tarafı beklemesi bu düzeltmeden sonra kaldırılabilir mi bakılır.",
+      "kaynak": "q-2o geliştirici bulgusu (#1093, probe #1090), sağ kol kod okuması App.tsx:63-64, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
       "id": "hata-143i",
       "baslik": "[Veri bütünlüğü, düşük] hata-143d 2. parça (#1082 gövdesindeki liste, tek tek okunmadı): düz formlar ve ayarlar — JobForm:71, PlantingForm:108, ParcelForm:97, ProductForm:77, Workers:93, RegisterFillIn:55, RegisterFillByCause:43, ObservationForm:51, TomorrowNotes:71, Info:38, SettingsBox:26, Readiness:45/48/49, WorkerCard:48, TargetBlock:79/84, KaekCard:31/32, FertPlanCard:56, FieldWorkCard:47, SeedCard:41, RecurringJobs:34, Rejected:25, BackupConfirm:13, ErrorReport:23, AccountSheet:41, GoLive:53, Orders:99 (bazıları useSubmit() kullanıyor: her biri yakalandığını kanıtlar ya da bağlanır); ParcelCut:33/35 sessiz `catch {}` (hata göster ya da neden sessiz olduğunu belgele); showUndo geri yükleme geri çağrıları (Ταμείο iptal geri al, AnalysisForm geri al) okunmadı; Ταμείο sayfasında ve sipariş satırlarında hata satırı liste başına paylaşılıyor (başka satır açılınca bir sonraki dokunuşa kadar görünebilir). Her düzeltme: önce kırmızı test, mevcut metin, 450 satır; parçalara bölünür.",
       "kaynak": "#1082 geliştirici part 2 listesi + bekçi NIT, 2026-12-04",
