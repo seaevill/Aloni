@@ -2828,6 +2828,46 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "1. parça birleşti (#1071, db43e6c, ilk turda ONAY ff154e2). Sınıflandırma (112 işleyici, elle okundu; tablo PR gövdesinde): a 21, b 59, c 12, depolama yazması yok 20; bekçi ~35 satırı kodla karşılaştırdı, bir yanlış sınıf buldu (WorkerApp iş onayı `hold` ~139: tabloda b, kodda c → hata-143b). Düzeltme: `useSubmit(true)` (isteğe bağlı) reddedilen yazmayı yakalar, yerel hata günlüğüne yazar; yeni <SaveFailed role=alert> MEVCUT «Κάτι πήγε στραβά. Δοκιμάστε ξανά.» metnini gösterir; form açık kalır, girilenler korunur, sonraki dokunuş tek kayıt yazar. Bağlanan yasal formlar: ilaçlama (2 düğme), düzeltme, bekleme süresi girişi, hasat, stok girişi ve düzeltmesi, etiket kullanımı, imza (son ikisinin kendi spec'i YOK → 143b). Ekran-önce (c) düzeltilenler: WaterCard Kc ve akış, CropPace kaydet/temizle (temizle'nin spec'i yok), WorkerApp ackNotice (#1069 SHOULD). Kırmızı önce (bekçi kendi derlemesi, Chromium, retries 0): main uygulama koduyla 9/9 kırmızı → 9/9 yeşil, --repeat-each=10 90/90; mutasyon: useSubmit hep yeniden fırlatınca 5 yasal + Kc spec kırmızı. CI WebKit (ff154e2) 3 shard yeşil, ✘/retry yok. Bekçi SHOULD 1 (DÜZELTİLMEDİ, yeni de değil): HasatForm'da job_harvest yazılır, sonra harvest_dest: ayar yazması reddedilirse ikinci dokunuş İKİNCİ hasat kaydı yazar — bekçi main'de de 2 satır ölçtü (yeni yol değil), ama artık «Δοκιμάστε ξανά» diyor; PR gövdesindeki «hiçbir şey yazılmaz» bu yol için yanlıştı, sağ kol gövdeye düzeltme ekledi → hata-143b'nin İLK maddesi. Diğer yasal formlar tek işlemli put/putMany. Yeni Yunanca yok; Bora isterse daha açık «Δεν αποθηκεύτηκε» yeni metin olur (karar).",
+        "pr": 1071
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-143b",
+      "baslik": "[Veri bütünlüğü, yasal kayıt, ÖNCE] (1) HasatForm kısmi başarı: `put(job_harvest)` başarılı, ardından `harvest_dest:` ayar yazması reddedilince form açık ve düğme serbest kalıyor; ikinci dokunuş yeni id ile İKİNCİ hasat kaydı yazıyor (bekçi #1071'de main'de ve PR'da 2 satır ölçtü). Yasal kayıt eklemeli: kopya kayıt oluşmamalı. Tasarımı kanıtla seç (örn. iki yazma tek Dexie işleminde, ya da kayıt yazıldıysa ayar hatası kaydı geri almadan formu kapatır ve yalnız «yer hatırlanmadı» der; kayıt asla silinmez/değiştirilmez). Önce kırmızı test: kısmi başarı + iki dokunuş = 1 kayıt. (2) WorkerApp iş onayı `hold` (~139) sınıf c: setHeld/setOpen(undefined)/setNote('') holdAction'dan önce; ret olursa yazılan not kaybolur, sessiz. (3) Etiket kullanımı ve imza formlarına reddedilen-yazma spec'i (useSubmit(true) bağlı ama testsiz) ve CropPace temizle spec'i. (4) Yasal kayda yakın (b): LabelUses, Stock, Parcels, Analyses, Workers arşiv düğmeleri; iş onayı/alma. Her düzeltme: önce kırmızı test (test tarafında yalnız o tablonun/anahtarın yazma reddi), girilen korunur, mevcut metin, 450 satır; sığmayan kalan yeni madde.",
+      "kaynak": "#1071 bekçi SHOULD 1, 5, 6 + geliştirici ertelemesi, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-143c",
+      "baslik": "[Veri bütünlüğü] Kalan ekran-önce (c) işleyiciler (#1071 tablosu): Orders `choose` (harita kaydedilmeden önce değişiyor), PlantingSheet `archive` (yazmadan önce sayfa kapanıyor), Notifications (putSetting'den önce durum), WorkerApp gözlem kaydı (form holdAction'dan önce temizleniyor; ret = gözlem kaybı). MoreSettings güneş modu (:36, :37) bilinçli görünüm tercihi — geliştirici dokunmadı; değiştirilecekse gerekçe. Her biri: önce kırmızı test (yazma reddi test tarafında), girilen korunur, mevcut metin, 450 satır.",
+      "kaynak": "#1071 geliştirici ertelemesi, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-143d",
+      "baslik": "[Veri bütünlüğü, düşük] Kalan (b) kaydetmeler (#1071 tablosu: müşteriler, ταμείο, düz formlar, ayarlar, sil-sonra-bildirim) useSubmit(true)/SaveFailed'a bağlanır; ParcelCut'taki sessiz `catch {}` ya hata gösterir ya da neden sessiz olduğunu belgeler. Önce kırmızı test, 450 satır; gerekirse parçalara bölünür.",
+      "kaynak": "#1071 geliştirici ertelemesi, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
