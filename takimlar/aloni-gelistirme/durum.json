@@ -2796,6 +2796,22 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1069, b169f69, ilk turda ONAY c43f32b). GERÇEK, düzeltildi: `notice_seen_at:<işçi>` okuması reddedilince noticeSeen varsayılanı true kalıyordu (bilinmiyor = görüldü) ve reddetme yakalanmıyordu; şimdi `.catch` → noticeSeen=false: kart açık, «Κατάλαβα» görünür (bilinmiyor = görülmedi). Okuma başarılıysa davranış aynı (onaylamış işçi: kapalı, düğme yok, her açılışta sorulmaz). Bilinçli kabul: okuma reddinde daha önce onaylamış işçi kartı bir kez daha açık görür. Kırmızı önce: notice-seen-unreadable.spec.ts (test tarafında yalnız settings'te o anahtarın `get` reddi, retries 0) main'de 3/5 kırmızı (2 kontrol yeşil), PR'da 5/5 yeşil; yakın 8 spec ile 35/35 (Chromium yerel; CI WebKit yeşil). Bekçi SHOULD: «Κατάλαβα» yazması (putLocal) reddedilirse yakalanmıyor; kart açık kaldığı için kullanıcıya zarar yok ama sessiz → hata-143 taramasına alındı.",
+        "pr": 1069
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-143",
+      "baslik": "[Veri bütünlüğü, tarama, 1. parça] Yazma reddi sessiz kalan düğmeler: app/src/ui'de `() => void fn()` ile çağrılan 112 yer var (2026-12-04 sayımı, grep). Önce hepsini sınıflandır: (a) içeride try/catch ile yakalanıp kullanıcıya hata gösteriliyor, (b) yakalanmıyor ama ekran yazmadan ÖNCE değişmiyor (kullanıcı «kaydedildi» sanmaz), (c) yakalanmıyor VE ekran yazmadan önce değişiyor (kullanıcı kaydedildi sanar, değer kaybolur). Liste PR gövdesine. Örnek (c): WaterCard save/saveFlow — setKcs/setFlow önce, putLocal sonra; yazma reddedilirse ekranda kaydedilmiş görünür, yeniden açılışta yoktur (sağ kol kod okuması, KANITLANMADI). Düzeltme sırası: yasal kayıtlar (ilaçlama, hasat, stok, düzeltmeler) önce, sonra (c) sınıfı, sonra WorkerApp ackNotice (#1069 bekçi SHOULD). Her düzeltme: önce kırmızı test (test tarafında yalnız o tablonun/anahtarın yazma reddi, okuma açık; retries 0; uygulama kancası yok), girilen değer korunur, mevcut hata metni (yeni Yunanca yoksa); 450 satır sınırı; kalanlar yeni sıra maddesi (hata-143b…). Güvenlik kuralları 1–2: doz, PHI/REI, lot asla varsayılanla doldurulmaz.",
+      "kaynak": "#1069 bekçi SHOULD + sağ kol kod okuması, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,

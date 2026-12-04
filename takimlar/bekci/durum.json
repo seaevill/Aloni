@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1066",
-    "sha": "a678de984430e722db00f87e16f9fa6ed3238ed8",
-    "takim": "aloni-gelistirme (hata-140)",
-    "karar": "ONAY. Birikimli liste (main 210/26'dan bu kayda, 2 ONAY + 0 RED = 212/26): #1065 ONAY 9f1cc2b; #1066 ONAY a678de9 (hata-140)."
+    "pr": "1069",
+    "sha": "c43f32b8a58e079f5be5ff433c2030ae0ccf2376",
+    "takim": "aloni-gelistirme (hata-142)",
+    "karar": "ONAY. Birikimli liste (main 212/26'dan bu kayda, 4 ONAY + 1 RED = 216/27): #1067 RED 753b769 (Workers Builds bu SHA'da başarısız: Cloudflare sıfır süreli derleme, yalnız kayıt dosyaları değişmişti; günlüğe erişim yok, neden AÇIKLANMADI; ayrıca q-2j oranı doğrulanmamış sayılardan çıkarılmıştı), #1067 ONAY 996c672 (oran kaldırıldı; yeni SHA'da Workers Builds yeşil — bu, 753b769 hatasının açıklaması DEĞİL); #1068 ONAY f0c29fa (q-2k uygulama düzeltmesi; SHOULD: yeni spec 4/120 kararsız), #1068 ONAY 143f9a6 (spec düzeltmesi, bekçi kendi sayımı 0/120 + 0/120, mutasyon testi 10/10 kırmızı); #1069 ONAY c43f32b (hata-142; SHOULD: ackNotice yazma reddi → hata-143). #1068'in ana dal birleştirmesi onayları sonraki kayıtta."
   },
   "denetim_sayaci": {
-    "onay": 212,
-    "red": 26
+    "onay": 216,
+    "red": 27
   }
 }
