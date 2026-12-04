@@ -32,13 +32,16 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
     try { await addItem(db, farm, plantingId, { day, text, kgPerStr: kgStr, bagKg }, crypto.randomUUID()); } catch (e) { if (e instanceof InvalidInput) { setBad(true); return; } throw e; }   // only a typed value that is not acceptable is the field hint
     setBad(false); setAdding(false); setDay(''); setText(''); setKgStr(''); setBagKg(''); await reload();
   });
-  const remove = (i: PlanItem) => submit(async () => { await removeItem(db, farm, plantingId, i.id); await reload(); showUndo(t('ui.removed'), async () => { await restoreItem(db, farm, plantingId, i); void reload(); }); });
-  const pick = async (e: Event) => {
+  // hata-143l: the line is already gone from the phone when the re-read is refused: say what is stored (the plan without it) and offer the undo, never «failed»
+  const remove = (i: PlanItem) => submit(async () => { await removeItem(db, farm, plantingId, i.id); try { await reload(); } catch { setPlan((p) => ({ ...p, items: p.items.filter((x) => x.id !== i.id) })); } showUndo(t('ui.removed'), async () => { await restoreItem(db, farm, plantingId, i); void reload(); }); });
+  const pick = (e: Event) => {
     const el = e.target as HTMLInputElement; const file = el.files?.[0]; el.value = '';
-    if (!file) return;
-    const stored = await storePhoto(db, realFarmId.value, file, new Date().toISOString());
-    if (stored.result === 'error' || stored.id === undefined) { setPhotoMsg(true); return; }
-    setPhotoMsg(false); await setPhoto(db, farm, plantingId, stored.id); dataVersion.value++; await reload();
+    if (!file) return Promise.resolve();
+    return submit(async () => {     // hata-143l: the link of the photo to the plan is a write too: a refusal is said in the card (the photo itself stays stored; picking again links it)
+      const stored = await storePhoto(db, realFarmId.value, file, new Date().toISOString());
+      if (stored.result === 'error' || stored.id === undefined) { setPhotoMsg(true); return; }
+      setPhotoMsg(false); await setPhoto(db, farm, plantingId, stored.id); dataVersion.value++; await reload();
+    });
   };
   return (
     <section class="card fert" data-testid="fert-plan">

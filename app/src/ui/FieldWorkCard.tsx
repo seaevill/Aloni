@@ -27,12 +27,16 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
   const [day, setDay] = useState(today); const [nForm, setNForm] = useState(''); const [nKg, setNKg] = useState(''); const [minutes, setMinutes] = useState(''); const [m3, setM3] = useState('');
   const load = async () => { const stored = await loadWork(db, farm); setAll(stored); onChange?.(stored); };
   useEffect(() => { void load(); }, [farm]);
+  // hata-143l: once the write has landed a refused RE-READ is not «failed» (a retry would add a second record with a new id): show what was stored, the records we had plus / minus this one
+  const reloadAfter = async (shown: (cur: Work[]) => Work[]) => { try { await load(); } catch { const next = shown(all); setAll(next); onChange?.(next); } };
   const mine = all.filter((w) => w.parcel_id === parcelId).sort((a, b) => b.day.localeCompare(a.day)).slice(0, MAX_SHOWN);
   const open = (k: 'fertilise' | 'irrigate') => { setKind(k); setBad(false); setDay(today); setNForm(''); setNKg(''); setMinutes(''); setM3(''); };
   const save = async () => {
     if (kind === undefined) return;
-    try { await addWork(db, farm, { parcel_id: parcelId, kind, day, n_form: nForm, n_kg_per_str: nKg, minutes, m3 }, crypto.randomUUID(), today, snapshotOf(days, day)); } catch (e) { if (e instanceof InvalidInput) { setBad(true); return; } throw e; }   // only a typed value that is not acceptable is the field hint
-    setBad(false); setKind(undefined); await load();
+    let rec: Work;
+    try { rec = await addWork(db, farm, { parcel_id: parcelId, kind, day, n_form: nForm, n_kg_per_str: nKg, minutes, m3 }, crypto.randomUUID(), today, snapshotOf(days, day)); } catch (e) { if (e instanceof InvalidInput) { setBad(true); return; } throw e; }   // only a typed value that is not acceptable is the field hint
+    setBad(false); setKind(undefined);
+    await reloadAfter((cur) => [...cur, rec]);
   };
   const errorText = t(kind === 'fertilise' ? 'ui.work.err.fertilise' : 'ui.work.err.irrigate');
   return (
@@ -44,7 +48,7 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
           <strong>{formatDate(w.day)}</strong>
           <span>{lineOf(w)}</span>
           <small data-testid="work-wx">{weatherLine(w.weather)}</small>
-          <button type="button" class="btn quiet" data-testid="work-remove" disabled={busy} onClick={() => void submit(async () => { await removeWork(db, farm, w.id); await load(); })}>{t('ui.work.remove')}</button>
+          <button type="button" class="btn quiet" data-testid="work-remove" disabled={busy} onClick={() => void submit(async () => { await removeWork(db, farm, w.id); await reloadAfter((cur) => cur.filter((x) => x.id !== w.id)); })}>{t('ui.work.remove')}</button>
         </div>
       ))}
       <SaveFailed failed={failed} />
