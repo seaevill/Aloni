@@ -17,7 +17,13 @@ export function KaekCard({ parcelId, readOnly }: { parcelId: string; readOnly: b
   const reload = async () => { const on = await kaekServerOn(db, farm); setServer(on); setValue((on ? await kaekOnRow(db, parcelId) : undefined) ?? kaekOf(await loadKaek(db, farm), parcelId)); };   // on the server the parcel row holds it; a number typed on the phone before is still shown and can be saved up with a reason
   useEffect(() => { void reload(); }, [farm, parcelId, dataVersion.value]);
   const bad = draft !== '' && !isKaek(draft);
-  const finish = async (r: Awaited<ReturnType<typeof saveKaekOnRow>>) => { if (r === 'reason') { setWhyMissing(true); return; } setWhyMissing(false); setWhy(''); setEdit(false); if (r === 'ok') await removeKaek(db, farm, parcelId); dataVersion.value++; await reload(); };   // saved up: the phone copy goes
+  // hata-143l: the form closes only after BOTH writes (the number on the row, then the clean-up of the phone copy). A refused clean-up is said in the card, the form stays, and the next tap (now «nothing changed») finishes it.
+  const finish = async (r: Awaited<ReturnType<typeof saveKaekOnRow>>) => {
+    if (r === 'reason') { setWhyMissing(true); return; }
+    setWhyMissing(false);
+    try { if (r === 'ok' || r === 'nochange') await removeKaek(db, farm, parcelId); } finally { dataVersion.value++; await reload(); }   // the row's number is shown even when the clean-up was refused
+    setWhy(''); setEdit(false);
+  };
   const save = () => submit(async () => { if (server) { await finish(await saveKaekOnRow(db, parcelId, draft, why)); return; } await setKaek(db, farm, parcelId, draft); setEdit(false); await reload(); });
   const remove = () => submit(async () => { if (server) { await finish(await saveKaekOnRow(db, parcelId, undefined, why)); return; } await removeKaek(db, farm, parcelId); setEdit(false); await reload(); });
   return (

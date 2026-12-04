@@ -40,7 +40,7 @@ export function RegisterFillByCause({ data, readOnly, onParcel }: { data: Regist
         return (
           <div class="register-fill-item" key={g.id} data-testid="register-cause-item" data-cause="auth">
             <span>{joinDot([nameOf(product), tn('register.fillcount', g.sprayIds.length)])}</span>
-            {!readOnly && typing !== g.id && <button class="btn secondary" data-testid="register-cause-go" onClick={() => { setTyping(g.id); setReg(''); }}>{t('spray.correct.open')}</button>}
+            {!readOnly && typing !== g.id && <button class="btn secondary" data-testid="register-cause-go" onClick={() => { setTyping(g.id); setReg(''); setFailedFor(''); }}>{t('spray.correct.open')}</button>}
             {typing === g.id && (
               <div class="register-fill-edit">
                 <input class="input" value={reg} autoComplete="off" aria-label={t('register.fill.auth')} data-testid="register-cause-reg" onInput={(e) => setReg((e.target as HTMLInputElement).value)} />
