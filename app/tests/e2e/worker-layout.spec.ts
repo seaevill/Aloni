@@ -49,6 +49,8 @@ for (const width of [320, 375, 390]) {
       for (const tab of ['jobs', 'harvest', 'observe']) {
         await page.getByTestId(`worker-tab-${tab}`).click();
         await expect(page.getByTestId(`worker-tab-${tab}`)).toHaveAttribute('aria-pressed', 'true');
+        // the notes box reads its own mode before it draws (TomorrowNotes: null until `server` is known), 8-50 ms after the tab press, below the job cards: measure when the app says it is drawn (q-2h)
+        if (tab === 'jobs') await expect(page.getByTestId('note-text')).toBeVisible();
         const at = `${width} px, language ${lang}, ${tab}`;
         expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth), `${at}: sideways scroll`).toBeLessThanOrEqual(0);
         if (tab === 'harvest') await expect(page.getByTestId('harvest-chip').first()).toBeVisible();   // the chips load with the Demo plantings
