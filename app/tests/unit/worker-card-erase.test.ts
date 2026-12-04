@@ -2,7 +2,7 @@ import 'fake-indexeddb/auto';
 import { describe, expect, it } from 'vitest';
 import { DEMO_FARM_ID } from '../../src/config';
 import { TEST_FARM_ID, newDb } from '../helpers/factories';
-import { eraseWorkerCard, restoreWorkerCard } from '../../src/workers/card-erase';
+import { archiveWorker, eraseWorkerCard, restoreWorkerCard, unarchiveWorker } from '../../src/workers/card-erase';
 import { put } from '../../src/repo';
 import { markAcked } from '../../src/repo/sync-apply';
 
@@ -124,5 +124,32 @@ describe('erasing a card leaves the erased values nowhere on the phone (ev-51)',
     const mine = (await db.outbox.toArray()).find((o) => o.row_id === 'c2')!;
     expect(mine.status).toBe('pending');
     expect(mine.row).toMatchObject({ surname: 'Άλλος', phone: '6922222222' });
+  });
+});
+
+// hata-143g: the roster row and the card erase are ONE transaction.
+describe('archiveWorker / unarchiveWorker', () => {
+  const worker = { id: W, farm_id: TEST_FARM_ID, name: 'Γιώργος', created_at: '2026-11-22T10:00:00.000Z', updated_at: '2026-11-22T10:00:00.000Z', deleted_at: null };
+  const card = { id: 'c1', farm_id: TEST_FARM_ID, worker_id: W, surname: 'Παπαδόπουλος', phone: '6911111111', created_at: '2026-11-22T10:00:00.000Z', updated_at: '2026-11-22T10:00:00.000Z', deleted_at: null };
+  async function seeded() { const db = await newDb(); await db.workers.put(worker); await db.worker_cards.put(card); await db.settings.put({ key: localKey(TEST_FARM_ID, W), value: { surname: 'Παπαδόπουλος', phone: '6911111111' } }); return db; }
+
+  it('a refused card write leaves the worker, the card, the local key and the outbox exactly as they were; a retry then does both and the undo restores both', async () => {
+    const db = await seeded();
+    const refuse = (): never => { throw new Error('write refused'); };
+    db.worker_cards.hook('updating', refuse);
+    await expect(archiveWorker(db, worker, now)).rejects.toThrow('write refused');
+    expect((await db.workers.get(W))?.deleted_at).toBeNull();
+    expect(await db.worker_cards.get('c1')).toMatchObject({ surname: 'Παπαδόπουλος', phone: '6911111111', deleted_at: null });
+    expect((await db.settings.get(localKey(TEST_FARM_ID, W)))?.value).toEqual({ surname: 'Παπαδόπουλος', phone: '6911111111' });
+    expect(await db.outbox.count()).toBe(0);
+    db.worker_cards.hook('updating').unsubscribe(refuse);
+    const gone = await archiveWorker(db, worker, now);
+    expect((await db.workers.get(W))?.deleted_at).toBe(now);
+    expect(await db.worker_cards.get('c1')).toMatchObject({ surname: null, phone: null, deleted_at: now });
+    expect(await db.settings.get(localKey(TEST_FARM_ID, W))).toBeUndefined();
+    await unarchiveWorker(db, worker, gone, '2026-12-01T09:00:05.000Z');
+    expect((await db.workers.get(W))?.deleted_at).toBeNull();
+    expect(await db.worker_cards.get('c1')).toMatchObject({ surname: 'Παπαδόπουλος', phone: '6911111111', deleted_at: null });
+    expect((await db.settings.get(localKey(TEST_FARM_ID, W)))?.value).toEqual({ surname: 'Παπαδόπουλος', phone: '6911111111' });
   });
 });
