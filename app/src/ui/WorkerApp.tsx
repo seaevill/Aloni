@@ -58,7 +58,8 @@ const KIND_KEYS: Record<ObservationKind, I18nKey> = { dew: 'worker.kind.dew', fr
  * the harvest counter and an observation. The worker cannot change the product or the dose: there is no input for them.
  */
 export function WorkerApp() {
-  const { busy, submit } = useSubmit();
+  const obs = useSubmit();      // the observation keeps its old behaviour until it is swept (hata-143b list)
+  const { busy, failed: saveFailed, submit } = useSubmit(true);   // hata-143b: a refused hold of «Έγινε» is said out loud (the typed note stays)
   const workers = useRows('workers'); const jobs = useRows('jobs'); const links = useRows('job_plantings'); const plantings = useRows('plantings');
   const sprays = useRows('job_spray'); const crops = useRows('crops'); const products = useRows('products'); const labels = useRows('label_uses'); const parcels = useRows('parcels');
   const real = activeFarm.value !== DEMO_FARM_ID; // a signed-in WORKER on the real farm (Έγινε = a call to the server); otherwise the Demo farm's practice view
@@ -135,8 +136,9 @@ export function WorkerApp() {
     if (holding.current.has(job.id)) return;
     holding.current.add(job.id);
     const entry: Held = { id: crypto.randomUUID(), at: new Date().toISOString(), ...h };
-    setHeld([...held, job.id]); setOpen(undefined); setNote('');
-    try { await holdAction(db, entry); } catch (e) { holding.current.delete(job.id); setHeld((x) => x.filter((id) => id !== job.id)); throw e; }
+    setHeld([...held, job.id]);
+    try { await holdAction(db, entry); } catch (e) { holding.current.delete(job.id); setHeld((x) => x.filter((id) => id !== job.id)); throw e; }   // the open form and the note are still there: the confirm button says «not saved» (hata-143b)
+    setOpen(undefined); setNote('');      // cleared only once the action is kept
     showHeldUndo(t('worker.committed'), async () => { await cancelHeld(db, entry.id); holding.current.delete(job.id); setHeld((x) => x.filter((id) => id !== job.id)); },
       async () => { try { await commitHeld(db, entry.id); dataVersion.value++; } catch { /* the entry stays and is written at the next start */ } holding.current.delete(job.id); setHeld((x) => x.filter((id) => id !== job.id)); }, HOLD_MS);
   };
@@ -223,7 +225,8 @@ export function WorkerApp() {
                   {isLate(athensInstant(when) ?? '', new Date().toISOString()) && athensInstant(when) !== undefined && (
                     <label class="field">{t('spray.late.reason')}<input class="input" value={lateReason} autoComplete="off" data-testid="worker-late-reason" onInput={(e) => setLateReason((e.target as HTMLInputElement).value)} /></label>
                   )}
-                  <label class="field">{t('worker.note')}<input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
+                  <label class="field">{t('worker.note')}<input class="input" value={note} autoComplete="off" data-testid="worker-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
+                  <SaveFailed failed={saveFailed} />
                   <button class="btn big" data-testid="job-confirm" onClick={() => void submit(() => confirmDone(j))} disabled={busy}>{t('worker.confirm')}</button>
                   <button class="btn secondary big" data-testid="job-back" onClick={() => setOpen(undefined)}>{t('worker.back')}</button>
                 </>
@@ -274,7 +277,7 @@ export function WorkerApp() {
           {photoId && <div class="photos" data-testid="observe-thumb"><MediaThumb id={photoId} /><Chip tone="info">{photoAt}</Chip></div>}
           {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
           {obsFailed > 0 && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="observe-error">{t('ui.quick.observe.error')}</p>}
-          <button class="btn big" data-testid="observe-save" onClick={() => void submit(() => saveObservation())} disabled={busy}>{t('worker.observe.save')}</button>
+          <button class="btn big" data-testid="observe-save" onClick={() => void obs.submit(() => saveObservation())} disabled={obs.busy}>{t('worker.observe.save')}</button>
         </>
       )}
       {!real && <button class="btn secondary big" data-testid="worker-exit" onClick={() => { workerView.value = undefined; }}>{t('worker.exit')}</button>}
