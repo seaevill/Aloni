@@ -26,7 +26,17 @@ export const dataVersion = signal(0);
 /** when the last backup file was made (device-local setting) */
 export const lastBackupAt = signal<string | undefined>(undefined);
 
-export async function initDb() {
+/** hata-139: the start-up could not READ the phone's own tables (settings, farms, outbox…). Which farm was open is then not known, and no farm is guessed: the app shows the error band with «Δοκιμή ξανά» and nothing else
+ *  (no record button, no first-run screen) until a start-up read has worked. */
+export const bootFailed = signal(false);
+let starting: Promise<void> | undefined;
+/** Never rejects: a refused read sets `bootFailed`; a later call (the retry button) reads again. One run at a time. */
+export function initDb(): Promise<void> {
+  starting ??= startDb().then(() => { bootFailed.value = false; }, () => { bootFailed.value = true; }).finally(() => { starting = undefined; });
+  return starting;
+}
+
+async function startDb(): Promise<void> {
   legacyKept.value = (await migrateLegacyDb(db)).status === 'kept';
   const real: FarmRow = (await db.farms.filter((f) => !f.is_demo).first()) ?? { id: crypto.randomUUID(), name: APP_NAME, is_demo: false };
   await db.farms.put(real);
