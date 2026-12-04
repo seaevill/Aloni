@@ -43,13 +43,13 @@ export function GoLive() {
     await setSyncFlag(db, r.ok);   // on only when everything worked; otherwise it stays OFF (nothing local was changed). Refused → the switch stays off; the records have already left the queue, so the next tap sends nothing twice
     dataVersion.value += 1;
   });
-  const ready = canGoLive(items) && !read.failed;
+  const ready = canGoLive(items) && read.loaded;   // hata-149 part 2: during a retry (not yet read) the old list is not the answer
   return (
     <section class="card" data-testid="golive">
       <strong>{t('golive.title')}</strong>
       <p class="muted">{t('golive.note')}</p>
       {read.failed && <ErrorState onRetry={read.retry} />}
-      {!read.failed && <ul class="checklist">
+      {read.loaded && <ul class="checklist">
         {items.map((i) => { const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge todo', word: t('ready.missing') }; return <li key={i.key} data-testid={`golive-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>; })}
       </ul>}
       {items.some((i) => i.key === 'backup' && !i.ok) && <button class="btn secondary" data-testid="golive-backup-now" onClick={() => void exp.start()}>{t('golive.backup.now')}</button>}

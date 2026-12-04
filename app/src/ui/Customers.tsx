@@ -1,6 +1,6 @@
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { t } from '../i18n';
 import { formatCrates } from '../i18n/format';
@@ -13,6 +13,8 @@ import { put, putLocal } from '../repo';
 import { serverRecordsOn } from '../owner-records/mode';
 import { buildCustomer, buildCustomerOrder, cancelCustomerOrder, correctCustomerOrder } from '../owner-records/records';
 import { useRows } from './useRows';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import type { KlouvesOrders } from '../orders/klouves';
 import { BackBar } from './BackBar';
 import { Card, ListRow } from './ds';
@@ -40,7 +42,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const orderRows = useRows('customer_orders');
   const [open, setOpen] = useState<string | undefined>(undefined);
   const reload = async () => { const on = await serverRecordsOn(db); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
-  useEffect(() => { void reload(); }, [farm]);
+  const read = useRead(reload, [farm]);   // hata-149 part 2: an unread list is not «no customers»: «add» would write the one new customer over the stored list, so it waits for the read
   const week = weekCratesByClient(orders, athensToday(new Date()) ?? '');
   const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? '' : t('ui.cust.week', { n: formatCrates(n) }); };
   const ownIds = (list ?? []).map((c) => c.id);
@@ -54,11 +56,13 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
     <section data-testid="customers">
       <BackBar onBack={onBack} testId="customers-back" />
       <h1 tabIndex={-1}>{t('ui.cust.title')}</h1>
+      {read.failed ? <div data-testid="customers-unread"><ErrorState onRetry={read.retry} /></div> : read.loaded && <>
       {list !== undefined && list.length === 0 && imported.length === 0 && <p class="muted" data-testid="customers-none">{t('ui.cust.none')}</p>}
       {(list ?? []).map((c) => <ListRow key={c.id} testid="customer" heading={c.name} meta={[c.phone === '' ? t('ui.cust.phone.none') : c.phone, ownWeek(c.id)].filter((x) => x !== '').join(' · ')} onClick={() => setOpen(c.id)} />)}
       {unmatched > 0 && onOrders && <button class="btn secondary" data-testid="customers-match" onClick={onOrders}>{t('orders.map.toggle', { n: unmatched })}</button>}
       {imported.map((c) => <ListRow key={c.id} testid="customer-imported" heading={c.name} meta={[t('ui.cust.imported'), weekLine(c.id)].filter((x) => x !== '').join(' · ')} />)}
       <button class="btn" data-testid="customer-add" onClick={() => setAdding(true)}>{t('ui.cust.add')}</button>
+      </>}
       {!server && <p class="muted">{t('ui.cust.local')}</p>}
     </section>
   );
