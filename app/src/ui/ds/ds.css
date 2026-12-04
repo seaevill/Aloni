@@ -216,7 +216,8 @@ button.row.tasks-counts { display:flex; width:100%; padding:0 var(--sp-14); back
 /* dv-10: the loads line closes the Κοπή block: one row, one tap to the board */
 .loads-line { margin-top:var(--sp-8); }
 .loads-text { display:flex; align-items:center; gap:var(--sp-8); min-width:0; }
-.loads-unmapped { display:block; }
+.loads-unmapped { display:block; font-weight:400; }   /* hata-147b: the sentence sits inside the bold row button; it is secondary text, so it takes the normal weight (the muted colour and the 14 px come from .muted / small) */
+.loads-line:has(.loads-unmapped) { padding-block:var(--sp-4); }   /* two lines of text had no room above and below (62 px of text in a 62 px row); 4 px each side, as the held-cut pill keeps: 62 -> 70 px, inside 56-72 */
 .loads-ico { display:inline-flex; flex:none; color:var(--warn); }
 
 /* Quick add: the round «＋» in the thumb zone */
