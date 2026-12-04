@@ -7,7 +7,7 @@ import { More } from './More';
 import { lazyScreen } from './lazyScreen';
 import './StoreStock';      // registers the «store» sheet: an address that reloads on it must find it before the lazy tab has loaded
 import { RejectedList } from './Rejected';
-import { SyncChip } from './states';
+import { ErrorState, SyncChip } from './states';
 import { closeSheet, hashOf, parseHash, sheet, tab, workerView, type FarmKey, type Tab } from './nav';
 import { SheetHost } from './ds/SheetHost';
 import './WhatsNewSheet';
@@ -29,7 +29,7 @@ import { noAccessFarm } from '../sync/access';
 import { useRows } from './useRows';
 import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { settled } from './settle';
-import { activeFarm, db, realFarmId } from '../db';
+import { activeFarm, bootFailed, db, initDb, realFarmId } from '../db';
 import { putLocal } from '../repo';
 
 const WORKER_VIEW_READ_MS = 1500;      // how long the stored worker view may take to read before the owner screen shows anyway
@@ -50,7 +50,12 @@ const OrdersTab = lazyScreen(() => import('./OrdersTab').then((m) => m.OrdersTab
 // hata-108: the Φυτά tab screen (with its detail, calendar, pace and guide, ≈9 kB gz) is the same: out of the first load, imported right after the first screen, precached, and a failed fetch shows the retry button.
 const Crops = lazyScreen(() => import('./Crops').then((m) => m.Crops));
 
+/** hata-139: the phone's own tables could not be read at start-up, so which farm (and which role) was open is not known. Nothing is drawn but the error band: no farm is guessed, no record can be made, and nothing is written. */
 export function App() {
+  return bootFailed.value ? <main data-testid="boot-failed"><ErrorState onRetry={() => void initDb()} /></main> : <AppReady />;
+}
+
+function AppReady() {
   const screen = { today: Today, crops: Crops, parcels: Parcels, orders: OrdersTab, stock: Stock, more: More }[tab.value];
   const Screen = screen;
   // the worker view survives a reload: the roster worker being shown is kept on THIS phone (a device-local setting, never synced)
