@@ -2,7 +2,10 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { formatDate, t } from '../i18n';
 import { storePhoto } from '../media/photo';
-import { addItem, dueDay, loadPlans, removeItem, restoreItem, setPhoto, type FertPlan } from '../fert/plan';
+import { InvalidInput } from '../records/invalid';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
+import { addItem, dueDay, loadPlans, removeItem, restoreItem, setPhoto, type FertPlan, type PlanItem } from '../fert/plan';
 import { showUndo } from './Toast';
 import { fertCalc, type FertCalc } from '../fert/calc';
 import { formatQty } from '../i18n/format';
@@ -22,11 +25,14 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
   const [plan, setPlan] = useState<FertPlan>({ items: [] }); const [adding, setAdding] = useState(false);
   const [day, setDay] = useState(''); const [text, setText] = useState(''); const [kgStr, setKgStr] = useState(''); const [bagKg, setBagKg] = useState(''); const [bad, setBad] = useState(false); const [photoMsg, setPhotoMsg] = useState(false);
   const input = useRef<HTMLInputElement>(null);
+  const { busy, failed, submit } = useSubmit(true);     // hata-143k: a refused save / remove is said in the card (and is NOT «enter a whole number»)
   const reload = async () => setPlan((await loadPlans(db, farm))[plantingId] ?? { items: [] });
   useEffect(() => { void reload(); }, [farm, plantingId]);
-  const save = async () => {
-    try { await addItem(db, farm, plantingId, { day, text, kgPerStr: kgStr, bagKg }, crypto.randomUUID()); setBad(false); setAdding(false); setDay(''); setText(''); setKgStr(''); setBagKg(''); await reload(); } catch { setBad(true); }
-  };
+  const save = () => submit(async () => {
+    try { await addItem(db, farm, plantingId, { day, text, kgPerStr: kgStr, bagKg }, crypto.randomUUID()); } catch (e) { if (e instanceof InvalidInput) { setBad(true); return; } throw e; }   // only a typed value that is not acceptable is the field hint
+    setBad(false); setAdding(false); setDay(''); setText(''); setKgStr(''); setBagKg(''); await reload();
+  });
+  const remove = (i: PlanItem) => submit(async () => { await removeItem(db, farm, plantingId, i.id); await reload(); showUndo(t('ui.removed'), async () => { await restoreItem(db, farm, plantingId, i); void reload(); }); });
   const pick = async (e: Event) => {
     const el = e.target as HTMLInputElement; const file = el.files?.[0]; el.value = '';
     if (!file) return;
@@ -53,10 +59,11 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
             <p class="fert-quote">{i.text}</p>
             {due !== undefined && <small data-testid="fert-date">{formatDate(due)}</small>}
             {calcText(fertCalc(i, areaStr)) !== '' && <small data-testid="fert-calc">{calcText(fertCalc(i, areaStr))}</small>}
-            <button type="button" class="btn quiet" data-testid="fert-remove" onClick={() => void removeItem(db, farm, plantingId, i.id).then(reload).then(() => showUndo(t('ui.removed'), async () => { await restoreItem(db, farm, plantingId, i); void reload(); }))}>{t('ui.fert.remove')}</button>
+            <button type="button" class="btn quiet" data-testid="fert-remove" disabled={busy} onClick={() => void remove(i)}>{t('ui.fert.remove')}</button>
           </div>
         );
       })}
+      <SaveFailed failed={failed} />
       {!adding && <button type="button" class="btn secondary" data-testid="fert-add" onClick={() => setAdding(true)}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-md)" /></span>{t('ui.fert.add')}</button>}
       {adding && <div class="fert-form" data-testid="fert-form">
         <label class="field"><span class="ds-muted">{t('ui.fert.day.label')}</span><input class="input" inputMode="numeric" value={day} autoComplete="off" data-testid="fert-day" onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>
@@ -64,7 +71,7 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
         <label class="field"><span class="ds-muted">{t('ui.fert.kg.label')}</span><input class="input" inputMode="decimal" value={kgStr} autoComplete="off" data-testid="fert-kg" onInput={(e) => setKgStr((e.target as HTMLInputElement).value)} /></label>
         <label class="field"><span class="ds-muted">{t('ui.fert.bag.label')}</span><input class="input" inputMode="decimal" value={bagKg} autoComplete="off" data-testid="fert-bag" onInput={(e) => setBagKg((e.target as HTMLInputElement).value)} /></label>
         {bad && <p class="msg error" role="alert" data-testid="fert-error">{t('ui.fert.err')}</p>}
-        <button type="button" class="btn" data-testid="fert-save" onClick={() => void save()}>{t('ui.fert.save')}</button>
+        <button type="button" class="btn" data-testid="fert-save" disabled={busy} onClick={() => void save()}>{t('ui.fert.save')}</button>
       </div>}
       <small data-testid="fert-reminders">{t('ui.fert.reminders')}</small>
       <small data-testid="fert-note">{t('ui.fert.note')}</small>

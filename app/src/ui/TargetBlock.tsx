@@ -11,7 +11,8 @@ import { Chip } from './ds/Chip';
 import { ProgressRing } from './ds/ProgressRing';
 import { SheetFact } from './ds/DetailSheet';
 import { useRows } from './useRows';
-import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
+import { logRefused, useSubmit } from './useSubmit';
 
 // The season target on the crop sheet (E6): the target the owner typed, the crates LOGGED since the start day, what remains, and a ring. Until the server table exists (SQL 0040) the target is kept on THIS phone only, and the sheet says so.
 const keyOf = (cropId: string): string => `season_target:${activeFarm.value}:${cropId}`;
@@ -29,17 +30,17 @@ const isTarget = (v: unknown): v is SeasonTarget => typeof v === 'object' && v !
 export function TargetBlock({ cropId }: { cropId: string }) {
   const plantings = useRows('plantings'); const harvests = useRows('job_harvest');
   const rows = useRows('crop_targets');
-  const { busy, submit } = useSubmit();
+  const { busy, failed, submit } = useSubmit(true);     // hata-143k: a refused save / clear is said on the block
   const [server, setServer] = useState<boolean | null>(null);
   const [local, setLocal] = useState<SeasonTarget | undefined | null>(null);       // null = still reading (the phone-only target)
   const [editing, setEditing] = useState(false); const [crates, setCrates] = useState(''); const [since, setSince] = useState(''); const [bad, setBad] = useState<'crates' | 'since' | undefined>(undefined);
   useEffect(() => { void serverTargetsOn(db).then(setServer); void db.settings.get(keyOf(cropId)).then((r) => setLocal(isTarget(r?.value) ? r.value : undefined)); }, [cropId, activeFarm.value]);
   const stored = server && rows.rows ? newestOf(rows.rows, cropId) : undefined;
-  const target = server ? stored : local;
+  const target = server ? stored ?? local ?? undefined : local;       // on the server the phone copy is still the truth until it has moved up
   useEffect(() => {          // the first time on the server: what was typed on this phone moves up once (a new row), then the phone copy is removed
     if (!server || !rows.rows || stored !== undefined || !local) return;
     const r = buildCropTarget({ cropId, crates: local.crates, since: local.since }, activeFarm.value, new Date().toISOString(), crypto.randomUUID());
-    if (r.ok) void put(db, 'crop_targets', r.row, 'insert').then(() => delLocal(db, keyOf(cropId))).then(() => { setLocal(undefined); dataVersion.value++; });
+    if (r.ok) void put(db, 'crop_targets', r.row, 'insert').then(() => delLocal(db, keyOf(cropId))).then(() => { setLocal(undefined); dataVersion.value++; }).catch(logRefused);   // refused: the phone copy stays and stays shown; the next open tries again
   }, [server, rows.rows, stored, local, cropId]);
   if (server === null || local === null || (server && !rows.rows)) return null;
   const save = () => submit(async () => {
@@ -52,7 +53,7 @@ export function TargetBlock({ cropId }: { cropId: string }) {
     } else { await putLocal(db, keyOf(cropId), r.value); setLocal(r.value); }
     setEditing(false); setBad(undefined);
   });
-  const clear = async () => { await delLocal(db, keyOf(cropId)); setLocal(undefined); setEditing(false); };
+  const clear = () => submit(async () => { await delLocal(db, keyOf(cropId)); setLocal(undefined); setEditing(false); });
   const editLabel = target ? t('ui.target.change') : t('ui.target.set');
   const edit = () => { setCrates(target?.crates ?? ''); setSince(target?.since ?? ''); setBad(undefined); setEditing(true); };
   const p = target ? seasonProgress(cropId, plantings.rows ?? [], harvests.rows ?? [], target, new Date().toISOString()) : undefined;
@@ -81,9 +82,10 @@ export function TargetBlock({ cropId }: { cropId: string }) {
       ) : (
         <>
           <button type="button" class="btn secondary" data-testid="target-edit" onClick={edit}>{editLabel}</button>
-          {target && !server && <button type="button" class="btn secondary" data-testid="target-clear" onClick={() => void clear()}>{t('ui.target.clear')}</button>}
+          {target && !server && <button type="button" class="btn secondary" data-testid="target-clear" disabled={busy} onClick={() => void clear()}>{t('ui.target.clear')}</button>}
         </>
       )}
+      <SaveFailed failed={failed} />
       {!server && <p class="ds-muted" data-testid="target-local">{t('ui.target.local')}</p>}
     </section>
   );

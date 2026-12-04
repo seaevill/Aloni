@@ -2,6 +2,7 @@ import { parseDecimal, parseWhole } from '@aloni/rules-core';
 import type { AppDB } from '../db/schema';
 import { delLocal, put, putLocal } from '../repo';
 import { workRow } from './server-rows';
+import { InvalidInput } from '../records/invalid';
 import { serverFieldOn } from '../owner-records/mode';
 import type { Day } from '../weather/strip';
 
@@ -43,20 +44,20 @@ async function loadWorkOnce(db: AppDB, farm: string): Promise<Work[]> {
   return [...rows, ...kept];
 }
 export async function addWork(db: AppDB, farm: string, input: WorkInput, id: string, today: string, weather?: Snapshot): Promise<Work> {
-  if (input.parcel_id === '') throw new Error('no parcel');
-  if (!DAY.test(input.day) || !Number.isFinite(Date.parse(`${input.day}T12:00:00Z`)) || input.day > today) throw new Error('bad day');
+  if (input.parcel_id === '') throw new InvalidInput('no parcel');
+  if (!DAY.test(input.day) || !Number.isFinite(Date.parse(`${input.day}T12:00:00Z`)) || input.day > today) throw new InvalidInput('bad day');
   const rec: Work = { id, parcel_id: input.parcel_id, kind: input.kind, day: input.day };
   if (input.kind === 'fertilise') {
     const form = (input.n_form ?? '').trim();
-    if (form === '') throw new Error('N form is mandatory');
+    if (form === '') throw new InvalidInput('N form is mandatory');
     rec.n_form = form;
     const kg = (input.n_kg_per_str ?? '').trim();
-    if (kg !== '') { if (!parseDecimal(kg).known) throw new Error('bad quantity'); rec.n_kg_per_str = kg; }
+    if (kg !== '') { if (!parseDecimal(kg).known) throw new InvalidInput('bad quantity'); rec.n_kg_per_str = kg; }
   } else {
     const minutes = (input.minutes ?? '').trim(); const m3 = (input.m3 ?? '').trim();
-    if (minutes === '' && m3 === '') throw new Error('minutes or m3');
-    if (minutes !== '') { if (!parseWhole<'Minutes'>(minutes).known) throw new Error('bad minutes'); rec.minutes = minutes; }
-    if (m3 !== '') { if (!parseDecimal(m3).known) throw new Error('bad m3'); rec.m3 = m3; }
+    if (minutes === '' && m3 === '') throw new InvalidInput('minutes or m3');
+    if (minutes !== '') { if (!parseWhole<'Minutes'>(minutes).known) throw new InvalidInput('bad minutes'); rec.minutes = minutes; }
+    if (m3 !== '') { if (!parseDecimal(m3).known) throw new InvalidInput('bad m3'); rec.m3 = m3; }
   }
   if (weather !== undefined) rec.weather = weather;
   if (await serverFieldOn(db, farm)) { await put(db, 'field_work', ownRow(rec, farm, new Date().toISOString()), 'insert'); return rec; }
