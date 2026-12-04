@@ -12,6 +12,7 @@ import { moneyPrintData } from '../money/print';
 import { MoneyPrint } from './MoneyPrint';
 import { BackBar } from './BackBar';
 import { useSubmit } from './useSubmit';
+import { SaveFailed } from './SaveFailed';
 import { BigNum, Card, DetailSheet, ListRow, SheetFact } from './ds';
 import { showUndo } from './Toast';
 import { serverRecordsOn } from '../owner-records/mode';
@@ -41,6 +42,8 @@ export function Money({ onBack }: { onBack: () => void }) {
   const year = picked ?? today.slice(0, 4);
   const [view, setView] = useState<View>({ kind: 'main' });
   const [customers, setCustomers] = useState<Customer[]>([]);
+  const sheetGuard = useSubmit(true);     // hata-143d: settle / cancel in the entry sheet; a refused write says so and the sheet stays
+  const restoreGuard = useSubmit(true);   // the same for «Αναίρεση» on a cancelled entry
   const reload = async () => setRows(await loadMoney(db, farm));
   useEffect(() => { void reload(); }, [farm]);
   useEffect(() => { void serverRecordsOn(db).then((on) => loadCustomers(farm, on)).then(setCustomers, () => setCustomers([])); }, [farm]);   // a customer list that cannot be read only hides the names
@@ -104,9 +107,10 @@ export function Money({ onBack }: { onBack: () => void }) {
             {gone.map((e) => (
               <div key={e.id}>
                 <ListRow testid="money-cancelled-entry" heading={`${signed(e)} · ${t(CAT_KEYS[e.category])}`} meta={formatDate(e.day)} />
-                <button class="btn secondary" data-testid="money-restore" onClick={() => void append(restoreOf(e, crypto.randomUUID(), new Date().toISOString()))}>{t('toast.undo')}</button>
+                <button class="btn secondary" data-testid="money-restore" disabled={restoreGuard.busy} onClick={() => void restoreGuard.submit(() => append(restoreOf(e, crypto.randomUUID(), new Date().toISOString())))}>{t('toast.undo')}</button>
               </div>
             ))}
+            <SaveFailed failed={restoreGuard.failed} />
           </details>
         )}
       </>}
@@ -126,9 +130,10 @@ export function Money({ onBack }: { onBack: () => void }) {
           <h3>{t('ui.money.history')}</h3>
           {historyOf(rows, rootOf(rows, open)).map((h) => <HistoryLine key={h.id} h={h} />)}
         </>}
-        {open.owed === true && <button class="btn" data-testid="money-settle" onClick={() => void settle(open)}>{t('ui.money.settle')}</button>}
+        <SaveFailed failed={sheetGuard.failed} />
+        {open.owed === true && <button class="btn" data-testid="money-settle" disabled={sheetGuard.busy} onClick={() => void sheetGuard.submit(() => settle(open))}>{t('ui.money.settle')}</button>}
         <button class="btn" data-testid="money-correct" onClick={() => setView({ kind: 'form', dir: open.dir, from: open })}>{t('ui.money.correct')}</button>
-        <button class="btn danger" data-testid="money-cancel" onClick={() => void cancel(open)}>{t('ui.money.cancel')}</button>
+        <button class="btn danger" data-testid="money-cancel" disabled={sheetGuard.busy} onClick={() => void sheetGuard.submit(() => cancel(open))}>{t('ui.money.cancel')}</button>
       </DetailSheet>}
     </section>
   );
@@ -154,7 +159,7 @@ function EntryForm({ dir, from, today, customers, rows, onBack, onSave }: { dir:
   const suggested = last !== undefined ? cratesTimesPrice(last.cents, count) : undefined;
   const head: I18nKey = from ? 'ui.money.correct' : dir === 'in' ? 'ui.money.add.in' : 'ui.money.add.out';
   const entryId = useRef(crypto.randomUUID()).current;       // ONE id per form: a second tap can never write a second row
-  const guard = useSubmit();
+  const guard = useSubmit(true);        // hata-143d: a refused save keeps the form and everything typed, and says so
   const submit = () => guard.submit(async () => {
     const r = buildEntry({ day, dir, category, amount, crop, note, customer, crates, owed: owed && dir === 'in' && category === 'sale' }, entryId, new Date().toISOString(), from?.id);
     if (!r.ok) { setErr(r.reason); return; }
@@ -194,6 +199,7 @@ function EntryForm({ dir, from, today, customers, rows, onBack, onSave }: { dir:
       </>}
       <label class="field">{t('ui.money.note')}<input class="input" value={note} maxLength={80} autoComplete="off" data-testid="money-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
       <p class="muted">{t('ui.money.note.hint')}</p>
+      <SaveFailed failed={guard.failed} />
       <button class="btn" data-testid="money-save" disabled={guard.busy} onClick={() => void submit()}>{t('ui.money.save')}</button>
     </section>
   );
