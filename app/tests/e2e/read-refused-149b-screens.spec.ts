@@ -44,6 +44,7 @@ test('«ΑΦΜ» on the register: the save merges with what is stored NOW, not w
 
 test('an unread controller is not «[δεν έχει οριστεί]»: the privacy text says nothing until the controller has been read', async ({ page }) => {
   const errors = await start(page);
+  await openSettings(page);                                                       // the database exists only once the app has opened it
   await seed(page, 'controller', { name: 'Γιώργος Δοκιμαστικός', address: 'Οδός Δοκιμής 1, Μέγαρα', phone: '2100000000' });
   await seed(page, 'business', { farm_name: 'Κτήμα Δοκιμής', vat_id: '123456789' });
   await page.reload();
@@ -64,6 +65,7 @@ test('an unread controller is not «[δεν έχει οριστεί]»: the priv
 
 test('an unread tax number is not «[δεν έχει οριστεί]»: the register holder line says nothing until it has been read', async ({ page }) => {
   const errors = await start(page);
+  await openSettings(page);                                                       // the database exists only once the app has opened it
   await seed(page, 'controller', { name: 'Γιώργος Δοκιμαστικός', address: 'Οδός Δοκιμής 1, Μέγαρα', phone: '2100000000' });
   await seed(page, 'business', { farm_name: 'Κτήμα Δοκιμής', vat_id: '123456789' });
   await page.reload();
