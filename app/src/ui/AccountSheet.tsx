@@ -8,6 +8,8 @@ import { syncEnabled } from '../sync/golive';
 import { t } from '../i18n';
 import { DetailSheet } from './ds/DetailSheet';
 import { Icon } from './icons/Icon';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
 import { registerSheet, type SheetProps } from './sheets';
 
 // «Διαγραφή λογαριασμού» (E7), in plain Greek: what happens when a worker leaves, what happens when the owner leaves, what is kept for 3 years and why, and the ONE thing that can be done today: deleting the data on THIS phone,
@@ -20,7 +22,8 @@ function AccountSheet({ close }: SheetProps) {
   const verdict = wipeAllowed({ typed, phrase, lastBackup: lastBackupAt.value, nowMs: Date.now(), unsent });
   const why = verdict.ok ? undefined : verdict.why;
   const exp = useBackupExport(() => setSaved(true));
-  const wipe = async () => { await wipeThisPhone(db); try { localStorage.clear(); } catch { /* storage may be unavailable */ } location.assign('/'); };      // a new page load without the old fragment: the app starts on Σήμερα like a new phone
+  const { busy, failed, submit } = useSubmit(true);   // hata-143l: a refused delete says so; the page stays, the data stays, localStorage is cleared only after the database is gone
+  const wipe = () => submit(async () => { await wipeThisPhone(db); try { localStorage.clear(); } catch { /* storage may be unavailable */ } location.assign('/'); });      // a new page load without the old fragment: the app starts on Σήμερα like a new phone
   return (
     <DetailSheet heading={t('ui.account.title')} icon={<Icon name="info" />} onClose={close} testid="sheet-account">
       <p class="ds-muted">{t('ui.account.intro')}</p>
@@ -38,7 +41,8 @@ function AccountSheet({ close }: SheetProps) {
           {why === 'phrase' && <p class="ds-muted" data-testid="account-why">{t('ui.account.why.phrase')}</p>}
           {why === 'backup' && <p class="ds-muted" data-testid="account-why">{t('ui.account.why.backup')}</p>}
           {why === 'unsent' && <p class="ds-muted" data-testid="account-why">{t('ui.account.why.unsent', { n: unsent })}</p>}
-          <button type="button" class="btn danger" data-testid="account-wipe" disabled={!verdict.ok} onClick={() => void wipe()}>{t('ui.account.wipe')}</button>
+          <button type="button" class="btn danger" data-testid="account-wipe" disabled={!verdict.ok || busy} onClick={() => void wipe()}>{t('ui.account.wipe')}</button>
+          <SaveFailed failed={failed} />
         </>
       )}
     </DetailSheet>
