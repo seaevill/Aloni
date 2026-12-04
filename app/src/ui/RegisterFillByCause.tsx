@@ -17,14 +17,15 @@ export function RegisterFillByCause({ data, readOnly, onParcel }: { data: Regist
   const [open, setOpen] = useState<'' | 'auth' | 'iacs'>('');
   const [typing, setTyping] = useState('');
   const [reg, setReg] = useState('');
+  const [failedFor, setFailedFor] = useState('');       // hata-143k: the refusal belongs to the row that was saved, not to the next row opened
   const { busy, failed, submit } = useSubmit(true);
   const { auth, iacs } = fillInByCause(data);
   if (auth.length === 0 && iacs.length === 0) return null;
-  const saveReg = (product: Row) => submit(async () => {
+  const saveReg = (product: Row) => { setFailedFor(product.id); return submit(async () => {
     if (reg.trim() === '') return;
     await put(db, 'products', { ...product, reg_no: reg.trim() });
     dataVersion.value++; setTyping(''); setReg('');
-  });
+  }); };
   const head = (kind: 'auth' | 'iacs', label: string, n: number) => (
     <button type="button" class="btn secondary register-cause-head" data-testid={`register-cause-${kind}`} aria-expanded={open === kind} onClick={() => setOpen(open === kind ? '' : kind)}>
       <span>{joinDot([label, tn('register.fillcount', n)])}</span>
@@ -44,7 +45,7 @@ export function RegisterFillByCause({ data, readOnly, onParcel }: { data: Regist
               <div class="register-fill-edit">
                 <input class="input" value={reg} autoComplete="off" aria-label={t('register.fill.auth')} data-testid="register-cause-reg" onInput={(e) => setReg((e.target as HTMLInputElement).value)} />
                 <button class="btn" data-testid="register-cause-reg-save" disabled={busy || reg.trim() === ''} onClick={() => void saveReg(product)}>{t('product.save')}</button>
-                <SaveFailed failed={failed} />
+                <SaveFailed failed={failed && failedFor === g.id} />
               </div>
             )}
           </div>

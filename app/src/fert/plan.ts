@@ -1,6 +1,7 @@
 import { dateAfterDays, parseDecimal, parseWhole } from '@aloni/rules-core';
 import type { AppDB } from '../db/schema';
 import { putLocal } from '../repo';
+import { InvalidInput } from '../records/invalid';
 
 // «Πρόγραμμα λίπανσης»: the agronomist's plan, typed IN HIS WORDS (a day after sowing and a line of text) with a photo of his paper. Kept on this phone per farm.
 // The app suggests no fertiliser and no quantity, works nothing out, and sends no reminder (reminders stay closed until an agronomist has signed). Information only.
@@ -16,14 +17,14 @@ export async function loadPlans(db: AppDB, farm: string): Promise<Plans> {
 export async function addItem(db: AppDB, farm: string, plantingId: string, input: { day: string; text: string; kgPerStr?: string; bagKg?: string }, id: string): Promise<void> {
   const day = parseWhole<'Days'>(input.day);
   const text = input.text.trim();
-  if (!day.known) throw new Error('bad day');
-  if (text === '') throw new Error('no text');
+  if (!day.known) throw new InvalidInput('bad day');
+  if (text === '') throw new InvalidInput('no text');
   const extra: Pick<PlanItem, 'kg_per_str' | 'bag_kg'> = {};
   for (const [field, value] of [['kg_per_str', input.kgPerStr], ['bag_kg', input.bagKg]] as const) {
     const v = (value ?? '').trim();
     if (v === '') continue;
     const d = parseDecimal(v);
-    if (!d.known || !/[1-9]/.test(d.value)) throw new Error('bad number');
+    if (!d.known || !/[1-9]/.test(d.value)) throw new InvalidInput('bad number');
     extra[field] = v;
   }
   const plans = await loadPlans(db, farm);

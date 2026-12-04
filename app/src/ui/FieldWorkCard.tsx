@@ -3,6 +3,8 @@ import { activeFarm, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { formatQty } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
+import { SaveFailed } from './SaveFailed';
+import { InvalidInput } from '../records/invalid';
 import { useSubmit } from './useSubmit';
 import { addWork, loadWork, removeWork, snapshotOf, type Snapshot, type Work } from '../fieldwork/fieldwork';
 import type { Day } from '../weather/strip';
@@ -19,7 +21,7 @@ const lineOf = (w: Work): string => {
 };
 
 export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; days: readonly Day[]; onChange?: (all: Work[]) => void }) {
-  const { busy, submit } = useSubmit();
+  const { busy, failed, submit } = useSubmit(true);     // hata-143k: a refused save / remove is said in the card (and is NOT the field hint)
   const farm = activeFarm.value; const today = athensToday(new Date()) ?? '1970-01-01';
   const [all, setAll] = useState<Work[]>([]); const [kind, setKind] = useState<'fertilise' | 'irrigate'>(); const [bad, setBad] = useState(false);
   const [day, setDay] = useState(today); const [nForm, setNForm] = useState(''); const [nKg, setNKg] = useState(''); const [minutes, setMinutes] = useState(''); const [m3, setM3] = useState('');
@@ -29,10 +31,8 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
   const open = (k: 'fertilise' | 'irrigate') => { setKind(k); setBad(false); setDay(today); setNForm(''); setNKg(''); setMinutes(''); setM3(''); };
   const save = async () => {
     if (kind === undefined) return;
-    try {
-      await addWork(db, farm, { parcel_id: parcelId, kind, day, n_form: nForm, n_kg_per_str: nKg, minutes, m3 }, crypto.randomUUID(), today, snapshotOf(days, day));
-      setKind(undefined); await load();
-    } catch { setBad(true); }
+    try { await addWork(db, farm, { parcel_id: parcelId, kind, day, n_form: nForm, n_kg_per_str: nKg, minutes, m3 }, crypto.randomUUID(), today, snapshotOf(days, day)); } catch (e) { if (e instanceof InvalidInput) { setBad(true); return; } throw e; }   // only a typed value that is not acceptable is the field hint
+    setBad(false); setKind(undefined); await load();
   };
   const errorText = t(kind === 'fertilise' ? 'ui.work.err.fertilise' : 'ui.work.err.irrigate');
   return (
@@ -44,9 +44,10 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
           <strong>{formatDate(w.day)}</strong>
           <span>{lineOf(w)}</span>
           <small data-testid="work-wx">{weatherLine(w.weather)}</small>
-          <button type="button" class="btn quiet" data-testid="work-remove" onClick={() => void removeWork(db, farm, w.id).then(load)}>{t('ui.work.remove')}</button>
+          <button type="button" class="btn quiet" data-testid="work-remove" disabled={busy} onClick={() => void submit(async () => { await removeWork(db, farm, w.id); await load(); })}>{t('ui.work.remove')}</button>
         </div>
       ))}
+      <SaveFailed failed={failed} />
       {kind === undefined && <div class="fieldwork-buttons">
         <button type="button" class="btn secondary" data-testid="work-add-fertilise" onClick={() => open('fertilise')}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-md)" /></span>{t('ui.work.add.fertilise')}</button>
         <button type="button" class="btn secondary" data-testid="work-add-irrigate" onClick={() => open('irrigate')}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-md)" /></span>{t('ui.work.add.irrigate')}</button>
