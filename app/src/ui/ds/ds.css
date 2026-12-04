@@ -118,6 +118,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-onboarding-body { margin:0 0 var(--sp-12); font-size:var(--fs-body); color:var(--muted); }
 
 /* Σήμερα numbers (D11) */
+.orders-pending { opacity:0; }      /* hata-146: the Παραγγελίες body while its data is still arriving: it keeps its place, is not seen and (with `inert`) cannot be pressed */
 .today-numbers { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--sp-12); margin:var(--sp-8) 0; }
 
 /* Worker screen (D12): the blocked chip is full width above the big buttons; the 72 px shutter; the done check */

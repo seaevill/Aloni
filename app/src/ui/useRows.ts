@@ -24,6 +24,16 @@ export async function dataSettled(): Promise<void> {
   while (Date.now() < end && [...readers].some((r) => r.ver < want)) await new Promise((r) => setTimeout(r, 10));
 }
 
+/**
+ * hata-146: false until every reader on screen has read the data of this moment (`dataSettled`, 1.5 s at most), then true for the life of the component. A screen that draws its buttons before its data is in pushes them down as each block arrives
+ * (Παραγγελίες: Πελάτες 227 → 2808 px in ~110 ms); the screen keeps its body see-through and `inert` (it keeps its place but cannot be pressed) until this says true, so what can be pressed has already reached its place.
+ */
+export function useSettled(): boolean {
+  const [done, setDone] = useState(false);
+  useEffect(() => { let live = true; void dataSettled().then(() => { if (live) setDone(true); }); return () => { live = false; }; }, []);
+  return done;
+}
+
 export function useRows(table: FarmTable): Rows {
   const [state, setState] = useState<Rows>({ rows: null, failed: false });
   const reader = useReader();
