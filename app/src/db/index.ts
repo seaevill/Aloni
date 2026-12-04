@@ -37,12 +37,15 @@ export function initDb(): Promise<void> {
 }
 
 async function startDb(): Promise<void> {
-  legacyKept.value = (await migrateLegacyDb(db)).status === 'kept';
+  // hata-141: the very old `aloni-farm` database is NOT needed to know which farm is open. If it cannot be opened/read the app starts anyway (an unreadable old database must not lock the phone in the retry band for ever).
+  // Nothing is lost: migrateLegacyDb reads everything first and deletes the old database only as its LAST step (and only when it holds nothing but Demo rows), settings are copied only when missing; the next start tries again.
+  try { legacyKept.value = (await migrateLegacyDb(db)).status === 'kept'; } catch { legacyKept.value = false; }
   const real: FarmRow = (await db.farms.filter((f) => !f.is_demo).first()) ?? { id: crypto.randomUUID(), name: APP_NAME, is_demo: false };
   await db.farms.put(real);
   realFarmId.value = real.id;
   activeFarm.value = real.id;
-  await migrateUnkeyedOrders(db, real.id);
+  // hata-141: also not needed to know the farm (the id is given). It copies to the farm's key BEFORE it deletes the old key, so a failure leaves the old key in place and the next start finishes it. A settings table that cannot be read at all still stops the app at the reads below (hata-139).
+  await migrateUnkeyedOrders(db, real.id).catch(() => undefined);
   hasDemo.value = !!(await db.farms.get(DEMO_FARM_ID));
   lastBackupAt.value = (await db.settings.get('last_backup_at'))?.value as string | undefined;
   await commitAllHeld(db).catch(() => undefined);      // a worker's action held when the phone was closed (T4)
