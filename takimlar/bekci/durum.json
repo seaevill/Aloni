@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-03",
   "son_denetim": {
-    "pr": "1069",
-    "sha": "c43f32b8a58e079f5be5ff433c2030ae0ccf2376",
-    "takim": "aloni-gelistirme (hata-142)",
-    "karar": "ONAY. Birikimli liste (main 212/26'dan bu kayda, 4 ONAY + 1 RED = 216/27): #1067 RED 753b769 (Workers Builds bu SHA'da başarısız: Cloudflare sıfır süreli derleme, yalnız kayıt dosyaları değişmişti; günlüğe erişim yok, neden AÇIKLANMADI; ayrıca q-2j oranı doğrulanmamış sayılardan çıkarılmıştı), #1067 ONAY 996c672 (oran kaldırıldı; yeni SHA'da Workers Builds yeşil — bu, 753b769 hatasının açıklaması DEĞİL); #1068 ONAY f0c29fa (q-2k uygulama düzeltmesi; SHOULD: yeni spec 4/120 kararsız), #1068 ONAY 143f9a6 (spec düzeltmesi, bekçi kendi sayımı 0/120 + 0/120, mutasyon testi 10/10 kırmızı); #1069 ONAY c43f32b (hata-142; SHOULD: ackNotice yazma reddi → hata-143). #1068'in ana dal birleştirmesi onayları sonraki kayıtta."
+    "pr": "1068",
+    "sha": "7fe305157143b9b42ac157662ef88e3d8c5e6634",
+    "takim": "aloni-gelistirme (q-2k)",
+    "karar": "ONAY. Birikimli liste (main 212/26'dan bu kayda, 5 ONAY + 1 RED = 217/27): #1067 RED 753b769 (Workers Builds bu SHA'da başarısız: Cloudflare sıfır süreli derleme, yalnız kayıt dosyaları değişmişti; günlüğe erişim yok, neden AÇIKLANMADI; ayrıca q-2j oranı doğrulanmamış sayılardan çıkarılmıştı), #1067 ONAY 996c672 (oran kaldırıldı; yeni SHA'da Workers Builds yeşil — bu, 753b769 hatasının açıklaması DEĞİL); #1068 ONAY f0c29fa (q-2k uygulama düzeltmesi; SHOULD: yeni spec 4/120 kararsız), #1068 ONAY 143f9a6 (spec düzeltmesi, bekçi kendi sayımı 0/120 + 0/120, mutasyon testi 10/10 kırmızı), #1068 ONAY 7fe3051 (iki ana dal birleştirmesi; 77e0e14 ayrıca karara bağlanmadı, 7fe3051'in atası olarak okundu; bekçi spray-late-frame ilk deneme düşüşünü «shard 2/3» yazdı, iş günlüğü shard 3/3 — iş 144848296653 — gösteriyor); #1069 ONAY c43f32b (hata-142; SHOULD: ackNotice yazma reddi → hata-143)."
   },
   "denetim_sayaci": {
-    "onay": 216,
+    "onay": 217,
     "red": 27
   }
 }

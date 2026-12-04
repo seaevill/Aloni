@@ -2564,7 +2564,23 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1068, e07a4cd). Kök neden KANITLANDI (Chromium) ve UYGULAMA KUSURU: işçi ekranında «hazır çevrimdışı» notu açıkken (servis çalışanı hazır olduktan sonraki ilk 4 sn) not `pointerdown`'da kapanıyordu; not açıkken işçi şeridine 56 px fazla yer verildiği için sayfa sonuna kaydırılmış sayfa parmak basılıyken 56 px kısalıyor, «Προσθήκη» düğmesi parmağın altından kayıyor ve ilk dokunuş boşa gidiyordu (gerçek parmakta da aynı). Düzeltme: UpdateBar notu dokunuş bitince kapatır (`click`/`pointercancel`); 4 sn süre aynı. Kırmızı önce: offline-note-tap-at-page-end.spec.ts main'de 5/5 kırmızı → yeşil. Sayımlar (Chromium yerel): tomorrow-notes.spec.ts önce 9/40 düştü (geliştirici), sonra 0/80; bekçi 6/40 → 0/40. Bekçi SHOULD (f0c29fa): yeni spec 4/120 kararsızdı (gerçek servis çalışanı notu geç yeniden açıyordu) → 143f9a6 MutationObserver notun kaldırılışını kaydeder; bekçi kendi sayımı 0/120 + 0/120, düğmenin kapatması kapatılınca iki spec 10/10 kırmızı (gevşetme değil). İki ana dal birleştirmesi (77e0e14, 7fe3051) yalnız kayıt kuyrukları; 7fe3051 ONAY. KANITLANMADI: WebKit CI ilk deneme düşüşleri yoklanmadı; offline-note-no-cover:58'in CI düşüşleri aynı neden olarak gösterilmedi. Çıkış ölçütü BLOCKERS'ta: 5 temiz WebKit main koşusu. Bekçi NIT (f0c29fa): sayfa sonunda, ilk 4 sn içinde kaydırma başlarken gelen `pointercancel` sayfayı hareketin ortasında 56 px kaydırıyor; kaydırma akıcı sürüyor (bekçi gözlemi). Bilgi, iş açılmadı.",
+        "pr": 1068
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2l",
+      "baslik": "[Test kararlılığı] spray-late-frame.spec.ts:8 WebKit CI'da ikinci kez AYNI yerde ilk denemede düştü: kurulum adımı `getByTestId('empty-state').locator('button').click()` (helpers/farm.ts:21) 60 sn «visible, enabled and stable» beklemesinde kaldı, yeniden denemede geçti (1. #1041 78136d3 iş 144542843982; 2. #1068 7fe3051 iş 144848296653, shard 3/3). Spec'in init script'i `window.requestAnimationFrame`'i sayfa açılışından itibaren TÜM çağrılar için tutuyor; kare tutması kurulumdan önce başlıyor (kanıtlanmamış tahmin: WebKit'te bu, uygulamanın ya da Playwright'ın kararlılık beklemesinin karelerini de tutuyor olabilir). Kanıtla: WebKit'te (yerelde yoksa [probe, do not merge] PR ile CI'da `--repeat-each`) kurulumdayken tutulan kare sayısı ve tıklamanın neyi beklediği. Kanıtlanırsa düzeltme yalnız test tarafında: kare tutma kurulumdan SONRA, ilaçlama adımından önce başlar (testin amacı — reddedilen kayıttan sonra geç gelen kare odağı çalmaz — korunur; mutasyon kontrolü: uygulamadaki odak korumasını kapatınca spec kırmızı kalmalı). Gevşetme, zaman aşımı artışı, ek yeniden deneme yok (QUALITY 3b).",
+      "kaynak": "#1068 7fe3051 CI (bekçi notu, sağ kol iş günlüğünden doğruladı: shard 3/3, bekçi 2/3 yazmıştı), 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
