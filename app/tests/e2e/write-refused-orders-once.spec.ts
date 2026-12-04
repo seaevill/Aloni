@@ -79,7 +79,7 @@ test('phone-only order: the FIRST read-back (the order file) is refused -> a dif
   await page.getByTestId('order-save').click();
   await expect(page.getByTestId('order-saved')).toBeVisible();
   await expect(page.getByTestId('orders-list-failed')).toBeVisible();
-  await expect(page.getByTestId('customer-orders-none')).toBeVisible();   // the screen's copy is still empty
+  await expect(page.getByTestId('customer-order')).toContainText('12 κλούβες');   // what was just written is in the list although the read-back failed, so there is no reason to type it again
   await refuseRead(page, undefined);
   await page.getByTestId('order-crates').fill('3');
   await page.getByTestId('order-save').click();
@@ -87,6 +87,42 @@ test('phone-only order: the FIRST read-back (the order file) is refused -> a dif
   expect(await sumOf(page)).toEqual([15]);                                // the sum comes from the stored 12, never from the stale empty list
   await expect(page.getByTestId('customer-order')).toContainText('15 κλούβες');
   await expect(page.getByTestId('orders-list-failed')).toHaveCount(0);
+  await leave(page, errors);
+});
+
+// the phone-only list after a refused read-back shows what WAS written, so correct and cancel act on the true line (and, built from storage, can never act on an older one)
+async function savedThenRefusedReadBack(page: Page, first: string, second: string): Promise<string[]> {
+  const errors = await open(page, false);
+  await page.getByTestId('order-crates').fill(first);
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('customer-order')).toContainText(`${first} κλούβες`);
+  await page.getByTestId('order-crates').fill(second);
+  await refuseRead(page, { store: 'settings', keyPrefix: 'klouves_orders:', skip: 1 });
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('orders-list-failed')).toBeVisible();
+  await refuseRead(page, undefined);
+  await expect(page.getByTestId('customer-order')).toContainText(`${Number(first) + Number(second)} κλούβες`);
+  expect(await sumOf(page)).toEqual([Number(first) + Number(second)]);
+  return errors;
+}
+
+test('phone-only order: 5 saved, +3 saved with the read-back refused -> the list shows 8, and correcting it to 4 stores 4 (the person sees the 8 he corrects, nothing is lost unseen)', async ({ page }) => {
+  const errors = await savedThenRefusedReadBack(page, '5', '3');
+  await page.getByTestId('order-edit').click();
+  await page.getByTestId('order-edit-crates').fill('4');
+  await page.getByTestId('order-edit-save').click();
+  await expect(page.getByTestId('customer-order')).toContainText('4 κλούβες');
+  await expect(page.getByTestId('orders-list-failed')).toHaveCount(0);
+  expect(await sumOf(page)).toEqual([4]);
+  await leave(page, errors);
+});
+
+test('phone-only order: 5 saved, +3 saved with the read-back refused -> cancelling the listed 8 removes the whole line (8, as shown), not a stale 5', async ({ page }) => {
+  const errors = await savedThenRefusedReadBack(page, '5', '3');
+  await page.getByTestId('order-cancel').click();
+  await page.getByTestId('order-cancel-yes').click();
+  await expect(page.getByTestId('customer-order')).toHaveCount(0);
+  expect(await sumOf(page)).toEqual([]);
   await leave(page, errors);
 });
 

@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { t } from '../i18n';
 import { formatCrates } from '../i18n/format';
-import { addLocalOrder, loadOrders, saveOrders } from '../orders/store';
-import { cancelLocalOrder, clientIdsOf, correctLocalOrder, customerWeek, ordersOfCustomer, weekCratesByClient } from '../orders/customers';
+import { addLocalOrder, changeLocalOrder, loadOrders } from '../orders/store';
+import { clientIdsOf, customerWeek, ordersOfCustomer, weekCratesByClient } from '../orders/customers';
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { CATALOG } from '../crops/catalog';
@@ -48,7 +48,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
-  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server && o) await saveOrders(db, farm, o, m ?? map); dataVersion.value++; try { await reload(); return true; } catch (e) { logRefused(e); return false; } }} />;   // hata-143h: the WRITE is done here; a refused read-back after it is logged, never reported as «not saved» (a second tap would add the crates again / hit the same row)
+  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server && o) { setOrders(o); setMap(m ?? map); } dataVersion.value++; try { await reload(); return true; } catch (e) { logRefused(e); return false; } }} />;   // hata-143h: the WRITE is already done (a phone-only change is written from storage by `store.ts`); what was written is shown at once, and a refused read-back after it is logged and said, never reported as «not saved»
   if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={async (c) => { if (server) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id); if (r.ok) await put(db, 'customers', r.row, 'insert'); dataVersion.value++; } else await putLocal(db, key(farm), [...(list ?? []), c]); await reload(); setAdding(false); }} />;
   return (
     <section data-testid="customers">
@@ -104,18 +104,18 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
   const stamp = (): string => new Date().toISOString();
   const [listFailed, setListFailed] = useState(false);   // hata-143h: the order was written but the list could not be read back: said with the existing «something went wrong» text, never a clean «saved» next to a list that cannot show it
   const refreshed = async (o?: KlouvesOrders, m?: Record<string, string>): Promise<void> => { setListFailed(!(await onSaved(o, m))); };
-  const changed = async (o: KlouvesOrders): Promise<void> => { setSaved(false); await refreshed(o, map); };
+  const changed = async (o: KlouvesOrders, m: Record<string, string>): Promise<void> => { setSaved(false); await refreshed(o, m); };
   // hata-76: a correction or a cancel is an UPDATE of the same server row (SQL 0037's owner policy, audited), or of the sum in this phone's order file before the server is on; nothing is deleted.
   const correct = async (l: OrderLine, n: string): Promise<boolean> => {
-    if (l.local) { const r = correctLocalOrder(orders, l.local, n); if (!r.ok) return false; await changed(r.orders); return true; }
+    if (l.local) { const r = await changeLocalOrder(db, farm, l.local, n); if (!r.ok) return false; await changed(r.orders, r.map); return true; }
     const row = orderRows.find((r) => r.id === l.key); const b = row && correctCustomerOrder(row, n, stamp());
     if (!b?.ok) return false;
-    await put(db, 'customer_orders', b.row, 'update'); await changed(orders); return true;
+    await put(db, 'customer_orders', b.row, 'update'); await changed(orders, map); return true;
   };
   const cancel = async (l: OrderLine): Promise<void> => {
-    if (l.local) { const r = cancelLocalOrder(orders, l.local); if (r.ok) await changed(r.orders); return; }
+    if (l.local) { const r = await changeLocalOrder(db, farm, l.local, undefined); if (r.ok) await changed(r.orders, r.map); return; }
     const row = orderRows.find((r) => r.id === l.key); const b = row && cancelCustomerOrder(row, stamp());
-    if (b?.ok) { await put(db, 'customer_orders', b.row, 'update'); await changed(orders); }
+    if (b?.ok) { await put(db, 'customer_orders', b.row, 'update'); await changed(orders, map); }
   };
   const { busy, failed, submit: guard } = useSubmit(true);
   const orderId = useRef(crypto.randomUUID());   // ONE id per order: if the write went through but the screen then failed, the next tap writes the SAME row, not a second order
@@ -131,7 +131,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
     }
     const r = await addLocalOrder(db, farm, { customerId: customer.id, customerName: customer.name, slug, cropName: cropName(slug), day, crates });   // the sum is built from the stored order file, not from this screen's copy
     if (!r.ok) { setErr(r.reason); return; }
-    setErr(undefined); await refreshed(); setCrates(''); setSaved(true);
+    setErr(undefined); await refreshed(r.orders, r.map); setCrates(''); setSaved(true);
   };
   return (
     <section data-testid="customer-page">
