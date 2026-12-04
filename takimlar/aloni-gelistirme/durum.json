@@ -2580,12 +2580,12 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 2,
       "son_deneme": {
         "tarih": "2026-12-04",
-        "sonuc": "Neden KANITLANMADI, spec değişmedi (#1077, a5f074a; ilk tur RED 41796b5: BLOCKERS satırı bozuktu, ana daldaki iki denemesi de düşen iş yazılmamıştı, PR çakışmalı olduğu için CI hiç çalışmamıştı → ONAY 7619450). Kanıtlanan: son 57 CI koşusunun 171 e2e günlüğünde «visible, enabled and stable» 60 sn takılması yalnız spray-late-frame.spec.ts:8'de, 4 koşuda (~%7; #1041 ile 5 bilinen); hepsi shard 3/3, hepsi parsel formu kapandıktan sonraki ilk ekim etkileşimi (ekim sekmesi 3, boş durum düğmesi 2); 144707331857 (main 10ce237) İKİ denemede de düştü (gerçek kırmızı), diğer dördü yeniden denemede yeşil. Probe #1072 (kapatıldı, birleşmedi; WebKit, Playwright 1.65.1, shard 2/3): kare tutma baştan 0/230, kurulumdan sonra 0/230 takılma; tutma tık başına ölçülen ~50 ms ekliyor (n=200, tek iş). Kanıtlanmayan: tutmanın neden olduğu; probe gerçek koşudan farklı (soğuk işçi ilk test, 14 adımlı setup'ın tamamı, aynı işçide ikinci test, shard 3/3). Sonraki deneme (2. ve son tur): gerçek koşuyu taklit eden yeniden probe; ya da çıkış: 5 temiz WebKit main koşusu. Düşük öncelik (veri bütünlüğü işlerinden sonra).",
-        "pr": 1077
+        "sonuc": "2. ve son turda neden KANITLANDI ve yalnız testte düzeltildi (#1108, 31f18c6, ilk turda ONAY 337517e). Neden: spec'in kare tutma betiği kare kimliği olarak `held.push(cb)` (1, 2, 3…) döndürüyordu; Preact hooks `afterNextFrame` (35 ms) `cancelAnimationFrame(o kimlik)` çağırır (uygulama kendisi hiç çağırmaz: `grep cancelAnimationFrame app/src` boş); bu küçük sayılar belgenin ortak sayacından Playwright'ın kendi «stable» kontrolünün kare kimlikleriyle çakışıyor, iptal Playwright'ın bekleyen isteğini öldürüyor, tık 60 sn bekliyordu. Kanıt (WebKit CI, Playwright 1.65.1, retries 0; probe #1100 ve #1105 kapatıldı, birleşmedi): kimlik 1..399 iptal deneyi 60/60 takılma, iptalsiz 0/60 (iş 145047594222); gerçek spec'te kaydedilen 43 takılmanın 41'inde `cancelAnimationFrame(nextReal-1)`; aynı yapılandırmada önce/sonra main spec'i 44 kırık/76 geçti (iş 145051447419), düzeltilmiş 120/120 (iş 145051447781). Düzeltme: tutma `setup()`'tan sonra başlar, kimlikler 1e9'dan, tutulan kimliğin iptali kareyi düşürür; testin amacı aynı. Bekçi mutasyonu (Chromium): `!typing` koruması kalkınca geç kare testi 3/3 kırmızı, kontrol yeşil; head 40/40. CI 337517e'de spray-late-frame ilk denemede geçti. Bekçi NIT: 145047594774 iş iptal edildiği için «43/120»nin paydası doğrulanamıyor (43 takılma ve 41/43 sağlam); depo adımındaki daha nadir takılma (eski tutmayla 2/43) açıklanmadı. Çıkış (BLOCKERS): birleşmeden sonra 5 temiz WebKit main koşusu.",
+        "pr": 1108
       },
       "gosterim": false
     },
@@ -2676,9 +2676,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "PR #1107 açık. İçerik ONAY 66bb0b6 (müşteriler bölümüne `list !== undefined` olunca görünmez `data-list-ready=\"true\"`; spec yalnız onu bekler; bekçi kendi derlemesinde: eski bekleme başlangıcı 0 aldı, gerçek 1; yeni bekleme 1800 ms bekleyip 1 aldı; işaret hiç konmazsa kırmızı; 70/70). Ana dal birleştirmesinden sonra 40166e6'da yalnız birleştirme onayı VERİLMEDİ: e2e shard 3/3 (iş 145077199610) spray-late-frame:8 iki denemede de kırmızı — q-2l, #1108 ile düzeltildi. Yeniden koşturulmadı. Bir sonraki yalnız-birleştirme onayı #1107'nin üçüncü bekçi çağrısı olur (bekci/kurallar.md:27) → Bora'nın kural yorumu kararı bekleniyor (q-2o ile aynı soru).",
+        "pr": 1107
+      },
       "gosterim": false
     },
     {
