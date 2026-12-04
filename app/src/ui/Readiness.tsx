@@ -1,10 +1,12 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { dataVersion, db, realFarmId } from '../db';
 import { t, type I18nKey } from '../i18n';
 import { loadController } from '../legal/controller';
 import { putSetting } from '../repo';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import { BUSINESS_KEY, EXPECTED_MIGRATION, READINESS_KEY, readinessOf, type Business, type Confirmed, type ReadinessKey } from '../settings/readiness';
 import type { Controller } from '../legal/controller';
 
@@ -22,10 +24,10 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
   const [farmName, setFarmName] = useState('');
   const { busy, failed, submit } = useSubmit(true);     // hata-143k: a refused write is said on the card (nothing is shown as saved: the state changes only after the write)
   const ver = dataVersion.value;      // both halves re-read when either one saves
-  useEffect(() => {
-    void loadController(db).then(setController);
-    void db.settings.get(BUSINESS_KEY).then((r) => { const b = r?.value as Business | undefined; setBusiness(b); setFarmName(b?.farm_name ?? ''); });
-    void db.settings.get(READINESS_KEY).then((r) => setConfirmed(r?.value as Confirmed | undefined));
+  // hata-149: one read of the three; unread is not «missing»: no checklist and no Save until they have been read (a name saved over an unread «business» would drop its tax number)
+  const read = useRead(async () => {
+    const c = await loadController(db); const b = (await db.settings.get(BUSINESS_KEY))?.value as Business | undefined; const f = (await db.settings.get(READINESS_KEY))?.value as Confirmed | undefined;
+    setController(c); setBusiness(b); setFarmName(b?.farm_name ?? ''); setConfirmed(f);
   }, [ver]);
   const title = t(part === 'dev' ? 'ready.title.dev' : 'ready.title');
   const r = readinessOf({ controller, business, confirmed });
@@ -36,22 +38,24 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
   return (
     <section class="card" data-testid={part === 'dev' ? 'readiness-dev' : 'readiness'}>
       <strong>{title}</strong>
+      {read.failed ? <ErrorState onRetry={read.retry} /> : <>
       <ul class="checklist">
         {r.items.filter((i) => DEV.has(i.key) === (part === 'dev')).map((i) => {
           const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge todo', word: t('ready.missing') };
           return <li key={i.key} data-testid={`ready-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>;
         })}
       </ul>
-      {part === 'owner' && !ok('farm_name') && (
+      {part === 'owner' && read.loaded && !ok('farm_name') && (
         <>
           <label class="field">{t('ready.farm_name.input')}<input class="input" data-kind="name" value={farmName} autoComplete="off" data-testid="ready-farm-input" onInput={(e) => setFarmName((e.target as HTMLInputElement).value)} /></label>
           <button class="btn secondary" data-testid="ready-farm-set" disabled={busy} onClick={() => void saveFarmName()}>{t('product.save')}</button>
         </>
       )}
-      {part === 'dev' && !ok('migration') && <button class="btn secondary" data-testid="ready-migration-confirm" disabled={busy} onClick={() => void saveConfirmed({ ...confirmed, migration: EXPECTED_MIGRATION })}>{t('ready.migration.confirm', { v: EXPECTED_MIGRATION })}</button>}
-      {part === 'dev' && !ok('advisor') && <button class="btn secondary" data-testid="ready-advisor-confirm" disabled={busy} onClick={() => void saveConfirmed({ ...confirmed, advisor: true })}>{t('ready.advisor.confirm')}</button>}
+      {part === 'dev' && !ok('migration') && <button class="btn secondary" data-testid="ready-migration-confirm" disabled={busy || !read.loaded} onClick={() => void saveConfirmed({ ...confirmed, migration: EXPECTED_MIGRATION })}>{t('ready.migration.confirm', { v: EXPECTED_MIGRATION })}</button>}
+      {part === 'dev' && !ok('advisor') && <button class="btn secondary" data-testid="ready-advisor-confirm" disabled={busy || !read.loaded} onClick={() => void saveConfirmed({ ...confirmed, advisor: true })}>{t('ready.advisor.confirm')}</button>}
+      </>}
       <SaveFailed failed={failed} />
-      {part === 'dev' && <p class={r.ready ? 'msg' : 'muted'} data-testid="ready-summary">{r.ready ? t('ready.all') : t('ready.some', { n: missing })}</p>}
+      {part === 'dev' && !read.failed && <p class={r.ready ? 'msg' : 'muted'} data-testid="ready-summary">{r.ready ? t('ready.all') : t('ready.some', { n: missing })}</p>}
     </section>
   );
 }
