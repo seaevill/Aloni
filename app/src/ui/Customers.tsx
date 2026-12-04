@@ -1,4 +1,4 @@
-import { useSubmit } from './useSubmit';
+import { logRefused, useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
@@ -48,7 +48,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
-  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server) await saveOrders(db, farm, o, m); dataVersion.value++; await reload(); }} />;
+  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server) await saveOrders(db, farm, o, m); dataVersion.value++; await reload().catch(logRefused); }} />;   // hata-143h: the WRITE is done here; a refused read-back after it is logged, never reported as «not saved» (a second tap would add the crates again / hit the same row)
   if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={async (c) => { if (server) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id); if (r.ok) await put(db, 'customers', r.row, 'insert'); dataVersion.value++; } else await putLocal(db, key(farm), [...(list ?? []), c]); await reload(); setAdding(false); }} />;
   return (
     <section data-testid="customers">

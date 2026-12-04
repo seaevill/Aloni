@@ -1,0 +1,93 @@
+import { expect, test, type Page } from '@playwright/test';
+import { iphone } from './helpers/iphone';
+import { openCustomers } from './helpers/tabs';
+import { REFUSE_WRITE, refuseWrite, rowsOf } from './helpers/refuse-write';
+import { REFUSE_READ, refuseRead } from './helpers/refuse-read';
+
+// hata-143h: a customer's order is counted ONCE. The write goes through and the read-back that follows it (the list reload) is refused: the screen used to say «not saved», and a second tap added the crates
+// again (phone-only path: the order is a SUM) or hit the same row (server path: a Dexie `add`). Now the order is saved, the screen says so, the form is empty, and a second tap has nothing to add.
+// The partial success comes from the test side only (no app hook): only the READ of one store/key is refused, the write stays open. A resilience test is never retried.
+test.describe.configure({ retries: 0 });
+test.use({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' });
+
+const failed = (page: Page) => page.getByTestId('save-failed');
+// the crates typed for a customer sit under a client id `own:<id>` (the Demo's own sample orders are other clients)
+const sumOf = async (page: Page): Promise<number[]> => (await rowsOf<{ key: string; value: { days?: Record<string, Record<string, Record<string, number>>> } }>(page, 'settings'))
+  .filter((r) => r.key.startsWith('klouves_orders:')).flatMap((r) => Object.values(r.value.days ?? {}).flatMap((d) => Object.entries(d).filter(([client]) => client.startsWith('own:')).flatMap(([, c]) => Object.values(c))));
+
+async function open(page: Page, server: boolean): Promise<string[]> {
+  await page.addInitScript(REFUSE_WRITE); await page.addInitScript(REFUSE_READ);
+  await page.clock.setFixedTime(new Date('2026-11-16T10:00:00Z'));
+  const errors = await iphone(page);
+  await page.getByTestId('empty-state').locator('button').nth(1).click();
+  await expect(page.getByTestId('today-counts')).toBeVisible();
+  if (server) {   // the owner confirmed 0037: customers and orders are SERVER rows (the Demo farm keeps them on the phone and queues nothing)
+    await page.evaluate(() => new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction('settings', 'readwrite'); tx.objectStore('settings').put({ key: 'readiness', value: { migration: '0037', advisor: true } }); tx.oncomplete = () => ok(); }; }));
+    await page.reload();
+    await expect(page.getByTestId('today-counts')).toBeVisible();
+  }
+  await openCustomers(page);
+  await page.getByTestId('customer-add').click();
+  await page.getByTestId('customer-name').fill('Μαρία Παπά');
+  await page.getByTestId('customer-save').click();
+  await page.getByTestId('customer').filter({ hasText: 'Μαρία Παπά' }).click();
+  await page.getByTestId('order-crop-parsley').click();
+  return errors;
+}
+async function leave(page: Page, errors: string[]): Promise<void> { await page.goto('about:blank'); expect(errors).toEqual([]); }
+
+test('phone-only order: the write passes and the read-back is refused -> saved, no «not saved», counted once; control: the next order adds on top', async ({ page }) => {
+  const errors = await open(page, false);
+  await page.getByTestId('order-crates').fill('12');
+  await refuseRead(page, { store: 'settings', keyPrefix: 'customers:' });
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('order-saved')).toBeVisible();
+  await expect(failed(page)).toHaveCount(0);
+  await expect(page.getByTestId('order-crates')).toHaveValue('');
+  await refuseRead(page, undefined);
+  await page.getByTestId('order-save').click();                       // the second tap: nothing typed, nothing to add
+  await expect(page.getByTestId('order-error')).toBeVisible();
+  expect(await sumOf(page)).toEqual([12]);
+  await page.getByTestId('order-crates').fill('3');                   // control: a NEW order is still added on top of the sum, the success path is as before
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('order-saved')).toBeVisible();
+  await expect(page.getByTestId('customer-order')).toContainText('15 κλούβες');
+  expect(await sumOf(page)).toEqual([15]);
+  await leave(page, errors);
+});
+
+test('phone-only order: the order file is written and the crop map is refused -> «not saved», and the next tap leaves the sum at 12, not 24', async ({ page }) => {
+  const errors = await open(page, false);
+  await page.getByTestId('order-crates').fill('12');
+  await refuseWrite(page, { store: 'settings', keyPrefix: 'klouves_cropmap:' });
+  await page.getByTestId('order-save').click();
+  await expect(failed(page)).toBeVisible();
+  await expect(page.getByTestId('order-crates')).toHaveValue('12');
+  await refuseWrite(page, undefined);
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('order-saved')).toBeVisible();
+  expect(await sumOf(page)).toEqual([12]);
+  await leave(page, errors);
+});
+
+test('server order: the write passes and the read-back is refused -> saved, no «not saved», one row; control: the next order is a second row', async ({ page }) => {
+  const errors = await open(page, true);
+  await page.getByTestId('order-crates').fill('12');
+  await refuseRead(page, { store: 'customers' });
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('order-saved')).toBeVisible();
+  await expect(failed(page)).toHaveCount(0);
+  await expect(page.getByTestId('order-crates')).toHaveValue('');
+  await refuseRead(page, undefined);
+  await page.getByTestId('order-save').click();                       // the second tap: nothing typed, nothing to add (it used to hit the same row and say «not saved»)
+  await expect(page.getByTestId('order-error')).toBeVisible();
+  expect((await rowsOf<{ crates_str: string }>(page, 'customer_orders')).map((r) => r.crates_str)).toEqual(['12']);
+  await page.getByTestId('order-crates').fill('3');                   // control: a NEW order is a NEW row with its own id
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('order-saved')).toBeVisible();
+  await expect(page.getByTestId('customer-order')).toHaveCount(2);
+  expect((await rowsOf<{ crates_str: string }>(page, 'customer_orders')).map((r) => r.crates_str).sort()).toEqual(['12', '3']);
+  // the refused read of `customers` also reaches the other mounted screens that read the orders without a guard (not part of this item): only that injected refusal may show up as a page error, nothing else
+  await page.goto('about:blank');
+  expect(errors.filter((e) => !e.startsWith('UnknownError'))).toEqual([]);
+});
