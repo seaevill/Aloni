@@ -2532,6 +2532,22 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1061, 2da914b, ilk turda ONAY; ana dal birleştirmesiyle yeniden onay). Uygulama kusuru değil: ds/motion.css:3-5 transform geçişi + styles.css:245 `.worker-tray button:active { transform:scale(.96) }`; getBoundingClientRect transform'u sayar: basılıyken 69.12, bırakınca 69.12 → 71.44 → 71.96 → 71.9998 → 72; offsetHeight hep 72, düzen hedefi asla <72 değil (bekçi ölçtü). Düzeltme yalnız test: measure() animasyonlar bitene dek bekler; 72 eşiği, yuvarlama, süre, yeniden deneme aynı; app/src'de sonsuz animasyon yok. Yeni test (basılıyken <72, bırakınca durağanda ölç): beklemesiz 20/20 kırmızı, beklemeyle 60/60; worker-layout 300/300 (bekçi). Bekçi SHOULD: basılıyken :active ölçeği isabet alanını kenar başına ~1,4 px küçültür (küçük; eldivenli dokunuş istenirse daha küçük ölçek ya da ::after) → Bora'ya bilgi.",
+        "pr": 1061
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2j",
+      "baslik": "[Test kararlılığı / olası uygulama kusuru] hata-99-worker-pill-page-end.spec.ts:26 q-2g düzeltmesinden (#1054) SONRA da ilk denemede düşüyor: #1058 c370ca4 (job 144746466077) ve #1061 5e5fec2 (job 144781583473, Yunanca 320 ve 375). Hipotez (kanıtlanmadı, #1057 bekçisi): not kutusu (TomorrowNotes) kendi okumasından sonra en son geliyor ve sayfayı uzatıyor; spec yalnız demo-banner'ı bekleyip kaydırıyor. q-2f/q-2g yöntemiyle (gerekirse WebKit probe PR'ı, birleştirilmez) kanıtla; uygulama kusuruysa önce kırmızı test; test yarışıysa uygulamanın sinyali; gevşetme yok.",
+      "kaynak": "BLOCKERS q-2g satırı «NOT met yet», sağ kol 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
@@ -2716,15 +2732,31 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "calisiyor",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 2,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1060, c38a166, bir RED turundan sonra). Kök neden: db/index.ts initDb içinde settings okuması (last_backup_at; migrateUnkeyedOrders önce aynı tabloya bakar) reddedilince initDb yarıda kalıyordu; o ana dek activeFarm gerçek çiftliğe atanmıştı, ui_state/refreshPending/commitAllHeld çalışmıyordu; main.tsx .finally ile App yine çiziliyordu → «Το κτήμα μου» + ilk kurulum. Düzeltme: initDb asla reddetmez, başarısız okuma bootFailed açar; App bu durumda yalnız ErrorState çizer (alt çubuk, kayıt, ilk kurulum yok; ui_state/worker_view yazılmaz); «Δοκιμή ξανά» açılışı yeniden çalıştırır; sync (bootSync) yalnız başarılı açılıştan sonra başlar. Bekçi doğruladı: main'de 5/6 kırmızı; splash initDb().finally'de kalkıyor, asılı okumada watchdog «Επιδιόρθωση» eskisi gibi; canlı probe: hata bandında pull 0, yeniden deneme sonrası pull 1; yeniden deneme ve sonraki yenilemede aynı çiftlik (kural 4); 915/922 tam koşu, live-* 41/41; bütçe +109 B. 1. tur RED (304927f): yeni spec'in «yakalanmamış sayfa hatası yok» iddiası, bayrak konduktan sonra hâlâ yaşayan ESKİ belgenin hatalarını sayıyordu (8/40); düzeltme yalnız test: eski belge about:blank ile bırakılır, sonra sayılır; 240/240 (bekçi). Bilinçli kabul edilen risk (DECISIONS): bozuk eski «aloni-farm» DB kullanıcıyı hata bandı döngüsünde tutabilir → hata-141.",
+        "pr": 1060
+      },
       "gosterim": false
     },
     {
       "id": "hata-140",
       "baslik": "[Dayanıklılık, önce kanıtla] #1058 geliştiricisinin yalnız kod okumasıyla bulduğu iki yer: (1) settings okunamazken WorkerApp.tsx:70 `notice_seen_at` okuması yakalanmamış reddetme; (2) sunucu modunda day_notes okunamazsa liste sessizce boş (rows.failed kullanılmıyor). Önce kanıtla; gerçekse mevcut hata bandı/«άγνωστο», yeni Yunanca yok.",
       "kaynak": "#1058 geliştirici raporu, sağ kol 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-141",
+      "baslik": "[Dayanıklılık] hata-139 sonrası açılışta HER başarısız okuma uygulamayı hata bandında durduruyor; buna çiftliği bilmek için gerekmeyen eski «aloni-farm» DB göçü (migrateLegacyDb) da dahil. Bozuk bir eski DB kullanıcıyı sonsuz «Δοκιμή ξανά» döngüsünde tutabilir (#1060 bekçi SHOULD; olası değil ama kilitlenme). Önce kırmızı test (test tarafında aloni-farm oluşturup okumalarını reddettir — bekçi: ucuz ve mümkün); sonra eski göçü yakala (çiftliği bilmek için gerekmez) ve çiftlik okuması yine kesin kalsın.",
+      "kaynak": "#1060 bekçi SHOULD, sağ kol 2026-12-04",
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
