@@ -91,8 +91,11 @@ test('owner job and observation: a refused write keeps the form (the dose, the c
 
   await page.locator('nav.tabs [data-tab="today"]').click();
   await page.getByTestId('quick-open').click(); await page.getByTestId('quick-observe').click();
-  await page.locator('.seg button').first().click();
+  const obs = page.getByTestId('observation-form');
+  await obs.getByRole('button', { name: 'Κάτω Κάμπος' }).click();                          // by name: the parcel list draws after the form, a bare first button was the first KIND
+  await expect(obs.getByRole('button', { name: 'Κάτω Κάμπος' })).toHaveAttribute('aria-pressed', 'true');
   await page.getByTestId('kind-pest').click();
+  await expect(page.getByTestId('kind-pest')).toHaveAttribute('aria-pressed', 'true');
   const seen = await count(page, 'observations');
   await refuseWrite(page, { store: 'observations' });
   await page.getByTestId('observe-save').click();
