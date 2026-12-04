@@ -2964,13 +2964,25 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "calisiyor",
-      "deneme": 2,
+      "durum": "bora-bekliyor",
+      "deneme": 3,
       "son_deneme": {
         "tarih": "2026-12-04",
-        "sonuc": "PR #1085 iki kez RED (anayasa: son düzeltme turu sürüyor; üçüncü RED Bora'ya). RED 1 (f6df5c9): yeni sunucu testi WebKit'te kırmızı (sayfa hatası süzgeci Chromium metnine bağlıydı) ve bekçi probe'u: okuma zincirinin İLK okuması (klouves_orders:) reddedilince ekran «kaydedildi» + boş liste, ardından aynı müşteri/ürün/gün için farklı sipariş (3) kayıtlı 12'nin üstüne yazdı (toplam ekrandaki bayat durumdan hesaplanıyordu; main'de de aynı ama «kaydedilmedi» diyordu). RED 2 (0140332): ekleme artık tek Dexie işleminde depodan toplar (addLocalOrder) ve okuma reddinde liste üstünde mevcut hata bandı çıkar — ama (a) lint W01 (store.ts:42 doğrudan db.settings.put), (b) bekçi probe F: kayıtlı 8 iken bayat listede 5 görünen satır 4'e düzeltilince depoda 4 kaldı (3 kasa sessizce kayboldu; bant satırları gizlemiyor), probe G: iptal bayat satırda 8'i boşalttı, SHOULD (probe E): bayat boş listede 12'yi yeniden yazınca 24. Son tur: kaydedilen sonuç ekran durumuna konur (liste kendi yazmamızdan sonra hiç bayat kalmaz), düzelt/iptal depodan ya da bant varken kapalı, lint yerelde koşulur.",
+        "sonuc": "ÜÇÜNCÜ RED → koşu durdu (ANAYASA md. 4), Bora'ya bildirildi; PR #1085 AÇIK, birleşmedi. Uygulama tarafı son turda doğrulandı (ONAY 5551526, bekçi kendi derlemesi): yalnız-telefon yolunda ekle, düzelt ve iptal artık depodaki sipariş dosyasından tek Dexie işleminde hesaplanır (`addLocalOrder`, `changeLocalOrder`, putLocal ile; lint yeşil), her yazmadan sonra ekran kaydedilen sonucu gösterir; bekçi probe'ları: F 5+3 → liste 8, 4'e düzeltme 4 saklar; D 12 sonra 3 → 15; E bayat okumada liste kaydedilen 12'yi gösterir; G iptal listelenen satırı siler; sunucu yolunda liste «12 κλούβες» + bant. Main uygulama koduyla 6/6 kırmızı → 6/6, 60/60 (Chromium); CI 5551526'da 3 shard yeşil, ✘ yok. Üçüncü RED (367da5b, yalnız ana dal birleştirmesi, `app/` farkı 0 satır): PR'ın KENDİ yeni testi write-refused-orders-once.spec.ts:109 WebKit e2e shard 3/3'te (iş 144964161423) ilk denemede kırmızı (retries 0): satır 102'de `orders-list-failed` 10 sn'de görünmedi; tahmin (kanıtlanmadı): test yardımcısı refuse-read.ts'nin `skip: 1` sayacını aynı anda açık başka bir ekranın `klouves_orders:` okuması tüketiyor, yazma içindeki okuma reddediliyor. Bekçi SHOULD (5551526): depodan düzeltme ikinci savunma hattı, hiçbir test sabitlemiyor (ekran kopyası artık hep güncel; mutasyon yeşil kaldı). Bora'dan karar: (1) yalnız test yardımcısını sağlamlaştıran bir ek tur (sayaç yerine yazma tamamlandıktan sonra reddi kurmak; WebKit'te en az 10 tekrar) — sağ kol önerisi; (2) PR'ı kapat, sorun main'deki hâliyle kalsın (main'de kayıtlı kasalar bayat ekrandan üstüne yazılabiliyor).",
         "pr": 1085
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-145",
+      "baslik": "[Güvenlik / gizlilik, ÖNCE; hata-40 ailesi] İşçi görünümündeki telefon (sahibin telefonu «Προβολή εργάτη»ye alınmış: işçi stok, sipariş, fiyat görmemeli) açılışta SAHİP ekranına dönebiliyor. Kod (main): `app/src/ui/App.tsx:64` her açılışta `worker_view`'u `workerView.value === undefined` iken hemen `null` yazar; saklı değeri okuyan `:63` henüz bitmemiş olabilir. Yazma okumadan önce işlenirse ya da sayfa iki yazma arasında kapanırsa saklı işçi görünümü silinir ve bir sonraki açılış sahip ekranıyla başlar. Kanıt (q-2o geliştiricisi, #1093): WebKit CI probe #1090'da worker-sheet-guard bağlantıyla açılışta 310 koşudan 4'ünde sahip ekranı (açılışta saklı worker_view null), yerel Chromium yük altında 60'ta 5. Düzeltme önerisi: saklı görünüm okunmadan (`workerViewRead`) hiçbir şey yazılmasın; okuma başarısızsa da null yazılmasın (bilinmiyor ≠ sahip). Önce kırmızı test (test tarafında worker_view okumasını geciktir/okuma ile yazmanın sırasını zorla; uygulama kancası yok, retries 0): işçi görünümü kaydedilmiş telefon her açılışta işçi ekranıyla başlar, saklı değer null'a dönmez. Mevcut metin, 450 satır; #1093'teki test tarafı beklemesi bu düzeltmeden sonra kaldırılabilir mi bakılır.",
+      "kaynak": "q-2o geliştirici bulgusu (#1093, probe #1090), sağ kol kod okuması App.tsx:63-64, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
