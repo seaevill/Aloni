@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-04",
   "son_denetim": {
-    "pr": "1102",
-    "sha": "3ef441ade746e89a2cc96faef8c596639cba90be",
-    "takim": "aloni-gelistirme (q-2r)",
-    "karar": "ONAY (1 NIT, 1 takip). Birikimli liste (main 242/34'ten bu kayda, 2 ONAY + 0 RED = 244/34): #1101 ONAY 32cdb3c (kayıt; not: #1093 üçüncü çağrı kuralı → Bora); #1102 ONAY 3ef441a (q-2r; reducedMotion gevşetme değil, mutasyon 10/10 kırmızı)."
+    "pr": "1104",
+    "sha": "6d378949e940c0f161b47a208d772433a6ee12a1",
+    "takim": "aloni-gelistirme (q-2q)",
+    "karar": "ONAY (1 SHOULD, 4 NIT). Birikimli liste (main 244/34'ten bu kayda, 2 ONAY + 0 RED = 246/34): #1103 ONAY ba6831e (kayıt); #1104 ONAY 6d37894 (q-2q 1. madde; SHOULD: müşteri listesi «hazır» işareti → q-2s)."
   },
   "denetim_sayaci": {
-    "onay": 244,
+    "onay": 246,
     "red": 34
   }
 }

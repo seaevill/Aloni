@@ -2660,6 +2660,22 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "KISMEN tamam: 1. madde birleşti (#1104, 49f436b, ilk turda ONAY 6d37894), 2. madde q-2s'ye. (1) held-actions.spec.ts artık ilk `worker-job`'ı bekler, sayar ve geri alma kısmını koşulsuz çalıştırır (`if (n > 0)` kalktı; Demo'da ilk atlamadan sonra ikinci açık iş var, demo-extra.ts:114,119). Bekçi mutasyonu (kendi derlemesi; geç çizim gerçek zamanlı Worker ile): kartlar geç + geri alma bozuk → ESKİ spec 5/5 YEŞİL (hatayı kaçırıyordu), YENİ spec 10/10 kırmızı; temiz 20/20. CI WebKit: held-actions:23 ilk denemede geçti — e2e shard 2/3, iş 145044937673 (geliştiricinin PR yorumundaki «shard 3/3, iş 145044938038» atfı yanlıştı; sonuç aynı). (2) Müşteriler beklemesi değişmedi: Demo'da kendi müşteri yok, içe aktarılmış 2; `Customers.tsx:57` içe aktarılmış varken `customers-none`'u gizliyor → kendi listeyi beklemek Demo'da hiç çözülmez (3/3 zaman aşımı), fark gözlenemiyor → uygulama tarafında «liste hazır» işareti gerekiyor (q-2s).",
+        "pr": 1104
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2s",
+      "baslik": "[Test kararlılığı, küçük uygulama işareti] Müşteriler ekranının kendi listesi okunup çizildiğinde bunu gösteren bir işaret yok: `Customers.tsx`'te `list` başta undefined, ekran açıldıktan sonra okunuyor; içe aktarılmış müşteri varken `customers-none` gizli (`Customers.tsx:57`). Bu yüzden write-refused-owner-records.spec.ts:97 müşteri sayısının başlangıcını almadan önce `customer-imported`'ı da kabul ediyor; içe aktarılmış ve kendi müşterisi olan bir çiftlikte liste çizilmeden geçebilir (#1096 bekçi NIT N1, #1104 bekçi SHOULD 1). Uygulamaya `list !== undefined` olunca konan görünmez bir test işareti (örn. kapsayıcıda `data-list-ready`) ekle; spec yalnız onu beklesin. Görünür metin/Yunanca yok. Önce kırmızı: kendi listesi geç okunan bir derlemede eski bekleme erken geçer (sayım yanlış), yenisi bekler. Mutasyon kontrolü.",
+      "kaynak": "#1104 bekçi SHOULD 1, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
