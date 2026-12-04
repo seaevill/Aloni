@@ -5,7 +5,8 @@ import { iphone } from './helpers/iphone';
 test.use({ viewport: { width: 375, height: 812 } });
 test('the release notes sheet shows three lines per release and closes', async ({ page }) => {
   await iphone(page);
-  await page.evaluate(() => { location.hash = '#/own/today/sheet/whatsnew/all'; });
+  await page.goto('about:blank');                                  // q-2o: the address is OPENED as a link (a new page load), not typed into the open page (WebKit can drop a typed address, probe PR #1086)
+  await page.goto('/#/own/today/sheet/whatsnew/all');
   const sheet = page.getByTestId('sheet-whatsnew');
   await expect(sheet).toBeVisible();
   await expect(sheet).toContainText('Τι νέο');

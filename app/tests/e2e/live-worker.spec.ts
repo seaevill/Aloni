@@ -90,13 +90,13 @@ test('hata-40: a signed-in worker who types an owner sheet address (job, product
   await page.getByTestId('signin-verify').click();
   await expect(page.getByTestId('worker-job')).toHaveCount(1);
   for (const kind of ['job', 'product', 'spray', 'account']) {
-    await page.evaluate((h) => { location.hash = h; }, `#/own/today/sheet/${kind}/job1`);
-    await page.reload();
+    await page.goto('about:blank');                                  // q-2o: the address is OPENED as a link (a new page load), not typed into the open page and reloaded (WebKit can start the reload without it, probe PR #1086)
+    await page.goto(`/#/own/today/sheet/${kind}/job1`);
     await expect(page.getByTestId('worker-job'), kind).toHaveCount(1);
     await expect(page.locator('.ds-sheet-layer'), kind).toHaveCount(0);
   }
-  await page.evaluate((h) => { location.hash = h; }, '#/own/today/sheet/notices/owner');   // the owner's bell is not hers
-  await page.reload();
+  await page.goto('about:blank');
+  await page.goto('/#/own/today/sheet/notices/owner');   // the owner's bell is not hers
   await expect(page.getByTestId('worker-job')).toHaveCount(1);
   await expect(page.locator('.ds-sheet-layer')).toHaveCount(0);
   await page.getByTestId('bell').click();

@@ -50,8 +50,8 @@ test('the sheet slides up once; under reduced motion nothing moves', async ({ pa
 
 test('deep link: a cold start on a sheet address opens it; an unknown sheet says why; closing clears the address', async ({ page }) => {
   await iphone(page);
+  await page.goto('about:blank');                                  // q-2o: a COLD start (a new page load on the address), as the title says; a same-page hash change followed by a reload can start without the address in WebKit (probe PR #1086)
   await page.goto('/#/own/today/sheet/crop/abc-123');
-  await page.reload();
   const nf = page.getByTestId('sheet-notfound');
   await expect(nf).toBeVisible();
   await expect(nf).toContainText('Δεν βρέθηκε');
