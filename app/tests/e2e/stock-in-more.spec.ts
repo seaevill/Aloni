@@ -21,6 +21,7 @@ test('Αποθήκη is not in the bottom bar; Άλλα has a row that opens it,
 
 test('an old link to #/own/stock still opens Αποθήκη (nothing is lost)', async ({ page }) => {
   await iphone(page);
+  await page.goto('about:blank');                                  // q-2o: an old link is OPENED (a new page load), not a hash change on the open page
   await page.goto('/#/own/stock');
   await expect(page.locator('h1')).toContainText('Αποθήκη');
   await expect(page.locator('nav.tabs [data-tab="more"]')).toHaveAttribute('aria-current', 'page');

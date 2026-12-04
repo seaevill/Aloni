@@ -18,8 +18,8 @@ test('set, refuse, show, keep and remove a season target', async ({ page }) => {
       g.onsuccess = () => { const p = (g.result as Array<{ id: string; farm_id: string; crop_id: string }>)[0]!; tx.objectStore('job_harvest').put({ id: 'h-target-1', farm_id: p.farm_id, planting_id: p.id, crates_str: '30', harvested_at: new Date().toISOString(), created_at: new Date().toISOString() }); tx.oncomplete = () => ok(p.crop_id); };
     };
   }));
-  await page.evaluate((id) => { location.hash = `#/demo/today/sheet/crop/${id}`; }, cropId);
-  await page.reload();
+  await page.goto('about:blank');                                                              // q-2o: the address is OPENED as a link (a new page load), not typed into the open page and reloaded (WebKit can start the reload without it, probe PR #1086)
+  await page.goto(`/#/demo/today/sheet/crop/${cropId}`);
   const crop = page.getByTestId('sheet-crop');
   await expect(crop).toContainText('δεν έχει οριστεί στόχος');                                   // unknown, with its reason
   await expect(crop.getByTestId('target-local')).toContainText('μόνο σε αυτό το τηλέφωνο');       // honest: not on the server yet

@@ -12,8 +12,8 @@ test('owner and worker share notes for tomorrow; the worker one is tagged by the
   await mockFor(owner, srv, 'owner', 'bora@example.org'); await mockFor(worker, srv, 'worker', 'worker@example.org');
   await ownerInvitesWorker(owner, srv);
   await owner.evaluate(() => new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction('settings', 'readwrite'); tx.objectStore('settings').put({ key: 'readiness', value: { migration: '0039', advisor: true } }); tx.oncomplete = () => ok(); }; }));
-  await owner.evaluate(() => { location.hash = '#/own/today/sheet/jobs/all'; });
-  await owner.reload();
+  await owner.goto('about:blank');                              // q-2o: the sheet's address is OPENED as a link (a new page load), not typed into the open page and reloaded (WebKit can start the reload without it, probe PR #1086)
+  await owner.goto('/#/own/today/sheet/jobs/all');
   const sheet = owner.getByTestId('sheet-jobs');
   await expect(sheet.getByTestId('note-visibility')).toHaveText('Το βλέπουν όλοι οι εργάτες');   // hata-69: the owner is told, under the box, who reads the note
   await sheet.getByTestId('note-text').fill('Ποτίστε το σπανάκι');

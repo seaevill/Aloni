@@ -73,8 +73,9 @@ test('the planting sheet address survives a reload; a planting id that does not 
   await page.reload();
   await expect(page.getByTestId('planting')).toBeVisible();
   await expect(page.getByTestId('planting').locator('h2')).toHaveText(field);
-  await page.evaluate(() => { history.replaceState(history.state, '', '#/demo/today/sheet/planting/no-such-planting'); });      // hata-44: a typed fragment (location.hash = …) fires popstate, which closes the open sheet, and the address now follows that close at once; the test used to reload before it did. replaceState types the address without that step.
-  await page.reload();
+  // q-2o: a link to a planting that does not exist is OPENED (a new page load), not typed into the open page and reloaded: in WebKit the reloaded page can start without the typed address (probe PR #1086, q-2n).
+  await page.goto('about:blank');
+  await page.goto('/#/demo/today/sheet/planting/no-such-planting');
   await expect(page.getByTestId('sheet-notfound')).toBeVisible();
   await page.getByTestId('sheet-close').click();
   await expect(page.getByTestId('sheet-notfound')).toHaveCount(0);

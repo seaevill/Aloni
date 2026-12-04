@@ -13,13 +13,20 @@ async function enterWorkerView(page: Page) {
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
-  await expect.poll(() => page.evaluate(() => new Promise<boolean>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('settings').objectStore('settings').get('worker_view'); q.onsuccess = () => res(!!(q.result as { value?: unknown } | undefined)?.value); }; }))).toBe(true);   // the worker view is kept on this phone
+  await workerViewKept(page);
 }
 
-/** «Typing the address»: the hash is set, then the page is loaded again from it. */
-async function typeAddress(page: Page, hash: string) {
-  await page.evaluate((h) => { location.hash = h; }, hash);
-  await page.reload();
+/** Waits until the worker view is stored on this phone. App.tsx writes `null` to it on every start and the real value only after the page has read it back, so a page left right after it started can leave `null` behind (found by q-2o, see DECISIONS). */
+const workerViewKept = (page: Page) => expect.poll(() => page.evaluate(() => new Promise<boolean>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('settings').objectStore('settings').get('worker_view'); q.onsuccess = () => res(!!(q.result as { value?: unknown } | undefined)?.value); }; })), { message: 'the worker view is kept on this phone' }).toBe(true);
+
+/**
+ * «Opening a link»: the address is opened as a new page load (about:blank first, so it is never a same-page hash change). q-2o: setting the hash on the open page and reloading failed in WebKit CI
+ * (`sheet-notices` not visible, job 144944898188): the reloaded page can start without the typed address (probe PR #1086: written back 3 ms later, or a reload that began with the previous address, 21 of 4200).
+ */
+async function openAddress(page: Page, hash: string, asWorker = true) {
+  if (asWorker) await workerViewKept(page);      // a cold open leaves the page it comes from at once: it must not leave an unstored worker view behind (the next cold open would show the owner's screens)
+  await page.goto('about:blank');
+  await page.goto(`/${hash}`);
 }
 
 test('worker view: an owner sheet typed into the address opens nothing, whatever its kind; the worker stays on her screen', async ({ page }) => {
@@ -27,7 +34,7 @@ test('worker view: an owner sheet typed into the address opens nothing, whatever
   const job = await firstId(page, 'jobs');
   const kinds = ['job', 'product', 'spray', 'crate', 'account', ...OWNER_SHEETS.filter((k) => !['job', 'product', 'spray', 'crate', 'account'].includes(k))];
   for (const kind of kinds) {
-    await typeAddress(page, `#/demo/today/sheet/${kind}/${job}`);
+    await openAddress(page, `#/demo/today/sheet/${kind}/${job}`);
     await expect(page.getByTestId('worker-app'), kind).toBeVisible();
     await expect(page.locator('.ds-sheet-layer'), kind).toHaveCount(0);
     await expect(page.locator('nav.tabs'), kind).toHaveCount(0);
@@ -37,11 +44,11 @@ test('worker view: an owner sheet typed into the address opens nothing, whatever
 
 test('worker view: a kind nobody registered is also refused (deny by default), and an owner tab in the address shows the worker screen, not the tab', async ({ page }) => {
   await enterWorkerView(page);
-  await typeAddress(page, '#/demo/today/sheet/zzz-new-owner-sheet/x1');
+  await openAddress(page, '#/demo/today/sheet/zzz-new-owner-sheet/x1');
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect(page.locator('.ds-sheet-layer')).toHaveCount(0);
   for (const tab of ['orders', 'stock', 'more', 'parcels', 'crops']) {
-    await typeAddress(page, `#/demo/${tab}`);
+    await openAddress(page, `#/demo/${tab}`);
     await expect(page.getByTestId('worker-app'), tab).toBeVisible();
     await expect(page.locator('nav.tabs'), tab).toHaveCount(0);
     await expect(page.getByTestId('open-stock'), tab).toHaveCount(0);
@@ -71,13 +78,13 @@ test('worker view: the bell is HER bell: «notices/owner» and another worker\'s
   const settingKeys = () => page.evaluate(() => new Promise<string[]>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('settings').objectStore('settings').getAllKeys(); q.onsuccess = () => res((q.result as string[]).sort()); }; }));
   const before = await settingKeys();      // (the owner's own keys from the owner's Σήμερα, before the worker view, are already there)
   for (const id of ['owner', others[0] as string, 'worker-nobody']) {
-    await typeAddress(page, `#/demo/today/sheet/notices/${id}`);
+    await openAddress(page, `#/demo/today/sheet/notices/${id}`);
     await expect(page.getByTestId('worker-app'), id).toBeVisible();
     await expect(page.locator('.ds-sheet-layer'), id).toHaveCount(0);
     await expect.poll(() => page.evaluate(() => location.hash), id).not.toContain('/sheet/');
   }
   expect((await settingKeys()).filter((k) => !k.endsWith(`:${own}`))).toEqual(before.filter((k) => !k.endsWith(`:${own}`)));      // nothing else was written: the owner's «bell_open» / «bell_seen_at» and another worker's keys stay as they were (her own keys may change)
-  await typeAddress(page, `#/demo/today/sheet/notices/${own}`);
+  await openAddress(page, `#/demo/today/sheet/notices/${own}`);
   await expect(page.getByTestId('sheet-notices')).toBeVisible();
 });
 
@@ -86,7 +93,7 @@ test('owner (not a worker): the same address still opens the sheet', async ({ pa
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   const job = await firstId(page, 'jobs');
-  await typeAddress(page, `#/demo/today/sheet/job/${job}`);
+  await openAddress(page, `#/demo/today/sheet/job/${job}`, false);      // the owner's phone: no worker view
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await expect(page.locator('.ds-sheet-layer')).toHaveCount(1);
   await expect(page.locator('nav.tabs')).toBeVisible();
