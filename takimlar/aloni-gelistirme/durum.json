@@ -2516,7 +2516,23 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1057, ad5e856, ilk turda ONAY; CI'da shard 2 testler geçtikten sonra (297 passed) iptal edildi, yalnız iptal olan iş yeniden koşturuldu — kanıt sayılmadı). Test yarışı, uygulama kusuru değil: TomorrowNotes.tsx:36 (`if (server === null) return null;`) not kutusunu kendi okuması bitince çiziyor, jobs sekmesine her girişte yeniden bağlanıyor; eski spec bu 8–50 ms aralıkta ölçüyordu. Ara görüntü yanlış bir şey söylemiyor (kutu yok, «not yok» demiyor; kartların altına ekleniyor). Düzeltme yalnız test: ölçümden önce note-text görünür beklenir (harvest-chip kalıbı). Bekçi sayımı (Chromium): main spec'i 420 koşuda 7 düşüş (6'sı tam note-text mesajı), PR spec'i 560 koşuda 1 (başka iddia: «observe: shorter than 72 px» → q-2i). Kanıtlanmayan: WebKit davranışı.",
+        "pr": 1057
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2i",
+      "baslik": "[Test kararlılığı / olası dokunma hedefi] worker-layout.spec.ts:43'te ayrı bir düşüş: «390 px, dil 3, observe: shorter than 72 px», ölçülen yükseklik 72'ye yuvarlanan alt-piksel bir değer (#1057 bekçisi: PR spec'iyle 1/400, main spec'iyle 1/180). Aynı :43 satırında olduğu için q-2h çıkış ölçütünü bozabilir. Önce kanıtla: Παρατήρηση sekmesi gerçekten 72 px'in altında mı (dokunma hedefi kuralı ihlali → uygulama düzeltmesi, önce kırmızı test) yoksa ölçüm geç düzen/alt-piksel mi (uygulamanın sinyali)? Gevşetme yok.",
+      "kaynak": "#1057 bekçi SHOULD 1, sağ kol 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2675,6 +2691,46 @@
         "sonuc": "Birleşti (#1055, f2e0942, ilk turda ONAY; ana dal birleştirmesiyle yeniden onay). (1) job_harvest okunamazsa yükleme panosu (Σήμερα sheet ve Παραγγελίες paneli) mevcut hata bandını (state.error + yeniden dene) gösterir, kart çizmez; diğer beş arz tablosu hata-129 yolunda kalır, çift mesaj yok. (2) stock_lots okunamazken ve parti seçilmemişken yazılan ilaçlama kaydının notuna `[lot_unknown]` veri belirteci düşer; bayrak eklenmez; seçili partide belirteç yok; denetim defterinde not sütununda düz metin, bayrak ve parti sütunları boş; makine çıktısında not sütunu yok, uyarı kodları değişmez; belirteçler satır satır birleşir. (3) e2e gerçek kayıt yapar: okunur parti kontrolü, sonra stock_lots kırık → not tam [lot_unknown], lot_key/qty_str yok, stock_negative yok, o iş için stock_movements yok. Kırmızı önce: main'de 6/6 e2e ve 3/65 birim kırmızı; PR 6/6 (bekçi). Yeni Yunanca yok. NIT: [max_apps_unknown]/[dose] ile [lot_unknown] birleşimi için birim testi yok.",
         "pr": 1055
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-138",
+      "baslik": "[Veri kaybı + dayanıklılık] TomorrowNotes okuması (settings) reddedilirse not kutusu hiç çizilmiyor, reddetme yakalanmıyor; ayrıca WorkerApp'te bir okuma hiç cevap vermezse yükleniyor göstergesi yok (#1057 ve #1054 bekçi SHOULD'ları).",
+      "kaynak": "#1054/#1057 bekçi SHOULD'ları, sağ kol 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1058, 9319758, ilk turda ONAY; ana dal birleştirmesiyle yeniden onay). VERİ KAYBI bulundu ve kapandı: okunamayan telefon kopyası boş görünüyordu ve not eklemek `putLocal([...local, yeni])` ile eski notların üzerine yazıyordu (bekçi geçici denemeyle main'de doğruladı: 4 not → yalnız yeni not). Düzeltme (TomorrowNotes.tsx): iki okuma tek adımda; başarısızsa başlık + mevcut ErrorState («Κάτι πήγε στραβά. Δοκιμάστε ξανά.» + «Δοκιμή ξανά»), alan ve düğme çizilmez, add() başka yoldan çağrılamaz; sunucu modu yazımı telefon kopyasına dokunmaz. Kırmızı önce: notes-read-failed main'de 3 kırmızı, PR 4/4 ve 12/12 (bekçi); ~232 e2e yeşil. Madde 2 (WorkerApp yükleniyor göstergesi) yapılmadı: mevcut desen yok, yeni metin gerekir. Bekçinin daha ciddi bulgusu → hata-139.",
+        "pr": 1058
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-139",
+      "baslik": "[P1 veri bütünlüğü, güvenlik kuralı 4] settings tablosu okunamazken sayfa yeniden yüklenince uygulama etkin çiftliği bilemeyip SESSİZCE «Το κτήμα μου» ve ilk kurulum ekranına düşüyor (çiftlik yeni ve boşmuş gibi), 4 yakalanmamış sayfa hatası (#1058 bekçisi kanıtladı). Demo verisi kaybolmuş görünür; yeni kayıt yanlış çiftliğe gidebilir. Etkin çiftlik bilinmiyorsa varsayılan seçilmez; hata bandı + yeniden dene; bilinmeyen çiftliğe hiçbir yazma yok.",
+      "kaynak": "#1058 bekçi bulgusu, sağ kol 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-140",
+      "baslik": "[Dayanıklılık, önce kanıtla] #1058 geliştiricisinin yalnız kod okumasıyla bulduğu iki yer: (1) settings okunamazken WorkerApp.tsx:70 `notice_seen_at` okuması yakalanmamış reddetme; (2) sunucu modunda day_notes okunamazsa liste sessizce boş (rows.failed kullanılmıyor). Önce kanıtla; gerçekse mevcut hata bandı/«άγνωστο», yeni Yunanca yok.",
+      "kaynak": "#1058 geliştirici raporu, sağ kol 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
