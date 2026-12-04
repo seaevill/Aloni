@@ -1,0 +1,111 @@
+name: q-2l probe (do not merge)
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  full:
+    # the REAL shard 3/3 (same image, same command as ci.yml, same files in the same order), retries 0, with the page logging of the instrumented spec
+    name: full shard 3/3, variant ${{ matrix.variant }}, rep ${{ matrix.rep }}
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [A, B]
+        rep: [1, 2, 3, 4, 5]
+    env:
+      Q2L_VARIANT: ${{ matrix.variant }}
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: npm ci
+      - name: shard 3/3, retries 0
+        run: npx playwright test --trace off --shard=3/3 --retries=0 2>&1 | tee /tmp/full.log; true
+        working-directory: app
+      - name: What the probe saw
+        run: grep -E "✘|\[q2l\]|passed|failed|flaky" /tmp/full.log | cut -c1-900 || true
+
+  head:
+    # the first third of shard 3/3 (same files, same order, 2 workers), many times in one job, one build
+    name: head loop, variant ${{ matrix.variant }}, job ${{ matrix.job }}
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [A, B]
+        job: [1, 2, 3]
+    env:
+      Q2L_VARIANT: ${{ matrix.variant }}
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: npm ci
+      - name: build and serve once
+        run: |
+          VITE_DS_GALLERY=true npm run build > /tmp/build.log 2>&1
+          (nohup npm run preview > /tmp/preview.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+        working-directory: app
+      - name: 18 runs of the head of shard 3/3, retries 0
+        run: |
+          for i in $(seq 1 18); do
+            echo "=== run $i"
+            npx playwright test --config=playwright.probe.config.ts --trace off --retries=0 --workers=2 \
+              tests/e2e/share-card.spec.ts tests/e2e/shell.spec.ts tests/e2e/spray-calc.spec.ts tests/e2e/spray-late-frame.spec.ts tests/e2e/spray-more.spec.ts \
+              tests/e2e/spray-prior-read-failed.spec.ts tests/e2e/spray-sheet.spec.ts tests/e2e/spray-steps.spec.ts tests/e2e/spray-v2.spec.ts tests/e2e/spray.spec.ts 2>&1 | grep -E "✘|\[q2l\]|passed|failed|flaky|^=== " | cut -c1-900
+          done
+        working-directory: app
+
+  repeat:
+    # the spec's first test alone on a fresh worker (--workers=1), repeated
+    name: repeat-each 120, workers 1, variant ${{ matrix.variant }}
+    runs-on: ubuntu-latest
+    container:
+      image: mcr.microsoft.com/playwright:v1.65.1-noble
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        variant: [A, B]
+    env:
+      Q2L_VARIANT: ${{ matrix.variant }}
+      CI: 'true'
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 22
+          cache: npm
+      - run: git config --global --add safe.directory "$GITHUB_WORKSPACE"
+      - run: npm ci
+      - name: build and serve once
+        run: |
+          VITE_DS_GALLERY=true npm run build > /tmp/build.log 2>&1
+          (nohup npm run preview > /tmp/preview.log 2>&1 &)
+          for i in $(seq 1 60); do curl -sf http://localhost:4173/ > /dev/null && break; sleep 1; done
+        working-directory: app
+      - name: first test of the spec, 120 times, one worker
+        run: npx playwright test --config=playwright.probe.config.ts --trace off --retries=0 --workers=1 --repeat-each=120 tests/e2e/spray-late-frame.spec.ts:9 2>&1 | grep -E "✘|\[q2l\] .*(WATCHDOG|page:|box|trial|screenshot)|passed|failed|flaky" | cut -c1-900
+        working-directory: app
