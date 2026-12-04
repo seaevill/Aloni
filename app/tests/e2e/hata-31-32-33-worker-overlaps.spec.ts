@@ -94,7 +94,7 @@ for (const [name, lang] of [['Greek', undefined], ['Hindi', /हिन्दी/
           });
           expect(m.tray.length).toBe(3);
           m.tray.forEach((b, i) => expect(meet(m.note, b), `scroll ${y}: note ${JSON.stringify(m.note)} covers tray button ${i} ${JSON.stringify(b)}`).toBe(false));
-          await page.evaluate(() => document.dispatchEvent(new PointerEvent('pointerdown')));   // a touch dismisses the note; the next stop shows it again
+          await page.evaluate(() => document.dispatchEvent(new MouseEvent('click')));   // a touch (when it ends) dismisses the note; the next stop shows it again
           await expect(note).toHaveCount(0);
         }
       });
