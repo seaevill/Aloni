@@ -40,7 +40,8 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
     return submit(async () => {     // hata-143l: the link of the photo to the plan is a write too: a refusal is said in the card (the photo itself stays stored; picking again links it)
       const stored = await storePhoto(db, realFarmId.value, file, new Date().toISOString());
       if (stored.result === 'error' || stored.id === undefined) { setPhotoMsg(true); return; }
-      setPhotoMsg(false); await setPhoto(db, farm, plantingId, stored.id); dataVersion.value++; await reload();
+      setPhotoMsg(false); await setPhoto(db, farm, plantingId, stored.id); dataVersion.value++;
+      try { await reload(); } catch { const id = stored.id; setPlan((p) => ({ ...p, photoId: id })); }   // hata-143m: the link is stored; a refused re-read must not say «failed» (picking again would store the file a second time and leave one image unused)
     });
   };
   return (

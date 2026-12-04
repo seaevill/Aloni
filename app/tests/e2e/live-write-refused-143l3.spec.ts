@@ -94,6 +94,47 @@ test('«Το είδα»: a refused write of the dismissal says so, the line and 
   expect((await rowsOf(page, 'parcels')).length).toBe(2);                                     // dismissing deleted no record
 });
 
+// hata-143m: «Το είδα» when the dismissal LANDED (outbox status 'dismissed') and the read that refreshes the screen right after it is refused (test side: the next read of the outbox after that put). The screen says
+// «Κάτι πήγε στραβά», the line stays, and the tap the message invites must NOT take the delete branch of `dismissRejected`: a dismissed op is what keeps the record's «phone only» mark and the «delete the data on this
+// phone» guard (`unsentOps` counts `heldDismissed`). Losing it would let the owner wipe a phone that still holds a record the server never took.
+const READ_AFTER_DISMISS = `(() => {
+  const K = '__readAfterDismiss'; const st = () => { try { return sessionStorage.getItem(K); } catch (e) { return null; } };
+  const put = IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put = function (v) { const r = put.apply(this, arguments); if (st() === 'armed' && this.name === 'outbox' && v && v.status === 'dismissed') sessionStorage.setItem(K, 'landed'); return r; };
+  const bad = (self) => { if (st() === 'landed' && (self.objectStore ? self.objectStore.name : self.name) === 'outbox') { sessionStorage.setItem(K, 'refused'); throw new DOMException('read refused by the test', 'UnknownError'); } };
+  for (const [proto, names] of [[IDBIndex.prototype, ['getAll', 'openCursor', 'openKeyCursor', 'get', 'count']], [IDBObjectStore.prototype, ['getAll', 'openCursor', 'get', 'count']]]) {
+    for (const m of names) { const orig = proto[m]; proto[m] = function (...a) { bad(this); return orig.apply(this, a); }; }
+  }
+})();`;
+
+test('«Το είδα»: the dismissal landed but the read after it was refused: the retry keeps the dismissed op (phone-only mark, wipe guard)', async ({ page }) => {
+  await page.addInitScript(READ_AFTER_DISMISS);
+  const errors = await liveWithRefusedRecord(page);
+  const box = page.getByTestId('sync-rejected');
+  const ops = async () => (await rowsOf<{ status: string; table: string }>(page, 'outbox')).filter((o) => o.status === 'rejected' || o.status === 'dismissed').map((o) => `${o.table}:${o.status}`).sort();
+  expect(await ops()).toEqual(['parcels:rejected']);
+  await page.evaluate(() => sessionStorage.setItem('__readAfterDismiss', 'armed'));
+  await box.getByRole('button', { name: 'Το είδα' }).click();
+  await expect.soft(box.getByTestId('save-failed')).toHaveText(SAID);                         // the screen could not refresh: it says so, the line stays
+  await expect.soft(box.getByTestId('sync-rejected-line')).toHaveCount(1);
+  expect.soft(await page.evaluate(() => sessionStorage.getItem('__readAfterDismiss'))).toBe('refused');   // the write did land and the read after it was the one refused
+  expect.soft(await ops()).toEqual(['parcels:dismissed']);
+  expect(test.info().errors).toEqual([]);
+  await box.getByRole('button', { name: 'Το είδα' }).click();                                 // the tap the message invites
+  await expect(box).toHaveCount(0);
+  expect(await ops()).toEqual(['parcels:dismissed']);                                         // still there: nothing deleted it
+  await page.locator('nav.tabs [data-tab="parcels"]').click();
+  await expect(page.getByTestId('mark-phoneonly')).toHaveCount(1);                            // the record is still marked «phone only»
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-info').click();
+  await page.getByTestId('account-open').click();
+  const sheet = page.getByTestId('sheet-account');
+  await sheet.getByTestId('account-typed').fill('Bora farm');
+  await expect(sheet.getByTestId('account-why')).toBeVisible();                               // the wipe guard still counts the record the server never took
+  await expect(sheet.getByTestId('account-wipe')).toBeDisabled();
+  expect(errors).toEqual([]);
+});
+
 // hata-143l part 1 NIT: «go live» fails at the server (ok:false) AND the phone refuses to write the switch. The screen must still tell what the SERVER said (`golive-failed`), because the result is set BEFORE the switch is
 // written; a refusal of that write then adds «Κάτι πήγε στραβά». Setting the result after the write would lose the server's answer behind the refusal.
 test('go live: the server fails and the switch cannot be written: both are said, the button is free, the switch stays off', async ({ page }) => {
