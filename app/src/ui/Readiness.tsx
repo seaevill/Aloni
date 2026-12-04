@@ -3,6 +3,8 @@ import { dataVersion, db, realFarmId } from '../db';
 import { t, type I18nKey } from '../i18n';
 import { loadController } from '../legal/controller';
 import { putSetting } from '../repo';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
 import { BUSINESS_KEY, EXPECTED_MIGRATION, READINESS_KEY, readinessOf, type Business, type Confirmed, type ReadinessKey } from '../settings/readiness';
 import type { Controller } from '../legal/controller';
 
@@ -18,6 +20,7 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
   const [business, setBusiness] = useState<Business | undefined>(undefined);
   const [confirmed, setConfirmed] = useState<Confirmed | undefined>(undefined);
   const [farmName, setFarmName] = useState('');
+  const { busy, failed, submit } = useSubmit(true);     // hata-143k: a refused write is said on the card (nothing is shown as saved: the state changes only after the write)
   const ver = dataVersion.value;      // both halves re-read when either one saves
   useEffect(() => {
     void loadController(db).then(setController);
@@ -27,8 +30,8 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
   const title = t(part === 'dev' ? 'ready.title.dev' : 'ready.title');
   const r = readinessOf({ controller, business, confirmed });
   const missing = r.items.filter((i) => !i.ok).length;
-  const saveConfirmed = async (next: Confirmed) => { await putSetting(db, realFarmId.value, READINESS_KEY, next); setConfirmed(next); dataVersion.value++; };
-  const saveFarmName = async () => { const next: Business = { ...business, farm_name: farmName.trim() }; await putSetting(db, realFarmId.value, BUSINESS_KEY, next); setBusiness(next); dataVersion.value++; };
+  const saveConfirmed = (next: Confirmed) => submit(async () => { await putSetting(db, realFarmId.value, READINESS_KEY, next); setConfirmed(next); dataVersion.value++; });
+  const saveFarmName = () => submit(async () => { const next: Business = { ...business, farm_name: farmName.trim() }; await putSetting(db, realFarmId.value, BUSINESS_KEY, next); setBusiness(next); dataVersion.value++; });
   const ok = (k: ReadinessKey) => r.items.find((i) => i.key === k)?.ok === true;
   return (
     <section class="card" data-testid={part === 'dev' ? 'readiness-dev' : 'readiness'}>
@@ -42,11 +45,12 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
       {part === 'owner' && !ok('farm_name') && (
         <>
           <label class="field">{t('ready.farm_name.input')}<input class="input" data-kind="name" value={farmName} autoComplete="off" data-testid="ready-farm-input" onInput={(e) => setFarmName((e.target as HTMLInputElement).value)} /></label>
-          <button class="btn secondary" data-testid="ready-farm-set" onClick={() => void saveFarmName()}>{t('product.save')}</button>
+          <button class="btn secondary" data-testid="ready-farm-set" disabled={busy} onClick={() => void saveFarmName()}>{t('product.save')}</button>
         </>
       )}
-      {part === 'dev' && !ok('migration') && <button class="btn secondary" data-testid="ready-migration-confirm" onClick={() => void saveConfirmed({ ...confirmed, migration: EXPECTED_MIGRATION })}>{t('ready.migration.confirm', { v: EXPECTED_MIGRATION })}</button>}
-      {part === 'dev' && !ok('advisor') && <button class="btn secondary" data-testid="ready-advisor-confirm" onClick={() => void saveConfirmed({ ...confirmed, advisor: true })}>{t('ready.advisor.confirm')}</button>}
+      {part === 'dev' && !ok('migration') && <button class="btn secondary" data-testid="ready-migration-confirm" disabled={busy} onClick={() => void saveConfirmed({ ...confirmed, migration: EXPECTED_MIGRATION })}>{t('ready.migration.confirm', { v: EXPECTED_MIGRATION })}</button>}
+      {part === 'dev' && !ok('advisor') && <button class="btn secondary" data-testid="ready-advisor-confirm" disabled={busy} onClick={() => void saveConfirmed({ ...confirmed, advisor: true })}>{t('ready.advisor.confirm')}</button>}
+      <SaveFailed failed={failed} />
       {part === 'dev' && <p class={r.ready ? 'msg' : 'muted'} data-testid="ready-summary">{r.ready ? t('ready.all') : t('ready.some', { n: missing })}</p>}
     </section>
   );
