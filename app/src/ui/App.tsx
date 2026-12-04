@@ -60,8 +60,19 @@ function AppReady() {
   const Screen = screen;
   // the worker view survives a reload: the roster worker being shown is kept on THIS phone (a device-local setting, never synced)
   const [workerViewRead, setWorkerViewRead] = useState(false);   // the stored worker view is read first: a reload on a worker phone never flashes an owner screen or an owner sheet from the address
-  useEffect(() => { void settled(db.settings.get('worker_view').then((r) => { const v = r?.value as { id?: unknown; farm?: unknown } | null | undefined; if (v && typeof v.id === 'string' && typeof v.farm === 'string' && workerView.value === undefined) { activeFarm.value = v.farm; workerView.value = v.id; } }), WORKER_VIEW_READ_MS).then(() => setWorkerViewRead(true)); }, []);   // a failed or never-settling read shows the owner screen after a short wait, as before
-  useEffect(() => { void putLocal(db, 'worker_view', workerView.value === undefined ? null : { id: workerView.value, farm: activeFarm.value }); }, [workerView.value]);
+  const [workerViewUnknown, setWorkerViewUnknown] = useState(false);   // hata-145: the stored worker view could not be read (refused, or no answer in time): which screen this phone is for is NOT known
+  const readWorkerView = (): void => {
+    let ok = false;
+    void settled(db.settings.get('worker_view').then((r) => { const v = r?.value as { id?: unknown; farm?: unknown } | null | undefined; if (v && typeof v.id === 'string' && typeof v.farm === 'string' && workerView.value === undefined) { activeFarm.value = v.farm; workerView.value = v.id; } ok = true; setWorkerViewUnknown(false); setWorkerViewRead(true); }), WORKER_VIEW_READ_MS).then(() => { if (!ok) setWorkerViewUnknown(true); setWorkerViewRead(true); });   // an answer that comes late still counts
+  };
+  useEffect(readWorkerView, []);
+  // hata-145: nothing is written to «worker_view» before it has been read, and start-up never erases it. Only a change of THIS session writes: turning the view on (the Demo toggle) stores it, turning it off (the owner, «Έξοδος») stores null.
+  const viewSeen = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!workerViewRead) return;
+    const v = workerView.value; const was = viewSeen.current; viewSeen.current = v;
+    if (v !== undefined) { if (v !== was) void putLocal(db, 'worker_view', { id: v, farm: activeFarm.value }); } else if (was !== undefined) void putLocal(db, 'worker_view', null);
+  }, [workerView.value, workerViewRead]);
   useEffect(() => {      // the address and the device-only «ui_state» follow the farm and the tab (T7)
     const farm: FarmKey = activeFarm.value === DEMO_FARM_ID ? 'demo' : 'own';
     const next = hashOf(farm, tab.value, sheet.value);
@@ -101,6 +112,7 @@ function AppReady() {
   if (AUTH_ENABLED && (deviceRole.value === 'worker' ? !isWorkerAccount : deviceRole.value === 'owner' && !session.value && activeFarm.value !== DEMO_FARM_ID)) return <><UpdateBar /><main data-testid="worker-signedout"><SignIn /></main><Toast /></>;
   if (noAccessFarm.value !== undefined && noAccessFarm.value === realFarmId.value && activeFarm.value !== DEMO_FARM_ID) return <><UpdateBar /><NoAccess /></>;   // hata-93: the server closed this account's membership; the Demo farm is never affected
   if (isWorkerAccount || workerView.value !== undefined) return <><UpdateBar /><WorkerApp /><SheetHost forWorker /><Toast /></>;
+  if (workerViewUnknown) return <main data-testid="worker-view-unknown"><ErrorState onRetry={readWorkerView} /></main>;   // hata-145: unknown is not the owner: a phone that may be a worker's shows no owner screen until its stored view has been read (the retry band, like hata-139)
   if (onboarding) return <main><Onboarding done={endOnboarding} /></main>;   // owner first run only: never reached by the worker route above
   return (
     <>
