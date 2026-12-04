@@ -67,7 +67,7 @@ export function WorkerApp() {
   const [noticeSeen, setNoticeSeen] = useState(true);
   useEffect(() => { const w = workerLang(); if (w) void ensureLang(w).then(() => { lang.value = w; }).catch(() => undefined); return restoreOwnerLang; }, []);      // the worker's language lives only while this view is open
   useEffect(() => { workerSelf.value = me ? text(me.id) : undefined; }, [text(me?.id)]);
-  useEffect(() => { void db.settings.get(`notice_seen_at:${text(me?.id)}`).then((r) => setNoticeSeen(r !== undefined)); }, [text(me?.id)]);
+  useEffect(() => { void db.settings.get(`notice_seen_at:${text(me?.id)}`).then((r) => setNoticeSeen(r !== undefined)).catch(() => setNoticeSeen(false)); }, [text(me?.id)]);   // hata-142: a read that is refused = unknown = NOT seen: the card stays open (a worker who did confirm may see it again; accepted)
   const ackNotice = async () => { await putLocal(db, `notice_seen_at:${text(me?.id)}`, new Date().toISOString()); setNoticeSeen(true); };
   const [langOpen, setLangOpen] = useState(false);   // the four languages hide behind ONE button
   const [tabId, setTabId] = useState<'jobs' | 'harvest' | 'observe'>('jobs');
