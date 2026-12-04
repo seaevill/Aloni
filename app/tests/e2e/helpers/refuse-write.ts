@@ -16,8 +16,8 @@ export const REFUSE_WRITE = `(() => {
 })();`;
 export const refuseWrite = (page: Page, spec: Refusal | undefined): Promise<void> => page.evaluate((s) => (s ? sessionStorage.setItem('__refuseWrite', JSON.stringify(s)) : sessionStorage.removeItem('__refuseWrite')), spec);
 
-/** The rows of one object store, read straight from IndexedDB. */
-export const rowsOf = <T = Record<string, unknown>>(page: Page, store: string): Promise<T[]> => page.evaluate((s) => new Promise<T[]>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction(s).objectStore(s).getAll(); q.onsuccess = () => res(q.result as T[]); }; }), store);
+/** The rows of one object store, read straight from IndexedDB. The connection is CLOSED again after the read (hata-143l part 3): an open one blocks a real `indexedDB.deleteDatabase` (the wipe), which then waits for «the other tabs» for ever. */
+export const rowsOf = <T = Record<string, unknown>>(page: Page, store: string): Promise<T[]> => page.evaluate((s) => new Promise<T[]>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction(s).objectStore(s).getAll(); q.onsuccess = () => { r.result.close(); res(q.result as T[]); }; }; }), store);
 
 // hata-143k part 2: a write that LANDS and a read that is refused right after it. `REFUSE_READ_AFTER_WRITE` (init script) + `armReadAfterWrite(page, { store, keyPrefix })`: the next put of a row whose key starts with `keyPrefix` is stored as usual;
 // the first `get` of that same key after it is refused (once). `readAfterWriteState` says how far it got: 'armed' (nothing yet), 'landed' (the write is in) or 'refused' (the read was refused). Test side only; the app has no hook.
