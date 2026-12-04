@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { settleHistory } from './helpers/sheet';
 import { REFUSE_WRITE, refuseWrite, rowsOf } from './helpers/refuse-write';
+import { fillNewParcel } from './helpers/parcel-add';
 
 // hata-143l (part 3), live build against the e2e MOCK: «Το είδα» on a record the server refused. The line may only leave the owner's view when the dismissal was STORED (outbox status 'dismissed').
 // A refused write used to end as an uncaught rejection: the line stayed, but nothing was said and the owner could not tell «seen» from «nothing happened». Now it says «Κάτι πήγε στραβά. Δοκιμάστε ξανά.», the
@@ -65,9 +66,7 @@ async function liveWithRefusedRecord(page: Page): Promise<string[]> {
     const ops = (JSON.parse(r.request().postData() ?? '{}') as { p_ops: Array<{ op_id: string }> }).p_ops;
     return r.fulfill(json(ops.map((o) => ({ op_id: o.op_id, status: 'rejected', code: '23514', reason: 'harvest blocked: a spray on this planting has an unknown or running waiting (PHI) or re-entry (REI) period' }))));
   });
-  await page.locator('nav.tabs [data-tab="parcels"]').click();
-  await page.locator('main button.btn').first().click();
-  await page.locator('input.input').nth(0).fill('Νέο χωράφι'); await page.locator('input.input').nth(1).fill('0,7');
+  await fillNewParcel(page, 'Νέο χωράφι', '0,7');                                             // q-2v: the add button by its test id, pressed once the previous screen's scroll-restore loop is over
   await page.getByTestId('parcel-save').click();
   await page.evaluate(() => window.dispatchEvent(new Event('online')));                       // a sync round now
   await expect(page.getByTestId('sync-rejected')).toBeVisible({ timeout: 15_000 });

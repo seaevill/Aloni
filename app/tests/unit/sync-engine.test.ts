@@ -51,6 +51,25 @@ describe('the outbox goes to the server', () => {
     expect((await db.outbox.get(ids.get('p3')!))?.status).toBe('dismissed'); // kept: the record is still only on the phone (F6)
   });
 
+  // q-2v (bekçi #1130 NIT 1): `dismissRejected` may delete only what it is for: a refused queued server call (rpc:…, no record on the phone) or an op that is already gone. A pending or acked op is NOT its business:
+  // deleting a pending one loses an unsent record, deleting an acked one drops the phone's proof that the server took it. Today only Rejected.tsx calls it, on refused ops, so this is safe by construction rather than by caller.
+  it('dismissRejected on a pending, an acked or a missing op deletes nothing; on a refused rpc call it removes it', async () => {
+    const db = await newDb();
+    await putMany(db, [{ table: 'parcels', row: parcel('d1'), op: 'insert' }]);
+    await putMany(db, [{ table: 'parcels', row: parcel('d2'), op: 'insert' }]);
+    const [pending, acked] = (await db.outbox.toArray()).sort((a, b) => a.row_id.localeCompare(b.row_id));
+    await db.outbox.update(acked!.op_id, { status: 'acked' });
+    await putRpc(db, F, 'complete_spray_job', 'job1', { p_job: 'job1' });
+    const rpc = (await db.outbox.toArray()).find((o) => o.table.startsWith('rpc:'))!;
+    await db.outbox.update(rpc.op_id, { status: 'rejected', code: '23514', reason: 'the field is locked' });
+    await dismissRejected(db, pending!.op_id);
+    await dismissRejected(db, acked!.op_id);
+    await dismissRejected(db, 'no-such-op');                                                  // missing: nothing to delete, no error
+    expect((await db.outbox.toArray()).map((o) => `${o.row_id}:${o.status}`).sort()).toEqual(['d1:pending', 'd2:acked', 'job1:rejected']);
+    await dismissRejected(db, rpc.op_id);                                                     // the control: a refused rpc call has no record on the phone and is removed
+    expect((await db.outbox.toArray()).map((o) => `${o.row_id}:${o.status}`).sort()).toEqual(['d1:pending', 'd2:acked']);
+  });
+
   it('an op the server did not answer is a refusal (never «sent»), and a network error leaves everything pending', async () => {
     const db = await newDb();
     await putMany(db, [{ table: 'parcels', row: parcel('q1'), op: 'insert' }]);
