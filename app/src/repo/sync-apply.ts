@@ -25,7 +25,9 @@ export async function markRejected(db: AppDB, answers: ReadonlyMap<string, Serve
  */
 export async function dismissRejected(db: AppDB, opId: string): Promise<void> {
   const o = await db.outbox.get(opId);
-  if (o !== undefined && o.status === 'rejected' && !o.table.startsWith(RPC_PREFIX)) await db.outbox.update(opId, { status: 'dismissed' });
+  // hata-143m: a tap is repeatable. If the dismissal already landed but the refresh after it was refused, the screen said «failed» and the owner taps again: a 'dismissed' op is DONE, it is never deleted (it holds the «phone only» mark and the wipe guard).
+  if (o !== undefined && o.status === 'dismissed') { /* already stored: only the refresh below is left */ }
+  else if (o !== undefined && o.status === 'rejected' && !o.table.startsWith(RPC_PREFIX)) await db.outbox.update(opId, { status: 'dismissed' });
   else await db.outbox.delete(opId);
   await refreshPending(db);
 }

@@ -93,6 +93,28 @@ test('fertiliser plan: a refused photo link says «something went wrong», shows
   await leave(page, errors);
 });
 
+// hata-143m (#1126 NIT 1): the photo is stored and linked, then the re-read is refused: the card shows the photo and does NOT say «failed» (picking again would store the same file a second time and leave one image unused).
+test('fertiliser plan photo: the link is stored but the re-read is refused: the photo is shown, no «failed», one stored image, still linked after a reload', async ({ page }) => {
+  await page.addInitScript(REFUSE_WRITE); await page.addInitScript(REFUSE_READ_AFTER_WRITE);
+  const errors = await iphone(page);
+  await setup(page, false);
+  const card = await toPlan(page);
+  await card.getByTestId('fert-add').click();
+  await card.getByTestId('fert-day').fill('20'); await card.getByTestId('fert-text').fill('Ουρία 20 kg/στρ.'); await card.getByTestId('fert-save').click();
+  await expect(card.getByTestId('fert-item')).toHaveCount(1);
+  const before = (await rowsOf(page, 'media')).length;
+  await armReadAfterWrite(page, { store: 'settings', keyPrefix: 'fert_plan:' });
+  await card.locator('input[type=file]').setInputFiles(await png(page, 2));
+  await expect.poll(() => readAfterWriteState(page)).toBe('refused');             // control: the link landed, THEN the read was refused
+  await expect(card.getByTestId('fert-photo')).toBeVisible();
+  expect(await card.getByTestId('save-failed').count()).toBe(0);
+  expect((await rowsOf(page, 'media')).length).toBe(before + 1);                    // one image stored, no copy
+  await page.reload();
+  const again = await toPlan(page);
+  await expect(again.getByTestId('fert-photo')).toBeVisible();
+  await leave(page, errors);
+});
+
 test('fertiliser plan «remove»: the line is gone from the phone but the re-read is refused: the card does not say «failed», the line is gone and the undo is offered', async ({ page }) => {
   await page.addInitScript(REFUSE_WRITE); await page.addInitScript(REFUSE_READ_AFTER_WRITE);
   const errors = await iphone(page);
@@ -107,6 +129,33 @@ test('fertiliser plan «remove»: the line is gone from the phone but the re-rea
   await expect(page.getByTestId('toast')).toBeVisible();                           // the undo is offered (the row is really gone)
   expect(await card.getByTestId('save-failed').count()).toBe(0);
   expect(await card.getByTestId('fert-item').count()).toBe(0);
+  await page.getByTestId('toast').getByRole('button', { name: 'Αναίρεση' }).click();   // hata-143m: the offer is real: the undo brings the line back, once
+  await expect(card.getByTestId('fert-item')).toHaveCount(1);
+  await expect(card.getByTestId('fert-item')).toContainText('Ουρία 20 kg/στρ.');
+  expect(await card.getByTestId('save-failed').count()).toBe(0);
+  await leave(page, errors);
+});
+
+// hata-143m (#1126 SHOULD 2): the remove WRITE itself is refused: no undo is offered (there is nothing to undo), the line stays, the card says «failed»; the next tap removes it and only then the undo comes.
+test('fertiliser plan «remove»: a refused remove offers no undo and keeps the line; the next tap removes it and offers the undo', async ({ page }) => {
+  await page.addInitScript(REFUSE_WRITE);
+  const errors = await iphone(page);
+  await setup(page, false);
+  const card = await toPlan(page);
+  await card.getByTestId('fert-add').click();
+  await card.getByTestId('fert-day').fill('20'); await card.getByTestId('fert-text').fill('Ουρία 20 kg/στρ.'); await card.getByTestId('fert-save').click();
+  await expect(card.getByTestId('fert-item')).toHaveCount(1);
+  await refuseKey(page, 'fert_plan:');
+  await card.getByTestId('fert-remove').click();
+  await expect(card.getByTestId('save-failed')).toHaveText(SAID);
+  expect((await page.getByTestId('toast').allTextContents()).join('')).not.toContain('Διαγράφηκε.');   // read at once, not a retrying check (a toast that goes away by itself would pass one); the «saved» toast of the add may still be up
+  await expect(card.getByTestId('fert-item')).toHaveCount(1);
+  await refuseWrite(page, undefined);
+  await card.getByTestId('fert-remove').click();
+  await expect(card.getByTestId('fert-item')).toHaveCount(0);
+  await expect(page.getByTestId('toast').filter({ hasText: 'Διαγράφηκε.' })).toBeVisible();
+  await page.getByTestId('toast').getByRole('button', { name: 'Αναίρεση' }).click();
+  await expect(card.getByTestId('fert-item')).toHaveCount(1);
   await leave(page, errors);
 });
 
@@ -126,6 +175,36 @@ test('«Λίπανση / Άρδευση» save: the record is stored but the re-
   expect(await card.getByTestId('save-failed').count()).toBe(0);
   await expect(card.getByTestId('work-item')).toHaveCount(1);
   expect(((await setting<unknown[]>(page, 'field_work:')) ?? []).length).toBe(1);
+  await leave(page, errors);
+});
+
+// hata-143m (#1126 SHOULD 1): two records; the one removed is gone from the phone but the re-read is refused: the card shows the other one only, no «failed», and a reload agrees (the fallback must DROP the removed row).
+test('«Λίπανση / Άρδευση» remove: the record is removed but the re-read is refused: one record shown, no «failed», one stored, still one after a reload', async ({ page }) => {
+  await page.addInitScript(REFUSE_WRITE); await page.addInitScript(REFUSE_READ_AFTER_WRITE);
+  const errors = await iphone(page);
+  await setup(page, true);
+  await goTab(page, 'parcels');
+  await page.getByTestId('parcel-open').first().click();
+  const card = page.getByTestId('fieldwork');
+  for (const [form, kg] of [['ουρία', '4,5'], ['νιτρικό', '3']]) {
+    await card.getByTestId('work-add-fertilise').click();
+    await card.getByTestId('work-nform').fill(form); await card.getByTestId('work-nkg').fill(kg);
+    await card.getByTestId('work-save').click();
+    await expect(card.getByTestId('work-form')).toHaveCount(0);
+  }
+  await expect(card.getByTestId('work-item')).toHaveCount(2);
+  await armReadAfterWrite(page, { store: 'settings', keyPrefix: 'field_work:' });
+  await card.getByTestId('work-item').filter({ hasText: 'ουρία' }).getByTestId('work-remove').click();
+  await expect.poll(() => readAfterWriteState(page)).toBe('refused');             // control: the write landed, THEN the read was refused
+  await expect(card.getByTestId('work-item')).toHaveCount(1);
+  await expect(card.getByTestId('work-item')).toContainText('νιτρικό');
+  expect(await card.getByTestId('save-failed').count()).toBe(0);
+  expect(((await setting<unknown[]>(page, 'field_work:')) ?? []).length).toBe(1);
+  await page.reload();
+  await goTab(page, 'parcels');
+  await page.getByTestId('parcel-open').first().click();
+  await expect(page.getByTestId('fieldwork').getByTestId('work-item')).toHaveCount(1);
+  await expect(page.getByTestId('fieldwork').getByTestId('work-item')).toContainText('νιτρικό');
   await leave(page, errors);
 });
 
