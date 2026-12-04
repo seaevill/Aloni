@@ -18,6 +18,7 @@ async function demoWorker(page: Page): Promise<string[]> {
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-worker-view').click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
+  await expect(page.getByTestId('worker-job').first()).toBeVisible();                // q-2p: the screen is up before its nine reads have answered; the cards are drawn only after (q-2g), so count them only once the first one is there
   return errors;
 }
 async function leave(page: Page, errors: string[]): Promise<void> { await page.goto('about:blank'); expect(errors).toEqual([]); }
