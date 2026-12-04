@@ -3,6 +3,8 @@ import { db } from '../db';
 import { clearErrors, formatReport, readErrors, type LoggedError } from '../diag/errorlog';
 import { lang, t } from '../i18n';
 import { APP_VERSION } from '../version';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
 
 // Info → «Αναφορά σφάλματος»: the app's own errors, kept ONLY on this phone. The owner copies a plain-text report and sends it herself; nothing is sent by the app.
 export function ErrorReport() {
@@ -10,7 +12,8 @@ export function ErrorReport() {
   useEffect(() => { void readErrors(db).then(setErrors); }, []);
   const report = () => formatReport(errors, { version: APP_VERSION, ua: navigator.userAgent, lang: lang.value });
   const copy = async () => { const r = report(); setText(r); try { await navigator.clipboard.writeText(r); setCopied('yes'); } catch { setCopied('no'); } };
-  const clear = async () => { await clearErrors(db); setErrors([]); setCopied('idle'); setText(''); };
+  const { busy, failed, submit } = useSubmit(true);   // hata-143l: a refused clear leaves the log as it is and says so
+  const clear = () => submit(async () => { await clearErrors(db); setErrors([]); setCopied('idle'); setText(''); });
   return (
     <section data-testid="error-report">
       <h2>{t('ui.diag.title')}</h2>
@@ -20,7 +23,8 @@ export function ErrorReport() {
       {copied === 'yes' && <p class="msg" role="status" data-testid="error-copied">{t('ui.diag.copied')}</p>}
       {copied === 'no' && <p class="msg error" role="alert">{t('ui.diag.copy.failed')}</p>}
       {text !== '' && <textarea class="input" readOnly rows={6} value={text} data-testid="error-text" onFocus={(e) => (e.target as HTMLTextAreaElement).select()} />}
-      {errors.length > 0 && <button type="button" class="btn secondary" data-testid="error-clear" onClick={() => void clear()}>{t('ui.diag.clear')}</button>}
+      {errors.length > 0 && <button type="button" class="btn secondary" data-testid="error-clear" disabled={busy} onClick={() => void clear()}>{t('ui.diag.clear')}</button>}
+      <SaveFailed failed={failed} />
     </section>
   );
 }
