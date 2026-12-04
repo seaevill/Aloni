@@ -3148,7 +3148,7 @@
       "deneme": 3,
       "son_deneme": {
         "tarih": "2026-12-04",
-        "sonuc": "Üç parçada birleşti; izleyenler hata-143m'de. 1. parça #1124 (26786e7, ONAY 54e2ae6): GoLive `busy` sonsuza dek, wipe reddinde Dexie kapalı kalması, BackupConfirm, ErrorReport. 2. parça #1126 (71acd80, ONAY c699559): ΚΑΕΚ ikinci yazma (form iki yazmadan sonra kapanır, satırın numarası görünür, sonraki dokunuş temizliği bitirir) ve `'nochange'` temizliği; FertPlanCard fotoğraf `useSubmit(true)`; FertPlan kaldırma ve FieldWork kaydet/kaldır yeniden okuma reddinde saklananı gösteriyor (ikinci kayıt yok; UUID dokunuş başına bir kez); kayıt doldurmada satır açılınca eski hata temizleniyor. Main'de 6/6 kırmızı → 6/6, 120/120, ilgili 96/96; bekçi mutasyonları A-D, F kırmızı, E (FieldWork kaldırma yedeği) yeşil → SHOULD. 3. parça #1127 (841f829, ONAY cb73048): Rejected «Το είδα» (`outbox.update` Dexie'de `put` olarak biter; reddedilince satır kalır, kayıt silinmez, op `dismissed` olarak tutulur) ve `useBackupExport.start` reddi söylüyor («tamam» yalnız `confirmBackupSaved`'dan sonra); ortak `rowsOf` test yardımcısı bağlantısını kapatıyor (kapatmazsa wipe testi 20 sn'de kırmızı — gerçek `deleteDatabase`'i engelliyordu); GoLive `ok:false` + reddedilen bayrak testi. Main'de doğru sebeple kırmızı → 3/3; `rowsOf` kullanan 77/77 + live 7/7.",
+        "sonuc": "Üç parçada birleşti; izleyenler hata-143m'de. 1. parça #1124 (26786e7, ONAY 54e2ae6): GoLive `busy` sonsuza dek, wipe reddinde Dexie kapalı kalması, BackupConfirm, ErrorReport. 2. parça #1126 (71acd80, ONAY c699559): ΚΑΕΚ ikinci yazma (form iki yazmadan sonra kapanır, satırın numarası görünür, sonraki dokunuş temizliği bitirir) ve `'nochange'` temizliği; FertPlanCard fotoğraf `useSubmit(true)`; FertPlan kaldırma ve FieldWork kaydet/kaldır yeniden okuma reddinde saklananı gösteriyor (ikinci kayıt yok; UUID dokunuş başına bir kez); kayıt doldurmada satır açılınca eski hata temizleniyor. Main'de 6/6 kırmızı → 6/6, 120/120, ilgili 96/96; bekçi mutasyonları A-D, F kırmızı, E (FieldWork kaldırma yedeği) yeşil → SHOULD. 3. parça #1127 (841f829, ONAY cb73048): Rejected «Το είδα» (`outbox.update` Dexie'de `put` olarak biter; reddedilince satır kalır, kayıt silinmez, op `dismissed` olarak tutulur) ve `useBackupExport.start` reddi söylüyor («tamam» yalnız `confirmBackupSaved`'dan sonra); ortak `rowsOf` test yardımcısı bağlantısını kapatıyor (kapatmazsa wipe testi 20 sn'de kırmızı — gerçek `deleteDatabase`'i engelliyordu); GoLive `ok:false` + reddedilen bayrak testi. Main'de iki test doğru sebeple kırmızı (GoLive `ok:false` testi main'de yeşil: doğru koda yeni kapsam), head'de 3/3; `rowsOf` kullanan 77/77 + live 7/7.",
         "pr": 1127
       },
       "gosterim": false
@@ -3160,7 +3160,23 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1130, 487ec3d; bekçi ONAY f1e8132). (1) `dismissRejected` idempotent değildi — ÇALIŞTIRILARAK KANITLANDI: canlı (mock) test `live-write-refused-143l3.spec.ts:110` main'de `:125`'te kırmızı (ikinci dokunuş `dismissed` op'unu sildi: `['parcels:dismissed']` → `[]`); op kaydın «yalnız telefonda» işaretini ve silme korumasını tutuyor (`unsentOps` `heldDismissed`'i sayıyor; op giderse sunucunun almadığı kayıt varken telefon silinebilirdi). Düzeltme: zaten `dismissed` olan op tamam sayılır, yalnız yenilenir; rpc ve eksik op silme dalı kaldı. Bekçi M3 (`heldDismissed` sayımdan çıkar) kırmızı → silme koruması gerçekten testte. (2) FieldWork kaldırma + reddedilen yeniden okuma testi (mutasyon E kırmızı). (3) Fert kaldırma testi geri almayı tıklayıp satırın döndüğünü görüyor + reddedilen kaldırma testi (C, C2 kırmızı). (4) Fert fotoğraf bağlantısı inip okuma reddedilirse saklanan fotoğraf gösteriliyor, dosya ikinci kez saklanmıyor (main'de `:109` kırmızı). (5) İki sekmede silme engellenmiyor — ÇÜRÜTÜLDÜ, test sabitliyor (`versionchange`). Ertelenen: #1126 NIT 3 (art arda iki ret). Bekçi SHOULD 1 → q-2v; NIT 1 (`else` dalı pending/acked siler, bugün ulaşılamaz) → q-2v.",
+        "pr": 1130
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2v",
+      "baslik": "[Test kararlılığı + küçük koruma] (1) `live-write-refused-143l3.spec.ts:77` kurulumu (:69-70, `main button.btn` `.first()`, `input.input` `.nth()`) yük altında ara sıra yanlış öğeye basıyor (#1130 bekçisi: `--workers=4` main'de 1/30 ve head'de 1/30; ekran görüntüsünde «Νέο χωράφι» arama kutusuna yazılmış). Kanıtla, sonra test tarafında düzelt (seçici/test kimliği, uygulama sinyali; zaman aşımı/yeniden deneme yok). Neden bir UYGULAMA davranışıysa (örn. ekran değişince kaydırma) ayrıca kırmızı test + uygulama düzeltmesi ayrı iş olarak. (2) #1130 NIT 1: `dismissRejected` `else` dalı pending/acked op'u da siliyor (bugün ulaşılamaz) — yalnız rpc ya da eksik op silinsin, birim testiyle.",
+      "kaynak": "#1130 bekçi SHOULD 1 ve NIT 1, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -3204,9 +3220,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "(a) GÖRSEL: [Önizleme] PR #1131 açık, bekçi ONAY b7ff692; BİRLEŞTİRME BORA'NIN (karar 7). Karışık durumda alt cümle 700 → 400 ağırlık (`cut-empty` referansı), kartta üst/alt boşluk 0 → 4 px, satır 61,6 → 69,6 px (56–72 içinde); yalnız `ds.css`, mevcut tokenlar. Önce/sonra resimleri Bora'ya gönderildi. AÇIK: uzun ürün listesinde satır main'de 84 px, bu PR ile 92 px — 56–72 bandının dışında (band yalnız testlerde yazılı; #1121 ile doğdu). Bekçi ve sağ kol önerisi: #1131'i birleştir, uzun listeyi cümleyi kısaltarak çöz ve bunu (b) ile TEK Yunanca kararda birleştir (karar 5). (b) YUNANCA: «είδη»/«προϊόντα», n=1 çoğul, cümle 69 harf ve 375 px'te 2 satır — Bora kararı bekleniyor. Bekçi NIT: `:has()` kapsamını ve ürün satırının kalın kaldığını sabitleyen test yok.",
+        "pr": 1131
+      },
       "gosterim": false
     },
     {
@@ -3216,9 +3236,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "calisiyor",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "[Önizleme] PR #1129 açık, bekçi ONAY 502e189; BİRLEŞTİRME BORA'NIN (karar 6, 2026-12-04 akşam soruldu). Ölçüm (main, 375 px, Chromium): veri gelirken üç basılabilir düğme kayıyor — `open-customers` 227→2808 px, `store-row` 1124→2249, `today-cut7-big` 1520→2683 (yaklaşık 110 ms). Düzeltme: sekme gövdesi tüm okuyucular verisini okuyana dek (hata-110 `useReader`/`dataSettled` üstüne `useSettled`, 1,5 sn tavan) `opacity:0` + `inert`, sonra tek seferde açılır; yerleşmiş ekran main ile md5 aynı. Yeni spec her karede her basılabilir düğmeyi ölçer (≤1 px, `settleLayout` yok): main kırmızı, head 20/20; bekçi probe'u 30 öğenin hiçbiri kaymıyor. Boş an: CPU x1 ~0,12 sn, x4 0,39 sn, x8 0,73 sn, tavan 1,5 sn (WebKit'te ölçülmedi). Okuma reddinde gövde açılıyor. Bekçi SHOULD 1: kaydedilmemiş okuma testte rastlantısal (M1b 7/10 yeşil) → deterministik koruma; SHOULD 2: yükleme anı hissi değiştiği için [Önizleme]; SHOULD 3: WebKit süresi ölçülmedi; NIT: DECISIONS satırı «visibility» diyor, kod `opacity+inert`; `aria-busy` yok.",
+        "pr": 1129
+      },
       "gosterim": false
     },
     {
