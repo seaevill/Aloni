@@ -2548,9 +2548,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1064, fb91bf9, ilk turda ONAY). Sayım (geliştirici, 45 CI koşusu): hata-99:26 11 koşuda ilk denemede düştü; #1054 öncesi 26'da 7, sonrası 19'da 5 (q-2g sıklığı düşürmedi). Kök neden Chromium'da KANITLANDI: not kutusu (TomorrowNotes) kendi iki okumasından sonra EN SON geliyor; düşen karede kaydırma anında scrollHeight 2303, note-text yok, sonra +224 px (2527), scrollY eski maksimumda (geliştirici probe'u). Bekçi sayımı: değişmemiş spec 5/480 (hep Yunanca), düzeltmeyle 480/480. Uygulama kusuru değil: hata-99 koruması yalnız CSS (styles.css:259), not son düğmenin üstünde kalır, geç bölüm doğru ve «not yok» demez. Düzeltme yalnız test: demo-banner'dan sonra note-text görünür beklenir; iddialar aynı. CI dd6f78e'de ✘ yok (tek koşu, kanıt değil). BLOCKERS q-2g satırı açık: #1054 ve #1064 sonrası 5 temiz WebKit main koşusu. Kanıtlanmayan: WebKit'teki 11 düşüşün hepsinin aynı sıra olduğu; rec-today'in hep not kutusundan önce geldiği.",
+        "pr": 1064
+      },
       "gosterim": false
     },
     {
@@ -2760,9 +2764,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1063, 3e68466, ilk turda ONAY). Eski «aloni-farm» DB göçü (migrateLegacyDb) try/catch, migrateUnkeyedOrders .catch ile sarıldı: çiftliği bilmek için gerekmeyen bu iki göçün hatası artık uygulamayı hata bandında durdurmaz, sonraki açılışta yeniden denenir; settings/farms/outbox okunamazsa hâlâ hata bandı (settings-unreadable 6/6). Kırmızı önce: legacy-db-unreadable.spec.ts (test tarafında gerçek eski Dexie v2 aloni-farm kurulup açılışı reddedilir) main'de 2/2 kırmızı, PR 20/20 (bekçi). Eski veri korunur: Dexie.delete en son ve yalnız realRows===0 iken; yalnız settings satırları put ile ve yoksa kopyalanır (çift satır yok). migrateUnkeyedOrders idempotent (bekçi kodla doğruladı: çiftlik anahtarı boşsa kopyalar, sonra eskiyi siler; tüm blob, ekleme yok → çift sipariş yok); kendi testi yok (settings hata-139 okumalarını bozmadan kırılamıyor). Açılış: boot-repair, first-screen, shell, first-load-budget, update-*, live-* 57/57; bütçe değişmedi.",
+        "pr": 1063
+      },
       "gosterim": false
     },
     {
