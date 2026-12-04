@@ -3129,8 +3129,12 @@
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "calisiyor",
-      "deneme": 0,
-      "son_deneme": null,
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "1. parça birleşti (#1117, c7136e1; bekçi ONAY f3c48b6): yedi geri alma yolu (ekim, tarla, ürün, tekrarlanan iş, Ταμείο iptali, AnalysisForm, ParcelCut `cut-undo`) main'de sessizdi (bildirim dokununca kapanıyor, `void s.onUndo()` reddi kayboluyordu). Toast reddedilen geri almada aynı bildirimi «Κάτι πήγε στραβά. Δοκιμάστε ξανά.» (mevcut `state.error`, `role=\"alert\"`) ve aynı «Αναίρεση» düğmesiyle 5 sn geri getiriyor, sonraki dokunuş yeniden deniyor; ParcelCut `useSubmit(true)` + `<SaveFailed>`; Ταμείο geri yükleme kimliği geri alma başına bir kez üretiliyor (append-only `restoreOf` satırı, tutar değişmiyor; `appendMoney` aynı kimliği reddediyor). Aynı Toast yolundan CropPace ve işçi `showHeldUndo` da geçiyor. Kırmızı önce (bekçi kendi derlemesi): main 7/7 kırmızı doğru sebeple → 7/7, 140/140; bekçi M1 (Toast reddi yutar) 6/7 kırmızı. 2. parça çalışıyor: Rejected:25, ayar işleyicileri, kayıt doldurma bayrağı + #1117 bekçi SHOULD 1 (kimlik-bir-kez değişikliğini koruyan test yok: M2 yeşil kaldı), SHOULD 2 (`Money.append` yazma inip `reload` okuması reddedilirse satır girmiş ama «Κάτι πήγε στραβά» görünüyor; yeniden deneme yinelenen kimlik reddiyle yine hata gösteriyor), SHOULD 3 (Ρυθμίσεις demo kaldırma geri almasının hatası başka sekmede görünmüyor), NIT (aria iki kez okuma, ParcelCut yorum satırı).",
+        "pr": 1117
+      },
       "gosterim": false
     },
     {
@@ -3140,6 +3144,22 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1118, 72db6fd; bekçi ONAY de64132). Neden test tarafında, uygulama kusuru DEĞİL: iptalden sonra kayıtta `days: {}` ve iptal satırı `cancelled` içinde; Σήμερα `loads-line`'ı bilerek ekranda tutuyor (hata-110) ve «Δεν υπάρχουν παραγγελίες για αύριο.» (`data-state=\"none\"`) yazıyor; eski `toHaveCount(0)` yalnız ilk okuma bitmeden önceki anda geçiyordu. Kanıt: Chromium main'de eski iddia 5/10 (geliştirici) ve 10/20 (bekçi) kırmızı, hepsi Expected 0 / Received 1; 1,5 sn beklemeli probe 6/6 «none» satırı, Dexie haftalık toplam 0; WebKit CI iş 145194261856 (#1116 145eecc) hata anı görüntüsü aynı «none» düğmesi. Düzeltme (yalnız test): satır `data-state=none` + «none» metni + «Σπανάκι» yok; zaman aşımı/yeniden deneme yok; 40/40 ve 20/20. Mutasyonlar: geliştirici (`tomorrowBoard` iptalleri sayar) 5/5 kırmızı; bekçi M-A (yalnız `useLoads` iptalleri geri ekler; dağıtım kontrolü bunu yakalayamazdı) 4/4 kırmızı → güçlendirme, gevşetme değil (QUALITY 3b). Bekçi NIT 1'den yeni iş: hata-147.",
+        "pr": 1118
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-147",
+      "baslik": "[Veri doğruluğu, kanıtlanmadı; önce kırmızı test] Σήμερα'daki yükleme satırı (`LoadsBoard.tsx` `LoadsLine`, satır 105-108) metnini yalnız ekim eşlemesi olan ürünlerden kuruyor (`orderedList(loads.rows)`); `tomorrowBoard` ise eşlenmemiş ürünleri ayrıca sayıyor (`unmapped`, `hasOrders`). Kod okumasına göre yarının TÜM siparişleri eşlenmemiş ürünlerdeyse satır «Δεν υπάρχουν παραγγελίες για αύριο.» (`data-state=\"none\"`) diyor — sipariş VAR iken «yok» demek; «{n} προϊόντα χωρίς αντιστοίχιση…» notu yalnız pano sayfasında (`tomorrow-unmapped`). Karışık durumda da satır eşlenmemişleri hiç anmıyor. Önce gerçek senaryoyla kırmızı test (eşlenmemiş ürünlü yarın siparişi → satır «yok» dememeli); düzeltme mevcut metinlerle (`tomorrow.unmapped`) yapılabiliyorsa yap, yeni Yunanca metin gerekirse dur ve Bora'ya sor. Kural: uygulama bilmediğini «yok» diye söylemez.",
+      "kaynak": "#1118 bekçi NIT 1 + sağ kol kod okuması, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
