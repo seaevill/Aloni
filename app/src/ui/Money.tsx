@@ -59,7 +59,8 @@ export function Money({ onBack }: { onBack: () => void }) {
   const cancel = async (e: MoneyEntry) => {
     const v = voidOf(e, crypto.randomUUID(), new Date().toISOString());
     await append(v); setView({ kind: 'main' });
-    showUndo(t('ui.money.cancelled'), () => append(restoreOf(v, crypto.randomUUID(), new Date().toISOString())));
+    const restoreId = crypto.randomUUID();   // one id per undo: a retry after a refused write can never add a second restore row (appendMoney refuses a duplicate id)
+    showUndo(t('ui.money.cancelled'), () => append(restoreOf(v, restoreId, new Date().toISOString())));
   };
   const settle = async (e: MoneyEntry) => { await append(settleOf(e, crypto.randomUUID(), new Date().toISOString())); setView({ kind: 'main' }); };
   const owed = owedByCustomer(rows);
