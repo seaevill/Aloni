@@ -18,3 +18,17 @@ export const refuseWrite = (page: Page, spec: Refusal | undefined): Promise<void
 
 /** The rows of one object store, read straight from IndexedDB. */
 export const rowsOf = <T = Record<string, unknown>>(page: Page, store: string): Promise<T[]> => page.evaluate((s) => new Promise<T[]>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction(s).objectStore(s).getAll(); q.onsuccess = () => res(q.result as T[]); }; }), store);
+
+// hata-143k part 2: a write that LANDS and a read that is refused right after it. `REFUSE_READ_AFTER_WRITE` (init script) + `armReadAfterWrite(page, { store, keyPrefix })`: the next put of a row whose key starts with `keyPrefix` is stored as usual;
+// the first `get` of that same key after it is refused (once). `readAfterWriteState` says how far it got: 'armed' (nothing yet), 'landed' (the write is in) or 'refused' (the read was refused). Test side only; the app has no hook.
+export const REFUSE_READ_AFTER_WRITE = `(() => {
+  const spec = () => { try { return JSON.parse(sessionStorage.getItem('__readAfterWrite') || 'null'); } catch (e) { return null; } };
+  const set = (s) => sessionStorage.setItem('__readAfterWrite', JSON.stringify(s));
+  const match = (s, store, key) => s && store.name === s.store && typeof key === 'string' && key.startsWith(s.keyPrefix);
+  const put = IDBObjectStore.prototype.put;
+  IDBObjectStore.prototype.put = function (value) { const s = spec(); const r = put.apply(this, arguments); if (s && s.state === 'armed' && match(s, this, value && value.key)) set({ ...s, state: 'landed' }); return r; };
+  const get = IDBObjectStore.prototype.get;
+  IDBObjectStore.prototype.get = function (key) { const s = spec(); if (s && s.state === 'landed' && match(s, this, key)) { set({ ...s, state: 'refused' }); throw new DOMException('read refused by the test', 'UnknownError'); } return get.apply(this, arguments); };
+})();`;
+export const armReadAfterWrite = (page: Page, spec: { store: string; keyPrefix: string }): Promise<void> => page.evaluate((s) => sessionStorage.setItem('__readAfterWrite', JSON.stringify({ ...s, state: 'armed' })), spec);
+export const readAfterWriteState = (page: Page): Promise<string> => page.evaluate(() => { try { return JSON.parse(sessionStorage.getItem('__readAfterWrite') || 'null')?.state ?? 'off'; } catch { return 'off'; } });

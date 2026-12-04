@@ -35,11 +35,12 @@ function resume(): void { const s = toast.value; if (s && !s.commit) { clearTime
 
 export function Toast() {
   const s = toast.value;
-  const undo = () => { if (!s) return; clearTimeout(timer); toast.value = null; void runUndo(s); };
+  // a second tap in the same moment finds the toast already taken: one undo, one write
+  const undo = () => { if (!s || toast.value !== s) return; clearTimeout(timer); toast.value = null; void runUndo(s); };
   const whereKey = s?.where ? savedWhereNow() : undefined;
   return (
     <>
-      <div class="sr-only" aria-live="polite" aria-atomic="true" data-testid="toast-live">{s?.text}{whereKey && ` ${t(whereKey)}`}</div>
+      <div class="sr-only" aria-live="polite" aria-atomic="true" data-testid="toast-live">{!s?.failed && s?.text}{whereKey && ` ${t(whereKey)}`}</div>
       {s && (
         <div class="toast" data-testid="toast" onFocusIn={pause} onFocusOut={resume}>
           <span role={s.failed ? 'alert' : undefined} data-testid={s.failed ? 'toast-failed' : undefined}>{s.text}{whereKey && <small class="toast-where" data-testid="toast-saved-where">{t(whereKey)}</small>}</span>

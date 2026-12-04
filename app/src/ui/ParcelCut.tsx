@@ -16,8 +16,8 @@ export const METHOD_KEYS: Record<CutMethod, I18nKey> = { shredder: 'ui.cut.metho
 export function ParcelCut({ parcelId, cuts, onChange }: { parcelId: string; cuts: readonly CutRecord[]; onChange: () => void }) {
   const today = athensToday(new Date()) ?? '1970-01-01';
   const [open, setOpen] = useState(false); const [method, setMethod] = useState<CutMethod>('shredder'); const [day, setDay] = useState(today);
-  const { busy, failed, submit } = useSubmit(true);
-  const undoing = useSubmit(true);   // hata-143k: «Αναίρεση» of the last cut says so when its write is refused (the cut stays, the button stays)   // hata-143j: a refused write used to be swallowed; the form stays open with what was chosen and says so
+  const { busy, failed, submit } = useSubmit(true);   // hata-143j: a refused write used to be swallowed; the form stays open with what was chosen and says so
+  const undoing = useSubmit(true);   // hata-143k: «Αναίρεση» of the last cut says so too when its write is refused (the cut stays, the button stays)
   const sprout = resprout(cuts, parcelId, today);
   const save = async () => { await addCut(db, activeFarm.value, { parcel_id: parcelId, day, method }, crypto.randomUUID()); setOpen(false); onChange(); };   // the Save button is disabled for a bad day, so a throw here is a refused write
   const mine = cuts.filter((c) => c.parcel_id === parcelId).sort((a, b) => b.day.localeCompare(a.day));
