@@ -2686,6 +2686,18 @@
       "gosterim": false
     },
     {
+      "id": "q-2t",
+      "baslik": "[Test kararlılığı, neden KANITLANMADI] write-refused-owner-records.spec.ts:113 («customer orders…», retries 0) PR #1112 bcda523'te WebKit CI'da KALICI kırmızı (e2e shard 3/3, iş 145154897639): satır 117 `getByTestId('customer-add').click()` 60 sn'de bulunamadı (`openCustomers` = openOrders + `open-customers` tıklaması sonrasında). PR bu spec'e, yardımcılarına ve müşteriler ekranına dokunmuyor; yerelde Chromium 10/10 yeşil; main'in kendi CI'ı yeşildi; ee8f056'daki taze koşuda geçti (kanıt değil). Kanıtla (CI günlüğündeki hata anı görüntüsü; gerekirse [probe, do not merge] PR); uygulama kusuruysa (kişi «yeni müşteri»ye ulaşamıyorsa) önce kırmızı test; test yarışıysa uygulamanın sinyalini bekle; gevşetme, zaman aşımı, yeniden deneme yok.",
+      "kaynak": "#1112 bcda523 bekçi, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
       "id": "q-2r",
       "baslik": "[Test kararlılığı, #1093'ü engelliyor] live-accessibility.spec.ts:5 [live] (axe, 375 px) #1093 e03aaa1'de İKİ DENEMEDE DE kırmızı (e2e shard 3/3, iş 145004490008; 3,3 sn ve 4,1 sn): axe `color-contrast` ihlali `.ds-appbar-small` («Ρυθμίσεις και σύνδεση» ekranı); #1094 c9fca51'de (iş 144985897313) ilk denemede kırmızı, yeniden denemede yeşil; main 00b443f'in koşusunda düşmedi. PR'lar bu spec'e ve bu ekrana dokunmuyor. Kod: `app/src/ui/ds/ds.css:142-143` küçük başlık `opacity:0; visibility:hidden; transition:opacity var(--dur-2)`, `data-shown=yes` olunca görünür olur (AppBar.tsx:50). Kanıtlanmamış tahmin: axe solma geçişinin ortasında ölçüyor (görünür ama yarı saydam = düşük karşıtlık). Kanıtla (CI günlüğü, gerekirse [probe, do not merge] PR). Test yarışıysa: uygulamanın sinyalini bekle (geçiş bitti) ya da spec'te `reducedMotion: 'reduce'` (uygulama `prefers-reduced-motion`'da geçişi zaten kapatıyor, ds.css:155) — axe kuralı kapatılmaz, iddia aynı, yeniden deneme yok. Bitmiş hâlde de karşıtlık düşükse gerçek uygulama hatası → renk düzeltmesi. Mutasyon: küçük başlığın rengi gerçekten düşük karşıtlığa çekilince test kırmızı kalmalı.",
       "kaynak": "#1093 e03aaa1 bekçi, sağ kol kod okuması, 2026-12-04",
@@ -3093,6 +3105,22 @@
       "id": "hata-143j",
       "baslik": "[Veri bütünlüğü, düşük] hata-143i'nin kalanı (#1110 ertelenenler): (1) Rejected:25 `void dismissRejected()` (yalnız bir satırı kaldırır; canlı derleme ve `outbox.update` reddi gerekir — refuse-write yardımcısı put/add'i kapsıyor, update'i değil); (2) ayar türü işleyiciler (Info:38, SettingsBox:26, Readiness:45/48/49, TargetBlock, KaekCard, FertPlanCard, FieldWorkCard, BackupConfirm, ErrorReport, AccountSheet, GoLive); (3) ParcelCut'taki sessiz `catch {}`; (4) showUndo geri yüklemeleri (Ταμείο iptal geri al, AnalysisForm geri al); (5) tohum kartı ve tekrarlanan işlerin silme düğmeleri; (6) ProductForm ve ObservationForm fotoğraf `pick`'leri; (7) TomorrowNotes'un telefon notlarını sunucuya ilk taşıması (yarıda ret bazı notları taşınmış bırakır, yeniden deneme ConstraintError); (8) kayıt doldurma hata bayrağı satırlar arasında paylaşılıyor (Ταμείο listesiyle aynı NIT). Her biri: önce okuyup sınıflandır, önce kırmızı test, mevcut metin, 450 satır; parçalara bölünür.",
       "kaynak": "#1110 ertelenenler + bekçi NIT, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "1. parça birleşti (#1112, f04d0e3; içerik ONAY bcda523, ana dal birleştirmesinden sonra ONAY ee8f056); kalanlar hata-143k. (1) TomorrowNotes telefon notlarının sunucuya ilk taşınması: main'de yarıda ret bir notu sunucuda bırakıyor, yeniden deneme ConstraintError veriyor, kalanlar hiç taşınmıyordu → yeni `moveLocalNotes` (app/src/owner-records/move-notes.ts) taşınmamış notları TEK putMany işleminde yazar ([day_notes, outbox, settings], içeride Dexie dışı bekleme yok), sunucuda olan kimlikleri atlar (`db.day_notes.bulkGet`), telefon kopyasını yalnız yazma tamamlandıktan sonra siler; ret mevcut «Κάτι πήγε στραβά…» ile söylenir, sonraki yüklemede yeniden dener. Bekçi probe'ları: telefon kopyası silme reddi → 2 not sunucuda, kopya yerinde, yeniden deneme kopyayı siler, 2 not/2 op (kayıp ve çift yok); B notu reddi → 0 not/0 op (ya hep ya hiç); mutasyonlar (kopyayı yazmadan önce sil / not başına ayrı putMany) birim testini kırmızı yapar. (2) ProductForm/ObservationForm fotoğraf seçimi zaten doğru: storePhoto atmaz, formlar kendi «Δεν αποθηκεύτηκε η φωτογραφία»sını gösterir (testler main'de de yeşil). (3) Tohum kartı ve tekrarlanan iş silme, (4) ParcelCut (sessiz `catch {}` kalktı), (5) Workers:93 yeni işçi ekleme (useSubmit() reddi kaçırıyordu) → useSubmit(true)/<SaveFailed>. Kırmızı önce (bekçi kendi derlemesi): main'de 4 kırmızı + 2 fotoğraf yeşil → 6/6, --repeat-each=20 120/120; birim 4/4. CI ee8f056'da yeşil; bcda523'te bu PR'ın dokunmadığı write-refused-owner-records:113 kırmızıydı → q-2t. Bekçi NIT: notlar artık tek outbox grubu (sunucu birini reddederse grup birlikte reddedilir — ya hep ya hiç niyetiyle uyumlu).",
+        "pr": 1112
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-143k",
+      "baslik": "[Veri bütünlüğü, düşük] hata-143j'nin kalanı (#1112 ertelenenler): (1) Rejected:25 `void dismissRejected()` (canlı derleme ve `outbox.update` reddi gerekir; refuse-write yalnız put/add'i kapsıyor); (2) ayar türü işleyiciler: Info:38, SettingsBox:26, Readiness:45/48/49, TargetBlock, KaekCard, FertPlanCard, FieldWorkCard, BackupConfirm, ErrorReport, AccountSheet, GoLive; (3) altı showUndo geri yüklemesi: ekim, tarla, ürün geri al, tekrarlanan iş geri getir, Ταμείο iptal geri al, AnalysisForm geri al; (4) ParcelCut'taki `cut-undo` (`removeCut(...).then(onChange)`, aynı korumasız kalıp); (5) kayıt doldurma hata bayrağı satırlar arasında paylaşılıyor. Her biri: önce okuyup sınıflandır, önce kırmızı test (seçici rol/ad ya da test kimliğiyle, `--repeat-each=20 --workers=2`), mevcut metin, 450 satır; parçalara bölünür.",
+      "kaynak": "#1112 ertelenenler + #1111 bekçi notu, 2026-12-04",
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
