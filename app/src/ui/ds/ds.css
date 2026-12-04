@@ -216,6 +216,7 @@ button.row.tasks-counts { display:flex; width:100%; padding:0 var(--sp-14); back
 /* dv-10: the loads line closes the Κοπή block: one row, one tap to the board */
 .loads-line { margin-top:var(--sp-8); }
 .loads-text { display:flex; align-items:center; gap:var(--sp-8); min-width:0; }
+.loads-unmapped { display:block; }
 .loads-ico { display:inline-flex; flex:none; color:var(--warn); }
 
 /* Quick add: the round «＋» in the thumb zone */
