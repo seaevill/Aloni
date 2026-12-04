@@ -101,7 +101,9 @@ jobs:
           fi
         working-directory: app
       - name: E2E at 375 px (WebKit), one third of the files
-        run: npx playwright test --trace off --retries=0 --fully-parallel --repeat-each=40 tests/e2e/q2m-probe.spec.ts tests/e2e/notes-read-failed.spec.ts --shard=${{ matrix.shard }}/3
+        run: |
+          nproc; for i in 1 2 3 4; do (timeout 900 sh -c 'while :; do :; done' &); done   # PROBE: a loaded runner, like the full shard that failed
+          npx playwright test --trace off --retries=0 --fully-parallel --repeat-each=60 tests/e2e/q2m-probe.spec.ts tests/e2e/notes-read-failed.spec.ts --shard=${{ matrix.shard }}/3
         working-directory: app
       - name: Performance report (size and first load; only WARNS, never fails)
         if: always() && matrix.shard == 1
