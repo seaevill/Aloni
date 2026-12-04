@@ -43,6 +43,7 @@ test('phone-only order: the write passes and the read-back is refused -> saved, 
   await page.getByTestId('order-save').click();
   await expect(page.getByTestId('order-saved')).toBeVisible();
   await expect(failed(page)).toHaveCount(0);
+  await expect(page.getByTestId('orders-list-failed')).toBeVisible();   // saved, but the list could not be read back: said, not a clean «saved»
   await expect(page.getByTestId('order-crates')).toHaveValue('');
   await refuseRead(page, undefined);
   await page.getByTestId('order-save').click();                       // the second tap: nothing typed, nothing to add
@@ -62,11 +63,30 @@ test('phone-only order: the order file is written and the crop map is refused ->
   await refuseWrite(page, { store: 'settings', keyPrefix: 'klouves_cropmap:' });
   await page.getByTestId('order-save').click();
   await expect(failed(page)).toBeVisible();
+  expect(await sumOf(page)).toEqual([]);                              // the order file and the crop map are ONE transaction: a refused map write leaves no half order
   await expect(page.getByTestId('order-crates')).toHaveValue('12');
   await refuseWrite(page, undefined);
   await page.getByTestId('order-save').click();
   await expect(page.getByTestId('order-saved')).toBeVisible();
   expect(await sumOf(page)).toEqual([12]);
+  await leave(page, errors);
+});
+
+test('phone-only order: the FIRST read-back (the order file) is refused -> a different order for the same client, crop and day is added to the stored 12 (15), not written over it; the list says it could not be read', async ({ page }) => {
+  const errors = await open(page, false);
+  await page.getByTestId('order-crates').fill('12');
+  await refuseRead(page, { store: 'settings', keyPrefix: 'klouves_orders:', skip: 1 });   // skip 1: the read inside the write; the read-back after it is refused
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('order-saved')).toBeVisible();
+  await expect(page.getByTestId('orders-list-failed')).toBeVisible();
+  await expect(page.getByTestId('customer-orders-none')).toBeVisible();   // the screen's copy is still empty
+  await refuseRead(page, undefined);
+  await page.getByTestId('order-crates').fill('3');
+  await page.getByTestId('order-save').click();
+  await expect(page.getByTestId('order-saved')).toBeVisible();
+  expect(await sumOf(page)).toEqual([15]);                                // the sum comes from the stored 12, never from the stale empty list
+  await expect(page.getByTestId('customer-order')).toContainText('15 κλούβες');
+  await expect(page.getByTestId('orders-list-failed')).toHaveCount(0);
   await leave(page, errors);
 });
 
@@ -77,6 +97,7 @@ test('server order: the write passes and the read-back is refused -> saved, no �
   await page.getByTestId('order-save').click();
   await expect(page.getByTestId('order-saved')).toBeVisible();
   await expect(failed(page)).toHaveCount(0);
+  await expect(page.getByTestId('orders-list-failed')).toBeVisible();   // saved, but the list could not be read back: said, not a clean «saved»
   await expect(page.getByTestId('order-crates')).toHaveValue('');
   await refuseRead(page, undefined);
   await page.getByTestId('order-save').click();                       // the second tap: nothing typed, nothing to add (it used to hit the same row and say «not saved»)
@@ -87,7 +108,7 @@ test('server order: the write passes and the read-back is refused -> saved, no �
   await expect(page.getByTestId('order-saved')).toBeVisible();
   await expect(page.getByTestId('customer-order')).toHaveCount(2);
   expect((await rowsOf<{ crates_str: string }>(page, 'customer_orders')).map((r) => r.crates_str).sort()).toEqual(['12', '3']);
-  // the refused read of `customers` also reaches the other mounted screens that read the orders without a guard (not part of this item): only that injected refusal may show up as a page error, nothing else
+  // the refused read of `customers` also reaches the other mounted screens that read the orders without a guard (not part of this item): only that injected refusal (a DOMException named UnknownError: Chromium prints «UnknownError: v», WebKit «Unhandled Promise Rejection: UnknownError: read refused by the test») may show up as a page error, any other error fails
   await page.goto('about:blank');
-  expect(errors.filter((e) => !e.startsWith('UnknownError'))).toEqual([]);
+  expect(errors.filter((e) => !e.includes('UnknownError'))).toEqual([]);
 });

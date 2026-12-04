@@ -1,7 +1,7 @@
 import type { AppDB } from '../db/schema';
 import { delLocal, putLocal } from '../repo';
 import type { KlouvesOrders } from './klouves';
-import { addCustomerOrder, keepOwnLines } from './customers';
+import { addCustomerOrder, keepOwnLines, type AddOrderResult, type CustomerOrderInput } from './customers';
 import { serverRecordsOn } from '../owner-records/mode';
 import { moveLocalOwnerRecords } from '../owner-records/migrate';
 import { athensDayOf, nextDay } from './tomorrow';
@@ -32,6 +32,17 @@ export async function loadOrders(db: AppDB, farmId: string): Promise<{ orders: K
   return { orders: o, map: m };
 }
 export async function saveOrders(db: AppDB, farmId: string, orders: KlouvesOrders, map: Record<string, string>): Promise<void> { await putLocal(db, ordersKey(farmId), orders); await putLocal(db, mapKey(farmId), map); }
+/** hata-143h: the phone-only add. The new sum is built from what is STORED now, read inside the same Dexie transaction that writes it (the order file and the crop map together, or neither), never from the screen's copy: a screen
+ * that could not read the list back (or an older copy) must not turn 12 saved crates into 3. */
+export async function addLocalOrder(db: AppDB, farmId: string, input: CustomerOrderInput): Promise<AddOrderResult> {
+  return db.transaction('rw', db.settings, async () => {
+    const o = (await db.settings.get(ordersKey(farmId)))?.value as KlouvesOrders | undefined ?? { products: [], weeks: {}, skipped: 0, days: {}, clients: [] };
+    const m = ((await db.settings.get(mapKey(farmId)))?.value as Record<string, string> | undefined) ?? {};
+    const r = addCustomerOrder(o, m, input);
+    if (r.ok) { await db.settings.put({ key: ordersKey(farmId), value: r.orders }); await db.settings.put({ key: mapKey(farmId), value: r.map }); }
+    return r;
+  });
+}
 export async function saveMap(db: AppDB, farmId: string, map: Record<string, string>): Promise<void> { await putLocal(db, mapKey(farmId), map); }
 
 /** An import made before this change sat under one unkeyed key: it belongs to the REAL farm (never to the demo). */
