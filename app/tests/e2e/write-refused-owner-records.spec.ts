@@ -94,7 +94,7 @@ test('customers: a refused new customer keeps the typed name and phone, says so;
   const errors = await demo(page);
   await page.locator('nav.tabs [data-tab="more"]').click();
   await openCustomers(page);
-  await expect(page.getByTestId('customer').or(page.getByTestId('customers-none')).or(page.getByTestId('customer-imported')).first()).toBeVisible();   // q-2p: the list is read after the screen opens; count it once it has settled
+  await expect(page.getByTestId('customers')).toHaveAttribute('data-list-ready', 'true');   // q-2s: the app's own marker for «the own list has been read and drawn» (the imported rows and the «none» note can come before it)
   const before = await page.getByTestId('customer').count();
   await page.getByTestId('customer-add').click();
   await page.getByTestId('customer-name').fill('Μαρία Παπά');

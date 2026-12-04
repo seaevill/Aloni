@@ -51,7 +51,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server) await saveOrders(db, farm, o, m); dataVersion.value++; await reload(); }} />;
   if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={async (c) => { if (server) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id); if (r.ok) await put(db, 'customers', r.row, 'insert'); dataVersion.value++; } else await putLocal(db, key(farm), [...(list ?? []), c]); await reload(); setAdding(false); }} />;
   return (
-    <section data-testid="customers">
+    <section data-testid="customers" data-list-ready={list !== undefined ? 'true' : undefined}>   {/* q-2s: invisible test marker, set once the own list has been read; nothing shown, nothing changes */}
       <BackBar onBack={onBack} testId="customers-back" />
       <h1 tabIndex={-1}>{t('ui.cust.title')}</h1>
       {list !== undefined && list.length === 0 && imported.length === 0 && <p class="muted" data-testid="customers-none">{t('ui.cust.none')}</p>}
