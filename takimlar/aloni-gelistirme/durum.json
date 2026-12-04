@@ -2692,9 +2692,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1115, 69e9501; bekçi ONAY 2f10196). Neden WebKit'te kanıtlandı ([probe, do not merge] #1113, kapandı, birleşmedi): Παραγγελίες sekmesi çizildikten sonra veriyle gelen bloklar (StoreStock, CratesTile) yaklaşık 350 ms içinde Πελάτες satırını 227 → 987 → 1330 px aşağı itiyor; yük altında 60 koşuda 1 kez basış `open-customers` üzerinde (847 ms), bırakış 33 ms sonra aşağı kayan `today-cut7-big` üzerinde (882 ms) → tık başka bölüme gitti, müşteri ekranı hiç açılmadı (iş 145154897639 hata anı görüntüsü: Πελάτες odaklı, `customer-add` yok; `Customers.tsx:61` `customer-add`'i listeden bağımsız çizer). Düzeltme testte: ortak `openCustomers` (15 spec) dokunmadan önce `settleLayout` ile satırın 20 kare (~330 ms) durmasını bekliyor; zaman aşımı, yeniden deneme, gevşetme yok. Bekçi mutasyonu: `open-customers` onClick boşaltılınca spec 113 `customer-add` beklerken düşüyor (bekleme kusuru gizlemiyor); --repeat-each=10 70/70; CI 328/329/323 geçti, ilk denemede düşen yok. Uygulamadaki kayma ayrı iş: hata-146. Bekçinin yan gözlemi (Chromium'da order-correction:68) ayrı iş: q-2u.",
+        "pr": 1115
+      },
       "gosterim": false
     },
     {
@@ -3121,6 +3125,30 @@
       "id": "hata-143k",
       "baslik": "[Veri bütünlüğü, düşük] hata-143j'nin kalanı (#1112 ertelenenler): (1) Rejected:25 `void dismissRejected()` (canlı derleme ve `outbox.update` reddi gerekir; refuse-write yalnız put/add'i kapsıyor); (2) ayar türü işleyiciler: Info:38, SettingsBox:26, Readiness:45/48/49, TargetBlock, KaekCard, FertPlanCard, FieldWorkCard, BackupConfirm, ErrorReport, AccountSheet, GoLive; (3) altı showUndo geri yüklemesi: ekim, tarla, ürün geri al, tekrarlanan iş geri getir, Ταμείο iptal geri al, AnalysisForm geri al; (4) ParcelCut'taki `cut-undo` (`removeCut(...).then(onChange)`, aynı korumasız kalıp); (5) kayıt doldurma hata bayrağı satırlar arasında paylaşılıyor. Her biri: önce okuyup sınıflandır, önce kırmızı test (seçici rol/ad ya da test kimliğiyle, `--repeat-each=20 --workers=2`), mevcut metin, 450 satır; parçalara bölünür.",
       "kaynak": "#1112 ertelenenler + #1111 bekçi notu, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "q-2u",
+      "baslik": "[Test ya da uygulama, neden BİLİNMİYOR; doğrulanmadı] Bekçi gözlemi (#1115, 2026-12-04): `order-correction.spec.ts:68` yerelde Chromium'da iki testte kırmızı — iptal edilen siparişten sonra Σήμερα'da `loads-line` sayısı 0 beklenirken 0 değil; origin/main'in `tabs.ts`'i ile de aynı; WebKit CI yeşil. Önce yeniden üret (Chromium, kendi önizlemen, asset karması curl ile, --repeat-each=5). Sonra ayır: (a) uygulama kusuru — iptal edilmiş sipariş Chromium'da (Android Chrome, masaüstü Chrome) yarının yükleme panosunda kalıyorsa kişi iptal edilen kasaları yükleyebilir → önce kırmızı test, sonra düzeltme; (b) test yarışı — sabit saat (`page.clock.setFixedTime`) ya da çizim zamanlaması ise uygulamanın sinyalini bekle. Gevşetme, zaman aşımı artırma, yeniden deneme, atlama yok. Yeniden üretilemezse bunu kanıtıyla yaz ve kapat.",
+      "kaynak": "#1115 bekçi raporu, 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-146",
+      "baslik": "[Kullanılabilirlik, düşük; yazma yok] Παραγγελίες sekmesi açılırken Πελάτες satırı ilk ~350 ms'de 227 → 1330 px aşağı kayıyor (OrdersTab.tsx:39: satır, veriyle gelen StoreStock ve CratesTile bloklarının altında çiziliyor). q-2t probe'unda (#1113, WebKit) basış Πελάτες'te, bırakış altına kayan `today-cut7-big`'te oldu → yanlış sayfa açıldı. Yalnız gezinme, kayıt yok; gerçek parmakla dokunmada olup olmadığı kanıtlanmadı. Öneri: veriden önce blokların yerini ayır ya da Πελάτες satırını hep aynı yerde çiz; mevcut `screen-heights` korumasına bağla. Önce kırmızı test (sekme çizildikten sonra satırın üst konumu veri gelince değişmemeli), görsel değişiklik olursa [Önizleme] önce/sonra resmiyle Bora'ya.",
+      "kaynak": "#1115 bekçi SHOULD, 2026-12-04",
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
