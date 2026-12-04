@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-03",
+  "guncelleme": "2026-12-04",
   "son_denetim": {
-    "pr": "1096",
-    "sha": "8a0732dbd90167fd6a0534f35775d1ad0cb0ca03",
-    "takim": "aloni-gelistirme (q-2p)",
-    "karar": "ONAY (4 NIT). Birikimli liste (main 236/33'ten bu kayda, 3 ONAY + 0 RED = 239/33): #1094 ONAY c9fca51 (hata-145; SHOULD: yavaş okumada sahip de bant görebilir → hata-145b Bora); #1095 ONAY bc1b76a (kayıt); #1096 ONAY 8a0732d (q-2p; geliştiricinin dalı 05aab83, sağ kol ana dal birleştirmesi 8a0732d, karar 8a0732d'de)."
+    "pr": "1098",
+    "sha": "1fa71fa35899866e5bd8f5bf3a3cc34f2a420db5",
+    "takim": "aloni-gelistirme (sağ kol kayıt PR'ı #1098)",
+    "karar": "ONAY (yalnız ana dal birleştirmesi). Birikimli liste (main 239/33'ten bu kayda, 3 ONAY + 1 RED = 242/34): #1093 RED e03aaa1 (yalnız birleştirme onayı verilmedi: live-accessibility:5 iki denemede kırmızı → q-2r; #1093'ün ikinci RED'i); #1099 ONAY 46fda4c (q-2m; yalnız belge, «kanıtlanmadı» doğru); #1098 ONAY 3a9aafa (kayıt), #1098 ONAY 1fa71fa (ana dal birleştirmesi; bc9bbc7'deki başıboş çakışma işareti 1fa71fa'da silindi)."
   },
   "denetim_sayaci": {
-    "onay": 239,
-    "red": 33
+    "onay": 242,
+    "red": 34
   }
 }
