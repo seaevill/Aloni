@@ -126,8 +126,10 @@ test('the field sheet address survives a reload; an id that does not exist says 
   await expect(page.getByTestId('sheet-parcels')).toBeVisible();
   await closeSheetAndSettle(page);
   await settleBacks(page);                                             // hata-109: the Back the close asked for lands a moment later; landing AFTER the typed address it would put the old address back (the sheet-notfound never showed)
-  await page.evaluate(() => { location.hash = '#/demo/parcels/sheet/parcel/no-such-field'; });
-  await page.reload();
+  // q-2n: a link to a field that does not exist is OPENED, as a farmer opens one (a new page load). Typing it into the open page and reloading failed twice in WebKit CI (main 00ee4e4): in WebKit the reloaded page can start
+  // without the typed address (probe PR #1086: the address was written back 3 ms after it was typed, 1 of 40 runs; and a reload started with the address from BEFORE the typed one, 21 of 4200 reloads). A new load starts with the address it was given.
+  await page.goto('about:blank');
+  await page.goto('/#/demo/parcels/sheet/parcel/no-such-field');
   await expect(page.getByTestId('sheet-notfound')).toBeVisible();
   await page.getByTestId('sheet-close').click();
   await expect.poll(() => page.evaluate(() => location.hash)).not.toContain('/sheet/');
