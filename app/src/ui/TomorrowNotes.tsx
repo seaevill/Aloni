@@ -9,6 +9,7 @@ import { serverNotesOn } from '../owner-records/mode';
 import { useRows } from './useRows';
 import { useSubmit } from './useSubmit';
 import { Icon } from './icons/Icon';
+import { ErrorState } from './states';
 
 // Εργασίες → notes for the next days («＋ Σημείωση για αύριο»). The owner and the worker write and read them; a note a worker wrote is tagged «από εργάτη».
 // On the SERVER (SQL 0039; the owner's confirmation, or a signed-in worker's phone) the notes are shared between phones and «from a worker» is set by the SERVER from the writer's role; before that they stay on this phone per farm, exactly as before.
@@ -20,8 +21,19 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
   const rows = useRows('day_notes');
   const [server, setServer] = useState<boolean | null>(null);
   const [local, setLocal] = useState<Note[]>([]); const [text, setText] = useState(''); const [bad, setBad] = useState(false);
+  const [failed, setFailed] = useState(false); const [attempt, setAttempt] = useState(0);
   const load = async () => setLocal(((await db.settings.get(key(farm)))?.value as Note[] | undefined) ?? []);
-  useEffect(() => { void serverNotesOn(db, workerOnRealFarm).then(setServer); void load(); }, [farm, workerOnRealFarm]);
+  // hata-138: where the notes live (the phone's settings) and the phone's own notes are ONE read: if the phone could not read it the box says so (the existing error band) and offers no field and no button,
+  // because a phone copy that did not read looks empty and a note typed then would have replaced the notes that are on the phone. Nothing is guessed; «Δοκιμή ξανά» reads again.
+  useEffect(() => {
+    let live = true;
+    setFailed(false);
+    void (async () => {
+      try { const on = await serverNotesOn(db, workerOnRealFarm); await load(); if (live) setServer(on); }
+      catch { if (live) setFailed(true); }
+    })();
+    return () => { live = false; };
+  }, [farm, workerOnRealFarm, attempt]);
   const today = athensToday(new Date()) ?? '';
   useEffect(() => {          // the first time on the server (owner): the notes typed on this phone move up once, then the phone copy is removed
     if (!server || workerOnRealFarm || local.length === 0) return;
@@ -45,6 +57,7 @@ export function TomorrowNotes({ byWorker = false, workerOnRealFarm = false }: { 
     ? (rows.rows ?? []).filter((r) => !r.deleted_at && r.status !== 'deleted' && typeof r.for_day === 'string' && typeof r.text === 'string').map((r) => ({ id: String(r.id), day: String(r.for_day), text: String(r.text), byWorker: typeof r.from_worker === 'boolean' ? r.from_worker : byWorker }))
     : local;
   const shown = notes.filter((n) => n.day >= today).sort((a, b) => a.day.localeCompare(b.day));
+  if (failed) return <section data-testid="notes"><h3>{t('ui.notes.title')}</h3><ErrorState onRetry={() => setAttempt((a) => a + 1)} /></section>;
   if (server === null) return null;
   const showVisible = server && !byWorker;   // hata-69: the owner is told who reads his note. Only on the server: before that the notes stay on this phone and «all workers see this» would be untrue
   return (
