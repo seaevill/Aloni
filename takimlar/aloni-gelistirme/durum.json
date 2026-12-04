@@ -2500,6 +2500,22 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1054, 10ce237, ilk turda ONAY). Probe PR #1053 (birleşmedi, kapatıldı; yalnız test dosyası) WebKit CI job 144684029319'da 24 koşu kare kare: düşen yakalamada (Yunanca 320 #5) kaydırma anında sayfa 2380 px, scrollY 1713; 52 ms sonra sayfa 2604, scrollY 224 px geride kaldı ve 1,5 sn kıpırdamadı → atEnd false; 23 koşuda büyüme kaydırmadan önce bitmiş (bekçi loglardan yeniden saydı). KÖK NEDEN KANITLANDI (q-2f ile aynı aile): WorkerApp dokuz tabloyu ayrı useRows ile okuyup iş kartlarını her okumadan sonra çiziyordu («iş yok» → kilitli/kilitsiz, ürünsüz kartlar → adlar; Chromium'da 7 görüntü). Düzeltme: dokuz okuma cevaplanana (ya da başarısız olana) dek iş çizilmez; yeni worker-jobs-whole.spec.ts main'in WorkerApp'iyle 5/5 kırmızı, düzeltmeyle 5/5 yeşil (bekçi). Başarısız okuma davranışı (hata-128…135) aynı; 128+30 e2e, live-worker 8/8. CI'da hata-99 4/4 ilk denemede geçti (tek koşu, kanıt değil). BLOCKERS satırı ana dalda 5 temiz WebKit koşusuna dek AÇIK; kanıtlanmayan: hangi okumanın WebKit'te en son bittiği. Bekçi SHOULD: bir okuma hiç cevap vermezse liste yükleniyor göstergesi olmadan boş kalır (önceki «iş yok» yanlış iddiaydı) → kısa bir geri düşüş düşünülsün. Not: worker-layout.spec.ts:43 yerelde main derlemesinde 8/80, düzeltmeyle 1/80 düştü (bu PR'ın değil) → q-2h.",
+        "pr": 1054
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2h",
+      "baslik": "[Test kararlılığı] worker-layout.spec.ts:43 (`note-text` henüz ölçülmeden) YERELDE de düşüyor: #1054 bekçisi Chromium'da main derlemesinde 8/80, q-2g düzeltmesiyle 1/80 saydı; CI'da #1043 86cf778'de yeniden denemede geçmişti. Yerelde üretilebildiği için q-2f/q-2g yöntemiyle (probe gerekirse) kök nedeni kanıtla: TomorrowNotes (note-text) kendi okumasını yapıyor; uygulama ara hâlde mi çiziyor (kusur → önce kırmızı test, düzelt), yoksa test ölçümü erken mi alıyor (uygulamanın sinyalini bekle)? Gevşetme/süre/yeniden deneme yok.",
+      "kaynak": "#1054 bekçi notu, sağ kol 2026-12-04",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
@@ -2652,9 +2668,13 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-04",
+        "sonuc": "Birleşti (#1055, f2e0942, ilk turda ONAY; ana dal birleştirmesiyle yeniden onay). (1) job_harvest okunamazsa yükleme panosu (Σήμερα sheet ve Παραγγελίες paneli) mevcut hata bandını (state.error + yeniden dene) gösterir, kart çizmez; diğer beş arz tablosu hata-129 yolunda kalır, çift mesaj yok. (2) stock_lots okunamazken ve parti seçilmemişken yazılan ilaçlama kaydının notuna `[lot_unknown]` veri belirteci düşer; bayrak eklenmez; seçili partide belirteç yok; denetim defterinde not sütununda düz metin, bayrak ve parti sütunları boş; makine çıktısında not sütunu yok, uyarı kodları değişmez; belirteçler satır satır birleşir. (3) e2e gerçek kayıt yapar: okunur parti kontrolü, sonra stock_lots kırık → not tam [lot_unknown], lot_key/qty_str yok, stock_negative yok, o iş için stock_movements yok. Kırmızı önce: main'de 6/6 e2e ve 3/65 birim kırmızı; PR 6/6 (bekçi). Yeni Yunanca yok. NIT: [max_apps_unknown]/[dose] ile [lot_unknown] birleşimi için birim testi yok.",
+        "pr": 1055
+      },
       "gosterim": false
     },
     {
