@@ -1,12 +1,30 @@
-# Weekly, grouped: one PR for npm and one for GitHub Actions (pins stay SHA + version comment).
+# Weekly, grouped: one PR for npm minor/patch updates and one for GitHub Actions (pins stay SHA + version comment).
+# Bora, 2026-11-25: TypeScript never rides in the grouped PR. It, major jumps and Playwright
+# arrive as their own PRs, because each needs a human look (see DECISIONS 2026-12-05).
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule: { interval: weekly, day: monday }
-    open-pull-requests-limit: 2
+    # Room for the weekly group + TypeScript + the Playwright group + two or three majors at once.
+    open-pull-requests-limit: 5
     groups:
-      npm-weekly: { patterns: ["*"] }
+      npm-weekly:
+        patterns: ["*"]
+        # Minor and patch only; a major bump is not in the group, so it opens as its own PR.
+        update-types: ["minor", "patch"]
+        exclude-patterns:
+          - "typescript"
+          - "@playwright/test"
+          - "playwright"
+          - "playwright-core"
+      # CI pins the container image mcr.microsoft.com/playwright:vX.Y.Z-noble to playwright-core in
+      # package-lock.json, so these three move together and the image tag in ci.yml changes in the same PR.
+      playwright:
+        patterns:
+          - "@playwright/test"
+          - "playwright"
+          - "playwright-core"
   - package-ecosystem: github-actions
     directory: /
     schedule: { interval: weekly, day: monday }
