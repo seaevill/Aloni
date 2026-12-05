@@ -1,6 +1,6 @@
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { useRead } from './useRead';
 import { ErrorState } from './states';
 import { activeFarm, db } from '../db';
@@ -63,9 +63,10 @@ export function RecurringJobs() {
 /** The worker screen: today's repeating jobs, read-only. */
 export function RecurringToday() {
   const farm = activeFarm.value; const [rules, setRules] = useState<Rule[]>([]);
-  useEffect(() => { void loadRules(db, farm).then(setRules); }, [farm]);
+  const read = useRead(async () => setRules(await loadRules(db, farm)), [farm]);   // hata-149b: a refused read is not «nothing repeats today»: the existing band (state.error / state.retry, all four languages), never a silent nothing
+  if (read.failed) return <section data-testid="rec-today-unread"><ErrorState onRetry={read.retry} /></section>;
   const due = dueToday(rules, athensToday(new Date()) ?? '');
-  if (due.length === 0) return null;
+  if (!read.loaded || due.length === 0) return null;
   return (
     <section data-testid="rec-today">
       <h2>{t('ui.rec.today')}</h2>
