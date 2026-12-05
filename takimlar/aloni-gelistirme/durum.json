@@ -2317,7 +2317,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-05",
-        "sonuc": "Kapı birleşti (#1158, 58f627d; bekçi ONAY 1a6f2e2). `packages/rules-core`: `@vitest/coverage-v8` 5.1.1 (kurulu vitest 5.1.1 ile tam aynı), `test` = `vitest run --coverage`, eşikler main'de ölçülen değerlerin aşağı yuvarlanmışı: ifade 96 (96,50; 1023/1060), dal 92 (92,93; 803/864), fonksiyon 98 (98,82), satır 99 (99,15) — başlıktaki 95/91 28 Kasım değerlendirmesinin sayılarıydı, test takımı o günden beri büyüdü. Yalnız yükselir (yorum ve DECISIONS). CI'da `check` işindeki `npm test` uygular; iş akışı dosyası değişmedi. Kanıt: geliştirici `golden.test.ts`'i kenara alınca 4 eşik hatası; bekçi kendi mutasyonlarıyla (testsiz 3 dallı fonksiyon; iki test dosyası kenarda) çıkış 1; geri alınınca yeşil; süre +0,5 sn. MUTASYON BETİĞİ YARISI DÜŞÜRÜLDÜ: 73 mutantlık `work-acc/mutants.mjs` değerlendirmenin geçici dosyasıydı, hiçbir dalın geçmişine girmemiş (`git log --all --diff-filter=A`); uydurulmadı. 4-accuracy.md §3'teki hayatta kalan mutantlardan güvenliği azaltanlar ev-15'te (#720, boundaries.test.ts) testlendi; kalanlar güvenliği artıran ya da düşük değerli. Tekrarlanabilir bir mutasyon kapısı istenirse yeni iş olarak sıraya girer.",
+        "sonuc": "Kapı birleşti (#1158, 58f627d; bekçi ONAY 1a6f2e2). `packages/rules-core`: `@vitest/coverage-v8` 5.1.1 (kurulu vitest 5.1.1 ile tam aynı), `test` = `vitest run --coverage`, eşikler main'de ölçülen değerlerin aşağı yuvarlanmışı: ifade 96 (96,50; 1023/1060), dal 92 (92,93; 803/864), fonksiyon 98 (98,82), satır 99 (99,15) — başlıktaki 95/91 28 Kasım değerlendirmesinin sayılarıydı, test takımı o günden beri büyüdü. Yalnız yükselir (yorum ve DECISIONS). CI'da `check` işindeki `npm test` uygular; iş akışı dosyası değişmedi. Kanıt: geliştirici `golden.test.ts`'i kenara alınca 4 eşik hatası; bekçi kendi mutasyonlarıyla (testsiz 3 dallı fonksiyon; iki test dosyası kenarda) çıkış 1; geri alınınca yeşil; süre +0,5 sn. MUTASYON BETİĞİ YARISI DÜŞÜRÜLDÜ: 73 mutantlık `work-acc/mutants.mjs` değerlendirmenin geçici dosyasıydı, hiçbir dalın geçmişine girmemiş (`git log --all --diff-filter=A`); uydurulmadı. 4-accuracy.md §3'teki hayatta kalan mutantlardan güvenliği azaltanların hepsi testli: S08, G04, G07, D06, F04 ev-15'te (#720, boundaries.test.ts), H01–H03, H06, H07 ev-14'te (#718, harvestGuard.test.ts), K06 ev-34'te (#769, stock.test.ts:54); kalanlar güvenliği artıran ya da düşük değerli, yalnız W08 (waits.ts:9) hiçbir testte yok (düşük değer) (#1159 bekçi NIT 1). Tekrarlanabilir bir mutasyon kapısı istenirse yeni iş olarak sıraya girer.",
         "pr": 1158
       }
     },
@@ -2328,9 +2328,41 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · Bekletmeden çıkış (sağ kol, 2026-12-05): Bora 2 Aralık 2026 talimatı «Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç»; Bora'nın kararı gerekmeyen güvenlik/veri işi kalmadı (kalanlar SQL ya da Bora kararı). Görünüm değiştirmez, yalnız kapıyı sıkılaştırır.",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1161, ece3b19; bekçi içerik ONAY d0c7fbf, ana dal birleştirmesinden sonra yalnız-birleştirme ONAY 22dd973). `app/tests/e2e/first-load-budget.json` main 58f627d'de ölçülen ilk yükleme JS'ini tutar: 202.381 gzip bayt (spec'in kendi yöntemi, CI derlemesi `VITE_DS_GALLERY=true`; bekçi kendi iki derlemesinde aynı sayıyı ve bayt bayt aynı `dist/` buldu; WebKit CI'da shard 1/3'te iki test ilk denemede geçti). Sınır = min(floor(ölçülen × 1,02), 209.000) = 206.428; 209.000 mutlak tavan değişmedi (eskiden 209000.00000000003 idi, şimdi tam 209.000). Spec JSON'u yalnız okur; kırmızı mesajı sınırın nasıl yükseltileceğini söyler (JSON + DECISIONS satırı). %5'ten fazla küçülme yalnız not (kırmızı değil). İlk ziyaret aktarımı (HTML + bağlı JS + CSS, gzip) not olarak: 217.711. Kanıt: geliştirici +%2,13 (206.685) kırmızı, +%1,4 yeşil; bekçi kendi dolgusuyla +%1,83 yeşil, 207.242 kırmızı, `measured: 250000` ile 209.000 tavanı yine bağlıyor, NaN kapalı düşüyor. Kalan küçük işler ev-57'de.",
+        "pr": 1161
+      }
+    },
+    {
+      "id": "ev-57",
+      "baslik": "[Test, küçük; #1161 bekçi NIT 1-3] İlk yükleme bütçesi izleyenleri: (1) «first-visit transfer» notunun metni tembel yüklenen parçaları SAYMADIĞINI söylesin (servis çalışanı onları ilk ziyarette önbelleğe alıyor; gerçek ilk ziyaret trafiği 217.711'den büyük) — yalnız not metni, eşik yok; (2) BİLGİ: `first-load-budget.json` değişince aynı PR'da DECISIONS satırı olduğunu CI zorlamıyor (209.000 tavanı yine bağlıyor) — iş akışı dosyasına dokunmadan zorlanabiliyorsa öner, yoksa kural metinde kalır; (3) BİLGİ Bora'ya: sınır 206.428, tavan 209.000 yalnız %1,2 yukarıda; bir sonraki gerçek büyüme tavan için bilinçli bir karar (Bora) isteyecek. Ekran değişmez.",
+      "kaynak": "#1161 bekçi NIT 1-3, 2026-12-05",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · Bekletmeden çıkış (sağ kol, 2026-12-05): Bora 2 Aralık 2026 talimatı «Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç»; Bora'nın kararı gerekmeyen güvenlik/veri işi kalmadı (kalanlar SQL ya da Bora kararı). Görünüm değiştirmez, yalnız kapıyı sıkılaştırır.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "ev-58",
+      "baslik": "[Bağımlılık güvenliği, düşük; telefona giden kodda açık YOK] `npm audit` main 8556dd0: üretim bağımlılıkları (`--omit=dev`) 0 uyarı; tüm ağaçta 9 uyarı, hepsi geliştirme/derleme aracı: cross-spawn (kritik, yalnız Windows'ta toplu dosya çalıştırma), ws ← miniflare ← wrangler (yüksek, yerel geliştirme sunucusunda bellek tüketme), glob, minimatch, terser (kaynak haritası içeriği), workbox-build ← vite-plugin-pwa (orta). Dependabot #1160 (14 güncelleme) bunların bir kısmını taşıyabilir ama içinde büyük sürümler var: preact 11, maplibre-gl 6, TypeScript 7 (Bora 25 Kasım: TypeScript gruba girmez) ve @playwright/test 1.65.2 (CI kapsayıcı görüntüsü kilitli sürümle eşleşmeli → iş akışı değişikliği ister). Yapılacaksa: yalnız yama/küçük sürümler ayrı PR (TypeScript, preact, maplibre, Playwright hariç), ilk yükleme ölçümü yeniden yazılır (DECISIONS satırıyla), her uyarının kapanıp kapanmadığı `npm audit` ile gösterilir; büyük sürümler ayrı değerlendirme.",
+      "kaynak": "Sağ kol `npm audit`, 2026-12-05 (main 8556dd0)",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · Bekletmeden çıkış (sağ kol, 2026-12-05): Bora 2 Aralık 2026 talimatı «Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç»; Bora'nın kararı gerekmeyen güvenlik/veri işi kalmadı (kalanlar SQL ya da Bora kararı). Görünüm değiştirmez, yalnız kapıyı sıkılaştırır.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "ertelendi",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Bekletildi (sağ kol): uyarıların hiçbiri telefona giden koda girmiyor; çiftçiye faydası yok, sürüm atlama riski var. Üretim bağımlılığında bir uyarı çıkarsa ya da Bora isterse sıraya girer.",
+        "pr": null
+      },
+      "gosterim": false
     },
     {
       "id": "ev-36",
