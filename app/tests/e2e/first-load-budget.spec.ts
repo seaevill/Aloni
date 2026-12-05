@@ -59,7 +59,9 @@ test('first-visit transfer (HTML + JS + CSS, gzip) is written as a note', async 
   const notFetched: string[] = [];
   for (const url of lazy) {
     const file = await request.get(new URL(url, index.url()).href);
-    if (file.ok()) lazyBytes += gzipSync(await file.body()).length; else notFetched.push(`${url} (${file.status()})`);
+    // `vite preview` answers a missing file with the SPA fallback (200 text/html): that is not the file, so it is not counted either
+    const html200 = (file.headers()['content-type'] ?? '').includes('text/html');
+    if (file.ok() && !html200) lazyBytes += gzipSync(await file.body()).length; else notFetched.push(`${url} (${html200 ? `${file.status()} text/html, the SPA fallback` : file.status()})`);
   }
   test.info().annotations.push({ type: 'precached lazy chunks', description: `${lazyBytes} gzip bytes in ${lazy.length - notFetched.length} JS/CSS files that the service worker precaches on the first visit (not counted above, not a gate)${notFetched.length ? `; not fetched, not counted: ${notFetched.join(', ')}` : ''}` });
 });
