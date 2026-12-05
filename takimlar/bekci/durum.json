@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-05",
   "son_denetim": {
-    "pr": "1166",
-    "sha": "a92025c4874f5f404e74ad35afccef79a6ff6ce9",
-    "takim": "aloni-gelistirme (ev-59)",
-    "karar": "ONAY. Birikimli liste (main 308/36'dan bu kayda, 2 ONAY + 0 RED = 310/36): #1165 ONAY b376cf6 (kayıt), #1166 ONAY a92025c (ev-59 Dependabot grup kuralları)."
+    "pr": "1170",
+    "sha": "6a3c80aec199256f46292ac992b5239f5e4edd9e",
+    "takim": "aloni-gelistirme (kayıt 82: ev-59, ev-61)",
+    "karar": "ONAY (kayıt). Birikimli liste (main 310/36'dan bu kayda, 2 ONAY + 0 RED = 312/36): #1169 ONAY b3c1895 (ev-60 not sağlamlığı), #1170 ONAY 6a3c80a (kayıt; NIT 1 → ev-61 PR'ında DECISIONS satırı)."
   },
   "denetim_sayaci": {
-    "onay": 310,
+    "onay": 312,
     "red": 36
   }
 }

@@ -2359,9 +2359,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · ev-21'in (#1161) izleyeni; yalnız test notu metni ve kayıt kuralının denetimi, ekran ve eşik değişmez (#1162 bekçi NIT 1).",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1169, 8849668; bekçi ONAY b3c1895). Yalnız not testi (+13/−6), kapı testi bayt bayt aynı. Önbellek listesi okunamazsa not artık «not measured (/sw.js answered 404 | no url:\"...\" entries found in /sw.js); the precache list format may have changed» yazıyor; tembel dosya getirmesinde `ok()` kontrol ediliyor, gelmeyen dosya sayılmıyor ve «not fetched, not counted: … (404)» diye listeleniyor (bekçi kendi bozmalarıyla üç yolu da gördü: 490.806 B / 53 dosya; sw.js yok; biçim bozuk). SINIR (PR'da yazılı): CI'daki `vite preview` eksik dosyaya 200 + index.html döndürüyor (SPA geri dönüşü), bu yüzden `ok()` orada yalnız gerçek 404'ü yakalar; içerik türü (`text/html`) kontrolü ev-61 kapsamında isteğe bağlı.",
+        "pr": 1169
+      },
       "gosterim": false
     },
     {
@@ -2403,7 +2407,7 @@
       "onay": "Bora, 25 Kasım 2026 (DECISIONS): «Dependabot #512 merges WITHOUT TypeScript (TypeScript out of the group or a new PR; tests green)»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
