@@ -2310,10 +2310,10 @@
       "id": "ev-18",
       "baslik": "[P2] rules-core kapsama kapısı: @vitest/coverage-v8 5.1.1, eşik bugünkü değer (ifade 95, dal 91; yalnızca yükselir), check işinde; 73 mutantlık betik scripts/mutants.mjs olarak elle çalıştırılan araç. Ücretli servis yok. ~120 satır (kilit dosyası hariç).",
       "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 4-accuracy ortam önerisi (kapsama + mutasyon kapısı)",
-      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · Bekletmeden çıkış (sağ kol, 2026-12-05): Bora 2 Aralık 2026 talimatı «Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç»; Bora'nın kararı gerekmeyen güvenlik/veri işi kalmadı (kalanlar SQL ya da Bora kararı). Görünüm değiştirmez, yalnız kapıyı sıkılaştırır.",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "ertelendi",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
     },
@@ -2321,10 +2321,10 @@
       "id": "ev-21",
       "baslik": "[P3] İlk yükleme bütçesi mandal olsun: ölçülen bayt commit'li JSON'da, %2'den fazla büyüme kırmızı, sınır yalnızca DECISIONS satırıyla yükselir (bir haftada 4 kez yükseltilmişti); ilk ziyaretteki toplam aktarım not olarak yazılır. ~80 satır.",
       "kaynak": "Değerlendirme 2026-11-28 (docs/reviews/team/2026-11-28-evaluation/SUMMARY.md): 2-interface UI-19, ENV-5",
-      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · Bekletmeden çıkış (sağ kol, 2026-12-05): Bora 2 Aralık 2026 talimatı «Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç»; Bora'nın kararı gerekmeyen güvenlik/veri işi kalmadı (kalanlar SQL ya da Bora kararı). Görünüm değiştirmez, yalnız kapıyı sıkılaştırır.",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "ertelendi",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
     },
@@ -5261,8 +5261,6 @@
       "dv-17": "calisiyor",
       "dl-1": "calisiyor",
       "ev-17": "sirada",
-      "ev-18": "sirada",
-      "ev-21": "sirada",
       "ev-53": "sirada",
       "ev-54": "sirada"
     }
