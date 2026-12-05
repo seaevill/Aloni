@@ -2343,7 +2343,23 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · ev-21'in (#1161) izleyeni; yalnız test notu metni ve kayıt kuralının denetimi, ekran ve eşik değişmez (#1162 bekçi NIT 1).",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1164, 283a844; bekçi ONAY 34e8c8d). (1) «first-visit transfer» notu artık tembel parçaları saymadığını söylüyor (217.711 aynı) ve ayrı bir not servis çalışanının ilk ziyarette önbelleğe aldığı tembel JS/CSS'i yazıyor: 493.005 gzip bayt, 54 dosya (bekçi kendi derlemesinde `dist/sw.js`'teki listeden aynı sayıyı buldu; çift sayım yok) — yani ilk kurulumda toplam ≈ 710 KB gzip; eşik değil. (2) Yeni birim testi `app/tests/unit/first-load-budget-record.test.ts`: `first-load-budget.json`'daki tarih ve ölçülen bayt («202,381 B» biçiminde) için `| <tarih> |` ile başlayan bir DECISIONS satırı ister; yalnız dosya okur, iş akışı değişmedi. Kanıt: ölçülen 202.382 ya da yalnız tarih değişince kırmızı, satır dışı düz yazı sayılmıyor; sınırı: satırın varlığını kanıtlar, dürüstlüğünü ve `commit` alanını değil (PR'da yazılı). (3) Bora'ya bilgi: sınır 206.428, tavan 209.000 (%1,25 yukarıda) — 5 Aralık sohbetinde iletildi. Kalan iki not sağlamlığı ev-60'ta.",
+        "pr": 1164
+      },
+      "gosterim": false
+    },
+    {
+      "id": "ev-60",
+      "baslik": "[Test notu sağlamlığı, küçük; #1164 bekçi NIT 1-2] `first-load-budget.spec.ts` not testinde: (1) servis çalışanının önbellek listesi okunamazsa (Workbox biçimi değişti, `/sw.js` gelmedi) «precache list not readable» gibi bir not yazılsın, sessizce kaybolmasın; (2) tembel dosya getirilirken `ok()` kontrol edilsin, 404 gövdesi sayılmasın. Eşik ve kapı değişmez; ekran değişmez.",
+      "kaynak": "#1164 bekçi NIT 1-2, 2026-12-05",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · ev-21'in (#1161) izleyeni; yalnız test notu metni ve kayıt kuralının denetimi, ekran ve eşik değişmez (#1162 bekçi NIT 1).",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2371,7 +2387,7 @@
       "onay": "Bora, 25 Kasım 2026 (DECISIONS): «Dependabot #512 merges WITHOUT TypeScript (TypeScript out of the group or a new PR; tests green)»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
