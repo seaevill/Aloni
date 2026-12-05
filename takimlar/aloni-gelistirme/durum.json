@@ -2338,12 +2338,12 @@
     },
     {
       "id": "ev-57",
-      "baslik": "[Test, küçük; #1161 bekçi NIT 1-3] İlk yükleme bütçesi izleyenleri: (1) «first-visit transfer» notunun metni tembel yüklenen parçaları SAYMADIĞINI söylesin (servis çalışanı onları ilk ziyarette önbelleğe alıyor; gerçek ilk ziyaret trafiği 217.711'den büyük) — yalnız not metni, eşik yok; (2) BİLGİ: `first-load-budget.json` değişince aynı PR'da DECISIONS satırı olduğunu CI zorlamıyor (209.000 tavanı yine bağlıyor) — iş akışı dosyasına dokunmadan zorlanabiliyorsa öner, yoksa kural metinde kalır; (3) BİLGİ Bora'ya: sınır 206.428, tavan 209.000 yalnız %1,2 yukarıda; bir sonraki gerçek büyüme tavan için bilinçli bir karar (Bora) isteyecek. Ekran değişmez.",
+      "baslik": "[Test, küçük; #1161 bekçi NIT 1-3] İlk yükleme bütçesi izleyenleri: (1) «first-visit transfer» notunun metni tembel yüklenen parçaları SAYMADIĞINI söylesin (servis çalışanı onları ilk ziyarette önbelleğe alıyor; gerçek ilk ziyaret trafiği 217.711'den büyük) — yalnız not metni, eşik yok; (2) BİLGİ: `first-load-budget.json` değişince aynı PR'da DECISIONS satırı olduğunu CI zorlamıyor (209.000 tavanı yine bağlıyor) — iş akışı dosyasına dokunmadan zorlanabiliyorsa öner, yoksa kural metinde kalır; (3) BİLGİ Bora'ya: sınır 206.428, tavan 209.000 yalnız %1,25 yukarıda; bir sonraki gerçek büyüme tavan için bilinçli bir karar (Bora) isteyecek. Ekran değişmez.",
       "kaynak": "#1161 bekçi NIT 1-3, 2026-12-05",
-      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · Bekletmeden çıkış (sağ kol, 2026-12-05): Bora 2 Aralık 2026 talimatı «Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç»; Bora'nın kararı gerekmeyen güvenlik/veri işi kalmadı (kalanlar SQL ya da Bora kararı). Görünüm değiştirmez, yalnız kapıyı sıkılaştırır.",
+      "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · ev-21'in (#1161) izleyeni; yalnız test notu metni ve kayıt kuralının denetimi, ekran ve eşik değişmez (#1162 bekçi NIT 1).",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2362,6 +2362,18 @@
         "sonuc": "Bekletildi (sağ kol): uyarıların hiçbiri telefona giden koda girmiyor; çiftçiye faydası yok, sürüm atlama riski var. Üretim bağımlılığında bir uyarı çıkarsa ya da Bora isterse sıraya girer.",
         "pr": null
       },
+      "gosterim": false
+    },
+    {
+      "id": "ev-59",
+      "baslik": "[Bakım; Bora'nın 25 Kasım kuralını dosyaya yazar] `.github/dependabot.yml`: haftalık npm grubu TypeScript'i almasın (Bora 25 Kasım: «TypeScript out of the group or a new PR»; açık #1160 TypeScript 5.9.3 → 7.0.2 içeriyor) ve büyük sürüm atlamalarını (preact 11, maplibre-gl 6 gibi) gruba katmasın, ayrı PR olarak gelsin; @playwright/test ve playwright-core da gruptan çıksın, çünkü CI kapsayıcı görüntüsü kilitli sürüme bağlı (`ci.yml` v1.65.1-noble) ve birlikte yükseltilmeleri gerekir. İş akışı (`.github/workflows/**`) değişmez; açık Dependabot PR'larına elle dokunulmaz (Dependabot bir sonraki koşuda kendisi günceller). Ayar belgesine göre doğrulanır (Dependabot `groups`: `exclude-patterns`, `update-types`).",
+      "kaynak": "#1162 bekçi NIT 2, 2026-12-05; DECISIONS 2026-11-25 (Bora karar 3)",
+      "onay": "Bora, 25 Kasım 2026 (DECISIONS): «Dependabot #512 merges WITHOUT TypeScript (TypeScript out of the group or a new PR; tests green)»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
