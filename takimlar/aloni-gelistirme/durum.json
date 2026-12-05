@@ -2359,7 +2359,7 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · ev-21'in (#1161) izleyeni; yalnız test notu metni ve kayıt kuralının denetimi, ekran ve eşik değişmez (#1162 bekçi NIT 1).",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -2387,7 +2387,23 @@
       "onay": "Bora, 25 Kasım 2026 (DECISIONS): «Dependabot #512 merges WITHOUT TypeScript (TypeScript out of the group or a new PR; tests green)»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1166, 308f0aa; bekçi ONAY a92025c, belge kaynağı github/docs deposundan alıntılarla doğrulandı). `.github/dependabot.yml` npm: `npm-weekly` grubu `update-types: [minor, patch]`, `exclude-patterns: [typescript, @playwright/test, playwright, playwright-core]`; ayrı `playwright` grubu (üç paket birlikte, CI görüntü etiketiyle aynı PR'da elle değişir); `open-pull-requests-limit` 2 → 5 (GitHub varsayılanı; 2'de ayrılan PR'lar bekler); `ignore` yok, hiçbir güncelleme bastırılmıyor. GÖZLEM aynı gün: Dependabot ayar değişince #1160'ı (14 güncelleme, TypeScript 7 dahil) kendisi kapattı ve #1168'i açtı: 10 küçük/yama güncellemesi, TypeScript, preact 11, maplibre-gl 6 ve Playwright YOK — kural çalışıyor. Ayrı PR'ların (TypeScript, büyük sürümler, Playwright) gelişi Pazartesi koşusunda kontrol edilecek. Harita: uygulama maplibre-gl 5.24.1 kullanıyor; kökteki 6.19.0 npm'in terra-draw adaptörü için kendiliğinden kurduğu eş bağımlılık, adaptör çalışma anında yalnız terra-draw'ı içe aktarıyor → pakette ikinci harita kütüphanesi yok.",
+        "pr": 1166
+      },
+      "gosterim": false
+    },
+    {
+      "id": "ev-61",
+      "baslik": "[Bakım, CI; Dependabot akışını açar] Dependabot #1168 (npm-weekly, 10 küçük/yama güncellemesi: wrangler 4.170.0, @turf/* 7.5.1, @axe-core/playwright 4.14.1, @types/node, eslint 10.16.0, typescript-eslint 8.74.0, vite 8.4.1, vitest ve @vitest/coverage-v8 5.1.2) CI'da kırmızı: vite 8.4.1'in yeni «command lock»u, `app/playwright.config.ts`'deki İKİ önizleme sunucusundan (4173 ve 4174, aynı proje) ikincisini «Found another Vite preview process for this project … Pass --bypass-lock» diye durduruyor → e2e hiç başlamıyor (iş 145632538766, üç shard aynı). Düzeltmeden her haftalık grup PR'ı kırmızı kalır. Yapılacak: kendi dalında aynı sürümleri kur (Dependabot PR'ına elle dokunma; güncellemeler ana dala girince Dependabot #1168'i kendisi kapatır), iki sunucunun birlikte çalışmasını vite'ın belgelenmiş yoluyla sağla (ör. `--bypass-lock` ya da ayrı yapılandırma; sürüm belgesinden doğrula), `npm audit` önce/sonra (geliştirme uyarılarından hangileri kapandı), ilk yükleme ölçümü değişirse JSON + DECISIONS satırı (209.000 tavanı yükselmez), typecheck/lint/test ve tüm e2e yeşil. TypeScript, preact 11, maplibre-gl 6, Playwright bu işin dışında.",
+      "kaynak": "Sağ kol, Dependabot #1168 CI incelemesi, 2026-12-05",
+      "onay": "Bora, 25 Kasım 2026 (DECISIONS): «Dependabot #512 merges WITHOUT TypeScript (TypeScript out of the group or a new PR; tests green)»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
