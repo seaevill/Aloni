@@ -26,6 +26,7 @@ test('worker screen: a refused read of the repeating jobs says so (no unseen rej
   await openWorker(page);
   const band = page.getByTestId('rec-today-unread');
   await expect(band.getByTestId('error-state')).toContainText(SAID);
+  await expect(band.getByRole('heading', { level: 2 })).toHaveText('Επαναλαμβανόμενες σήμερα');   // hata-149c-b (#1144 NIT 2): the band sits under the heading of the list it stands for, so the worker knows what could not be read
   expect(await page.getByTestId('rec-today-item').count()).toBe(0);
   const retry = band.getByRole('button', { name: RETRY });
   expect((await retry.boundingBox())!.height).toBeGreaterThanOrEqual(72);          // kurallar 7: worker screens have buttons of at least 72 px
