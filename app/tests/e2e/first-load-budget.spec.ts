@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { gzipSync } from 'node:zlib';
 import { expect, test } from '@playwright/test';
 
@@ -5,9 +6,13 @@ import { expect, test } from '@playwright/test';
 // 2026-11-22: the baseline moved from 152,112 (9679da3) to 160,000, and later the same day to 170,000 (main measured 176,042 against the 176,000 limit after the daytime screens and Codex's content) because the daytime round added screens (product, spray, store, customers, worker card, sketch). Lazy chunks were tried and rejected:
 // on a phone's FIRST session the service worker does not control the page yet, so a lazy chunk cannot be fetched offline (WebKit CI showed it). See docs/DECISIONS.md.
 const BASELINE_GZIP_BYTES = 190_000;         // 2026-11-23: 170,000 → 180,000 (the product guide package: pace, water, guide, cut record, fertiliser plan, repeating jobs; main measured 187,270 against the 187,000 limit)
-const FIRST_LOAD_LIMIT = BASELINE_GZIP_BYTES * 1.1;
+const ABSOLUTE_LIMIT = Math.round(BASELINE_GZIP_BYTES * 1.1);   // 209,000 gzip bytes: the cap NEVER rises (DECISIONS 2026-11-23 and 2026-12-05)
+// The ratchet (ev-21): the measured size of main lives in first-load-budget.json and a build may grow at most 2 % past it. The test only READS the file; it never rewrites it.
+const { measured: MEASURED } = JSON.parse(readFileSync(new URL('./first-load-budget.json', import.meta.url), 'utf8')) as { measured: number };
+const GROWTH = 1.02;
+const FIRST_LOAD_LIMIT = Math.min(Math.floor(MEASURED * GROWTH), ABSOLUTE_LIMIT);
 
-test('first-load JavaScript stays within 10% of the gzip baseline', async ({ request }) => {
+test('first-load JavaScript stays within 2% of the committed measured size (and under the absolute cap)', async ({ request }) => {
   const index = await request.get('/');
   expect(index.ok()).toBe(true);
   const html = await index.text();
@@ -24,5 +29,20 @@ test('first-load JavaScript stays within 10% of the gzip baseline', async ({ req
   sizes.sort((a, b) => b.bytes - a.bytes);
   const report = sizes.map(({ asset, bytes }) => `${asset}: ${bytes} gzip bytes`).join('\n');
   test.info().annotations.push({ type: 'first-load gzip', description: report });
-  expect(sizes.reduce((sum, { bytes }) => sum + bytes, 0), report).toBeLessThanOrEqual(FIRST_LOAD_LIMIT);
+  const total = sizes.reduce((sum, { bytes }) => sum + bytes, 0);
+  // Warn-only: a big drop is a reason to lower `measured` (a ratchet down), but it must never fail a build.
+  if (total < MEASURED * 0.95) test.info().annotations.push({ type: 'budget ratchet down', description: `first load is ${total} B, more than 5 % under the committed ${MEASURED} B: lower "measured" in first-load-budget.json (and add a DECISIONS row).` });
+  const how = `first-load gzip is ${total} B; the limit is ${FIRST_LOAD_LIMIT} B (committed measured ${MEASURED} B + 2 %, absolute cap ${ABSOLUTE_LIMIT} B).\n`
+    + 'To accept this growth on purpose: update app/tests/e2e/first-load-budget.json ({ measured, date, commit }) AND add a dated docs/DECISIONS.md row with the reason. The cap above never rises.\n';
+  expect(total, how + report).toBeLessThanOrEqual(FIRST_LOAD_LIMIT);
+});
+
+// A note, not a gate: everything the first visit fetches before the first screen (HTML + the JS and CSS it links), gzip. Lazy chunks fetched later are not counted.
+test('first-visit transfer (HTML + JS + CSS, gzip) is written as a note', async ({ request }) => {
+  const index = await request.get('/');
+  const html = await index.text();
+  const files = [...new Set([...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((match) => match[1]))];
+  const parts = [{ name: 'index.html', bytes: gzipSync(Buffer.from(html)).length }];
+  for (const file of files) parts.push({ name: file, bytes: gzipSync(await (await request.get(new URL(file, index.url()).href)).body()).length });
+  test.info().annotations.push({ type: 'first-visit transfer', description: `${parts.reduce((sum, { bytes }) => sum + bytes, 0)} gzip bytes (${parts.map(({ name, bytes }) => `${name} ${bytes}`).join(', ')})` });
 });
