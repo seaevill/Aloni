@@ -3186,6 +3186,22 @@
       "gosterim": false
     },
     {
+      "id": "q-2w",
+      "baslik": "[Test kararlılığı] «UX bar el/tr/en» spec'leri WebKit CI'da ilk denemede axe `color-contrast` (TR) ile düşüyordu: `spray.spec.ts:98` (#1085 0140332 ve #1143 aff8421, iş 145486922333), `labeluse.spec.ts:91` (#1114 4de8c50, iş 145176623452). Nedeni kanıtla; yalnız kanıtlanan nedeni düzelt; gevşetme/hariç tutma/yeniden deneme yok; son hâlde gerçek kontrast kusuru çıkarsa uygulama hatası olarak kırmızı test + düzeltme.",
+      "kaynak": "#1143 bekçi NIT 1 + BLOCKERS COUNTED satırı, 2026-12-05",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1145, 4f3128a; bekçi ONAY 28aa866, ana dal birleştirmesinden sonra yalnız-birleştirme ONAY 9e74c66). Neden KANITLANDI (yerel Chromium, yük altında; dil neden değil): axe kırmızılarında düğüm `.ds-appbar-small` (fg #6d736c, bg #f5f2e9, 4,34:1) — kaydırınca 200 ms'de solarak beliren küçük, aria-hidden üst çubuk başlığı (`ds.css:142`); axe yarı saydam ara hâli ölçüyor (q-2r ile aynı mekanizma). Bekçi son hâl karşıtlığını tokenlardan hesapladı: açık 14,99:1, güneş modu 18,76:1 → gerçek kusur yok. Düzeltme yalnız testte: spray:98, labeluse:91, plantings:68, analyses:77'ye `emulateMedia({ reducedMotion: 'reduce' })` (uygulama zaten azaltılmış harekette geçişi kapatıyor, `ds.css:155`); axe kuralı, iddialar, zaman aşımı aynı. Yükte main labeluse 2/60 ve 1/100, plantings 2/200 kırmızı → head 240/240 ve 100/100; mutasyon (düzeltme kaldırılınca) labeluse 5/100 kırmızı; bekçi probu 200 koşuda 11 axe kırmızısının hepsi aynı düğüm. spray'de yerel kırmızı yok (iki CI bağlamı + aynı kod yolu). Süpürme: stock:78, hardening, ux-bar, ux-bar-tour'da pencere görülmedi → değiştirilmedi. Bekçi NIT 2: main'de ayrı seyrek flake — labeluse:91 EL adımında hedef boyutu «BUTTON 343×56 Αποθήκευση» (120'de 1, neden kanıtlanmadı; `.m-fade` 120 ms solma azaltılmış harekette de kalıyor, `motion.css:19`).",
+        "pr": 1145
+      },
+      "gosterim": false
+    },
+    {
       "id": "hata-148",
       "baslik": "[Kullanılabilirlik, gerçek kullanıcı senaryosu kanıtlı (probe)] Alt ekrandan sekmeye geçişte kaydırma döngüsü iptal edilmiyor: `app/src/ui/useFormMode.ts:21` ekran çıkarken kurulan geri yükleme döngüsü (`back`, en çok 40 kare ≈ 0,7 sn) ekranın Geri ile mi sekme geçişiyle mi gittiğine bakmıyor ve iptal edilmiyor; önceki ekranın kaydırma konumu yeni sekmeye sızıyor. #1132 bekçisinin yüksüz Chromium probe'u: Άλλα menüsünü aşağı kaydır (300-356 px) → sekmeleri görünen bir alt ekran aç (Ρυθμίσεις) → Geri'ye basmadan Χωράφια/Καλλιέργειες/Σήμερα'ya dokun: yeni sekme 0'da açılıp kendiliğinden ~300 px'e atlıyor; sayfa kısaysa (1 tarla, 993 px) döngü 40 kare her karede `scrollTo` çağırıyor, kişinin 100 ms'de tepeye kaydırması 251 ms'de 326'ya geri çekiliyor; yanlış öğeye dokunma tek karelik pencere (olası, düşük). Geri düğmesiyle çıkışta sorun yok. İstenen (bekçi MUST): (a) kırmızı test = bu senaryo (beklenen: sekme scrollY 0'da açılır, sekme geçişinde `scrollTo(0,y)` çağrısı yok); (b) uygulama düzeltmesi: döngü yalnız Geri'de başlasın ya da sekme değişiminde iptal edilsin; (c) aynı PR'da `app/tests/e2e/helpers/parcel-add.ts`'deki `settleScrollDriver` beklemesi ve sayacı kaldırılsın (örtü olmaktan çıksın) ve #1132'nin yük testi yeniden koşulsun. DECISIONS'a kişinin gördüğü etki yazılsın (#1132 bekçi SHOULD 1).",
       "kaynak": "#1132 bekçi MUST 1 + SHOULD 1, 2026-12-04",
@@ -3224,9 +3240,28 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1144, b5a12b4; bekçi ONAY 73156f7). (1) KaekCard ve FertPlanCard yükleme penceresi testi (`holdSettings`; bekçinin #1142 M2 ve M3 mutasyonları artık kırmızı). (2) İşçi ekranı `RecurringToday`: okuma reddinde hiçbir şey çizmiyordu — «bugün tekrarlanan iş yok» ile aynı görünüyor, sahibin yazdığı iş sessizce atlanabilirdi; artık mevcut `ErrorState` (`state.error`, `state.retry`; Hintçe dahil var) ve 72 px yeniden dene; başarılı boş okuma ve yükleme anı eskisi gibi sessiz. Bekçi: [Önizleme] gerekmez (yalnız hata durumunda, mevcut bileşen ve metin). (3) WorkerCard sunucu yolu: okuma askıda kalırsa alanlar `readOnly` kalıyor, bant üstte, Kaydet yalnız okuma bitince (odak korunuyor). Main'de RecurringToday ve WorkerCard testleri doğru sebeple kırmızı → head 5/5; bekçi mutasyonları B, C kırmızı, A (yüklenirken bant) sağ kaldı → hata-149c. Bekçi SHOULD 2: yeni WorkerCard testinin kurulumu yükte takılıyordu → hata-149c'de nedeni bulundu ve düzeltildi.",
+        "pr": 1144
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-149c",
+      "baslik": "[Test + işçi ekranı küçük görünüm] hata-149b'nin (#1144) bekçi izleyenleri: (1) SHOULD 1 — işçi ekranı `RecurringToday` okuma sürerken bant göstermediğini sınayan test (mutasyon A sağ kalıyordu); (2) SHOULD 2 — yeni WorkerCard testinin kurulumu yükte `indexedDB.open('aloni')`'da takılıyordu: nedenini bul, test tarafında dürüstçe düzelt; (3) NIT 2 — işçi ekranındaki hata bandı başlıksız ve iş listesinin sonunda; mevcut «Επαναλαμβανόμενες σήμερα» (`ui.rec.today`) başlığı altına al — işçi ekranı görünüm değişikliği, [Önizleme] ile Bora'ya.",
+      "kaynak": "#1144 bekçi SHOULD 1-2, NIT 2, 2026-12-05",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "(1)+(2) birleşti (#1146, 8b626b8; bekçi ONAY 3e350bc): `RecurringToday` yükleme penceresi testi (mutasyon A kırmızı); kurulum takılmasının nedeni bekçi tarafından deterministik yeniden üretildi — `page.goto('/')` uygulama Dexie'yi açmadan çözülüyor, testin sürümsüz `open('aloni')`'u boş v1 yaratıp `transaction('settings')` NotFoundError'ı görünmeyen `onsuccess` içinde atıyor, söz hiç bitmiyordu; yeni `helpers/readiness.ts` `confirmMigration0037` uygulamanın veritabanını (v120) bekleyip yazıyor; zaman aşımı/yeniden deneme yok; kardeş spec'ler veritabanını önce arayüz ya da Demo ile yaratıyor (bekçi beşini kontrol etti). (3) [Önizleme] PR #1147 açık (bekçi içerik ONAY 1772c6d): bandın üstüne mevcut `ui.rec.today` başlığı (`<h2>`, el/tr/en/hi var), 72 px yeniden dene aynı, normal ekran değişmedi; önce/sonra resimleri (el, hi) Bora'ya gönderildi (karar 8). BİRLEŞTİRME BORA'NIN."
+      },
       "gosterim": false
     },
     {
