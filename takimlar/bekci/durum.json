@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-05",
   "son_denetim": {
-    "pr": "1140",
-    "sha": "59fe64c9f9bcc47503bb1f6a20ccea853c3beb49",
-    "takim": "aloni-gelistirme (hata-149 3. parça)",
-    "karar": "ONAY. Birikimli liste (main 280/36'dan bu kayda, 2 ONAY + 0 RED = 282/36): #1139 ONAY e32bacb (kayıt; NIT 1 bu kayıtta düzeltildi); #1140 ONAY 59fe64c (hata-149 3. parça; SHOULD 1 → 4. parça)."
+    "pr": "1142",
+    "sha": "d50bedf09370178c2c1a7995e47a5fd105f40f87",
+    "takim": "aloni-gelistirme (hata-149 4. parça)",
+    "karar": "ONAY. Birikimli liste (main 282/36'dan bu kayda, 2 ONAY + 0 RED = 284/36): #1141 ONAY c8295b0 (kayıt; NIT 1 bu kayıtta düzeltildi); #1142 ONAY d50bedf (hata-149 4. parça; SHOULD 1 → hata-149b)."
   },
   "denetim_sayaci": {
-    "onay": 282,
+    "onay": 284,
     "red": 36
   }
 }
