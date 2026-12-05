@@ -1,7 +1,8 @@
-import { expect, test, type Page } from '@playwright/test';
+import { expect, test } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { settleHistory } from './helpers/sheet';
 import { REFUSE_READ_KEY, refuseReadKey } from './helpers/refuse-write';
+import { holdSettings as hold, releaseSettings as release } from './helpers/hold-settings';
 
 // hata-149 part 2 (NIT): the go-live card after a refused read AND while the retry is still reading. The switch and the list must follow the READ, not «not failed»: during the retry the old list is not an answer.
 // The retry is held (test side) by a second connection that keeps a read-write transaction on `settings` open, so the app's own read waits; releasing it lets the read finish.
@@ -9,9 +10,6 @@ test.describe.configure({ retries: 0 });
 test.use({ viewport: { width: 375, height: 812 } });
 const json = (body: unknown, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(body) });
 const GRANT = { access_token: 'a-owner', refresh_token: 'r-owner', expires_in: 3600, user: { id: 'u-owner', email: 'bora@example.org' } };
-
-const hold = (page: Page) => page.evaluate(() => { const w = window as unknown as { __hold?: { stop: () => void; db: IDBDatabase } }; return new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const db = r.result; const tx = db.transaction('settings', 'readwrite'); const st = tx.objectStore('settings'); let live = true; const spin = () => { if (!live) return; st.get('__hold').onsuccess = spin; }; w.__hold = { db, stop: () => { live = false; } }; spin(); ok(); }; }); });
-const release = (page: Page) => page.evaluate(() => { const w = window as unknown as { __hold?: { stop: () => void; db: IDBDatabase } }; w.__hold?.stop(); setTimeout(() => w.__hold?.db.close(), 50); });
 
 test('go-live card: after a refused re-read the switch is off and the list is hidden; while the retry reads, still off and no old list; after it, the list and the switch', async ({ page }) => {
   await page.addInitScript(REFUSE_READ_KEY);
