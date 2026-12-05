@@ -37,12 +37,22 @@ test('first-load JavaScript stays within 2% of the committed measured size (and 
   expect(total, how + report).toBeLessThanOrEqual(FIRST_LOAD_LIMIT);
 });
 
-// A note, not a gate: everything the first visit fetches before the first screen (HTML + the JS and CSS it links), gzip. Lazy chunks fetched later are not counted.
+// A note, not a gate: what the first visit fetches before the first screen (HTML + the JS and CSS it links), gzip. It does NOT count lazily loaded chunks: the service worker precaches them on the first visit, so real first-visit traffic is larger than this number (the second number below).
 test('first-visit transfer (HTML + JS + CSS, gzip) is written as a note', async ({ request }) => {
   const index = await request.get('/');
   const html = await index.text();
   const files = [...new Set([...html.matchAll(/(?:src|href)="([^"]+\.(?:js|css))"/g)].map((match) => match[1]))];
   const parts = [{ name: 'index.html', bytes: gzipSync(Buffer.from(html)).length }];
   for (const file of files) parts.push({ name: file, bytes: gzipSync(await (await request.get(new URL(file, index.url()).href)).body()).length });
-  test.info().annotations.push({ type: 'first-visit transfer', description: `${parts.reduce((sum, { bytes }) => sum + bytes, 0)} gzip bytes (${parts.map(({ name, bytes }) => `${name} ${bytes}`).join(', ')})` });
+  const firstVisit = parts.reduce((sum, { bytes }) => sum + bytes, 0);
+  test.info().annotations.push({ type: 'first-visit transfer', description: `${firstVisit} gzip bytes (${parts.map(({ name, bytes }) => `${name} ${bytes}`).join(', ')}). Excludes lazily loaded chunks, which the service worker precaches on the first visit: real first-visit traffic is larger.` });
+  // The precached lazy JS/CSS, read from the built sw.js precache list (workbox writes `url:"..."` entries); skipped quietly when the list cannot be read.
+  const sw = await request.get('/sw.js');
+  if (!sw.ok()) return;
+  const known = new Set(files.map((file) => new URL(file, index.url()).pathname.slice(1)));
+  const lazy = [...new Set([...(await sw.text()).matchAll(/url:"([^"]+\.(?:js|css))"/g)].map((match) => match[1]))].filter((url) => url.startsWith('assets/') && !known.has(url));
+  if (lazy.length === 0) return;
+  let lazyBytes = 0;
+  for (const url of lazy) lazyBytes += gzipSync(await (await request.get(new URL(url, index.url()).href)).body()).length;
+  test.info().annotations.push({ type: 'precached lazy chunks', description: `${lazyBytes} gzip bytes in ${lazy.length} JS/CSS files that the service worker precaches on the first visit (not counted above, not a gate)` });
 });
