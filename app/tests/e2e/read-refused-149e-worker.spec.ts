@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test';
 import { DEMO_FARM_ID } from '../../src/config';
 import { REFUSE_READ_KEY, refuseReadKey } from './helpers/refuse-write';
+import { confirmMigration0037 } from './helpers/readiness';
+import { holdSettings, releaseSettings } from './helpers/hold-settings';
 
 // hata-149b. The worker screen's «today's repeating jobs»: a refused read of the list is not «none due today». It said nothing and left an unseen rejection, so a worker could not tell «nothing repeats today» from «not read» and could skip the job.
 // Now it says so with the existing «Κάτι πήγε στραβά» band (state.error / state.retry exist in all four languages), and a retry shows the stored job. A resilience test is never retried.
@@ -46,6 +48,21 @@ test('worker screen: a read that succeeds draws no band, and a day with nothing 
   expect(errors).toEqual([]);
 });
 
+// hata-149c (#1144 SHOULD 1): while the read of the repeating jobs is only LATE (not refused), the worker screen says nothing: no band (nothing has failed yet) and no job. When it arrives, the stored job shows.
+test('worker screen: while the read of the repeating jobs is still loading there is no band and no job; the answer then shows the stored job', async ({ page }) => {
+  const errors = await demo(page);
+  await holdSettings(page);                                                          // every read of `settings` queues behind a second connection
+  await openWorker(page);
+  await page.waitForTimeout(600);                                                    // long enough for a wrongly drawn band to show; far below the 5 s cap
+  expect(await page.getByTestId('rec-today-unread').count()).toBe(0);
+  expect(await page.getByTestId('rec-today-item').count()).toBe(0);
+  await releaseSettings(page);
+  await expect(page.getByTestId('rec-today-item')).toHaveText(['Έλεγχος χωραφιού']);
+  expect(await page.getByTestId('rec-today-unread').count()).toBe(0);
+  await page.goto('about:blank');
+  expect(errors).toEqual([]);
+});
+
 // hata-149b (#1142 NIT 3): the worker's card on the SERVER path (the owner confirmed 0037). Its read has two steps (the mode, then «move what was typed on this phone»); the fields come from the server rows and used to be drawn between them.
 // A read that hangs there (test side: ONE settings get that never answers) made the fields vanish after 5 s (focus lost, typed value only in memory). Now the stored card stays drawn but READ-ONLY with the band and no Save until the read has succeeded.
 const HANG_KEY = `(() => {
@@ -59,7 +76,7 @@ test('worker card on the server path: a read that hangs for 5 s keeps the stored
   await page.addInitScript(HANG_KEY);
   const errors: string[] = []; page.on('pageerror', (e) => errors.push(String(e))); page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text()); });
   await page.goto('/');
-  await page.evaluate(() => new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction('settings', 'readwrite'); tx.objectStore('settings').put({ key: 'readiness', value: { migration: '0037' } }); tx.oncomplete = () => { r.result.close(); ok(); }; }; }));
+  await confirmMigration0037(page);
   await page.reload();
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-workers').click();
