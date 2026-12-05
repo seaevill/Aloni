@@ -46,13 +46,20 @@ test('first-visit transfer (HTML + JS + CSS, gzip) is written as a note', async 
   for (const file of files) parts.push({ name: file, bytes: gzipSync(await (await request.get(new URL(file, index.url()).href)).body()).length });
   const firstVisit = parts.reduce((sum, { bytes }) => sum + bytes, 0);
   test.info().annotations.push({ type: 'first-visit transfer', description: `${firstVisit} gzip bytes (${parts.map(({ name, bytes }) => `${name} ${bytes}`).join(', ')}). Excludes lazily loaded chunks, which the service worker precaches on the first visit: real first-visit traffic is larger.` });
-  // The precached lazy JS/CSS, read from the built sw.js precache list (workbox writes `url:"..."` entries); skipped quietly when the list cannot be read.
+  // The precached lazy JS/CSS, read from the built sw.js precache list (workbox writes `url:"..."` entries). Still only a note: when the list cannot be read, or a file cannot be fetched, the note says so instead of vanishing.
+  const notMeasured = (why: string) => test.info().annotations.push({ type: 'precached lazy chunks', description: `not measured (${why}); the precache list format may have changed` });
   const sw = await request.get('/sw.js');
-  if (!sw.ok()) return;
+  if (!sw.ok()) return notMeasured(`/sw.js answered ${sw.status()}`);
   const known = new Set(files.map((file) => new URL(file, index.url()).pathname.slice(1)));
-  const lazy = [...new Set([...(await sw.text()).matchAll(/url:"([^"]+\.(?:js|css))"/g)].map((match) => match[1]))].filter((url) => url.startsWith('assets/') && !known.has(url));
-  if (lazy.length === 0) return;
+  const entries = [...new Set([...(await sw.text()).matchAll(/url:"([^"]+\.(?:js|css))"/g)].map((match) => match[1]))];
+  if (entries.length === 0) return notMeasured('no url:"..." entries found in /sw.js');
+  const lazy = entries.filter((url) => url.startsWith('assets/') && !known.has(url));
+  if (lazy.length === 0) return notMeasured('no lazy assets/ files found in the precache list');
   let lazyBytes = 0;
-  for (const url of lazy) lazyBytes += gzipSync(await (await request.get(new URL(url, index.url()).href)).body()).length;
-  test.info().annotations.push({ type: 'precached lazy chunks', description: `${lazyBytes} gzip bytes in ${lazy.length} JS/CSS files that the service worker precaches on the first visit (not counted above, not a gate)` });
+  const notFetched: string[] = [];
+  for (const url of lazy) {
+    const file = await request.get(new URL(url, index.url()).href);
+    if (file.ok()) lazyBytes += gzipSync(await file.body()).length; else notFetched.push(`${url} (${file.status()})`);
+  }
+  test.info().annotations.push({ type: 'precached lazy chunks', description: `${lazyBytes} gzip bytes in ${lazy.length - notFetched.length} JS/CSS files that the service worker precaches on the first visit (not counted above, not a gate)${notFetched.length ? `; not fetched, not counted: ${notFetched.join(', ')}` : ''}` });
 });
