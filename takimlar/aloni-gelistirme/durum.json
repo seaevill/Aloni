@@ -2313,9 +2313,13 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma) · Bekletmeden çıkış (sağ kol, 2026-12-05): Bora 2 Aralık 2026 talimatı «Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç»; Bora'nın kararı gerekmeyen güvenlik/veri işi kalmadı (kalanlar SQL ya da Bora kararı). Görünüm değiştirmez, yalnız kapıyı sıkılaştırır.",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Kapı birleşti (#1158, 58f627d; bekçi ONAY 1a6f2e2). `packages/rules-core`: `@vitest/coverage-v8` 5.1.1 (kurulu vitest 5.1.1 ile tam aynı), `test` = `vitest run --coverage`, eşikler main'de ölçülen değerlerin aşağı yuvarlanmışı: ifade 96 (96,50; 1023/1060), dal 92 (92,93; 803/864), fonksiyon 98 (98,82), satır 99 (99,15) — başlıktaki 95/91 28 Kasım değerlendirmesinin sayılarıydı, test takımı o günden beri büyüdü. Yalnız yükselir (yorum ve DECISIONS). CI'da `check` işindeki `npm test` uygular; iş akışı dosyası değişmedi. Kanıt: geliştirici `golden.test.ts`'i kenara alınca 4 eşik hatası; bekçi kendi mutasyonlarıyla (testsiz 3 dallı fonksiyon; iki test dosyası kenarda) çıkış 1; geri alınınca yeşil; süre +0,5 sn. MUTASYON BETİĞİ YARISI DÜŞÜRÜLDÜ: 73 mutantlık `work-acc/mutants.mjs` değerlendirmenin geçici dosyasıydı, hiçbir dalın geçmişine girmemiş (`git log --all --diff-filter=A`); uydurulmadı. 4-accuracy.md §3'teki hayatta kalan mutantlardan güvenliği azaltanlar ev-15'te (#720, boundaries.test.ts) testlendi; kalanlar güvenliği artıran ya da düşük değerli. Tekrarlanabilir bir mutasyon kapısı istenirse yeni iş olarak sıraya girer.",
+        "pr": 1158
+      }
     },
     {
       "id": "ev-21",
@@ -5208,6 +5212,7 @@
     "tarih": "2026-12-01",
     "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
     "geri_donus": "Bora yeni listeyi onaylayınca durum yeniden «sirada» olur (sıra o listeye göre).",
+    "not_2026_12_05": "Kısmi çıkış: ev-18 ve ev-21 bu bekletmeden 2026-12-05'te çıktı (Bora'nın 2 Aralık «Ardından … operasyonel iyileştirmelere geç» talimatı; DECISIONS 2026-12-05). Haritada kalan bütün işler hâlâ Bora'nın pe-1 listesini onaylamasını bekler; bekletme genel olarak KALKMADI (#1157 bekçi NIT 1).",
     "onceki_durum": {
       "dt-2": "sirada",
       "dv-22": "sirada",

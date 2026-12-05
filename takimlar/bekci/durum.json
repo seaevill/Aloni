@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-05",
   "son_denetim": {
-    "pr": "1156",
-    "sha": "2735598a89f1d613107be9b48cca6eb90cc6e8cf",
-    "takim": "aloni-gelistirme (kayıt 76: #1155 NIT'leri)",
-    "karar": "ONAY (kayıt). Birikimli liste (main 299/36'dan bu kayda, 1 ONAY + 0 RED = 300/36): #1156 ONAY 2735598 (kayıt; NIT yok)."
+    "pr": "1158",
+    "sha": "1a6f2e20624ee4d705e4d9befcd3e6200ebd22ac",
+    "takim": "aloni-gelistirme (ev-18)",
+    "karar": "ONAY. Birikimli liste (main 300/36'dan bu kayda, 2 ONAY + 0 RED = 302/36): #1157 ONAY b312f00 (kayıt; NIT 1 bu kayıtta düzeltildi), #1158 ONAY 1a6f2e2 (ev-18 kapsama kapısı; bekçinin «main'de ev-18 ertelendi» NIT'i yanlıştı, sağ kol yorumda düzeltti)."
   },
   "denetim_sayaci": {
-    "onay": 300,
+    "onay": 302,
     "red": 36
   }
 }
