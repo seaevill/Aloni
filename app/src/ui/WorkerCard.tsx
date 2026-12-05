@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import { activeFarm, db } from '../db';
 import { t } from '../i18n';
 import { put, putLocal } from '../repo';
@@ -24,18 +26,17 @@ function WorkerCardSheet({ id, close }: SheetProps) {
   const [server, setServer] = useState(false);
   const cards = useRows('worker_cards');
   const { busy, failed, submit } = useSubmit(true);   // hata-143i: before the early returns below (hooks keep their order)
-  useEffect(() => {
-    void (async () => {
-      const on = await serverRecordsOn(db); setServer(on);
-      if (on) await moveLocalOwnerRecords(db, farm);                       // once: the card typed on this phone goes to the server table
-      if (!on) setCard(((await db.settings.get(key(farm, id)))?.value as Card | undefined) ?? { surname: '', phone: '' });
-    })();
+  const read = useRead(async () => {   // hata-149 part 4: a refused read used to be an unseen rejection and a sheet that never drew; now it says so (no fields, no Save)
+    const on = await serverRecordsOn(db); setServer(on);
+    if (on) await moveLocalOwnerRecords(db, farm);                       // once: the card typed on this phone goes to the server table
+    if (!on) setCard(((await db.settings.get(key(farm, id)))?.value as Card | undefined) ?? { surname: '', phone: '' });
   }, [farm, id]);
   const serverCard = (cards.rows ?? []).find((c) => c.worker_id === id && !c.deleted_at);
   useEffect(() => { if (server && cards.rows) setCard({ surname: String(serverCard?.surname ?? ''), phone: String(serverCard?.phone ?? '') }); }, [server, cards.rows, id]);
   const worker = (workers.rows ?? []).find((w) => w.id === id);
-  if (!workers.rows || !card) return null;
+  if (!workers.rows || (!card && !read.failed)) return null;
   if (!worker) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
+  if (read.failed || !card) return <DetailSheet heading={nameOf(worker)} onClose={close} testid="worker-card"><div data-testid="wcard-unread"><ErrorState onRetry={read.retry} /></div></DetailSheet>;
   const save = async () => {
     setSaved(false);
     if (server) {
