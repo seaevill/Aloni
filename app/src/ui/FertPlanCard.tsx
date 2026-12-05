@@ -1,10 +1,12 @@
-import { useEffect, useRef, useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { formatDate, t } from '../i18n';
 import { storePhoto } from '../media/photo';
 import { InvalidInput } from '../records/invalid';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import { addItem, dueDay, loadPlans, removeItem, restoreItem, setPhoto, type FertPlan, type PlanItem } from '../fert/plan';
 import { showUndo } from './Toast';
 import { fertCalc, type FertCalc } from '../fert/calc';
@@ -27,7 +29,7 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
   const input = useRef<HTMLInputElement>(null);
   const { busy, failed, submit } = useSubmit(true);     // hata-143k: a refused save / remove is said in the card (and is NOT «enter a whole number»)
   const reload = async () => setPlan((await loadPlans(db, farm))[plantingId] ?? { items: [] });
-  useEffect(() => { void reload(); }, [farm, plantingId]);
+  const read = useRead(reload, [farm, plantingId]);     // hata-149 part 4: an unread plan is not «no plan»: the band, not the «none» line (the writes read the plan themselves)
   const save = () => submit(async () => {
     try { await addItem(db, farm, plantingId, { day, text, kgPerStr: kgStr, bagKg }, crypto.randomUUID()); } catch (e) { if (e instanceof InvalidInput) { setBad(true); return; } throw e; }   // only a typed value that is not acceptable is the field hint
     setBad(false); setAdding(false); setDay(''); setText(''); setKgStr(''); setBagKg(''); await reload();
@@ -53,8 +55,9 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
         <button type="button" class="btn secondary" data-testid="fert-photo-add" onClick={() => input.current?.click()}>{t('ui.fert.photo')}</button>
       </>}
       {photoMsg && <p class="msg error" role="alert" data-testid="fert-photo-err">{t('photos.error')}</p>}
-      {plan.items.length === 0 && <p class="muted" data-testid="fert-none">{t('ui.fert.none')}</p>}
-      {plan.items.map((i) => {
+      {read.failed && <div data-testid="fert-unread"><ErrorState onRetry={read.retry} /></div>}
+      {read.loaded && plan.items.length === 0 && <p class="muted" data-testid="fert-none">{t('ui.fert.none')}</p>}
+      {read.loaded && plan.items.map((i) => {
         const due = dueDay(sownOn, i.day);
         return (
           <div key={i.id} data-testid="fert-item">

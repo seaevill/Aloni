@@ -1,6 +1,8 @@
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 import { useEffect, useState } from 'preact/hooks';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import { activeFarm, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { athensToday } from '../plantings/planting';
@@ -19,7 +21,7 @@ export function RecurringJobs() {
   const farm = activeFarm.value;
   const [rules, setRules] = useState<Rule[]>([]); const [adding, setAdding] = useState(false); const [weekday, setWeekday] = useState(1); const [title, setTitle] = useState(''); const [bad, setBad] = useState(false);
   const load = async () => setRules(await loadRules(db, farm));
-  useEffect(() => { void load(); }, [farm]);
+  const read = useRead(load, [farm]);   // hata-149 part 4: an unread list is not «no repeating jobs»: the band, not the «none» line (the writes read the list themselves)
   const today = athensToday(new Date()) ?? '';
   const save = async () => {
     if (title.trim() === '') { setBad(true); return; }
@@ -29,8 +31,9 @@ export function RecurringJobs() {
   return (
     <section data-testid="recurring">
       <h3>{t('ui.rec.title')}</h3>
-      {rules.length === 0 && <p class="ds-muted" data-testid="rec-none">{t('ui.rec.none')}</p>}
-      {rules.map((r) => {
+      {read.failed && <div data-testid="rec-unread"><ErrorState onRetry={read.retry} /></div>}
+      {read.loaded && rules.length === 0 && <p class="ds-muted" data-testid="rec-none">{t('ui.rec.none')}</p>}
+      {read.loaded && rules.map((r) => {
         const next = nextOccurrence(r.weekday, today);
         return (
           <div class="card" key={r.id} data-testid="rec-rule">
