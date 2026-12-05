@@ -3247,7 +3247,7 @@
     },
     {
       "id": "q-2z",
-      "baslik": "[Test kararlılığı, tek bağlam, kanıtlanmadı] `fab-keep-guard.spec.ts:70` main eae5fd0'da ilk denemede düştü (e2e shard 1/3, iş 145450896619; yeniden denemede yeşil): «the unsigned fixture renders «b-rei» on screen» 0 aldı. `load()` `harvest-open`, `cut-today`, `b-ledger`, `urgent`'i bekleyip görünür `b-rei`'yi bir kez sayıyor — `b-rei` için hazır beklemesi eksik görünüyor (geliştirici ve #1150 bekçisi aynı fikirde, kanıtlanmadı). Önce yük altında yeniden üret ve nedeni kanıtla; uygulamanın kendi sinyalini bekle; gevşetme/zaman aşımı/yeniden deneme yok. — SONUÇ: uygulama kusuru bulundu (güvenlik, görüntü).",
+      "baslik": "[Test kararlılığı → uygulama kusuru bulundu] Başlangıç: `fab-keep-guard.spec.ts:70` main eae5fd0'da ilk denemede düştü (iş 145450896619; «b-rei» 0); hipotez «`b-rei` için hazır beklemesi eksik» idi. Hipotez test tarafında kalmadı: araştırma sırasında GERÇEK bir görüntü kusuru bulundu ve düzeltildi — Σήμερα soğuk açılışta bekleme tabloları okunmadan kesim sayısını ve satırları çiziyordu (güvenlik kuralı 2 ile çelişen kısa bir yanlış kare). CI hatasının bu pencereden geldiği kanıtlanmadı.",
       "kaynak": "q-2y CI taraması + #1150 bekçi SHOULD 2, 2026-12-05",
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
@@ -3256,7 +3256,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-05",
-        "sonuc": "Birleşti (#1152, b2eb55f; bekçi ONAY c3cc247). UYGULAMA KUSURU (güvenlik kuralı, yalnız görüntü): Σήμερα soğuk açılışta kesim sayısı, acil satırı ve REI satırları o ana kadar okunan tablolardan çiziliyordu; ilaçlama/etiket/iş bağlantısı tabloları sonra geliyor. Bekçi probu (main, 375 px, 8/8): ilk kare «11 φυτεύσεις», REI satırı yok, 11 satırın hepsi «ελεύθερη»; sonraki kare «4 φυτεύσεις» + «Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00» + «7 φυτεύσεις σε αναμονή ή με άγνωστη αναμονή». Yanlış kare süresi: CPU ×1 34-51 ms, ×4 99-255 ms, ×8 282-433 ms. `?today=b` aynı (`4 / 11` → `4 / 4`, `b-rei` yok). PHI/REI bekleyen ekimler kısa süre «kesilebilir» görünüyordu (CLAUDE.md güvenlik kuralı 2, QA-REPORT). Kayıt yapılamazdı: `HarvestForm` kendi 6 tablosunu okumadan çip çizmiyor ve kayıtta `buildHarvest` içinde `harvestGate`'i yeniden hesaplıyor (okunamayan tablo kaydı engeller) — bekçi doğruladı. Düzeltme: `Today.tsx` `holdsRead` (label_uses, job_plantings, job_spray okunana dek koşullar bloğu ve kesim bölümü çizilmez; okunamayan tablo «okundu» sayılır, ekran yine «άγνωστο» der), `TodayB.tsx` 11 okuma gelene dek çizmez. Yeni spec (okumalar 250-900 ms geciktirilir, tek «sayı|REI» sürümü): main'de 2/2 kırmızı → head 2/2. Bekçi: reddedilen okumalarda 6/6 «άγνωστο», hiçbir yerde «serbest» yok, takılma yok; CPU ×4/×8'de ilk kare doğru; ilgili 179/179. CI hatasının (iş 145450896619) bu pencereden geldiği KANITLANMADI. Bekçi SHOULD 1-2 → q-2z-b.",
+        "sonuc": "Birleşti (#1152, b2eb55f; bekçi ONAY c3cc247). UYGULAMA KUSURU (güvenlik kuralı, yalnız görüntü): Σήμερα soğuk açılışta kesim sayısı, acil satırı ve REI satırları o ana kadar okunan tablolardan çiziliyordu; ilaçlama/etiket/iş bağlantısı tabloları sonra geliyor. Bekçi probu (main, 375 px, 8/8): ilk kare «11 φυτεύσεις», REI satırı yok, 11 satırın hepsi «ελεύθερη»; sonraki kare «4 φυτεύσεις» + «Πευκάκια · Επανείσοδος έως Σάβ 21 Νοε, 09:00» + «7 φυτεύσεις σε αναμονή ή με άγνωστη αναμονή». Yanlış kare süresi: CPU ×1 34-51 ms, ×4 99-255 ms, ×8 282-433 ms. `?today=b` aynı (`4 / 11` → `4 / 4`, `b-rei` yok). PHI/REI bekleyen ekimler kısa süre «kesilebilir» görünüyordu (CLAUDE.md güvenlik kuralı 2, QA-REPORT). Kayıt yapılamazdı: `HarvestForm` kendi 6 tablosunu okumadan çip çizmiyor ve kayıtta `buildHarvest` içinde `harvestGate`'i yeniden hesaplıyor (okunamayan tablo kaydı engeller) — bekçi doğruladı. Düzeltme: `Today.tsx` `holdsRead` (label_uses, job_plantings, job_spray okunana dek koşullar bloğu ve kesim bölümü çizilmez; okunamayan tablo «okundu» sayılır, ekran yine «άγνωστο» der), `TodayB.tsx` 11 okuma gelene dek çizmez. Yeni spec (okumalar 250-900 ms geciktirilir, tek «sayı|REI» sürümü): main'de 2/2 kırmızı → head 2/2 (geliştirici ve bekçi ayrı ayrı koştu). Bekçi: reddedilen okumalarda 6/6 «άγνωστο», hiçbir yerde «serbest» yok, takılma yok; CPU ×4/×8'de ilk kare doğru; ilgili 179/179. CI hatasının (iş 145450896619) bu pencereden geldiği KANITLANMADI. Bekçi SHOULD 1-2 → q-2z-b.",
         "pr": 1152
       },
       "gosterim": false
@@ -3268,9 +3268,28 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1154, 573f172; bekçi içerik ONAY 0138e6e — birleştirme kapısı ilgisiz `harvest.spec.ts:56` ile kırmızıydı → q-3a; ana dal birleştirmesinden sonra yalnız-birleştirme ONAY 8e18667). Yalnız test: (1) ilk kareden kayıt (gözlemci `addInitScript` ile yeniden yüklemeden önce) — koşullar bloğu REI/acil satırı olmadan çizilirse kırmızı; (2) üç senaryo, her biri `label_uses`/`job_plantings`/`job_spray`'den birini en son getiriyor; `slowReads` ortak yardımcı (eski iki test aynı). Mutasyonlar (geliştirici ve bekçi ayrı ayrı): M1 (koşullar kapısı) 4 kırmızı, eski 1-2 yeşil (açık gerçekti); M4a/b/c her biri yalnız kendi senaryosunu kırmızı yapıyor; bekçinin M6 (`.every`→`.some`) 5/6, M7 3, M8 2 kırmızı. Main'de 6/6 yeşil (uygulama değişmedi), 120/120; WebKit CI'da 6 yeni test geçti.",
+        "pr": 1154
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-3a",
+      "baslik": "[Test kararlılığı, NEDEN KANITLANMADI, güvenlik spec'i, `retries: 0`] `harvest.spec.ts:56` («after an UNSIGNED spray the PHI is unknown…») #1154 0138e6e'de WebKit CI'da düştü (e2e shard 1/3, iş 145574630219): `harvest-open` için 1 dk beklendi, ekranda Ιστορικό açık kaldı. Bir sonraki adım: ikinci bir bağlam ya da WebKit CI'da kayıt tutan bir «[probe, do not merge]» PR'ı (closeHistory anında `isVisible`, pointerdown/up/click hedefleri, popstate, `location.hash`, `history.back/pushState` zaman damgaları; yük altında 120+ tekrar). Gevşetme/zaman aşımı/yeniden deneme yok.",
+      "kaynak": "#1154 bekçi MUST-CI, 2026-12-05",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "engelli",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "KANITLANMADI, PR açılmadı. #1154 bekçisinin hipotezi (closeHistory `isVisible()` Ιστορικό çizilmeden bakıp geri dönmüyor) bu hata için ÇÜRÜDÜ: hata anı görüntüsünde kaydedilmiş bekleme satırı History listesinde («Αρχική καταχώριση: δόση 0,025», «Διορθώθηκε: τιμές από την ετικέτα») — yani düşen adım `wait-save`'den sonraki İKİNCİ closeHistory; History çizilmiş ve içinde 4 adım yapılmıştı; test 45 sn History açıkken bekledi (geç yeniden açılma yarışı değil, kalıcı). CI geçmişi: son 100 tamamlanmış koşuda bu test yalnız bir kez düştü (bu iş). Yerel Chromium, yük altında ~230 koşu (gerçek spec 48+64, kare kare History kutusu ölçümü, basılı tutma modeli) hepsi yeşil; History hiç kaybolmadı, geri düğmesi yerinde kaldı. Olası ama kanıtlanmamış: WebKit'e özgü dokunma teslimi (basış/bırakış farklı öğe), düşen dokunma ya da backstack/popstate sırası (`backstack.ts`: `take`, `leave`, `settleLeaving`, 500 ms `waitTimer`). closeHistory'ye tahminle bekleme eklenmedi (QUALITY 3b; q-2m ile aynı karar). closeHistory'yi 17 spec'te ~40 yer kullanıyor (değiştirilmedi)."
+      },
       "gosterim": false
     },
     {
