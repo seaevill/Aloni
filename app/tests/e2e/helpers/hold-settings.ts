@@ -1,0 +1,6 @@
+import type { Page } from '@playwright/test';
+
+// hata-149 part 3: a read that WAITS, made from the test side only (the app has no hook). A second IndexedDB connection keeps a read-write transaction on `settings` open (it re-requests a missing key as soon as the last request answers),
+// so every read the app makes of `settings` queues behind it; `releaseSettings` lets the transaction finish and the queued reads go through. Nothing is refused: the reads are only late.
+export const holdSettings = (page: Page): Promise<void> => page.evaluate(() => { const w = window as unknown as { __hold?: { stop: () => void; db: IDBDatabase } }; return new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const db = r.result; const tx = db.transaction('settings', 'readwrite'); const st = tx.objectStore('settings'); let live = true; const spin = () => { if (!live) return; st.get('__hold').onsuccess = spin; }; w.__hold = { db, stop: () => { live = false; } }; spin(); ok(); }; }); });
+export const releaseSettings = (page: Page): Promise<void> => page.evaluate(() => { const w = window as unknown as { __hold?: { stop: () => void; db: IDBDatabase } }; w.__hold?.stop(); setTimeout(() => w.__hold?.db.close(), 50); });
