@@ -3196,9 +3196,65 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-05",
-        "sonuc": "Birleşti (#1145, 4f3128a; bekçi ONAY 28aa866, ana dal birleştirmesinden sonra yalnız-birleştirme ONAY 9e74c66). Neden KANITLANDI (yerel Chromium, yük altında; dil neden değil): axe kırmızılarında düğüm `.ds-appbar-small` (fg #6d736c, bg #f5f2e9, 4,34:1) — kaydırınca 200 ms'de solarak beliren küçük, aria-hidden üst çubuk başlığı (`ds.css:142`); axe yarı saydam ara hâli ölçüyor (q-2r ile aynı mekanizma). Bekçi son hâl karşıtlığını tokenlardan hesapladı: açık 14,99:1, güneş modu 18,76:1 → gerçek kusur yok. Düzeltme yalnız testte: spray:98, labeluse:91, plantings:68, analyses:77'ye `emulateMedia({ reducedMotion: 'reduce' })` (uygulama zaten azaltılmış harekette geçişi kapatıyor, `ds.css:155`); axe kuralı, iddialar, zaman aşımı aynı. Yükte main labeluse 2/60 ve 1/100, plantings 2/200 kırmızı → head 240/240 ve 100/100; mutasyon (düzeltme kaldırılınca) labeluse 5/100 kırmızı; bekçi probu 200 koşuda 11 axe kırmızısının hepsi aynı düğüm. spray'de yerel kırmızı yok (iki CI bağlamı + aynı kod yolu). Süpürme: stock:78, hardening, ux-bar, ux-bar-tour'da pencere görülmedi → değiştirilmedi. Bekçi NIT 2: main'de ayrı seyrek flake — labeluse:91 EL adımında hedef boyutu «BUTTON 343×56 Αποθήκευση» (120'de 1, neden kanıtlanmadı; `.m-fade` 120 ms solma azaltılmış harekette de kalıyor, `motion.css:19`).",
+        "sonuc": "Birleşti (#1145, 4f3128a; bekçi ONAY 28aa866, ana dal birleştirmesinden sonra yalnız-birleştirme ONAY 9e74c66). Neden için GÜÇLÜ KANIT (yerel Chromium, yük altında; dil neden değil; solma anı bekçi tarafından `getAnimations()` ile yeniden gözlenmedi, ama düğüm ve değer her kırmızıda aynı ve düzeltmeyle sıfıra iniyor): axe kırmızılarında düğüm `.ds-appbar-small` (fg #6d736c, bg #f5f2e9, 4,34:1) — kaydırınca 200 ms'de solarak beliren küçük, aria-hidden üst çubuk başlığı (`ds.css:142`); axe yarı saydam ara hâli ölçüyor (q-2r ile aynı mekanizma). Bekçi son hâl karşıtlığını tokenlardan hesapladı: açık 14,99:1, güneş modu 18,76:1 → gerçek kusur yok. Düzeltme yalnız testte: spray:98, labeluse:91, plantings:68, analyses:77'ye `emulateMedia({ reducedMotion: 'reduce' })` (uygulama zaten azaltılmış harekette geçişi kapatıyor, `ds.css:155`); axe kuralı, iddialar, zaman aşımı aynı. Yükte geliştirici: main labeluse 2/60, plantings 2/200 kırmızı → head 240/240; mutasyon (düzeltme kaldırılınca) labeluse 5/100 kırmızı. Bekçi: main labeluse 1/100 → head 100/100; bekçi probu 200 koşuda 11 axe kırmızısının hepsi aynı düğüm. spray'de yerel kırmızı yok (iki CI bağlamı + aynı kod yolu). Süpürme: stock:78, hardening, ux-bar, ux-bar-tour'da pencere görülmedi → değiştirilmedi. Bekçi NIT 2: main'de ayrı seyrek flake — labeluse:91 EL adımında hedef boyutu «BUTTON 343×56 Αποθήκευση» (120'de 1, neden kanıtlanmadı; `.m-fade` 120 ms solma azaltılmış harekette de kalıyor, `motion.css:19`).",
         "pr": 1145
       },
+      "gosterim": false
+    },
+    {
+      "id": "q-2x",
+      "baslik": "[Test kararlılığı] `worker-ux.spec.ts:16` yerelde yük altında «`worker-app` 0 beklenirken 1» ile düşüyordu (#1135 bekçisi main 2/60). CI geçmişini kontrol et, nedeni kanıtla; uygulama kusuruysa (işçi ekranı sahibin telefonunda takılı kalıyorsa) önce kırmızı test.",
+      "kaynak": "#1135 bekçisi + BLOCKERS yerel kırmızılar satırı, 2026-12-05",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1149, 9a1384f; bekçi ONAY 29aece0). Test yarışı, uygulama kusuru değil: test «Έξοδος»'a basıp hemen `page.reload()` yapıyor; uygulama çıkışı ekran değiştikten sonra pasif efektte (`App.tsx:72-75`, `putLocal(db,'worker_view',null)`) saklıyor; yükte sayfa bu işlem bitmeden kapanıyor, eski `worker_view` kalıyor ve hata-145 doğru biçimde geri yüklüyor (geliştirici probu 80'de 5: `put-start null` → `pagehide`, `tx-complete` yok; bekçi 100'de 4, birinde yazma `pagehide` öncesinde hiç başlamamıştı). Düzeltme yalnız testte: yenilemeden önce saklanan `worker_view` satırının `null` olması `expect.poll` ile bekleniyor; zaman aşımı/yeniden deneme yok. Yükte geliştirici 7/120 → 0/120, bekçi 4/100 → 100/100; mutasyon (uygulamanın çıkış yazması kaldırılınca) 2/2 kırmızı. CI'da bu test hiç düşmemiş (geliştirici taraması; bekçi 3 koşuyu doğruladı). Uygulama yolu: «Έξοδος», giriş ve işçi kişi düğmeleri yalnız Demo çiftlikte (`!real`), `worker_view` hep `farm = Demo` ile yazılıyor — en kötü durumda Demo işçi ekranı bir kez daha görünür; gerçek veri etkilenmez (bekçi: risk ihmal edilebilir).",
+        "pr": 1149
+      },
+      "gosterim": false
+    },
+    {
+      "id": "q-2y",
+      "baslik": "[Test kararlılığı] `dispatch.spec.ts:12` WebKit CI'da iki bağlamda ilk denemede düştü (#1098 iş 145014562905, main e624d83 iş 145458652620): «Αύριο»ya dokunduktan sonra `dispatch-client` 2 yerine 0. Nedeni kanıtla; uygulama kusuruysa (sevkiyat metni) önce kırmızı test.",
+      "kaynak": "BLOCKERS COUNTED satırı (ikinci bağlam), 2026-12-05",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "PR #1150 açık, bekçi ONAY bd4acb1; bekçinin MUST'u gereği hata-150 bu kayıtla kuyruğa girdikten SONRA birleştirilecek. İki CI bağlamı aynı: pano çizilmiş, «Σήμερα» basılı, «Αύριο» odaklı ama basılmamış (basış düğmede, bırakış başka yerde). Mekanizma ölçüldü (geliştirici ve bekçi, Chromium): Κλούβες içe aktarmasından sonra sevkiyat kartı önce çiziliyor («Αύριο» y=244), üstündeki yükleme panosu ~11-72 ms sonra çiziliyor ve her şeyi +297 px itiyor (bekçi 40 koşuda tek hareket). Düzeltme yalnız testte: dokunmadan önce panonun kendi satırları (`tomorrow-row` = 2) bekleniyor; zaman aşımı/yeniden deneme yok. Mutasyonlar: geliştirici (pano 100 ms geç) eski spec 22/30 kırmızı, yeni 30/30; bekçi (pano iki adımda) eski 0/20, yeni 20/20. CI basışlarının tam bu harekete denk geldiği kanıtlanmadı (geliştirici ve bekçi ikisi de söylüyor). Uygulama kusuru → hata-150 (#1129 bunu KAPSAMIYOR).",
+        "pr": 1150
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-150",
+      "baslik": "[Kullanılabilirlik, düşük; #1150 bekçi MUST] Παραγγελίες: Κλούβες içe aktarmasından hemen sonra sevkiyat kartı («Αύριο» düğmesi dahil) önce çiziliyor ve üstündeki yükleme panosu gelince ~11-72 ms sonra +297 px aşağı itiliyor (bekçi ölçümü, 40/40 koşu). Normal açılışta ve sekmeye geri dönüşte kayma yok (10/10, 10/10). Bir insanın yanlış dokunması için basış ile bırakışın ~2 ms'lik pencereye düşmesi gerekir (çok düşük olasılık), ama ekran parmağın altında 297 px zıplıyor — hata-146 sınıfı. #1129 (hata-146, [Önizleme]) bunu KAPSAMIYOR: `useSettled` yalnız sekmenin ilk açılışını bekletiyor, içe aktarma gövde açıkken geliyor (bekçi #1129+main'i birleştirip ölçtü, 15/15 kayma). İstenen: (a) kırmızı test — `setInputFiles` sonrası sekmedeki her basılabilir öğe ilk karedeki y'sini korur (rAF probe, #1129 spec'i gibi); main'de ve #1129+main'de kırmızı; (b) uygulama düzeltmesi — panonun verisi gelmeden sevkiyat kartını çizme ya da panonun yerini sabitle; görünür bir değişiklik olursa [Önizleme] önce/sonra resimleriyle Bora'ya; (c) aynı PR'da `dispatch.spec.ts`'teki `tomorrow-row` beklemesini kaldır (örtü olmaktan çıksın). CPU yavaşlatmalı ve WebKit zamanlaması ölçülmedi.",
+      "kaynak": "#1150 bekçi MUST 1, 2026-12-05",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "q-2z",
+      "baslik": "[Test kararlılığı, tek bağlam, kanıtlanmadı] `fab-keep-guard.spec.ts:70` main eae5fd0'da ilk denemede düştü (e2e shard 1/3, iş 145450896619; yeniden denemede yeşil): «the unsigned fixture renders «b-rei» on screen» 0 aldı. `load()` `harvest-open`, `cut-today`, `b-ledger`, `urgent`'i bekleyip görünür `b-rei`'yi bir kez sayıyor — `b-rei` için hazır beklemesi eksik görünüyor (geliştirici ve #1150 bekçisi aynı fikirde, kanıtlanmadı). Önce yük altında yeniden üret ve nedeni kanıtla; uygulamanın kendi sinyalini bekle; gevşetme/zaman aşımı/yeniden deneme yok.",
+      "kaynak": "q-2y CI taraması + #1150 bekçi SHOULD 2, 2026-12-05",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
@@ -3260,7 +3316,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-05",
-        "sonuc": "(1)+(2) birleşti (#1146, 8b626b8; bekçi ONAY 3e350bc): `RecurringToday` yükleme penceresi testi (mutasyon A kırmızı); kurulum takılmasının nedeni bekçi tarafından deterministik yeniden üretildi — `page.goto('/')` uygulama Dexie'yi açmadan çözülüyor, testin sürümsüz `open('aloni')`'u boş v1 yaratıp `transaction('settings')` NotFoundError'ı görünmeyen `onsuccess` içinde atıyor, söz hiç bitmiyordu; yeni `helpers/readiness.ts` `confirmMigration0037` uygulamanın veritabanını (v120) bekleyip yazıyor; zaman aşımı/yeniden deneme yok; kardeş spec'ler veritabanını önce arayüz ya da Demo ile yaratıyor (bekçi beşini kontrol etti). (3) [Önizleme] PR #1147 açık (bekçi içerik ONAY 1772c6d): bandın üstüne mevcut `ui.rec.today` başlığı (`<h2>`, el/tr/en/hi var), 72 px yeniden dene aynı, normal ekran değişmedi; önce/sonra resimleri (el, hi) Bora'ya gönderildi (karar 8). BİRLEŞTİRME BORA'NIN."
+        "sonuc": "(1)+(2) birleşti (#1146, 8b626b8; bekçi ONAY 3e350bc): `RecurringToday` yükleme penceresi testi (mutasyon A kırmızı); kurulum takılmasının nedeni bekçi tarafından deterministik yeniden üretildi — `page.goto('/')` uygulama Dexie'yi açmadan çözülüyor, testin sürümsüz `open('aloni')`'u boş v1 yaratıp `transaction('settings')` NotFoundError'ı görünmeyen `onsuccess` içinde atıyor, söz hiç bitmiyordu; yeni `helpers/readiness.ts` `confirmMigration0037` uygulamanın veritabanını (v120) bekleyip yazıyor; zaman aşımı/yeniden deneme yok; kardeş spec'ler veritabanını önce arayüz ya da Demo ile yaratıyor (bekçi beşini kontrol etti; `harvest-destination-server`, `order-correction`, `live-owner-records` açılmadı). (3) [Önizleme] PR #1147 açık (bekçi içerik ONAY 1772c6d): bandın üstüne mevcut `ui.rec.today` başlığı (`<h2>`, el/tr/en/hi var), 72 px yeniden dene aynı, normal ekran değişmedi; önce/sonra resimleri (el, hi) Bora'ya gönderildi (karar 8). BİRLEŞTİRME BORA'NIN."
       },
       "gosterim": false
     },
