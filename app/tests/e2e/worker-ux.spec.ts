@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { athensInput, fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
+import { rowsOf } from './helpers/refuse-write';
 
 // The worker's screens: a closed button still answers, every panel has a way back, the undo button is big, the view survives a reload.
 async function demoWorker(page: import('@playwright/test').Page) {
@@ -33,6 +34,8 @@ test('the panels have a «Πίσω», the undo button is 72 px and the worker vi
   await page.reload();
   await expect(page.getByTestId('worker-app')).toBeVisible();   // still the worker's screens after a reload
   await page.getByTestId('worker-exit').click();
+  // «Έξοδος» is stored by the app after the screen has changed: reload only once it is (a reload while the write is still on its way, ~6 % under load, loses it and the old worker view comes back: q-2x)
+  await expect.poll(async () => { const r = (await rowsOf<{ key: string; value: unknown }>(page, 'settings')).find((x) => x.key === 'worker_view'); return r ? r.value : 'not stored'; }).toBeNull();
   await page.reload();
   await expect(page.getByTestId('worker-app')).toHaveCount(0);  // leaving the worker view is remembered too
 });
