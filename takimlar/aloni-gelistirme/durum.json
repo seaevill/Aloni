@@ -2407,9 +2407,29 @@
       "onay": "Bora, 25 Kasım 2026 (DECISIONS): «Dependabot #512 merges WITHOUT TypeScript (TypeScript out of the group or a new PR; tests green)»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "calisiyor",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1172, 6211d4c; bekçi ONAY dd08f7e). Dependabot #1168'in 10 sürümü kendi dalımızda (TypeScript, preact, maplibre-gl, Playwright değişmedi; @turf/helpers aralığı ^7.5.1). Düzeltme: `app/playwright.config.ts`'deki iki `vite preview` komutuna `--bypass-lock` (vite 8.4.1 belgesi ve `vite preview --help`: «disable process locks»; yalnız kilit denetimini atlar, portlara dokunmaz; `reuseExistingServer` aynı). `npm audit`: 9 → 9 (bu sürümler hiçbirini kapatmıyor; wrangler düzeltmesi 4.171.0'da), üretim 0 → 0. İLK YÜKLEME: 202.381 → 195.983 gzip bayt (−%3,2); bekçi kendi derlemesinde ölçtü: ilk yükleme dosyaları 15 → 2 (main'in önden yüklediği 13 ortak modül girişe katıldı), HİÇBİR parça tembele geçmedi (44 tembel parça aynı adlarla), çevrimdışı ve ilk oturum spec'leri 41/41 yeşil — 22 Kasım kararı korunuyor. Mandal aşağı indi: sınır 199.902, 209.000 tavanı değişmedi. #1169 NIT 1 de yapıldı: önbellek notu SPA geri dönüşü (`200 text/html`) yanıtını «alınamadı» sayıyor. Yerel tam e2e (Chromium) 1067/1069, 2 bilinen yerel kırmızı; CI WebKit üç shard yeşil.",
+        "pr": 1172
+      },
+      "gosterim": false
+    },
+    {
+      "id": "ev-62",
+      "baslik": "[Bakım, CI] Dependabot #1167: `actions/setup-node` 7.1.0 → 7.2.0 (`.github/workflows/ci.yml` iki satır, SHA + sürüm yorumu, D12). Üretim iş akışları (supabase-migrate, weather-deploy) setup-node kullanmıyor, dokunulmadı.",
+      "kaynak": "Dependabot #1167, 2026-12-05",
+      "onay": "Bora, 21 Kasım 2026 (DECISIONS D12): her GitHub Action SHA ile sabitlenir, sürüm yorumda; Dependabot haftalık, gruplu",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-05",
+        "sonuc": "Birleşti (#1167, 092fcc0; bekçi ONAY b7abad4). `git ls-remote` ile doğrulandı: `refs/tags/v7.2.0` = 8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce, `v7.1.0` = 949feb2…; `action.yml` girdileri (`node-version`, `cache`) ve `node24` çalışma ortamı aynı. Sürüm notları (PR gövdesinden, sağ kol okudu): yalnız düzeltmeler + isteğe bağlı `allow-alpha` girdisi; `node-version: 22` ve `cache: npm` etkilenmiyor. CI 9/9 yeşil.",
+        "pr": 1167
+      },
       "gosterim": false
     },
     {
