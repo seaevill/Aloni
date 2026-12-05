@@ -9,6 +9,6 @@
     "test": "vitest run --coverage"
   },
   "devDependencies": {
-    "@vitest/coverage-v8": "5.1.1"
+    "@vitest/coverage-v8": "5.1.2"
   }
 }
