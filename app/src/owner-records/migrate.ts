@@ -9,7 +9,18 @@ import { mapKey, ordersKey } from '../orders/store';
 const MARK = (farm: string): string => `owner_records_moved:${farm}`;
 interface LocalCustomer { id: string; name: string; phone: string; note: string }
 
-export async function moveLocalOwnerRecords(db: AppDB, farm: string, now = new Date().toISOString()): Promise<boolean> {
+// hata-151: Customers, Today, Orders, the loads board and the worker card all call this on open. Several runs at once each read «not moved yet» and wrote the same rows (customers: ConstraintError, a rejected read; orders and cards: a second copy under a new id).
+// Now one run per farm at a time (callers share it), and the whole move is ONE transaction that re-reads the marker inside, so a second tab cannot repeat it either. It moves everything or nothing.
+const running = new Map<string, Promise<boolean>>();
+export function moveLocalOwnerRecords(db: AppDB, farm: string, now = new Date().toISOString()): Promise<boolean> {
+  const key = `${db.name}:${farm}`;
+  const shared = running.get(key);
+  if (shared) return shared.then(() => false);   // the run that was already going did the move; this caller only waits for it
+  const run = db.transaction('rw', [db.settings, db.customers, db.customer_orders, db.worker_cards, db.crops, db.workers, db.outbox], () => move(db, farm, now)).finally(() => { running.delete(key); });
+  running.set(key, run);
+  return run;
+}
+async function move(db: AppDB, farm: string, now: string): Promise<boolean> {
   if ((await db.settings.get(MARK(farm))) !== undefined) return false;
   const customers = ((await db.settings.get(`customers:${farm}`))?.value as LocalCustomer[] | undefined) ?? [];
   for (const c of customers) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, now, c.id); if (r.ok) { await put(db, 'customers', r.row, 'insert');  } }
