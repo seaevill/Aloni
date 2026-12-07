@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-07",
   "son_denetim": {
-    "pr": "1173",
-    "sha": "cd0f3b18dd87971b1dbd6340a8a7a5096c705524",
-    "takim": "aloni-gelistirme (kayıt 84: ev-61, ev-62)",
-    "karar": "ONAY (kayıt). Birikimli liste (main 315/36'dan bu kayda, 1 ONAY + 0 RED = 316/36): #1173 ONAY cd0f3b1 (kayıt; NIT 1 sağ kol notuyla yanıtlandı)."
+    "pr": "1174",
+    "sha": "36d4ea24c0217190393bd8224d903d03519ca219",
+    "takim": "sağ kol (haftalık denetim 2026-12-07)",
+    "karar": "ONAY. Birikimli liste (main 316/36'dan bu kayda, 3 ONAY + 1 RED = 319/37): #1131 ONAY 5054a53 (yalnız birleştirme; birleşti), #1147 ONAY 1412397 (yalnız birleştirme; sonra yine çakıştı), #1129 RED 559618e (yalnız birleştirme denetiminde anlam çakışması: read-refused-149c-saves :113/:132), #1174 ONAY 36d4ea2 (haftalık denetim kaydı + wiki)."
   },
   "denetim_sayaci": {
-    "onay": 316,
-    "red": 36
+    "onay": 319,
+    "red": 37
   }
 }
