@@ -67,6 +67,7 @@ test('add a planting offline: area kept as typed, bigger-than-parcel only warns,
 
 test('the planting form meets the UX bar in el/tr/en (375 px, targets, text size, axe)', async ({ page }) => {
   const errors = await iphone(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // q-2w: the small app-bar title fades in over 200 ms when the form scrolls; axe sampled mid-fade reads it as low contrast (see docs/DECISIONS.md). The app switches that transition off under reduced motion; the same axe rule still runs on the settled page.
   await addParcel(page, 'Κάτω Κάμπος', '0,5');
   await tab(page, 'crops');
   await page.getByTestId('empty-state').locator('button').click();

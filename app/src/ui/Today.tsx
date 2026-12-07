@@ -183,6 +183,7 @@ export function Today() {
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const demo = activeFarm.value !== realFarmId.value;
   const loaded = rows.every((q) => q.rows);
+  const holdsRead = [labelRows, links, sprays].every((q) => q.rows !== null || q.failed);   // q-2z: the re-entry lines, the urgent line and the cut count are computed from these three tables (they load after the first five): drawn before them, the screen said «11 plantings» and no REI line for a moment. A table the phone could not read counts as read: the screen then says «unknown» (hata-129)
   const readFailed = rows.some((q) => q.failed);
   const has = live(parcels).length + live(plantings).length + live(products).length + live(lots).length + (demo ? live(crops).length : 0) > 0;
   const canRecord = rows.every((q) => q.rows || q.failed) && (has || readFailed);   // hata-135: a table the phone could not read hides the blocks built from it, NOT the buttons that record: the forms judge their own reads (unknown / blocked)
@@ -227,7 +228,7 @@ export function Today() {
         <EmptyState art="parcels" message={t('welcome.start')} actionLabel={t('parcel.add')} onAction={() => { openParcelForm.value = true; tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void runDemo('today', loadDemo)} />
         <DemoLoadError where="today" />
       </>)}
-      {loaded && has && (
+      {loaded && holdsRead && has && (
         <section class="cond" data-testid="conditions" aria-label={t('today.weather')}>
           <button type="button" class="cond-title" data-testid="weather-open" onClick={() => openSheet('weather', 'farm')}><span class="sr-only">{t('today.weather')}</span><span aria-hidden="true" class="chev" /></button>
           <WeatherStrip perParcel={[...weatherOf.values()]} />
@@ -253,7 +254,7 @@ export function Today() {
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => setHarvesting(true)}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
         </div>
       )}
-      {loaded && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />}
+      {loaded && holdsRead && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">

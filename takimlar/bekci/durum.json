@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-05",
   "son_denetim": {
-    "pr": "1142",
-    "sha": "d50bedf09370178c2c1a7995e47a5fd105f40f87",
-    "takim": "aloni-gelistirme (hata-149 4. parça)",
-    "karar": "ONAY. Birikimli liste (main 282/36'dan bu kayda, 2 ONAY + 0 RED = 284/36): #1141 ONAY c8295b0 (kayıt; NIT 1 bu kayıtta düzeltildi); #1142 ONAY d50bedf (hata-149 4. parça; SHOULD 1 → hata-149b)."
+    "pr": "1172",
+    "sha": "dd08f7eb354112320ceae9cb4954b861a25924a3",
+    "takim": "aloni-gelistirme (ev-61)",
+    "karar": "ONAY. Birikimli liste (main 312/36'dan bu kayda, 3 ONAY + 0 RED = 315/36): #1171 ONAY fe2ec92 (kayıt), #1167 ONAY b7abad4 (Dependabot setup-node 7.2.0; sürüm notları sağ kol ekledi), #1172 ONAY dd08f7e (ev-61; NIT 2 bu kayıtta DECISIONS satırı)."
   },
   "denetim_sayaci": {
-    "onay": 284,
+    "onay": 315,
     "red": 36
   }
 }
