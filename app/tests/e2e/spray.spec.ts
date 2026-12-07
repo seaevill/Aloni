@@ -98,6 +98,7 @@ test('a spray with an UNSIGNED label is still recorded, marked, and its waiting 
 test('the spray form meets the UX bar in el/tr/en (375 px, targets, axe)', async ({ page }) => {
   const { default: AxeBuilder } = await import('@axe-core/playwright');
   const errors = await iphone(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // q-2w: the small app-bar title fades in over 200 ms when the form scrolls; axe sampled mid-fade reads it as low contrast (see docs/DECISIONS.md). The app switches that transition off under reduced motion; the same axe rule still runs on the settled page.
   await setup(page, true);
   await closeHistory(page);
   await page.getByTestId('spray-open').click();

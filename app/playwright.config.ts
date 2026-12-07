@@ -26,8 +26,10 @@ export default defineConfig({
     // the e2e build (--mode e2e): sign-in, invitations, the worker's real screens and the sync are ON, against a MOCK backend answered by the tests themselves
     { name: 'live', testMatch: /live-.*\.spec\.ts/, use: { ...device, locale: 'el-GR', baseURL: 'http://localhost:4174', serviceWorkers: 'block', storageState: SEEN(4174) } }, // no service worker: the tests answer the mock backend themselves (WebKit does not route a request a service worker handled)
   ],
+  // Both servers are `vite preview` of the SAME project (same root, config file and mode «production»): since vite 8.4 a second one exits with «Found another Vite preview process for this project … Pass --bypass-lock»
+  // (ev-61, https://vite.dev/guide/cli#process-locks). `--bypass-lock` is the documented flag for «run alongside another Vite process for this project»; the two servers serve different folders on different ports on purpose.
   webServer: [
-    { command: 'VITE_DS_GALLERY=true npm run build && npm run preview', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI, timeout: 120000 },
-    { command: 'npx vite build --mode e2e --outDir dist-e2e && npx vite preview --outDir dist-e2e --port 4174', url: 'http://localhost:4174', reuseExistingServer: !process.env.CI, timeout: 120000 },
+    { command: 'VITE_DS_GALLERY=true npm run build && npm run preview -- --bypass-lock', url: 'http://localhost:4173', reuseExistingServer: !process.env.CI, timeout: 120000 },
+    { command: 'npx vite build --mode e2e --outDir dist-e2e && npx vite preview --outDir dist-e2e --port 4174 --bypass-lock', url: 'http://localhost:4174', reuseExistingServer: !process.env.CI, timeout: 120000 },
   ],
 });

@@ -14,6 +14,9 @@ import { UNIT_KEYS } from './LabelUseForm';
 import { nameOf, retry } from './screens';
 import { ErrorState } from './states';
 import { useRows } from './useRows';
+import { useRead } from './useRead';
+import { SaveFailed } from './SaveFailed';
+import { useSubmit } from './useSubmit';
 import type { Flag } from '../spray/spray';
 import type { DoseUnit } from '@aloni/rules-core';
 import { RegisterFillByCause } from './RegisterFillByCause';
@@ -54,7 +57,10 @@ export function Register({ onBack }: { onBack: () => void }) {
   const [controller, setController] = useState<Awaited<ReturnType<typeof loadController>>>();
   const holder = controller?.name ?? '';
   const [storedVat, setStoredVat] = useState(''); const [vat, setVat] = useState(''); const [vatSaved, setVatSaved] = useState(false);
-  useEffect(() => { void loadController(db).then((c) => setController(c)); void db.settings.get('business').then((r) => { const saved = String((r?.value as { vat_id?: string } | undefined)?.vat_id ?? ''); setVat(saved); setStoredVat(saved); }); }, []);
+  // hata-149: the holder and the tax number are read together; unread is not «none»: no tax-number field, no Save and no download until both have been read (the register would carry an empty holder)
+  const read = useRead(async () => { const c = await loadController(db); const b = (await db.settings.get('business'))?.value as { vat_id?: string } | undefined; setController(c); const saved = String(b?.vat_id ?? ''); setVat(saved); setStoredVat(saved); }, []);
+  const vatSave = useSubmit(true);
+  const exportReady = ready && read.loaded;
   const data = { sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] };
   const years = registerYears(data.sprays);
   const exportData = filterRegisterYear(data, year);   // only the downloads follow the year; the screen, the print and the fill-in lists keep every record
@@ -77,13 +83,15 @@ export function Register({ onBack }: { onBack: () => void }) {
       {ready && <RegisterFillByCause data={data} readOnly={demo} onParcel={setEditParcel} />}
       {ready && <RegisterFillIn data={data} readOnly={demo} onParcel={setEditParcel} />}
       <p class="muted">{t('register.generated', { d: formatDateTimeYear(new Date().toISOString()) })}</p>
-      <p class="muted" data-testid="register-holder">{holderLine}</p>
-      {!demo && (
-        <label class="field noprint">{t('register.vat')}
+      {read.loaded && <p class="muted" data-testid="register-holder">{holderLine}</p>}   {/* hata-149 part 2: unread is not «[δεν έχει οριστεί]» (the holder and the tax number are read together, above) */}
+      {read.failed ? <div class="noprint" data-testid="register-vat-unread"><ErrorState onRetry={read.retry} /></div> : !demo && read.loaded && (
+        <>
+        <label class="field noprint" data-testid="register-vat-field">{t('register.vat')}
           <input class="input" value={vat} autoComplete="off" data-testid="register-vat" onInput={(e) => { setVat((e.target as HTMLInputElement).value); setVatSaved(false); }} />
-          <button class="btn secondary" onClick={() => { void putSetting(db, realFarmId.value, 'business', { vat_id: vat.trim() }).then(() => { setVatSaved(true); setStoredVat(vat.trim()); }); }}>{t('register.vat.save')}</button>
+          <button class="btn secondary" disabled={vatSave.busy} onClick={() => void vatSave.submit(async () => { setVatSaved(false); const next = vat.trim(); const now = (await db.settings.get('business'))?.value as object | undefined; await putSetting(db, realFarmId.value, 'business', { ...now, vat_id: next }); setVatSaved(true); setStoredVat(next); })}>{t('register.vat.save')}</button>
           {vatSaved && <span class="msg" role="status">{t('register.vat.saved')}</span>}
-        </label>
+          <SaveFailed failed={vatSave.failed} />
+        </label></>
       )}
       {years.length > 1 && (
         <div class="seg noprint" role="group" aria-label={t('ui.money.year')} data-testid="register-years">
@@ -92,11 +100,11 @@ export function Register({ onBack }: { onBack: () => void }) {
         </div>
       )}
       <div class="noprint register-actions">
-        <button class="btn" data-testid="register-csv" disabled={!ready} onClick={csv}>{t('register.csv')}</button>
-        <button class="btn" data-testid="register-json" disabled={!ready} onClick={json}>{t('register.json')}</button>
-        <button class="btn secondary" data-testid="register-csv-machine" disabled={!ready} onClick={machine}>{t('register.csv.machine')}</button>
-        <button class="btn secondary" data-testid="register-print" disabled={!ready} onClick={() => window.print()}>{t('register.print')}</button>
-        <button class="btn secondary" data-testid="register-csv-warnings" disabled={!ready} onClick={warnings}>{t('register.csv.warnings')}</button>
+        <button class="btn" data-testid="register-csv" disabled={!exportReady} onClick={csv}>{t('register.csv')}</button>
+        <button class="btn" data-testid="register-json" disabled={!exportReady} onClick={json}>{t('register.json')}</button>
+        <button class="btn secondary" data-testid="register-csv-machine" disabled={!exportReady} onClick={machine}>{t('register.csv.machine')}</button>
+        <button class="btn secondary" data-testid="register-print" disabled={!exportReady} onClick={() => window.print()}>{t('register.print')}</button>
+        <button class="btn secondary" data-testid="register-csv-warnings" disabled={!exportReady} onClick={warnings}>{t('register.csv.warnings')}</button>
       </div>
       {ready && lines.length === 0 && <p class="muted" data-testid="register-empty">{t('register.empty')}</p>}
       {ready && lines.map((l, i) => (
@@ -112,7 +120,7 @@ export function Register({ onBack }: { onBack: () => void }) {
           </details>}
         </div>
       ))}
-      <RegisterPrint data={data} demo={demo} name={holder} address={controller?.address ?? ''} phone={controller?.phone ?? ''} vat={storedVat} />
+      {read.loaded && <RegisterPrint data={data} demo={demo} name={holder} address={controller?.address ?? ''} phone={controller?.phone ?? ''} vat={storedVat} />}
       <p class="sign">{t('register.sign')}</p>
     </section>
   );

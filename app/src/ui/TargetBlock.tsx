@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import { activeFarm, dataVersion, db } from '../db';
 import { delLocal, put, putLocal } from '../repo';
 import { buildCropTarget } from '../owner-records/records';
@@ -34,7 +36,7 @@ export function TargetBlock({ cropId }: { cropId: string }) {
   const [server, setServer] = useState<boolean | null>(null);
   const [local, setLocal] = useState<SeasonTarget | undefined | null>(null);       // null = still reading (the phone-only target)
   const [editing, setEditing] = useState(false); const [crates, setCrates] = useState(''); const [since, setSince] = useState(''); const [bad, setBad] = useState<'crates' | 'since' | undefined>(undefined);
-  useEffect(() => { void serverTargetsOn(db).then(setServer); void db.settings.get(keyOf(cropId)).then((r) => setLocal(isTarget(r?.value) ? r.value : undefined)); }, [cropId, activeFarm.value]);
+  const read = useRead(async () => { setServer(await serverTargetsOn(db)); const r = await db.settings.get(keyOf(cropId)); setLocal(isTarget(r?.value) ? r.value : undefined); }, [cropId, activeFarm.value]);   // hata-149 part 4: a refused read used to be an unseen rejection and a block that never drew; now it says so
   const stored = server && rows.rows ? newestOf(rows.rows, cropId) : undefined;
   const target = server ? stored ?? local ?? undefined : local;       // on the server the phone copy is still the truth until it has moved up
   useEffect(() => {          // the first time on the server: what was typed on this phone moves up once (a new row), then the phone copy is removed
@@ -42,6 +44,7 @@ export function TargetBlock({ cropId }: { cropId: string }) {
     const r = buildCropTarget({ cropId, crates: local.crates, since: local.since }, activeFarm.value, new Date().toISOString(), crypto.randomUUID());
     if (r.ok) void put(db, 'crop_targets', r.row, 'insert').then(() => delLocal(db, keyOf(cropId))).then(() => { setLocal(undefined); dataVersion.value++; }).catch(logRefused);   // refused: the phone copy stays and stays shown; the next open tries again
   }, [server, rows.rows, stored, local, cropId]);
+  if (read.failed) return <section data-testid="target-block"><div data-testid="target-unread"><ErrorState onRetry={read.retry} /></div></section>;
   if (server === null || local === null || (server && !rows.rows)) return null;
   const save = () => submit(async () => {
     const r = parseTarget(crates, since);
