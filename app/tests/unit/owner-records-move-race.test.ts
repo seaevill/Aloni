@@ -1,5 +1,7 @@
 import 'fake-indexeddb/auto';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
+import { AppDB } from '../../src/db/schema';
+import { READ_CAP_MS } from '../../src/ui/useRead';
 import { moveLocalOwnerRecords } from '../../src/owner-records/migrate';
 import { loadOrders, mapKey, ordersKey } from '../../src/orders/store';
 import { addCustomerOrder } from '../../src/orders/customers';
@@ -48,10 +50,40 @@ describe('the one-time move runs once even when several readers start it togethe
     expect(res.map((r) => r.status)).toEqual(['fulfilled', 'fulfilled', 'fulfilled']);
     expect(await counts(db)).toEqual({ customers: 2, orders: 1, cards: 1, moved: true });
   });
-  it('a failed move can be retried (no stuck in-flight promise) and a later call is a no-op', async () => {
+  it('a move that fails midway writes nothing, every joined caller rejects, the local file stays, and the retry writes 1/1/1 rows', async () => {
     const db = await localFarm({ customers: true, orders: true });
-    expect(await moveLocalOwnerRecords(db, F)).toBe(true);
-    expect(await moveLocalOwnerRecords(db, F)).toBe(false);
+    const hook = (): void => { throw new Error('refused'); };
+    db.worker_cards.hook('creating', hook);                                       // the LAST step of the move fails
+    const res = await Promise.allSettled([moveLocalOwnerRecords(db, F), moveLocalOwnerRecords(db, F)]);
+    expect(res.map((r) => r.status)).toEqual(['rejected', 'rejected']);
+    expect(await counts(db)).toEqual({ customers: 0, orders: 0, cards: 0, moved: false });
+    expect(await db.outbox.count()).toBe(0);
+    expect(JSON.stringify((await db.settings.get(ordersKey(F)))?.value)).toContain('own:cu1');   // the local file is intact
+    db.worker_cards.hook('creating').unsubscribe(hook);
+    expect(await moveLocalOwnerRecords(db, F)).toBe(true);                         // a later caller can start a run after a rejected one
     expect(await counts(db)).toEqual({ customers: 2, orders: 1, cards: 1, moved: true });
+    expect(await moveLocalOwnerRecords(db, F)).toBe(false);
+  });
+  it('a run that hangs never traps a later caller: after the read cap the retry starts a fresh run and moves once', async () => {
+    const db = await localFarm({ customers: true, orders: true });
+    const get = db.settings.get.bind(db.settings);
+    let hung = false;
+    (db.settings as unknown as { get: unknown }).get = (k: unknown, ...r: unknown[]) => (!hung && k === `owner_records_moved:${F}` ? ((hung = true), new Promise(() => undefined)) : (get as (...a: unknown[]) => unknown)(k, ...r));
+    const now = Date.now();
+    const stuck = moveLocalOwnerRecords(db, F); void stuck;
+    const spy = vi.spyOn(Date, 'now').mockReturnValue(now + READ_CAP_MS + 1);
+    expect(await moveLocalOwnerRecords(db, F)).toBe(true);
+    spy.mockRestore();
+    expect(await counts(db)).toEqual({ customers: 2, orders: 1, cards: 1, moved: true });
+  });
+  it('a second tab (its own copy of the module, so no shared run) re-reads the marker inside the transaction and does not repeat the move', async () => {
+    const db = await localFarm({ customers: true, orders: true });
+    vi.resetModules();
+    const other = await import('../../src/owner-records/migrate');
+    const db2 = new AppDB(db.name); await db2.open();
+    const res = await Promise.allSettled([moveLocalOwnerRecords(db, F), other.moveLocalOwnerRecords(db2, F)]);
+    expect(res.map((r) => r.status)).toEqual(['fulfilled', 'fulfilled']);
+    expect(await counts(db)).toEqual({ customers: 2, orders: 1, cards: 1, moved: true });
+    db2.close();
   });
 });
