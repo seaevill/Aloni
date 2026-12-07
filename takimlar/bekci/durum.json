@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-07",
   "son_denetim": {
-    "pr": "1178",
-    "sha": "4214e0f68f447e87a9a195ffc29ad8ec251265a1",
-    "takim": "aloni-gelistirme (hata-151)",
-    "karar": "RED. Birikimli liste (main 320/38'den bu kayda, 1 ONAY + 2 RED = 321/40): #1177 RED f4c7b79 (kaynaksız hata adı, q-3c öncülü), #1177 ONAY 54f2963 (ikinci çağrı), #1178 RED 4214e0f (read-refused-149e-worker:74 takılı ortak söz)."
+    "pr": "1179",
+    "sha": "cb6f48ceee844c87ca57e72ea96d484921848287",
+    "takim": "aloni-gelistirme (kayıt 88: RUNBOOK §20)",
+    "karar": "ONAY. Birikimli liste (main 321/40'tan bu kayda, 1 ONAY + 0 RED = 322/40): #1179 ONAY cb6f48c (NIT 1-3 bu kayıtta: pencere 1 saat, daha yumuşak yorum, işçi kartı notu)."
   },
   "denetim_sayaci": {
-    "onay": 321,
+    "onay": 322,
     "red": 40
   }
 }

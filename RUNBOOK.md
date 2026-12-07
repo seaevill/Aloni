@@ -349,7 +349,7 @@ select (select count(*) from public.farm_members where role = 'worker') as worke
 - Dört sayıyı bana gönder; başka bir şey yapma.
 
 ## 20. Siparişler sunucuya iki kez yazılmış olabilir mi? (salt okunur; sen çalıştırırsın)
-**Neden:** 2026-12-07'de ekip bir hata buldu ve kanıtladı (hata-151). Telefon, senin «0037» onayından sonraki ilk açılışta, telefonda yazılmış müşteri ve siparişleri sunucuya **bir kez** taşır. Bu taşıma birkaç ekrandan aynı anda başlarsa bir sipariş iki kez (iki ayrı kimlikle) yazılabiliyordu; kasa sayısı ekranlarda iki katı görünür. Düzeltme hazırlanıyor (#1178). Senin telefonun bu taşımayı zaten yaptıysa sunucuda çift sipariş olabilir; olasılık düşük ama bakması ucuz. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`); isim göstermez, yalnızca sayı verir.
+**Neden:** 2026-12-07'de ekip bir hata buldu ve kanıtladı (hata-151). Telefon, senin «0037» onayından sonraki ilk açılışta, telefonda yazılmış müşteri ve siparişleri sunucuya **bir kez** taşır. Bu taşıma birkaç ekrandan aynı anda başlarsa bir sipariş iki kez (iki ayrı kimlikle) yazılabiliyordu; kasa sayısı ekranlarda iki katı görünür. Düzeltme hazırlanıyor (#1178). Senin telefonun bu taşımayı zaten yaptıysa sunucuda çift sipariş olabilir; olasılık düşük ama bakması ucuz. (İşçi kartları için bakmaya gerek yok: sunucu bir işçiye ikinci bir canlı kart yazdırmıyor. Müşteriler de kimliklerini koruduğu için iki kez yazılamaz.) **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`); isim göstermez, yalnızca sayı verir.
 
 ```sql
 select count(*) as suspicious_groups, coalesce(sum(n - 1), 0) as extra_rows
@@ -357,8 +357,8 @@ select count(*) as suspicious_groups, coalesce(sum(n - 1), 0) as extra_rows
           from public.customer_orders o
          where o.deleted_at is null
          group by 1, 2, 3, 4, 5, 6
-        having count(*) > 1 and max(o.created_at) - min(o.created_at) < interval '1 minute') g;
+        having count(*) > 1 and max(o.created_at) - min(o.created_at) < interval '1 hour') g;
 ```
 **Sonuç ne demek:**
 - **`suspicious_groups = 0`** → çift yazılmış sipariş yok; başka bir şey yapma.
-- **0'dan büyük** → aynı müşteri, aynı ürün, aynı gün, aynı kasa sayısı ve aynı telefondan bir dakika içinde birden fazla sipariş var; büyük olasılıkla bu hata. **Elle silme.** İki sayıyı bana gönder; onarım ayrı, test edilmiş bir adım olarak hazırlanır ve senin onayınla yapılır.
+- **0'dan büyük** → aynı müşteri, aynı ürün, aynı gün, aynı kasa sayısı ve aynı telefondan bir saat içinde birden fazla sipariş var. Bu hata olabilir; ya da aynı siparişi gerçekten arka arkaya iki kez girmiş olabilirsin (bir müşteriye aynı gün aynı sayıda ikinci bir sipariş verdiysen bu normal olabilir). **Elle silme.** İki sayıyı bana gönder; onarım ayrı, test edilmiş bir adım olarak hazırlanır ve senin onayınla yapılır.
