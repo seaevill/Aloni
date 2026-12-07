@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-07",
   "son_denetim": {
-    "pr": "1182",
-    "sha": "3d9f8df277d3ed1e06ba5a4191da436f683c1d27",
-    "takim": "aloni-gelistirme (hata-151b, q-3c)",
-    "karar": "ONAY. Birikimli liste (main 324/40'tan bu kayda, 3 ONAY + 0 RED = 327/40): #1181 ONAY 4bdffa0 (kayıt; NIT 1-2 bu kayıtta), #1183 ONAY 33511e3 (q-3c), #1182 ONAY 3d9f8df (hata-151b; gerçek Chromium probe'u)."
+    "pr": "1185",
+    "sha": "f2d42ae694c9e66ec6c4d75f5b520d28e4823e54",
+    "takim": "Dependabot npm-weekly (ev-58/ev-59)",
+    "karar": "ONAY. Birikimli liste (main 327/40'tan bu kayda, 2 ONAY + 0 RED = 329/40): #1184 ONAY 525b1ab (kayıt 91), #1185 ONAY f2d42ae (Dependabot npm-weekly; audit 9 → 6, üretim 0)."
   },
   "denetim_sayaci": {
-    "onay": 327,
+    "onay": 329,
     "red": 40
   }
 }

@@ -2378,9 +2378,9 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-05",
-        "sonuc": "Bekletildi (sağ kol): uyarıların hiçbiri telefona giden koda girmiyor; çiftçiye faydası yok, sürüm atlama riski var. Üretim bağımlılığında bir uyarı çıkarsa ya da Bora isterse sıraya girer.",
-        "pr": null
+        "tarih": "2026-12-07",
+        "sonuc": "Kısmen kapandı: Dependabot #1185 (npm-weekly: wrangler 4.170.0 → 4.171.0, fake-indexeddb 6.2.8 → 6.2.9) birleşti (2307ff0; bekçi ONAY f2d42ae, CI yeşil). Bekçi `npm audit`'i main ve PR'da koştu: tüm ağaç 9 → 6 (yüksek 3 → 0: ws, miniflare, wrangler kapandı; ws 8.23.1, GHSA-37g9-w4hg-h9qr), üretim (`--omit=dev`) 0 → 0. Kalanlar yalnız geliştirme/derleme aracı: cross-spawn (kritik, Windows), glob, minimatch, terser, vite-plugin-pwa, workbox-build (orta). İlk yükleme değişmedi (iki derleme 1 B farklı). Kalan uyarılar telefona gitmediği için iş bekletmede kalıyor. Önceki kayıt: Bekletildi (sağ kol): uyarıların hiçbiri telefona giden koda girmiyor; çiftçiye faydası yok, sürüm atlama riski var. Üretim bağımlılığında bir uyarı çıkarsa ya da Bora isterse sıraya girer.",
+        "pr": 1185
       },
       "gosterim": false
     },
@@ -2395,8 +2395,24 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-05",
-        "sonuc": "Birleşti (#1166, 308f0aa; bekçi ONAY a92025c, belge kaynağı github/docs deposundan alıntılarla doğrulandı). `.github/dependabot.yml` npm: `npm-weekly` grubu `update-types: [minor, patch]`, `exclude-patterns: [typescript, @playwright/test, playwright, playwright-core]`; ayrı `playwright` grubu (üç paket birlikte, CI görüntü etiketiyle aynı PR'da elle değişir); `open-pull-requests-limit` 2 → 5 (GitHub varsayılanı; 2'de ayrılan PR'lar bekler); `ignore` yok, hiçbir güncelleme bastırılmıyor. GÖZLEM aynı gün: Dependabot ayar değişince #1160'ı (14 güncelleme, TypeScript 7 dahil) kendisi kapattı ve #1168'i açtı: 10 küçük/yama güncellemesi, TypeScript, preact 11, maplibre-gl 6 ve Playwright YOK — kural çalışıyor. Ayrı PR'ların (TypeScript, büyük sürümler, Playwright) gelişi Pazartesi koşusunda kontrol edilecek. Harita: uygulama maplibre-gl 5.24.1 kullanıyor; kökteki 6.19.0 npm'in terra-draw adaptörü için kendiliğinden kurduğu eş bağımlılık, adaptör çalışma anında yalnız terra-draw'ı içe aktarıyor → pakette ikinci harita kütüphanesi yok.",
+        "sonuc": "Birleşti (#1166, 308f0aa; bekçi ONAY a92025c, belge kaynağı github/docs deposundan alıntılarla doğrulandı). `.github/dependabot.yml` npm: `npm-weekly` grubu `update-types: [minor, patch]`, `exclude-patterns: [typescript, @playwright/test, playwright, playwright-core]`; ayrı `playwright` grubu (üç paket birlikte, CI görüntü etiketiyle aynı PR'da elle değişir); `open-pull-requests-limit` 2 → 5 (GitHub varsayılanı; 2'de ayrılan PR'lar bekler); `ignore` yok, hiçbir güncelleme bastırılmıyor. GÖZLEM aynı gün: Dependabot ayar değişince #1160'ı (14 güncelleme, TypeScript 7 dahil) kendisi kapattı ve #1168'i açtı: 10 küçük/yama güncellemesi, TypeScript, preact 11, maplibre-gl 6 ve Playwright YOK — kural çalışıyor. Ayrı PR'ların (TypeScript, büyük sürümler, Playwright) gelişi Pazartesi koşusunda kontrol edilecek. Harita: uygulama maplibre-gl 5.24.1 kullanıyor; kökteki 6.19.0 npm'in terra-draw adaptörü için kendiliğinden kurduğu eş bağımlılık, adaptör çalışma anında yalnız terra-draw'ı içe aktarıyor → pakette ikinci harita kütüphanesi yok. PAZARTESİ KONTROLÜ (2026-12-07, 16:57Z koşusu): bölünme tasarlandığı gibi — #1185 npm-weekly (2 küçük güncelleme, CI yeşil, birleşti), #1186 playwright grubu (üç paket birlikte; CI kırmızı: kapsayıcı görüntüsü kilitli sürümle eşleşmiyor, beklendiği gibi), #1187 TypeScript 7 (ayrı; CI kırmızı), #1188 maplibre-gl 6.21.0 (ayrı; e2e 2/3 kırmızı), #1189 preact 11.2.0 (ayrı; e2e kırmızı) → ev-63.",
         "pr": 1166
+      },
+      "gosterim": false
+    },
+    {
+      "id": "ev-63",
+      "baslik": "[Bağımlılık, büyük sürümler; değerlendirme gerekir] Dependabot'un 2026-12-07 koşusu ayrı PR'lar açtı ve dördü de CI'da kırmızı: #1187 TypeScript 5.9.3 → 7.0.2 (typescript-eslint 8.74'ün eş aralığı <6.1.0, statik ve derleme kırmızı), #1189 preact 10.29.8 → 11.2.0 (arayüz çatısı; e2e kırmızı), #1188 maplibre-gl 5.24.1 → 6.21.0 (harita; e2e 2/3 kırmızı), #1186 @playwright/test 1.65.1 → 1.65.2 (CI kapsayıcı görüntüsü `ci.yml`'de aynı PR'da değişmeli). Hiçbiri güvenlik uyarısı kapatmıyor (üretim `npm audit` 0). Dokunulmadı, Dependabot PR'larına elle yazılmadı. Yapılacaksa her biri ayrı iş: kendi dalında yükseltme + kırmızıların nedeni + ilk yükleme ölçümü; Playwright için `ci.yml` görüntü etiketi (iş akışı değişikliği). Çiftçiye doğrudan faydası yok; pe-1 bekletmesindeki öteki mühendislik işleri gibi bekletildi.",
+      "kaynak": "Dependabot 2026-12-07 koşusu (#1186-#1189), sağ kol",
+      "onay": "Bora, 25 Kasım 2026 (DECISIONS): «Dependabot #512 merges WITHOUT TypeScript (TypeScript out of the group or a new PR; tests green)»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "ertelendi",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-07",
+        "sonuc": "Bekletildi (sağ kol): büyük sürüm atlamaları, CI kırmızı, güvenlik kazancı yok; açık PR'lar Dependabot'un kendi güncellemesine bırakıldı. npm için açık sürüm PR'ı sınırı (5) doldu: yeni haftalık grup PR'ı bunlardan biri kapanana kadar açılmayabilir.",
+        "pr": null
       },
       "gosterim": false
     },

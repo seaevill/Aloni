@@ -290,3 +290,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-07 (#1180): Bir sorgunun penceresini genişletirken yeni yakalanan durumu (ör. 30 dakika arayla gerçek iki sipariş) kurgusal satırla dene ve metnin bunu yanlış alarm olabilir diye anlattığını kontrol et.
 - 2026-12-07 (#1182): Bir testin «koşuya katıldı» iddiasını sayaçla (gövdedeki okuma sayısı) doğrula; uygulama kodunun bir Dexie işlemi içinde yalnız IndexedDB işi beklediğini satır satır izle ve mümkünse gerçek tarayıcıda atılabilir bir probe ile göster.
 - 2026-12-07 (#1183): Geliştiricinin «mutasyonla N test kırmızı» sayısını kendin tekrarla; sabite bakan bir test her sınırda geçer, sayı tutmayabilir.
+- 2026-12-07 (#1184): Bir kaydın sayılarını (ör. «9 test», «130'da 1 kırmızı») birleşmiş dosyalarla say; geliştiricinin raporundaki sayı ile bekçinin bulduğu sayı farklıysa kayıt bekçininkini yazar.
+- 2026-12-07 (#1185): Bir bağımlılık güncellemesinin güvenlik kazancını iddiadan değil, main ve PR'da `npm audit`'i ayrı ayrı koşarak göster; lockfile'ı paket paket JSON olarak karşılaştır (yalnız sürüm değişenleri ve kaybolan iç içe kopyaları ayır).
