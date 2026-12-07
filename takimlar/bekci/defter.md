@@ -279,3 +279,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-05 (#1170): Bir bağımlılık PR'ının kırmızı olduğunu kayda geçirirken her shard'ın iş günlüğünü ayrı ayrı oku; tek bir işten genelleme yapma, aynı hata hepsinde mi bak.
 - 2026-12-05 (#1167): Bir eylem (Action) sabitlemesini incelerken SHA'nın resmî etiketle eşleştiğini `git ls-remote` ile göster; API kapalıysa sürüm notlarını Dependabot PR gövdesinden oku.
 - 2026-12-05 (#1172): Bir paketleyici güncellemesinden sonra ilk yükleme küçülürse önce bir şeyin tembele geçip geçmediğine bak (index.html'deki betikler, parça adları, çevrimdışı ilk oturum spec'leri); küçülme ancak bundan sonra iyi haber sayılır.
+- 2026-12-07 (#1173): Bir kayıttaki sayı ya da kaynak (ör. «düzeltme şu sürümde») PR gövdesinde ya da bekçi yorumunda yoksa onu doğrulanamaz diye işaretle ve kaynağını sor; sağ kolun kendi ölçümü ise «sağ kol notu» olarak ayrı yazılsın.

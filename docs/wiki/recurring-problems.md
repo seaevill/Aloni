@@ -8,6 +8,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 - Problem (2026-11-27/28): the main session («sağ kol») opens its own management PRs on `MMDD-sag-kol-*` branches, e.g. #620 `1127-sag-kol-ciftci`, #652 `1128-sag-kol-isler`, and the 2026-11-28 evaluation PRs. These are not exempt, so for 45 minutes after each of them the runner skips its turn even though the work it would do is unrelated. Which runs were skipped this way is not recorded in a committed file (unknown).
 - Workaround until the rule changes: open management PRs right after a runner fire, and batch them. Possible fix (not decided as of 2026-11-28): add `*-sag-kol-*` to the exemption list in YONETICI.md §1.
 - 2026-11-30 (source: the runner's scheduled-task prompt, run 20261130-0519): management PRs on branches matching `^[0-9]{4}-(sag-kol|tek-yonetim|yogun-mod)` no longer count as an active session. YONETICI.md §1 at main ffef010 still lists only `lock/`, `*-kayit-*` and item branches, so file and prompt disagree; the prompt is what runs. Unknown who decided the prompt change (no DECISIONS row found at ffef010).
+- (2026-12-07 update) Still open at main 36d7fbe (2026-12-05): YONETICI.md §1 still exempts only `lock/`, `*-kayit-*` and item branches, and no DECISIONS row records the prompt's `sag-kol` exemption.
 
 ## Proxy 403: branch deletion, git-data API, GraphQL, outside hosts
 
@@ -15,6 +16,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 - Consequence: merged branches are never deleted, so every branch name must be new (`scripts/branch-free.sh`), and the lock is a forward-only branch moved with `git commit-tree` + `git push --force-with-lease` rather than a branch that is created and deleted (management-loop.md).
 - Same family (docs/autopilot/BLOCKERS.md): 2026-11-24 the live site and `workers.dev` previews cannot be fetched from the agent environment, so «verified live» can only come from Bora; 2026-11-24 a routine created without the repo as a source got 403 on the repo; 2026-11-26 the ministry label register answers 403, so q-30 (real Demo labels) is `ertelendi`.
 - 2026-11-28 (report 4-accuracy §5): the Playwright WebKit download is blocked (403), so local e2e runs on the Chromium fallback and shows Chromium-only failures (offline `icon-192.png` console error). Queue item ev-53 makes the fallback comparable.
+- (2026-12-07 update) ev-53 is `ertelendi` in `durum.json` `erteleme_pe1` (held since 2026-12-02 with the other engineering items without a farmer task; DECISIONS row «pe-1 report delivered»); WebKit evidence is still CI-only (BLOCKERS.md row 2026-11-24).
 
 ## MMDD branch-name hook
 
@@ -27,6 +29,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 - 2026-11-27, PR #620 (`1127-sag-kol-ciftci`, queue items is-6 and is-7): bekçi RED at 30e78a8. is-6 contained «weather summary first (FARK-LISTESI 3)», which was not in Bora's words, yet the item's `onay` named him. After the fix, ONAY on re-review 1/2. Lesson in `takimlar/bekci/defter.md` (2026-11-27, PR #620): match every sentence of a queue item to the owner's words; an old suggestion is unapproved scope even if `onay` says «Bora».
 - Same pattern in record PRs: #660 (2026-11-28) RED at d9ef5f1 for a wrong Greek screen name, ONAY at 369ff5b.
 - Rule of thumb: the main session is checked like any agent. Write `onay` with its real source; when the source is a delegation (e.g. the 2026-11-28 evaluation), say so in the item.
+- (2026-12-07 update) The «Rule of thumb» above dates from 2026-11-28 (#667, the wiki's first PR).
 
 ## Stale numbers in STATUS and READMEs
 
@@ -35,6 +38,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 - 2026-11-27 (`takimlar/aloni-gelistirme/defter.md`, is-0): the queue had been built from chat; rebuild status from `docs/STATUS.md` and `git log`, and start every item with «what gap is actually left».
 - 2026-11-27 (same defter, is-3 and is-5): BACKLOG held the same job twice ([ ] and [x]); grep code and tests before writing new code.
 - Rule of thumb: a number in a document is a claim. Generate it from the code or test that owns it, or date it.
+- (2026-12-07 update) ev-17 is no longer `sirada`: it is `ertelendi` in `erteleme_pe1` (2026-12-02), and on 2026-12-05 it stayed held because it «would delete or loosen tests (QUALITY 3b)» while ev-18 and ev-21 were released (DECISIONS row 2026-12-05). `docs/STATUS.md:176` (22 of 28, dated 2026-11-30) is unchanged at 36d7fbe. The README named in the 2026-11-28 line of this section is `packages/rules-core/fixtures/golden/README.md` (there is no `fixtures/golden/README.md` at the repo root). This section's «Rule of thumb» dates from 2026-11-28 (#667).
 
 ## Shared clones and the branch hook in sub-agent work
 

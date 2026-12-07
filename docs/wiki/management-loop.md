@@ -22,16 +22,21 @@ Chaining: there is no loop inside a run. A run does one item, then ends with its
 
 - 2026-11-30 (superseding the paragraph above; source: `takimlar/aloni-gelistirme/durum.json` `son_kosu` «yönetici koşusu 20261130-0457 (zincir)» and the REPORT.md section «2026-11-30 07:08 Atina», read at main ffef010): runs now chain. As its last step a run that leaves approved work and is under the daily cap fires the next run at once («zincir»), at most once per run, valid up to and including 2026-12-01 (Athens). This rule lives in the runner's scheduled-task prompt, not in `docs/autopilot/YONETICI.md` (not there at ffef010).
 - 2026-11-28/29 (YONETICI.md §4, read at ffef010): §4 also has a Monday weekly audit (first run at or after 07:00 Athens, instead of a code job), a daily design review (first run at or after 09:00), the preview flow for `gosterim: true` items (merge only with Bora's `gorsel_onay`), and the 19:00 evening list. Details: [design-v2.md](design-v2.md); approvals: [owner-preferences.md](owner-preferences.md).
+- (2026-12-07 update) The intensive mode (hourly fire, cap 12), the «zincir» chaining and the «Quota night» (no cap until 2026-12-01 05:00 Athens) were all dated up to 2026-12-01 and have ended. Read at main 36d7fbe (2026-12-05): YONETICI.md says the runner fires every 3 hours and §4 step 3 caps code jobs at 4 a day; CLAUDE.md «Şirket düzeni» says «3 saatte bir»; `durum.json` `yogun_mod` says «sonra 4'e ve 3 saate döner». No committed file says whether the scheduled-task prompt still carries the chain rule (unknown).
+- (2026-12-07 update) Read at main 36d7fbe, §4 also holds «Freeze» (Bora 2026-11-30, BORA.md decision 5 ★; DECISIONS row «Bora's answer to the meeting decision list»): from 2026-12-15 00:00 up to and including 2027-01-05 (Athens) only spray-register, backup and bug-fix work merges; other items are skipped and their open PRs (previews with `gorsel_onay` included) stay unmerged until 2027-01-06; record PRs are not affected; the end date is the team's proposal. It also holds «SQL items» (same row, decisions 15, 21, 23): `[SQL` items are written and reviewed but never applied or merged by the runner, one SQL PR open at a time.
+- (2026-12-07 update) The first weekly audit (2026-11-30, REPORT.md «2026-11-30 07:21 Atina — yönetici koşusu 20261130-0519 (haftalık denetim)») proposed team rules A1–A5 and bekçi rules B1–B7; PR #779 that adds them is still open and unmerged (GitHub, read 2026-12-07), so they are NOT in force: `takimlar/aloni-gelistirme/kurallar.md` and `takimlar/bekci/kurallar.md` at 36d7fbe still end at item 10. Rule files are read-only for agents (ANAYASA article 4); Bora merges #779.
 
 ## Team and bekçi (YONETICI.md §5–§7)
 
 - The team (`aloni-gelistirme`) and bekçi run as general-purpose sub-agents with the body of `.claude/agents/<name>.md` as identity.
 - Bekçi's decision block is posted verbatim as a PR comment starting with `**Bekçi kararı**` and containing `SHA: <head>`. That comment is the only valid ONAY; any new commit invalidates it.
 - Merge (squash, pinned to the head SHA) only when that SHA has every check-run (check, sql, static, e2e 1–3, pr-size, Workers Builds) green or skipped, no `supabase/**` file is touched, and QUALITY.md holds.
+- (2026-12-07 update) Re-read at main 36d7fbe (2026-12-05): §5–§6 are unchanged since 682c32d; §7 now also requires `gorsel_onay` in durum.json for a `gosterim: true` item and, inside the Freeze window, only register, backup and bug-fix items. Bekçi's running tally is `denetim_sayaci` in `takimlar/bekci/durum.json`: 315 ONAY / 36 RED at 36d7fbe (#1173, 2026-12-05).
 
 ## Record PRs (YONETICI.md §8)
 
 Every run, also an empty one, ends with a docs-only PR from `MMDD-kayit-HHMM` that changes only `docs/autopilot/REPORT.md`, `takimlar/*/durum.json` and `takimlar/*/defter.md`, goes through bekçi like any PR and is merged under §7. The report is plain Turkish in five numbered parts. Example: #660 (2026-11-28) got a bekçi RED at d9ef5f1 because the report called the screen «Μητρώο» instead of the on-screen «Αρχείο ψεκασμών», then ONAY at 369ff5b, merged as 682c32d.
+- (2026-12-07 update) YONETICI.md §8 at 36d7fbe also allows `docs/wiki/**` in the weekly audit run's record PR (not in the 682c32d text quoted above).
 
 ## Hard stops (YONETICI.md, «Hard stops», at 682c32d)
 
