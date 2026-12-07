@@ -1,4 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import { activeFarm, db } from '../db';
 import { t } from '../i18n';
 import { put, putLocal } from '../repo';
@@ -24,18 +26,18 @@ function WorkerCardSheet({ id, close }: SheetProps) {
   const [server, setServer] = useState(false);
   const cards = useRows('worker_cards');
   const { busy, failed, submit } = useSubmit(true);   // hata-143i: before the early returns below (hooks keep their order)
-  useEffect(() => {
-    void (async () => {
-      const on = await serverRecordsOn(db); setServer(on);
-      if (on) await moveLocalOwnerRecords(db, farm);                       // once: the card typed on this phone goes to the server table
-      if (!on) setCard(((await db.settings.get(key(farm, id)))?.value as Card | undefined) ?? { surname: '', phone: '' });
-    })();
+  const read = useRead(async () => {   // hata-149 part 4: a refused read used to be an unseen rejection and a sheet that never drew; now it says so (no fields, no Save)
+    const on = await serverRecordsOn(db); setServer(on);
+    if (on) await moveLocalOwnerRecords(db, farm);                       // once: the card typed on this phone goes to the server table
+    if (!on) setCard(((await db.settings.get(key(farm, id)))?.value as Card | undefined) ?? { surname: '', phone: '' });
   }, [farm, id]);
   const serverCard = (cards.rows ?? []).find((c) => c.worker_id === id && !c.deleted_at);
   useEffect(() => { if (server && cards.rows) setCard({ surname: String(serverCard?.surname ?? ''), phone: String(serverCard?.phone ?? '') }); }, [server, cards.rows, id]);
   const worker = (workers.rows ?? []).find((w) => w.id === id);
-  if (!workers.rows || !card) return null;
+  if (!workers.rows || (!card && !read.failed)) return null;
   if (!worker) return <DetailSheet heading={t('ui.sheet.notfound.head')} onClose={close} testid="sheet-notfound"><p class="ds-muted">{t('ui.sheet.notfound.body')}</p></DetailSheet>;
+  if (!card) return <DetailSheet heading={nameOf(worker)} onClose={close} testid="worker-card"><div data-testid="wcard-unread"><ErrorState onRetry={read.retry} /></div></DetailSheet>;
+  const ro = !read.loaded;   // hata-149b: on the server path the stored card is already drawn from the rows while the read is still going or has failed: it stays drawn (read-only, no Save) instead of vanishing with the focus; the band sits above it
   const save = async () => {
     setSaved(false);
     if (server) {
@@ -47,9 +49,10 @@ function WorkerCardSheet({ id, close }: SheetProps) {
   };
   return (
     <DetailSheet heading={nameOf(worker)} onClose={close} testid="worker-card">
-      <label class="field">{t('ui.wcard.surname')}<input class="input" value={card.surname} autoComplete="off" data-testid="wcard-surname" onInput={(e) => { setSaved(false); setCard({ ...card, surname: (e.target as HTMLInputElement).value }); }} /></label>
-      <label class="field">{t('ui.wcard.phone')}<input class="input" type="tel" value={card.phone} autoComplete="off" data-testid="wcard-phone" onInput={(e) => { setSaved(false); setCard({ ...card, phone: (e.target as HTMLInputElement).value }); }} /></label>
-      <button class="btn" data-testid="wcard-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.wcard.save')}</button>
+      {read.failed && <div data-testid="wcard-unread"><ErrorState onRetry={read.retry} /></div>}
+      <label class="field">{t('ui.wcard.surname')}<input class="input" value={card.surname} readOnly={ro} autoComplete="off" data-testid="wcard-surname" onInput={(e) => { setSaved(false); setCard({ ...card, surname: (e.target as HTMLInputElement).value }); }} /></label>
+      <label class="field">{t('ui.wcard.phone')}<input class="input" type="tel" value={card.phone} readOnly={ro} autoComplete="off" data-testid="wcard-phone" onInput={(e) => { setSaved(false); setCard({ ...card, phone: (e.target as HTMLInputElement).value }); }} /></label>
+      {!ro && <button class="btn" data-testid="wcard-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.wcard.save')}</button>}
       <SaveFailed failed={failed} />
       {saved && <p class="msg" role="status" data-testid="wcard-saved">{t('ui.wcard.saved')}</p>}
       {!server && <p class="muted">{t('ui.wcard.local')}</p>}

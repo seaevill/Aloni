@@ -1,5 +1,7 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { SaveFailed } from './SaveFailed';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 import { activeFarm, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { formatDerived, formatQty } from '../i18n/format';
@@ -19,7 +21,7 @@ export function CropPace({ crop, plantings, harvests }: { crop: Row; plantings: 
   const farm = activeFarm.value; const id = String(crop.id);
   const [plans, setPlans] = useState<Plans>({}); const [editing, setEditing] = useState(false);
   const [crates, setCrates] = useState(''); const [end, setEnd] = useState(''); const [bad, setBad] = useState(false);   // hata-143: the write was refused
-  useEffect(() => { void (async () => setPlans(((await db.settings.get(key(farm)))?.value as Plans | undefined) ?? {}))(); }, [farm]);
+  const read = useRead(async () => setPlans(((await db.settings.get(key(farm)))?.value as Plans | undefined) ?? {}), [farm]);   // hata-149 part 2: unread is not «no estimate»: a save writes the whole map (every crop), so no edit until it has been read
   const today = athensToday(new Date()) ?? '1970-01-01';
   const plan = plans[id];
   const pace = harvestPace(plan, today);
@@ -37,6 +39,7 @@ export function CropPace({ crop, plantings, harvests }: { crop: Row; plantings: 
     <div data-testid="crop-pace-wrap">
       <section class="card pace" data-testid="crop-pace">
         <h3>{t('ui.pace.title')}</h3>
+        {read.failed ? <div data-testid="pace-unread"><ErrorState onRetry={read.retry} /></div> : read.loaded && <>
         {pace.known ? <>
           <p class="pace-left" data-testid="pace-left">{t('ui.pace.left', { crates: formatQty(plan?.crates), days: formatQty(pace.days) })}</p>
           <p class="pace-rate" data-testid="pace-rate"><strong>{t('ui.pace.rate', { n: one(pace.perDay) })}</strong></p>
@@ -53,6 +56,7 @@ export function CropPace({ crop, plantings, harvests }: { crop: Row; plantings: 
           <button type="button" class="btn" data-testid="pace-save" disabled={!check.known} onClick={() => void submit()}>{t('ui.pace.save')}</button>
           {plan && <button type="button" class="btn quiet" data-testid="pace-clear" onClick={() => void clear()}>{t('ui.pace.clear')}</button>}
         </div>}
+        </>}
       </section>
       <section class="card pace" data-testid="crop-own">
         <h3>{t('ui.own.title')}</h3>

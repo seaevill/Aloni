@@ -76,6 +76,7 @@ test('analyses offline: date required, pH 0–14, EC needs its unit, values kept
 
 test('the analysis form meets the UX bar in el/tr/en (375 px, targets, axe)', async ({ page }) => {
   const errors = await iphone(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' }); // q-2w: the small app-bar title fades in over 200 ms when the form scrolls; axe sampled mid-fade reads it as low contrast (see docs/DECISIONS.md). The app switches that transition off under reduced motion; the same axe rule still runs on the settled page.
   await addParcel(page);
   await page.getByTestId('parcel-open').first().click();
   await page.getByTestId('analysis-open').click();

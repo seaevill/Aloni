@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-04",
+  "guncelleme": "2026-12-05",
   "son_denetim": {
-    "pr": "1127",
-    "sha": "cb7304836bc319b7f0b111286160f2660388d24e",
-    "takim": "aloni-gelistirme (hata-143l 3. parça)",
-    "karar": "ONAY. Birikimli liste (main 265/36'dan bu kayda, 3 ONAY + 0 RED = 268/36): #1125 ONAY 2be697a (kayıt); #1126 ONAY c699559 (hata-143l 2. parça; SHOULD 1-2 → hata-143m); #1127 ONAY cb73048 (hata-143l 3. parça; SHOULD 1 `dismissRejected` idempotent değil → hata-143m (1))."
+    "pr": "1172",
+    "sha": "dd08f7eb354112320ceae9cb4954b861a25924a3",
+    "takim": "aloni-gelistirme (ev-61)",
+    "karar": "ONAY. Birikimli liste (main 312/36'dan bu kayda, 3 ONAY + 0 RED = 315/36): #1171 ONAY fe2ec92 (kayıt), #1167 ONAY b7abad4 (Dependabot setup-node 7.2.0; sürüm notları sağ kol ekledi), #1172 ONAY dd08f7e (ev-61; NIT 2 bu kayıtta DECISIONS satırı)."
   },
   "denetim_sayaci": {
-    "onay": 268,
+    "onay": 315,
     "red": 36
   }
 }

@@ -32,3 +32,11 @@ export const REFUSE_READ_AFTER_WRITE = `(() => {
 })();`;
 export const armReadAfterWrite = (page: Page, spec: { store: string; keyPrefix: string }): Promise<void> => page.evaluate((s) => sessionStorage.setItem('__readAfterWrite', JSON.stringify({ ...s, state: 'armed' })), spec);
 export const readAfterWriteState = (page: Page): Promise<string> => page.evaluate(() => { try { return JSON.parse(sessionStorage.getItem('__readAfterWrite') || 'null')?.state ?? 'off'; } catch { return 'off'; } });
+
+// hata-149: the READ twin for ONE settings key. `REFUSE_READ_KEY` (init script) + `refuseReadKey(page, 'business')`: every `get` of that key from the `settings` store is refused (until `refuseReadKey(page, undefined)`);
+// every other read and every write stays open, so the app does not fall into the start-up failure (hata-139). Test side only; the app has no hook.
+export const REFUSE_READ_KEY = `(() => {
+  const get = IDBObjectStore.prototype.get;
+  IDBObjectStore.prototype.get = function (key) { if (this.name === 'settings' && key === sessionStorage.getItem('__refuseReadKey')) throw new DOMException('read refused by the test', 'UnknownError'); return get.apply(this, arguments); };
+})();`;
+export const refuseReadKey = (page: Page, key: string | undefined): Promise<void> => page.evaluate((k) => (k ? sessionStorage.setItem('__refuseReadKey', k) : sessionStorage.removeItem('__refuseReadKey')), key);

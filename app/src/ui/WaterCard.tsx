@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { activeFarm, db } from '../db';
 import { DEMO_FARM_ID } from '../config';
 import { t, type I18nKey } from '../i18n';
@@ -10,6 +10,8 @@ import type { Day } from '../weather/strip';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
 import { SaveFailed } from './SaveFailed';
+import { useRead } from './useRead';
+import { ErrorState } from './states';
 
 // Χωράφι › «Νερό αυτή την εβδομάδα»: the water lost in the last 7 days (ET0 × Kc) against the rain. Information only: no «water now», no alert. ET0 comes from the stored weather (the free source
 // does not give it → «άγνωστο» with the reason); Kc is typed by the owner per crop (from the agronomist) and kept on this phone. In the Demo a fictional Kc of 1 is used.
@@ -27,8 +29,8 @@ const mm = (p: Part): string => (p.known ? t('ui.water.mm', { n: formatFixed(p.m
 export function WaterCard({ days, crops }: { days: readonly Day[]; crops: ReadonlyArray<{ crop: Row; areas: readonly string[] }> }) {
   const farm = activeFarm.value; const demo = farm === DEMO_FARM_ID;
   const [kcs, setKcs] = useState<Record<string, string>>({}); const [edit, setEdit] = useState<string>(); const [flow, setFlow] = useState<string>(); const [flowDraft, setFlowDraft] = useState(''); const [flowEdit, setFlowEdit] = useState(false); const [draft, setDraft] = useState(''); const [bad, setBad] = useState<string>();   // hata-143: the key of the form whose write was refused ('#flow' = the flow form)
-  useEffect(() => { void (async () => setFlow((await db.settings.get(flowKey(farm)))?.value as string | undefined))(); }, [farm]);
-  useEffect(() => { void (async () => setKcs(((await db.settings.get(key(farm)))?.value as Record<string, string> | undefined) ?? {}))(); }, [farm]);
+  // hata-149 part 2: the Kc map and the flow are read together; unread is not «none»: a save of one crop's Kc writes the whole map, so no edit and no «unknown – no Kc» until both have been read
+  const read = useRead(async () => { const f = (await db.settings.get(flowKey(farm)))?.value as string | undefined; const k = ((await db.settings.get(key(farm)))?.value as Record<string, string> | undefined) ?? {}; setFlow(f); setKcs(k); }, [farm]);
   const today = athensToday(new Date()) ?? '1970-01-01';
   const save = async (cropId: string) => { const next = { ...kcs, [cropId]: draft.trim() }; try { await putLocal(db, key(farm), next); setBad(undefined); setKcs(next); setEdit(undefined); } catch { setBad(cropId); } };   // hata-143: the card shows the value only once it is written
   const rainOnly = weekWater(days, today, undefined).rain;
@@ -36,6 +38,7 @@ export function WaterCard({ days, crops }: { days: readonly Day[]; crops: Readon
   return (
     <details class="card water" data-testid="water-card">
       <summary><strong>{t('ui.water.title')}</strong><small data-testid="water-rain">{line('ui.water.rain', rainOnly)}</small></summary>
+      {read.failed ? <div data-testid="water-unread"><ErrorState onRetry={read.retry} /></div> : read.loaded && <>
       {crops.map(({ crop: c, areas }) => {
         const id = String(c.id); const kc = kcOf(kcs, id, demo);
         const w = weekWater(days, today, kc);
@@ -65,6 +68,7 @@ export function WaterCard({ days, crops }: { days: readonly Day[]; crops: Readon
         <SaveFailed failed={bad === '#flow'} />
         <button type="button" class="btn" data-testid="water-flow-save" onClick={() => void saveFlow()}>{t('ui.water.kc.save')}</button>
       </div>}
+      </>}
       <small data-testid="water-note">{t('ui.water.note')}</small>
     </details>
   );

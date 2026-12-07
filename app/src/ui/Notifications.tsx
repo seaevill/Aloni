@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { dataVersion, db, realFarmId } from '../db';
 import { t } from '../i18n';
 import { DEFAULT_NOTIFY, validTime, type NotifySettings } from '../notify/policy';
@@ -6,6 +6,8 @@ import { PUSH, pushSupport, subscribe, unsubscribe, type PushSupport } from '../
 import { noticeOf, RULE_IDS, SIGNOFF_KEY, type RuleId, type RuleNotice } from '../notify/rules';
 import { putSetting } from '../repo';
 import { SaveFailed } from './SaveFailed';
+import { ErrorState } from './states';
+import { useRead } from './useRead';
 
 const KEY = 'notifications';
 const RULE_NAME: Record<RuleId, () => string> = {
@@ -38,7 +40,7 @@ export function Notifications() {
   const [s, setS] = useState<NotifySettings>(DEFAULT_NOTIFY);
   const [signoffs, setSignoffs] = useState<Record<string, unknown>>({});
   const [bad, setBad] = useState(false); const [failed, setFailed] = useState(false); const [typed, setTyped] = useState<Partial<NotifySettings>>({}); const [msg, setMsg] = useState<PushSupport | 'saved' | undefined>(undefined);
-  useEffect(() => { void db.settings.get(KEY).then((r) => { if (r?.value) setS({ ...DEFAULT_NOTIFY, ...(r.value as Partial<NotifySettings>) }); }); void db.settings.get(SIGNOFF_KEY).then((r) => { if (r?.value) setSignoffs(r.value as Record<string, unknown>); }); }, []);
+  const read = useRead(async () => { const [a, b] = [await db.settings.get(KEY), await db.settings.get(SIGNOFF_KEY)]; if (a?.value) setS({ ...DEFAULT_NOTIFY, ...(a.value as Partial<NotifySettings>) }); if (b?.value) setSignoffs(b.value as Record<string, unknown>); }, []);   // hata-149: unread settings are not the defaults: nothing can be changed (or shown as «unsigned») until both have been read
   const support = pushSupport({ hasServiceWorker: 'serviceWorker' in navigator, hasPush: 'PushManager' in window, permission: typeof Notification === 'undefined' ? undefined : Notification.permission }, PUSH.vapidPublicKey);
   /** hata-143c: the settings (and so the rule notes below) change on screen only once the write is done. A refused write says so, leaves the stored settings as they were and keeps what was typed in the time field. */
   const save = async (next: NotifySettings): Promise<boolean> => {
@@ -57,9 +59,10 @@ export function Notifications() {
     <section class="card" data-testid="notifications">
       <strong>{t('notify.title')}</strong>
       <p class="muted">{t('notify.note')}</p>
-      <button class="btn secondary" data-testid="notify-toggle" aria-pressed={s.enabled} onClick={() => void toggle()}>{s.enabled ? t('notify.off') : t('notify.on')}</button>
-      <label class="field">{t('notify.quiet.from')}<input class="input" type="time" value={typed.quietFrom ?? s.quietFrom} data-testid="quiet-from" onInput={(e) => void save({ ...s, ...typed, quietFrom: (e.target as HTMLInputElement).value })} /></label>
-      <label class="field">{t('notify.quiet.to')}<input class="input" type="time" value={typed.quietTo ?? s.quietTo} data-testid="quiet-to" onInput={(e) => void save({ ...s, ...typed, quietTo: (e.target as HTMLInputElement).value })} /></label>
+      {read.failed ? <ErrorState onRetry={read.retry} /> : <>
+      <button class="btn secondary" data-testid="notify-toggle" aria-pressed={s.enabled} disabled={!read.loaded} onClick={() => void toggle()}>{s.enabled ? t('notify.off') : t('notify.on')}</button>
+      <label class="field">{t('notify.quiet.from')}<input class="input" type="time" value={typed.quietFrom ?? s.quietFrom} data-testid="quiet-from" disabled={!read.loaded} onInput={(e) => void save({ ...s, ...typed, quietFrom: (e.target as HTMLInputElement).value })} /></label>
+      <label class="field">{t('notify.quiet.to')}<input class="input" type="time" value={typed.quietTo ?? s.quietTo} data-testid="quiet-to" disabled={!read.loaded} onInput={(e) => void save({ ...s, ...typed, quietTo: (e.target as HTMLInputElement).value })} /></label>
       <strong>{t('notify.rules.title')}</strong>
       <ul class="list" data-testid="notify-rules">
         {RULE_IDS.map((id) => {
@@ -67,6 +70,7 @@ export function Notifications() {
           return <li key={id} data-testid={`rule-${id}`} data-notice={n}>{RULE_NAME[id]()}<span class="muted rule-note">{NOTICE_TEXT[n]()}</span></li>;
         })}
       </ul>
+      </>}
       {bad && <p class="msg error" role="alert">{t('notify.error.time')}</p>}
       <SaveFailed failed={failed} />
       {msg === 'saved' && <p class="muted" role="status" data-testid="notify-saved">{t('notify.saved')}</p>}
