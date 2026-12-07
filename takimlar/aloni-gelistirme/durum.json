@@ -3419,13 +3419,25 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.» · Bu işin kendisi: q-3b probe #1176'nın yan bulgusu üzerine sağ kol kuyruğa aldı (veri bütünlüğü önce, Bora 2 Aralık).",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "calisiyor",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 2,
       "son_deneme": {
         "tarih": "2026-12-07",
-        "sonuc": "KANITLANDI (fake-indexeddb, kurgusal veri, main e04a95d): `moveLocalOwnerRecords` (`owner-records/migrate.ts:12`) işaretini okuyup satır satır `put(...,'insert')` yapıyor, kilit yok; Customers, Orders, yükleme panosu, Αύριο, StoreStock ve işçi kartı `loadOrders` üzerinden çağırıyor. Eşzamanlı ikinci koşu aynı müşteri kimliğinde `ConstraintError` alıp bütünüyle reddediliyor (okuyucunun sözü reddediliyor, çizmiyor). ASIL ZARAR: siparişler ve işçi kartları `crypto.randomUUID()` kimlik aldığı için müşteri adımında durmayan bir ikinci koşu onları İKİ KEZ yazıyor (testte 1 yerine 2 sipariş → kasa sayısı iki kat; 1 yerine 2 işçi kartı). Kaybolan kayıt bulunmadı. PR #1178 (4214e0f): ortak tek koşu sözü + tek `rw` işlemi (işaret işlem içinde yeniden okunuyor); 5 yeni birim testi main'de 4/5 kırmızı, PR'da 5/5. Bekçi RED (4214e0f): `read-refused-149e-worker.spec.ts:74` kırmızı — takılan bir okumadan sonra «Δοκιμή ξανά» takılı ortak söze katılıp sonsuza dek bekliyor (CI iş 146470624363 iki denemede; yerel 3/3). Düzeltme 1 sürüyor. Üretim: RUNBOOK §20 salt okunur çift sipariş kontrolü (Bora çalıştırır).",
+        "sonuc": "Birleşti (#1178, 60b65a9; bekçi ONAY 65b52f2, ikinci çağrı; ilk çağrı RED 4214e0f). Düzeltme (`owner-records/migrate.ts`): taşıma tek `rw` işleminde (settings, customers, customer_orders, worker_cards, crops, workers, outbox), işaret işlem içinde yeniden okunuyor; aynı çiftlik için çalışan bir taşımaya yalnız `READ_CAP_MS`'ten (5 sn) gençken katılınıyor, daha eskiyse yeni bir koşu başlıyor (takılan okumadan sonra «Δοκιμή ξανά» çalışıyor; `read-refused-149e-worker.spec.ts:74` yeşil); `.finally` girdiyi yalnız hâlâ kendi koşusuysa siliyor. 7 birim testi: üç eşzamanlı taşıma, yalnız işçi kartı, müşterisiz sipariş, eşzamanlı `loadOrders`, gerçek hata + geri alma + yeniden deneme, takılı koşu, ikinci sekme. Mutasyonlar (geliştirici ve bekçi ayrı ayrı) her korumayı öldürüyor; iki boşluk → hata-151b. Bekçi: 141/141 Chromium e2e (okuma/yazma reddi aileleri dahil), vitest 1669, ilk yükleme 196.139 B (≤ 199.902). Kaybolan kayıt yok; artık ikilenme yok. Üretim: RUNBOOK §20 salt okunur çift sipariş kontrolü (Bora çalıştırır, 1 saat penceresi). Önceki kayıt: KANITLANDI (fake-indexeddb, kurgusal veri, main e04a95d): `moveLocalOwnerRecords` (`owner-records/migrate.ts:12`) işaretini okuyup satır satır `put(...,'insert')` yapıyor, kilit yok; Customers, Orders, yükleme panosu, Αύριο, StoreStock ve işçi kartı `loadOrders` üzerinden çağırıyor. Eşzamanlı ikinci koşu aynı müşteri kimliğinde `ConstraintError` alıp bütünüyle reddediliyor (okuyucunun sözü reddediliyor, çizmiyor). ASIL ZARAR: siparişler ve işçi kartları `crypto.randomUUID()` kimlik aldığı için müşteri adımında durmayan bir ikinci koşu onları İKİ KEZ yazıyor (testte 1 yerine 2 sipariş → kasa sayısı iki kat; 1 yerine 2 işçi kartı). Kaybolan kayıt bulunmadı. PR #1178 (4214e0f): ortak tek koşu sözü + tek `rw` işlemi (işaret işlem içinde yeniden okunuyor); 5 yeni birim testi main'de 4/5 kırmızı, PR'da 5/5. Bekçi RED (4214e0f): `read-refused-149e-worker.spec.ts:74` kırmızı — takılan bir okumadan sonra «Δοκιμή ξανά» takılı ortak söze katılıp sonsuza dek bekliyor (CI iş 146470624363 iki denemede; yerel 3/3). Düzeltme 1 sürüyor. Üretim: RUNBOOK §20 salt okunur çift sipariş kontrolü (Bora çalıştırır).",
         "pr": 1178
       },
+      "gosterim": false
+    },
+    {
+      "id": "hata-151b",
+      "baslik": "[Test, küçük; #1178 bekçi SHOULD 1-2] `owner-records-move-race.test.ts`'e iki test: (1) aynı veritabanında iki FARKLI çiftliğin taşıması aynı anda başlar → ikisi de çalışır (anahtardan çiftlik çıkarılırsa kırmızı olmalı); (2) eski bir koşunun geç `.finally`'si yeni koşunun girdisini silmez (koşulsuz silme mutasyonunda kırmızı olmalı). Uygulama kodu değişmez; ekran değişmez.",
+      "kaynak": "#1178 bekçi ONAY 65b52f2 SHOULD 1-2, 2026-12-07",
+      "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.» · Bu işin kendisi: q-3b probe #1176'nın yan bulgusu üzerine sağ kol kuyruğa aldı (veri bütünlüğü önce, Bora 2 Aralık).",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": false
     },
     {
