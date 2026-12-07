@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-07",
   "son_denetim": {
-    "pr": "1175",
-    "sha": "1a17a5c405ae050074762bed6f613df9c992fd2b",
-    "takim": "aloni-gelistirme (kayıt 86)",
-    "karar": "ONAY (ikinci çağrı). Birikimli liste (main 319/37'den bu kayda, 1 ONAY + 1 RED = 320/38): #1175 RED 4d224af (yalnız CI: notes-server-unreadable:34), #1175 ONAY 1a17a5c (NIT 1 bu kayıtta düzeltildi; q-3b öncülü de düzeltildi)."
+    "pr": "1178",
+    "sha": "4214e0f68f447e87a9a195ffc29ad8ec251265a1",
+    "takim": "aloni-gelistirme (hata-151)",
+    "karar": "RED. Birikimli liste (main 320/38'den bu kayda, 1 ONAY + 2 RED = 321/40): #1177 RED f4c7b79 (kaynaksız hata adı, q-3c öncülü), #1177 ONAY 54f2963 (ikinci çağrı), #1178 RED 4214e0f (read-refused-149e-worker:74 takılı ortak söz)."
   },
   "denetim_sayaci": {
-    "onay": 320,
-    "red": 38
+    "onay": 321,
+    "red": 40
   }
 }
