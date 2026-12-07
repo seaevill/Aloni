@@ -76,6 +76,48 @@ describe('the one-time move runs once even when several readers start it togethe
     spy.mockRestore();
     expect(await counts(db)).toEqual({ customers: 2, orders: 1, cards: 1, moved: true });
   });
+  it('two different farms in one database moving at the same time both run, and each farm ends with its own rows', async () => {
+    const F2 = 'farm-2-demo';
+    const db = await localFarm({ customers: true, orders: true });
+    await db.crops.put({ id: 'crop-2', farm_id: F2, slug: 'dill', name: 'Άνηθος' });
+    await db.workers.put({ id: 'w2', farm_id: F2, name: 'Ελένη' });
+    await putLocal(db, `customers:${F2}`, [{ id: 'cu9', name: 'Κώστας', phone: '', note: '' }]);
+    await putLocal(db, `worker_card:${F2}:w2`, { surname: 'Σ', phone: '71' });
+    const res = await Promise.allSettled([moveLocalOwnerRecords(db, F), moveLocalOwnerRecords(db, F2)]);
+    expect(res.map((r) => r.status)).toEqual(['fulfilled', 'fulfilled']);
+    expect(res.map((r) => (r as PromiseFulfilledResult<boolean>).value)).toEqual([true, true]);   // neither caller joined the other farm's run
+    const of = async (farm: string) => ({ customers: await db.customers.where('farm_id').equals(farm).count(), cards: await db.worker_cards.where('farm_id').equals(farm).count(), moved: (await db.settings.get(`owner_records_moved:${farm}`)) !== undefined });
+    expect(await of(F)).toEqual({ customers: 2, cards: 1, moved: true });
+    expect(await of(F2)).toEqual({ customers: 1, cards: 1, moved: true });
+  });
+  it('an old run that finishes late does not delete the newer run entry: a caller right after still joins the newer run', async () => {
+    const db = await localFarm({ customers: true, orders: true });
+    const get = db.settings.get.bind(db.settings);
+    const release: Array<() => void> = [];
+    let markerReads = 0;
+    (db.settings as unknown as { get: unknown }).get = (k: unknown, ...r: unknown[]) => {
+      if (k === `owner_records_moved:${F}`) { markerReads++; if (markerReads <= 2) return new Promise((res) => { release.push(() => res(undefined)); }); }   // run A and run B both hang on the marker read
+      return (get as (...a: unknown[]) => unknown)(k, ...r);
+    };
+    const now = Date.now();
+    const until = async (n: number): Promise<void> => { for (let i = 0; i < 200 && markerReads < n; i++) await new Promise((r) => setTimeout(r, 5)); };
+    const a = moveLocalOwnerRecords(db, F);
+    await until(1);
+    const spy = vi.spyOn(Date, 'now').mockReturnValue(now + READ_CAP_MS + 1);
+    const b = moveLocalOwnerRecords(db, F);                                            // past the cap: a fresh run, the newer entry
+    await until(2);
+    expect(markerReads).toBe(2);
+    release[0]?.();                                                                    // the OLD run finishes late
+    await Promise.allSettled([a]);
+    const c = moveLocalOwnerRecords(db, F);                                            // arrives right after the old run settled
+    await new Promise((r) => setTimeout(r, 50));                                       // time enough for a third run to reach its marker read
+    expect(markerReads).toBe(2);                                                       // it joined run B: no third run started
+    release[1]?.();
+    const res = await Promise.allSettled([b, c]);
+    spy.mockRestore();
+    expect(res[1]?.status).toBe(res[0]?.status);                                       // c shared run B's outcome (the hung read is not a database request, so Dexie ends B's transaction: both reject)
+    expect(markerReads).toBe(2);
+  });
   it('a second tab (its own copy of the module, so no shared run) re-reads the marker inside the transaction and does not repeat the move', async () => {
     const db = await localFarm({ customers: true, orders: true });
     vi.resetModules();
