@@ -125,18 +125,22 @@ test('Ψεκασμός: crops unreadable → the planting buttons name the crop 
   await goTab(page, 'more'); await goTab(page, 'today');
   await page.getByTestId('spray-open').click();
   const buttons = page.locator('.spray-v2 .spray-choices').nth(0).locator('button');
+  // dv-31: the tiles are grouped under their field heading, so a tile's visible text is the crop and its accessible name («crop · field») is what the old check read from innerText: both are asserted
+  const names = () => buttons.evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? ''));
   await expect(buttons.first()).toBeVisible();
-  const texts = await buttons.allInnerTexts();
+  const texts = await names();
   expect(texts.length).toBeGreaterThan(0);
   for (const x of texts) expect(x, 'control: a readable crops table names every crop').not.toMatch(/^\s*·|άγνωστο/);
+  for (const x of await buttons.allInnerTexts()) expect(x, 'control: the visible tile text names the crop too').not.toMatch(/^\s*·|άγνωστο/);
   await page.getByTestId('spray-back').click();
   await brk(page);
   await goTab(page, 'more'); await goTab(page, 'today');
   await page.getByTestId('spray-open').click();
   await expect(buttons.first()).toBeVisible();
-  const broken = await buttons.allInnerTexts();
+  const broken = await names();
   expect(broken.length).toBe(texts.length);
-  for (const x of broken) expect(x).toMatch(/^— άγνωστο · \S/);
+  for (const x of broken) expect(x).toMatch(/^— άγνωστο · \S/);   // the same string as before, now the tile's accessible name
+  for (const x of await buttons.allInnerTexts()) expect(x, 'the visible tile text says «άγνωστο» for the crop').toMatch(/^— άγνωστο/);
 });
 
 test('Ψεκασμός (real farm): stock_lots unreadable → the lot part says «άγνωστο», the record can still be written', async ({ page }) => {

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { addDecimal, known, mulDecimal, type Decimal } from '@aloni/rules-core';
-import { t, type I18nKey } from '../i18n';
+import { formatDate, t, type I18nKey } from '../i18n';
 import { bindFormulation, formatDose, formatQty } from '../i18n/format';
 import { DOSE_UNITS, readUse, statusOf } from '../labels/label-use';
 import { writeSpray } from './sprayWrite';
@@ -85,7 +85,6 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const freshLots = myLots.filter((l) => !(typeof l.expiry === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(l.expiry) && l.expiry < today0));   // not expired (an unreadable or missing expiry is not «expired»)
   useEffect(() => { if (productId && lotKey === undefined && freshLots.length === 1) setLotKey(String(freshLots[0]!.lot_key)); }, [productId, myLots.length]);   // only when there is exactly ONE lot that is not expired
   const focusFirstError = () => { requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>('.msg.error[role="alert"]'); const typing = document.activeElement instanceof HTMLElement && document.activeElement.matches('input, textarea, select'); /* q-2e: a frame that lands late must not pull focus (and the first typed characters) away from a field the person has already tapped */ if (el && !typing) { el.scrollIntoView({ block: 'center' }); el.focus(); } }); };
-  const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}) || t('value.unknown'), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
   const save = async (more: boolean) => {
     const rec = more ? rMix : r;
     if (!rec.ok) { setFailed(true); focusFirstError(); return; }
@@ -97,6 +96,14 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   };
   const [moreOpen, setMoreOpen] = useState(false);
   const hasOptional = [water, note, bbch, prescription].some((v) => v.trim() !== '') || (failed && !r.ok && Boolean(r.errors.bbch || r.errors.water));    // never hidden while it holds something or has an error
+  // dv-31: plantings are grouped under their field (as in the harvest form); under a heading a tile is the crop only, twins in one field add the sowing date. The full «crop · field» stays the accessible name.
+  const cropName = (p: Row): string => nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}) || t('value.unknown');
+  const parcelName = (pid: string): string => text(parcels.rows?.find((x) => x.id === pid)?.name) || t('value.unknown');
+  const fieldIds = [...new Set(live(plantings).map((p) => text(p.parcel_id)))];
+  const twinDate = (p: Row): string => (live(plantings).filter((q) => q.parcel_id === p.parcel_id && q.crop_id === p.crop_id).length > 1 && p.sown_on ? formatDate(text(p.sown_on)) : '');
+  const tileText = (p: Row): string => [cropName(p), twinDate(p)].filter(Boolean).join(' · ');
+  // the accessible name STARTS with the visible tile text («crop · date»), then the field (WCAG 2.5.3 label-in-name): «Ρόκα · Τρί 17 Νοε · Μεσαίο Χωράφι»
+  const plantingLabel = (p: Row): string => t('spray.planting', { crop: tileText(p), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
   const toggle = (id: string) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
   const unitText = text(product?.unit);
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
@@ -109,7 +116,12 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       {inMix > 0 && <p class="msg" role="status" data-testid="spray-mix-note">{t('spray.mix.note', { n: inMix })}</p>}
       {needs && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-needs">{t('spray.needs')}</p>}
       <h2 class="step" data-done={sel.length > 0 ? 'yes' : 'no'}>{t('spray.plantings')}</h2>
-      <div class="seg two spray-choices" role="group" aria-label={t('spray.plantings')}>{live(plantings).map((p) => <button key={p.id} aria-pressed={sel.includes(p.id)} disabled={chosen.length > 0 && !sel.includes(p.id) && p.crop_id !== chosen[0]?.crop_id} onClick={() => toggle(p.id)}>{plantingName(p)}</button>)}</div>
+      <div class="spray-choices spray-fields" role="group" aria-label={t('spray.plantings')} data-testid="spray-plantings">{fieldIds.map((pid) => (
+        <div key={pid} class="spray-field">
+          <h3>{parcelName(pid)}</h3>
+          <div class="seg two">{live(plantings).filter((p) => text(p.parcel_id) === pid).map((p) => <button key={p.id} class={twinDate(p) ? 'dated' : undefined} aria-label={plantingLabel(p)} aria-pressed={sel.includes(p.id)} data-testid="spray-planting" disabled={chosen.length > 0 && !sel.includes(p.id) && p.crop_id !== chosen[0]?.crop_id} onClick={() => toggle(p.id)}>{tileText(p)}</button>)}</div>
+        </div>
+      ))}</div>
       {chosen.length > 0 && <p class="muted" data-testid="spray-onecrop">{t('spray.oneCrop')}</p>}
       <h2 class="step" data-done={productId !== '' ? 'yes' : 'no'}>{t('spray.product')}</h2>
       <div class="seg two spray-choices" role="group" aria-label={t('spray.product')}>{live(products).map((p) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); pickLabelDefaults(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0].crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>)}</div>
@@ -144,14 +156,12 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
           <input class="input" value={doseReason} autoComplete="off" data-testid="spray-dose-reason" onInput={(e) => setDoseReason((e.target as HTMLInputElement).value)} />
         </label>
       )}
+      <h2 class="step" id="spray-dose-h" data-done={unit !== undefined && dose.trim() !== '' ? 'yes' : 'no'}>{t('spray.dose')}</h2>
       {labelDose && (
         <p class="muted" data-testid="spray-label-dose">{labelDose.single ? t('spray.label.dose', { v: labelDose.min, unit: t(UNIT_KEYS[labelDose.unit]) }) : t('spray.label.range', { a: labelDose.min, b: labelDose.max, unit: t(UNIT_KEYS[labelDose.unit]) })}</p>
       )}
       {labelDose?.single && label && statusOf(label) === 'signed' && <button class="btn secondary" data-testid="spray-dose-same" onClick={() => { setDose(labelDose.min); setUnit(labelDose.unit); }}>{t('spray.label.same')}</button>}
-      <label class="field">{t('spray.dose')}
-        <input class="input" value={dose} inputMode="decimal" autoComplete="off" data-testid="spray-dose" onInput={(e) => setDose((e.target as HTMLInputElement).value)} />
-      </label>
-      <h2 class="step" data-done={unit !== undefined && dose.trim() !== '' ? 'yes' : 'no'}>{t('spray.unit')}</h2>
+      <span class="inbox dose-box"><input class="input" value={dose} inputMode="decimal" autoComplete="off" aria-labelledby="spray-dose-h" aria-describedby="spray-unit-shown" data-testid="spray-dose" onInput={(e) => setDose((e.target as HTMLInputElement).value)} /><span class="unit" id="spray-unit-shown" data-testid="spray-unit-shown">{unit !== undefined ? t(UNIT_KEYS[unit]) : ''}</span></span>
       <div class="seg two spray-choices" role="group" data-testid="spray-units" aria-label={t('spray.unit')}>{DOSE_UNITS.map((u) => <button key={u} aria-pressed={unit === u} onClick={() => setUnit(u)}>{t(UNIT_KEYS[u])}</button>)}</div>
       {totalHint && <p class="muted" data-testid="spray-total-hint">{t('spray.hint.total', { area: formatQty(totalHint.area), dose: formatQty(totalHint.dose), u: totalHint.u, total: formatQty(totalHint.total) })}</p>}
       {productId && (myLots.length > 0 || lots.failed) && (
@@ -195,6 +205,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       {failed && !r.ok && r.errors.doseUnit && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-unit-error">{t('spray.error.unit')}</p>}
       {failed && !r.ok && r.errors.water && <p class="msg error" role="alert" tabIndex={-1}>{t('spray.error.water')}</p>}
       <SaveFailed failed={saveFailed} />
+      {chosen.length > 0 && <ul class="spray-chosen" data-testid="spray-chosen">{chosen.map((p) => <li key={p.id} data-testid="spray-chosen-item">{plantingLabel(p)}</li>)}</ul>}   {/* dv-31: the plantings about to be recorded, each «crop · field», right above Save (the field heading has scrolled away by then) */}
       <button class="btn" data-testid="spray-save" onClick={() => void submit(() => save(false))} disabled={busy}>{t('spray.save')}</button>
       <button class="btn secondary" data-testid="spray-save-mix" onClick={() => void submit(() => save(true))} disabled={busy}>{t('spray.mix.more')}</button>
       <button class="btn secondary" onClick={() => onDone(false)}>{t('product.cancel')}</button>
