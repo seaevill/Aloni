@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { tapSettled } from './helpers/settle';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -22,7 +23,7 @@ test('a worker writes a note for tomorrow; the owner sees it in Εργασίες
   await expect(sheet.getByTestId('note-by-worker')).toBeVisible();
   await expect(sheet.getByTestId('note-visibility')).toHaveCount(0);   // hata-69: without a server the notes stay on this phone, so «all workers see this» would be untrue and is not said
   await sheet.getByTestId('note-text').fill('Ποτίστε το σπανάκι');
-  await sheet.getByTestId('note-add').click();
+  await tapSettled(page, 'note-add');
   await expect(sheet.getByTestId('note')).toHaveCount(2);
   await expect(sheet.getByTestId('note-by-worker')).toHaveCount(1);
 });

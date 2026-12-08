@@ -28,7 +28,7 @@ async function serverNotes(page: Page): Promise<void> {
   await tapSettled(page, 'tasks-counts');
   const sheet = page.getByTestId('sheet-jobs');
   await sheet.getByTestId('note-text').fill('Ποτίστε το σπανάκι');
-  await sheet.getByTestId('note-add').click();
+  await tapSettled(page, 'note-add');
   await expect(sheet.getByTestId('note').filter({ hasText: 'Ποτίστε το σπανάκι' })).toBeVisible();
 }
 
