@@ -78,7 +78,7 @@ export function Register({ onBack }: { onBack: () => void }) {
   return (
     <section class="register detail" data-testid="register">
       <BackBar onBack={onBack} />
-      <h1 tabIndex={-1}>{t('register.title')}</h1>
+      <h1 tabIndex={-1}>{t('register.title')}{demo && <span class="badge">{t('badge.demo')}</span>}</h1>
       <div class="register-draft"><Chip tone="unsigned" testid="register-draft">{t('register.draft.screen')}</Chip></div>
       {all.some((q) => q.failed) && <ErrorState onRetry={retry} />}
       {ready && <RegisterFillByCause data={data} readOnly={demo} onParcel={setEditParcel} />}
