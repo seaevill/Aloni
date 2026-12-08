@@ -133,7 +133,7 @@ export function Money({ onBack }: { onBack: () => void }) {
         </>}
         <SaveFailed failed={sheetGuard.failed} />
         {open.owed === true && <button class="btn" data-testid="money-settle" disabled={sheetGuard.busy} onClick={() => void sheetGuard.submit(() => settle(open))}>{t('ui.money.settle')}</button>}
-        <button class="btn" data-testid="money-correct" onClick={() => setView({ kind: 'form', dir: open.dir, from: open })}>{t('ui.money.correct')}</button>
+        <button class={open.owed === true ? 'btn secondary' : 'btn'} data-testid="money-correct" onClick={() => setView({ kind: 'form', dir: open.dir, from: open })}>{t('ui.money.correct')}</button>
         <button class="btn danger" data-testid="money-cancel" disabled={sheetGuard.busy} onClick={() => void sheetGuard.submit(() => cancel(open))}>{t('ui.money.cancel')}</button>
       </DetailSheet>}
     </section>
