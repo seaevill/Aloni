@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { addDecimal, known, mulDecimal, type Decimal } from '@aloni/rules-core';
-import { t, type I18nKey } from '../i18n';
+import { formatDate, t, type I18nKey } from '../i18n';
 import { bindFormulation, formatDose, formatQty } from '../i18n/format';
 import { DOSE_UNITS, readUse, statusOf } from '../labels/label-use';
 import { writeSpray } from './sprayWrite';
@@ -97,6 +97,13 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   };
   const [moreOpen, setMoreOpen] = useState(false);
   const hasOptional = [water, note, bbch, prescription].some((v) => v.trim() !== '') || (failed && !r.ok && Boolean(r.errors.bbch || r.errors.water));    // never hidden while it holds something or has an error
+  // dv-31: plantings are grouped under their field (as in the harvest form); under a heading a tile is the crop only, twins in one field add the sowing date. The full «crop · field» stays the accessible name.
+  const cropName = (p: Row): string => nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}) || t('value.unknown');
+  const parcelName = (pid: string): string => text(parcels.rows?.find((x) => x.id === pid)?.name) || t('value.unknown');
+  const fieldIds = [...new Set(live(plantings).map((p) => text(p.parcel_id)))];
+  const twinDate = (p: Row): string => (live(plantings).filter((q) => q.parcel_id === p.parcel_id && q.crop_id === p.crop_id).length > 1 && p.sown_on ? formatDate(text(p.sown_on)) : '');
+  const tileText = (p: Row): string => [cropName(p), twinDate(p)].filter(Boolean).join(' · ');
+  const plantingLabel = (p: Row): string => [plantingName(p), twinDate(p)].filter(Boolean).join(' · ');
   const toggle = (id: string) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
   const unitText = text(product?.unit);
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
@@ -109,7 +116,12 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       {inMix > 0 && <p class="msg" role="status" data-testid="spray-mix-note">{t('spray.mix.note', { n: inMix })}</p>}
       {needs && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-needs">{t('spray.needs')}</p>}
       <h2 class="step" data-done={sel.length > 0 ? 'yes' : 'no'}>{t('spray.plantings')}</h2>
-      <div class="seg two spray-choices" role="group" aria-label={t('spray.plantings')}>{live(plantings).map((p) => <button key={p.id} aria-pressed={sel.includes(p.id)} disabled={chosen.length > 0 && !sel.includes(p.id) && p.crop_id !== chosen[0]?.crop_id} onClick={() => toggle(p.id)}>{plantingName(p)}</button>)}</div>
+      <div class="spray-choices spray-fields" role="group" aria-label={t('spray.plantings')} data-testid="spray-plantings">{fieldIds.map((pid) => (
+        <div key={pid} class="spray-field">
+          <h3>{parcelName(pid)}</h3>
+          <div class="seg two">{live(plantings).filter((p) => text(p.parcel_id) === pid).map((p) => <button key={p.id} class={twinDate(p) ? 'dated' : undefined} aria-label={plantingLabel(p)} aria-pressed={sel.includes(p.id)} data-testid="spray-planting" disabled={chosen.length > 0 && !sel.includes(p.id) && p.crop_id !== chosen[0]?.crop_id} onClick={() => toggle(p.id)}>{tileText(p)}</button>)}</div>
+        </div>
+      ))}</div>
       {chosen.length > 0 && <p class="muted" data-testid="spray-onecrop">{t('spray.oneCrop')}</p>}
       <h2 class="step" data-done={productId !== '' ? 'yes' : 'no'}>{t('spray.product')}</h2>
       <div class="seg two spray-choices" role="group" aria-label={t('spray.product')}>{live(products).map((p) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); pickLabelDefaults(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0].crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>)}</div>
@@ -144,14 +156,12 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
           <input class="input" value={doseReason} autoComplete="off" data-testid="spray-dose-reason" onInput={(e) => setDoseReason((e.target as HTMLInputElement).value)} />
         </label>
       )}
+      <h2 class="step" id="spray-dose-h" data-done={unit !== undefined && dose.trim() !== '' ? 'yes' : 'no'}>{t('spray.dose')}</h2>
       {labelDose && (
         <p class="muted" data-testid="spray-label-dose">{labelDose.single ? t('spray.label.dose', { v: labelDose.min, unit: t(UNIT_KEYS[labelDose.unit]) }) : t('spray.label.range', { a: labelDose.min, b: labelDose.max, unit: t(UNIT_KEYS[labelDose.unit]) })}</p>
       )}
       {labelDose?.single && label && statusOf(label) === 'signed' && <button class="btn secondary" data-testid="spray-dose-same" onClick={() => { setDose(labelDose.min); setUnit(labelDose.unit); }}>{t('spray.label.same')}</button>}
-      <label class="field">{t('spray.dose')}
-        <input class="input" value={dose} inputMode="decimal" autoComplete="off" data-testid="spray-dose" onInput={(e) => setDose((e.target as HTMLInputElement).value)} />
-      </label>
-      <h2 class="step" data-done={unit !== undefined && dose.trim() !== '' ? 'yes' : 'no'}>{t('spray.unit')}</h2>
+      <span class="inbox dose-box"><input class="input" value={dose} inputMode="decimal" autoComplete="off" aria-labelledby="spray-dose-h" data-testid="spray-dose" onInput={(e) => setDose((e.target as HTMLInputElement).value)} /><span class="unit" aria-hidden="true" data-testid="spray-unit-shown">{unit !== undefined ? t(UNIT_KEYS[unit]) : ''}</span></span>
       <div class="seg two spray-choices" role="group" data-testid="spray-units" aria-label={t('spray.unit')}>{DOSE_UNITS.map((u) => <button key={u} aria-pressed={unit === u} onClick={() => setUnit(u)}>{t(UNIT_KEYS[u])}</button>)}</div>
       {totalHint && <p class="muted" data-testid="spray-total-hint">{t('spray.hint.total', { area: formatQty(totalHint.area), dose: formatQty(totalHint.dose), u: totalHint.u, total: formatQty(totalHint.total) })}</p>}
       {productId && (myLots.length > 0 || lots.failed) && (

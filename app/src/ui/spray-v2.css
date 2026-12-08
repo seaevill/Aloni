@@ -3,15 +3,23 @@
   margin-top: var(--rs-20);
   padding-top: var(--rs-12);
 }
-.spray-v2 .spray-choices > button {
+.spray-v2 .spray-choices button {
   min-height: var(--tile);
   min-width: 0;
   overflow-wrap: anywhere;
   padding: var(--rs-8);
   text-align: start;
 }
-.spray-v2 .spray-choices > button[aria-pressed="true"] {
+.spray-v2 .spray-choices button[aria-pressed="true"] {
   background: var(--forest-2);
   border-color: var(--forest-2);
   color: var(--white);
 }
+/* dv-31: a crop name and a dose unit are short: three to a row from 360 px (two below, so no word is broken at 320 px) */
+@media (min-width: 360px) {
+  .spray-v2 .spray-field .seg.two,
+  .spray-v2 [data-testid="spray-units"].seg.two { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.spray-v2 .spray-field .seg > button.dated { grid-column: span 2; }   /* a tile with a sowing date takes two columns: «Σάβ 28 Νοε» is never broken */
+.spray-v2 .spray-field h3 { margin: var(--rs-8) 0 var(--rs-4); }
+.spray-v2 .dose-box .input { padding-inline-end: calc(var(--tap) * 2); }
