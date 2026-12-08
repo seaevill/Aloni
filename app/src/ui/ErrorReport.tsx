@@ -3,6 +3,7 @@ import { db } from '../db';
 import { clearErrors, formatReport, readErrors, type LoggedError } from '../diag/errorlog';
 import { lang, t } from '../i18n';
 import { APP_VERSION } from '../version';
+import { Card } from './ds';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
 
@@ -17,14 +18,16 @@ export function ErrorReport() {
   return (
     <section data-testid="error-report">
       <h2>{t('ui.diag.title')}</h2>
+      <Card>
       <p class="muted">{t('ui.diag.note')}</p>
-      <p class="card" data-testid="error-count">{errors.length === 0 ? t('ui.diag.none') : t('ui.diag.count', { n: errors.length })}</p>
+      <p data-testid="error-count">{errors.length === 0 ? t('ui.diag.none') : t('ui.diag.count', { n: errors.length })}</p>
       <button type="button" class="btn secondary" data-testid="error-copy" onClick={() => void copy()}>{t('ui.diag.copy')}</button>
       {copied === 'yes' && <p class="msg" role="status" data-testid="error-copied">{t('ui.diag.copied')}</p>}
       {copied === 'no' && <p class="msg error" role="alert">{t('ui.diag.copy.failed')}</p>}
       {text !== '' && <textarea class="input" readOnly rows={6} value={text} data-testid="error-text" onFocus={(e) => (e.target as HTMLTextAreaElement).select()} />}
       {errors.length > 0 && <button type="button" class="btn secondary" data-testid="error-clear" disabled={busy} onClick={() => void clear()}>{t('ui.diag.clear')}</button>}
       <SaveFailed failed={failed} />
+      </Card>
     </section>
   );
 }

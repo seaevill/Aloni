@@ -11,6 +11,7 @@ import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
 import { useRead } from './useRead';
 import { ErrorState } from './states';
+import { Card } from './ds';
 
 /** Settings → Information: draft legal texts. The owner enters the data controller details once; they live in the database, never in the repo. */
 export function Info({ onBack }: { onBack: () => void }) {
@@ -37,28 +38,29 @@ export function Info({ onBack }: { onBack: () => void }) {
 
       <h2>{t('info.controller.title')}</h2>
       <p class="muted">{t('info.controller.note')}</p>
-      {read.failed ? <div data-testid="controller-unread"><ErrorState onRetry={read.retry} /></div> : read.loaded && <>
+      {read.failed ? <div data-testid="controller-unread"><ErrorState onRetry={read.retry} /></div> : read.loaded && <Card testid="info-controller">
       {field('name', 'info.controller.name', 'text')}
       {field('address', 'info.controller.address', 'text')}
       {field('phone', 'info.controller.phone', 'tel')}
       <button class="btn" disabled={guard.busy} onClick={() => void guard.submit(save)}>{t('info.controller.save')}</button>
       <SaveFailed failed={guard.failed} />
       {msg && <p class="msg" role="status">{msg}</p>}
-      <p class="card" data-testid="invite-status">{invite.allowed ? t('info.invite.open') : t('info.invite.closed')}</p>
-      </>}
+      <p class="ds-muted" data-testid="invite-status">{invite.allowed ? t('info.invite.open') : t('info.invite.closed')}</p>
+      </Card>}
 
       <h2>{t('info.privacy.title')}</h2>
-      {read.loaded && <p class="card" data-testid="info-privacy">{t('info.privacy.body', { controller_name: shown(saved?.name), controller_address: shown(saved?.address), controller_phone: shown(saved?.phone) })}</p>}   {/* hata-149 part 2: an unread controller is not «[δεν έχει οριστεί]»: the notice is drawn once it has been read */}
-
-      <p class="card" data-testid="info-photos">{t('ui.info.privacy.photos')}</p>
-      <p class="card" data-testid="info-contacts">{t('ui.info.privacy.contacts')}</p>
+      <Card testid="info-privacy-card">
+      {read.loaded && <p data-testid="info-privacy">{t('info.privacy.body', { controller_name: shown(saved?.name), controller_address: shown(saved?.address), controller_phone: shown(saved?.phone) })}</p>}   {/* hata-149 part 2: an unread controller is not «[δεν έχει οριστεί]»: the notice is drawn once it has been read */}
+      <p data-testid="info-photos">{t('ui.info.privacy.photos')}</p>
+      <p data-testid="info-contacts">{t('ui.info.privacy.contacts')}</p>
+      </Card>
       <button type="button" class="btn secondary" data-testid="agsheet-open" onClick={() => openSheet('agsheet', 'all')}>{t('ui.agsheet.open')}</button>
       <button type="button" class="btn secondary" data-testid="account-open" onClick={() => openSheet('account', 'all')}>{t('ui.account.open')}</button>
 
       <ErrorReport />
 
       <h2>{t('info.disclaimer.title')}</h2>
-      <p class="card" data-testid="info-disclaimer">{t('info.disclaimer.body')}</p>
+      <Card><p data-testid="info-disclaimer">{t('info.disclaimer.body')}</p></Card>
 
     </section>
   );
