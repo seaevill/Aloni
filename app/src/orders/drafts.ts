@@ -1,6 +1,5 @@
 import type { AppDB, Row } from '../db/schema';
-import type { KlouvesOrders } from './klouves';
-import { mondayOf } from './klouves';
+import { mondayOf, type KlouvesOrders } from './klouves';
 import { addCustomerOrder, clientIdOf, ordersOfCustomer, productIdOf, removeLocalCrates } from './customers';
 import { mapKey, ordersKey, saveOrders } from './store';
 import { buildCustomerOrder, cancelCustomerOrder } from '../owner-records/records';
@@ -8,7 +7,6 @@ import { put, putLocal } from '../repo';
 
 // ar-6a «Αντιγραφή προηγούμενης εβδομάδας»: a DRAFT («πρόχειρο») is a suggestion made from last week's orders. It lives ONLY on this phone (the settings table, never queued, never in a backup) and it is NOT an order:
 // «Αύριο φεύγουν», the supply table, the week sums and the income read orders, and none of them reads this key. Only «Επιβεβαίωση» makes a real order, once (the draft is taken out of the store first, in one step).
-// No new order status exists on the server: a confirmed draft is an ordinary «open» order.
 export interface OrderDraft { id: string; customerId: string; slug: string; day: string; crates: number }
 export interface SourceLine { d: string; slug: string; n: number }
 export const draftsKey = (farm: string): string => `order_drafts:${farm}`;
@@ -63,8 +61,7 @@ export async function loadDrafts(db: AppDB, farm: string): Promise<OrderDraft[]>
 /** Adds drafts in one step; a slot (customer, crop, day) that already has a draft is not added again. */
 export const addDrafts = (db: AppDB, farm: string, add: readonly OrderDraft[]): Promise<void> => db.transaction('rw', db.settings, async () => {
   const kept = await loadDrafts(db, farm);
-  for (const d of add) if (!kept.some((e) => e.id === d.id || sameSlot(e, d))) kept.push(d);
-  await putLocal(db, draftsKey(farm), kept);
+  await putLocal(db, draftsKey(farm), [...kept, ...add.filter((d) => !kept.some((e) => e.id === d.id || sameSlot(e, d)))]);
 });
 /** Takes ONE draft out of the store and gives it back; a second caller (a double tap) gets undefined. */
 export const claimDraft = (db: AppDB, farm: string, id: string): Promise<OrderDraft | undefined> => db.transaction('rw', db.settings, async () => {
