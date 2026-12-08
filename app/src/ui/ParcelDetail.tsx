@@ -12,7 +12,7 @@ import { instantOf } from '../spray/time';
 import { parcelTimeline, TIMELINE_MAX, type TimelineEvent } from '../summary/timeline';
 import { parcelFreeCount } from '../summary/wait';
 import { reiToday } from '../summary/rei';
-import { dayOf, parseDays, provenance } from '../weather/strip';
+import { dayOf, parseDays } from '../weather/strip';
 import type { Row } from '../db/schema';
 import { BackBar } from './BackBar';
 import { ParcelSketch } from './ParcelSketch';
@@ -21,7 +21,8 @@ import { KaekCard } from './KaekCard';
 import { ParcelYield } from './ParcelYield';
 import { FieldWorkCard } from './FieldWorkCard';
 import { plantingMarks } from '../plantings/marks';
-import { Chip, CropIcon, DetailSheet, SheetFact } from './ds';
+import { Chip, CropIcon } from './ds';
+import { ParcelWeatherSheet, dayLine } from './ParcelWeatherSheet';
 import { EditTrail } from './EditTrail';
 import { TOPO_KEYS } from './ParcelForm';
 import { STATUS_KEYS } from './PlantingForm';
@@ -71,8 +72,7 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
   const waterCrops = [...new Set(mine.map((p) => String(p.crop_id)))].flatMap((cid) => { const crop = crops.rows?.find((c) => c.id === cid); return crop ? [{ crop, areas: mine.filter((p) => String(p.crop_id) === cid).map((p) => text(p.area_str)) }] : []; });
   const days = parseDays(weather.find((w) => w.parcel_id === parcel.id)?.days);
   const wx = dayOf(days, athensToday(new Date()) ?? '');
-  const weatherSource = provenance([days], Date.now());
-  const wxLine = wx && wx.tmin !== undefined && wx.tmax !== undefined ? [t('wx.temp', { min: tempNumber(wx.tmin), max: tempNumber(wx.tmax) }), wx.rain !== undefined ? t('wx.rain', { mm: formatQty(wx.rain) }) : '', wx.gust !== undefined ? t('wx.gust', { kmh: formatQty(wx.gust) }) : ''].filter((x) => x !== '').join(' · ') : t('today.weather.none');
+  const wxLine = dayLine(wx, true) ?? t('today.weather.none');
   const cropOf = (planting: Row) => crops.rows?.find((crop) => crop.id === planting.crop_id);
   const plantingLine = (p: Row): string => { const d = text(p.sown_on); return validDate(d) ? formatDate(d) : ''; };
   const statusKey = (p: Row): I18nKey | undefined => (STATUS_KEYS as Record<string, I18nKey>)[text(p.status)];   // the app's own status words; a status it does not know gets no chip
@@ -113,15 +113,7 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
           <span><span class="sr-only">{t('detail.weather')} </span>{wxLine}</span><span class="chev" aria-hidden="true" />
         </button>
       </div>
-      {weatherOpen && <DetailSheet heading={t('detail.weather')} onClose={() => setWeatherOpen(false)} testid="parcel-weather-source">
-        <h3>{text(parcel.name)}</h3>
-        {wx ? <>
-          <p>{wxLine}</p>
-          <SheetFact name={t('wx.wind')} value={wx.wind === undefined ? undefined : t('wx.kmh', { v: formatQty(wx.wind) })} />
-          <SheetFact name={t('ui.weather.source')} value={weatherSource?.names.join(', ')} unknown={t('value.unknown')} />
-          <SheetFact name={t('ui.weather.issued')} value={weatherSource?.issued ? formatDateTime(weatherSource.issued) : undefined} unknown={t('ui.weather.issued.unknown')} />
-        </> : <p>{t('ui.weather.none.why')}</p>}
-      </DetailSheet>}
+      {weatherOpen && <ParcelWeatherSheet parcel={parcel} onClose={() => setWeatherOpen(false)} />}
       <h2>{t('detail.plantings')}</h2>
       {mine.length === 0 && <p class="muted">{t('list.empty')}</p>}
       {mine.map((p) => {
