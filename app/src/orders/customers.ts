@@ -81,7 +81,7 @@ export function weekCratesByClient(orders: KlouvesOrders | undefined, day: strin
 // A cancel takes the line out of the sums (the board, the dispatch and the week no longer count it) and keeps it in `cancelled`, so nothing is lost. Only a line that is there can be changed; the input is never mutated.
 export interface LocalLine { d: string; client: string; product: string }
 export type ChangeOrderResult = { ok: true; orders: KlouvesOrders } | { ok: false; reason: 'crates' | 'missing' };
-function change(orders: KlouvesOrders, line: LocalLine, next: number | undefined): ChangeOrderResult {
+function change(orders: KlouvesOrders, line: LocalLine, next: number | undefined, record = true): ChangeOrderResult {
   const before = orders.days?.[line.d]?.[line.client]?.[line.product];
   const monday = mondayOf(line.d);
   if (before === undefined || monday === undefined) return { ok: false, reason: 'missing' };
@@ -95,7 +95,7 @@ function change(orders: KlouvesOrders, line: LocalLine, next: number | undefined
   const sum = week[line.product];
   if (sum !== undefined) week[line.product] = [sum, -before, ...(next === undefined ? [] : [next])].reduce((a, b) => a + b);
   const kept = orders.cancelled ?? [];
-  const cancelled = next === undefined ? [...kept, { d: line.d, client: line.client, product: line.product, n: before }] : orders.cancelled;
+  const cancelled = next === undefined && record ? [...kept, { d: line.d, client: line.client, product: line.product, n: before }] : orders.cancelled;
   const out: KlouvesOrders = { ...orders, days, weeks: { ...orders.weeks, [monday]: week } };
   if (cancelled !== undefined) out.cancelled = cancelled;
   return { ok: true, orders: out };
@@ -104,6 +104,12 @@ export function correctLocalOrder(orders: KlouvesOrders, line: LocalLine, crates
   const n = parseWhole<'Crates'>(crates.trim());
   if (!n.known || n.value <= 0) return { ok: false, reason: 'crates' };
   return change(orders, line, n.value);
+}
+/** ar-6a: takes `n` crates off a line again (the undo of a confirmed draft). Not a cancel: nothing is added to the `cancelled` list, the line goes back to what it was. */
+export function removeLocalCrates(orders: KlouvesOrders, line: LocalLine, n: number): ChangeOrderResult {
+  const before = orders.days?.[line.d]?.[line.client]?.[line.product];
+  if (before === undefined || before < n) return { ok: false, reason: 'missing' };
+  return change(orders, line, before === n ? undefined : before - n, false);
 }
 export const cancelLocalOrder = (orders: KlouvesOrders, line: LocalLine): ChangeOrderResult => change(orders, line, undefined);
 
