@@ -16,10 +16,12 @@ import type { Row } from '../db/schema';
 import { showUndo } from './Toast';
 import { useRows } from './useRows';
 import { BackBar } from './BackBar';
+import { Card } from './ds';
+import { Icon } from './icons/Icon';
 import './WorkerCard';
 import { archiveWorker, unarchiveWorker } from '../workers/card-erase';
 
-/** More → Εργάτες: the roster used to say who sprayed. A name only. Add, archive with 5 s undo; real farm only. */
+/** More → Εργάτες (dv-28, 1/n: v2 cards, one flat row per name): the roster used to say who sprayed. A name only. Add, archive with 5 s undo; real farm only. */
 /** The invitation of one roster worker: only with a live sign-in AND the data controller's details entered (the same gate the server keeps). */
 function Invite({ worker, controller }: { worker: Row; controller: Controller | undefined }) {
   const [email, setEmail] = useState(''); const [state, setState] = useState<'idle' | 'sent' | 'failed'>('idle');
@@ -81,28 +83,32 @@ export function Workers({ onBack }: { onBack: () => void }) {
     showUndo(t('workers.archived'), async () => { await unarchiveWorker(db, w, erased, new Date().toISOString()); dataVersion.value++; });
   }); };
   return (
-    <section>
+    <section data-testid="workers">
       <BackBar onBack={onBack} />
       <h1 tabIndex={-1}>{t('workers.title')}</h1>
       <p class="muted">{t('workers.note')}</p>
       {demo && <p class="muted" data-testid="workers-demo">{t('workers.demo')}</p>}
       {!demo && (
-        <>
+        <Card testid="workers-add">
           <label class="field">{t('workers.name')}
             <input class="input" data-kind="name" value={name} autoComplete="off" data-testid="worker-name" onInput={(e) => setName((e.target as HTMLInputElement).value)} />
           </label>
           {bad && <p class="msg error" role="alert">{t('workers.error.name')}</p>}
           <SaveFailed failed={failed} />
           <button class="btn" data-testid="worker-add" onClick={() => void submit(add)} disabled={busy}>{t('workers.add')}</button>
-        </>
+        </Card>
       )}
       {q.rows && live.length === 0 && <p class="muted" data-testid="workers-empty">{t('workers.empty')}</p>}
       {live.map((w) => (
-        <div class="card" key={w.id} data-testid="worker"><button type="button" class="row" data-testid="worker-open" aria-label={t('ui.wcard.open', { name: String(w.name) })} onClick={() => openSheet('worker', String(w.id))}><strong>{String(w.name)}</strong><span aria-hidden="true" class="chev" /></button>
+        <Card key={w.id} testid="worker">
+          <button type="button" class="ds-row" data-testid="worker-open" aria-label={t('ui.wcard.open', { name: String(w.name) })} onClick={() => openSheet('worker', String(w.id))}>{/* the ListRow markup, with the name in <strong> (dt-7 test 43 reads the name's weight there) */}
+            <span class="ds-row-text"><strong class="ds-row-title">{String(w.name)}</strong></span>
+            <span class="ds-row-chevron" aria-hidden="true"><Icon name="chevron" /></span>
+          </button>
           {!demo && <Invite worker={w} controller={controller} />}
           {!demo && <button class="btn quiet" data-testid="worker-archive" disabled={arch.busy} onClick={() => void archive(w)}>{t('product.archive')}</button>}
           {tried === String(w.id) && <SaveFailed failed={arch.failed} />}
-        </div>
+        </Card>
       ))}
     </section>
   );
