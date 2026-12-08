@@ -14,6 +14,7 @@ import { effect } from '@preact/signals';
 import { ensureAllLangs, ensureLang, lang } from './i18n';
 import { bootSync } from './sync/boot';
 import { loadSun } from './ui/sunmode';
+import './pwa/theme';
 import { watchHints } from './ui/native-hints';
 import { onNeedRefresh, onOfflineReady, setApply, watchDirty, watchForUpdates } from './pwa/update';
 
