@@ -4,6 +4,9 @@ import { t } from '../../i18n';
 import { useBack } from '../backstack';
 import { Icon } from '../icons/Icon';
 
+/** The sheets that are open now, bottom first. Escape answers only to the last one (hata-152). */
+const openSheets: object[] = [];
+
 /**
  * The shared bottom sheet: a grab handle, a header (icon or drawing + heading + a 56 px close button) and a scrolling body. Back, Escape, the scrim and a pull down on the handle close it; the close button is always there
  * (workers do not swipe with gloves). It slides up once (no slide under reduced motion). Every sheet explains where a number comes from; an unknown value is written with its reason, never left blank.
@@ -15,9 +18,11 @@ export function DetailSheet({ heading, icon, onClose, children, testid, history 
   useLayoutEffect(() => {   // the Escape listener is there in the same commit that shows the sheet (a passive effect could run after a fast Escape)
     head.current?.focus();
     document.body.classList.add('ds-sheet-open');
-    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') onClose(); };
+    const me = {};
+    openSheets.push(me);
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && openSheets[openSheets.length - 1] === me) onClose(); };   // hata-152: a sheet opened from a sheet is the last one; the one below stays
     window.addEventListener('keydown', onKey);
-    return () => { window.removeEventListener('keydown', onKey); document.body.classList.remove('ds-sheet-open'); };
+    return () => { window.removeEventListener('keydown', onKey); openSheets.splice(openSheets.indexOf(me), 1); document.body.classList.remove('ds-sheet-open'); };
   }, []);
   return (
     <div class="ds-sheet-layer" data-testid={testid ?? 'detail-sheet'}>
