@@ -2,9 +2,9 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab } from './helpers/tabs';
 
-// dv-14 + dv-11 (design v2): the bottom tab bar (five columns for the owner since dv-11) has ONE selection signal (the brand-tint pill behind the icon, brand icon and label), a 24 px icon above a one-line 14/600 label, no hyphenation, columns sized by their label,
+// dv-14 + dv-11 (design v2): the bottom tab bar (five columns for the owner since dv-11) has ONE selection signal (dv-30b: the dark ink pill behind the icon and a bold ink label), a 24 px icon above a one-line 14/600 label, no hyphenation, columns sized by their label,
 // a bar of 56 px plus the safe area (as before dv-14, so no first screen loses a row), every tab >= 56 px. At 320 and 375 px, in el/tr/en, no label wraps or is cut. If one ever does, this slice stops and asks for a shorter label (docs/design/v2/PLAN.md §4).
-const BRAND = 'rgb(30, 82, 54)', TINT = 'rgb(227, 239, 222)', INK2 = 'rgb(58, 70, 63)';
+const INK = 'rgb(20, 32, 26)', INK2 = 'rgb(58, 70, 63)';
 
 async function audit(page: Page) {
   return page.evaluate(() => {
@@ -51,13 +51,13 @@ for (const width of [320, 375]) {
           expect(c.clipped, `${n}: label not cut`).toBe(false);
           expect(c.height as number, `${n}: tab height`).toBeGreaterThanOrEqual(56);
           expect(c.labelSize, n).toBe('14px');
-          expect(c.labelWeight, n).toBe('600');
+          expect(c.labelWeight, n).toBe(c.current ? '700' : '600');   // dv-30b: the selected label is bold, the others stay 600
           expect(c.hyphens, `${n}: never hyphenated`).not.toBe('auto');
           expect(c.iconPx, `${n}: 24 px icon`).toBe(24);
           expect(c.flexBasis, `${n}: column sized by its label`).toBe('auto');
           expect(c.flexGrow).toBe('1');
           expect(c.markerBar, `${n}: no second marker on the top edge`).toBe(false);
-          if (c.current) { expect(c.pillBg, n).toBe(TINT); if (width === 375) expect(c.pill, n).toBe('56x32'); else expect(c.pill, `${n}: at 320 px five columns share the bar, so the pill may shrink (44-56 px wide, 32 px high)`).toMatch(/^(4[4-9]|5[0-6])x32$/); expect(c.color, n).toBe(BRAND); expect(c.labelColor, n).toBe(BRAND); }
+          if (c.current) { expect(c.pillBg, n).toBe(INK); if (width === 375) expect(c.pill, n).toBe('56x32'); else expect(c.pill, `${n}: at 320 px five columns share the bar, so the pill may shrink (44-56 px wide, 32 px high)`).toMatch(/^(4[4-9]|5[0-6])x32$/); expect(c.color, n).toBe(INK); expect(c.labelColor, n).toBe(INK); }
           else { expect(c.pillBg, n).toBe('rgba(0, 0, 0, 0)'); expect(c.labelColor, n).toBe(INK2); }
         }
       }

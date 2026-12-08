@@ -66,6 +66,8 @@
   "ui.ring.sr": "{d} gün kaldı, %{p} geçti",
   "ui.ring.days.one": "gün",
   "ui.ring.days.other": "gün",
+  "ui.ring.days.short.one": "gün",
+  "ui.ring.days.short.other": "gün",
   "ui.ring.elapsed": "%{p} geçti",
   "ui.wait.until": "Kesim: {d} tarihinden",
   "ui.wait.unknown.chip": "Bekleme: bilinmiyor",

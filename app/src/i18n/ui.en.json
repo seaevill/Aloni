@@ -66,6 +66,8 @@
   "ui.ring.sr": "{d} days left, {p}% elapsed",
   "ui.ring.days.one": "day",
   "ui.ring.days.other": "days",
+  "ui.ring.days.short.one": "day",
+  "ui.ring.days.short.other": "days",
   "ui.ring.elapsed": "{p}% elapsed",
   "ui.wait.until": "Cut from {d}",
   "ui.wait.unknown.chip": "Waiting period: unknown",

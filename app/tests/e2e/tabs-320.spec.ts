@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 
-// D5: the tab bar uses the shared icon set, the crops tab is «Φυτά», and no tab label wraps at 320 px in el, tr or en; the active tab has the brand-tint pill (dv-14).
+// D5: the tab bar uses the shared icon set, the crops tab is «Φυτά», and no tab label wraps at 320 px in el, tr or en; the active tab has the dark ink pill (dv-30b).
 test.use({ viewport: { width: 320, height: 640 } });
 test('tab labels stay on one line at 320 px in every language; icons come from the set; the active pill is the brand tint', async ({ page }) => {
   await iphone(page);
@@ -18,5 +18,5 @@ test('tab labels stay on one line at 320 px in every language; icons come from t
   const icons = await page.locator('nav.tabs svg').evaluateAll((els) => els.map((e) => e.getAttribute('data-icon')));
   expect(icons).toEqual(['today', 'crops', 'parcels', 'crate', 'more']);
   const pill = await page.locator('nav.tabs [aria-current="page"] .ico').evaluate((e) => getComputedStyle(e).backgroundColor);
-  expect(pill).toBe('rgb(227, 239, 222)');                                           // dv-14: the active pill is the brand tint (was lime)
+  expect(pill).toBe('rgb(20, 32, 26)');                                               // dv-30b: the active pill is dark ink (dv-14: brand tint)
 });
