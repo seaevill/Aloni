@@ -65,6 +65,8 @@
   "ui.ring.sr": "Απομένουν {d} ημέρες, έχει περάσει το {p}%",
   "ui.ring.days.one": "ημέρα",
   "ui.ring.days.other": "ημέρες",
+  "ui.ring.days.short.one": "ημ.",
+  "ui.ring.days.short.other": "ημ.",
   "ui.ring.elapsed": "{p}% έχει περάσει",
   "ui.wait.until": "Κοπή από {d}",
   "ui.wait.unknown.chip": "Αναμονή: άγνωστη",
