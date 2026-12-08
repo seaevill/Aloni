@@ -23,3 +23,5 @@
 .spray-v2 .spray-field .seg > button.dated { grid-column: span 2; }   /* a tile with a sowing date takes two columns: «Σάβ 28 Νοε» is never broken */
 .spray-v2 .spray-field h3 { margin: var(--rs-8) 0 var(--rs-4); }
 .spray-v2 .dose-box .input { padding-inline-end: calc(var(--tap) * 2); }
+.spray-v2 .spray-chosen { list-style: none; margin: var(--rs-12) 0 var(--rs-8); padding: 0; }
+.spray-v2 .spray-chosen li { padding: var(--rs-4) 0; overflow-wrap: anywhere; }

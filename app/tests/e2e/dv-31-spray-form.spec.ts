@@ -56,6 +56,43 @@ test.describe('375 px', () => {
     for (const w of await dated.evaluateAll((els) => els.map((e) => e.getBoundingClientRect().width))) expect(w).toBeGreaterThan(200);
   });
 
+  test('the plantings picked are listed above Save, each «crop · field» with the right field; unpicking drops it', async ({ page }) => {
+    await openSpray(page, 375);
+    const chosen = page.getByTestId('spray-chosen');
+    await expect(chosen).toHaveCount(0);   // nothing picked: no list
+    // a crop that is planted in two different fields (the Demo has spinach in two)
+    const groups = page.locator('[data-testid="spray-plantings"] .spray-field');
+    const seen = new Map<string, { head: string; idx: number }[]>();
+    for (let i = 0; i < await groups.count(); i += 1) {
+      const head = (await groups.nth(i).locator('h3').innerText()).trim();
+      const tiles = groups.nth(i).getByTestId('spray-planting');
+      for (let k = 0; k < await tiles.count(); k += 1) {
+        const crop = (await tiles.nth(k).innerText()).split(' · ')[0]!.trim();
+        seen.set(crop, [...(seen.get(crop) ?? []), { head, idx: i * 100 + k }]);
+      }
+    }
+    const [crop, where] = [...seen.entries()].find(([, w]) => new Set(w.map((x) => x.head)).size >= 2)!;
+    const two = [where[0]!, where.find((w) => w.head !== where[0]!.head)!];
+    const tileOf = (w: { idx: number }) => groups.nth(Math.floor(w.idx / 100)).getByTestId('spray-planting').nth(w.idx % 100);
+    for (const w of two) await tileOf(w).click();
+    const items = page.getByTestId('spray-chosen-item');
+    await expect(items).toHaveCount(2);
+    const texts = (await items.allInnerTexts()).map((x) => x.trim());
+    for (const w of two) expect(texts.some((x) => x.startsWith(crop) && x.endsWith(w.head)), `«${crop} · ${w.head}» is in the summary`).toBe(true);
+    await tileOf(two[0]!).click();
+    await expect(items).toHaveCount(1);
+    expect((await items.innerText()).trim().endsWith(two[1]!.head), 'the one left is the other field').toBe(true);
+    await tileOf(two[1]!).click();
+    await expect(page.getByTestId('spray-chosen')).toHaveCount(0);
+  });
+
+  test('the dose box carries its unit in its accessible description', async ({ page }) => {
+    await openSpray(page, 375);
+    await page.getByTestId('spray-units').getByRole('button', { name: 'g/στρ.', exact: true }).click();
+    const d = await page.getByTestId('spray-dose').evaluate((e) => (e.getAttribute('aria-describedby') ?? '').split(' ').map((id) => document.getElementById(id)?.textContent ?? '').join(' ').trim());
+    expect(d).toBe('g/στρ.');
+  });
+
   test('no bottom tabs inside the form', async ({ page }) => {
     await openSpray(page, 375);
     await expect(page.locator('nav.tabs')).toBeHidden();
