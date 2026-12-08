@@ -116,7 +116,7 @@ function CutRow({ l, rings, harvests, slug, onCut }: { l: CutToday['lines'][numb
     </button>
   );
   // dv-24: a FREE row (no wait, no re-entry line; the caller passes `onCut` only for those) has a «Κοπή» button that opens the harvest form with this planting chosen. The form re-checks it when it opens.
-  return onCut && l.state === 'free' && l.rei === undefined ? <div class="cut-row">{row}<button type="button" class="btn secondary cut-go" data-testid="cut-harvest" onClick={() => onCut(l.id)}>{t('ui.today.cutBtn')}</button></div> : row;
+  return onCut && l.state === 'free' && l.rei === undefined ? <div class="cut-row">{row}<button type="button" class="btn secondary cut-go" data-testid="cut-harvest" aria-label={`${t('ui.today.cutBtn')} · ${t('spray.planting', { crop: l.crop, parcel: l.parcel })}`} onClick={() => onCut(l.id)}>{t('ui.today.cutBtn')}</button></div> : row;
 }
 
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */

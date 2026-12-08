@@ -33,7 +33,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const MARK = { ok: '✓' } as const;
 const MAIN = new Set(['growing', 'harvesting']);
 
-/** `preselect` (dv-24): the planting a «Κοπή» button on Σήμερα was drawn for. It is chosen ONLY if, when the form has read its tables, that planting is free by the same rules as the chips below (not planned, no running or unknown wait, no re-entry line); otherwise nothing is chosen. Never the worker, never the destination. */
+/** `preselect` (dv-24): the planting a «Κοπή» button on Σήμερα was drawn for. It is chosen ONLY if, when the form has read its tables, that planting is free by the same rules as the chips below (not planned, no running or unknown wait, no re-entry line; an unreadable table makes `gateOf` unknown, so it needs no flag of its own); otherwise nothing is chosen. Never the worker, never the destination. */
 export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false, preselect }: { onDone: (saved: boolean) => void; farmId?: string; actorId?: string; big?: boolean; preselect?: string }) {
   useFormMode(true);
   const { busy, failed: saveFailed, submit } = useSubmit(true);
@@ -96,7 +96,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     if (preselect === undefined || preselected.current || !settled) return;
     preselected.current = true;
     const p = live.find((x) => x.id === preselect);
-    if (p !== undefined && !isPlanned(p) && !unreadable && gateOf(preselect).ok && !reiOf.has(text(p.parcel_id))) setPlanting(preselect);
+    if (p !== undefined && !isPlanned(p) && gateOf(preselect).ok && !reiOf.has(text(p.parcel_id))) setPlanting(preselect);
   });
   const picker = (list: Row[]) => [...new Set(list.map((p) => text(p.parcel_id)))].map((pid) => (
     <div key={pid}>

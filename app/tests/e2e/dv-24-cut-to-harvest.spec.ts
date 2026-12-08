@@ -150,3 +150,61 @@ test('escape: the planting became planned (not sown) after the row was drawn; th
   await expect(pressedChips(page)).toHaveCount(0);
   await expect(page.getByTestId('harvest-chosen')).toHaveCount(0);
 });
+
+test('escape (the planting gate alone): a SIGNED spray with a running waiting period and a finished re-entry period is written after the row was drawn; the stale button opens a form that does not choose it', async ({ page }) => {
+  await seasonDemo(page);
+  // the Demo's own signed spray (label PHI 7 days, REI 24 h, sprayed two days ago: re-entry over, harvest wait running) is linked to EVERY planting: no re-entry line anywhere, only the per-planting gate can say «not free»
+  await clone(page, `
+    const tx = db.transaction(['job_spray', 'job_plantings', 'plantings'], 'readwrite');
+    const sp = tx.objectStore('job_spray').getAll(); const lk = tx.objectStore('job_plantings').getAll(); const pl = tx.objectStore('plantings').getAll();
+    tx.oncomplete = () => done();
+    pl.onsuccess = () => {
+      const now = Date.now();
+      const s = sp.result.find((x) => x.label_state === 'signed' && Date.parse(x.rei_until) < now && Date.parse(x.phi_until) > now);
+      if (!s) throw new Error('no signed spray with a running PHI and a finished REI in the Demo');
+      for (const p of pl.result) tx.objectStore('job_plantings').put({ ...lk.result[0], id: 'dv24-phi-link-' + p.id, job_id: s.job_id, planting_id: p.id });
+    };`);
+  const before = (await rowsOf(page, 'job_harvest')).length;
+  await openFromFirstFreeRow(page);
+  await expect(page.getByTestId('harvest-chip').filter({ hasText: 'έως' }).first(), 'control: the chips show a running wait').toBeVisible();
+  await expect(page.getByTestId('harvest-rei'), 'control: no re-entry note, the field is open').toHaveCount(0);
+  await expect(pressedChips(page)).toHaveCount(0);
+  await expect(page.getByTestId('harvest-chosen')).toHaveCount(0);
+  expect((await rowsOf(page, 'job_harvest')).length).toBe(before);
+});
+
+test('escape (the re-entry line alone): the planting is free by its own gate but a spray on another planting of its field starts a re-entry line after the row was drawn; the stale button opens a form that does not choose it', async ({ page }) => {
+  await seasonDemo(page);
+  // a new planting in EVERY field gets the Demo's spray of today (re-entry running): the old plantings are untouched (their own gate stays «free»), every field now has a re-entry line
+  await clone(page, `
+    const tx = db.transaction(['job_spray', 'job_plantings', 'plantings'], 'readwrite');
+    const sp = tx.objectStore('job_spray').getAll(); const lk = tx.objectStore('job_plantings').getAll(); const pl = tx.objectStore('plantings').getAll();
+    tx.oncomplete = () => done();
+    pl.onsuccess = () => {
+      const now = Date.now();
+      const s = sp.result.find((x) => Date.parse(x.rei_until) > now && x.label_state === 'signed');
+      if (!s) throw new Error('no spray with a running re-entry period in the Demo');
+      const seen = new Set();
+      for (const p of pl.result.filter((x) => x.status === 'growing' || x.status === 'harvesting')) {
+        if (seen.has(p.parcel_id)) continue; seen.add(p.parcel_id);
+        tx.objectStore('plantings').put({ ...p, id: 'dv24-rei-planting-' + p.parcel_id });
+        tx.objectStore('job_plantings').put({ ...lk.result[0], id: 'dv24-rei-link-' + p.parcel_id, job_id: s.job_id, planting_id: 'dv24-rei-planting-' + p.parcel_id });
+      }
+    };`);
+  const before = (await rowsOf(page, 'job_harvest')).length;
+  await openFromFirstFreeRow(page);
+  await expect(page.getByTestId('harvest-chip').filter({ hasText: 'Επανείσοδος' }).first(), 'control: the chips carry the re-entry wording').toBeVisible();
+  await expect(pressedChips(page)).toHaveCount(0);
+  await expect(page.getByTestId('harvest-chosen')).toHaveCount(0);
+  expect((await rowsOf(page, 'job_harvest')).length).toBe(before);
+});
+
+test('the button names its planting for a screen reader: «Κοπή · crop · field», and its visible text is still «Κοπή»', async ({ page }) => {
+  await seasonDemo(page);
+  const row = freeRows(page).first();
+  const crop = (await row.locator('.field-head strong').innerText()).trim();
+  const parcel = (await row.locator('.field-head .muted').innerText()).trim().replace(/\s+/g, ' ');
+  const btn = goBtn(page).first();
+  await expect(btn).toHaveText('Κοπή');
+  await expect(btn).toHaveAttribute('aria-label', `Κοπή · ${crop} · ${parcel}`);
+});
