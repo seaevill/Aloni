@@ -3,7 +3,7 @@ import { activeFarm } from '../db';
 import { t } from '../i18n';
 import { formatQty } from '../i18n/format';
 import { isEmptySeason, seasonMonths } from '../summary/season-calendar';
-import { PageHead } from './ds';
+import { List, PageHead, Row } from './ds';
 import { nameOf } from './screens';
 import { useRows } from './useRows';
 import './season-calendar.css';
@@ -32,13 +32,10 @@ export function SeasonCalendar({ onBack }: { onBack: () => void }) {
     </label>}
     {failed ? <p role="alert">{t('state.error')}</p> : !loaded ? <p role="status">{t('ui.seasonCalendar.loading')}</p> : <>
       {model && isEmptySeason(model) && <p class="muted" data-testid="season-empty">{t('ui.seasonCalendar.none')}</p>}
-      {model && !isEmptySeason(model) && <div class="season-calendar-grid">
-        {model.months.map((month, index) => <section class="card season-calendar-month" key={index} data-testid="season-month">
-          <h2>{monthNames[index]}</h2>
-          <p>{t('ui.seasonCalendar.sown', { n: month.sown ? formatQty(month.sown) : t('ui.seasonCalendar.none') })}</p>
-          <p>{t('ui.seasonCalendar.cut', { n: month.harvested ? formatQty(month.harvested) : t('ui.seasonCalendar.none') })}</p>
-        </section>)}
-      </div>}
+      {model && !isEmptySeason(model) && <List>
+        {model.months.map((month, index) => <Row key={index} testid="season-month" heading={monthNames[index] ?? ''}
+          meta={[t('ui.seasonCalendar.sown', { n: month.sown ? formatQty(month.sown) : t('ui.seasonCalendar.none') }), t('ui.seasonCalendar.cut', { n: month.harvested ? formatQty(month.harvested) : t('ui.seasonCalendar.none') })].join('\n')} />)}
+      </List>}
       {!!model?.undated && <p>{t('ui.seasonCalendar.undated', { n: formatQty(model.undated) })}</p>}
     </>}
     <p class="muted">{t('ui.seasonCalendar.source')}</p>
