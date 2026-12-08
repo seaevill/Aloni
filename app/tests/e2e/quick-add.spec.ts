@@ -39,6 +39,9 @@ test('each row opens its form: spraying, harvest, observation (saves a record) a
   await page.reload();
   await page.getByTestId('quick-open').click(); await page.getByTestId('quick-job').click();
   const tomorrow = (await athensInput(page, DAY_MS)).slice(0, 10);
+  await expect(page.getByTestId('job-day-tomorrow')).toHaveAttribute('aria-pressed', 'true');   // dv-25: the quick-add job opens on the «Αύριο» chip (the picker is behind «Άλλη…»)
+  await expect(page.locator('input[type="date"]')).toHaveCount(0);
+  await page.getByTestId('job-day-other').click();
   await expect(page.locator('input[type="date"]')).toHaveValue(tomorrow);
   await page.reload();
   await page.getByTestId('quick-open').click(); await page.getByTestId('quick-observe').click();
