@@ -49,4 +49,5 @@
 .stock-v2 .product-noreg::before { display: none; }   /* the badge's own clock glyph would double the question-mark icon */
 .stock-v2 .product-card .actions2 { margin-top: var(--sp-2); }
 .stock-v2 .product-card .product-info { margin: 0; align-self: start; }   /* .btn's 10 px bottom margin made the first row 66 px */
+[data-testid="product-details"] small { display: block; margin-block: var(--sp-4); }   /* the sheet's details card: one fact per line (they were <small> runs on the card) */
 .stock-v2 .product-name { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); min-width: 0; }
