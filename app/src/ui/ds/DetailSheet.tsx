@@ -22,7 +22,7 @@ export function DetailSheet({ heading, icon, onClose, children, testid, history 
     openSheets.push(me);
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' && openSheets[openSheets.length - 1] === me) onClose(); };   // hata-152: a sheet opened from a sheet is the last one; the one below stays
     window.addEventListener('keydown', onKey);
-    return () => { window.removeEventListener('keydown', onKey); openSheets.splice(openSheets.indexOf(me), 1); document.body.classList.remove('ds-sheet-open'); };
+    return () => { window.removeEventListener('keydown', onKey); openSheets.splice(openSheets.indexOf(me), 1); if (openSheets.length === 0) document.body.classList.remove('ds-sheet-open'); };   // hata-154: the page stays locked while a sheet is still open below
   }, []);
   return (
     <div class="ds-sheet-layer" data-testid={testid ?? 'detail-sheet'}>
