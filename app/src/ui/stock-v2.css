@@ -39,5 +39,14 @@
 .stock-v2 .product-card > .product-info { grid-column: 2; grid-row: 1; }
 .stock-v2 .product-card [data-testid="product-stock"] { color: var(--fg); font-size: var(--fs-16); font-weight: 700; }
 
-/* Αποθήκη second pass (night mission A): the balance is the FIRST line under the name (it used to sit below tags, warning and pack size), at heading size, so the farmer reads «how much is left» without searching. Only the visual order changes; the DOM order and every id stay. */
-.stock-v2 .product-card [data-testid="product-stock"] { order: -1; font-size: var(--fs-h2); line-height: 1.2; margin-block: 0 var(--sp-4); }
+/* dv-17 (S8): the card is name + ⓘ, ONE facts line (balance, label-state chip, registration number or its missing-mark), the two openers. The rest is in the product sheet. */
+.stock-v2 .product-card { padding-block: var(--sp-6); margin-bottom: var(--sp-6); row-gap: var(--sp-4); }
+.stock-v2 .product-card .row { padding-inline: 0; }
+.stock-v2 .product-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-8); }
+.stock-v2 .product-facts [data-testid="product-stock"] { font-size: var(--fs-h2); line-height: 1.2; margin: 0; white-space: nowrap; }
+.stock-v2 .product-facts .tag { font-size: var(--fs-meta); padding-block: 0; }
+.stock-v2 .product-noreg { display: inline-flex; align-items: center; padding: var(--sp-4); }
+.stock-v2 .product-noreg::before { display: none; }   /* the badge's own clock glyph would double the question-mark icon */
+.stock-v2 .product-card .actions2 { margin-top: var(--sp-2); }
+.stock-v2 .product-card .product-info { margin: 0; align-self: start; }   /* .btn's 10 px bottom margin made the first row 66 px */
+.stock-v2 .product-name { display: flex; flex-direction: column; align-items: flex-start; gap: var(--sp-4); min-width: 0; }

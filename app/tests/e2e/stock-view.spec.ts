@@ -15,8 +15,14 @@ test('Αποθήκη (prototype layout): app bar, type filters narrow the list, 
   const type = (await page.locator('.tag-btn[aria-pressed="true"]').textContent()) ?? '';
   const some = await page.getByTestId('product').count();
   expect(some).toBeGreaterThan(0); expect(some).toBeLessThan(all);
-  for (const c of await page.getByTestId('product').all()) await expect(c.locator('.tag').first()).toHaveText(type);
-  for (const phi of await page.getByTestId('product-phi').all()) await expect(phi).toContainText('ημ.');
+  // dv-17: the type tag and the waiting periods are in the product sheet now: open each card's sheet
+  const sheet = page.getByTestId('product-source');
+  for (let i = 0; i < some; i++) {
+    await page.getByTestId('product').nth(i).getByTestId('product-source-open').click();
+    await expect(sheet.getByTestId('product-details').locator('.tag').last()).toHaveText(type);
+    for (const phi of await sheet.getByTestId('product-phi').all()) await expect(phi).toContainText('ημ.');
+    await sheet.getByTestId('sheet-close').click();
+  }
   await page.getByTestId('stock-filter-all').click();
   await expect(page.getByTestId('product')).toHaveCount(all);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);

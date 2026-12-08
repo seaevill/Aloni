@@ -27,16 +27,21 @@ test('add a product offline with a label photo: name kept, type and unit must be
   await expect(page.getByTestId('toast')).toContainText('Το προϊόν αποθηκεύτηκε');
   const card = page.getByTestId('product');
   await expect(card).toContainText('Kocide 2000');
-  await expect(card.locator('.tag').nth(0)).toHaveText('Μυκητοκτόνο'); await expect(card.locator('.tag').nth(1)).toHaveText('1234/56');
-  await expect(card.locator('.photo')).toHaveCount(1);
+  await expect(card.getByTestId('product-regno')).toHaveText('1234/56');
   await expect(card).not.toContainText('μη συγχρονισμένο');
+  // dv-17: the type tag and the label photo are in the product sheet now
+  await card.getByTestId('product-source-open').click();
+  await expect(page.getByTestId('product-details').locator('.tag').nth(0)).toHaveText('Μυκητοκτόνο');
+  await expect(page.getByTestId('product-details').locator('.photo')).toHaveCount(1);
+  await page.getByTestId('sheet-close').click();
   await expect(card.getByTestId('product-stock')).toHaveText('Υπόλοιπο: 0 kg'); // the real product shows its stock
 
   await page.reload();
   await tab(page, 'stock');
   await expect(card).toContainText('Kocide 2000');
-  await expect(card.locator('.photo')).toHaveCount(1); // the label photo is still there
-  await card.getByRole('button', { name: 'Αρχειοθέτηση' }).click();
+  await card.getByTestId('product-source-open').click();
+  await expect(page.getByTestId('product-details').locator('.photo')).toHaveCount(1); // the label photo is still there
+  await page.getByTestId('product-source').getByRole('button', { name: 'Αρχειοθέτηση' }).click();
   await expect(card).toHaveCount(0);
   await page.getByTestId('toast').getByRole('button', { name: 'Αναίρεση' }).click();
   await expect(card).toContainText('Kocide 2000');

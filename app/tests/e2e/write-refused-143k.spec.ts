@@ -66,6 +66,7 @@ test('product: a refused undo of «Αρχειοθέτηση» says so and restor
   await setup(page, false);
   await goTab(page, 'stock');
   const card = page.getByTestId('product');
+  await page.getByTestId('product-source-open').click();   // dv-17: the archive button is in the product sheet now
   await page.getByTestId('product-archive').click();
   await expect(card).toHaveCount(0);
   await undoRefused(page, { store: 'products' }, async () => { await expect(card).toHaveCount(0); expect(await liveRows(page, 'products')).toBe(0); },
