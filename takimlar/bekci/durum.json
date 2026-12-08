@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-07",
+  "guncelleme": "2026-12-08",
   "son_denetim": {
-    "pr": "1185",
-    "sha": "f2d42ae694c9e66ec6c4d75f5b520d28e4823e54",
-    "takim": "Dependabot npm-weekly (ev-58/ev-59)",
-    "karar": "ONAY. Birikimli liste (main 327/40'tan bu kayda, 2 ONAY + 0 RED = 329/40): #1184 ONAY 525b1ab (kayıt 91), #1185 ONAY f2d42ae (Dependabot npm-weekly; audit 9 → 6, üretim 0)."
+    "pr": "1190",
+    "sha": "058305c86fbc0fab1d57118685689de53731284e",
+    "takim": "sağ kol kayıt 92",
+    "karar": "ONAY (ikinci çağrı). Birikimli liste (main 329/40'tan bu kayda, 1 ONAY + 1 RED = 330/41): #1190 RED fe2c05c («limit 5 doldu» yanlıştı: açık 4 PR), #1190 ONAY 058305c."
   },
   "denetim_sayaci": {
-    "onay": 329,
-    "red": 40
+    "onay": 330,
+    "red": 41
   }
 }
