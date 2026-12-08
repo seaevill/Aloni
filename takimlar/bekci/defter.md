@@ -292,3 +292,13 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-07 (#1183): Geliştiricinin «mutasyonla N test kırmızı» sayısını kendin tekrarla; sabite bakan bir test her sınırda geçer, sayı tutmayabilir.
 - 2026-12-07 (#1184): Bir kaydın sayılarını (ör. «9 test», «130'da 1 kırmızı») birleşmiş dosyalarla say; geliştiricinin raporundaki sayı ile bekçinin bulduğu sayı farklıysa kayıt bekçininkini yazar.
 - 2026-12-07 (#1185): Bir bağımlılık güncellemesinin güvenlik kazancını iddiadan değil, main ve PR'da `npm audit`'i ayrı ayrı koşarak göster; lockfile'ı paket paket JSON olarak karşılaştır (yalnız sürüm değişenleri ve kaybolan iç içe kopyaları ayır).
+- 2026-12-08 (#1191) Bir kaydın sayısını kendin say; sağ kolun geniş yorumunu «sağ kolun yorumu» diye etiketlet.
+- 2026-12-08 (#1192) Önce/sonra resimlerinin md5'ini karşılaştır ve değişen durumu gerçekten gösterip göstermediğine bak.
+- 2026-12-08 (#1194) Bir PR yeni CSS satırı ekliyorsa tokens.test'i ayrıca koş; çıplak px tek başına testi kırar.
+- 2026-12-08 (#1195) PR boyutunda geliştiricinin sayımına değil `scripts/pr-size.sh` çıktısına güven; betik ekleme ve silmeyi birlikte sayar.
+- 2026-12-08 (#1199) Çip gibi tek görünümlü durumlarda olumlu, olumsuz ve karışık veri için ayrı iddia ara; uyum uyarısı simgeye inmişse görünürlüğü yargıla.
+- 2026-12-08 (#1200) Düz click'i yeşil yapan bir yardımcıyı onaylarken neyi gizleyebileceğini sor; uygulama tarafında «kaymaz» testi var mı bak.
+- 2026-12-08 (#1202) Enjeksiyon, gerçek nedenin kanıtı değildir; enjeksiyonsuz akışı kare kare ölç ve sonucu «kanıtlandı»/«kanıtlanmadı» diye ayır.
+- 2026-12-08 (#1203) Görünen yazı ile erişilebilir adı ayıran değişiklikte ekranın bütün axe spec'lerini ve ikiz-veri durumunu ara.
+- 2026-12-08 (#1205) Yasal ya da gizlilik metnine dokunan görsel bir PR'da iki derlemeden aynı veriyle innerText dökümü iste.
+- 2026-12-08 (genel) Ana checkout'ta asla checkout yapma ve dosya bırakma; denetimi kendi geçici worktree'nde yap, süreçleri PID ile kapat.

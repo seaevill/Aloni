@@ -286,3 +286,15 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-07 · hata-151 · Birkaç ekrandan çağrılan «bir kez çalış» işinde başta okunan bir işaret kilit değildir: tek paylaşılan koşu + işareti işlem içinde yeniden okuyan tek işlem kullan; paylaşılan koşuya süre sınırı koy ki takılan bir okuma «Δοκιμή ξανά» düğmesini kilitlemesin; rastgele kimlikler yarışı hata yerine çift satır olarak gösterir.
 - 2026-12-07 · hata-151b · Dexie, IndexedDB dışı bir sözü bekleyen işlemi kapatır: bir koşuyu çıplak bir sözle açık tutan test reddi görür; «katıldı mı» sorusunu sonuç eşitliğiyle değil, işin gövdesindeki okumaları sayarak kanıtla.
 - 2026-12-08 · pe-1 · Bir bekletmenin dönüş koşulu «Bora yeni listeyi onaylayınca» ise ve Bora sonradan yön veren bir talimat verdiyse (2 Aralık: «güvenlikten sonra tasarım ve kullanılabilirliğe geç»), bekletmeyi sessizce sürdürme: Bora'ya tek satırla, önerilen ilk işlerle sor. Sırada iş varken «yapabileceğim iş kalmadı» deme; 4–7 Aralık'ta 116 değişikliğin 53'ü kayıttı (ekranda görünen yalnız 3–4'tü, sağ kolun tahmini).
+- 2026-12-08 · dv-27 · Önce/sonra resmi değişikliğin göründüğü durumdan çekilir (burada ödenmemiş satır); çekmeden önce iki resmin md5'i karşılaştırılır.
+- 2026-12-08 · dv-25 · styles.css çıplak px taşıyamaz, dar ekran kuralları tokens.css'te yaşar; PR'dan önce tam vitest koşulur, yalnız ilgili testler yetmez.
+- 2026-12-08 · dv-34 · «Sayfa ≤ N px» ölçütünde önce o yüzeyin bugün neyi ölçtüğüne bak; ızgara sayfada değil sheet'teydi, ölçüt bayattı.
+- 2026-12-08 · dt-9 · Bir önerinin dayandığı varsayımı bugünkü kodla karşılaştır; black-translucent koyu üst bant varsayıyordu, sayfa üstü artık açık.
+- 2026-12-08 · dv-17 · Kartı kısaltırken bir uyum uyarısının görünür metnini simgeye indirme; yüksekliği tahminle değil çocuk öğeleri ölçerek ayarla.
+- 2026-12-08 · q-2m · Playwright'ın kararlılık beklemesi periyodik kaymayı sindirir; kırmızı kanıt için kaymayı basış anına koy, sonra düzelt.
+- 2026-12-08 · dv-28 · Ortak bileşene geçmeden önce o ekranı okuyan testleri, ölü i18n anahtar testini ve lint kurallarını grep'le; «metin değişmedi» iddiasını iki derlemeden döküm ile kanıtla.
+- 2026-12-08 · q-3b · Enjeksiyonla alınan kırmızı gerçek nedenin kanıtı değildir; önce enjeksiyonsuz akışı kare kare ölç, sonra «varsayımsal» ile «kanıtlandı»yı ayır.
+- 2026-12-08 · ar-1a · Ekran yüksekliği bütçesi Σήμερα'ya satır eklemeyi engeller; yeni bir sayfanın girişini baştan mevcut bir sayfanın içinde tasarla ve başlığını var olan başlıklarla karşılaştır.
+- 2026-12-08 · ar-6a · pr-size ekleme ve silmeyi birlikte sayar, push'tan önce betikle ölç; «bir kez» işlerinde kaynağı önce mağazadan alarak (claim-then-write) çift kaydı önle.
+- 2026-12-08 · dv-26 · Bir rozeti ya da öğeyi kaldırmadan önce testid/sınıf adını bütün tests/e2e'de ara; ortak makinede sunucuyu `pkill -f` ile değil PID ile kapat.
+- 2026-12-08 · dv-31 · Görünen yazıyı aria-label'dan ayırırken ekranın bütün axe testlerini, ikiz ekim gibi zor veriyle koş; tek bir spec'in axe'i yetmez.
