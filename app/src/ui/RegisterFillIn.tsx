@@ -8,6 +8,7 @@ import { put } from '../repo';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
 import { SprayCorrection } from './SprayCorrection';
+import { Chip } from './ds';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 
@@ -46,7 +47,7 @@ export function RegisterFillIn({ data, readOnly, onParcel }: { data: RegisterDat
               const label = joinDot([t(FILL_KEYS[i.code]), parcel ? nameOf(parcel) : '']);
               return (
                 <div class="register-fill-item" key={id} data-testid={`${box}-item`} data-code={i.code}>
-                  <span>{label}</span>
+                  <Chip tone="unknown">{label}</Chip>
                   {!readOnly && i.target === 'parcel' && parcel && <button class="btn secondary" data-testid="register-fill-go" onClick={() => onParcel(parcel)}>{t('spray.correct.open')}</button>}
                   {!readOnly && i.target === 'spray' && spray && open !== id && <button class="btn secondary" data-testid="register-fill-go" onClick={() => setOpen(id)}>{t('spray.correct.open')}</button>}
                   {!readOnly && i.target === 'product-reg' && product && open !== id && <button class="btn secondary" data-testid="register-fill-go" onClick={() => { setOpen(id); setReg(''); setFailedFor(''); }}>{t('spray.correct.open')}</button>}

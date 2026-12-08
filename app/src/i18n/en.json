@@ -422,6 +422,7 @@
   "register.open": "Spray register (draft)",
   "register.title": "Spray register",
   "register.draft": "DRAFT – prepared by the app, not signed. A responsible person must check and sign it.",
+  "register.draft.screen": "Draft – prepared by the app, not signed. A responsible person must check and sign it.",
   "register.csv": "CSV for Excel",
   "register.print": "Print",
   "register.empty": "No sprays to print.",

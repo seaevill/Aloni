@@ -8,7 +8,7 @@ test('the spray register (demo): marked «ΠΡΟΣΧΕΔΙΟ», every field, CSV
   await expect(page.getByTestId('today-counts')).toBeVisible(); // the demo is loaded before the register is opened
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByTestId('open-register').click();
-  await expect(page.getByTestId('register-draft')).toContainText('ΠΡΟΣΧΕΔΙΟ');
+  await expect(page.getByTestId('register-draft')).toContainText('Προσχέδιο');
   await expect(page.getByTestId('register-line').first()).toBeVisible();
   expect(await page.getByTestId('register-line').count()).toBeGreaterThanOrEqual(7);
   await expect(page.getByTestId('register-line').first()).toContainText('Ψέκασε');

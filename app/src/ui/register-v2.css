@@ -53,7 +53,9 @@
 .register-fillin { border: var(--bw-1) solid var(--line); }
 .register-fillin h2 { font-size: var(--fs-18); margin: 0 0 var(--rs-8); }
 .register-fill-rec { border-top: var(--bw-1) solid var(--line); display: grid; gap: var(--rs-8); padding-block: var(--rs-8); overflow-wrap: anywhere; }
-.register-fill-item { display: grid; gap: var(--rs-8); }
+.register-fill-item { align-items: center; display: flex; flex-wrap: wrap; gap: var(--rs-4) var(--rs-8); }
+.register-fill-item > :not(.ds-chip):not(.btn) { flex: 1 1 100%; }
+.register-draft { margin-block: var(--rs-8); }
 .register-fill-item .btn { margin: 0; min-height: var(--tile); }
 .register-fill-edit { display: grid; gap: var(--rs-8); }
 .register-cause { display: grid; gap: var(--rs-8); }

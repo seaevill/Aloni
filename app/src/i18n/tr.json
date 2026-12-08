@@ -422,6 +422,7 @@
   "register.open": "İlaçlama kaydı (taslak)",
   "register.title": "İlaçlama kaydı",
   "register.draft": "TASLAK – uygulama hazırladı, imzalı değildir. Sorumlu bir kişi kontrol edip imzalamalıdır.",
+  "register.draft.screen": "Taslak – uygulama hazırladı, imzalı değildir. Sorumlu bir kişi kontrol edip imzalamalıdır.",
   "register.csv": "Excel için CSV",
   "register.print": "Yazdır",
   "register.empty": "Yazdırılacak ilaçlama yok.",

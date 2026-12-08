@@ -6,6 +6,6 @@ export const TONES = ['hold', 'blocked', 'warn', 'unsigned', 'frost', 'ready', '
 export type Tone = (typeof TONES)[number];
 export const TONE_ICON: Record<Tone, IconName> = { hold: 'hourglass', blocked: 'lock', warn: 'clock', unsigned: 'pen-off', frost: 'snowflake', ready: 'sickle', unknown: 'question', info: 'info' };
 
-export function Chip({ tone, children }: { tone: Tone; children: ComponentChildren }) {
-  return <span class="ds-chip" data-tone={tone}><Icon name={TONE_ICON[tone]} size="var(--icon-sm)" /><span>{children}</span></span>;
+export function Chip({ tone, children, testid }: { tone: Tone; children: ComponentChildren; testid?: string }) {
+  return <span class="ds-chip" data-tone={tone} data-testid={testid}><Icon name={TONE_ICON[tone]} size="var(--icon-sm)" /><span>{children}</span></span>;
 }
