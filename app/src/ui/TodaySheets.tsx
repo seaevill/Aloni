@@ -1,4 +1,5 @@
 import { TargetBlock } from './TargetBlock';
+import { CutListEntry } from './LoadsBoard';
 import { formatDate, t } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
 import { cropSummary, harvestTable, type HarvestLine } from '../summary/drill';
@@ -87,6 +88,7 @@ export function CutSheet({ close }: SheetProps) {
   );
   return (
     <DetailSheet heading={t('ui.sheet.cut')} icon={<Icon name="sickle" />} onClose={close} testid="sheet-cut">
+      <CutListEntry />
       {ct.lines.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.cut.none')}</p>}
       {group(t('ui.sheet.cut.free'), cutFreeWhy(free) ? t('ui.sheet.cut.free.why') : '', free, () => '')}
       {group(t('rei.today.aria'), '', reiHeld, (l) => (l.rei ? reiWhen(l.rei, t) : ''))}

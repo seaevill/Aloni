@@ -14,3 +14,4 @@ registerSheet('cut', lazyScreen<SheetProps>(() => import('./TodaySheets').then((
 registerSheet('crop', lazyScreen<SheetProps>(() => import('./TodaySheets').then((m) => m.CropSheet)));
 registerSheet('planting', lazyScreen<SheetProps>(() => import('./PlantingById').then((m) => m.PlantingById)));   // hata-46 / hata-47: one planting; Close returns to the sheet that opened it
 registerSheet('parcel', lazyScreen<SheetProps>(() => import('./ParcelSheet').then((m) => m.ParcelSheet)));       // hata-47: one field from the fields list
+registerSheet('cutlist', lazyScreen<SheetProps>(() => import('./CutListSheet').then((m) => m.CutListSheet)));   // ar-1a: «Κοπή σήμερα» (owner only); not in the first-load JavaScript

@@ -140,6 +140,7 @@ export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'clos
     <Frame heading={t(isToday ? 'loads.title.today' : 'tomorrow.title')} icon={<Icon name="crate" />} onClose={close} testid="sheet-loads">
       <section data-testid="tomorrow">
         {loads.kind === 'noimport' && <p class="muted" data-testid="tomorrow-noimport-sheet">{t('tomorrow.noimport')}</p>}
+        {loads.kind === 'board' && isToday && <CutListEntry />}
         {loads.kind === 'board' && (
           <div class="seg two" data-testid="loads-days">
             <button type="button" aria-pressed={isToday} data-testid="loads-day-today" onClick={() => setPick('today')}>{t('dispatch.today')}</button>
@@ -162,3 +163,17 @@ export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'clos
   );
 }
 registerSheet('loads', LoadsSheet);
+
+/** ar-1a: the ONE entry row to «Κοπή σήμερα» (the page with the crates still to cut per crop). It is drawn only when TODAY has an order for a mapped crop; otherwise Σήμερα keeps its old length. The page itself is a lazy sheet (CutListSheet). */
+export function CutListEntry() {
+  const data = useLoadsData();
+  if (!data?.orders?.days) return null;
+  const board = tomorrowBoard(data.orders, data.map, athensToday(new Date()) ?? '');
+  if (Object.keys(board.ordered).length === 0) return null;
+  return (
+    <button type="button" class="row loads-line" data-testid="cutlist-line" data-fab-yield="text" onClick={() => openSheet('cutlist', 'today')}>
+      <span class="loads-text"><span>{t('cut.today')}</span></span>
+      <span aria-hidden="true" class="chev" />
+    </button>
+  );
+}
