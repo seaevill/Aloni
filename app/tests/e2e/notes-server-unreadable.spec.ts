@@ -3,6 +3,7 @@ import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
+import { tapSettled } from './helpers/settle';
 
 // hata-140 (resilience, follows hata-138): with the notes on the SERVER (SQL 0039) the box lists the day_notes rows of this phone. When that read was refused the list was EMPTY, with the field and the button, as if there were no notes
 // (the notes were there; a note typed then looked like the first). Like hata-128..139 the browser refuses every read of ONE table, from the test side only (the app has no hook). The existing error band must show, no field, no button.
@@ -24,7 +25,7 @@ async function serverNotes(page: Page): Promise<void> {
   await loadDemoAndSettle(page, 'demo-season-load');
   await page.evaluate(() => new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction('settings', 'readwrite'); tx.objectStore('settings').put({ key: 'readiness', value: { migration: '0039', advisor: true } }); tx.oncomplete = () => ok(); }; }));
   await page.reload();
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const sheet = page.getByTestId('sheet-jobs');
   await sheet.getByTestId('note-text').fill('Ποτίστε το σπανάκι');
   await sheet.getByTestId('note-add').click();

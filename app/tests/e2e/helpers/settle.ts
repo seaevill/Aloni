@@ -28,3 +28,12 @@ export async function settleLayout(page: Page, testId: string, frames = 20): Pro
     requestAnimationFrame(tick);
   }), frames);
 }
+
+/**
+ * q-2m: taps `testId` only once it has stopped moving (settleLayout), then taps it. After a Demo load Σήμερα is still drawn in stages, and the «Εργασίες» line (`tasks-counts`) slid ~99 px up 38-284 ms before a tap (probe #1097);
+ * a press and release that straddle such a move are sent to their common ancestor and the sheet never opens (WebKit CI, #1084 and #1194). The tap itself is the ordinary tap: nothing is forced and the assertions after it stay.
+ */
+export async function tapSettled(page: Page, testId: string): Promise<void> {
+  await settleLayout(page, testId);
+  await page.getByTestId(testId).first().click();
+}

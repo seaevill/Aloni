@@ -4,6 +4,7 @@ import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { openWho } from './helpers/who';
 import { loadDemoAndSettle } from './helpers/demo';
+import { tapSettled } from './helpers/settle';
 
 // dv-9, Σήμερα 4/5: the Εργασίες block. Late and today's jobs are cards; tomorrow and later are ONE row «Αύριο N · Αργότερα N ›» that opens the jobs sheet; «+ Ανάθεση» sits in the block header;
 // the jobs done today and the records made today are ONE list under ONE heading; «Όλο το ιστορικό ›» is the last row. Nothing is lost: every open job opens from the jobs sheet with one tap.
@@ -71,7 +72,7 @@ test('«Όλο το ιστορικό ›» is the last row of the screen, below 
 
 test('no function lost: every open job (late, today, tomorrow, later) opens from the jobs sheet with ONE tap', async ({ page }) => {
   await seasonDemo(page);
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const sheet = page.getByTestId('sheet-jobs');
   await expect(sheet).toBeVisible();
   const rows = sheet.getByTestId('job-row');
@@ -82,7 +83,7 @@ test('no function lost: every open job (late, today, tomorrow, later) opens from
     await rows.nth(i).click();
     await expect(page.getByTestId('sheet-job')).toBeVisible();
     await page.getByTestId('sheet-close').click();   // one sheet at a time: close the job, open the jobs sheet again from Σήμερα
-    await page.getByTestId('tasks-counts').click();
+    await tapSettled(page, 'tasks-counts');
     await expect(rows.first()).toBeVisible();
     expect(await rows.count(), 'the same jobs are listed again').toBe(n);
   }
