@@ -14,10 +14,10 @@ import type { Row } from '../db/schema';
 import { MediaThumb } from './Photos';
 import { LabelUses } from './LabelUses';
 import { StockLots } from './StockLots';
-import { ProductSheet } from './ProductSheet';
+import { ProductSheet, productWords } from './ProductSheet';
 import { Icon } from './icons/Icon';
 import { ProductForm, TYPE_KEYS } from './ProductForm';
-import { AppBar } from './ds';
+import { AppBar, Card, Chip } from './ds';
 import { nameOf, Status } from './screens';
 import { UnsyncedMark } from './states';
 import { showUndo } from './Toast';
@@ -63,6 +63,36 @@ export function Stock() {
     dataVersion.value++;
     showUndo(t('product.archived'), async () => { await put(db, 'products', restored(r, new Date().toISOString())); dataVersion.value++; });
   }); };
+  /** dv-17: the label state of a product in ONE chip. No label rows = unknown; any row without a valid agronomist signature = unsigned; only all rows signed reads as signed (never a default). */
+  const labelState = (id: unknown) => {
+    const rows = (labelRows.rows ?? []).filter((l) => l.product_id === id && !l.deleted_at);
+    return rows.length === 0 ? 'unknown' : rows.every((l) => signedUseOf(l).known) ? 'signed' : 'unsigned';
+  };
+  const words = productWords();
+  const stateChip = (id: unknown) => {
+    const s = labelState(id);
+    return <span data-testid="product-label-state"><Chip tone={s === 'signed' ? 'info' : s === 'unsigned' ? 'unsigned' : 'unknown'}>{s === 'signed' ? words.signed : s === 'unsigned' ? t('labeluse.status.unsigned') : t('ui.unknown')}</Chip></span>;
+  };
+  /** Everything the card used to carry besides its four facts: the first card of the product sheet (same facts, same test ids), with the archive button at its end. */
+  const details = (r: Row) => {
+    const exp = expiryOf(r.id); const phi = phiLine(r.id);
+    const system = text(r.group_system); const code = text(r.group_code);
+    const group = system && system !== '-' && code && code !== '-' ? `${system} ${code}` : '';
+    const active = text(r.active);
+    return (
+      <Card testid="product-details">
+        {active && <small class="product-identity" lang={demo ? 'en' : undefined} data-testid="stock-active">{active}</small>}
+        <div class="tags">{group && <span class="tag" data-testid="stock-group">{group}</span>}{typeText(r.type) && <span class="tag">{typeText(r.type)}</span>}</div>
+        {!text(r.reg_no) && <span class="badge warn" data-testid="product-noreg">{t('product.noreg')}</span>}
+        <small>{dot(r.qty == null ? '' : `${formatQty(r.qty as number | string)} ${text(r.unit)}`)}</small>
+        {exp && <small data-testid="product-expiry">{t('stock.expiry', { date: formatDateLong(exp) })}</small>}
+        {phi && <small data-testid="product-phi">{t('stock.phi', { list: phi })}</small>}
+        {text(r.label_photo_id) && <div class="photos"><MediaThumb id={text(r.label_photo_id)} /></div>}
+        {!demo && <button class="btn quiet" data-testid="product-archive" disabled={busy} onClick={() => void archive(r)}>{t('product.archive')}</button>}
+        {tried === r.id && <SaveFailed failed={failed} />}
+      </Card>
+    );
+  };
   return (
     <section class="stock-v2">
       <AppBar heading={t('stock.title')} />
@@ -74,34 +104,21 @@ export function Stock() {
           {types.map((k) => <button key={k} class="tag-btn" aria-pressed={filter === k} data-testid={`stock-filter-${k}`} onClick={() => setFilter(k)}>{typeText(k)}</button>)}
         </div>
       )}
-      {shown.map((r) => {
-        const exp = expiryOf(r.id); const phi = phiLine(r.id);
-        const system = text(r.group_system);
-        const code = text(r.group_code);
-        const group = system && system !== '-' && code && code !== '-' ? `${system} ${code}` : '';
-        const active = text(r.active);
-        return (
-          <div class="card product-card" key={r.id} data-testid="product"><button class="row" data-testid="product-source-open" onClick={() => setSourceId(r.id)}><strong>{nameOf(r)}</strong><span aria-hidden="true" class="chev" /></button>
-            <button type="button" class="btn secondary product-info" data-testid="product-info" aria-label={t('ui.product.info.label')} onClick={() => setSourceId(r.id)}><Icon name="info" /></button>
-            {active && <small class="product-identity" lang={demo ? 'en' : undefined} data-testid="stock-active">{active}</small>}
-            <div class="tags">{group && <span class="tag" data-testid="stock-group">{group}</span>}{typeText(r.type) && <span class="tag">{typeText(r.type)}</span>}{text(r.reg_no) && <span class="tag">{text(r.reg_no)}</span>}</div>
-            {!text(r.reg_no) && <span class="badge warn" data-testid="product-noreg">{t('product.noreg')}</span>}
-            <small>{dot(r.qty == null ? '' : `${formatQty(r.qty as number | string)} ${text(r.unit)}`)}</small>
+      {shown.map((r) => (
+        <div class="card product-card" key={r.id} data-testid="product"><button class="row" data-testid="product-source-open" onClick={() => setSourceId(r.id)}><span class="product-name"><strong>{nameOf(r)}</strong>{stateChip(r.id)}</span><span aria-hidden="true" class="chev" /></button>
+          <button type="button" class="btn secondary product-info" data-testid="product-info" aria-label={t('ui.product.info.label')} onClick={() => setSourceId(r.id)}><Icon name="info" /></button>
+          <div class="product-facts">
             {moves.rows && <small data-testid="product-stock">{t('stock.balance', { qty: stockText(r, moves.rows) })}</small>}
-            {exp && <small data-testid="product-expiry">{t('stock.expiry', { date: formatDateLong(exp) })}</small>}
-            {phi && <small data-testid="product-phi">{t('stock.phi', { list: phi })}</small>}
-            {text(r.label_photo_id) && <div class="photos"><MediaThumb id={text(r.label_photo_id)} /></div>}
-            <UnsyncedMark id={r.id} />
-            <div class="actions2">
-              <button class="row" data-testid="stock-open" onClick={() => setLots(r)}><span>{t('stock.open')}</span><span aria-hidden="true" class="chev" /></button>
-              <button class="row" data-testid="labeluse-open" onClick={() => setOpen(r)}><span>{t('labeluse.open')}</span><span aria-hidden="true" class="chev" /></button>
-            </div>
-            {!demo && <button class="btn quiet" data-testid="product-archive" disabled={busy} onClick={() => void archive(r)}>{t('product.archive')}</button>}
-            {tried === r.id && <SaveFailed failed={failed} />}
+            {text(r.reg_no) ? <span class="tag" data-testid="product-regno">{text(r.reg_no)}</span> : <span class="badge warn product-noreg" role="img" aria-label={t('product.noreg')} title={t('product.noreg')} data-testid="product-noreg"><Icon name="question" size="var(--icon-sm)" /></span>}
           </div>
-        );
-      })}
-      {source && <ProductSheet product={source} onClose={() => setSourceId(undefined)} />}
+          <UnsyncedMark id={r.id} />
+          <div class="actions2">
+            <button class="row" data-testid="stock-open" onClick={() => setLots(r)}><span>{t('stock.open')}</span><span aria-hidden="true" class="chev" /></button>
+            <button class="row" data-testid="labeluse-open" onClick={() => setOpen(r)}><span>{t('labeluse.open')}</span><span aria-hidden="true" class="chev" /></button>
+          </div>
+        </div>
+      ))}
+      {source && <ProductSheet product={source} onClose={() => setSourceId(undefined)} extra={details(source)} />}
     </section>
   );
 }

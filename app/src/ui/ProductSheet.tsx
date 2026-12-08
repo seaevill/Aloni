@@ -1,3 +1,4 @@
+import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import type { Row } from '../db/schema';
 import { formatDateTime, lang, t } from '../i18n';
@@ -25,7 +26,11 @@ const labelNumber = (value: unknown): string | undefined => value === NOT_ON_LAB
   ? t('labeluse.notOnLabel')
   : typeof value === 'number' && Number.isFinite(value) ? String(value) : text(value);
 
-export function ProductSheet({ product, onClose }: { product: Row; onClose: () => void }) {
+/** The words the sheet and the Αποθήκη card share (signed / unknown label), in the current language. */
+export const productWords = () => copy[lang.value];
+
+/** `extra` (dv-17): a card the Αποθήκη list puts first in the sheet: the details its compact card no longer carries. */
+export function ProductSheet({ product, onClose, extra }: { product: Row; onClose: () => void; extra?: ComponentChildren }) {
   const labels = useRows('label_uses');
   const crops = useRows('crops');
   const moves = useRows('stock_movements');
@@ -57,6 +62,7 @@ export function ProductSheet({ product, onClose }: { product: Row; onClose: () =
   const last = effectiveSprays(ownRows(sprays.rows)).filter((row) => row.product_id === product.id)
     .sort((a, b) => (text(b.sprayed_at) ?? '').localeCompare(text(a.sprayed_at) ?? ''));
   return <DetailSheet heading={nameOf(product)} onClose={onClose} testid="product-source">
+    {extra}
     <Card testid="product-purpose">
       <SheetFact name={t('ui.product.purpose')} value={[...new Set(uses.map((u) => text(u.target)).filter((x): x is string => x !== undefined))].join(', ') || undefined} unknown={t('ui.product.purpose.none')} />
     </Card>

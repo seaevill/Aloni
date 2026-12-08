@@ -44,6 +44,7 @@ test('product: a refused archive says so and archives nothing; the next tap arch
   const errors = await iphone(page);
   await setup(page, false);
   await goTab(page, 'stock');
+  await page.getByTestId('product-source-open').click();   // dv-17: the archive button is in the product sheet now
   await check(page, 'products', page.getByTestId('product-archive'), page.getByTestId('product'));
   await leave(page, errors);
 });
