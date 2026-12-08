@@ -4,6 +4,7 @@ import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { closeSheetAndSettle } from './helpers/sheet';
 import { loadDemoAndSettle } from './helpers/demo';
+import { tapSettled } from './helpers/settle';
 
 // ar-20: tapping an overdue (or today's) job card on Σήμερα opens its detail: why it is late (the worker's reason, or that none was written), how it was to be done (as stored), the stored weather of its day next to today's,
 // «if sprayed now, cut from» ONLY from a signed label, and NO verdict on soil or spraying (that is the agronomist's call). The clock is fixed: today is 2026-11-20 in Athens.
@@ -125,7 +126,7 @@ test('«Δεν έγινε»: the worker\'s reason is shown, and the job stays re
   const job = await oldestOverdue(page);
   await writeRow(page, 'jobs', job.id, { status: 'skipped', skip_reason: 'rain', notes: 'Έβρεχε το πρωί', updated_at: '2026-11-20T08:00:00.000Z' });
   await page.reload();
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const group = page.getByTestId('sheet-jobs-skipped');
   await expect(group).toContainText('Δεν έγιναν σήμερα');
   await group.getByTestId('job-row').click();

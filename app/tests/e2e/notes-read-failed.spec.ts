@@ -3,6 +3,7 @@ import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
+import { tapSettled } from './helpers/settle';
 
 // hata-138 (resilience, safety rule 1 family): «＋ Σημείωση για αύριο» decided where the notes live (this phone or the server) from a read of the phone's settings, and read the phone's own notes from the same table.
 // When that read was refused the box drew NOTHING (no message, no error band) and the rejection was never caught. Worse, a phone copy that did not read looked empty, and a note typed then would have REPLACED the notes on the phone.
@@ -28,7 +29,7 @@ const breakReads = (page: Page): Promise<void> => page.evaluate(() => sessionSto
 
 test('control: with the settings readable the owner sees the note box and no error band', async ({ page }) => {
   await demo(page);
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const sheet = page.getByTestId('sheet-jobs');
   await expect(sheet.getByTestId('note-text')).toBeVisible();
   await expect(sheet.getByTestId('note-add')).toBeVisible();
@@ -38,7 +39,7 @@ test('control: with the settings readable the owner sees the note box and no err
 test('owner (Εργασίες): settings unreadable → the error band in the notes box, no field, no button', async ({ page }) => {
   await demo(page);
   await breakReads(page);   // (no reload: with the settings unreadable the app cannot even tell which farm is open; the box is opened fresh and its read is refused)
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const sheet = page.getByTestId('sheet-jobs');
   const notes = sheet.getByTestId('notes');
   await expect(notes.getByTestId('error-state')).toBeVisible();
@@ -60,7 +61,7 @@ test('worker screen: settings unreadable → the error band in the notes box, no
 test('«Δοκιμή ξανά» reads again: once the settings answer, the box comes back', async ({ page }) => {
   await demo(page);
   await breakReads(page);   // (no reload: with the settings unreadable the app cannot even tell which farm is open; the box is opened fresh and its read is refused)
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const notes = page.getByTestId('sheet-jobs').getByTestId('notes');
   await expect(notes.getByTestId('error-state')).toBeVisible();
   await page.evaluate(() => sessionStorage.removeItem('__breakRead'));
