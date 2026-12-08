@@ -5505,12 +5505,12 @@
   "gunluk": {
     "tarih": "2026-12-08",
     "kod_isi": 16,
-    "not": "Sağ kol (etkileşimli oturum) Bora'nın 2 ve 8 Aralık talimatlarıyla paralel çalıştı: 16 kod işi (dv-27, ar-1a, ar-6a, dv-17, dv-25, dv-34, dt-9, dv-26, q-2m, q-3b, dv-28 ×3, dv-31, dv-30, dv-24) ve 5 düzeltme turu (#1192 resimler, #1194, #1195, #1198, #1203). Zamanlayıcının günlük sınırı (yogun_mod) zamanlayıcı koşularına aittir; bu sayı Bora'ya bildirildi."
+    "not": "Sağ kol (etkileşimli oturum) Bora'nın 2 ve 8 Aralık talimatlarıyla paralel çalıştı: 16 kod işi verildi (dv-27, ar-1a, ar-6a, dv-17, dv-25, dv-34, dt-9, dv-26, q-2m, q-3b, dv-28 ×3, dv-31, dv-30, dv-24; son ikisi henüz PR'sız) ve 5 düzeltme turu (#1192 resimler, #1194, #1195, #1198, #1203). SAĞ KOLUN YORUMU: `yogun_mod` sınırını (1 Aralık'tan sonra günde 4) zamanlayıcı koşuları için okudu ve bu oturumda Bora'nın talimatlarına dayanarak aştı; bunu Bora'ya sohbette (8 Aralık ~21:20 UTC) yazdı ve isterse günlük sınır koyabileceğini sordu. Bu sayaç zamanlayıcının da sayacıdır: bugün zamanlayıcı kod işi almaz."
   },
   "son_kosu": {
-    "tarih": "2026-12-03",
-    "is": "yönetici koşusu 20261203-1507 — günlük tasarım incelemesi (3 Aralık'ta 09:00 sonrası ilk yönetici koşusu)",
-    "sonuc": "Kod işi yok, ekip ajanı çalışmadı. Kilit sag-kol koşusundan (11:43 UTC, 150 dakikadan eski) devralındı; son insan/ajan değişikliği 13:36 UTC (#1034). Main 0d19b8f yeşil. 375 px tam sezon Demo ölçümü (Chromium, yerel): Σήμερα 2.013 px, işçi 3.058 px (dün 3.146), Αποθήκη 6.694 px, tarla 3.002 px, ürün 982 px; screen-heights ve first-screen yerelde 6/6 yeşil. Sıra değiştirilmedi. Açık önizleme yok. Sağ kolun açık işleri (#1030 kayıt, #1033 q-2d, #1034 hata-86) dokunulmadan bırakıldı. 3 Aralık yönetici kod işi 0/4."
+    "tarih": "2026-12-08",
+    "is": "sağ kol etkileşimli oturum (Bora: «Hepsini su saniyeden itibaren baslat yetki senin»)",
+    "sonuc": "10 PR birleşti (#1192, #1194, #1196, #1197, #1199, #1200, #1201, #1202, #1204, #1205); #1193, #1195, #1198 Bora'yı bekliyor; #1203 düzeltmede; dv-30 ve dv-24 sürüyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
