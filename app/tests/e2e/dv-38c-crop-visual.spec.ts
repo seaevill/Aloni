@@ -51,7 +51,7 @@ for (const width of [320, 375]) {
       await rows.first().click();
       const sheet = page.getByTestId('planting');
       await expect(sheet.getByTestId('crop-sketch')).toBeVisible();
-      await expect(sheet.getByTestId('crop-weather')).toBeVisible();
+      await expect(sheet.getByTestId('crop-weather-open')).toBeVisible();
     });
   });
 }

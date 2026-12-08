@@ -35,17 +35,17 @@ test('Σπανάκι: small header, one status line, ONE Φυτεύσεις list
   expect(await detail.getByTestId('detail-lastspray').evaluate((el) => Math.round(el.getBoundingClientRect().top + window.scrollY))).toBeLessThanOrEqual(1000);
   await expect(detail.getByTestId('detail-lastspray')).toContainText('Αναμονή');
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(2300);
-  // a row (56 px or more) opens the sheet: sketch, fertiliser plan, the 14-day weather folded
+  // a row (56 px or more) opens the sheet: sketch, fertiliser plan, one weather row
   const rows = detail.getByTestId('detail-planting');
   expect((await rows.first().boundingBox())!.height).toBeGreaterThanOrEqual(56);
   await rows.first().click();
   const sheet = page.getByTestId('planting');
   await expect(sheet.getByTestId('crop-sketch')).toBeVisible();
   await expect(sheet.getByTestId('fert-plan')).toBeVisible();
-  const weather = sheet.getByTestId('crop-weather');
-  expect(await weather.evaluate((el) => (el as HTMLDetailsElement).open)).toBe(false);
-  await weather.locator('summary').click();
-  await expect(weather.getByTestId('crop-weather-day').first()).toBeVisible();
+  await expect(sheet.getByTestId('crop-weather-day')).toHaveCount(0);   // dv-34: no grid here, one row
+  await sheet.getByTestId('crop-weather-open').click();
+  await expect(page.getByTestId('parcel-weather-source').getByTestId('parcel-weather-day').first()).toBeVisible();
+  await page.getByTestId('sheet-close').last().click();
   await sheet.getByTestId('sheet-close').click();
   await expect(sheet).toHaveCount(0);
 });
