@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-08",
   "son_denetim": {
-    "pr": "1190",
-    "sha": "058305c86fbc0fab1d57118685689de53731284e",
-    "takim": "sağ kol kayıt 92",
-    "karar": "ONAY (ikinci çağrı). Birikimli liste (main 329/40'tan bu kayda, 1 ONAY + 1 RED = 330/41): #1190 RED fe2c05c («limit 5 doldu» yanlıştı: açık 4 PR), #1190 ONAY 058305c."
+    "pr": "1205",
+    "sha": "9f6ae5586cdb1cb6345fd10ab55d51f53cf7cca4",
+    "takim": "aloni-gelistirme (dv-28 Πληροφορίες)",
+    "karar": "ONAY. Birikimli liste (main 330/41'den bu kayda, 15 ONAY + 5 RED = 345/46): #1191 RED de47198, ONAY af18ffd; #1192 ONAY 726af76, ONAY 1e41da8; #1193 ONAY 5290959; #1194 RED cdb907b, ONAY 04bfbe4; #1195 RED d59a751, ONAY 625ae19; #1196 ONAY efe11b7; #1197 ONAY 525f5d7; #1198 RED bd64dc5, ONAY 39eca31; #1199 ONAY 809a285; #1200 ONAY 23331d0; #1201 ONAY 56c0c75; #1202 ONAY 4ecdea0; #1203 RED 2cf3aaa; #1204 ONAY 61c56c0; #1205 ONAY 9f6ae55."
   },
   "denetim_sayaci": {
-    "onay": 330,
-    "red": 41
+    "onay": 345,
+    "red": 46
   }
 }
