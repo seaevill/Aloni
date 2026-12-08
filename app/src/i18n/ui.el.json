@@ -16,6 +16,7 @@
   "ui.onb.start": "Ξεκινάμε",
   "ui.onb.skip": "Παράλειψη",
   "ui.today.forCut": "Για κοπή σήμερα",
+  "ui.today.cutBtn": "Κοπή",
   "ui.today.forCut.note": "Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.",
   "ui.today.plantings.one": "φύτευση",
   "ui.today.plantings.other": "φυτεύσεις",
