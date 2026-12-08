@@ -7,6 +7,7 @@ import { DOSE_UNITS, readUse, statusOf } from '../labels/label-use';
 import { athensToday } from '../plantings/planting';
 import { putMany } from '../repo';
 import { buildJob } from '../spray/plan';
+import { chipOf, jobDays, type DayChip } from '../spray/job-days';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 import type { Row } from '../db/schema';
@@ -19,6 +20,9 @@ import { missingKeys, missingMessage } from './missing';
 import { useFormMode } from './useFormMode';
 import { BackBar } from './BackBar';
 
+const DAY_CHIPS = ['today', 'tomorrow', 'after'] as const;
+const DAY_KEYS = { today: 'job.day.today', tomorrow: 'job.day.tomorrow', after: 'job.day.after' } as const;
+
 /** The owner plans a spray for a worker: plantings, product (and its label use), dose, unit, worker, day. Saved as a PLANNED job the worker sees; the worker cannot change any of it. */
 export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void; startDay?: string }) {
   useFormMode(true);
@@ -28,6 +32,9 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
   const [sel, setSel] = useState<string[]>([]); const [productId, setProductId] = useState(''); const [workerId, setWorkerId] = useState('');
   const [dose, setDose] = useState(''); const [unit, setUnit] = useState<(typeof DOSE_UNITS)[number] | undefined>(undefined);
   const [day, setDay] = useState(startDay ?? athensToday(new Date()) ?? ''); const [failed, setFailed] = useState(false);
+  const days = jobDays(new Date());   // dv-25: the date chips; the picker is only behind the last chip (or when the clock cannot be read)
+  const [other, setOther] = useState(chipOf(startDay ?? athensToday(new Date()) ?? '', days) === 'other');
+  const chip: DayChip = other ? 'other' : chipOf(day, days);
   const chosen = live(plantings).filter((p) => sel.includes(p.id));
   const label = productId && chosen.length ? live(labels).find((l) => l.product_id === productId && l.crop_id === chosen[0]?.crop_id) : undefined;
   const r = buildJob({ plantingIds: sel, productId, workerId, dose, doseUnit: unit, plannedFor: day }, { label, plantings: chosen }, activeFarm.value, new Date().toISOString(), { job: crypto.randomUUID(), plantingLinks: sel.map(() => crypto.randomUUID()) });
@@ -59,7 +66,12 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
       )}
       <h2>{t('job.worker')}</h2>
       <div class="seg two">{live(workers).map((w) => <button key={w.id} aria-pressed={workerId === w.id} onClick={() => setWorkerId(w.id)}>{String(w.name)}</button>)}</div>
-      <label class="field">{t('job.date')}<input class="input" type="date" value={day} onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>
+      <h2>{t('job.date')}</h2>
+      <div class="seg days" data-testid="job-days">
+        {days && DAY_CHIPS.map((k) => <button key={k} data-testid={'job-day-' + k} aria-pressed={chip === k} onClick={() => { setOther(false); setDay(days[k]); }}>{t(DAY_KEYS[k])}</button>)}
+        <button data-testid="job-day-other" aria-pressed={chip === 'other'} onClick={() => setOther(true)}>{t('job.day.other')}</button>
+      </div>
+      {chip === 'other' && <label class="field">{t('job.date')}<input class="input" type="date" value={day} onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>}
       {labelDose && <p class="muted" data-testid="job-label-dose">{labelDose.single ? t('spray.label.dose', { v: labelDose.min, unit: t(UNIT_KEYS[labelDose.unit]) }) : t('spray.label.range', { a: labelDose.min, b: labelDose.max, unit: t(UNIT_KEYS[labelDose.unit]) })}</p>}
       {labelDose?.single && label && statusOf(label) === 'signed' && <button class="btn secondary" data-testid="job-dose-same" onClick={() => { setDose(labelDose.min); setUnit(labelDose.unit); }}>{t('spray.label.same')}</button>}
       <label class="field">{t('job.dose')}<input class="input" value={dose} inputMode="decimal" autoComplete="off" data-testid="job-dose" onInput={(e) => setDose((e.target as HTMLInputElement).value)} /></label>
