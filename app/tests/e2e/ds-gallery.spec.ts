@@ -125,7 +125,7 @@ test('brand: the ring mark has 12 stones, the wordmark shows the configured name
   await expect(page.locator('[data-testid="gallery-brand"] .ds-wordmark-el')).toHaveText('Αλώνι');
   await expect(page.locator('[data-testid="gallery-brand"] .ds-wordmark-latin')).toHaveText('Aloni');
   const manifest = await (await page.request.get('/manifest.webmanifest')).json() as { theme_color: string; icons: Array<{ purpose?: string }> };
-  expect(manifest.theme_color).toBe('#134a2b');
+  expect(manifest.theme_color).toBe('#f4f3ee');      // dt-9: the page colour (tokens.css --c-bg)
   expect(manifest.icons.some((i) => i.purpose === 'maskable')).toBe(true);
 });
 

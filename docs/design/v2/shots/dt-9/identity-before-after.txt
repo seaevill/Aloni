@@ -1,0 +1,19 @@
+dt-9 PWA identity: evidence in place of screenshots (a title, a status bar colour and a notch inset do not show in a 375 px page picture; the page looks identical).
+
+Document title (Playwright `page.title()`, 375 px, el-GR; tests/e2e/dt-9-pwa-identity.spec.ts)
+  tab          before    after
+  today        Aloni     Σήμερα · Αλώνι
+  crops        Aloni     Φυτά · Αλώνι
+  parcels      Aloni     Χωράφια · Αλώνι
+  orders       Aloni     Παραγγελίες · Αλώνι
+  stock        Aloni     Αποθήκη · Αλώνι
+  more         Aloni     Άλλα · Αλώνι
+  worker (hi)  Aloni     खेत के काम · Aloni
+
+Colours (dist/manifest.webmanifest and dist/index.html, built from this branch)
+  meta theme-color           #134a2b -> #f4f3ee  (= tokens.css --c-bg, the page colour; at run time pwa/theme.ts copies the body's real colour: #ffffff in «Φως ημέρας»)
+  manifest theme_color       #134a2b -> #f4f3ee
+  manifest background_color  #edf2e8 -> #f4f3ee  (the install splash no longer flashes a different green than the page)
+  apple-mobile-web-app-status-bar-style   absent -> default (declared; the iOS default, now explicit)
+
+Landscape notch: nav.tabs, .toast, .offline-note and .quick-fab now use env(safe-area-inset-left/right); the env values are 0 in every browser the tests run, so no picture can differ.

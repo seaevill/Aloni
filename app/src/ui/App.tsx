@@ -17,6 +17,7 @@ import { UpdateBar } from './UpdateBar';
 import { LeaveBar } from './LeaveBar';
 import { guarding, leaveAsk, tabReset } from './backstack';
 import { typed } from '../pwa/update';
+import { docTitle, sectionKey, setDocTitle } from '../pwa/title';
 import { Toast } from './Toast';
 import { DemoLoadedLive } from './demoAction';
 import { Onboarding, useOnboarding } from './Onboarding';
@@ -107,9 +108,12 @@ function AppReady() {
   const [onboarding, endOnboarding] = useOnboarding();
   const roster = useRows('workers');
   const isWorkerAccount = AUTH_ENABLED && !!session.value && !!roster.rows?.some((w) => !w.deleted_at && w.user_id === session.value?.user_id); // a roster worker's own account: no owner screens
+  const signedOut = AUTH_ENABLED && deviceRoleLoaded.value && (deviceRole.value === 'worker' ? !isWorkerAccount : deviceRole.value === 'owner' && !session.value && activeFarm.value !== DEMO_FARM_ID);
+  const title = docTitle(!workerViewRead || signedOut || onboarding ? undefined : sectionKey(tab.value, isWorkerAccount || workerView.value !== undefined));      // dt-9: one title per screen, set here only
+  useEffect(() => setDocTitle(title), [title]);
   if (!workerViewRead || (AUTH_ENABLED && !deviceRoleLoaded.value)) return null;     // the stored role is read first: a worker phone never flashes the owner screens
   // an OWNER phone that signed out («Αποσύνδεση», hata-74) is the same: sign-in screen only (the Demo farm stays open: no real data). A WORKER phone (it claimed an invitation) is never the owner app: signed in as a roster worker = her screens, anything else (session gone, removed from the roster) = the sign-in screen only
-  if (AUTH_ENABLED && (deviceRole.value === 'worker' ? !isWorkerAccount : deviceRole.value === 'owner' && !session.value && activeFarm.value !== DEMO_FARM_ID)) return <><UpdateBar /><main data-testid="worker-signedout"><SignIn /></main><Toast /></>;
+  if (signedOut) return <><UpdateBar /><main data-testid="worker-signedout"><SignIn /></main><Toast /></>;
   if (noAccessFarm.value !== undefined && noAccessFarm.value === realFarmId.value && activeFarm.value !== DEMO_FARM_ID) return <><UpdateBar /><NoAccess /></>;   // hata-93: the server closed this account's membership; the Demo farm is never affected
   if (isWorkerAccount || workerView.value !== undefined) return <><UpdateBar /><WorkerApp /><SheetHost forWorker /><Toast /></>;
   if (workerViewUnknown) return <main data-testid="worker-view-unknown"><ErrorState onRetry={readWorkerView} /></main>;   // hata-145: unknown is not the owner: a phone that may be a worker's shows no owner screen until its stored view has been read (the retry band, like hata-139)

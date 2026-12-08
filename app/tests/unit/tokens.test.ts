@@ -45,10 +45,10 @@ describe('no literal look values outside tokens.css', () => {
     const hits = walk('.').filter((f) => /\.tsx?$/.test(f)).flatMap((f) => (strip(read(f)).match(COLOUR) ?? []).map((m) => `${f}: ${m}`));
     expect(hits).toEqual([]);
   });
-  it('index.html: the only colour literal is the theme-color meta (a meta cannot read a variable) and it equals the brand token', () => {
+  it('index.html: the only colour literal is the theme-color meta (a meta cannot read a variable) and it equals the page colour token (dt-9; pwa/theme.ts keeps it in step at run time)', () => {
     const html = readFileSync(new URL('../../index.html', import.meta.url), 'utf8');
     const meta = /<meta name="theme-color" content="(#[0-9a-fA-F]{6})"/.exec(html)?.[1];
-    expect(meta).toBe(/--brand-forest:\s*(#[0-9a-fA-F]{6})/.exec(tokens)?.[1]);
+    expect(meta).toBe(/--c-bg:\s*(#[0-9a-fA-F]{6})/.exec(tokens)?.[1]);
     expect(html.replace(/<meta name="theme-color"[^>]*>/, '').match(COLOUR) ?? []).toEqual([]);
   });
   it('the check itself goes red on a literal', () => {

@@ -7,6 +7,8 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { inputsHash, lastInputDate } from './build-id';
 
+// dt-9 (84): the page colour is read from the tokens, so the install splash (background_color) and the status bar (theme_color) cannot drift from it
+const PAGE_COLOUR = /--c-bg:\s*(#[0-9a-fA-F]{6})/.exec(readFileSync(new URL('./src/ui/tokens.css', import.meta.url), 'utf8'))![1].toLowerCase();
 const pkg = JSON.parse(readFileSync(new URL('./package.json', import.meta.url), 'utf8')) as { version: string };
 
 // Build id (shown in Άλλα): a hash of the build INPUTS, never the git commit (hata-92: a docs-only merge must not change the entry chunk, the precache manifest or the service worker). See build-id.ts.
@@ -35,8 +37,8 @@ export default defineConfig({
         start_url: '/',
         scope: '/',
         display: 'standalone',
-        background_color: '#edf2e8',
-        theme_color: '#134a2b',
+        background_color: PAGE_COLOUR,
+        theme_color: PAGE_COLOUR,
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

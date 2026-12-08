@@ -33,7 +33,7 @@ test('manifest is valid and installable', async ({ page, request }) => {
   expect(m.display).toBe('standalone');
   expect(m.name).toBe(APP_NAME);
   expect(m.short_name).toBe(APP_NAME);
-  expect(await page.title()).toBe(APP_NAME);
+  await expect(page).toHaveTitle('Σήμερα · Αλώνι');      // dt-9: the title names the screen
   expect(m.icons.map((i: { sizes: string }) => i.sizes)).toEqual(expect.arrayContaining(['192x192', '512x512']));
 });
 
