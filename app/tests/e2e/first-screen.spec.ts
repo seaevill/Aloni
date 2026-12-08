@@ -14,7 +14,7 @@ const PRINT = process.env.FIRST_SCREEN_PRINT === '1';   // prints the measured v
 const CLOCKS: Record<string, string> = { morning: '2026-11-20T05:00:00Z', noon: '2026-11-20T10:30:00Z', evening: '2026-11-20T16:00:00Z' };   // 07:00, 12:30, 18:00 in Athens
 const LANGS = ['EL', 'TR', 'EN'] as const;
 const MUST_BE_FOUND = ['rei', 'unknown-wait'];   // the Demo has a spray today and an unknown wait: at EVERY clock, width and language these two lines exist; one missing is red, not «no violation»
-const SELECTORS: Record<string, string> = { 'first-cut': '[data-testid="cut-today"] > [data-testid="cut"]' };
+const SELECTORS: Record<string, string> = { 'first-cut': '[data-testid="cut-today"] > [data-testid="cut"], [data-testid="cut-today"] > .cut-row > [data-testid="cut"]' };
 
 const stable = (page: Page) => page.evaluate(async () => { for (let i = 0, last = -1, n = 0; i < 120 && n < 5; i++) { const h = document.documentElement.scrollHeight; n = h === last ? n + 1 : 0; last = h; await new Promise((ok) => requestAnimationFrame(ok)); } });
 

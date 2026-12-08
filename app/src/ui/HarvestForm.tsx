@@ -1,5 +1,5 @@
 import { parseWhole } from '@aloni/rules-core';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useRef, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm } from '../db';
 import { formatDate, formatDateTime, t, tn, ts } from '../i18n';
 import { formatArea } from '../i18n/format';
@@ -33,7 +33,8 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const MARK = { ok: '✓' } as const;
 const MAIN = new Set(['growing', 'harvesting']);
 
-export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false }: { onDone: (saved: boolean) => void; farmId?: string; actorId?: string; big?: boolean }) {
+/** `preselect` (dv-24): the planting a «Κοπή» button on Σήμερα was drawn for. It is chosen ONLY if, when the form has read its tables, that planting is free by the same rules as the chips below (not planned, no running or unknown wait, no re-entry line); otherwise nothing is chosen. Never the worker, never the destination. */
+export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false, preselect }: { onDone: (saved: boolean) => void; farmId?: string; actorId?: string; big?: boolean; preselect?: string }) {
   useFormMode(true);
   const { busy, failed: saveFailed, submit } = useSubmit(true);
   const labelRows = useRows('label_uses'); const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const workers = useRows('workers');
@@ -90,6 +91,13 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const main = live.filter((p) => MAIN.has(text(p.status))).sort(mainFirst);
   const others = live.filter((p) => !MAIN.has(text(p.status)));
   const chosen = live.find((p) => p.id === planting);
+  const preselected = useRef(false);
+  useEffect(() => {   // dv-24: once, after every read has answered; the decision is the chip's own (markOf is '' only for a free planting without a re-entry line)
+    if (preselect === undefined || preselected.current || !settled) return;
+    preselected.current = true;
+    const p = live.find((x) => x.id === preselect);
+    if (p !== undefined && !isPlanned(p) && !unreadable && gateOf(preselect).ok && !reiOf.has(text(p.parcel_id))) setPlanting(preselect);
+  });
   const picker = (list: Row[]) => [...new Set(list.map((p) => text(p.parcel_id)))].map((pid) => (
     <div key={pid}>
       <h3>{text(parcels.rows?.find((x) => x.id === pid)?.name)}</h3>

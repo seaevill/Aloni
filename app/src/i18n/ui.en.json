@@ -16,6 +16,7 @@
   "ui.onb.start": "Let's start",
   "ui.onb.skip": "Skip",
   "ui.today.forCut": "To cut today",
+  "ui.today.cutBtn": "Cut",
   "ui.today.forCut.note": "No waiting period. We don’t know if they are ripe.",
   "ui.today.plantings.one": "planting",
   "ui.today.plantings.other": "plantings",
