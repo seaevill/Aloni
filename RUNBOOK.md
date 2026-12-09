@@ -176,8 +176,8 @@ Her adımda: **Nerede** (ekran adı) → **Ne yap** → **Doğru sonuç**. Sonu�
 
 **Önkoşul:** 0001–0021 Supabase'e uygulanmış ve «verify» yeşil (son: run 44483049902). Giriş ve davet ekranları **kapalı** gelir (`AUTH_ENABLED = false`); açmak için Claude'a «denemeyi aç» dersin, o proje adresini ve genel (publishable) anahtarı koyup ayrı bir PR'la açar.
 
-**0. Hazırlık kartı** — Uygulama → **Άλλα** → «Σύνδεση λογαριασμού: τι λείπει».
- Ne yap: eksik satırları tamamla (çiftlik adı burada; veri sorumlusu → adım 3; ΑΦΜ → Άλλα → Μητρώο ψεκασμών; migration ve Advisor için «Επιβεβαιώνω» düğmeleri).
+**0. Hazırlık kartı** — Uygulama → **Άλλα → Ρυθμίσεις και σύνδεση** → «Σύνδεση λογαριασμού: τι λείπει».
+ Ne yap: eksik satırları tamamla (çiftlik adı burada; veri sorumlusu → adım 3; ΑΦΜ → Άλλα → Αρχείο ψεκασμών (προσχέδιο) → «ΑΦΜ της εκμετάλλευσης»; migration ve Advisor için «Επιβεβαιώνω» düğmeleri aynı ekranda en altta «Για προγραμματιστές» → «Τεχνικά (για τον προγραμματιστή)» içinde).
  Doğru sonuç: beş satırın hepsi yeşil «Έτοιμο»; altta «Όλα είναι έτοιμα…». (Kart hiçbir şeyi açmaz.)
 
 **1. Auth ayarları (yalnızca 6 haneli kod; bağlantı YOK)** — Supabase → **Authentication**.
@@ -228,14 +228,14 @@ rollback;
  Doğru sonuç: Users listesinde test işçisi yok; `select count(*) from farms where name = 'Deneme 2';` → 0.
 
 ## 13. Senkronu açma – 8 satır (her adımı sen yaparsın; gizli anahtar yazma)
-1. **Yedek:** Άλλα → **Αντίγραφο** (ya da sihirbazda **Αντίγραφο τώρα**) → dosya telefona iner. Doğru: «Αντίγραφο δεδομένων» satırında «τελευταίο αντίγραφο: …» bugünün saati.
-2. **Hazırlık kartı:** Άλλα → **Σύνδεση λογαριασμού: τι λείπει**. **«Επιβεβαιώνω: εφαρμόστηκαν οι αλλαγές έως 0041»** düğmesine bir kez bas; Advisor için Supabase → **Advisors → Security / Performance → Refresh** («RLS Disabled in Public» yok) sonra onayla. Doğru: bütün satırlar **«Έτοιμο»**.
+1. **Yedek:** Άλλα → Ρυθμίσεις και σύνδεση → «Αντίγραφο δεδομένων» → **Εξαγωγή αντιγράφου** (ya da sihirbazda **Αντίγραφο τώρα**) → dosya telefona iner. Doğru: «Αντίγραφο δεδομένων» satırında «τελευταίο αντίγραφο: …» bugünün saati.
+2. **Hazırlık kartı:** Άλλα → Ρυθμίσεις και σύνδεση → **Σύνδεση λογαριασμού: τι λείπει**. **«Επιβεβαιώνω: εφαρμόστηκαν οι αλλαγές έως 0041»** düğmesi aynı ekranın en altındaki **«Για προγραμματιστές» → «Τεχνικά (για τον προγραμματιστή)»** içindedir; bir kez bas; Advisor için Supabase → **Advisors → Security / Performance → Refresh** («RLS Disabled in Public» yok) sonra onayla. Doğru: bütün satırlar **«Έτοιμο»**.
 3. **Giriş:** Άλλα → Ρυθμίσεις και σύνδεση → **Σύνδεση** → «Συνδεδεμένος: …». (Giriş tek başına hiçbir şey göndermez.)
-4. **Aç:** Άλλα → **Άνοιγμα συγχρονισμού** (düğme yalnızca her satır yeşilken açılır) → bas. Doğru: «Ανεβαίνουν τα στοιχεία…», sonra **«Ο συγχρονισμός είναι ανοιχτός.»**
+4. **Aç:** Άλλα → Ρυθμίσεις και σύνδεση → **Άνοιγμα συγχρονισμού** (düğme yalnızca her satır yeşilken açılır) → bas. Doğru: «Ανεβαίνουν τα στοιχεία…», sonra **«Ο συγχρονισμός είναι ανοιχτός.»**
 5. **Çip:** üstte **«Ο συγχρονισμός δουλεύει · τελευταίος: SS:DD»** (bir tur başarılı olunca; önce «Δεν έχει σταλεί τίποτα ακόμα»). **«N δεν έχουν σταλεί ακόμα»** = henüz gönderilmemiş kayıt (yaptığınız iş sayısı; bir ilaçlama tek kayıttır); **«Εκτός σύνδεσης»** = sinyal yok; **«Δεν στάλθηκε. Θα ξαναδοκιμάσουμε.»** = son tur olmadı, kendiliğinden dener.
 6. **Kontrol:** Supabase → **Table Editor** → `parcels`, `job_spray`: sayılar telefonla aynı olmalı.
 7. **Kırmızı kutu «Ο διακομιστής δεν δέχτηκε αυτές τις εγγραφές»:** her satır ne olduğunu, nedenini ve ne yapılacağını yazar; **kayıt telefonda durur, kaybolmaz**. Ekrandaki metni bana yaz; «Το είδα» yalnızca satırı kaldırır.
-8. **Sorun olursa geri dönüş:** (a) **Άλλα → Αποσύνδεση**: senkron durur, telefonda hiçbir şey silinmez, bekleyenler sırada kalır; düzelince yeniden giriş + aynı düğme **kaldığı yerden** devam eder. (b) Telefon verisi bozulursa §3 (yedekten dön; sıra: önce giriş + eşitleme, sonra yedek). (c) Sunucu tarafı için §10.3 (Supabase Backups). Üretime hiçbir yapay zeka dokunmaz.
+8. **Sorun olursa geri dönüş:** (a) **Άλλα → Ρυθμίσεις και σύνδεση → Αποσύνδεση**: senkron durur, telefonda hiçbir şey silinmez, bekleyenler sırada kalır; düzelince yeniden giriş + aynı düğme **kaldığı yerden** devam eder. (b) Telefon verisi bozulursa §3 (yedekten dön; sıra: önce giriş + eşitleme, sonra yedek). (c) Sunucu tarafı için §10.3 (Supabase Backups). Üretime hiçbir yapay zeka dokunmaz.
 
 ## 14a. Hava durumu – TEK SAYFA (her adım tek yer, tek tıklama; sen yaparsın, Claude üretime dokunmaz)
 **Yayın yalnızca senin «tamam»ından sonra.** Gizli anahtarı **hiçbir yere yazma** (bana da, SQL Editor'e de). Ayrıntı ve geri dönüş: §14.
@@ -299,7 +299,7 @@ where s.phi_source = 'label' and pl.crop_id <> l.crop_id;
 
 ## 16. Telefon kaybolursa (kendin yaparsın; Claude üretime dokunmaz)
 1. **Telefonu kilitle.** Apple Kimliği ile başka bir cihazdan **Bul** (Find My) → telefonu **Kayıp Modu**'na al. Hattı kapattırmak için operatörü ara.
-2. **Aloni oturumunu sunucuda kapat.** Yeni telefonda (ya da başka bir cihazda) Aloni'yi aç, **aynı e-posta** ile gir (e-postaya gelen kod), **Άλλα → Αποσύνδεση**'ye bas, sonra istersen yeniden gir. Bu, o hesabın **bütün telefonlardaki** oturumlarını sunucuda kapatır; kayıp telefon da dahil. Bağlantı yoksa uygulama «hesap sunucuda kapanmadı» der: sinyal olunca yeniden gir, düğmeye bir kez daha bas.
+2. **Aloni oturumunu sunucuda kapat.** Yeni telefonda (ya da başka bir cihazda) Aloni'yi aç, **aynı e-posta** ile gir (e-postaya gelen kod), **Άλλα → Ρυθμίσεις και σύνδεση → Αποσύνδεση**'ye bas, sonra istersen yeniden gir. Bu, o hesabın **bütün telefonlardaki** oturumlarını sunucuda kapatır; kayıp telefon da dahil. Bağlantı yoksa uygulama «hesap sunucuda kapanmadı» der: sinyal olunca yeniden gir, düğmeye bir kez daha bas.
 3. **Biraz bekle.** Supabase belgesine göre kapatılan oturumun daha önce verilmiş kısa süreli anahtarı süresi dolana kadar çalışabilir (varsayılan en fazla 1 saat). Yeni anahtar alamaz.
 4. **Telefondaki veri:** Aloni kayıtları telefonun içinde durur ve uygulama uzaktan silme yapmaz. Koruması telefonun kilidi ve Kayıp Modu'dur. Verin sunucuda eşitlenmişse yedeği §3 ve §13'teki gibi yeni telefona dönersin.
 5. **İşçinin telefonuysa:** işçi kendi e-postasıyla başka bir telefonda girip aynı «Αποσύνδεση»'yi yapar. Yapamıyorsa Claude'a yaz; işçi kaydını uygulamada arşivlemek onun telefonunda giriş ekranını gösterir, ama sunucudaki oturumunu **kendiliğinden** kapattığını söylemiyoruz.
