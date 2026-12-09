@@ -5,7 +5,7 @@ import { CATALOG } from '../../crops/catalog';
 import { EmptyState } from '../states';
 import { useState } from 'preact/hooks';
 import { CheckDraw } from './CheckDraw';
-import { DetailSheet, SheetFact } from './DetailSheet';
+import { DetailSheet, SheetActions, SheetFact } from './DetailSheet';
 
 // Every design-system component with fixed sample texts (Greek, Demo data only: nothing here is a record). Used for screenshots and for the gallery e2e. Reached by `?ds-gallery` in a build with VITE_DS_GALLERY=true.
 const SAMPLE: Record<Tone, string> = {
@@ -31,6 +31,10 @@ const MOTION_BTN = 'Έγινε';
 const MOTION_NUM = '13';
 const SHEET_BTN = 'Άνοιγμα σελίδας';
 const SHEET_HEAD = 'Σπανάκι';
+const FORM_BTN = 'Form sheet (Demo)';
+const FORM_FIELD = 'Field';
+const FORM_SAVE = 'Save';
+const FORM_NOTE = 'Note after the bar (Demo)';
 const SHEET_NAME = 'Σήμερα κόπηκαν';
 const SHEET_WHY = 'άγνωστο: σήμερα δεν έχει γραφτεί κοπή';
 const FILL = Array.from({ length: 30 }, (_, i) => `γραμμή ${i + 1}`);
@@ -39,6 +43,7 @@ export function Gallery() {
   const [committed, setCommitted] = useState(false);
   const [shown, setShown] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
   return (
     <main data-testid="ds-gallery">
       <PageHead heading={TITLE} subtitle={SUB} />
@@ -80,6 +85,16 @@ export function Gallery() {
           <DetailSheet heading={SHEET_HEAD} icon={<CropIcon slug="spinach" size="calc(var(--tile) - var(--sp-16))" />} onClose={() => setSheetOpen(false)}>
             <SheetFact name={SHEET_NAME} value="12" />
             <SheetFact name={SHEET_NAME} unknown={SHEET_WHY} />
+          </DetailSheet>
+        )}
+        <button type="button" class="btn secondary" data-testid="sheet-form-open" onClick={() => setFormOpen(true)}>{FORM_BTN}</button>
+        {formOpen && (   // dv-23: a long form in the shell, to measure the sticky action bar
+          <DetailSheet heading={FORM_BTN} onClose={() => setFormOpen(false)} testid="gallery-form-sheet">
+            <section data-testid="gallery-form">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <label class="field" key={n}><span class="ds-muted">{FORM_FIELD} {n}</span><input class="input" data-testid={`gallery-field-${n}`} /></label>)}
+              <SheetActions><button type="button" class="btn" data-testid="gallery-form-save">{FORM_SAVE}</button></SheetActions>
+              <p class="ds-muted" data-testid="gallery-after-bar">{FORM_NOTE}</p>
+            </section>
           </DetailSheet>
         )}
       </section>

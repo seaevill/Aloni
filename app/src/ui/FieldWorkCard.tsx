@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { activeFarm, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { formatQty } from '../i18n/format';
@@ -67,7 +68,7 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
           <label class="field"><span class="ds-muted">{t('ui.work.m3.label')}</span><input class="input" inputMode="decimal" value={m3} autoComplete="off" data-testid="work-m3" onInput={(e) => setM3((e.target as HTMLInputElement).value)} /></label>
         </>}
         {bad && <p class="msg error" role="alert" data-testid="work-error">{errorText}</p>}
-        <button type="button" class="btn" data-testid="work-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.work.save')}</button>
+        <SheetActions><button type="button" class="btn" data-testid="work-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.work.save')}</button></SheetActions>
         <button type="button" class="btn quiet" data-testid="work-cancel" onClick={() => setKind(undefined)}>{t('ui.work.cancel')}</button>
       </div>}
       <small data-testid="work-local">{t('ui.work.local')}</small>

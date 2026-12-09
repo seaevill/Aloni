@@ -17,7 +17,7 @@ import { useRead } from './useRead';
 import { ErrorState } from './states';
 import type { KlouvesOrders } from '../orders/klouves';
 import { BackBar } from './BackBar';
-import { Card, ListRow } from './ds';
+import { Card, ListRow, SheetActions } from './ds';
 import { OrderLines, type OrderLine } from './CustomerOrderLines';
 
 // Άλλα → Πελάτες: the owner's customers (name, phone, note) and the orders he types for them. Everything stays on this phone, per farm; only the owner opens this screen. The orders go into the same shape the Κλούβες import
@@ -94,7 +94,7 @@ function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Custo
       <label class="field">{t('ui.cust.phone')}<input class="input" type="tel" value={phone} autoComplete="off" data-testid="customer-phone" onInput={(e) => setPhone((e.target as HTMLInputElement).value)} /></label>
       <label class="field">{t('ui.cust.note')}<input class="input" value={note} autoComplete="off" data-testid="customer-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
       <SaveFailed failed={failed} />
-      <button class="btn" data-testid="customer-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button>
+      <SheetActions><button class="btn" data-testid="customer-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button></SheetActions>
     </section>
   );
 }
@@ -153,7 +153,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       {err === 'day' && <p class="msg error" role="alert" data-testid="order-error">{t('ui.cust.err.day')}</p>}
       {saved && <p class="msg" role="status" data-testid="order-saved">{t('ui.cust.saved')}</p>}
       <SaveFailed failed={failed} />
-      <button class="btn" data-testid="order-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button>
+      <SheetActions><button class="btn" data-testid="order-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button></SheetActions>
       <h2>{t('ui.cust.orders')}</h2>
       {lines.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
       <OrderLines lines={lines} onCorrect={correct} onCancel={cancel} />

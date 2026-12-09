@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
 import { formatDate, t } from '../i18n';
 import { storePhoto } from '../media/photo';
@@ -78,7 +79,7 @@ export function FertPlanCard({ plantingId, sownOn, areaStr }: { plantingId: stri
         <label class="field"><span class="ds-muted">{t('ui.fert.kg.label')}</span><input class="input" inputMode="decimal" value={kgStr} autoComplete="off" data-testid="fert-kg" onInput={(e) => setKgStr((e.target as HTMLInputElement).value)} /></label>
         <label class="field"><span class="ds-muted">{t('ui.fert.bag.label')}</span><input class="input" inputMode="decimal" value={bagKg} autoComplete="off" data-testid="fert-bag" onInput={(e) => setBagKg((e.target as HTMLInputElement).value)} /></label>
         {bad && <p class="msg error" role="alert" data-testid="fert-error">{t('ui.fert.err')}</p>}
-        <button type="button" class="btn" data-testid="fert-save" disabled={busy} onClick={() => void save()}>{t('ui.fert.save')}</button>
+        <SheetActions><button type="button" class="btn" data-testid="fert-save" disabled={busy} onClick={() => void save()}>{t('ui.fert.save')}</button></SheetActions>
       </div>}
       <small data-testid="fert-reminders">{t('ui.fert.reminders')}</small>
       <small data-testid="fert-note">{t('ui.fert.note')}</small>

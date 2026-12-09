@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { dataVersion, db, realFarmId } from '../db';
 import { buildAnalysis, EC_UNITS, TABLES, type EcUnit, type Kind } from '../analyses/analysis';
 import { t, type I18nKey } from '../i18n';
@@ -65,7 +66,7 @@ export function AnalysisForm({ parcel, kind, onDone }: { parcel: Row; kind: Kind
       <button class="btn secondary" onClick={() => file.current?.click()}>{t('analysis.photo')}</button>
       {photoId && <div class="photos"><MediaThumb id={photoId} /></div>}
       <SaveFailed failed={saveFailed || photoFailed} />
-      <button class="btn" data-testid="analysis-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button>
+      <SheetActions><button class="btn" data-testid="analysis-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </section>
   );

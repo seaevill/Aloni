@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { known } from '@aloni/rules-core';
 import { dataVersion, db, activeFarm } from '../db';
 import { t } from '../i18n';
@@ -82,7 +83,7 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
       {failed && !r.ok && missing.length > 0 && <p class="msg error" role="alert" data-testid="job-error">{missingMessage(missing)}</p>}
       {failed && !r.ok && r.errors.doseUnit && <p class="msg error" role="alert">{t('job.error.unit')}</p>}
       <SaveFailed failed={refused} />
-      <button class="btn" data-testid="job-save" onClick={() => void submit(save)} disabled={busy}>{t('job.save')}</button>
+      <SheetActions><button class="btn" data-testid="job-save" onClick={() => void submit(save)} disabled={busy}>{t('job.save')}</button></SheetActions>
       <button class="btn secondary" onClick={() => onDone(false)}>{t('product.cancel')}</button>
     </section>
   );

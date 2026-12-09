@@ -14,7 +14,7 @@ import { MoneyPrint } from './MoneyPrint';
 import { BackBar } from './BackBar';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
-import { BigNum, Card, DetailSheet, ListRow, SheetFact } from './ds';
+import { BigNum, Card, DetailSheet, ListRow, SheetActions, SheetFact } from './ds';
 import { showUndo } from './Toast';
 import { serverRecordsOn } from '../owner-records/mode';
 import { loadCustomers, type Customer } from './Customers';
@@ -204,7 +204,7 @@ function EntryForm({ dir, from, today, customers, rows, own, onBack, onSave }: {
       <label class="field">{t('ui.money.note')}<input class="input" value={note} maxLength={80} autoComplete="off" data-testid="money-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
       <p class="muted">{t('ui.money.note.hint')}</p>
       <SaveFailed failed={guard.failed} />
-      <button class="btn" data-testid="money-save" disabled={guard.busy} onClick={() => void submit()}>{t('ui.money.save')}</button>
+      <SheetActions><button class="btn" data-testid="money-save" disabled={guard.busy} onClick={() => void submit()}>{t('ui.money.save')}</button></SheetActions>
     </section>
   );
 }

@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { dataVersion, db, realFarmId } from '../db';
 import { t, type I18nKey } from '../i18n';
 import { formatQty } from '../i18n/format';
@@ -96,7 +97,7 @@ export function ParcelForm({ onDone, existing }: { onDone: () => void; existing?
       {pinFailed && <p class="muted" role="status">{t('parcel.pin.error')}</p>}
 
       <SaveFailed failed={failed} />
-      <button class="btn" data-testid="parcel-save" onClick={() => void submit(save)} disabled={busy}>{t('parcel.save')}</button>
+      <SheetActions><button class="btn" data-testid="parcel-save" onClick={() => void submit(save)} disabled={busy}>{t('parcel.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('parcel.cancel')}</button>
     </section>
   );

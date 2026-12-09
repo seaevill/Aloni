@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { dataVersion, db, realFarmId } from '../db';
 import { t } from '../i18n';
 import { DOSE_UNITS } from '../labels/label-use';
@@ -62,7 +63,7 @@ export function SprayCorrection({ spray, onDone }: { spray: Row; onDone: () => v
       <label class="field">{t('spray.correct.reason')}<input class="input" value={why} autoComplete="off" data-testid="corr-reason" onInput={(ev) => setWhy((ev.target as HTMLInputElement).value)} /></label>
       {e?.reason && <p class="msg error" role="alert" data-testid="corr-reason-error">{t('spray.correct.reason.error')}</p>}
       <SaveFailed failed={saveFailed} />
-      <button class="btn" data-testid="corr-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button>
+      <SheetActions><button class="btn" data-testid="corr-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </div>
   );

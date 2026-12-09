@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { dataVersion, db, realFarmId } from '../db';
 import { CATALOG, cropRow, cropName } from '../crops/catalog';
 import { lang, t, type I18nKey } from '../i18n';
@@ -107,7 +108,7 @@ export function PlantingForm({ parcels, onDone, existing }: { parcels: Row[]; on
       {existing && <label class="field">{t('edit.reason')}<input class="input" value={why} autoComplete="off" data-testid="edit-reason" onInput={(e) => setWhy((e.target as HTMLInputElement).value)} /></label>}
       {whyMissing && why.trim() === '' && <p class="msg error" role="alert" data-testid="edit-reason-error">{t('edit.reason.error')}</p>}
       <SaveFailed failed={failed} />
-      <button class="btn" data-testid="planting-save" onClick={() => void submit(save)} disabled={busy}>{t('planting.save')}</button>
+      <SheetActions><button class="btn" data-testid="planting-save" onClick={() => void submit(save)} disabled={busy}>{t('planting.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('planting.cancel')}</button>
     </section>
   );

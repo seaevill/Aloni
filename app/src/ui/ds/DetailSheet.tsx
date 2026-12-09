@@ -40,6 +40,11 @@ export function DetailSheet({ heading, icon, onClose, children, testid, history 
   );
 }
 
+/** The sheet's action bar (dv-23): the form's Save, kept at the bottom edge of the scrolling body while the fields scroll under it; the last field is never hidden behind it (it sits after the content, and the body scrolls clear of it). Outside a sheet it draws nothing. */
+export function SheetActions({ children }: { children: ComponentChildren }) {
+  return <div class="ds-sheet-actions">{children}</div>;
+}
+
 /** One «label: value» line of a sheet; an unknown value is written WITH its reason (`unknown`), never blank and never 0. */
 export function SheetFact({ name, value, unknown }: { name: string; value?: string; unknown?: string }) {
   const known = value !== undefined && value !== '';

@@ -7,7 +7,7 @@ import { put, putLocal } from '../repo';
 import { serverRecordsOn } from '../owner-records/mode';
 import { moveLocalOwnerRecords } from '../owner-records/migrate';
 import { buildWorkerCard } from '../owner-records/records';
-import { DetailSheet } from './ds';
+import { DetailSheet, SheetActions } from './ds';
 import { nameOf } from './screens';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
@@ -52,7 +52,7 @@ function WorkerCardSheet({ id, close }: SheetProps) {
       {read.failed && <div data-testid="wcard-unread"><ErrorState onRetry={read.retry} /></div>}
       <label class="field">{t('ui.wcard.surname')}<input class="input" value={card.surname} readOnly={ro} autoComplete="off" data-testid="wcard-surname" onInput={(e) => { setSaved(false); setCard({ ...card, surname: (e.target as HTMLInputElement).value }); }} /></label>
       <label class="field">{t('ui.wcard.phone')}<input class="input" type="tel" value={card.phone} readOnly={ro} autoComplete="off" data-testid="wcard-phone" onInput={(e) => { setSaved(false); setCard({ ...card, phone: (e.target as HTMLInputElement).value }); }} /></label>
-      {!ro && <button class="btn" data-testid="wcard-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.wcard.save')}</button>}
+      {!ro && <SheetActions><button class="btn" data-testid="wcard-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.wcard.save')}</button></SheetActions>}
       <SaveFailed failed={failed} />
       {saved && <p class="msg" role="status" data-testid="wcard-saved">{t('ui.wcard.saved')}</p>}
       {!server && <p class="muted">{t('ui.wcard.local')}</p>}

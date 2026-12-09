@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 import { dataVersion, db, realFarmId } from '../db';
@@ -76,7 +77,7 @@ export function ProductForm({ onDone }: { onDone: () => void }) {
       {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
 
       <SaveFailed failed={failed} />
-      <button class="btn" data-testid="product-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button>
+      <SheetActions><button class="btn" data-testid="product-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </section>
   );
