@@ -5,6 +5,7 @@ import { athensDayOf } from '../orders/tomorrow';
 // NOT an invoice. All amounts are WHOLE euro cents; nothing is rounded or divided into pieces. A price is known only from a counted sale row of the SAME customer,
 // day, crop and crate count; a delivery without one is «unpriced» (`priced: false`, no `cents` at all): it is never 0, never a price from another day, and never summed.
 // So the open balance is «at least openCents, and `unpricedLines` more lines have no price»: the unknown is carried next to the sum, not inside it.
+// The balance covers ONLY the sales inside [from, to]: it carries no earlier balance, and a sale paid later still shows as it was on its own day. An older debt outside the range is not in `openCents`.
 // A sale row is the bill and, when it is not marked `owed`, also the payment (same day). Cancelled rows and replaced rows do not count (`effective`).
 
 /** One delivery of this customer. `when` is a calendar day (YYYY-MM-DD) or an instant; an instant is put on its ATHENS day (not the UTC day). */

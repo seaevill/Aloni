@@ -39,6 +39,18 @@ describe('statement: crates per day, known price, payments, open balance', () =>
     expect(r.lines).toEqual([{ day: '2026-12-05', crop: 'dill', crates: 3, priced: true, cents: 1001 }]);
     expect(r.openCents).toBe(1001);
   });
+  it('a matched delivery: a total that splits per crate gives the unit price, one that does not gives none (never rounded)', () => {
+    const r = run([del('2026-12-02', 'dill', 3), del('2026-12-02', 'lettuce', 4)],
+      [sale('s1', '2026-12-02', 1001, { crop: 'dill', crates: 3, owed: true }), sale('s2', '2026-12-02', 1000, { crop: 'lettuce', crates: 4, owed: true })]);
+    expect(r.lines.find((l) => l.crop === 'dill')).toEqual({ day: '2026-12-02', crop: 'dill', crates: 3, priced: true, cents: 1001 });
+    expect('unitCents' in (r.lines.find((l) => l.crop === 'dill') ?? {})).toBe(false);
+    expect(r.lines.find((l) => l.crop === 'lettuce')).toMatchObject({ unitCents: 250, cents: 1000 });
+  });
+  it('the balance covers only [from, to]: an older unpaid sale outside the range is NOT carried in', () => {
+    const r = run([], [sale('old', '2026-11-20', 5000, { owed: true }), sale('in', '2026-12-02', 700, { owed: true })]);
+    expect(r).toMatchObject({ knownCents: 700, openCents: 700 });
+    expect(run([], [sale('old', '2026-11-20', 5000, { owed: true })]).openCents).toBe(0);
+  });
   it('a sale is never used for a different crop, day or crate count (no guessed price)', () => {
     const rows = [sale('s1', '2026-12-02', 1000, { crop: 'dill', crates: 4, owed: true })];
     expect(run([del('2026-12-02', 'lettuce', 4)], rows).unpricedLines).toBe(1);
@@ -92,9 +104,13 @@ describe('loadStatement: the Demo farm and the real farm never mix', () => {
       await appendMoney(db, farm, sale(`s-${farm}`, '2026-12-02', crates === '3' ? 600 : 9000, { crop: 'dill', crates: Number(crates), owed: true }));
     }
     await db.customer_orders.put({ id: 'o-x', farm_id: F, customer_id: 'c1', crop_id: `crop-${F}`, crates_str: '1', for_day: '2026-12-03', status: 'cancelled', deleted_at: null });
+    // a crop row of ANOTHER farm must not name a crop of this farm's order (the real order points at a crop id only the Demo farm has)
+    await db.crops.put({ id: 'crop-foreign', farm_id: DEMO_FARM_ID, slug: 'dill', name: 'Dill' });
+    await db.customer_orders.put({ id: 'o-f', farm_id: F, customer_id: 'c1', crop_id: 'crop-foreign', crates_str: '2', for_day: '2026-12-04', status: 'open', deleted_at: null });
+    await appendMoney(db, F, sale('s-f', '2026-12-04', 400, { crop: 'dill', crates: 2, owed: true }));
     const real = await loadStatement(db, F, 'c1', '2026-12-01', '2026-12-31');
     const demo = await loadStatement(db, DEMO_FARM_ID, 'c1', '2026-12-01', '2026-12-31');
-    expect(real).toMatchObject({ ok: true, lines: [{ crates: 3, cents: 600 }], knownCents: 600 });
+    expect(real).toMatchObject({ ok: true, lines: [{ crates: 3, cents: 600 }, { crop: '', crates: 2, priced: false }, { crop: 'dill', crates: 2, priced: true, cents: 400 }], knownCents: 1000, unpricedLines: 1 });
     expect(demo).toMatchObject({ ok: true, lines: [{ crates: 9, cents: 9000 }], knownCents: 9000 });
   });
 });
