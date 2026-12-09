@@ -37,6 +37,7 @@ test('57: a shortage of crates and a setup to-do are not a red lock: red is for 
   const missing = page.locator('[data-testid="readiness"] li[data-ok="no"] .ds-chip');   // dv-28: the to-do word is a Status chip now (it was a .badge)
   expect(await missing.count()).toBeGreaterThan(0);
   for (const chip of await missing.all()) expect(await chip.evaluate((e) => e.classList.contains('blocked') || e.getAttribute('data-status') === 'blocked')).toBe(false);
+  for (const chip of await missing.all()) await expect(chip).toHaveAttribute('data-tone', 'warn');   // ev-65 (5): ds.css styles by data-tone, so the tone is asserted there too: «Λείπει» is the amber to-do (warn), never `blocked`
 });
 
 test('58: every row of Άλλα has its own icon (no two rows share a drawing)', async ({ page }) => {
