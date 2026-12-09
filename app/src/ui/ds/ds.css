@@ -90,6 +90,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .ds-size-md { width:var(--icon-md); height:var(--icon-md); }
 .ds-size-tile { width:var(--tile); height:var(--tile); }
 .ds-size-tile-sm { width:var(--tile-sm); height:var(--tile-sm); }
+.ds-size-pic { width:var(--pic-job); height:var(--pic-job); }
 .ds-size-inner { width:calc(var(--tile) - var(--sp-16)); height:calc(var(--tile) - var(--sp-16)); }
 .ds-size-thumb { width:var(--thumb); height:var(--thumb); }
 .ds-size-art { width:var(--empty-art); height:var(--empty-art); }

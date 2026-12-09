@@ -21,7 +21,8 @@ import { MediaThumb } from './Photos';
 import { Chip } from './ds/Chip';
 import { StartChips } from './StartChips';
 import { CheckDraw } from './ds/CheckDraw';
-import { Icon } from './icons/Icon';
+import { Icon, type IconName } from './icons/Icon';
+import { CropIcon } from './illustrations/crops/CropIcon';
 import { TomorrowNotes } from './TomorrowNotes';
 import { RecurringToday } from './RecurringJobs';
 import { buildObservation, completeSprayJob, OBSERVATION_KINDS, SKIP_REASONS, skipSprayJob, type ObservationKind, type SkipReason } from '../worker/jobs';
@@ -53,6 +54,8 @@ const JOB_GROUPS = [['overdue', 'jobs.group.overdue'], ['today', 'jobs.group.tod
 const ACTIONS = [['harvest', 'worker.tab.harvest', 'crate'], ['observe', 'worker.tab.observe', 'camera']] as const;
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const SKIP_KEYS: Record<SkipReason, I18nKey> = { rain: 'worker.skip.rain', wind: 'worker.skip.wind', no_product: 'worker.skip.no_product', other: 'worker.skip.other' };
+/** dv-32: the icon of each observation kind (the label stays as it was; the icon is only a help for a worker who reads slowly). */
+const KIND_ICONS: Record<ObservationKind, IconName> = { dew: 'drop', frost_damage: 'snowflake', pest: 'bug', disease: 'blight', other: 'more' };
 const KIND_KEYS: Record<ObservationKind, I18nKey> = { dew: 'worker.kind.dew', frost_damage: 'worker.kind.frost_damage', disease: 'worker.kind.disease', pest: 'worker.kind.pest', other: 'worker.kind.other' };
 
 /**
@@ -134,7 +137,10 @@ export function WorkerApp() {
   const unreadable = links.failed || sprays.failed || labels.failed || plantings.failed;   // hata-128: a re-entry table the phone could not read is not an empty one: the lock is «unknown», never «none»
   const lockOf = (job: Row): Lock => unreadable ? { state: 'unknown' } : reiLockJob([...new Set(plantingsOf(job).map((p) => text(p.parcel_id)))], instantOf(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? []); // ANY field of the job locks it
   /** «Ψεκασμός · Μαϊντανός · Λάκκα · Πέμ 26 Νοε»: what, where and when come BEFORE the product; a part that is not known is left out, never invented. */
-  const freeLine = (j: Row): string => [t('worker.kind.spray'), ...plantingsOf(j).map(plantingName), typeof j.planned_for === 'string' ? formatDate(j.planned_for) : ''].filter(Boolean).join(' · ');
+  const whatLine = (j: Row): string => [t('worker.kind.spray'), ...plantingsOf(j).map(plantingName)].join(' · ');   // dv-32: the same line without the day: the own job card shows the day on its own line
+  const lateDay = (j: Row): string => (typeof j.planned_for === 'string' && j.planned_for !== athensToday(new Date()) ? ` · ${formatDate(j.planned_for)}` : '');   // the day, only when it is not today (it keeps its own colour on the card)
+  const freeLine = (j: Row): string => [whatLine(j), typeof j.planned_for === 'string' ? formatDate(j.planned_for) : ''].filter(Boolean).join(' · ');
+  const slugOf = (j: Row): string => text(crops.rows?.find((c) => c.id === plantingsOf(j)[0]?.crop_id)?.slug);
   const finishedLine = (j: Row): string => [j.status === 'done' ? t('worker.status.done') : t('worker.status.skipped'), j.done_at ? formatDateTime(text(j.done_at)) : ''].filter(Boolean).join(' · ');
   const lockText = (l: Lock): string => (l.state === 'running' ? ts('worker.lock.running', { d: formatDateTime(l.until) }) : ts('worker.lock.unknown'));
   const doseText = (j: Row) => t('labeluse.dosevalue', { v: formatDose(known(text(j.dose_str) as Decimal)), unit: t(UNIT_KEYS[j.dose_unit as keyof typeof UNIT_KEYS]) });
@@ -197,8 +203,8 @@ export function WorkerApp() {
       <div class="worker-head">
         <h1>{t('worker.title')}</h1>
         <div class="worker-lang" data-testid="worker-lang">
-          <button class="btn secondary big" data-testid="worker-lang-toggle" aria-expanded={langOpen} aria-label={t('worker.lang.change', { lang: LANG_META[lang.value].label })} onClick={() => setLangOpen(!langOpen)}>{LANG_META[lang.value].label}</button>
-          {langOpen && <div class="seg two big">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => { setWorkerLang(l); setLangOpen(false); }}>{LANG_META[l].label}</button>)}</div>}
+          <button class="btn secondary big" data-testid="worker-lang-toggle" aria-expanded={langOpen} aria-label={t('worker.lang.change', { lang: LANG_META[lang.value].name })} onClick={() => setLangOpen(!langOpen)}><Icon name="globe" size="var(--icon-md)" /><span>{LANG_META[lang.value].name}</span></button>
+          {langOpen && <div class="seg two big">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => { setWorkerLang(l); setLangOpen(false); }}>{LANG_META[l].name}</button>)}</div>}
         </div>
         <Bell id={`worker-${text(me.id)}`} />
       </div>
@@ -216,9 +222,9 @@ export function WorkerApp() {
           {settled && open_.length === 0 && <p class="muted" data-testid="worker-nojobs">{t('worker.noJobs')}</p>}
           {JOB_GROUPS.map(([gk, glabel]) => groups[gk].length > 0 && (<section key={gk}><h3 class={gk === 'overdue' ? 'late' : undefined} data-testid={`worker-group-${gk}`}>{t(glabel)} <span class="count">{groups[gk].length}</span></h3>
           {groups[gk].map((j) => (
-            <div class={lockOf(j).state === 'none' ? 'card job' : 'card job locked'} key={j.id} data-testid="worker-job"><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
-              {typeof j.planned_for === 'string' && j.planned_for !== athensToday(new Date()) && <small class="late" data-testid="worker-job-date">{formatDate(j.planned_for)}</small>}
-              {plantingsOf(j).map((p) => <small key={p.id}>{plantingName(p)}</small>)}
+            <div class={lockOf(j).state === 'none' ? 'card job' : 'card job locked'} key={j.id} data-testid="worker-job">
+              <div class="job-lead"><span class="job-pic" data-testid="worker-what-pic"><CropIcon slug={slugOf(j)} size="var(--pic-job)" /></span><strong class="job-what-line" data-testid="worker-job-what">{whatLine(j)}{lateDay(j) !== '' && <span class="late" data-testid="worker-job-date">{lateDay(j)}</span>}</strong></div>{/* dv-32: the picture and what, where (and the day when it is not today) first; the product name is second */}
+              <strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
               <small class="job-dose" data-testid="worker-dose">{t('labeluse.line', { name: t('labeluse.dose'), value: doseText(j) })}</small>
               <small>{t('worker.fixed')}</small>
               {lockOf(j).state !== 'none' && <div class="ds-chip-block" role="alert" data-testid="worker-lock"><Chip tone="blocked">{lockText(lockOf(j))}</Chip></div>}
@@ -290,7 +296,7 @@ export function WorkerApp() {
           <h2>{t('worker.observe.parcel')}</h2>
           <div class="seg two big">{(parcels.rows ?? []).map((p) => <button key={p.id} aria-pressed={parcel === p.id} onClick={() => setParcel(p.id)}>{text(p.name)}</button>)}</div>
           <h2>{t('worker.observe.kind')}</h2>
-          <div class="seg two big">{OBSERVATION_KINDS.map((k) => <button key={k} aria-pressed={kind === k} data-testid={`kind-${k}`} onClick={() => setKind(k)}>{t(KIND_KEYS[k])}</button>)}</div>
+          <div class="seg two big">{OBSERVATION_KINDS.map((k) => <button key={k} aria-pressed={kind === k} data-testid={`kind-${k}`} onClick={() => setKind(k)}><Icon name={KIND_ICONS[k]} /><span>{t(KIND_KEYS[k])}</span></button>)}</div>
           <label class="field">{t('worker.observe.note')}<input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
           <input ref={photoFile} type="file" accept="image/*" capture="environment" hidden aria-hidden="true" tabIndex={-1} data-testid="observe-photo-input" onChange={(e) => void pickPhoto(e)} />
           <button class="btn shutter" data-testid="observe-photo" onClick={() => photoFile.current?.click()}><Icon name="camera" /><span>{t('worker.observe.photo')}</span></button>

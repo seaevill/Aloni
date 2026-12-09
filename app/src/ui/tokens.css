@@ -7,7 +7,7 @@
   --fs-14:.875rem; --fs-16:1rem; --fs-18:1.0625rem; --fs-20:1.25rem; --fs-22:1.25rem; --fs-30:1.75rem; --icon:24px; --ls-title:-.025em; --ls-h2:-.015em; --fs-count:2.125rem;
   --font-hi:"Noto Sans Devanagari","Kohinoor Devanagari",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif;
   /* design sprint 2026-11-21 (D1): type scale, status tones, motion. The 14 px floor holds everywhere (docs/design/design-sprint-2026-11-21.md §1). */
-  --fs-hero:2.125rem; --fs-title:1.75rem; --fs-h2:1.25rem; --fs-row:1.0625rem; --fs-body:1rem; --fs-meta:.875rem;
+  --fs-hero:2.125rem; --fs-title:1.75rem; --fs-h2:1.25rem; --fs-row:1.0625rem; --fs-body:1rem; --fs-meta:.875rem; --worker-hi-text:1.125rem; --pic-job:44px; --fs-dose:1.0625rem;
   --hold-bg:var(--c-hold-bg); --hold-fg:var(--c-hold-fg); --blocked-bg:var(--c-blocked-bg); --blocked-fg:var(--c-blocked-fg); --frost-bg:var(--c-frost-bg); --frost-fg:var(--c-frost-fg);
   --lime-soft:#eaf8c4; --lime-soft-fg:#134a2b; --unknown-border:var(--c-unknown-border); --unknown-fg:var(--c-unknown-fg);
   --chip-h:32px; --tag-h:28px; --icon-sm:16px; --badge-icon:none; --icon-md:24px; --tile:56px; --invite-qr:280px; --qr-ink:#000000; --r-sheet:var(--r-4); --sheet-max:85vh; --handle-w:40px; --handle-h:4px; --empty-art:160px; --bar-h:56px;
