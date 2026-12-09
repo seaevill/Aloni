@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useState } from 'preact/hooks';
 import { SheetActions } from './ds';
 import { activeFarm, dataVersion, db } from '../db';
 import { addDecimal, known, mulDecimal, type Decimal } from '@aloni/rules-core';
@@ -9,6 +9,7 @@ import { writeSpray } from './sprayWrite';
 import { balanceOf, effectiveLots } from '../stock/stock';
 import { athensToday } from '../plantings/planting';
 import { exceedsMax, priorApps } from '../spray/apps';
+import { orderProducts } from '../spray/productOrder';
 import { doseOutsideLabel } from '../spray/spray';
 import { parseDecimal } from '@aloni/rules-core';
 import { buildSpray, isLate, type Flag, type SprayInput } from '../spray/spray';
@@ -82,9 +83,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const areasKnown = chosen.every((p) => parseDecimal(String(p.area_str ?? '')).known);      // a total for only part of the area would mislead: no hint then
   const area = !areasKnown ? undefined : chosen.reduce<Decimal | undefined>((sum, p) => { const a = parseDecimal(String(p.area_str ?? '')); return a.known ? (sum === undefined ? a.value : (addDecimal(sum, a.value) as Decimal)) : sum; }, undefined);
   const totalHint = perStr && typedDose.known && area !== undefined ? { area: String(area), dose: String(typedDose.value), u: perStr, total: mulDecimal(area, typedDose.value) } : undefined;   // text only, exact decimals: never written into a field
-  const today0 = athensToday(new Date()) ?? '';
-  const freshLots = myLots.filter((l) => !(typeof l.expiry === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(l.expiry) && l.expiry < today0));   // not expired (an unreadable or missing expiry is not «expired»)
-  useEffect(() => { if (productId && lotKey === undefined && freshLots.length === 1) setLotKey(String(freshLots[0]!.lot_key)); }, [productId, myLots.length]);   // only when there is exactly ONE lot that is not expired
+  // ev-40: the lot is NEVER chosen for the person, not even when only one is left: a stock movement on a lot nobody picked would take the quantity from the wrong batch. The lot stays optional, as before.
   const focusFirstError = () => { requestAnimationFrame(() => { const el = document.querySelector<HTMLElement>('.msg.error[role="alert"]'); const typing = document.activeElement instanceof HTMLElement && document.activeElement.matches('input, textarea, select'); /* q-2e: a frame that lands late must not pull focus (and the first typed characters) away from a field the person has already tapped */ if (el && !typing) { el.scrollIntoView({ block: 'center' }); el.focus(); } }); };
   const save = async (more: boolean) => {
     const rec = more ? rMix : r;
@@ -109,6 +108,9 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const unitText = text(product?.unit);
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
 
+  const ordered = orderProducts(live(products), live(labels), chosen[0]?.crop_id);   // ev-40: signed label for the chosen crop first, fertilisers apart; an order only, nothing leaves the list
+  const productTile = (p: Row) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); pickLabelDefaults(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0].crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>;
+
   const missing = r.ok ? [] : missingKeys({ ...r.errors, dose: r.errors.dose && dose.trim() === '' }, ['plantings', 'product', 'applicator', 'time', 'dose', 'doseUnit'] as const);
   return (
     <section class="detail spray-v2">
@@ -125,7 +127,10 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       ))}</div>
       {chosen.length > 0 && <p class="muted" data-testid="spray-onecrop">{t('spray.oneCrop')}</p>}
       <h2 class="step" data-done={productId !== '' ? 'yes' : 'no'}>{t('spray.product')}</h2>
-      <div class="seg two spray-choices" role="group" aria-label={t('spray.product')}>{live(products).map((p) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); pickLabelDefaults(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0].crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>)}</div>
+      <div class="spray-choices spray-products" role="group" aria-label={t('spray.product')}>
+        <div class="seg two">{ordered.main.map(productTile)}</div>
+        {ordered.fertilisers.length > 0 && <><h3 data-testid="spray-products-fert">{t('product.type.fertiliser')}</h3><div class="seg two">{ordered.fertilisers.map(productTile)}</div></>}
+      </div>
       {product && !text(product.reg_no) && <p class="badge warn bi" role="note" data-testid="spray-noreg">{t('product.noreg')}</p>}
       {productId && chosen.length > 0 && (
         <div class="card" data-testid="spray-label"><strong>{t('spray.label.title')}</strong>

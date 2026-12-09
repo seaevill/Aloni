@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openStock } from './helpers/tabs';
-import { setup, closeHistory, fillStart } from './helpers/farm';
+import { setup, closeHistory, fillStart, pickLot } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 
 // a safety test is never retried: a failure that comes and goes is a real race, not noise (see playwright.config.ts)
@@ -22,7 +22,8 @@ test('the dose stays empty until the owner taps «Ίδια με την ετικ�
   await expect(page.getByTestId('spray-dose')).toHaveValue('0,025');
   await page.getByRole('button', { name: 'Γιώργος' }).click();
   await fillStart(page);
-  await page.getByTestId('spray-save').click();                                       // the only lot is preselected: its quantity is missing and «Δεν ξέρω» is not ticked
+  await pickLot(page);                                                                // ev-40: the person picks the lot
+  await page.getByTestId('spray-save').click();                                       // a picked lot: its quantity is missing and «Δεν ξέρω» is not ticked
   await expect(page.locator('.msg.error').first()).toBeFocused();
   await page.getByTestId('spray-qty-unknown').check();
   await page.getByTestId('spray-save').click();

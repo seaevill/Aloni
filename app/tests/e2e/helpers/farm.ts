@@ -56,6 +56,12 @@ export async function setup(page: Page, signed: boolean) {
   await tab(page, 'today');
 }
 
+/** ev-40: the lot of the product is chosen by a tap (the form never chooses it, not even when there is only one). */
+export async function pickLot(page: Page): Promise<void> {
+  const lot = page.locator('h2:has-text("Παρτίδα") ~ .seg').first().getByRole('button').first();
+  if ((await lot.getAttribute('aria-pressed')) !== 'true') await lot.click();
+}
+
 export async function spray(page: Page) {
   await page.getByTestId('spray-open').click();
   await page.getByRole('button', { name: 'Σπανάκι · Κάτω Κάμπος' }).click();
@@ -71,7 +77,7 @@ export async function spray(page: Page) {
   }
   await expect(page.getByTestId('spray-dose')).toHaveValue('0,025');
   await page.locator('.seg button[aria-pressed="true"]', { hasText: 'ml/στρ.' }).waitFor();
-  // the only lot is preselected (exactly one lot that is not expired)
+  await pickLot(page);                                                                   // ev-40: the lot is never preselected, the person taps it
   await page.getByTestId('spray-qty').fill('0,25');
 }
 

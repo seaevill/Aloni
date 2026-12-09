@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { setup, fillStart } from './helpers/farm';
+import { setup, fillStart, pickLot } from './helpers/farm';
 import { goTab, openOrders, openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -81,6 +81,7 @@ test('Ψεκασμός (real farm): a spray saved while stock_lots is unreadable
   // control: with a readable table the lot is offered, chosen, and the spray carries no marker
   await fillSpray(page);
   await expect(page.getByTestId('spray-lot-unknown')).toHaveCount(0);
+  await pickLot(page);
   await page.getByTestId('spray-qty').fill('0,25');
   await page.getByTestId('spray-save').click();
   await expect(page.getByTestId('spray-saved')).toBeVisible();
