@@ -23,3 +23,11 @@ export function syncChip(i: ChipInput, clock: (iso: string) => string): ChipView
   if (keys.length === zero) return { keys: [{ key: 'sync.waiting' }], tone: 'calm' };
   return { keys, tone: i.failed || i.rejected > zero || stuck || (i.stuck && i.online) ? 'warn' : works ? 'ok' : 'calm' };
 }
+
+/** dv-23: the tone of the sync line. Offline is normal in a field and the records are on the phone: neutral, never red or amber. A real problem (refused, failed, stuck, signed out with records waiting: `warn` from syncChip) stays `warn` even offline.
+ *  Without a live chip view (a server is connected but sync is not enabled) the line keeps its old amber look (`warn`), exactly as before dv-23; with no server it is calm. */
+export type LineTone = 'ok' | 'calm' | 'warn' | 'neutral';
+export function lineTone(live: ChipView['tone'] | undefined, connected: boolean, offline: boolean): LineTone {
+  const base = live ?? (connected ? 'warn' : 'calm');
+  return offline && base !== 'warn' ? 'neutral' : base;
+}

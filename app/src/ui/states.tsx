@@ -9,14 +9,15 @@ import './RefusedSheet';
 import { EmptyArtImage, type EmptyArt } from './illustrations/empty/EmptyArt';
 import { t, tn, type I18nKey } from '../i18n';
 import { lastSyncOk, syncError, syncStuck } from '../sync/run';
-import { syncChip } from '../sync/chip';
+import { lineTone, syncChip } from '../sync/chip';
 import { syncEnabled } from '../sync/golive';
 import { savedWhere } from '../sync/saved-where';
 import { activeFarm, db } from '../db';
 import { online } from './sync';
+import { appBars } from './ds/AppBar';
 
 /**
- * Global chip. Without a server (SYNC_CONNECTED = false) it only says, calmly, that the records are saved on this phone and will be sent when an
+ * The sync status (dv-23: a line in the app-bar subtitle, not a band above the screen; a screen with no bar yet keeps the old place, `unlessBar`). Without a server (SYNC_CONNECTED = false) it only says, calmly, that the records are saved on this phone and will be sent when an
  * account is connected. With a server: «Εκτός σύνδεσης» and/or «N μη συγχρονισμένα». Hidden when there is nothing to say.
  */
 const CLOCK = new Intl.DateTimeFormat('el-GR', { hour: '2-digit', minute: '2-digit', timeZone: 'Europe/Athens' });
@@ -25,7 +26,7 @@ const athensClock = (iso: string): string => CLOCK.format(new Date(iso));
 /** How many «where» lines (under a «saved» confirmation) are on screen: while one says the same sentence as the global chip, the chip stays quiet (queue item 8c: the same sentence twice on the first screen). */
 const whereOnScreen = signal(0);
 
-export function SyncChip() {
+export function SyncChip({ unlessBar = false }: { unlessBar?: boolean }) {
   const [now, setNow] = useState(Date.now());
   useEffect(() => { const id = setInterval(() => setNow(Date.now()), 30_000); return () => clearInterval(id); }, []);   // «works» ages out by itself
   const n = pendingRecords.value;   // records the person made, not outbox steps (hata-73)
@@ -40,9 +41,9 @@ export function SyncChip() {
   if (live) text = live.keys.map((k) => (k.key === 'sync.pending' ? tn('sync.pending', k.n) : k.key === 'sync.refused' ? tn('sync.refused', k.n) : k.key === 'sync.last' ? t('sync.last', k.vars) : t(k.key))).join(' · ');
   const where = savedWhereNow();
   if (whereOnScreen.value > 0 && where !== undefined && text === t(where)) return null;
-  if (!text) return null;
-  const cls = live ? `chip ${live.tone}` : SYNC_CONNECTED ? 'chip' : 'chip calm';
-  return <p class={offline ? `${cls} offline-chip` : cls} role="status" data-testid="sync-chip">{offline && <Icon name="offline" size="var(--icon-sm)" />}<span>{text}</span></p>;   // dt-8 (64): offline = a floating chip with an icon, it does not push the page down
+  if (!text || (unlessBar && appBars.value > 0)) return null;
+  const tone = lineTone(live?.tone, SYNC_CONNECTED, offline);
+  return <p class={`ds-appbar-sub ds-appbar-sync ${tone}`} data-tone={tone} role="status" data-testid="sync-chip">{offline && <Icon name="offline" size="var(--icon-sm)" />}<span>{text}</span></p>;   // dt-8 (64): offline = a line in the flow with an icon (hata-57: it never floats over the title)
 }
 
 /** The wording under a saved worker record: with a live sync «saved, will be sent when there is signal»; without it the older, calmer line. */

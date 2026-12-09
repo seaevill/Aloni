@@ -1,6 +1,7 @@
 import { useEffect } from 'preact/hooks';
 import { t } from '../i18n';
 import { applyNow, dbBlocked, needRefresh, offlineReady } from '../pwa/update';
+import { noteLive } from './Toast';
 
 /** The «ready offline» note shows for this long, then goes by itself. */
 const OFFLINE_NOTE_MS = 4000;
@@ -17,6 +18,8 @@ export function UpdateBar() {
     document.addEventListener('pointercancel', dismiss, { capture: true, once: true });
     return () => { clearTimeout(timer); document.removeEventListener('click', dismiss, { capture: true }); document.removeEventListener('pointercancel', dismiss, { capture: true }); };
   }, [offlineReady.value]);
+  const noteShown = offlineReady.value && !needRefresh.value;
+  useEffect(() => { noteLive.value = noteShown ? t('pwa.offline') : ''; return () => { noteLive.value = ''; }; }, [noteShown]);   // dv-23: role="note" is read by no screen reader; the one live region says it
   return (
     <>
       {needRefresh.value && (
@@ -25,8 +28,8 @@ export function UpdateBar() {
           <button class="btn secondary" data-testid="update-apply" onClick={applyNow}>{t('pwa.update.apply')}</button>
         </p>
       )}
-      {offlineReady.value && !needRefresh.value && (
-        <p class="chip calm offline-note" role="note" data-testid="offline-ready">{t('pwa.offline')}</p>
+      {noteShown && (
+        <p class="chip calm offline-note" data-testid="offline-ready">{t('pwa.offline')}</p>
       )}
       {dbBlocked.value !== undefined && <p class="chip" role="alert" data-testid="db-blocked">{t('pwa.blocked')}</p>}
     </>

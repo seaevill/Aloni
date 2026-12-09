@@ -8,6 +8,8 @@ import { logRefused } from './useSubmit';
 export const UNDO_MS = 5000;
 interface ToastState { text: string; onUndo: () => Promise<void> | void; commit?: () => Promise<void> | void; where?: boolean; failed?: boolean }
 const toast = signal<ToastState | null>(null);
+/** dv-23: the one place the app speaks to a screen reader without a toast on screen: a note with no button of its own («ready offline», UpdateBar) says its words here, so every notification is read by the same live region. */
+export const noteLive = signal('');
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 function schedule(text: string, onUndo: () => Promise<void> | void, ms: number, commit?: () => Promise<void> | void, where?: boolean, failed?: boolean): void {
@@ -40,7 +42,11 @@ export function Toast() {
   const whereKey = s?.where ? savedWhereNow() : undefined;
   return (
     <>
-      <div class="sr-only" aria-live="polite" aria-atomic="true" data-testid="toast-live">{!s?.failed && s?.text}{whereKey && ` ${t(whereKey)}`}</div>
+      <div class="sr-only" role="status" aria-live="polite" aria-atomic="false" data-testid="toast-live">
+        <span>{noteLive.value}</span>
+        <span>{!s?.failed && s?.text}</span>
+        <span>{whereKey && t(whereKey)}</span>
+      </div>
       {s && (
         <div class="toast" data-testid="toast" onFocusIn={pause} onFocusOut={resume}>
           <span role={s.failed ? 'alert' : undefined} data-testid={s.failed ? 'toast-failed' : undefined}>{s.text}{whereKey && <small class="toast-where" data-testid="toast-saved-where">{t(whereKey)}</small>}</span>

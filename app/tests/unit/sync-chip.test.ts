@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { syncChip, type ChipInput } from '../../src/sync/chip';
+import { lineTone, syncChip, type ChipInput } from '../../src/sync/chip';
 
 // B5: the sync chip says only what the code really knows: the last round that WORKED (its clock time), offline, how many records wait, and that the last round failed.
 const NOW = Date.parse('2026-11-21T14:33:00Z');
@@ -88,3 +88,23 @@ describe('the sync chip with a stuck hold (hata-98)', () => {
   });
 });
 
+
+// dv-23: the tone of the line. Offline alone and offline with records waiting are neutral; a real problem stays warn even offline.
+describe('the tone of the sync line (dv-23)', () => {
+  const tone = (over: Partial<ChipInput>) => lineTone(say({ online: false, ...over })?.tone, true, true);
+  it('plain offline and offline with a waiting queue are neutral (never amber or red)', () => {
+    expect(tone({})).toBe('neutral');
+    expect(tone({ pending: 3, lastOk: '2026-11-21T14:32:10Z' })).toBe('neutral');
+  });
+  it('a real problem stays warn offline: refused, failed, signed out with records waiting', () => {
+    expect(tone({ rejected: 1 })).toBe('warn');
+    expect(tone({ failed: true })).toBe('warn');
+    expect(tone({ signedOut: true, pending: 2 })).toBe('warn');
+  });
+  it('online keeps the chip tone; with a server but no live view the old amber stays; with no server it is calm', () => {
+    expect(lineTone('ok', true, false)).toBe('ok');
+    expect(lineTone(undefined, true, false)).toBe('warn');
+    expect(lineTone(undefined, false, false)).toBe('calm');
+    expect(lineTone(undefined, false, true)).toBe('neutral');
+  });
+});

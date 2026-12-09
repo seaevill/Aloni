@@ -202,7 +202,7 @@ export function WorkerApp() {
         </div>
         <Bell id={`worker-${text(me.id)}`} />
       </div>
-      {!online.value && <p class="chip offline-chip" role="status" data-testid="worker-offline"><Icon name="offline" size="var(--icon-sm)" /><span>{t('sync.offline')}</span></p>}
+      {!online.value && <p class="chip offline-chip" data-tone="neutral" role="status" data-testid="worker-offline"><Icon name="offline" size="var(--icon-sm)" /><span>{t('sync.offline')}</span></p>}
       {refused.length > 0 && <p class="msg error" role="alert" data-testid="worker-refused"><strong>{refusedLine}</strong><br />{t('rejected.fix.tell_owner')}</p>}
       {!real && <h2>{t('worker.choose')}</h2>}
       {!real && <div class={people.length === 2 ? 'seg two big' : 'seg big'}>{people.map((w) => <button key={w.id} aria-pressed={w.id === me.id} onClick={() => workerView.value = w.id}>{text(w.name)}</button>)}</div>}
