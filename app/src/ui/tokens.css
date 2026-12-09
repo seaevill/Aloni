@@ -47,3 +47,8 @@ html[data-sun] { --bg:#ffffff; --card:#ffffff; --fg:#000000; --muted:#000000; --
 @media (max-width:359px) { main .seg button.pick.dated { grid-column:1 / -1; } } /* hata-102: a chip with a date in its text takes the whole row (its «Πέμ 10 Δεκ,» unit is wider than half a row at 320 px) */
 @media (max-width:359px) { main .seg.days { grid-template-columns:repeat(2,minmax(0,1fr)); } } /* dv-25: a 320 px phone: the job form day chips are two rows of two, so no word is broken (`main` makes it win over styles.css) */
 @media (max-width:359px) { html[data-sun] nav.tabs button { font-size:calc(var(--fs-14) / 1.125); padding-inline:var(--sp-2); } html[data-sun] nav.tabs .lbl { white-space:nowrap; } }
+/* hata-156: Daylight mode at 320 px. (1) The sticky bar holds title + «ΕΠΙΔΕΙΞΗ» chip + two 64 px buttons; the title got what was left and broke inside its word («Σήμε/ρα»). While the chip is shown the title keeps its word whole (never wraps, never shrinks); a bar without the chip is left as it was (Χωράφια would then push its count button 1 px sideways). (2) The «Χωρίς φύτευση» line leaves the «＋» column free, so the button never rests on the end of its text. */
+@media (max-width:359px) {
+  html[data-sun] .ds-appbar:has(.ds-appbar-chip[data-shown="yes"]) .ds-appbar-title { flex:none; overflow-wrap:normal; white-space:nowrap; }
+  html[data-sun] main .cut-empty { padding-inline-end:var(--tap); }
+}
