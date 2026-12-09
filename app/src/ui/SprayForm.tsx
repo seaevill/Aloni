@@ -106,6 +106,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const plantingLabel = (p: Row): string => t('spray.planting', { crop: tileText(p), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
   const toggle = (id: string) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
   const unitText = text(product?.unit);
+  const lotQtyCopy = lotKey && totalHint && ((perStr === 'l' && unitText === 'L') || (perStr === 'kg' && unitText === 'kg')) ? formatQty(totalHint.total) : undefined;
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
 
   const ordered = orderProducts(live(products), live(labels), chosen[0]?.crop_id);   // ev-40: signed label for the chosen crop first, fertilisers apart; an order only, nothing leaves the list
@@ -182,6 +183,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
           <input class="input" value={qty} inputMode="decimal" autoComplete="off" disabled={qtyUnknown} data-testid="spray-qty" onInput={(e) => setQty((e.target as HTMLInputElement).value)} />
         </label>
       )}
+      {lotQtyCopy !== undefined && !qtyUnknown && <button class="btn secondary" data-testid="spray-qty-calc" onClick={() => setQty(lotQtyCopy)}>{lotQtyCopy} {perStr}</button>}   {/* ev-40 (2/2): a tap copies the hint's own total (area × the dose the person typed) into the quantity box, digit for digit; it never touches the dose, never fires by itself, and shows only when the dose unit is the lot's own unit (no conversion) */}
       {lotKey && <label class="field check"><input type="checkbox" checked={qtyUnknown} data-testid="spray-qty-unknown" onChange={(e) => { const on = (e.target as HTMLInputElement).checked; setQtyUnknown(on); if (on) setQty(''); }} />{t('spray.qty.unknown')}</label>}
       <details class="fold spray-more" data-testid="spray-more" open={moreOpen || hasOptional} onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}>
         <summary>{t('ui.spray.more')}</summary>
