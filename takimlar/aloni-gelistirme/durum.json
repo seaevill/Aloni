@@ -113,9 +113,13 @@
       "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1209 (bf107aa). Escape yalnız en üstteki DetailSheet'i kapatır (ds/DetailSheet.tsx içinde modül düzeyi açık sayfa listesi). Sayfa kilidinin erken kalkması ayrı iş oldu: hata-154.",
+        "pr": 1209
+      },
       "gosterim": false
     },
     {
@@ -170,6 +174,62 @@
       "id": "ev-64",
       "baslik": "[Bakım, küçük parçalar] (1) Αρχείο ψεκασμών yükseklik bütçesi spec içinden `screen-heights.json`'a (WebKit sayısı CI'dan, #1198); (2) Αποθήκη WebKit `stock.height` 6613 değeri CI ölçümüyle düşürülsün (#1199); (3) iş formunda `jobDays` bir kez hesaplansın + iş formu için axe e2e (#1194); (4) işçi ekranındaki `.offline-note` varyantına yatay `env()` (#1197); (5) Πληροφορίες gizlilik kartındaki ~35 px boş şerit (#1205); (6) Εργάτες davet bloğunun yerleşimi `live` projesinde ölçülsün (#1201). Her biri ayrı küçük PR.",
       "kaynak": "Bekçi SHOULD/NIT'leri (2026-12-08)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "hata-154",
+      "baslik": "[Hata, küçük] İç içe iki DetailSheet'te üstteki kapanınca sayfa kilidi (body.ds-sheet-open) alttaki hâlâ açıkken kalkıyordu; arkadaki sayfa kayabiliyordu.",
+      "kaynak": "#1209 geliştirici notu ve bekçi (2026-12-08)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1210 (e3a14f8). Kilit yalnız son açık sayfa kapanınca kalkar (openSheets boş). Önce kırmızı test.",
+        "pr": 1210
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-155",
+      "baslik": "[Hata, küçük] #1208 sonrası Güneş modunda 320 px'te Σήμερα ekranı 2,5 px taşıyordu (serbest kesim satırının ilk satırı kırılmıyordu; Chromium).",
+      "kaynak": "Sağ kolun ölçümü, #1208 sonrası (2026-12-09)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1213 (79b7f72). 360 px altında serbest satırın ilk satırı yeniden kırılabilir (çip kendi satırına); 375 px ve üstü değişmedi; hata-71-sun-320 yeşil.",
+        "pr": 1213
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-156",
+      "baslik": "[Hata, küçük, görünüm] Güneş modunda 320 px'te «Σήμερα» başlığı kelime ortasından kırılıyor ve FAB bir «Χωρίς φύτευση» satırının sonunu örtüyor. Önce kırmızı test (320 px, Güneş modu: başlık tek kelime bütün, FAB hiçbir satır metniyle kesişmez), sonra düzeltme. ~60 satır.",
+      "kaynak": "#1213 bekçi gözlemi (2026-12-09)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "ev-65",
+      "baslik": "[Bakım, küçük parçalar; bekçi SHOULD/NIT'leri] (1) İşçi «Έχουν γίνει» listesinin sırası için bileşen/e2e testi: WorkerApp.tsx'teki newestFirst(...) çağrısı kaldırılınca bugün hiçbir test kırmızı olmuyor (#1214); (2) docs/design/v2/PLAN.md §8 #30 / S13b «önce veri notu» metni hata-65 sırasıyla (Επανείσοδος başlığın hemen altında) uyumlu yazılsın (#1214); (3) farm-crops: reddedilen okuma testi (eski sıra) ve gerçek çiftliğin ekimi Demo'nun ürün kimliğine işaret eden test (#1215); (4) işçi kartında uzun doz/birim metninin 320 px'te sayı ile birimi ayırmadığını gösteren test (#1216); (5) Ρυθμίσεις yedek onayı açıkken geçici ikinci birincil düğme için test ve dt-6-icons'ta data-tone iddiası (#1218). Her biri ayrı küçük PR; hiçbir test gevşetilmez.",
+      "kaynak": "Bekçi SHOULD/NIT'leri #1214, #1215, #1216, #1218 (2026-12-09)",
       "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
@@ -2147,12 +2207,12 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-02",
-        "sonuc": "İkinci denetim A05 (06_ISCI_UX): işçi ekranı ilk iş ≤ 450 px, sayfa ≤ 2.000 px (ölçüm 3.146 / 1.212). Yalnız önizleme hazırlanabilir; görev türleri K4'e bağlı.",
-        "pr": null
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1214 (c99cb2d). İlk tur RED (WebKit satırları, hi-print bozuk, DECISIONS satırı eksik), düzeltme turunda giderildi. İşçi tek ekran: sekme yok; başlık → Επανείσοδος → veri notu → işler; iki 72 px düğme «Συγκομιδή» / «Σημείωση». worker.worker-data 287 → 332 px (DECISIONS satırı), diğer işçi anahtarları düştü. Dikkat: «ilk iş ≤ 450 px» ve «sayfa ≤ 2.000 px» ölçütleri Demo'ya özgü şerit ve seçici çıkarılarak tutuyor (giriş yapmış işçide bunlar yok); Demo'daki ham değerler: Hintçe ilk iş 501 px, sayfa 2.045 / 2.164 px. hata-65 sırası korundu; PLAN metni düzeltilecek (ev-65).",
+        "pr": 1214
       },
       "gosterim": true
     },
@@ -2163,9 +2223,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1216 (74535f1). İşçi düğmesi «Παρατήρηση» (sözlük), form başlığı = düğme etiketi, Hintçe h1/h2 satır aralığı 1,3, iş kartında doz satırı 17 px kalın. Doz metni, birim ve yuvarlama aynı: bekçinin iki güvenlik mutasyonu (yuvarlama, birim düşürme) yeni testte kırmızı. Hintçe karşılık Bora'da.",
+        "pr": 1216
+      },
       "gosterim": true
     },
     {
@@ -2175,9 +2239,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Geliştiriciye verildi (2026-12-09 gece, 1. parça: alt sayfa kabuğu).",
+        "pr": null
+      },
       "gosterim": true
     },
     {
@@ -2203,12 +2271,12 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-08",
-        "sonuc": "Geliştiriciye verildi (2026-12-08 akşam).",
-        "pr": null
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1208 (84ad709). İlk tur RED (WebKit screen-heights +28 px; `gateOf.ok` kanıtsızdı), düzeltme turunda giderildi. Σήμερα Κοπή bloğunda serbest satırdaki «Κοπή» düğmesi hasat formunu o ekim seçili açar; form açılışta yeniden denetler (planlı değil, harvestGate tamam, Επανείσοδος yok), işçi ve varış yeri hiç seçilmez. Sahip hasatı 6 → 5 dokunuş. tr «Kes» / en «Cut» Bora'da.",
+        "pr": 1208
       },
       "gosterim": true
     },
@@ -2238,9 +2306,9 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-08",
-        "sonuc": "Üç parça birleşti: Εργάτες #1201 (10fafad), Ημερολόγιο σεζόν #1204 (61ba783; 10 bitkinin 12 ay metni main ile aynı), Πληροφορίες #1205 (7d159f0; yasal metin iki derlemeden birebir aynı, sayfa +146 px). Kalan: Ρυθμίσεις (dv-30 ve dv-33 ile) ve boşalan *-v2.css dosyalarının silinmesi.",
-        "pr": 1205
+        "tarih": "2026-12-09",
+        "sonuc": "4. parça birleşti: #1218 (d870882). Ρυθμίσεις Card + Status çipleri + görünüm başına tek birincil düğme (giriş varsa Demo ikincil); 5 ölü CSS değişkeni silindi, `--leaf` contrast.test için kaldı. Sayfa 3.886 → 4.200 px (kartların iç boşluğu; bütçeli ekran değil). Kalan: hiçbir *-v2.css boşalmadı (12'si de canlı ekranlarda), eski değişken adlarının süpürülmesi (yüzlerce okuma) ayrı dilim(ler).",
+        "pr": 1218
       },
       "gosterim": true
     },
@@ -2266,12 +2334,12 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-08",
-        "sonuc": "Geliştiriciye verildi (2026-12-08 akşam).",
-        "pr": null
+        "tarih": "2026-12-09",
+        "sonuc": "İki parça birleşti: dv-30a #1207 (39f8e1b) Status bileşeni (simge + kelime + şekil, renk dördüncü; her çipte data-status; durum ve kelimeler aynı); dv-30b #1211 (f3d7d89) seçili sekme koyu mürekkep hapı + kalın etiket, her bekleme halkasında sayı + birim (küçük halkada «ημ.»). «ελεύθερο» ve «Λείπει αναμονή»/«άγνωστο» kelimeleri Bora'da.",
+        "pr": 1211
       },
       "gosterim": true
     },
@@ -2282,11 +2350,11 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-08",
-        "sonuc": "PR #1203 (2cf3aaa) bekçi RED: axe label-content-name-mismatch (tarihli kutucuk). Dürüst sonuç: sayfa 2.843 → 2.851 px, denetim 58 → 58 (hedef tutmadı). Düzeltme turu 1: erişilebilir ad + kaydet düğmesinin üstünde seçilen ekimlerin «ürün · tarla» listesi (yanlış tarla riski, sağ kol kararı) + birimin ekran okuyucuya söylenmesi.",
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1203 (a1a020b). İlk tur RED (axe label-content-name-mismatch); düzeltme turunda erişilebilir ad görünen yazıyla başlıyor («Ρόκα · Τρί 17 Νοε · Μεσαίο Χωράφι»), Kaydet'in üstünde seçilen ekimlerin «ürün · tarla» listesi (yanlış tarla riski), birim ekran okuyucuya söyleniyor. Dürüst sonuç: sayfa 2.843 → 2.851 px; ~2.200 px hedefi ürün listesi ve tarih satırları olmadan tutmuyor (kapsam sorusu Bora'da).",
         "pr": 1203
       },
       "gosterim": true
@@ -2310,9 +2378,13 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1212 (fb1a6df), ikinci çağrıda. Kural listesi: üstte bir cümle, satırda ad + Status çipi; imzasız kural satır başına görünür kalır («Χωρίς υπογραφή γεωπόνου», mevcut anahtar). 1.075 → 727 px; «~400 px» satır başı durumu gizlemeden olmuyor.",
+        "pr": 1212
+      },
       "gosterim": true
     },
     {
@@ -4237,7 +4309,11 @@
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "1. parça birleşti: #1215 (e92e440). Ταμείο → Έσοδο ürün listesinde çiftliğin ekili ürünleri önde (yalnız sıra; katalogdaki 17 ürünün hepsi listede; Demo ile gerçek çiftlik ayrı; okuma hata verirse eski sıra). Kalan: 2. parça (siparişten doldurma).",
+        "pr": 1215
+      }
     },
     {
       "id": "ev-50",
@@ -4356,9 +4432,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1217 (e1b033d), ikinci çağrıda. Saf fonksiyon money/statement.ts + okuma katmanı statement-load.ts; fiyatsız satır asla 0 değil ve toplanmaz; bakiye yalnız [from,to] içindeki satışları kapsar. İlk çağrıda bekçi üç hayatta kalan mutasyon buldu (birim fiyatta Math.round, tamsayı kontrolü, crops çiftlik filtresi); eklenen testlerle üçü de kırmızı. Henüz hiçbir ekranda kullanılmıyor.",
+        "pr": 1217
+      }
     },
     {
       "id": "ar-5b",
@@ -4367,9 +4447,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Başlamadı. ar-5a'nın bekçisinin üç sorusu Bora'da (önceki borç, «Πληρώθηκε» için gerçek ödeme günü, yalnız telefonda tutulan siparişler). Cevaptan önce ekran yapılmaz.",
+        "pr": 1217
+      }
     },
     {
       "id": "ar-4a",
@@ -4378,9 +4462,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Geliştiriciye verildi (2026-12-09 gece).",
+        "pr": null
+      }
     },
     {
       "id": "ar-4b",
@@ -5500,12 +5588,18 @@
     "2026-12-08 · #1198 Αρχείο ψεκασμών: ekrandaki taslak uyarısı sarımsı çip mi olsun, kırmızı mı kalsın? (Yazdırma ve CSV'de büyük harf ve aynı.) Cevaba kadar birleştirilmiyor.",
     "2026-12-08 · dv-17b: Αποθήκη kartında ruhsat no yoksa kısa görünür yazı «Χωρίς αρ. έγκρισης» eklensin mi?",
     "2026-12-08 · #1197 telefonda kontrol (karar değil): üst çubuk krem rengi okunur mu; «Φως ημέρας»ta beyaz oluyor mu; açılış rengi sayfa rengiyle aynı mı.",
-    "2026-12-08 · «Hepsini» sözünün geniş okuması (pe-1'deki 50 işin hepsi): sağ kolun yorumu, Bora'nın tek satırlık teyidi bekleniyor."
+    "2026-12-08 · «Hepsini» sözünün geniş okuması (pe-1'deki 50 işin hepsi): sağ kolun yorumu, Bora'nın tek satırlık teyidi bekleniyor.",
+    "2026-12-09 · dt-10 (#1216): işçinin «Παρατήρηση» düğmesinin Hintçesi. Uygulamada «खेत में क्या देखा» («tarlada ne gördün»), sözlükte «निरीक्षण». Hangisi kalsın? Cevaba kadar uygulamadaki Hintçe değişmedi.",
+    "2026-12-09 · dv-22 (#1214): işçi ekranındaki iş başlığı bugün «Σημερινές δουλειές»; öneri el «Οι δουλειές μου» / hi «मेरे काम» / tr «İşlerim» / en «My jobs» (sözlükte yok; tasarım planındaki «Οι δουλειές μου» kararının işçi ekranındaki yeri, o kararla birlikte cevaplanabilir).",
+    "2026-12-09 · ar-5b öncesi (#1217 bekçi): (1) Müşteri dökümü önceki ödenmemiş borcu da taşısın mı, yoksa yalnız seçilen tarihler mi? (2) Uygulama gerçek ödeme gününü saklamıyor; sonradan ödenen satış satış gününde ödenmiş görünüyor. Bu yeterli mi, yoksa önce gerçek ödeme günü mü kaydedilsin (ayrı PR)? (3) Siparişleri yalnız telefonda tuttuğun oluyor mu, yoksa hepsi sunucuya mı gidiyor?",
+    "2026-12-08 · dv-30a (#1207): (1) «ελεύθερο» sözlükte yok (sözlükte «ελεύθερες (φυτεύσεις) – Χωρίς αναμονή»); çip mevcut kelimesini koruyor. (2) Bilinmeyen bekleme çipi Σήμερα'da «Λείπει αναμονή»; tasarım kağıdı «άγνωστο» istiyor. Bütün bilinmeyen çiplerde «Αναμονή: άγνωστο» olsun mu? (Güvenlik kelimesi, Bora'nın kararı.)",
+    "2026-12-08 · dv-24 (#1208): «Κοπή» düğmesinin tr «Kes» / en «Cut» karşılığı geliştiricinin seçimi (sözlükte kısa form yok). Onay ya da başka kelime (ör. «Hasat»).",
+    "2026-12-08 · dv-30b (#1211): küçük halka birimi el «ημ.» (uygulamada zaten var), tr «gün», en «day/days». Başka biçim istenirse söylenir."
   ],
   "gunluk": {
-    "tarih": "2026-12-08",
-    "kod_isi": 16,
-    "not": "Sağ kol (etkileşimli oturum) Bora'nın 2 ve 8 Aralık talimatlarıyla paralel çalıştı: 16 kod işi verildi (dv-27, ar-1a, ar-6a, dv-17, dv-25, dv-34, dt-9, dv-26, q-2m, q-3b, dv-28 ×3, dv-31, dv-30, dv-24; son ikisi henüz PR'sız) ve 5 düzeltme turu (#1192 resimler, #1194, #1195, #1198, #1203). SAĞ KOLUN YORUMU: `yogun_mod` sınırını (1 Aralık'tan sonra günde 4) zamanlayıcı koşuları için okudu ve bu oturumda Bora'nın talimatlarına dayanarak aştı; bunu Bora'ya sohbette (8 Aralık ~21:20 UTC) yazdı ve isterse günlük sınır koyabileceğini sordu. Bu sayaç zamanlayıcının da sayacıdır: bugün zamanlayıcı kod işi almaz."
+    "tarih": "2026-12-09",
+    "kod_isi": 19,
+    "not": "Sağ kolun sayımı (record94 #1206'dan bu kayda): 12 yeni PR (#1207–#1218) + 5 düzeltme/test turu (#1203 ikinci tur, #1208, #1212, #1214, #1217) + 2 koşu sürüyor (ar-4a, dv-23). Zamanlayıcının günlük sınırı (yogun_mod) zamanlayıcı koşularına aittir."
   },
   "son_kosu": {
     "tarih": "2026-12-08",

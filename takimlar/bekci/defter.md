@@ -302,3 +302,9 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-08 (#1203) Görünen yazı ile erişilebilir adı ayıran değişiklikte ekranın bütün axe spec'lerini ve ikiz-veri durumunu ara.
 - 2026-12-08 (#1205) Yasal ya da gizlilik metnine dokunan görsel bir PR'da iki derlemeden aynı veriyle innerText dökümü iste.
 - 2026-12-08 (genel) Ana checkout'ta asla checkout yapma ve dosya bırakma; denetimi kendi geçici worktree'nde yap, süreçleri PID ile kapat.
+- 2026-12-09 (#1208) Ön seçimle açılan formda her kapı için ayrı kaçış testi iste; «kapı kontrol ediliyor» iddiasını mutasyonla kanıtla.
+- 2026-12-09 (#1214) Bir yardımcı yalnız birim testliyse çağrısını kaldırıp ekran testlerinin hâlâ yeşil olup olmadığına bak (newestFirst).
+- 2026-12-09 (#1215) Kırmızı-önce kanıtını Demo'nun zaten sıralı verisiyle değil, sıranın gerçekten değiştiği veriyle iste.
+- 2026-12-09 (#1216) Doz satırına dokunan görsel PR'da yuvarlama ve birim düşürme mutasyonlarını ayrı ayrı dene; mevcut testlerin birimi yakalayıp yakalamadığını yaz.
+- 2026-12-09 (#1217) ONAY verirken hayatta kalan mutasyonları açıkça listele; sağ kol birleştirmeden önce test ile kapatabilir.
+- 2026-12-09 (#1218) «Hiçbir şey kaybolmadı» iddiasını iki derlemeden kontrol dökümü (testid, sınıf, metin) ile kanıtla; veri silme akışında düğme sırası ve sınıfını ayrıca karşılaştır.
