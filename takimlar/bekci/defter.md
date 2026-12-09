@@ -308,3 +308,11 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-09 (#1216) Doz satırına dokunan görsel PR'da yuvarlama ve birim düşürme mutasyonlarını ayrı ayrı dene; mevcut testlerin birimi yakalayıp yakalamadığını yaz.
 - 2026-12-09 (#1217) ONAY verirken hayatta kalan mutasyonları açıkça listele; sağ kol birleştirmeden önce test ile kapatabilir.
 - 2026-12-09 (#1218) «Hiçbir şey kaybolmadı» iddiasını iki derlemeden kontrol dökümü (testid, sınıf, metin) ile kanıtla; veri silme akışında düğme sırası ve sınıfını ayrıca karşılaştır.
+- 2026-12-09 (#1220) Bir izlenebilirlik kaydında okunamayan zamanı «yok» değil «bilinmiyor» say; sessiz boş liste bir güvenlik bulgusudur.
+- 2026-12-09 (#1222) Düzen düzeltmesini kaydırılmış durumda ve tüm sekmelerde belge scrollWidth ile ölç; mevcut testler kaydırmıyorsa kaçırırlar.
+- 2026-12-09 (#1223) Gürültü ayıklayan bir test değişikliğini, sızdırılmış gerçek bir kelimeyle «gevşemedi» diye kanıtla.
+- 2026-12-09 (#1227) Bir öğeyi kurtaran düzeltmenin yeni iniş yerini ölç; güvenlik yazısını çizilmiş satır olarak (getClientRects) karşılaştır, kutu yetmez.
+- 2026-12-09 (#1228) Bir güvenlik kazancının dokunma hedefi bedelini adım adım say ve main ile karşılaştır; bedeli NIT ve Bora sorusu olarak yaz.
+- 2026-12-09 (#1229) Görev metnindeki bir mekanizmanın veri modelinde gerçekten var olup olmadığını şema, phone-columns ve migration'larla doğrula.
+- 2026-12-09 (#1232) Geliştiricinin yükseklik sayılarını aynı derlemede kendin tekrarla; tekrarlanamazsa yaz.
+- 2026-12-09 (genel) Paylaşılan scratchpad kökünde joker silme yapma; yalnız kendi adlandırdığın klasörü kaldır. Kayıt dosyalarına yazma girişimi yok; sayaçları sağ kol tutar.
