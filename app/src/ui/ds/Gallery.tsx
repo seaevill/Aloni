@@ -89,6 +89,7 @@ export function Gallery() {
             <section data-testid="gallery-form">
               {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <label class="field" key={n}><span class="ds-muted">Field {n}</span><input class="input" data-testid={`gallery-field-${n}`} /></label>)}
               <SheetActions><button type="button" class="btn" data-testid="gallery-form-save">Save</button></SheetActions>
+              <p class="ds-muted" data-testid="gallery-after-bar">Note after the bar (Demo)</p>
             </section>
           </DetailSheet>
         )}

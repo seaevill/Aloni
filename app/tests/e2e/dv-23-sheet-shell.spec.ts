@@ -37,6 +37,7 @@ for (const [w, h] of [[320, 568], [375, 667]] as const) {
     await body.evaluate((e) => { e.scrollTop = 0; });
     expect(Math.abs((await rect(bar)).bottom - (await rect(body)).bottom)).toBeLessThanOrEqual(1);   // at the top of the form the bar already sits at the bottom edge of the sheet
     await lastFieldReachable(page, page.getByTestId('gallery-field-8'), w);
+    expect((await rect(page.getByTestId('gallery-after-bar'))).top).toBeGreaterThanOrEqual((await rect(bar)).bottom - 1);   // a line written after the bar is not drawn under it
     expect(await axeSerious(page)).toEqual([]);
     await page.getByTestId('sheet-close').click();
     await expect(sheet).toHaveCount(0);

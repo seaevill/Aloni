@@ -46,7 +46,7 @@ describe('the sticky action bar', () => {
   });
   it('inside a sheet the bar sticks to the bottom of the body; outside a sheet it draws nothing of its own', () => {
     expect(css).toMatch(/\.ds-sheet-actions \{ display:contents; \}/);
-    expect(css).toMatch(/\.ds-sheet-body \.ds-sheet-actions \{[^}]*position:sticky;[^}]*bottom:0/);
+    expect(css).toMatch(/\.ds-sheet-body \.ds-sheet-actions \{[^}]*position:sticky;[^}]*bottom:calc\(-1 \* var\(--sp-24\)\)/);
   });
   it('the body leaves room under a focused field for the bar', () => expect(css).toMatch(/\.ds-sheet-body \{[^}]*scroll-padding-bottom/));
   it('every Save of a form that a sheet can hold is inside <SheetActions> (escape attempt: a bare -save button)', () => {
