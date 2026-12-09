@@ -65,3 +65,39 @@ describe('scale: 34 · 28 · 20 · 17 · 16 · 14 px', () => {
     expect(css).toMatch(/input, select, textarea, button \{[^}]*font-variant-numeric:\s*tabular-nums/);
   });
 });
+
+// ev-65 (6): the worker floor of dv-32 (16 px everywhere, Hindi 18 px) hangs on ONE token, --worker-hi-text. Its value and its reach are pinned here; the e2e scan (dv-32-worker-card.spec.ts) measures the screen.
+const HI_SCOPE = ':lang(hi) [data-testid="worker-app"]';
+/** Every CSS rule whose body reads var(--worker-hi-text), with its selectors split on commas (comments dropped; rules inside @media are found too). */
+function hiTextRules(css: string): string[][] {
+  const flat = css.replace(/\/\*[\s\S]*?\*\//g, '');
+  return [...flat.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter((m) => /var\(\s*--worker-hi-text\s*\)/.test(m[2]!)).map((m) => m[1]!.split(',').map((s) => s.trim()));
+}
+/** The selectors that use the token but are NOT the Hindi worker app (or something inside it). */
+const offScope = (css: string): string[] => hiTextRules(css).flat().filter((sel) => !(sel === HI_SCOPE || sel.startsWith(`${HI_SCOPE} `)));
+
+describe('--worker-hi-text: the Hindi worker text size', () => {
+  it('is defined once, and is exactly 18 px', () => {
+    const defs = files('', /\.css$/).flatMap((f) => [...read(f).matchAll(/--worker-hi-text\s*:\s*([\d.]+)(rem|px)\s*[;}]/g)]);
+    expect(defs).toHaveLength(1);
+    expect(px(`${defs[0]![1]}${defs[0]![2]}`)).toBe(18);
+    expect(defs[0]![2], 'in rem, so Sun mode still scales it').toBe('rem');
+  });
+  it('is read only under :lang(hi) inside the worker app, in no other selector and in no .ts/.tsx inline style', () => {
+    const css = files('', /\.css$/);
+    const users = css.flatMap((f) => hiTextRules(read(f)).flat().map((s) => `${f}: ${s}`));
+    expect(users.length, 'the Hindi worker rule exists').toBeGreaterThanOrEqual(1);
+    expect(css.flatMap((f) => offScope(read(f)).map((s) => `${f}: ${s}`))).toEqual([]);
+    expect(files('', /\.(ts|tsx)$/).filter((f) => /worker-hi-text/.test(read(f)))).toEqual([]);
+  });
+  it('escape attempt: the scope check sees a use on .card, on a bare element, in a media query, next to a legal selector, and in a comma list; the legal rules pass', () => {
+    expect(offScope(`${HI_SCOPE} { font-size:var(--worker-hi-text); }`)).toEqual([]);
+    expect(offScope(`${HI_SCOPE} h2 { font-size:var(--worker-hi-text); }`)).toEqual([]);
+    expect(offScope('.card { font-size:var(--worker-hi-text); }')).toEqual(['.card']);
+    expect(offScope('body { --fs-16:var(--worker-hi-text); }')).toEqual(['body']);
+    expect(offScope('@media (max-width:400px) { :lang(hi) .card { font-size:var(--worker-hi-text); } }')).toEqual([':lang(hi) .card']);
+    expect(offScope(`${HI_SCOPE}, .card { font-size:var( --worker-hi-text ); }`)).toEqual(['.card']);
+    expect(offScope('[data-testid="worker-app"] { font-size:var(--worker-hi-text); }')).toEqual(['[data-testid="worker-app"]']);
+    expect(offScope(`/* ${HI_SCOPE} */ .x { font-size:var(--worker-hi-text); }`)).toEqual(['.x']);
+  });
+});

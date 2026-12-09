@@ -45,6 +45,25 @@ for (const [lng, hindi, min] of [['el', false, 16], ['hi', true, 18]] as const) 
     }
   });
 
+  // ev-65 (6): the scan above must really catch a small text. The probe size is fixed (15 px for el, 17 px for hi: one px under the floor), the scan limit is the one the test above uses, so a loosened limit turns this red.
+  const probePx = hindi ? 17 : 15;
+  test(`${lng}: escape attempt: a ${probePx} px text put on the worker screen is caught by the ${min} px scan${hindi ? ' (and the dose line stays the only 17 px exception)' : ''}`, async ({ page }) => {
+    test.setTimeout(90_000);
+    await worker(page, hindi);
+    const skip = hindi ? ['worker-dose'] : [];
+    expect(await smallText(page, min, skip), 'clean before the probe').toEqual([]);
+    await page.getByTestId('worker-app').evaluate((app, size) => {
+      const probe = document.createElement('span'); probe.dataset.testid = 'probe-small'; probe.textContent = 'probe'; probe.style.fontSize = `${size}px`; app.append(probe);
+    }, probePx);
+    const found = await smallText(page, min, skip);
+    expect(found.map((s) => s.id), 'the scan sees the probe').toEqual(['probe-small']);
+    expect(found[0]!.px).toBe(probePx);
+    if (hindi) {
+      await page.getByTestId('worker-dose').first().evaluate((dose) => { const p = document.createElement('span'); p.textContent = 'dose probe'; p.style.fontSize = '17px'; dose.append(p); });
+      expect((await smallText(page, min, skip)).map((s) => s.id), 'a 17 px text inside the dose line is the pinned exception, nothing else is').toEqual(['probe-small']);
+    }
+  });
+
   test(`${lng}: the own job card starts with the crop drawing and the big what-line; the product name is second; the dose line and the re-entry block are still there`, async ({ page }) => {
     await worker(page, hindi);
     const card = page.getByTestId('worker-job').first();
