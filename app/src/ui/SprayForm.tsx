@@ -106,6 +106,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const plantingLabel = (p: Row): string => t('spray.planting', { crop: tileText(p), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
   const toggle = (id: string) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
   const unitText = text(product?.unit);
+  const lotQtyCopy = lotKey && totalHint && ((perStr === 'l' && unitText === 'L') || (perStr === 'kg' && unitText === 'kg')) ? formatQty(totalHint.total) : undefined;
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
 
   const ordered = orderProducts(live(products), live(labels), chosen[0]?.crop_id);   // ev-40: signed label for the chosen crop first, fertilisers apart; an order only, nothing leaves the list
@@ -169,7 +170,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       {labelDose?.single && label && statusOf(label) === 'signed' && <button class="btn secondary" data-testid="spray-dose-same" onClick={() => { setDose(labelDose.min); setUnit(labelDose.unit); }}>{t('spray.label.same')}</button>}
       <span class="inbox dose-box"><input class="input" value={dose} inputMode="decimal" autoComplete="off" aria-labelledby="spray-dose-h" aria-describedby="spray-unit-shown" data-testid="spray-dose" onInput={(e) => setDose((e.target as HTMLInputElement).value)} /><span class="unit" id="spray-unit-shown" data-testid="spray-unit-shown">{unit !== undefined ? t(UNIT_KEYS[unit]) : ''}</span></span>
       <div class="seg two spray-choices" role="group" data-testid="spray-units" aria-label={t('spray.unit')}>{DOSE_UNITS.map((u) => <button key={u} aria-pressed={unit === u} onClick={() => setUnit(u)}>{t(UNIT_KEYS[u])}</button>)}</div>
-      {totalHint && <p class="muted" data-testid="spray-total-hint">{t('spray.hint.total', { area: formatQty(totalHint.area), dose: formatQty(totalHint.dose), u: totalHint.u, total: formatQty(totalHint.total) })}</p>}
+      {totalHint && <p class="muted" id="spray-total-hint" data-testid="spray-total-hint">{t('spray.hint.total', { area: formatQty(totalHint.area), dose: formatQty(totalHint.dose), u: totalHint.u, total: formatQty(totalHint.total) })}</p>}
       {productId && (myLots.length > 0 || lots.failed) && (
         <>
           <h2>{t('spray.lot')}</h2>
@@ -182,6 +183,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
           <input class="input" value={qty} inputMode="decimal" autoComplete="off" disabled={qtyUnknown} data-testid="spray-qty" onInput={(e) => setQty((e.target as HTMLInputElement).value)} />
         </label>
       )}
+      {lotQtyCopy !== undefined && !qtyUnknown && <button class="btn secondary" data-testid="spray-qty-calc" aria-describedby="spray-total-hint" onClick={() => setQty(lotQtyCopy)}>{lotQtyCopy} {perStr}</button>}   {/* ev-40 (2/2): a tap copies the hint's own total (area × the dose the person typed) into the quantity box, digit for digit; it never touches the dose, never fires by itself, and shows only when the dose unit is the lot's own unit (no conversion) */}
       {lotKey && <label class="field check"><input type="checkbox" checked={qtyUnknown} data-testid="spray-qty-unknown" onChange={(e) => { const on = (e.target as HTMLInputElement).checked; setQtyUnknown(on); if (on) setQty(''); }} />{t('spray.qty.unknown')}</label>}
       <details class="fold spray-more" data-testid="spray-more" open={moreOpen || hasOptional} onToggle={(e) => setMoreOpen((e.target as HTMLDetailsElement).open)}>
         <summary>{t('ui.spray.more')}</summary>
