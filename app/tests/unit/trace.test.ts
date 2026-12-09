@@ -31,7 +31,7 @@ describe('traceLot', () => {
     expect(t.harvest).toMatchObject({ id: HID, day: '2026-11-20', crates: 12 });
     expect(t.planting).toMatchObject({ id: 'pl', sownOn: '2026-10-01' });
     expect(t.parcel).toEqual({ id: 'pa', name: 'North', osde: 'OSDE-9', kaek: '123456789012' });
-    expect(t.sprays).toEqual([{ id: 's1', at: '2026-11-10T06:00:00Z', day: '2026-11-10', productId: 'pq', product: 'Prod Q', regNo: '12345', phi: { state: 'over', endsAt: '2026-11-13T06:00:00Z' } }]);
+    expect(t.sprays).toEqual([{ id: 's1', at: '2026-11-10T06:00:00Z', day: '2026-11-10', timeKnown: true, productId: 'pq', product: 'Prod Q', regNo: '12345', phi: { state: 'over', endsAt: '2026-11-13T06:00:00Z' } }]);
     expect(t.destination).toEqual({ kind: 'direct', receiver: 'Client A', day: '2026-11-20' });
   });
   it('the lot code is read case-insensitively and trimmed; an empty or unknown code finds nothing', () => {
@@ -106,7 +106,38 @@ describe('traceLot', () => {
     });
   });
 
+  describe('unreadable times are never dropped', () => {
+    const unk = { state: 'unknown' };
+    it('escape attempt: a spray time «garbage» or missing stays listed as time-unknown with an unknown PHI', () => {
+      const bad = ok(base({ sprays: [spray({ sprayed_at: 'garbage' })] })).sprays;
+      expect(bad).toEqual([expect.objectContaining({ id: 's1', timeKnown: false, day: undefined, phi: unk })]);
+      const { sprayed_at: _gone, ...none } = spray();
+      expect(ok(base({ sprays: [none as Row] })).sprays).toEqual([expect.objectContaining({ id: 's1', at: undefined, timeKnown: false, phi: unk })]);
+    });
+    it('an unreadable harvest time keeps the lot and lists EVERY linked spray as time-unknown (no silent empty list)', () => {
+      const t = ok(base({ harvests: [harvest({ harvested_at: 'bad' })], sprays: [spray(), spray({ id: 's2', sprayed_at: '2020-01-01T00:00:00Z' })] }));
+      expect(t.harvest.day).toBeUndefined();
+      expect(t.destination.day).toBeUndefined();
+      expect(t.sprays.map((s) => [s.id, s.timeKnown, s.phi])).toEqual([['s2', false, unk], ['s1', false, unk]]);
+    });
+    it('readable sprays come first, time-unknown ones last', () => {
+      expect(ok(base({ sprays: [spray({ id: 'a', sprayed_at: 'garbage' }), spray({ id: 'b' })] })).sprays.map((s) => s.id)).toEqual(['b', 'a']);
+    });
+  });
+
+  it('the parcel row\'s ΚΑΕΚ wins over the one typed on the phone', () => {
+    expect(ok(base({ parcels: [{ id: 'pa', farm_id: F, name: 'North', kaek: '111111111111' }], kaek: { pa: '222222222222' } })).parcel?.kaek).toBe('111111111111');
+    expect(ok(base({ parcels: [{ id: 'pa', farm_id: F, name: 'North' }], kaek: { pa: '222222222222' } })).parcel?.kaek).toBe('222222222222');
+  });
+
   describe('where the crates went', () => {
+    it('a harvest at 22:30Z is already the NEXT Athens day: day, window end and destination follow it', () => {
+      const d = base({ harvests: [harvest({ harvested_at: '2026-11-20T22:30:00Z' })], sprays: [spray({ id: 'a', sprayed_at: '2026-08-23T10:00:00Z' }), spray({ id: 'b', sprayed_at: '2026-08-22T10:00:00Z' })] });
+      const t = ok(d);
+      expect(t.harvest.day).toBe('2026-11-21');
+      expect(t.destination.day).toBe('2026-11-21');
+      expect(t.sprays.map((s) => s.id)).toEqual(['a']);   // 21 Nov - 90 days = 23 Aug (a is in, b is day 91); by the UTC day the window would start 22 Aug
+    });
     it('store: the day is the harvest day and no receiver is carried', () => {
       expect(ok(base({ destinations: { [HID]: { d: 'store', name: 'x' } } })).destination).toEqual({ kind: 'store', day: '2026-11-20' });
     });
@@ -128,6 +159,18 @@ describe('traceLot', () => {
     it('a Demo spray carrying a REAL job id is not counted either', () => {
       const d = base({ sprays: [...base().sprays, spray({ id: 'ds', farm_id: DEMO_FARM_ID, sprayed_at: '2026-11-11T06:00:00Z' })] });
       expect(ok(d).sprays.map((s) => s.id)).toEqual(['s1']);
+    });
+    it('a Demo link row and a Demo job row with the real ids point at the real planting: the real spray is still the only one, and a Demo cancelled job cannot hide it', () => {
+      const d = base({
+        links: [...base().links, { id: 'dl', farm_id: DEMO_FARM_ID, job_id: 'dj', planting_id: 'pl' }],
+        jobs: [...base().jobs, { id: 'j1', farm_id: DEMO_FARM_ID, status: 'cancelled' }, { id: 'dj', farm_id: DEMO_FARM_ID, status: 'done' }],
+        sprays: [...base().sprays, spray({ id: 'ds', job_id: 'dj', sprayed_at: '2026-11-11T06:00:00Z' })],   // a REAL-farm spray on a job that exists only as a Demo link
+      });
+      expect(ok(d).sprays.map((s) => s.id)).toEqual(['s1']);
+    });
+    it('a Demo link to the real planting is not followed (real spray on that Demo-only job id)', () => {
+      const d = base({ links: [{ id: 'dl', farm_id: DEMO_FARM_ID, job_id: 'j1', planting_id: 'pl' }] });
+      expect(ok(d).sprays).toEqual([]);
     });
     it('a Demo label, product or parcel under the real ids is not used', () => {
       const d = base({
