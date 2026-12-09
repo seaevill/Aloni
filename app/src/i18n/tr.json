@@ -808,7 +808,7 @@
   "loads.store.unknown": "bilinmiyor",
   "loads.nocut": "Kesilemeyenler: {names}",
   "loads.unmarked": "İşaretlenmemiş bugünkü yüklemeler: {n}",
-  "tomorrow.noimport": "Yarının siparişlerini görmek için Κλούβες yedeğini yükleyin (Παραγγελίες → Διαθέσιμες κλούβες).",
+  "tomorrow.noimport": "Yarının siparişlerini görmek için Κλούβες yedeğini yükleyin (Siparişler → Mevcut kasalar).",
   "tomorrow.none": "Yarın için sipariş yok.",
   "tomorrow.supply": "Hazır ekim: {free} · beklemede (sayılmaz): {held} · bilinmeyen (sayılmaz): {unknown}",
   "tomorrow.unmapped": "Ürüne bağlanmamış {n} ürün yukarıda görünmüyor.",

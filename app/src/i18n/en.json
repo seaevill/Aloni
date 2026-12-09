@@ -808,7 +808,7 @@
   "loads.store.unknown": "unknown",
   "loads.nocut": "Can’t be cut yet: {names}",
   "loads.unmarked": "Today’s loads not marked yet: {n}",
-  "tomorrow.noimport": "Load the Κλούβες backup (Παραγγελίες → Διαθέσιμες κλούβες) to see tomorrow's orders.",
+  "tomorrow.noimport": "Load the Κλούβες backup (Orders → Available crates) to see tomorrow's orders.",
   "tomorrow.none": "No orders for tomorrow.",
   "tomorrow.supply": "Ready plantings: {free} · on hold (not counted): {held} · unknown (not counted): {unknown}",
   "tomorrow.unmapped": "{n} products not linked to a crop are not shown above.",

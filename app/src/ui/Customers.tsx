@@ -20,7 +20,7 @@ import { BackBar } from './BackBar';
 import { Card, ListRow, SheetActions } from './ds';
 import { OrderLines, type OrderLine } from './CustomerOrderLines';
 
-// Άλλα → Πελάτες: the owner's customers (name, phone, note) and the orders he types for them. Everything stays on this phone, per farm; only the owner opens this screen. The orders go into the same shape the Κλούβες import
+// Παραγγελίες → Πελάτες: the owner's customers (name, phone, note) and the orders he types for them. Everything stays on this phone, per farm; only the owner opens this screen. The orders go into the same shape the Κλούβες import
 // uses, so «Αύριο φεύγουν» and the supply table read them.
 export interface Customer { id: string; name: string; phone: string; note: string }
 const key = (farm: string): string => `customers:${farm}`;

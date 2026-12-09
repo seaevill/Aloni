@@ -22,7 +22,7 @@ export const reopenParcelId = signal<string | undefined>(undefined);
 /** The line on Σήμερα about records to complete opens «Αρχείο ψεκασμών» (inside Άλλα) directly. */
 export const openRegister = signal(false);
 
-/** The backup-age row on Σήμερα opens the backup page (Άλλα → settings) directly. */
+/** The backup-age row on Σήμερα opens the backup page (Άλλα → Ρυθμίσεις και σύνδεση → Αντίγραφο δεδομένων) directly. */
 export const openBackup = signal(false);
 
 // The address says where you are: #/<own|demo>/<tab>. A reload (or a cold start) comes back to the same farm and tab; the same is kept in the device-only setting `ui_state` when the address is empty.
