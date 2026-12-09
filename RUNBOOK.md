@@ -138,7 +138,7 @@ Görünüm yalnızca iki dosyada: `app/src/ui/tokens.css` (renk, ölçü, gölge
 
 ## 12c. Gerçek işçi denemesi – 8 satır (sahip telefonu + işçi telefonu; senkron AÇIK olmalı, §13)
 1. **Sahip:** Άλλα → **Εργάτες** → işçinin satırında **Email του εργάτη** → **Αποθήκευση πρόσκλησης**. Doğru: **«Η πρόσκληση αποθηκεύτηκε…»**
-2. **İşçi telefonu:** Safari → uygulama adresi → **Ana Ekrana Ekle** → aç → **Άλλα → Σύνδεση** → davet edilen e-posta → mailden kod. Doğru: yalnızca **Δουλειές / Συγκομιδή / Σημείωση**; Αποθήκη, fiyat, sipariş **yok**.
+2. **İşçi telefonu:** Safari → uygulama adresi → **Ana Ekrana Ekle** → aç → **Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση** → davet edilen e-posta → mailden kod. Doğru: yalnızca **Δουλειές / Συγκομιδή / Σημείωση**; Αποθήκη, fiyat, sipariş **yok**.
 3. **Sahip:** Σήμερα → **+ Ανάθεση δουλειάς** → işçiye bir ilaçlama işi ata. Doğru: iş **yalnızca o işçide** görünür (başkasının işi görünmez).
 4. **İşçi:** **Δουλειές** → **Έγινε** → başlangıç saatini yaz → onayla (10 saniye geri alma süresi). Doğru: **«Αποθηκεύτηκε…»**.
 5. **İşçi:** **Συγκομιδή** → ekimi seç → **+** ile kasa → **Καταγραφή**. Doğru: kayıt «Ποιος έκοψε» olarak **kendi adını** taşır. (İlaçlamadan sonra bekleme süresi bitmediyse hasat **kapalı** kalır: bu doğrudur.)
@@ -150,11 +150,11 @@ Görünüm yalnızca iki dosyada: `app/src/ui/tokens.css` (renk, ölçü, gölge
 Her satır: **Nerede → Ne yap → Doğru sonuç.** Farklıysa **dur**, ekran görüntüsünü Claude'a gönder. Parola ve gizli anahtarı hiçbir yere yazma. Veritabanına **elle SQL yapıştırmak yok**; Claude da üretime dokunmaz.
 **Önkoşullar (sırayla):** (a) 0033 ve 0034 **onaylı workflow** ile yüklendi ✔ (2026-11-20, run 44799478194); (b) §12b'deki 3 Cloudflare değişkeni girildi ve yeniden dağıtıldı (giriş ekranları açılır; senkron AÇILMAZ).
 1. **Supabase → Authentication → Sign In / Providers** → yalnızca **Email** açık, **Confirm email** açık, diğerleri kapalı → doğru: başka sağlayıcı yok.
-2. **Uygulama → Άλλα → Σύνδεση** → e-postan → «Αποστολή κωδικού» → mailden kod → «Σύνδεση» → doğru: e-postan görünür, sayfayı yenileyince girişli.
+2. **Uygulama → Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση** → e-postan → «Αποστολή κωδικού» → mailden kod → «Σύνδεση» → doğru: e-postan görünür, sayfayı yenileyince girişli.
 3. Aynı kartta **«Δημιουργία κτήματος»** sihirbazı çıkar → çiftlik adını yaz → düğmeye **bir kez** bas → doğru: «Το κτήμα δημιουργήθηκε». Çiftlik ve sahip üyeliği sunucuda kontrollü bir fonksiyonla oluşur; sihirbaz sonra kaybolur. (Sihirbaz çıkmazsa: 0034 yüklenmemiş demektir, dur.)
 4. **Άλλα → Πληροφορίες** → ad, adres, telefon → kaydet → doğru: «Αποθηκεύτηκε» (bunsuz davet düğmesi kapalı).
 5. **Άλλα → Εργάτες** → işçiyi ekle → **Πρόσκληση** → işçinin e-postası → doğru: «Η πρόσκληση αποθηκεύτηκε».
-6. **İşçi telefonu:** uygulama → **Άλλα → Σύνδεση** → kendi e-postası → kod → doğru: sihirbaz **çıkmaz** (davet otomatik kabul edilir); yalnızca «Δουλειές / Συγκομιδή / Σημείωση» ekranları görünür (Αποθήκη, fiyat, sipariş yok).
+6. **İşçi telefonu:** uygulama → **Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση** → kendi e-postası → kod → doğru: sihirbaz **çıkmaz** (davet otomatik kabul edilir); yalnızca «Δουλειές / Συγκομιδή / Σημείωση» ekranları görünür (Αποθήκη, fiyat, sipariş yok).
 7. **Sende:** bir iş ata (ilaçlama, ekim seç) → **işçide** «Έγινε» → doğru: işçide «Αποθηκεύτηκε», işi bitirme saati ileri değil.
 8. **İşçiyi uçak moduna al**, «Έγινε»'ye bas, sonra bağlantıyı aç → doğru: önce «περιμένει», sonra gönderildi (kaybolmaz). (Senkron sihirbazı §13'te; bu satır yalnızca sihirbaz açıldıktan sonra yapılır.)
 9. **Kontrol senin elinde:** Supabase → **Advisors → Security / Performance → Refresh** → doğru: «RLS Disabled in Public» uyarısı yok. Zincir kontrolü için RUNBOOK §15'teki salt okunur SQL'i **sen** dashboard'da çalıştır; sonucu yaz.
@@ -167,7 +167,7 @@ Her satır: **Nerede → Ne yap → Doğru sonuç.** Farklıysa **dur**, ekran g
  `VITE_SUPABASE_URL` = `https://jueedypyaxreudapabpr.supabase.co`
  `VITE_SUPABASE_PUBLISHABLE_KEY` = `sb_publishable_11leTWGybU2-Ae4d3u--aw_WKp4WnID`
 2. **Deployments** → son derlemede **Retry deployment** (ya da main'e yeni bir merge bekle).
- Doğru sonuç: uygulamada **Άλλα** altında «Σύνδεση» ve «Εργάτες → Πρόσκληση» görünür; **senkron açılmaz** (sihirbaza basana kadar hiçbir şey gönderilmez).
+ Doğru sonuç: uygulamada **Άλλα → Ρυθμίσεις και σύνδεση** altında «Σύνδεση» ve «Εργάτες → Πρόσκληση» görünür; **senkron açılmaz** (sihirbaza basana kadar hiçbir şey gönderilmez).
 3. **Geri alma:** üç değişkeni sil → Retry deployment → giriş ekranları yine kapalı.
 Sonra §12a'daki 10 satıra geç.
 
@@ -184,7 +184,7 @@ Her adımda: **Nerede** (ekran adı) → **Ne yap** → **Doğru sonuç**. Sonu�
  Ne yap: (a) **Sign In / Providers → Email**: açık; **Confirm email** açık; **Email OTP Length = 6**; Google/Apple vb. kapalı. (b) **URL Configuration**: **Site URL** = uygulamanın adresi (https://…); **Redirect URLs** listesine yalnızca aynı adres. (c) **Emails → Templates**: hem **Magic Link** hem **Confirm signup** şablonunda `{{ .ConfirmationURL }}` bağlantısını SİL ve yerine şunu yaz: `Giriş kodunuz: {{ .Token }}` (Yunanca: `Ο κωδικός σύνδεσης: {{ .Token }}`). (d) Menü adları değişmişse Supabase docs'ta «Email OTP» ara; Claude yalnızca `search_docs` ile bakar.
  Doğru sonuç: başka sağlayıcı açık değil; e-postada tıklanacak bağlantı yok, yalnızca 6 haneli kod var. Uygulamada kod ekranı «Στείλαμε κωδικό 6 ψηφίων…» der; «Νέος κωδικός» 60 sn sonra açılır.
 
-**2. Sahip hesabı** — Uygulama → **Άλλα → Σύνδεση** → e-posta → «Αποστολή κωδικού» → e-postadaki kod → «Σύνδεση».
+**2. Sahip hesabı** — Uygulama → **Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση** → e-posta → «Αποστολή κωδικού» → e-postadaki kod → «Σύνδεση».
  Ne yap: girince kartta **«Κωδικός κτήματος: …»** çıkar, kopyala. Supabase → **SQL Editor**'da (bir kez): `insert into farms(id, name) values ('<çiftlik kodu>', 'Bora''nın çiftliği'); insert into farm_members(farm_id, user_id, role) values ('<çiftlik kodu>', '<senin User UID>', 'owner');` (User UID: Authentication → Users). Telefonun çiftlik kodu ile sunucudaki aynı olmak zorunda.
  Doğru sonuç: giriş kartında e-postan görünür; sayfayı yenileyince hâlâ girişli.
 
@@ -196,7 +196,7 @@ Her adımda: **Nerede** (ekran adı) → **Ne yap** → **Doğru sonuç**. Sonu�
  Ne yap: işçi ekle (ör. «Δοκιμή») → altında **Πρόσκληση** → ikinci e-posta adresin → «Αποθήκευση πρόσκλησης».
  Doğru sonuç: «Η πρόσκληση αποθηκεύτηκε».
 
-**5. İşçi girişi** — başka telefon ya da gizli sekme → uygulama → **Άλλα → Σύνδεση** → ikinci e-posta → kod.
+**5. İşçi girişi** — başka telefon ya da gizli sekme → uygulama → **Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση** → ikinci e-posta → kod.
  Doğru sonuç: giriş olur, davet otomatik kabul edilir; işçi yalnızca «Δουλειές / Συγκομιδή / Σημείωση» ekranlarını görür (Αποθήκη, fiyat, sipariş yok).
 
 **6. İşçi ürün ekleyemiyor** — Supabase → **SQL Editor** (her şey `rollback`; `<işçi>` = Authentication → Users'ta işçinin User UID'i, `<çiftlik>` = farms tablosundaki id):
@@ -230,7 +230,7 @@ rollback;
 ## 13. Senkronu açma – 8 satır (her adımı sen yaparsın; gizli anahtar yazma)
 1. **Yedek:** Άλλα → **Αντίγραφο** (ya da sihirbazda **Αντίγραφο τώρα**) → dosya telefona iner. Doğru: «Αντίγραφο δεδομένων» satırında «τελευταίο αντίγραφο: …» bugünün saati.
 2. **Hazırlık kartı:** Άλλα → **Σύνδεση λογαριασμού: τι λείπει**. **«Επιβεβαιώνω: εφαρμόστηκαν οι αλλαγές έως 0041»** düğmesine bir kez bas; Advisor için Supabase → **Advisors → Security / Performance → Refresh** («RLS Disabled in Public» yok) sonra onayla. Doğru: bütün satırlar **«Έτοιμο»**.
-3. **Giriş:** Άλλα → **Σύνδεση** → «Συνδεδεμένος: …». (Giriş tek başına hiçbir şey göndermez.)
+3. **Giriş:** Άλλα → Ρυθμίσεις και σύνδεση → **Σύνδεση** → «Συνδεδεμένος: …». (Giriş tek başına hiçbir şey göndermez.)
 4. **Aç:** Άλλα → **Άνοιγμα συγχρονισμού** (düğme yalnızca her satır yeşilken açılır) → bas. Doğru: «Ανεβαίνουν τα στοιχεία…», sonra **«Ο συγχρονισμός είναι ανοιχτός.»**
 5. **Çip:** üstte **«Ο συγχρονισμός δουλεύει · τελευταίος: SS:DD»** (bir tur başarılı olunca; önce «Δεν έχει σταλεί τίποτα ακόμα»). **«N δεν έχουν σταλεί ακόμα»** = henüz gönderilmemiş kayıt (yaptığınız iş sayısı; bir ilaçlama tek kayıttır); **«Εκτός σύνδεσης»** = sinyal yok; **«Δεν στάλθηκε. Θα ξαναδοκιμάσουμε.»** = son tur olmadı, kendiliğinden dener.
 6. **Kontrol:** Supabase → **Table Editor** → `parcels`, `job_spray`: sayılar telefonla aynı olmalı.
