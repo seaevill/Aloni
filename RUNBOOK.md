@@ -362,3 +362,17 @@ select count(*) as suspicious_groups, coalesce(sum(n - 1), 0) as extra_rows
 **Sonuç ne demek:**
 - **`suspicious_groups = 0`** → çift yazılmış sipariş yok; başka bir şey yapma.
 - **0'dan büyük** → aynı müşteri, aynı ürün, aynı gün, aynı kasa sayısı ve aynı telefondan bir saat içinde birden fazla sipariş var. Bu hata olabilir; ya da aynı siparişi gerçekten arka arkaya iki kez girmiş olabilirsin (bir müşteriye aynı gün aynı sayıda ikinci bir sipariş verdiysen bu normal olabilir). **Elle silme.** İki sayıyı bana gönder; onarım ayrı, test edilmiş bir adım olarak hazırlanır ve senin onayınla yapılır.
+
+## 21. İşçinin ilk günü – 10 dakika (Bora işçinin yanında; işçinin telefonunda, önce Demo ile alıştırma)
+**Amaç:** işçi gerçek kayda dokunmadan önce üç şeyi **bir kez birlikte** yapar: «Έγινε», hasat, fotoğraf. Demo'daki her şey **uydurmadır**; sunucuya gitmez, gerçek kayıtlarına karışmaz. Ekran adları uygulamadakiyle aynıdır; farklı görürsen **dur**, ekran görüntüsünü bana gönder.
+1. **Demo'yu aç (1 dk).** İşçinin telefonunda uygulama (Ana Ekrana Eklenmiş) → **Άλλα → Ρυθμίσεις και σύνδεση** → «Επίδειξη (φανταστικά στοιχεία)» altında **«Επίδειξη: πλήρης σεζόν (90 ημέρες)»** → bekle. Doğru: üstte **«Επίδειξη – φανταστικά στοιχεία»** şeridi.
+2. **İşçi görünümü (1 dk).** **Άλλα → «Προβολή εργάτη (επίδειξη)»** → «Εργάτης» altında **«Νίκος»**. Bu satır yalnızca Demo açıkken çıkar. Doğru: tek ekran; altta iki büyük düğme **«Συγκομιδή» / «Παρατήρηση»**.
+3. **Veri notu (1 dk).** Üstte **«Τα δεδομένα σας»** kartı açıktır: kimde, ne tutuluyor, neden, **«Δεν παρακολουθούμε τη θέση σας»**. İşçi okur → **«Κατάλαβα»**. Doğru: kart kapanır, ekranın altına iner (her zaman yeniden açılır).
+4. **«Έγινε» (2 dk).** «Σημερινές δουλειές» altındaki işte **«✓ Έγινε»** → **«πριν από 30 λεπτά»** (başlangıç saati; bunu seçmeden olmaz) → **«Επιβεβαίωση»**. Doğru: **«Θα καταγραφεί σε 10″.»**; 10 saniye içinde geri alınır. Sonra iş «Έχουν γίνει» listesine geçer, o tarla üstte **«Επανείσοδος έως …»** ile kilitlenir. Bu doğrudur: uygulama kilidi açmaz.
+5. **Hasat (2 dk).** **«Συγκομιδή»** → ekim seç (**kilitli olmayan**, «έως …» yazmayan; örn. **«Σπανάκι»**; az önce ilaçlanan kilitlidir, bunu işçiye göster) → **«+5»**, **«+1»** → **«Αποθήκη»** → **«Καταγραφή»**. Doğru: **«Καταγράφηκαν 6 κλούβες – Σπανάκι»**. Form açık kalır; **«Επιστροφή»** ana ekrana döner. **«Καταγραφή» kesindir, sonradan düzeltilemez**; Demo bunu güvenle denemek içindir.
+6. **Fotoğraf (1 dk).** **«Παρατήρηση»** → tarlayı seç (örn. **«Λάκκα»**) → **«Εχθρός»** (ya da hangisiyse) → **«Φωτογραφία»** (telefonun kamerası açılır) → çek → **«Αποθήκευση παρατήρησης»**. Doğru: **«Θα καταγραφεί σε 10″.»**. Fotoğraf zorunlu değil; tarla ve «Τι είδατε;» seçimi zorunlu.
+7. **Dil düğmesi (30 sn).** Sağ üstteki **küre simgeli düğme** işçinin dilini kendi adıyla yazar (**«Ελληνικά»**). Bas → **Ελληνικά / Türkçe / English / हिन्दी**; seç. Seçim o telefonda kalır, yalnızca işçi ekranını etkiler.
+8. **Demo'dan çık (30 sn).** **«Έξοδος από την προβολή εργάτη»**.
+9. **Gerçek çiftliğe geçiş:** §12b yapıldıysa §12c'deki adımlar.
+10. **Gerçek ile Demo farkı:** gerçekte **«✗ Δεν έγινε»** ve **«Έξοδος»** yoktur; işçi yalnızca kendi işlerini görür.
+**İşçi için tek cümle:** «Έγινε» ve «Παρατήρηση» 10 saniye içinde geri alınır. Hasat «Καταγραφή» geri alınmaz: sayıyı yazmadan önce bir daha bak; emin değilsen bana sor. Konumunu izlemiyoruz.
