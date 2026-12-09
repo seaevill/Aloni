@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { activeFarm, db } from '../db';
 import { t, type I18nKey } from '../i18n';
 import { formatArea, formatDerived } from '../i18n/format';
@@ -46,7 +47,7 @@ export function SeedCard({ crop, plantings, parcels }: { crop: Row; plantings: r
         <label class="field"><span class="ds-muted">{t('ui.seed.label')}</span><input class="input" inputMode="decimal" value={draft} autoComplete="off" data-testid="seed-input" onInput={(e) => setDraft((e.target as HTMLInputElement).value)} /></label>
         {bad && <p class="msg error" role="alert" data-testid="seed-error">{t('ui.seed.err')}</p>}
         <SaveFailed failed={failed} />
-        <button type="button" class="btn" data-testid="seed-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.seed.save')}</button>
+        <SheetActions><button type="button" class="btn" data-testid="seed-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.seed.save')}</button></SheetActions>
         {rate !== undefined && <button type="button" class="btn quiet" data-testid="seed-remove" disabled={busy} onClick={() => void submit(removeIt)}>{t('ui.seed.remove')}</button>}
       </div>}
       <small data-testid="seed-note">{t('ui.seed.note')}</small>

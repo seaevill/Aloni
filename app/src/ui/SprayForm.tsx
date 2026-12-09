@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { activeFarm, dataVersion, db } from '../db';
 import { addDecimal, known, mulDecimal, type Decimal } from '@aloni/rules-core';
 import { formatDate, t, type I18nKey } from '../i18n';
@@ -206,7 +207,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       {failed && !r.ok && r.errors.water && <p class="msg error" role="alert" tabIndex={-1}>{t('spray.error.water')}</p>}
       <SaveFailed failed={saveFailed} />
       {chosen.length > 0 && <ul class="spray-chosen" data-testid="spray-chosen">{chosen.map((p) => <li key={p.id} data-testid="spray-chosen-item">{plantingLabel(p)}</li>)}</ul>}   {/* dv-31: the plantings about to be recorded, each «crop · field», right above Save (the field heading has scrolled away by then) */}
-      <button class="btn" data-testid="spray-save" onClick={() => void submit(() => save(false))} disabled={busy}>{t('spray.save')}</button>
+      <SheetActions><button class="btn" data-testid="spray-save" onClick={() => void submit(() => save(false))} disabled={busy}>{t('spray.save')}</button></SheetActions>
       <button class="btn secondary" data-testid="spray-save-mix" onClick={() => void submit(() => save(true))} disabled={busy}>{t('spray.mix.more')}</button>
       <button class="btn secondary" onClick={() => onDone(false)}>{t('product.cancel')}</button>
     </section>

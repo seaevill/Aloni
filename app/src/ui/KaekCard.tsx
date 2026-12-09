@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { activeFarm, db } from '../db';
 import { t } from '../i18n';
 import { isKaek, kaekOf, kaekOnRow, kaekServerOn, loadKaek, removeKaek, saveKaekOnRow, setKaek } from '../kaek/kaek';
@@ -40,7 +41,7 @@ export function KaekCard({ parcelId, readOnly }: { parcelId: string; readOnly: b
         {bad && <p class="msg error" role="alert" data-testid="kaek-error">{t('ui.kaek.err')}</p>}
         {server && <label class="field">{t('edit.reason')}<input class="input" value={why} autoComplete="off" data-testid="kaek-reason" onInput={(e) => setWhy((e.target as HTMLInputElement).value)} /></label>}
         {whyMissing && why.trim() === '' && <p class="msg error" role="alert" data-testid="kaek-reason-error">{t('edit.reason.error')}</p>}
-        <button type="button" class="btn" data-testid="kaek-save" disabled={busy || !isKaek(draft)} onClick={() => void save()}>{t('ui.kaek.save')}</button>
+        <SheetActions><button type="button" class="btn" data-testid="kaek-save" disabled={busy || !isKaek(draft)} onClick={() => void save()}>{t('ui.kaek.save')}</button></SheetActions>
         <SaveFailed failed={failed} />
         {value && <button type="button" class="btn quiet" data-testid="kaek-remove" disabled={busy} onClick={() => void remove()}>{t('ui.kaek.remove')}</button>}
       </div>}

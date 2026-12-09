@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { dataVersion, db, realFarmId } from '../db';
 import { t } from '../i18n';
 import { NOTE_MAX, withSignOff } from '../labels/label-use';
@@ -57,7 +58,7 @@ export function SignOff({ row, onDone }: { row: Row; onDone: () => void }) {
       {photoId && <div class="photos"><MediaThumb id={photoId} /></div>}
       {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
       <SaveFailed failed={saveFailed} />
-      <button class="btn" data-testid="signoff-save" disabled={busy} onClick={() => void save()}>{t('product.save')}</button>
+      <SheetActions><button class="btn" data-testid="signoff-save" disabled={busy} onClick={() => void save()}>{t('product.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </div>
   );

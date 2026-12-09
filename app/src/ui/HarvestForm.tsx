@@ -14,7 +14,7 @@ import { reiWhen } from './ReiLines';
 import { athensInstant, athensLocalNow, instantOf } from '../spray/time';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
-import { CropIcon } from './ds';
+import { CropIcon, SheetActions } from './ds';
 import { Icon } from './icons/Icon';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
@@ -170,7 +170,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
         <input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} />
       </label>
       <SaveFailed failed={saveFailed} />
-      <button class={big ? 'btn big' : 'btn'} data-testid="harvest-save" data-picked={planting ? '' : undefined} disabled={busy || blocked !== undefined} onClick={() => void submit(save)}>{t('harvest.save')}</button>
+      <SheetActions><button class={big ? 'btn big' : 'btn'} data-testid="harvest-save" data-picked={planting ? '' : undefined} disabled={busy || blocked !== undefined} onClick={() => void submit(save)}>{t('harvest.save')}</button></SheetActions>
       <button class={big ? 'btn secondary big' : 'btn secondary'} data-testid="harvest-cancel" onClick={() => onDone(false)}>{t('product.cancel')}</button>
     </section>
   );

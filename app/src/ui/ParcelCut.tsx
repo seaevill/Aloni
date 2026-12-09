@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { activeFarm, db } from '../db';
 import { formatDate, t, type I18nKey } from '../i18n';
 import { formatQty } from '../i18n/format';
@@ -35,7 +36,7 @@ export function ParcelCut({ parcelId, cuts, onChange }: { parcelId: string; cuts
         </div>
         <label class="field"><span class="ds-muted">{t('ui.cut.date')}</span><input class="input" type="date" max={today} value={day} data-testid="cut-day" onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>
         <SaveFailed failed={failed} />
-        <button type="button" class="btn" data-testid="cut-save" disabled={busy || day === '' || day > today} onClick={() => void submit(save)}>{t('ui.cut.save')}</button>
+        <SheetActions><button type="button" class="btn" data-testid="cut-save" disabled={busy || day === '' || day > today} onClick={() => void submit(save)}>{t('ui.cut.save')}</button></SheetActions>
       </div>}
       {mine.length > 0 && <>
         <SaveFailed failed={undoing.failed} />

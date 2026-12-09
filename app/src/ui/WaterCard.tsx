@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { activeFarm, db } from '../db';
 import { DEMO_FARM_ID } from '../config';
 import { t, type I18nKey } from '../i18n';
@@ -57,7 +58,7 @@ export function WaterCard({ days, crops }: { days: readonly Day[]; crops: Readon
             {edit === id && <div class="water-form">
               <label class="field"><span class="ds-muted">{t('ui.water.kc.label')}</span><input class="input" inputMode="decimal" value={draft} autoComplete="off" data-testid="water-kc" onInput={(e) => setDraft((e.target as HTMLInputElement).value)} /></label>
               <SaveFailed failed={bad === id} />
-              <button type="button" class="btn" data-testid="water-kc-save" onClick={() => void save(id)}>{t('ui.water.kc.save')}</button>
+              <SheetActions><button type="button" class="btn" data-testid="water-kc-save" onClick={() => void save(id)}>{t('ui.water.kc.save')}</button></SheetActions>
             </div>}
           </div>
         );
@@ -66,7 +67,7 @@ export function WaterCard({ days, crops }: { days: readonly Day[]; crops: Readon
       {flowEdit && <div class="water-form">
         <label class="field"><span class="ds-muted">{t('ui.water.flow.label')}</span><input class="input" inputMode="decimal" value={flowDraft} autoComplete="off" data-testid="water-flow" onInput={(e) => setFlowDraft((e.target as HTMLInputElement).value)} /></label>
         <SaveFailed failed={bad === '#flow'} />
-        <button type="button" class="btn" data-testid="water-flow-save" onClick={() => void saveFlow()}>{t('ui.water.kc.save')}</button>
+        <SheetActions><button type="button" class="btn" data-testid="water-flow-save" onClick={() => void saveFlow()}>{t('ui.water.kc.save')}</button></SheetActions>
       </div>}
       </>}
       <small data-testid="water-note">{t('ui.water.note')}</small>

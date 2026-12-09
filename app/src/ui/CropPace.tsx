@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { SaveFailed } from './SaveFailed';
 import { useRead } from './useRead';
 import { ErrorState } from './states';
@@ -53,7 +54,7 @@ export function CropPace({ crop, plantings, harvests }: { crop: Row; plantings: 
           <label class="field"><span class="ds-muted">{t('ui.pace.end.label')}</span><input class="input" type="date" value={end} data-testid="pace-end" onInput={(e) => setEnd((e.target as HTMLInputElement).value)} /></label>
           {(crates !== '' || end !== '') && !check.known && <p class="msg error" role="alert" data-testid="pace-error">{t('ui.pace.err')}</p>}
           <SaveFailed failed={bad} />
-          <button type="button" class="btn" data-testid="pace-save" disabled={!check.known} onClick={() => void submit()}>{t('ui.pace.save')}</button>
+          <SheetActions><button type="button" class="btn" data-testid="pace-save" disabled={!check.known} onClick={() => void submit()}>{t('ui.pace.save')}</button></SheetActions>
           {plan && <button type="button" class="btn quiet" data-testid="pace-clear" onClick={() => void clear()}>{t('ui.pace.clear')}</button>}
         </div>}
         </>}

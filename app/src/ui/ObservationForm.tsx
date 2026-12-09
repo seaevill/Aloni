@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { activeFarm, dataVersion, db } from '../db';
 import type { Row } from '../db/schema';
 import { t, type I18nKey } from '../i18n';
@@ -50,7 +51,7 @@ export function ObservationForm({ onDone }: { onDone: (saved: boolean) => void }
       {photoFailed && <p class="msg error" role="alert">{t('photos.error')}</p>}
       {failed && <p class="msg error" role="alert" data-testid="observe-error">{t('ui.quick.observe.error')}</p>}
       <SaveFailed failed={refused} />
-      <button class="btn" data-testid="observe-save" disabled={busy} onClick={() => void submit(save)}>{t('worker.observe.save')}</button>
+      <SheetActions><button class="btn" data-testid="observe-save" disabled={busy} onClick={() => void submit(save)}>{t('worker.observe.save')}</button></SheetActions>
       <button class="btn secondary" onClick={() => onDone(false)}>{t('worker.back')}</button>
     </section>
   );

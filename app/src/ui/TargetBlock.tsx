@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { useRead } from './useRead';
 import { ErrorState } from './states';
 import { activeFarm, dataVersion, db } from '../db';
@@ -80,7 +81,7 @@ export function TargetBlock({ cropId }: { cropId: string }) {
           {bad === 'crates' && <p class="msg error" role="alert">{t('ui.target.err.crates')}</p>}
           <label class="field">{t('ui.target.since')}<input class="input" type="date" value={since} data-testid="target-since" onInput={(e) => setSince((e.target as HTMLInputElement).value)} /></label>
           {bad === 'since' && <p class="msg error" role="alert">{t('ui.target.err.since')}</p>}
-          <button type="button" class="btn" data-testid="target-save" disabled={busy} onClick={() => void save()}>{t('ui.target.save')}</button>
+          <SheetActions><button type="button" class="btn" data-testid="target-save" disabled={busy} onClick={() => void save()}>{t('ui.target.save')}</button></SheetActions>
         </div>
       ) : (
         <>

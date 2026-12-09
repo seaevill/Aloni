@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { dataVersion, db, realFarmId } from '../db';
 import { CATALOG, cropRow, cropName } from '../crops/catalog';
 import { lang, t, type I18nKey } from '../i18n';
@@ -119,7 +120,7 @@ export function LabelUseForm({ productId, taken, existing, onDone }: { productId
       </label>
 
       <SaveFailed failed={saveFailed} />
-      <button class="btn" data-testid="labeluse-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button>
+      <SheetActions><button class="btn" data-testid="labeluse-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </section>
   );

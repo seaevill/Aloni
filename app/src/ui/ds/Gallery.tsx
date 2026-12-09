@@ -5,7 +5,7 @@ import { CATALOG } from '../../crops/catalog';
 import { EmptyState } from '../states';
 import { useState } from 'preact/hooks';
 import { CheckDraw } from './CheckDraw';
-import { DetailSheet, SheetFact } from './DetailSheet';
+import { DetailSheet, SheetActions, SheetFact } from './DetailSheet';
 
 // Every design-system component with fixed sample texts (Greek, Demo data only: nothing here is a record). Used for screenshots and for the gallery e2e. Reached by `?ds-gallery` in a build with VITE_DS_GALLERY=true.
 const SAMPLE: Record<Tone, string> = {
@@ -39,6 +39,7 @@ export function Gallery() {
   const [committed, setCommitted] = useState(false);
   const [shown, setShown] = useState(false);
   const [sheetOpen, setSheetOpen] = useState(false);
+  const [formOpen, setFormOpen] = useState(false);
   return (
     <main data-testid="ds-gallery">
       <PageHead heading={TITLE} subtitle={SUB} />
@@ -80,6 +81,15 @@ export function Gallery() {
           <DetailSheet heading={SHEET_HEAD} icon={<CropIcon slug="spinach" size="calc(var(--tile) - var(--sp-16))" />} onClose={() => setSheetOpen(false)}>
             <SheetFact name={SHEET_NAME} value="12" />
             <SheetFact name={SHEET_NAME} unknown={SHEET_WHY} />
+          </DetailSheet>
+        )}
+        <button type="button" class="btn secondary" data-testid="sheet-form-open" onClick={() => setFormOpen(true)}>Form sheet (Demo)</button>
+        {formOpen && (   // dv-23: a long form in the shell, to measure the sticky action bar
+          <DetailSheet heading="Form sheet (Demo)" onClose={() => setFormOpen(false)} testid="gallery-form-sheet">
+            <section data-testid="gallery-form">
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <label class="field" key={n}><span class="ds-muted">Field {n}</span><input class="input" data-testid={`gallery-field-${n}`} /></label>)}
+              <SheetActions><button type="button" class="btn" data-testid="gallery-form-save">Save</button></SheetActions>
+            </section>
           </DetailSheet>
         )}
       </section>

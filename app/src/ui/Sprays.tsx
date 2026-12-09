@@ -1,4 +1,5 @@
 import { useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { parsePhiDays, parseReiHours, phiEnd, reiEnd } from '@aloni/rules-core';
 import { dataVersion, db, realFarmId } from '../db';
 import { put } from '../repo';
@@ -57,7 +58,7 @@ function WaitEntry({ spray, onDone }: { spray: Row; onDone: () => void }) {
       {bad && <p class="msg error" role="alert">{t('labeluse.error.whole')}</p>}
       {noReason && <p class="msg error" role="alert" data-testid="wait-reason-error">{t('spray.wait.reason.error')}</p>}
       <SaveFailed failed={saveFailed} />
-      <button class="btn" data-testid="wait-save" disabled={busy} onClick={() => void save()}>{t('product.save')}</button>
+      <SheetActions><button class="btn" data-testid="wait-save" disabled={busy} onClick={() => void save()}>{t('product.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </div>
   );

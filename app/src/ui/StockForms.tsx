@@ -1,4 +1,5 @@
 import { useRef, useState } from 'preact/hooks';
+import { SheetActions } from './ds';
 import { dataVersion, db, realFarmId } from '../db';
 import { t } from '../i18n';
 import { putMany } from '../repo';
@@ -48,7 +49,7 @@ export function ReceiveForm({ product, onDone }: { product: Row; onDone: () => v
       <button class="btn secondary" onClick={() => file.current?.click()}>{t('stock.field.photo')}</button>
       {photoId && <div class="photos"><MediaThumb id={photoId} /></div>}
       <SaveFailed failed={saveFailed || photoFailed} />
-      <button class="btn" data-testid="receive-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button>
+      <SheetActions><button class="btn" data-testid="receive-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </section>
   );
@@ -87,7 +88,7 @@ export function AdjustForm({ lot, onDone }: { lot: Row; onDone: () => void }) {
       </label>
       {bad.reason && <p class="msg error" role="alert">{t('stock.error.reason')}</p>}
       <SaveFailed failed={saveFailed} />
-      <button class="btn" data-testid="adjust-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button>
+      <SheetActions><button class="btn" data-testid="adjust-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button></SheetActions>
       <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
     </section>
   );

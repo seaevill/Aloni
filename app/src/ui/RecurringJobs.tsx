@@ -1,4 +1,5 @@
 import { useSubmit } from './useSubmit';
+import { SheetActions } from './ds';
 import { SaveFailed } from './SaveFailed';
 import { useState } from 'preact/hooks';
 import { useRead } from './useRead';
@@ -53,7 +54,7 @@ export function RecurringJobs() {
         <label class="field"><span class="ds-muted">{t('ui.rec.what')}</span><input class="input" value={title} autoComplete="off" data-testid="rec-title" onInput={(e) => setTitle((e.target as HTMLInputElement).value)} /></label>
         {bad && <p class="msg error" role="alert" data-testid="rec-error">{t('ui.rec.err')}</p>}
         <SaveFailed failed={failed} />
-        <button type="button" class="btn" data-testid="rec-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.rec.save')}</button>
+        <SheetActions><button type="button" class="btn" data-testid="rec-save" disabled={busy} onClick={() => void submit(save)}>{t('ui.rec.save')}</button></SheetActions>
       </div>}
       <small data-testid="rec-local">{t('ui.rec.local')}</small>
     </section>
