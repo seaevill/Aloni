@@ -106,7 +106,7 @@
 | worker.status.done | हो गया | Έγινε | Yapıldı | |
 | worker.status.skipped | नहीं हुआ | Δεν έγινε | Yapılmadı | |
 | worker.tab.harvest | कटाई | Συγκομιδή | Hasat | |
-| worker.tab.observe | खेत में क्या देखा | Σημείωση | Gözlem | |
+| worker.tab.observe | खेत में क्या देखा | Παρατήρηση | Gözlem | |
 | worker.time | छिड़काव खत्म होने का समय | Ώρα λήξης του ψεκασμού | İlaçlamanın bitiş saati | |
 | worker.title | खेत के काम | Προβολή εργάτη | Çalışan görünümü | |
 | lang.review | इस अनुवाद की जाँच बाकी है (προς έλεγχο) | Μετάφραση προς έλεγχο από φυσικό ομιλητή | Çeviri ana dili konuşan biri tarafından kontrol edilecek | |

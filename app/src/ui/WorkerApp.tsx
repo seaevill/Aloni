@@ -219,7 +219,7 @@ export function WorkerApp() {
             <div class={lockOf(j).state === 'none' ? 'card job' : 'card job locked'} key={j.id} data-testid="worker-job"><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
               {typeof j.planned_for === 'string' && j.planned_for !== athensToday(new Date()) && <small class="late" data-testid="worker-job-date">{formatDate(j.planned_for)}</small>}
               {plantingsOf(j).map((p) => <small key={p.id}>{plantingName(p)}</small>)}
-              <small data-testid="worker-dose">{t('labeluse.line', { name: t('labeluse.dose'), value: doseText(j) })}</small>
+              <small class="job-dose" data-testid="worker-dose">{t('labeluse.line', { name: t('labeluse.dose'), value: doseText(j) })}</small>
               <small>{t('worker.fixed')}</small>
               {lockOf(j).state !== 'none' && <div class="ds-chip-block" role="alert" data-testid="worker-lock"><Chip tone="blocked">{lockText(lockOf(j))}</Chip></div>}
               {open?.job !== j.id && (
@@ -286,6 +286,7 @@ export function WorkerApp() {
       {tabId === 'harvest' && <HarvestForm farmId={farm} actorId={me.id} big onDone={(saved) => { setHarvestSaved(saved); if (!saved) setTabId('jobs'); }} />}
       {tabId === 'observe' && (
         <>
+          <h1 data-testid="worker-form-title">{t('worker.tab.observe')}</h1>   {/* dt-10 (49): the title is the label of the button that opened the form */}
           <h2>{t('worker.observe.parcel')}</h2>
           <div class="seg two big">{(parcels.rows ?? []).map((p) => <button key={p.id} aria-pressed={parcel === p.id} onClick={() => setParcel(p.id)}>{text(p.name)}</button>)}</div>
           <h2>{t('worker.observe.kind')}</h2>

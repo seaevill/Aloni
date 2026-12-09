@@ -126,10 +126,11 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const reason = blocked ? (blocked.reason === 'unknown' ? ts('harvest.blocked.unknown') : blocked.reason === 'running' ? ts(blocked.by === 'rei' ? 'harvest.blocked.rei' : 'harvest.blocked.running', { d: formatDateTime(blocked.until ?? '') }) : ts('harvest.blocked.time')) : '';
   const chosenRei = chosen ? reiOf.get(text(chosen.parcel_id)) : undefined;
   const reiNote = chosenRei === undefined ? '' : chosenRei.state === 'running' ? ts('worker.lock.running', { d: formatDateTime(chosenRei.until) }) : ts('worker.lock.unknown');
+  const title = t(big ? 'worker.tab.harvest' : 'harvest.add');   // dt-10 (49): on the worker screen the form's title IS the label of the button that opened it
   return (
     <section>
       {!big && <BackBar onBack={() => onDone(false)} />}
-      <h1>{t('harvest.add')}</h1>
+      <h1 data-testid={big ? 'worker-form-title' : undefined}>{title}</h1>
       <h2>{t('harvest.planting')}</h2>
       {savedLine && <p class="msg" role="status" data-testid="harvest-saved-line">{savedLine}</p>}
       {picker(main)}
