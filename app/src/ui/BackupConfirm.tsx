@@ -5,7 +5,7 @@ import { Card } from './ds';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
 
-/** «Start a backup, then ask whether it was saved» for every place that takes one (Άλλα → Αντίγραφο, go-live, delete-this-phone). `panel` is the question; the backup counts only after «Το αποθήκευσα». */
+/** «Start a backup, then ask whether it was saved» for every place that takes one (Άλλα → Ρυθμίσεις και σύνδεση → Αντίγραφο δεδομένων, go-live, delete-this-phone). `panel` is the question; the backup counts only after «Το αποθήκευσα». */
 export function useBackupExport(onSaved?: (p: PendingBackup) => void) {
   const [pending, setPending] = useState<PendingBackup | undefined>(undefined);
   const { busy, failed, submit } = useSubmit(true);   // hata-143l: a refused write of the backup time (or a refused read while the file is built) says so; nothing counts as saved and no question is asked for a file that was never made

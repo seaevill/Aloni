@@ -6,7 +6,7 @@ import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 
 // hata-76: the order lines on a client's page. An own line that is still open can be corrected (the number REPLACES the old one) or cancelled (it stays in the list, marked «ακυρώθηκε»; nothing is deleted).
-// Imported (Κλούβες) lines and lines already sent or cancelled have no buttons. Owner-only: this screen is behind the owner's «Άλλα → Πελάτες».
+// Imported (Κλούβες) lines and lines already sent or cancelled have no buttons. Owner-only: this screen is behind the owner's «Παραγγελίες → Πελάτες».
 export interface OrderLine { key: string; d: string; crop: string; n: number; status: 'open' | 'sent' | 'cancelled'; /** an own line the owner may change */ own: boolean; /** the phone-only path: which sum of the order file this line is */ local?: LocalLine }
 type Act = { key: string; kind: 'edit' | 'cancel' };
 /** hata-88: which line was changed, so its confirmation is printed on that line (the history can be ~50 rows long; a message under all of them is off screen). A cancel on the phone-only path re-keys the line, so it is also found by day and crop. */

@@ -6,7 +6,7 @@ import type { ReadinessItem } from '../settings/readiness';
 import { push, pull, type Transport } from './engine';
 import { uploadMedia, type MediaPut } from './media';
 
-// «Go live» (the first full upload). Everything here is dormant unless the owner presses the button in the wizard (Άλλα → Σύνδεση λογαριασμού), which only exists when config.LIVE is on.
+// «Go live» (the first full upload). Everything here is dormant unless the owner presses the button in the wizard (Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση), which only exists when config.LIVE is on.
 // The switch is a DEVICE setting (`sync_enabled`): until it is on, no round runs, even when signed in. A worker's phone (an invitation was claimed) is switched on by the sign-in itself.
 export const SYNC_FLAG = 'sync_enabled';
 export const syncEnabled = signal(false);

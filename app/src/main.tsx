@@ -34,6 +34,6 @@ void initDb().finally(async () => {
   effect(() => { if (!bootFailed.value && !syncStarted) { syncStarted = true; void bootSync(); } });      // the sync rounds start once the phone's own tables have been read (a failed start-up that is retried starts them then)
   void ensureAllLangs().catch(() => undefined);      // warm the other languages right after the first screen (they are then in the cache before the phone goes offline)
   void import('./ui/sheetFocus').then((m) => m.watch(() => sheet.value), () => undefined);      // hata-41: the focus goes back to the opener when a sheet closes (a lazy chunk: watches the sheets from here on)
-  void warmLazyScreens();      // same for the screens kept out of the first load (Άλλα: Μητρώο, Παραγγελίες, Πελάτες, Εργάτες, Πληροφορίες, weekly report): imported now, so they open offline later
+  void warmLazyScreens();      // same for the screens kept out of the first load (Άλλα: Αρχείο ψεκασμών, Ταμείο, Εργάτες, Πληροφορίες, weekly report; Παραγγελίες: Πελάτες): imported now, so they open offline later
 });
 
