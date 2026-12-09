@@ -378,7 +378,6 @@
   "worker.title": "Worker view",
   "worker.choose": "Worker",
   "worker.exit": "Leave the worker view",
-  "worker.tab.jobs": "Jobs",
   "worker.tab.harvest": "Harvest",
   "worker.tab.observe": "Observation",
   "worker.jobs": "Today's jobs",

@@ -35,7 +35,7 @@ nav.tabs button[aria-current="page"] .ico { background:var(--c-ink); color:var(-
 nav.tabs button[aria-current="page"] .lbl { font-weight:700; }
 nav.tabs .ico svg { display:block; width:var(--icon); height:var(--icon); }
 nav.tabs .lbl { white-space:normal; overflow-wrap:anywhere; hyphens:manual; text-align:center; }
-@supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { .worker-tray { -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
+@supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { .worker-actions { -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 @supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { nav.tabs { background:var(--bar); -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 /* dv-15 buttons (design v2 PLAN §3): primary = brand fill with a faint top light and a 1 px shadow (no gloss, none in Sun mode); secondary = surface + 1.5 px strong line; tertiary (.quiet) = brand text; destructive (.danger) = secondary in the warn colour.
    Radius 12, label 17/600, 56 px high, icon and label centred on one line. One primary per view (tests/e2e/buttons-v2.spec.ts). */
@@ -207,7 +207,7 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 
 
 /* Worker screen (theme B): the three actions sit in a tray that stays at the bottom of the screen on a blurred bar; the buttons are 72 px */
-.worker-tray { width:calc(100% + 2 * var(--sp-16)); max-width:none; position:sticky; bottom:0; z-index:3; margin:var(--sp-16) calc(-1 * var(--sp-16)) 0; padding:var(--sp-8) var(--sp-16) calc(var(--sp-8) + env(safe-area-inset-bottom)); background:var(--bar); }
+.worker-actions { grid-template-columns:none; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); width:calc(100% + 2 * var(--sp-16)); max-width:none; position:sticky; bottom:0; z-index:3; margin:var(--sp-8) calc(-1 * var(--sp-16)) 0; padding:var(--sp-8) var(--sp-16) calc(var(--sp-8) + env(safe-area-inset-bottom)); background:var(--bar); }
 /* kurallar 7 (ev-12): inside the worker app EVERY button, chip, summary and input is at least 72 px tall (gloves, sun). worker-layout.spec.ts holds the line. */
 [data-testid="worker-app"] :is(button, summary, input:not([type="hidden"], [type="checkbox"], [type="radio"]), select, textarea) { min-height:var(--tap-big); }
 .worker-head .bell-btn { width:var(--tap-big); height:var(--tap-big); }
@@ -219,7 +219,7 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 /* hata-32: while the worker is still choosing a crop («Καταγραφή» has no crop yet) the button is NOT stuck over the chips; it sticks once a chip is chosen (the form's next step), as before */
 [data-testid="worker-app"] .btn[data-testid="harvest-save"]:not([data-picked]) { position:static; }
 /* hata-33: the tray is the last thing on the page and sticks to the screen bottom; the 88 px that make room for the owner's tab bar would lift it off the bottom at the page end, under the «ready offline» note */
-[data-testid="worker-app"] { padding-block-end:var(--none); }
+[data-testid="worker-app"] { padding-block:var(--none); }   /* dv-22: the Demo strip is the first thing (flush with the top, as everywhere); the header row carries its own margin */
 
 /* harvest picker: the chosen crop is filled (never colour alone: it also carries a ✓), the others have a clear border */
 .seg button.pick { border-color:var(--field); }
@@ -247,9 +247,11 @@ main :where(h1, h2, h3, p, .card, .muted) { overflow-wrap:anywhere; }   /* 200 %
 main :where(.field, .seg) { min-width:0; }
 h3 .count { display:inline-block; min-width:var(--sp-24); padding:0 var(--sp-6); margin-inline-start:var(--sp-6); border-radius:var(--r-pill); background:var(--green); color:var(--white); font-size:var(--fs-14); text-align:center; }
 
-.worker-tray button { display:grid; justify-items:center; align-content:center; gap:var(--sp-4); min-height:var(--tile-row); }
-.worker-tray button:active { transform:scale(.96); }
-.worker-data > summary { min-height:var(--tap-big); line-height:var(--tap-big); font-weight:700; cursor:pointer; }   /* «Τα δεδομένα σας»: a 72 px row (keeps its ▸ marker), not a 22 px line of text */
+.worker-actions button { display:grid; justify-items:center; align-content:center; gap:var(--sp-4); min-height:var(--tile-row); }
+.worker-actions button:active { transform:scale(.96); }
+.worker-data.card, .worker-done.card { padding-block:0; }   /* dv-22: the two folded rows are 72 px rows, not 96 px cards (the summary is the whole row) */
+.worker-data[open], .worker-done[open] { padding-block-end:var(--sp-12); }
+.worker-data > summary, .worker-done > summary { min-height:var(--tap-big); line-height:var(--tap-big); font-weight:700; cursor:pointer; }   /* «Τα δεδομένα σας»: a 72 px row (keeps its ▸ marker), not a 22 px line of text */
 
 .pick { display:inline-flex; align-items:center; gap:var(--sp-8); text-align:start; }
 /* hata-27: a chip's text (crop, date, «🔒 … άγνωστο») breaks between words, never inside one («Μαϊντα-νός» read as clipped). overflow-wrap (from .seg button) still breaks a word that cannot fit a line at all. */
@@ -263,7 +265,7 @@ h3 .count { display:inline-block; min-width:var(--sp-24); padding:0 var(--sp-6);
 /* hata-24: never at the TOP: the top belongs to the sticky Demo strip, which must always be visible. The worker view has no tab bar (its big buttons are the bottom): there it floats above its tray, as before. */
 .offline-note:has(~ [data-testid="worker-app"]) { inset-block-end:calc(var(--tap-big) + var(--sp-24) + env(safe-area-inset-bottom) + var(--sp-8)); inset-inline:var(--sp-16); margin:0 auto; inline-size:fit-content; max-inline-size:calc(100% - 2 * var(--sp-16)); min-block-size:0; max-block-size:none; overflow:visible; padding:var(--sp-8) var(--sp-16); border-radius:var(--r-pill); border-block-start:0; box-shadow:var(--shadow-card); z-index:10; }
 /* hata-99: at the very END of the worker screen the floating note sat on the bottom edge of the last button (the exit one). While the note is on screen (a touch dismisses it; an open form hides it) the tray leaves one more button height (var(--tap)) of room above itself, so the last button ends above the note; nothing is hidden, the note stays whole and readable. */
-body:not([data-form]):has(.offline-note) [data-testid="worker-app"] .worker-tray { margin-block-start:calc(var(--sp-16) + var(--tap)); }
+body:not([data-form]):has(.offline-note) [data-testid="worker-app"] .worker-actions { margin-block-start:calc(var(--sp-16) + var(--tap)); }
 
 /* ── Field Atelier P0 (2026-11-24): ivory canvas, warm-white cards, the bottom bar with a leaf-green marker, and the weather as a quiet card BELOW the day's work (the first screen is about what needs attention today) ── */
 nav.tabs { background:var(--card); border-top-color:var(--line); }
@@ -293,10 +295,14 @@ html[data-sun] .card, html[data-sun] .row { border-color:var(--fg); }
 .demo-photo figcaption a { min-height: var(--tap); display: inline-flex; align-items: center; }
 
 /* ev-26: the language choice is ONE 72 px row (folded); free jobs say what and where first; the tray never hyphenates its labels and the page ends above it */
-.worker-lang { margin-block:var(--sp-8); }
+.worker-lang { display:contents; }   /* dv-22: the language button joins the header row; the four languages open on their own full-width row under it */
+.worker-head { flex-wrap:wrap; margin-block:var(--sp-8); }
+.worker-head h1 { flex:1 1 var(--tap-big); min-width:0; }
+.worker-lang > .btn { width:auto; min-width:var(--tap-big); flex:none; margin:0; }
+.worker-lang .seg { flex:1 0 100%; order:3; }
 .job-what { font-weight:700; color:var(--green); }
-.worker-tray button span { white-space:nowrap; hyphens:none; overflow-wrap:normal; font-size:var(--fs-16); }
-.worker-tray button { padding-inline:var(--sp-4); }
+.worker-actions button span { white-space:nowrap; hyphens:none; overflow-wrap:normal; font-size:var(--fs-16); }
+.worker-actions button { padding-inline:var(--sp-4); }
 /* dv-7: the conditions card (weather, re-entry, unknown wait, Μητρώο) is the first block of Σήμερα; the header is two lines */
 section.today { padding-bottom:calc(var(--tap) + var(--sp-24)); }
 section.today .today-head.band { padding-block:var(--sp-12); }

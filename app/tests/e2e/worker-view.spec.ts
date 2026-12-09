@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { athensInput, installClock, fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
+import { workerView } from './helpers/worker-view';
 
 const count = (page: Page, store: string) => page.evaluate((s) => new Promise<number>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction(s).objectStore(s).count(); q.onsuccess = () => res(q.result); }; }), store);
 
@@ -40,6 +41,7 @@ test('worker view (demo only): assigned sprays «Έγινε / Δεν έγινε�
   await page.clock.fastForward(10500); // the 10 seconds pass
   await expect(page.getByTestId('worker-finished')).toHaveCount(1);
   expect(await count(page, 'job_spray')).toBe(sprays + 1);                               // the record is saved ...
+  await page.getByTestId('worker-done-summary').click();   // dv-22: «Έχουν γίνει» is a closed list; open it, then the same check is asserted
   await expect(page.getByTestId('worker-finished').getByTestId('check-draw')).toBeVisible();   // ... and only then the check is drawn (D12)
   await expect(page.getByTestId('worker-status')).toContainText('Αποθηκεύτηκε στο τηλέφωνο. Θα σταλεί όταν συνδεθεί λογαριασμός.'); // under «Έγινε»
   expect(await count(page, 'job_spray')).toBe(sprays + 1);
@@ -61,7 +63,7 @@ test('worker view (demo only): assigned sprays «Έγινε / Δεν έγινε�
   await page.clock.fastForward(10500);
   await expect.poll(() => count(page, 'observations')).toBe(obs + 1);
 
-  await page.getByTestId('worker-tab-harvest').click();
+  await workerView(page, 'harvest');
   await expect(page.getByTestId('harvest-more')).toBeVisible();
   expect(await page.getByTestId('harvest-more').evaluate((e) => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(72);
   await page.getByTestId('worker-exit').click();
@@ -180,7 +182,7 @@ test('worker view: the big crate counter (72 px buttons, a number of at least 40
   await page.getByTestId('harvest-dest-store').click();
   await page.getByTestId('harvest-save').click();
   await expect(page.locator('main')).not.toContainText('σήμα'); // there is no sync yet: no promise to send «on signal»
-  await expect(page.getByTestId('worker-tab-harvest')).toHaveAttribute('aria-pressed', 'true'); // stays on Harvest after a save
+  await expect(page.getByTestId('worker-form-back')).toBeVisible(); // stays on the Harvest form after a save (dv-22: the bottom bar now holds «Επιστροφή»)
   await expect(page.getByTestId('harvest-saved-line')).toContainText('Καταγράφηκαν 2 κλούβες');
   await expect(page.getByTestId('worker-status-harvest')).toContainText('Αποθηκεύτηκε στο τηλέφωνο. Θα σταλεί όταν συνδεθεί λογαριασμός.');
 });

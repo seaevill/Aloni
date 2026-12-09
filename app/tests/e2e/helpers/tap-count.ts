@@ -14,7 +14,7 @@ export class Count {
       const sh = [...document.querySelectorAll('.ds-sheet')].filter((e) => e.checkVisibility()).pop();
       if (sh) return `sheet ${sh.querySelector('h2')?.textContent?.trim() ?? ''}`;
       const wk = document.querySelector('[data-testid="worker-app"]');
-      if (wk) return `worker ${wk.querySelector('[data-testid^="worker-tab-"][aria-pressed="true"]')?.textContent?.trim() ?? ''}`;
+      if (wk) return `worker ${wk.querySelector('[data-testid="worker-form-back"]') ? (wk.querySelector('[data-testid="observe-save"]') ? 'observe' : 'harvest') : 'jobs'}`;   // dv-22: no tabs: home, or the form that is open
       return `screen ${[...document.querySelectorAll('main h1')].find((e) => e.checkVisibility())?.textContent?.trim() ?? '?'} ${location.hash.replace(/\/sheet\/.*/, '')}`;
     });
     if (this.where[this.where.length - 1] !== w) this.where.push(w);

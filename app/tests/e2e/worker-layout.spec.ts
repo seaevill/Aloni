@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { workerView } from './helpers/worker-view';
 
 // The worker's own buttons are 72 px tall (gloves, sun), on a 320, 375 and 390 px phone, in Greek and in Hindi, with no sideways scroll.
 // Rule: every button, chip, summary and input inside the worker app is at least 72 px tall (kurallar 7). Anything under that is listed here WITH its reason.
@@ -62,9 +63,8 @@ for (const width of [320, 375, 390]) {
     for (const lang of [0, 3]) {   // Greek first, Hindi last (four languages)
       if ((await langs.count()) === 0) await page.getByTestId('worker-lang-toggle').click();
       await langs.nth(lang).click();
-      for (const tab of ['jobs', 'harvest', 'observe']) {
-        await page.getByTestId(`worker-tab-${tab}`).click();
-        await expect(page.getByTestId(`worker-tab-${tab}`)).toHaveAttribute('aria-pressed', 'true');
+      for (const tab of ['jobs', 'harvest', 'observe'] as const) {
+        await workerView(page, tab);
         // the notes box reads its own mode before it draws (TomorrowNotes: null until `server` is known), 8-50 ms after the tab press, below the job cards: measure when the app says it is drawn (q-2h)
         if (tab === 'jobs') await expect(page.getByTestId('note-text')).toBeVisible();
         const at = `${width} px, language ${lang}, ${tab}`;

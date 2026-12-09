@@ -4,6 +4,7 @@ import { openSettings, goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { pickWorkerLang } from './helpers/worker-lang';
 import { loadDemoAndSettle } from './helpers/demo';
+import { workerView } from './helpers/worker-view';
 
 // hata-65: the worker's re-entry lines show on EVERY tab (Δουλειές, Συγκομιδή, Σημείωση), in the first screen (812 px), also before the privacy card is acknowledged.
 // Display only: the same ReiLines component and keys; no gate changes.
@@ -23,7 +24,7 @@ for (const [lng, name] of [['el', null], ['hi', 'हिन्दी']] as const)
     await worker(page);
     if (name) await pickWorkerLang(page, name);
     for (const tab of ['jobs', 'harvest', 'observe'] as const) {
-      await page.getByTestId(`worker-tab-${tab}`).click();
+      await workerView(page, tab);
       const line = page.getByTestId('worker-rei-line').filter({ hasText: 'Πευκάκια' }).first();
       await expect(line, `${tab}: the line shows`).toBeVisible();
       await expect(line).toHaveAttribute('data-state', 'running');

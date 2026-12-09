@@ -9,7 +9,7 @@ const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 // The card: each step = a heading key and the screen texts the worker will see (all existing keys; a missing hi key fails the build, never a Greek-only line).
 const STEPS = [
   ['1', 'worker.title', ['worker.data.ack']],
-  ['2', 'worker.tab.jobs', ['worker.jobs', 'worker.fixed']],
+  ['2', 'worker.jobs', ['worker.fixed']],
   ['3', 'worker.done', ['worker.start', 'worker.time', 'worker.confirm', 'worker.committed']],
   ['4', 'worker.tab.harvest', ['harvest.add', 'harvest.cutby', 'harvest.counter']],
   ['5', 'worker.tab.observe', ['worker.observe.kind', 'worker.observe.save']],

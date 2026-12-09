@@ -90,9 +90,9 @@ for (const [name, lang] of [['Greek', undefined], ['Hindi', /हिन्दी/
           await expect(note).toBeVisible();
           const m = await page.evaluate(() => {
             const box = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
-            return { note: box(document.querySelector('[data-testid=offline-ready]')!), tray: [...document.querySelectorAll('[data-testid=worker-tray] button')].map(box) };
+            return { note: box(document.querySelector('[data-testid=offline-ready]')!), tray: [...document.querySelectorAll('[data-testid=worker-actions] button')].map(box) };
           });
-          expect(m.tray.length).toBe(3);
+          expect(m.tray.length, 'two buttons on home, the one «Επιστροφή» inside a form').toBe(tab === 'jobs' ? 2 : 1);
           m.tray.forEach((b, i) => expect(meet(m.note, b), `scroll ${y}: note ${JSON.stringify(m.note)} covers tray button ${i} ${JSON.stringify(b)}`).toBe(false));
           await page.evaluate(() => document.dispatchEvent(new MouseEvent('click')));   // a touch (when it ends) dismisses the note; the next stop shows it again
           await expect(note).toHaveCount(0);

@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { goTab } from './helpers/tabs';
 import { setup, openHistory, closeHistory } from './helpers/farm';
 import { iphone } from './helpers/iphone';
+import { workerView } from './helpers/worker-view';
 
 const tab = (page: Page, id: string) => goTab(page, id);
 
@@ -42,7 +43,7 @@ test('demo, OFFLINE: Σήμερα with «Κοπή ανά χωράφι», the reg
     expect(await page.getByTestId('job-done').first().evaluate((e) => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(72);
     await page.getByTestId('worker-tab-observe').click();
     await bar(page, `worker observe ${lang}`, 56);
-    await page.getByTestId('worker-tab-harvest').click();
+    await workerView(page, 'harvest');
     await bar(page, `worker harvest ${lang}`, 56);
     await page.getByTestId('worker-exit').click();
   }

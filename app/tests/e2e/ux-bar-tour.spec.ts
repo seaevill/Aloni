@@ -4,6 +4,7 @@ import { goTab, openOrders } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { loadDemoAndSettle } from './helpers/demo';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
+import { workerView } from './helpers/worker-view';
 
 // UX bar on the screens ux-bar.spec.ts never opens (ev-13): detail screens, sheets, forms and the worker tabs, with the full-season Demo.
 // Same bar as ux-bar.spec.ts (targets >= 56 x 44, text >= 14 px, no serious axe issue, no sideways scroll); the worker app uses 72 px (kurallar 7).
@@ -75,7 +76,7 @@ test('UX bar on detail screens, sheets, forms and worker tabs with the season De
   await goTab(page, 'stock'); await page.getByTestId('product-source-open').first().click(); await at('product-sheet'); await closeSheet(page);
 
   await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await expect(page.getByTestId('worker-app')).toBeVisible();
-  for (const tab of ['jobs', 'harvest', 'observe']) { await page.getByTestId(`worker-tab-${tab}`).click(); await at(`worker-${tab}`); }
+  for (const tab of ['jobs', 'harvest', 'observe'] as const) { await workerView(page, tab); await at(`worker-${tab}`); }
 
   // every screen in the tour was reached; an unreachable one fails here instead of passing silently
   expect(visited).toEqual(['orders', 'today', 'weather-sheet', 'loads-sheet', 'tomorrow-sheet', 'spray-form', 'harvest-form', 'quick-add', 'observe-form', 'crop-detail', 'crop-guide', 'parcel-detail', 'parcel-weather-sheet', 'product-sheet', 'worker-jobs', 'worker-harvest', 'worker-observe']);

@@ -2,6 +2,7 @@ import AxeBuilder from '@axe-core/playwright';
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { pickWorkerLang } from './helpers/worker-lang';
+import { workerView } from './helpers/worker-view';
 
 test('worker jobs, observations and harvest meet the axe gate in Hindi at 375 px', async ({ page }) => {
   await iphone(page);
@@ -13,10 +14,8 @@ test('worker jobs, observations and harvest meet the axe gate in Hindi at 375 px
   await expect(page.getByTestId('hi-review')).toBeVisible();
 
   const failures: string[] = [];
-  for (const tab of ['jobs', 'observe', 'harvest']) {
-    const button = page.getByTestId(`worker-tab-${tab}`);
-    await button.click();
-    await expect(button).toHaveAttribute('aria-pressed', 'true');
+  for (const tab of ['jobs', 'observe', 'harvest'] as const) {
+    await workerView(page, tab);
     const { violations } = await new AxeBuilder({ page }).analyze();
     for (const violation of violations) {
       if (violation.impact === 'critical' || violation.impact === 'serious') {

@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { workerView } from './helpers/worker-view';
 
 // dv-15 (design v2): every button wears the shared look. With the full-season Demo at 375 px, on the screens of the tour: at most ONE primary button per view, every .btn is at least 48 px high,
 // has a name, centres its icon with its label, is not just a colour (secondary has a line, tertiary an underline, destructive text); the harvest form has no target under 56 px.
@@ -61,7 +62,7 @@ test('buttons: one primary per view, 48 px minimum, named, icons centred, never 
   await goTab(page, 'more'); await at('more');
   await page.getByTestId('open-settings').click(); await at('settings'); await leave(page);
   await page.getByTestId('open-worker-view').click(); await expect(page.getByTestId('worker-app')).toBeVisible();
-  for (const tab of ['jobs', 'harvest', 'observe']) { await page.getByTestId(`worker-tab-${tab}`).click(); await at(`worker-${tab}`); }
+  for (const tab of ['jobs', 'harvest', 'observe'] as const) { await workerView(page, tab); await at(`worker-${tab}`); }
   expect(visited.length).toBe(15);
   expect(bad).toEqual([]);
 });
