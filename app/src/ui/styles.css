@@ -149,8 +149,11 @@ h3 { font-size:var(--fs-18); font-weight:700; margin:var(--sp-12) 0 var(--sp-6);
 .btn[data-testid$="-save"], .btn[data-testid="job-confirm"] { position:sticky; bottom:calc(var(--nav-h) + var(--sp-8)); z-index:3; box-shadow:var(--shadow-card); }
 body { font-variant-numeric:tabular-nums; }
 input[type="date"], input[type="datetime-local"], input[type="time"] { min-height:var(--tap); font-size:var(--fs-18); }
-/* Ρυθμίσεις rule list (hata-23): the status sentence sits on its own line under the rule name */
-.rule-note { display:block; }
+/* Ρυθμίσεις rule list (hata-23, dv-33): one row per rule = its name and its status chip side by side, a hairline between rows (16 rows were 918 px) */
+.rule-row { display:flex; align-items:center; justify-content:space-between; gap:var(--sp-8); padding:var(--sp-2) 0; border-bottom:var(--bw-1) solid var(--line); }
+.rule-row:last-child { border-bottom:0; }
+.rule-name { flex:1; min-width:0; font-size:var(--fs-body); font-weight:600; overflow-wrap:anywhere; }
+.rule-row .ds-chip { flex:none; max-width:55%; min-height:var(--tag-h); padding-inline:var(--sp-6); gap:var(--sp-4); }   /* a compact chip: still icon + word + 2 px edge */
 .checklist { list-style:none; margin:var(--sp-8) 0; padding:0; display:grid; gap:var(--sp-8); }
 
 .mapbox { width:100%; height:var(--map-h); border-radius:var(--r-card); overflow:hidden; background:var(--card); margin:0 0 var(--sp-8); }
