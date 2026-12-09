@@ -61,3 +61,8 @@ html[data-sun] { --bg:#ffffff; --card:#ffffff; --fg:#000000; --muted:#000000; --
 @media (max-width:480px) {
   main .rei-today .cond-line { padding-inline-end:var(--tap); }
 }
+
+/* hata-158: in a held / waiting row (the Κοπή block, open) the wait chip and the source line leave the «＋» column free, so a gap between the rings is wide enough for the «＋» (measured: at 375 and 390 px no spot was free at one scroll step of the open list). Only the held rows (their chip is the wrapper's own child, not inside .field-head). */
+@media (max-width:480px) {
+  main .cutline .cut-body > [data-testid="cut-line"], main .cutline .cut-body > [data-testid="cut-source-manual"] { display:block; padding-inline-end:var(--tap); }
+}

@@ -24,6 +24,19 @@ const yieldBoxes = (e: Element): { left: number; right: number; top: number; bot
   return out.length ? out : [e.getBoundingClientRect()];
 };
 
+/** hata-158: the «＋» also hops off the safety marks on the normal hop, not only in the no-free-spot fallback. Of each element marked data-fab-keep (REI, urgent, held count, cut chips, wait rings, source / late texts) it keeps clear of what is DRAWN: its lines of text (the box has empty ends, as in hata-43) and its badge / chip / ring boxes; an element with neither (an icon) counts by its box. Same words as the guard test (hata-158-fab-keep-walk.spec.ts). */
+const KEEP_MARKS = '.badge, .chip, .ds-chip, .ds-ring';
+const keepBoxes = (e: Element): DOMRect[] => {
+  const out: DOMRect[] = []; const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
+  for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent?.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); for (const r of Array.from(rg.getClientRects())) out.push(r); }
+  for (const m of [...(e.matches(KEEP_MARKS) ? [e] : []), ...e.querySelectorAll(KEEP_MARKS)]) out.push(m.getBoundingClientRect());
+  const shown = out.filter((r) => r.width > 0 && r.height > 0);
+  return shown.length ? shown : [e.getBoundingClientRect()];
+};
+/** Not drawn: inside a closed <details> (outside its <summary>), where the text still has boxes but nothing is painted. */
+const folded = (e: Element): boolean => { for (let d = e.closest('details'); d; d = d.parentElement?.closest('details') ?? null) if (!d.open && !(e.closest('summary') !== null && e.closest('summary')?.parentElement === d)) return true; return false; };
+const keeping = (): Element[] => [...document.querySelectorAll('[data-fab-keep]')].filter((e) => e.closest('.ds-sheet-layer') === null && !folded(e));
+
 /** How far (px, up is negative) the «＋» must move so it meets none of `rects`: 0 when it is already clear; the nearest free spot that stays on screen and above the tab bar; 0 again if there is none. `a` is the «＋» where CSS puts it (before any shift). */
 export function fabShift(a: { left: number; right: number; top: number; bottom: number }, rects: { left: number; right: number; top: number; bottom: number }[], tabTop: number): number | undefined {
   if (!rects.some((r) => hits(a, r, 0))) return undefined;
@@ -37,16 +50,17 @@ export function fabShift(a: { left: number; right: number; top: number; bottom: 
 const area = (a: { left: number; right: number; top: number; bottom: number }, r: { left: number; right: number; top: number; bottom: number }, d: number) => Math.max(0, Math.min(a.right, r.right) - Math.max(a.left, r.left)) * Math.max(0, Math.min(a.bottom + d, r.bottom) - Math.max(a.top + d, r.top));
 
 /** hata-103: where the «＋» goes when fabShift found no free spot. It never hides (it is the owner's only way to Παρατήρηση): of the places that stay on screen above the tab bar (where CSS puts it, the screen edges, and every edge of a box, with the margin or flush) it takes the one that covers the least safety text (the cut chips, data-fab-keep="chip", count after every other mark), then the least of the page's buttons, then the one with a margin, then the shortest move. `keep` is every element marked data-fab-keep: the REI lines, the urgent line, the «held / unknown» count, the wait rings, the late and source texts, the cut chips. Anything that states a REI / PHI / wait / «άγνωστο» / blocked / unsigned state must carry that mark (app/tests/e2e/fab-keep-guard.spec.ts fails when one does not). The mark is a promise to minimise, not to avoid: when no spot clears every marked box the plus still takes the smallest overlap, and the page scrolls under it. */
-export function fabFallback(a: { left: number; right: number; top: number; bottom: number }, rects: { left: number; right: number; top: number; bottom: number }[], keep: { left: number; right: number; top: number; bottom: number; soft?: boolean }[], tabTop: number): number | undefined {
-  const limit = tabTop - GAP; const all = [...rects, ...keep];
+export function fabFallback(a: { left: number; right: number; top: number; bottom: number }, rects: { left: number; right: number; top: number; bottom: number }[], keep: { left: number; right: number; top: number; bottom: number; soft?: boolean }[], tabTop: number, drawn: { left: number; right: number; top: number; bottom: number; soft?: boolean }[] = []): number | undefined {
+  const limit = tabTop - GAP; const all = [...rects, ...keep, ...drawn];
   const covered = (list: typeof rects, d: number): number => { let n = 0; for (const r of list) n += area(a, r, d); return n; };
   const strong = keep.filter((r) => r.soft !== true); const soft = keep.filter((r) => r.soft === true);   // soft = the cut chips (data-fab-keep="chip"): covered only when no spot clears every other marked box
-  const cost = (d: number) => ({ k: covered(strong, d), s: covered(soft, d), p: covered(rects, d), m: Math.abs(d) });
+  const dStrong = drawn.filter((r) => r.soft !== true); const dSoft = drawn.filter((r) => r.soft === true);   // hata-158: what is actually DRAWN of the marked elements (text lines, badges, chips, rings): a spot that clears every marked box comes first (as before); when none does, one that covers none of what is drawn comes before one that merely covers less of the empty ends of a box
+  const cost = (d: number) => ({ z: covered(strong, d) > 0 ? 1 : 0, f: covered(dStrong, d) > 0 ? 1 : 0, g: covered(dSoft, d) > 0 ? 1 : 0, k: covered(strong, d), s: covered(soft, d), p: covered(rects, d), m: Math.abs(d) });
   const to = (r: { left: number; right: number; top: number; bottom: number }) => [{ d: r.top - GAP - a.bottom, tight: false }, { d: r.bottom + GAP - a.top, tight: false }, { d: r.top - a.bottom, tight: true }, { d: r.bottom - a.top, tight: true }];   // beside a box with the usual margin, or flush with it (a gap exactly as tall as the plus, as between the stacked chips at 320 px)
   const best = [{ d: 0, tight: false }, { d: GAP - a.top, tight: false }, { d: limit - a.bottom, tight: false }, ...all.flatMap(to)]
     .filter((x) => a.top + x.d >= GAP && a.bottom + x.d <= limit)
     .map((x) => ({ d: x.d, tight: x.tight, c: cost(x.d) }))
-    .sort((x, y) => (x.c.k !== y.c.k ? x.c.k - y.c.k : x.c.s !== y.c.s ? x.c.s - y.c.s : x.c.p !== y.c.p ? x.c.p - y.c.p : x.tight !== y.tight ? Number(x.tight) - Number(y.tight) : x.c.m - y.c.m))[0];
+    .sort((x, y) => (x.c.z !== y.c.z ? x.c.z - y.c.z : x.c.f !== y.c.f ? x.c.f - y.c.f : x.c.g !== y.c.g ? x.c.g - y.c.g : x.c.k !== y.c.k ? x.c.k - y.c.k : x.c.s !== y.c.s ? x.c.s - y.c.s : x.c.p !== y.c.p ? x.c.p - y.c.p : x.tight !== y.tight ? Number(x.tight) - Number(y.tight) : x.c.m - y.c.m))[0];
   return best?.d;   // none on screen (the screen is shorter than the «＋»): it stays where CSS puts it
 }
 
@@ -67,10 +81,11 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       f.style.removeProperty('--fab-dy');   // measure where CSS puts it, then hop
       const own = f.getBoundingClientRect(); const rects = yielding().flatMap(yieldBoxes).map((r) => ({ left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }));      // a little room: WebKit lets a wrapped line run past its button
       const tabTop = nav.getBoundingClientRect().top;
-      const dy = fabShift(own, rects, tabTop);
-      const over = dy === undefined && rects.some((r) => hits(own, r, 0));   // hata-103: no free spot. The «＋» stays (never hidden) and sits over the page where it covers the least
+      const drawn = keeping().flatMap((e) => keepBoxes(e).filter((r) => r.width > 0 && r.height > 0).map((r) => ({ left: r.left, right: r.right, top: r.top, bottom: r.bottom, soft: e.getAttribute('data-fab-keep') === 'chip' })));   // hata-158: what is drawn of each marked element, no PAD (stacked chips leave a gap as tall as the plus)
+      const dy = fabShift(own, [...rects, ...drawn], tabTop);   // the normal hop keeps clear of the drawn marks too, not only of the page's buttons
+      const over = dy === undefined && [...rects, ...drawn].some((r) => hits(own, r, 0));   // hata-103: no free spot. The «＋» stays (never hidden) and sits over the page where it covers the least
       const keep = over ? [...document.querySelectorAll('[data-fab-keep]')].map((e) => ({ r: e.getBoundingClientRect(), soft: e.getAttribute('data-fab-keep') === 'chip' })).filter((x) => x.r.width > 0 && x.r.height > 0).map((x) => ({ left: x.r.left, right: x.r.right, top: x.r.top, bottom: x.r.bottom, soft: x.soft })) : [];   // the marked boxes as they are (no PAD: stacked chips leave a gap exactly as tall as the plus)
-      const to = over ? fabFallback(own, rects, keep, tabTop) : dy;
+      const to = over ? fabFallback(own, rects, keep, tabTop, drawn) : dy;
       if (to !== undefined && to !== 0) f.style.setProperty('--fab-dy', to + 'px');
       f.toggleAttribute('data-fab-over', over);
       f.dataset.fabFor = placedFor();

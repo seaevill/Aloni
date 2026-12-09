@@ -72,4 +72,15 @@ describe('fabFallback (hata-103): with no free spot the «＋» stays, over the 
     const d = fabFallback(fab, [wall], [held, ...chips], 610)!;
     expect(fab.left < held.right && held.left < fab.right && held.top < fab.bottom + d && fab.top + d < held.bottom).toBe(false);
   });
+  it('hata-158: when every spot is inside a marked box it takes one that covers none of what is DRAWN (a text line, a badge), not just the least of the empty box', () => {
+    const wholeColumn = box(16, 8, 366, 602);                                    // a marked row as tall as the screen: every spot is inside its box
+    const lines = [box(300, 520, 350, 540), box(300, 300, 350, 320)];            // but it only DRAWS two lines in the plus column
+    expect(fabFallback(fab, [wall], [wholeColumn], 610, [])).toBe(0);            // without the drawn boxes the nearest spot (where it is) wins
+    const d = fabFallback(fab, [wall], [wholeColumn], 610, lines)!;
+    expect(lines.filter((l) => l.left < fab.right && fab.left < l.right && l.top < fab.bottom + d && fab.top + d < l.bottom)).toEqual([]);
+  });
+  it('hata-158: the normal hop keeps clear of drawn marks that are passed as boxes', () => {
+    const d = fabShift(fab, [box(300, 520, 350, 540)], 610)!;
+    expect(fab.top + d >= 540 + 8 || fab.bottom + d <= 520 - 8).toBe(true);
+  });
 });
