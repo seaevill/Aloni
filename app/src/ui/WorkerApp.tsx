@@ -49,6 +49,8 @@ const DATA_LINES = ['worker.data.who', 'worker.data.what', 'worker.data.why', 'w
 const MARK = { ok: '✓', no: '✗' } as const;
 const HOLD_MS = 10000; // 10 seconds to take it back
 const JOB_GROUPS = [['overdue', 'jobs.group.overdue'], ['today', 'jobs.group.today'], ['tomorrow', 'jobs.group.tomorrow'], ['later', 'jobs.group.later']] as const;
+/** dv-22: the two bottom buttons: the form each opens, its label key (the old tab labels) and its icon. */
+const ACTIONS = [['harvest', 'worker.tab.harvest', 'crate'], ['observe', 'worker.tab.observe', 'camera']] as const;
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const SKIP_KEYS: Record<SkipReason, I18nKey> = { rain: 'worker.skip.rain', wind: 'worker.skip.wind', no_product: 'worker.skip.no_product', other: 'worker.skip.other' };
 const KIND_KEYS: Record<ObservationKind, I18nKey> = { dew: 'worker.kind.dew', frost_damage: 'worker.kind.frost_damage', disease: 'worker.kind.disease', pest: 'worker.kind.pest', other: 'worker.kind.other' };
@@ -69,13 +71,13 @@ export function WorkerApp() {
   const farm = activeFarm.value;
   const people = workers.rows?.filter((w) => !w.deleted_at && (real ? w.user_id === session.value?.user_id : w.name !== 'Bora')) ?? [];
   const me = people.find((w) => w.id === workerView.value) ?? people[0];
-  const [noticeSeen, setNoticeSeen] = useState(true); const [ackFailed, setAckFailed] = useState(false);
+  const [noticeSeen, setNoticeSeen] = useState<boolean | null>(null); const [ackFailed, setAckFailed] = useState(false);
   useEffect(() => { const w = workerLang(); if (w) void ensureLang(w).then(() => { lang.value = w; }).catch(() => undefined); return restoreOwnerLang; }, []);      // the worker's language lives only while this view is open
   useEffect(() => { workerSelf.value = me ? text(me.id) : undefined; }, [text(me?.id)]);
   useEffect(() => { void db.settings.get(`notice_seen_at:${text(me?.id)}`).then((r) => setNoticeSeen(r !== undefined)).catch(() => setNoticeSeen(false)); }, [text(me?.id)]);   // hata-142: a read that is refused = unknown = NOT seen: the card stays open (a worker who did confirm may see it again; accepted)
   const ackNotice = async () => { try { await putLocal(db, `notice_seen_at:${text(me?.id)}`, new Date().toISOString()); setAckFailed(false); setNoticeSeen(true); } catch { setAckFailed(true); } };   // hata-143: a refused write is said, the card stays open (it was never confirmed)
   const [langOpen, setLangOpen] = useState(false);   // the four languages hide behind ONE button
-  const [tabId, setTabId] = useState<'jobs' | 'harvest' | 'observe'>('jobs');
+  const [tabId, setTabId] = useState<'jobs' | 'harvest' | 'observe'>('jobs');   // dv-22: not tabs any more: «jobs» is the one screen, the other two are the forms opened by the two bottom buttons
   const [lateReason, setLateReason] = useState(''); // «λόγος καθυστέρησης» for a time more than 7 days back
   const [harvestSaved, setHarvestSaved] = useState(false); // the «saved on the phone» line after a harvest record
   const [open, setOpen] = useState<{ job: string; mode: 'done' | 'skip' } | undefined>(undefined);
@@ -178,31 +180,35 @@ export function WorkerApp() {
     // hata-143c: the form is cleared only once the observation is KEPT (a refused write used to lose the note, the kind and the photo). A second tap cannot save it twice: `obs.submit` ignores a tap while the first is running.
     return holdAction(db, entry).then(() => { setNote(''); setKind(undefined); setPhotoId(undefined); setPhotoAt(''); showHeldUndo(t('worker.committed'), () => cancelHeld(db, entry.id), async () => { try { await commitHeld(db, entry.id); dataVersion.value++; } catch { /* written at the next start */ } }, HOLD_MS); });
   };
-  const TABS: Array<['jobs' | 'harvest' | 'observe', I18nKey]> = [['jobs', 'worker.tab.jobs'], ['harvest', 'worker.tab.harvest'], ['observe', 'worker.tab.observe']];
-  const TAB_ICON = { jobs: 'calendar', harvest: 'crate', observe: 'camera' } as const;
+
+  const dataNote = (
+    <details class="card worker-data" data-testid="worker-data" open={noticeSeen === false}>
+      <summary data-testid="worker-data-summary">{t('worker.data.title')}</summary>
+      {DATA_LINES.map((k) => <p key={k}>{t(k)}</p>)}
+      {noticeSeen === false && <SaveFailed failed={ackFailed} />}
+      {noticeSeen === false && <button class="btn secondary big" data-testid="worker-data-ack" onClick={() => void ackNotice()}>{t('worker.data.ack')}</button>}
+    </details>
+  );
 
   return (
     <main data-testid="worker-app">
+      {!real && <DemoRibbon />}
       {lang.value === 'hi' && <p class="badge warn bi" data-testid="hi-review">{ts('lang.review')}</p>}
-      <div class="worker-lang" data-testid="worker-lang">
-        <button class="btn secondary big" data-testid="worker-lang-toggle" aria-expanded={langOpen} aria-label={t('worker.lang.change', { lang: LANG_META[lang.value].label })} onClick={() => setLangOpen(!langOpen)}>{LANG_META[lang.value].label}</button>
-        {langOpen && <div class="seg two big">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => { setWorkerLang(l); setLangOpen(false); }}>{LANG_META[l].label}</button>)}</div>}
+      <div class="worker-head">
+        <h1>{t('worker.title')}</h1>
+        <div class="worker-lang" data-testid="worker-lang">
+          <button class="btn secondary big" data-testid="worker-lang-toggle" aria-expanded={langOpen} aria-label={t('worker.lang.change', { lang: LANG_META[lang.value].label })} onClick={() => setLangOpen(!langOpen)}>{LANG_META[lang.value].label}</button>
+          {langOpen && <div class="seg two big">{LANGS.map((l) => <button key={l} lang={l} aria-label={t(LANG_NAME[l])} aria-pressed={lang.value === l} onClick={() => { setWorkerLang(l); setLangOpen(false); }}>{LANG_META[l].label}</button>)}</div>}
+        </div>
+        <Bell id={`worker-${text(me.id)}`} />
       </div>
-      <div class="worker-head"><h1>{t('worker.title')}</h1><Bell id={`worker-${text(me.id)}`} /></div>
       {!online.value && <p class="chip offline-chip" role="status" data-testid="worker-offline"><Icon name="offline" size="var(--icon-sm)" /><span>{t('sync.offline')}</span></p>}
       {refused.length > 0 && <p class="msg error" role="alert" data-testid="worker-refused"><strong>{refusedLine}</strong><br />{t('rejected.fix.tell_owner')}</p>}
-      {/* hata-65: the re-entry lines sit at the top of EVERY tab, above the privacy card (a worker who is harvesting is the person exposed) */}
-      <ReiLines lines={reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable || parcels.failed)} say={ts} id="worker-rei" lineId="worker-rei-line" />
-      <details class="card worker-data" data-testid="worker-data" open={!noticeSeen}>
-        <summary data-testid="worker-data-summary">{t('worker.data.title')}</summary>
-        {DATA_LINES.map((k) => <p key={k}>{t(k)}</p>)}
-        {!noticeSeen && <SaveFailed failed={ackFailed} />}
-        {!noticeSeen && <button class="btn secondary big" data-testid="worker-data-ack" onClick={() => void ackNotice()}>{t('worker.data.ack')}</button>}
-      </details>
-      {!real && <DemoRibbon />}
       {!real && <h2>{t('worker.choose')}</h2>}
-      {!real && <div class="seg two big">{people.map((w) => <button key={w.id} aria-pressed={w.id === me.id} onClick={() => workerView.value = w.id}>{text(w.name)}</button>)}</div>}
-
+      {!real && <div class={people.length === 2 ? 'seg two big' : 'seg big'}>{people.map((w) => <button key={w.id} aria-pressed={w.id === me.id} onClick={() => workerView.value = w.id}>{text(w.name)}</button>)}</div>}
+      {/* hata-65: the re-entry lines sit at the top of EVERY view (a worker who is harvesting is the person exposed); dv-22: right under the header (and the Demo-only chooser) */}
+      <ReiLines lines={reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable || parcels.failed)} say={ts} id="worker-rei" lineId="worker-rei-line" />
+      {noticeSeen === false && dataNote}      {/* dv-22: until «Κατάλαβα» the notice is a card right under the re-entry block; afterwards it moves to the bottom (still reachable, never deleted). hata-65 stays true: the re-entry line is inside the first 812 px even with the notice open */}
       {tabId === 'harvest' && harvestSaved && <p class="msg" role="status" data-testid="worker-status-harvest">{harvestText}</p>}
       {tabId === 'jobs' && (
         <>
@@ -248,7 +254,19 @@ export function WorkerApp() {
               )}
             </div>
           ))}</section>))}
-          {(finished.length > 0 || waiting.length > 0) && <h2>{t('worker.doneList')}</h2>}
+          {free.length > 0 && <section data-testid="worker-board"><h2>{t('ui.board.title')}</h2>
+            {free.map((j) => <div class="card job" key={j.id} data-testid="worker-free-job"><small class="job-what" data-testid="worker-free-what">{freeLine(j)}</small><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
+              <button class="btn secondary big" data-testid="worker-take" disabled={claim.busy || claiming.includes(String(j.id))} onClick={() => void claim.submit(() => take(j))}>{t('ui.board.take')}</button>
+              <SaveFailed failed={claim.failed && claimFor === String(j.id)} />
+              {claiming.includes(String(j.id)) && <p class="msg" role="status" data-testid="worker-take-pending">{t('ui.board.pending')}</p>}
+              {(takenMsg === j.id || lostClaims.has(String(j.id))) && <p class="msg error" role="alert">{t('ui.board.taken')}</p>}
+            </div>)}
+          </section>}
+          <RecurringToday />
+          <TomorrowNotes byWorker workerOnRealFarm={real} />
+          {(finished.length > 0 || waiting.length > 0) && (
+            <details class="card worker-done" data-testid="worker-done" open={waiting.length > 0}>
+              <summary data-testid="worker-done-summary">{t('worker.doneList')} <span class="count">{finished.length + waiting.length}</span></summary>
           {waiting.map((j) => (
             <div class="card" key={j.id} data-testid="worker-waiting">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}
               <small class="status-line">{t(waitingKey)}</small>
@@ -261,16 +279,8 @@ export function WorkerApp() {
               
             </div>
           ))}
-          {free.length > 0 && <section data-testid="worker-board"><h2>{t('ui.board.title')}</h2>
-            {free.map((j) => <div class="card job" key={j.id} data-testid="worker-free-job"><small class="job-what" data-testid="worker-free-what">{freeLine(j)}</small><strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
-              <button class="btn secondary big" data-testid="worker-take" disabled={claim.busy || claiming.includes(String(j.id))} onClick={() => void claim.submit(() => take(j))}>{t('ui.board.take')}</button>
-              <SaveFailed failed={claim.failed && claimFor === String(j.id)} />
-              {claiming.includes(String(j.id)) && <p class="msg" role="status" data-testid="worker-take-pending">{t('ui.board.pending')}</p>}
-              {(takenMsg === j.id || lostClaims.has(String(j.id))) && <p class="msg error" role="alert">{t('ui.board.taken')}</p>}
-            </div>)}
-          </section>}
-          <RecurringToday />
-          <TomorrowNotes byWorker workerOnRealFarm={real} />
+            </details>
+          )}
         </>
       )}
       {tabId === 'harvest' && <HarvestForm farmId={farm} actorId={me.id} big onDone={(saved) => { setHarvestSaved(saved); if (!saved) setTabId('jobs'); }} />}
@@ -290,8 +300,14 @@ export function WorkerApp() {
           <button class="btn big" data-testid="observe-save" onClick={() => void obs.submit(() => saveObservation())} disabled={obs.busy}>{t('worker.observe.save')}</button>
         </>
       )}
+      {noticeSeen === true && dataNote}
       {!real && <button class="btn secondary big" data-testid="worker-exit" onClick={() => { workerView.value = undefined; }}>{t('worker.exit')}</button>}
-      <div class="seg big worker-tray" data-testid="worker-tray">{TABS.map(([id, k]) => <button key={id} aria-pressed={tabId === id} data-testid={`worker-tab-${id}`} onClick={() => { setHarvestSaved(false); setTabId(id); }}><Icon name={TAB_ICON[id]} /><span>{t(k)}</span></button>)}</div>
+      {/* dv-22: no tabs. Two big buttons open the two forms; inside a form the one button «Επιστροφή» comes back (the form keeps its own save button) */}
+      <div class="seg big worker-actions" data-testid="worker-actions">
+        {tabId === 'jobs'
+          ? ACTIONS.map(([id, key, icon]) => <button key={id} data-testid={`worker-tab-${id}`} onClick={() => { setHarvestSaved(false); setTabId(id); }}><Icon name={icon} /><span>{t(key)}</span></button>)
+          : <button data-testid="worker-form-back" onClick={() => { setHarvestSaved(false); setTabId('jobs'); }}><span>{t('info.back')}</span></button>}
+      </div>
     </main>
   );
 }

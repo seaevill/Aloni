@@ -89,7 +89,7 @@ test('60 + 72 + 86: worker view: the bell count sits on the bell, the tray spans
   await demo(page);
   await openWorker(page);
   expect(await page.locator('.worker-head .bell-btn').evaluate((e) => getComputedStyle(e).position)).toBe('relative');
-  const tray = await page.getByTestId('worker-tray').evaluate((e) => { const r = e.getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), vw: window.innerWidth }; });
+  const tray = await page.getByTestId('worker-actions').evaluate((e) => { const r = e.getBoundingClientRect(); return { l: Math.round(r.left), r: Math.round(r.right), vw: window.innerWidth }; });
   expect(tray.l).toBe(0); expect(tray.r).toBe(tray.vw);
   expect(await page.locator('.splash').count()).toBe(0);
 });

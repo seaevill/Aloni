@@ -40,7 +40,7 @@ for (const width of [320, 375]) {
     expect(box.height, 'one line').toBeLessThan(30);
     expect(await label.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true);
     await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
-    const exit = (await page.getByTestId('worker-exit').boundingBox())!; const tray = (await page.getByTestId('worker-tray').boundingBox())!;
+    const exit = (await page.getByTestId('worker-exit').boundingBox())!; const tray = (await page.getByTestId('worker-actions').boundingBox())!;
     expect(exit.y + exit.height, 'exit button ends above the tray').toBeLessThanOrEqual(tray.y + 1);
   });
 }
