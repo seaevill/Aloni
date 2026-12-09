@@ -9,7 +9,7 @@ import './RefusedSheet';
 import { EmptyArtImage, type EmptyArt } from './illustrations/empty/EmptyArt';
 import { t, tn, type I18nKey } from '../i18n';
 import { lastSyncOk, syncError, syncStuck } from '../sync/run';
-import { syncChip } from '../sync/chip';
+import { lineTone, syncChip } from '../sync/chip';
 import { syncEnabled } from '../sync/golive';
 import { savedWhere } from '../sync/saved-where';
 import { activeFarm, db } from '../db';
@@ -42,8 +42,7 @@ export function SyncChip({ unlessBar = false }: { unlessBar?: boolean }) {
   const where = savedWhereNow();
   if (whereOnScreen.value > 0 && where !== undefined && text === t(where)) return null;
   if (!text || (unlessBar && appBars.value > 0)) return null;
-  const base = live ? live.tone : SYNC_CONNECTED ? 'warn' : 'calm';
-  const tone = offline && base !== 'warn' ? 'neutral' : base;    // dv-23: offline is normal in a field and the records are on the phone: neutral, never red or amber. Only a real problem (refused, failed, stuck, signed out) keeps «warn»
+  const tone = lineTone(live?.tone, SYNC_CONNECTED, offline);
   return <p class={`ds-appbar-sub ds-appbar-sync ${tone}`} data-tone={tone} role="status" data-testid="sync-chip">{offline && <Icon name="offline" size="var(--icon-sm)" />}<span>{text}</span></p>;   // dt-8 (64): offline = a line in the flow with an icon (hata-57: it never floats over the title)
 }
 

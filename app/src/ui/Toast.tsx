@@ -42,7 +42,11 @@ export function Toast() {
   const whereKey = s?.where ? savedWhereNow() : undefined;
   return (
     <>
-      <div class="sr-only" role="status" aria-live="polite" aria-atomic="true" data-testid="toast-live"><span>{noteLive.value}</span>{!s?.failed && s?.text}{whereKey && ` ${t(whereKey)}`}</div>
+      <div class="sr-only" role="status" aria-live="polite" aria-atomic="false" data-testid="toast-live">
+        <span>{noteLive.value}</span>
+        <span>{!s?.failed && s?.text}</span>
+        <span>{whereKey && t(whereKey)}</span>
+      </div>
       {s && (
         <div class="toast" data-testid="toast" onFocusIn={pause} onFocusOut={resume}>
           <span role={s.failed ? 'alert' : undefined} data-testid={s.failed ? 'toast-failed' : undefined}>{s.text}{whereKey && <small class="toast-where" data-testid="toast-saved-where">{t(whereKey)}</small>}</span>
