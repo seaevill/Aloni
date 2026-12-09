@@ -2,7 +2,7 @@
   /* ONE place for every colour, size, space, corner and shadow of the screens. The values are the ones the app has always had; a new look changes only this file. */
   --bg:var(--c-bg); --fg:var(--c-ink); --green:#0b3525; --card:var(--c-surface); --line:var(--c-line); --field:var(--c-line-strong); --warn:var(--c-hold-fg);
   --white:#fff; --muted:var(--c-ink-2); --tab:var(--c-ink-2); --amber-bg:var(--c-warn-bg); --amber-fg:var(--c-warn-fg); --danger:var(--c-hold-fg); --calm-bg:#dce6d8; --calm-fg:#0e2a16;
-  --forest-2:var(--green); --card-on-dark:#174b37; --lime:var(--c-accent); --on-lime:var(--calm-fg); --bar:rgba(245,242,233,.97); --sage:var(--calm-bg); --leaf:#4f8a35; --nav-bar-w:28px; --wx-day-min:3.6rem; --pair-min:10rem; --step-min:4.5rem; --nav-bar-h:3px;    /* theme 2026-11 (docs/design/theme-2026-11): lime only as a FILL behind dark text, never as text */
+  --forest-2:var(--green); --leaf:#4f8a35; --card-on-dark:#174b37; --lime:var(--c-accent); --on-lime:var(--calm-fg); --bar:rgba(245,242,233,.97); --sage:var(--calm-bg); --wx-day-min:3.6rem; --pair-min:10rem; --step-min:4.5rem;    /* theme 2026-11 (docs/design/theme-2026-11): lime only as a FILL behind dark text, never as text */
   --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif; --lh:1.4;
   --fs-14:.875rem; --fs-16:1rem; --fs-18:1.0625rem; --fs-20:1.25rem; --fs-22:1.25rem; --fs-30:1.75rem; --icon:24px; --ls-title:-.025em; --ls-h2:-.015em; --fs-count:2.125rem;
   --font-hi:"Noto Sans Devanagari","Kohinoor Devanagari",-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,"Noto Sans",system-ui,sans-serif;
@@ -14,10 +14,10 @@
   --tile-row:72px; --tile-sm:32px; --lh-tight:1.15; --lh-compact:1.25; --appbar-h:52px; --strip-h:36px;
   --dur-1:var(--d-1); --dur-2:var(--d-2); --dur-3:var(--d-3); --ease:var(--d-ease);
   --sp-2:2px; --sp-4:var(--s-1); --sp-6:6px; --sp-8:var(--s-2); --sp-10:10px; --sp-12:var(--s-3); --sp-14:14px; --sp-16:var(--s-4); --sp-24:var(--s-6); --sp-48:48px;
-  --r-sm:var(--r-1); --r-md:var(--r-2); --r-btn:var(--r-2); --r-card:22px; --r-pill:99px; --bw-1:1px; --bw-15:1.5px; --bw-2:2px;
+  --r-sm:var(--r-1); --r-md:var(--r-2); --r-btn:var(--r-2); --r-card:22px; --r-pill:99px; --bw-1:1px; --bw-2:2px;
   --tap:56px; --sketch-h:220px; --map-h:56vh; --tap-step:36px; --tap-big:72px; --thumb:96px; --dot:10px; --btn-min-w:96px; --max-w:640px; --nav-h:72px; --none:0px; --tabbar-h:56px; --pill-w:56px; --pill-min-w:44px; --pill-h:32px; --main-pad-bottom:88px;
   /* rem steps for the side stylesheets (rem, not px, so Sun mode's +12.5 % text still scales them as before) */
-  --rs-4:.25rem; --rs-8:.5rem; --rs-10:.625rem; --rs-12:.75rem; --rs-20:1.25rem; --rs-32:2rem; --rs-36:2.25rem; --rs-88:5.5rem; --col-min-7:7.5rem; --col-min-8:8rem;
+  --rs-4:.25rem; --rs-8:.5rem; --rs-10:.625rem; --rs-12:.75rem; --rs-20:1.25rem; --rs-32:2rem; --rs-88:5.5rem; --col-min-7:7.5rem; --col-min-8:8rem;
   --ls-caps-4:.04em; --ls-wordmark:-.03em;
   /* brand colours for the share card (a picture, so it cannot read var()) and the static splash in index.html: the same values as the app icon */
   --brand-forest:#134a2b; --brand-lime:#c6f062; --brand-sage:#edf2e8; --brand-ink:#0e1c12; --brand-soft:#eaf8c4; --brand-amber:#ffedc2; --brand-amber-ink:#432c00;
@@ -29,7 +29,7 @@
   --c-frost-bg:#e1ecfa; --c-frost-fg:#0a2c52; --c-unknown-bg:var(--white); --c-unknown-fg:#2d3a32; --c-unknown-border:#7a4f00; --c-neutral-bg:#eeede6; --c-neutral-fg:var(--c-unknown-fg);
   --t-display:2.125rem; --t-display-lh:2.5rem; --t-title:1.75rem; --t-title-lh:2.125rem; --t-h2:1.25rem; --t-h2-lh:1.625rem; --t-row:1.0625rem; --t-row-lh:1.375rem; --t-body:1rem; --t-body-lh:1.375rem; --t-meta:.875rem; --t-meta-lh:1.25rem;
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-8:32px; --s-10:40px;
-  --b-icon-bar:20px; --b-cap-lh:1.125rem;   /* Σήμερα preview B (council 2 Dec): the safety-bar icon, a caption line */
+  --b-icon-bar:20px;   /* Σήμερα preview B (council 2 Dec): the safety-bar icon, a caption line */
   --r-1:8px; --r-2:12px; --r-3:16px; --r-4:24px; --d-1:120ms; --d-2:200ms; --d-3:280ms; --d-ease:cubic-bezier(.2,.8,.2,1);
 }
 

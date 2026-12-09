@@ -12,6 +12,7 @@ import { setSyncFlag } from '../sync/golive';
 import { unsentOps } from '../repo';
 import { syncEnabled } from '../sync/golive';
 import { CreateFarm } from './CreateFarm';
+import { Card } from './ds';
 
 const save = saveSession;
 const ERR_KEY: Record<CodeError, I18nKey> = { wrong: 'signin.err.wrong', expired: 'signin.err.expired', rate: 'signin.err.rate', server: 'signin.err.server', net: 'signin.err.net', other: 'signin.error' };
@@ -42,7 +43,7 @@ export function SignIn() {
   };
   const unsent = syncEnabled.value ? unsentOps.value : 0;       // same count as «delete the data on this phone»: waiting, refused, refused-then-seen
   if (session.value) return (
-    <section class="card" data-testid="signed-in">{t('signin.as', { email: session.value.email })}
+    <Card testid="signed-in">{t('signin.as', { email: session.value.email })}
       <small data-testid="farm-id">{t('signin.farmId', { id: realFarmId.value })}</small>
       <CreateFarm />
       {asking && unsent > 0 ? (
@@ -52,13 +53,13 @@ export function SignIn() {
           <button class="btn secondary" data-testid="signout-cancel" onClick={() => setAsking(false)}>{t('ui.work.cancel')}</button>
         </>
       ) : <button class="btn secondary" data-testid="signout" onClick={() => { if (unsent > 0) setAsking(true); else void signOut(session.value!); }}>{t('signin.out')}</button>}
-    </section>
+    </Card>
   );
   const wait = resendLeft(elapsed);
   const resendLabel = wait > 0 ? t('signin.resend.wait', { s: wait }) : t('signin.resend');
   const errorText = failed ? t(ERR_KEY[failed]) : '';
   return (
-    <section class="card" data-testid="sign-in">
+    <Card testid="sign-in">
       <strong>{t('signin.title')}</strong>
       <label class="field">{t('signin.email')}<input class="input" type="email" value={email} autoComplete="email" onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></label>
       {!sent && <button class="btn" data-testid="signin-send" onClick={() => void ask()}>{t('signin.send')}</button>}
@@ -68,6 +69,6 @@ export function SignIn() {
       {sent && <button class="btn secondary" data-testid="signin-resend" disabled={wait > 0} onClick={() => void ask()}>{resendLabel}</button>}
       {notReached.value && <p class="msg" role="status" data-testid="signout-offline">{t('ui.signout.notreached')}</p>}
       {failed && <p class="msg error" role="alert" data-testid="signin-error">{errorText}</p>}
-    </section>
+    </Card>
   );
 }

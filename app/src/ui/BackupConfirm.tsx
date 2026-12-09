@@ -1,6 +1,7 @@
 import { useState } from 'preact/hooks';
 import { confirmBackupSaved, exportBackupNow, type PendingBackup } from '../backup/export';
 import { t } from '../i18n';
+import { Card } from './ds';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
 
@@ -11,12 +12,12 @@ export function useBackupExport(onSaved?: (p: PendingBackup) => void) {
   const start = () => submit(async () => { setPending(await exportBackupNow()); });
   const yes = () => submit(async () => { if (!pending) return; await confirmBackupSaved(pending); setPending(undefined); onSaved?.(pending); });
   const panel = pending ? (
-    <div class="card" role="group" data-testid="backup-confirm">
+    <Card testid="backup-confirm">
       <p>{t('backup.confirm', { name: pending.name, kb: pending.kb })}</p>
       <button type="button" class="btn" data-testid="backup-confirm-yes" disabled={busy} onClick={() => void yes()}>{t('backup.confirm.yes')}</button>
       <button type="button" class="btn secondary" data-testid="backup-confirm-retry" disabled={busy} onClick={() => void start()}>{t('backup.confirm.retry')}</button>
       <SaveFailed failed={failed} />
-    </div>
+    </Card>
   ) : <SaveFailed failed={failed} />;
   return { start, panel };
 }

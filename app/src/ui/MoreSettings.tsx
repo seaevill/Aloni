@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, deleteDemo, farmLabel, hasDemo, legacyKept, loadDemo, loadDemoSeason, realFarmId } from '../db';
-import { DEMO_FARM_ID } from '../config';
+import { AUTH_ENABLED, DEMO_FARM_ID } from '../config';
 import { t } from '../i18n';
 import { isStandalone } from '../backup/warnings';
 import { BackBar } from './BackBar';
+import { Card } from './ds';
 import { Backup } from './Backup';
 import { DemoLoadError, demoLoaded, focusToday, FRAMES, runDemo } from './demoAction';
 import { GoLive } from './GoLive';
@@ -32,27 +33,33 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
       <BackBar onBack={onBack} />
       <h1 tabIndex={-1}>{t('more.settings')}</h1>
       <h2>{t('ui.sun.title')}</h2>
-      <div class="seg two" role="group" aria-label={t('ui.sun.title')} data-testid="sun-toggle">
-        <button aria-pressed={!sunMode.value} data-testid="sun-off" onClick={() => void setSun(false)}>{t('ui.sun.off')}</button>
-        <button aria-pressed={sunMode.value} data-testid="sun-on" onClick={() => void setSun(true)}>{t('ui.sun.on')}</button>
-      </div>
-      <p class="muted">{t('ui.sun.note')}</p>
+      <Card>
+        <div class="seg two" role="group" aria-label={t('ui.sun.title')} data-testid="sun-toggle">
+          <button aria-pressed={!sunMode.value} data-testid="sun-off" onClick={() => void setSun(false)}>{t('ui.sun.off')}</button>
+          <button aria-pressed={sunMode.value} data-testid="sun-on" onClick={() => void setSun(true)}>{t('ui.sun.on')}</button>
+        </div>
+        <p class="ds-muted">{t('ui.sun.note')}</p>
+      </Card>
 
       <h2>{t('more.activeFarm')}</h2>
-      <div class="seg two">
-        {[realFarmId.value, ...(hasDemo.value ? [DEMO_FARM_ID] : [])].map((id) => (
-          <button key={id} aria-pressed={activeFarm.value === id} onClick={() => pick(id)}>{farmLabel(id)}</button>
-        ))}
-      </div>
+      <Card>
+        <div class="seg two">
+          {[realFarmId.value, ...(hasDemo.value ? [DEMO_FARM_ID] : [])].map((id) => (
+            <button key={id} aria-pressed={activeFarm.value === id} onClick={() => pick(id)}>{farmLabel(id)}</button>
+          ))}
+        </div>
+      </Card>
 
       <h2>{t('ui.more.group.demo')}</h2>
-      <button class="btn" data-testid="demo-load" disabled={busy !== ''} aria-busy={busy === 'demo'} onClick={() => void load('demo', loadDemo)}>{busy === 'demo' ? t('ui.loading') : demoLabel}</button>
-      <button class="btn secondary" data-testid="demo-season-load" disabled={busy !== ''} aria-busy={busy === 'season'} onClick={() => void load('season', loadDemoSeason)}>{busy === 'season' ? t('ui.loading') : t('more.demoSeason')}</button>
-      <DemoLoadError where="settings" />
-      {hasDemo.value && (
-        <button class="btn danger" onClick={async () => { if (await runDemo('settings', deleteDemo)) showUndo(t('more.demoRemoved'), () => loadDemo()); }}>{t('more.removeDemo')}</button>
-      )}
-      <p class="muted">{t('more.demoNote')}</p>
+      <Card>
+        <button class={AUTH_ENABLED ? 'btn secondary' : 'btn'} data-testid="demo-load" disabled={busy !== ''} aria-busy={busy === 'demo'} onClick={() => void load('demo', loadDemo)}>{busy === 'demo' ? t('ui.loading') : demoLabel}</button>
+        <button class="btn secondary" data-testid="demo-season-load" disabled={busy !== ''} aria-busy={busy === 'season'} onClick={() => void load('season', loadDemoSeason)}>{busy === 'season' ? t('ui.loading') : t('more.demoSeason')}</button>
+        <DemoLoadError where="settings" />
+        {hasDemo.value && (
+          <button class="btn danger" onClick={async () => { if (await runDemo('settings', deleteDemo)) showUndo(t('more.demoRemoved'), () => loadDemo()); }}>{t('more.removeDemo')}</button>
+        )}
+        <p class="ds-muted">{t('more.demoNote')}</p>
+      </Card>
       <Readiness part="owner" />
       <GoLive />
       <p class="muted" data-testid="this-phone">{t('more.thisPhone')}</p>
@@ -62,7 +69,7 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
       <SettingsBox />
       <Notifications />
       {legacyKept.value && <p class="draft" role="note">{t('more.legacyKept')}</p>}
-      <details class="card" data-testid="dev-section">
+      <details class="ds-card" data-testid="dev-section">
         <summary>{t('dev.title')}</summary>
         <Readiness part="dev" />
       </details>

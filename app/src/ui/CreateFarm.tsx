@@ -39,7 +39,7 @@ export function CreateFarm() {
   if (state === 'done') return <p class="msg" role="status" data-testid="farm-created">{t('farm.create.done')}</p>;
   if (state !== 'none') return null;
   return (
-    <div class="card" data-testid="create-farm">
+    <div data-testid="create-farm">   {/* dv-28: only drawn inside the signed-in Card (Ρυθμίσεις), so it is plain content: cards never nest */}
       <strong>{t('farm.create.title')}</strong>
       <p class="muted">{t('farm.create.note')}</p>
       <label class="field">{t('farm.create.name')}<input class="input" value={name} autoComplete="off" data-testid="create-farm-name" onInput={(e) => setName((e.target as HTMLInputElement).value)} /></label>
