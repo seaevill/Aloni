@@ -4,7 +4,7 @@ import type { Row } from '../db/schema';
 // The label of a harvest crate (a sticker the owner prints): the crop, the harvest day, the lot code and the crates, with a QR code of the same facts as plain ASCII text.
 // Nothing personal (no worker, no phone) and nothing advisory goes on it. The lot code is the first 8 characters of the harvest record's id, so it is the same on every print.
 export interface CrateLabel { lot: string; day: string; crates?: string; qrText: string }
-const dayOf = (iso: string): string => { const ms = Date.parse(iso); return Number.isFinite(ms) ? new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms) : ''; };
+export const dayOf = (iso: string): string => { const ms = Date.parse(iso); return Number.isFinite(ms) ? new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Athens', year: 'numeric', month: '2-digit', day: '2-digit' }).format(ms) : ''; };
 
 export function crateLabel(harvest: Row, cropSlug: string): CrateLabel {
   const id = typeof harvest.id === 'string' ? harvest.id : '';

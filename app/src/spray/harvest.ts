@@ -14,7 +14,7 @@ const isLateRow = (r: Row): boolean => Array.isArray(r.flags) && r.flags.include
  * The waiting and re-entry period of ONE spray on ONE planting, from the SIGNED label use of the planting's OWN crop for the spray's own product (the same rule as the server's
  * private.planting_gate, 0032). No such label, an unsigned or changed one, or one with a missing value = undefined = UNKNOWN = closed. A stored or typed period never opens anything.
  */
-function labelEnds(sp: Row, planting: Row | undefined, labels: readonly Row[]): { phi: string; rei: string } | undefined {
+export function labelEnds(sp: Row, planting: Row | undefined, labels: readonly Row[]): { phi: string; rei: string } | undefined {
   if (!planting || typeof sp.product_id !== 'string' || typeof planting.crop_id !== 'string') return undefined;
   const mine = labels.filter((l) => l.product_id === sp.product_id && l.crop_id === planting.crop_id && (!l.deleted_at || l.id === sp.label_use_id));
   if (mine.length === 0) return undefined;
