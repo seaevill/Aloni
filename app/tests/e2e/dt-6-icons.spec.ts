@@ -34,9 +34,9 @@ test('57: a shortage of crates and a setup to-do are not a red lock: red is for 
   expect(await page.getByTestId('sheet-loads').locator('.blocked').count()).toBe(0);
   await page.getByTestId('sheet-close').click();
   await openSettings(page);
-  const missing = page.locator('[data-testid="readiness"] li[data-ok="no"] .badge');
+  const missing = page.locator('[data-testid="readiness"] li[data-ok="no"] .ds-chip');   // dv-28: the to-do word is a Status chip now (it was a .badge)
   expect(await missing.count()).toBeGreaterThan(0);
-  for (const badge of await missing.all()) expect(await badge.evaluate((e) => e.classList.contains('blocked'))).toBe(false);
+  for (const chip of await missing.all()) expect(await chip.evaluate((e) => e.classList.contains('blocked') || e.getAttribute('data-status') === 'blocked')).toBe(false);
 });
 
 test('58: every row of Άλλα has its own icon (no two rows share a drawing)', async ({ page }) => {

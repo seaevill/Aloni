@@ -12,6 +12,8 @@ import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
 import { useRead } from './useRead';
 import { ErrorState } from './states';
+import { Card } from './ds';
+import { CheckStatus } from './CheckStatus';
 import { canGoLive, goLive, goLiveItems, setSyncFlag, syncEnabled, type GoLiveKey, type GoLiveResult } from '../sync/golive';
 
 const LABELS: Record<GoLiveKey, I18nKey> = {
@@ -33,7 +35,7 @@ export function GoLive() {
     setItems(goLiveItems(readinessOf({ controller, business, confirmed }).items, { signedIn, backupFresh: !backupStale(last, Date.now(), true) }));
   }, [ver, signedIn, last]);
   if (!AUTH_ENABLED || !SYNC_CONNECTED) return null;
-  if (syncEnabled.value) return <section class="card" data-testid="golive-on"><strong>{t('golive.title')}</strong><p class="msg" role="status">{t('golive.on')}</p></section>;
+  if (syncEnabled.value) return <Card testid="golive-on"><strong>{t('golive.title')}</strong><p class="msg" role="status">{t('golive.on')}</p></Card>;
   const run = () => submit(async () => {
     const ep = liveEndpoint();
     if (!ep) return;
@@ -45,19 +47,21 @@ export function GoLive() {
   });
   const ready = canGoLive(items) && read.loaded;   // hata-149 part 2: during a retry (not yet read) the old list is not the answer
   return (
-    <section class="card" data-testid="golive">
+    <>
+    <Card testid="golive">
       <strong>{t('golive.title')}</strong>
       <p class="muted">{t('golive.note')}</p>
       {read.failed && <ErrorState onRetry={read.retry} />}
       {read.loaded && <ul class="checklist">
-        {items.map((i) => { const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge todo', word: t('ready.missing') }; return <li key={i.key} data-testid={`golive-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>; })}
+        {items.map((i) => <li key={i.key} data-testid={`golive-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><CheckStatus ok={i.ok} />{GAP}{t(LABELS[i.key])}</li>)}
       </ul>}
       {items.some((i) => i.key === 'backup' && !i.ok) && <button class="btn secondary" data-testid="golive-backup-now" onClick={() => void exp.start()}>{t('golive.backup.now')}</button>}
-      {exp.panel}
       <button class="btn" data-testid="golive-start" disabled={!ready || busy} onClick={() => void run()}>{t('golive.start')}</button>
       <SaveFailed failed={failed} />
       {busy && <p class="muted" role="status" data-testid="golive-busy">{t('golive.busy')}</p>}
       {result?.ok === false && <p class="msg error" role="alert" data-testid="golive-failed">{t('golive.failed')}<small>{result.message}</small></p>}
-    </section>
+    </Card>
+    {exp.panel}
+    </>
   );
 }

@@ -9,6 +9,8 @@ import { useRead } from './useRead';
 import { ErrorState } from './states';
 import { BUSINESS_KEY, EXPECTED_MIGRATION, READINESS_KEY, readinessOf, type Business, type Confirmed, type ReadinessKey } from '../settings/readiness';
 import type { Controller } from '../legal/controller';
+import { Card } from './ds';
+import { CheckStatus } from './CheckStatus';
 
 const GAP = ' ';
 const DEV: ReadonlySet<ReadinessKey> = new Set<ReadinessKey>(['migration', 'advisor']);
@@ -35,14 +37,13 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
   const saveConfirmed = (next: Confirmed) => submit(async () => { await putSetting(db, realFarmId.value, READINESS_KEY, next); setConfirmed(next); dataVersion.value++; });
   const saveFarmName = () => submit(async () => { const next: Business = { ...business, farm_name: farmName.trim() }; await putSetting(db, realFarmId.value, BUSINESS_KEY, next); setBusiness(next); dataVersion.value++; });
   const ok = (k: ReadinessKey) => r.items.find((i) => i.key === k)?.ok === true;
-  return (
-    <section class="card" data-testid={part === 'dev' ? 'readiness-dev' : 'readiness'}>
+  const body = (
+    <>
       <strong>{title}</strong>
       {read.failed ? <ErrorState onRetry={read.retry} /> : <>
       <ul class="checklist">
         {r.items.filter((i) => DEV.has(i.key) === (part === 'dev')).map((i) => {
-          const look = i.ok ? { cls: 'badge signed', word: t('ready.ok') } : { cls: 'badge todo', word: t('ready.missing') };
-          return <li key={i.key} data-testid={`ready-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><span class={look.cls}>{look.word}</span>{GAP}{t(LABELS[i.key])}</li>;
+          return <li key={i.key} data-testid={`ready-${i.key}`} data-ok={i.ok ? 'yes' : 'no'}><CheckStatus ok={i.ok} />{GAP}{t(LABELS[i.key])}</li>;
         })}
       </ul>
       {part === 'owner' && read.loaded && !ok('farm_name') && (
@@ -56,6 +57,7 @@ export function Readiness({ part }: { part: 'owner' | 'dev' }) {
       </>}
       <SaveFailed failed={failed} />
       {part === 'dev' && !read.failed && <p class={r.ready ? 'msg' : 'muted'} data-testid="ready-summary">{r.ready ? t('ready.all') : t('ready.some', { n: missing })}</p>}
-    </section>
+    </>
   );
+  return part === 'dev' ? <div data-testid="readiness-dev">{body}</div> : <Card testid="readiness">{body}</Card>;   // the developer part lives inside the «Για προγραμματιστές» card: cards never nest
 }
