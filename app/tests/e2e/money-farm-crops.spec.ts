@@ -48,3 +48,24 @@ test('a real farm with no planting sees the catalogue order, unchanged', async (
   await expect(page.getByTestId('money-crop-spinach')).toBeVisible();
   expect(await chips(page)).toEqual(CATALOG.map((c) => c.slug));
 });
+
+// ev-65 (3): the farm's crops cannot be read (the phone refuses every read of `plantings`): Money.tsx falls back to an empty set, so the picker keeps the catalogue order and loses nothing.
+// The refusal comes from the test side only (same pattern as supply-read-failed.spec.ts); it is switched on after the planting exists, right before the screen opens.
+const BREAK_PLANTINGS = `(() => {
+  const bad = (self) => { const n = (self.objectStore ? self.objectStore.name : self.name); if (window.__breakRead && n === 'plantings') throw new DOMException('read refused by the test', 'UnknownError'); };
+  for (const [proto, names] of [[IDBIndex.prototype, ['getAll', 'openCursor', 'openKeyCursor', 'get', 'count']], [IDBObjectStore.prototype, ['getAll', 'openCursor', 'get', 'count']]]) {
+    for (const m of names) { const orig = proto[m]; proto[m] = function (...a) { bad(this); return orig.apply(this, a); }; }
+  }
+})();`;
+
+test('a refused read of the farm\'s plantings keeps the catalogue order and every crop', async ({ page }) => {
+  await page.addInitScript(BREAK_PLANTINGS);
+  await page.goto('/');
+  await realFarmWithRadish(page);
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.evaluate(() => { (window as unknown as { __breakRead: boolean }).__breakRead = true; });
+  await page.getByTestId('open-money').click();
+  await page.getByTestId('money-add-in').click();
+  await expect(page.getByTestId('money-crop-spinach')).toBeVisible();
+  expect(await chips(page)).toEqual(CATALOG.map((c) => c.slug));      // radish is NOT pulled to the front, nothing is lost
+});
