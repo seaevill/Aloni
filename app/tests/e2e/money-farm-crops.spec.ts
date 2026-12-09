@@ -1,0 +1,50 @@
+import { expect, test, type Page } from '@playwright/test';
+import { goTab } from './helpers/tabs';
+import { settleHistory } from './helpers/sheet';
+import { CATALOG } from '../../src/crops/catalog';
+
+test.use({ viewport: { width: 375, height: 812 } });
+
+// ev-49 (1/2) U17: in Ταμείο → Έσοδο the crop picker lists the farm's own crops (a planting exists) first. Order only: every crop of the catalogue stays on the list.
+async function realFarmWithRadish(page: Page): Promise<void> {
+  const inputs = page.locator('main input.input');
+  await goTab(page, 'parcels');
+  await page.getByTestId('empty-state').locator('button').click();
+  await inputs.nth(0).fill('Κάτω Κάμπος'); await inputs.nth(1).fill('0,5');
+  await page.getByTestId('parcel-save').click();
+  await expect(page.getByTestId('parcel-save')).toBeHidden();
+  await settleHistory(page);
+  await goTab(page, 'crops');
+  await page.getByTestId('empty-state').locator('button').click();
+  await page.getByRole('button', { name: 'Κάτω Κάμπος' }).click(); await page.getByRole('button', { name: 'Ραπάνι' }).click();
+  await inputs.nth(0).fill('0,25');
+  await page.getByTestId('planting-save').click();
+  await expect(page.getByTestId('planting-save')).toBeHidden();
+  await settleHistory(page);
+}
+
+const chips = (page: Page): Promise<string[]> => page.locator('[data-testid^="money-crop-"]').evaluateAll((els) => els.map((e) => (e.getAttribute('data-testid') ?? '').replace('money-crop-', '')));
+
+test('a real farm that grows only radish sees radish first, and still all 17 crops', async ({ page }) => {
+  await page.goto('/');
+  await realFarmWithRadish(page);
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-money').click();
+  await page.getByTestId('money-add-in').click();
+  await expect(page.getByTestId('money-crop-radish')).toBeVisible();
+  await page.getByTestId('money-crop-radish').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: process.env.EV49_SHOT ?? 'test-results/ev-49.png' });
+  const list = await chips(page);
+  expect(list[0]).toBe('radish');
+  expect([...list].sort()).toEqual(CATALOG.map((c) => c.slug).sort());      // nothing lost, nothing doubled
+  expect(list.slice(1)).toEqual(CATALOG.map((c) => c.slug).filter((s) => s !== 'radish'));
+});
+
+test('a real farm with no planting sees the catalogue order, unchanged', async ({ page }) => {
+  await page.goto('/');
+  await page.locator('nav.tabs [data-tab="more"]').click();
+  await page.getByTestId('open-money').click();
+  await page.getByTestId('money-add-in').click();
+  await expect(page.getByTestId('money-crop-spinach')).toBeVisible();
+  expect(await chips(page)).toEqual(CATALOG.map((c) => c.slug));
+});

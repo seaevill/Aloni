@@ -4,6 +4,7 @@ import { formatDate, formatMonth, lang, t, type I18nKey } from '../i18n';
 import { formatMoney } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import { CATALOG } from '../crops/catalog';
+import { farmCropSlugs, farmCropsFirst } from '../crops/farm-crops';
 import { appendMoney, buildEntry, cancelled, categoriesOf, effective, cratesTimesPrice, historyOf, lastCratePrice, loadMoney, owedByCustomer, restoreOf, rootOf, settleOf, voidOf, MONTHS, yearSummary, yearsOf, type Category, type Direction, type MoneyEntry } from '../money/ledger';
 import { downloadText } from '../backup/download';
 import { DEMO_FARM_ID } from '../config';
@@ -42,15 +43,17 @@ export function Money({ onBack }: { onBack: () => void }) {
   const year = picked ?? today.slice(0, 4);
   const [view, setView] = useState<View>({ kind: 'main' });
   const [customers, setCustomers] = useState<Customer[]>([]);
+  const [own, setOwn] = useState<ReadonlySet<string> | undefined>(undefined);   // ev-49: the crops this farm has a planting for; they lead the crop picker (order only). A read that fails leaves the old order
   const sheetGuard = useSubmit(true);     // hata-143d: settle / cancel in the entry sheet; a refused write says so and the sheet stays
   const restoreGuard = useSubmit(true);   // the same for «Αναίρεση» on a cancelled entry
   const reload = async () => setRows(await loadMoney(db, farm));
   useEffect(() => { void reload(); }, [farm]);
   useEffect(() => { void serverRecordsOn(db).then((on) => loadCustomers(farm, on)).then(setCustomers, () => setCustomers([])); }, [farm]);   // a customer list that cannot be read only hides the names
+  useEffect(() => { void farmCropSlugs(db, farm).then(setOwn, () => setOwn(new Set())); }, [farm]);
   const who = (id: string | undefined): string => customers.find((c) => c.id === id)?.name ?? '';
-  if (rows === undefined) return null;
+  if (rows === undefined || own === undefined) return null;
   const append = async (e: MoneyEntry) => { await appendMoney(db, farm, e); try { await reload(); } catch { setRows((r) => [...(r ?? []), e]); } };   // hata-143k: the row is stored; a refused RE-READ must not turn that into «failed» (a retry is a duplicate id). The screen shows what was stored: the rows it had plus this one
-  if (view.kind === 'form') return <EntryForm dir={view.dir} from={view.from} today={today} customers={customers} rows={rows} onBack={() => setView({ kind: 'main' })} onSave={async (e) => { await append(e); setYear(e.day.slice(0, 4)); setView({ kind: 'main' }); }} />;
+  if (view.kind === 'form') return <EntryForm dir={view.dir} from={view.from} today={today} customers={customers} rows={rows} own={own} onBack={() => setView({ kind: 'main' })} onSave={async (e) => { await append(e); setYear(e.day.slice(0, 4)); setView({ kind: 'main' }); }} />;
   const s = yearSummary(rows, year);
   const live = effective(rows).filter((e) => e.day.startsWith(`${year}-`));
   const months = s.months.map((m, i) => ({ m, ym: [year, MONTHS[i]].join('-') })).filter(({ m }) => m.inCents > 0 || m.outCents > 0).reverse();
@@ -145,7 +148,7 @@ function HistoryLine({ h }: { h: MoneyEntry }) {
   return <p class="muted" data-testid="money-history-line">{t(key, { v: signed(h), day: formatDate(h.day) })}</p>;
 }
 
-function EntryForm({ dir, from, today, customers, rows, onBack, onSave }: { dir: Direction; from?: MoneyEntry; today: string; customers: Customer[]; rows: MoneyEntry[]; onBack: () => void; onSave: (e: MoneyEntry) => Promise<void> }) {
+function EntryForm({ dir, from, today, customers, rows, own, onBack, onSave }: { dir: Direction; from?: MoneyEntry; today: string; customers: Customer[]; rows: MoneyEntry[]; own: ReadonlySet<string>; onBack: () => void; onSave: (e: MoneyEntry) => Promise<void> }) {
   const [amount, setAmount] = useState(from ? formatMoney(from.cents, { group: false }).replace(/\s€$/, '') : '');
   const [category, setCategory] = useState<string>(from ? from.category : '');
   const [day, setDay] = useState(from ? from.day : today);
@@ -181,7 +184,7 @@ function EntryForm({ dir, from, today, customers, rows, onBack, onSave }: { dir:
       {err === 'day' && <p class="msg error" role="alert" data-testid="money-error">{t('ui.money.err.day')}</p>}
       <h2>{t('ui.money.crop.optional')}</h2>
       <div class="chips" role="group" aria-label={t('ui.money.crop')}>
-        {CATALOG.map((c) => <button key={c.slug} type="button" class="tag-btn" aria-pressed={crop === c.slug} data-testid={`money-crop-${c.slug}`} onClick={() => setCrop(crop === c.slug ? '' : c.slug)}>{c[lang.value]}</button>)}
+        {farmCropsFirst(CATALOG, own).map((c) => <button key={c.slug} type="button" class="tag-btn" aria-pressed={crop === c.slug} data-testid={`money-crop-${c.slug}`} onClick={() => setCrop(crop === c.slug ? '' : c.slug)}>{c[lang.value]}</button>)}
       </div>
       {dir === 'in' && category === 'sale' && <>
         <h2>{t('ui.money.customer.optional')}</h2>
