@@ -37,6 +37,42 @@ test('dose, area and lot known: one tap copies the shown total into the quantity
   expect(box.height, 'a real tap target').toBeGreaterThanOrEqual(44);
 });
 
+test('the button\'s accessible description is the «Ένδειξη» line (area × dose = total), and axe is clean', async ({ page }) => {
+  await openForm(page);
+  await page.getByTestId('spray-dose').fill('4,64');
+  await unitBtn(page, 'kg/στρ.').click();
+  await pickLot(page);
+  await expect(calc(page)).toHaveAttribute('aria-describedby', 'spray-total-hint');
+  await expect(calc(page)).toHaveAccessibleDescription(/Ένδειξη: 0,25 στρ\. × 4,64 kg = 1,16 kg/);
+  const { default: AxeBuilder } = await import('@axe-core/playwright');
+  const axe = await new AxeBuilder({ page }).analyze();
+  expect(axe.violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id)).toEqual([]);
+});
+
+test('an area that is not known: neither the hint nor the button is shown, whatever dose, unit and lot are picked', async ({ page }) => {
+  await iphone(page);
+  await setup(page, true);
+  await page.evaluate(() => new Promise<void>((ok, bad) => {      // a planting row with no area (the form always asks for one, so only data can lack it)
+    const o = indexedDB.open('aloni'); o.onerror = () => bad(new Error('open'));
+    o.onsuccess = () => {
+      const tx = o.result.transaction(['plantings'], 'readwrite');
+      const st = tx.objectStore('plantings'); const all = st.getAll();
+      tx.oncomplete = () => ok();
+      all.onsuccess = () => { for (const p of all.result as Array<Record<string, unknown>>) { delete p.area_str; st.put(p); } };
+    };
+  }));
+  await page.reload();
+  await page.getByTestId('spray-open').click();
+  await page.getByRole('button', { name: /^Σπανάκι · Κάτω Κάμπος/ }).click();
+  await page.getByRole('button', { name: 'Kocide 2000' }).click();
+  await page.getByTestId('spray-dose').fill('4,64');
+  await unitBtn(page, 'kg/στρ.').click();
+  await pickLot(page);
+  await expect(page.getByTestId('spray-qty'), 'the lot is picked').toBeVisible();
+  await expect(page.getByTestId('spray-total-hint')).toHaveCount(0);
+  await expect(calc(page)).toHaveCount(0);
+});
+
 test('the copied number is never rounded: 0,25 στρ. × 0,333 = 0,08325', async ({ page }) => {
   await openForm(page);
   await page.getByTestId('spray-dose').fill('0,333');
