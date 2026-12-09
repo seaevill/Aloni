@@ -25,3 +25,6 @@
 .spray-v2 .dose-box .input { padding-inline-end: calc(var(--tap) * 2); }
 .spray-v2 .spray-chosen { list-style: none; margin: var(--rs-12) 0 var(--rs-8); padding: 0; }
 .spray-v2 .spray-chosen li { padding: var(--rs-4) 0; overflow-wrap: anywhere; }
+.spray-v2 .spray-products h3 { margin: var(--rs-12) 0 var(--rs-4); }   /* ev-40: the fertiliser group's heading */
+.spray-v2 .field.check { display: flex; align-items: center; gap: var(--rs-8); min-height: var(--tap); }   /* ev-40: «Δεν ξέρω» is a real tap target: the whole line is a tap, and the box itself is 44 px */
+.spray-v2 .field.check input[type="checkbox"] { flex: none; width: var(--pill-min-w); height: var(--pill-min-w); margin: 0; }

@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { goTab } from './helpers/tabs';
 import { athensInput, fixClock } from './helpers/clock';
-import { setup, spray, openHistory, closeHistory, fillStart } from './helpers/farm';
+import { setup, spray, openHistory, closeHistory, fillStart, pickLot } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 import { openWho } from './helpers/who';
 
@@ -25,6 +25,7 @@ test('a spray with a SIGNED label: recorded with «Ψέκασε», the exact wai
   await page.getByRole('button', { name: 'Γιώργος' }).click();
   await fillStart(page);
   await page.getByTestId('spray-dose-same').click();                       // the dose is not prefilled: a tap copies the label's
+  await pickLot(page);                                                     // ev-40: the lot is chosen by the person
   await page.getByTestId('spray-qty').fill('0,25');
   await expect(page.getByTestId('spray-flags')).toHaveCount(0); // signed, in range, in date, stock enough
   await page.getByTestId('spray-save').click();
@@ -220,7 +221,8 @@ test('TANK MIX: two products in one go, each its own record (own label, dose, wa
   await page.getByTestId('spray-dose-same').click();                  // nothing is prefilled: a tap copies the label's dose
   await expect(page.getByTestId('spray-dose')).toHaveValue('0,025');
   await page.locator('.seg button[aria-pressed="true"]', { hasText: 'ml/στρ.' }).waitFor();
-  await page.getByTestId('spray-qty-unknown').check();                    // the only lot is preselected and needs a quantity: «Δεν ξέρω» keeps this test about the mix
+  await pickLot(page);
+  await page.getByTestId('spray-qty-unknown').check();                    // a picked lot needs a quantity: «Δεν ξέρω» keeps this test about the mix
   await page.getByTestId('spray-save-mix').click();                      // product 1 saved; the form stays for product 2
   await expect(page.getByTestId('spray-mix-note')).toBeVisible();
   await page.getByRole('button', { name: 'Score 25' }).click();
