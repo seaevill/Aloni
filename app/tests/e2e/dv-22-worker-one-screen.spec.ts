@@ -98,7 +98,7 @@ test('harvest and observation are one tap from home; «Επιστροφή» come
   }
 });
 
-test('«Έχουν γίνει» opens from its summary, newest first', async ({ page }) => {
+test('«Έχουν γίνει» is closed and opens from its summary (the order is newestFirst, unit-tested, not asserted here)', async ({ page }) => {
   await seasonWorker(page);
   await settle(page);
   const list = page.getByTestId('worker-done');

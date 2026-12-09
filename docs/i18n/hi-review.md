@@ -4,7 +4,7 @@
 
 - Hintçe metinler **kontrol edilmedi** (makine çevirisi sayılır); uygulamada «gözden geçirilmedi» uyarısı görünür. Güvenlik metinleri (kilit, bekleme süresi) Hintçe **ve** Yunanca birlikte gösterilir.
 - `{...}` içindeki parçalar uygulamanın doldurduğu değerlerdir (tarih, ad); olduğu gibi kalmalı.
-- Bu dosya `app/src/i18n/hi.json` ile birlikte güncellenir (üretildiği tarih: 2026-12-03, 155 anahtar).
+- Bu dosya `app/src/i18n/hi.json` ile birlikte güncellenir (üretildiği tarih: 2026-12-09, 154 anahtar).
 
 | Anahtar | हिन्दी (hi) | Ελληνικά (el) | Türkçe (tr) | Doğru mu? |
 |---|---|---|---|---|
