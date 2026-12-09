@@ -31,6 +31,10 @@ const MOTION_BTN = 'Έγινε';
 const MOTION_NUM = '13';
 const SHEET_BTN = 'Άνοιγμα σελίδας';
 const SHEET_HEAD = 'Σπανάκι';
+const FORM_BTN = 'Form sheet (Demo)';
+const FORM_FIELD = 'Field';
+const FORM_SAVE = 'Save';
+const FORM_NOTE = 'Note after the bar (Demo)';
 const SHEET_NAME = 'Σήμερα κόπηκαν';
 const SHEET_WHY = 'άγνωστο: σήμερα δεν έχει γραφτεί κοπή';
 const FILL = Array.from({ length: 30 }, (_, i) => `γραμμή ${i + 1}`);
@@ -83,13 +87,13 @@ export function Gallery() {
             <SheetFact name={SHEET_NAME} unknown={SHEET_WHY} />
           </DetailSheet>
         )}
-        <button type="button" class="btn secondary" data-testid="sheet-form-open" onClick={() => setFormOpen(true)}>Form sheet (Demo)</button>
+        <button type="button" class="btn secondary" data-testid="sheet-form-open" onClick={() => setFormOpen(true)}>{FORM_BTN}</button>
         {formOpen && (   // dv-23: a long form in the shell, to measure the sticky action bar
-          <DetailSheet heading="Form sheet (Demo)" onClose={() => setFormOpen(false)} testid="gallery-form-sheet">
+          <DetailSheet heading={FORM_BTN} onClose={() => setFormOpen(false)} testid="gallery-form-sheet">
             <section data-testid="gallery-form">
-              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <label class="field" key={n}><span class="ds-muted">Field {n}</span><input class="input" data-testid={`gallery-field-${n}`} /></label>)}
-              <SheetActions><button type="button" class="btn" data-testid="gallery-form-save">Save</button></SheetActions>
-              <p class="ds-muted" data-testid="gallery-after-bar">Note after the bar (Demo)</p>
+              {[1, 2, 3, 4, 5, 6, 7, 8].map((n) => <label class="field" key={n}><span class="ds-muted">{FORM_FIELD} {n}</span><input class="input" data-testid={`gallery-field-${n}`} /></label>)}
+              <SheetActions><button type="button" class="btn" data-testid="gallery-form-save">{FORM_SAVE}</button></SheetActions>
+              <p class="ds-muted" data-testid="gallery-after-bar">{FORM_NOTE}</p>
             </section>
           </DetailSheet>
         )}

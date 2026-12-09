@@ -48,7 +48,7 @@ describe('the sticky action bar', () => {
     expect(css).toMatch(/\.ds-sheet-actions \{ display:contents; \}/);
     expect(css).toMatch(/\.ds-sheet-body \.ds-sheet-actions \{[^}]*position:sticky;[^}]*bottom:calc\(-1 \* var\(--sp-24\)\)/);
   });
-  it('the body leaves room under a focused field for the bar', () => expect(css).toMatch(/\.ds-sheet-body \{[^}]*scroll-padding-bottom/));
+  it('the body leaves room under a focused field for the bar', () => expect(css).toMatch(/\.ds-sheet-body \{[^}]*--sheet-bar-h:[^}]*scroll-padding-bottom:calc\(var\(--sheet-bar-h\)/));
   it('every Save of a form that a sheet can hold is inside <SheetActions> (escape attempt: a bare -save button)', () => {
     const own = new Set(['WorkerApp.tsx', 'ParcelMap.tsx', 'CustomerOrderLines.tsx', 'RegisterFillByCause.tsx', 'RegisterFillIn.tsx']);   // the worker's own screen, a full-screen map, and inline edits that are not a form's main button
     const bare: string[] = [];

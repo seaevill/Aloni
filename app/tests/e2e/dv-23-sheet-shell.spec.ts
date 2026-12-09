@@ -56,6 +56,12 @@ for (const [w, h] of [[320, 568], [375, 667]] as const) {
     await page.getByTestId('rec-title').fill('Test');
     await expect(sheet.locator('.ds-sheet-actions').getByTestId('rec-save')).toBeVisible();
     expect(await sheet.locator('.ds-sheet-actions').evaluate((e) => getComputedStyle(e).position)).toBe('sticky');
+    for (const id of ['rec-title', 'rec-day-1', 'rec-day-7']) {   // a field that takes focus scrolls clear of the bar (scroll-padding follows the bar's height)
+      await page.locator('.ds-sheet-body').evaluate((e) => { e.scrollTop = 0; });
+      const f = page.getByTestId(id);
+      await f.evaluate((e) => { (document.activeElement as HTMLElement | null)?.blur(); (e as HTMLElement).focus({ preventScroll: true }); e.scrollIntoView({ block: 'nearest' }); });   // what Tab does: focus the field, then scroll the least that shows it (honours scroll-padding); blur first because focus() on the focused element scrolls nothing
+      await expect.poll(async () => (await rect(f)).bottom <= (await rect(sheet.locator('.ds-sheet-actions'))).top, { message: `${id} is above the bar after focus()` }).toBe(true);
+    }
     await lastFieldReachable(page, page.getByTestId('rec-title'), w);
     expect(await axeSerious(page)).toEqual([]);
     await page.getByTestId('rec-save').click();

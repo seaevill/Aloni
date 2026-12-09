@@ -165,10 +165,10 @@ body.ds-sheet-open { overflow:hidden; }
 .ds-sheet-head h2 { flex:1; min-width:0; margin:0; font-size:var(--fs-20); font-weight:700; line-height:1.2; overflow-wrap:anywhere; }
 .ds-sheet-head h2:focus { outline:none; }
 .ds-sheet-close { flex:none; width:var(--tap); height:var(--tap); display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:var(--r-pill); background:var(--bg); color:var(--fg); }
-.ds-sheet-body { overscroll-behavior:contain; overflow-y:auto; scroll-padding-bottom:calc(var(--tap) + var(--sp-24)); padding:0 var(--sp-16) var(--sp-24); }
+.ds-sheet-body { overscroll-behavior:contain; overflow-y:auto; --sheet-bar-h:calc(var(--tap) + var(--sp-16)); scroll-padding-bottom:calc(var(--sheet-bar-h) + var(--sp-8)); padding:0 var(--sp-16) var(--sp-24); }
 .ds-sheet-actions { display:contents; }   /* dv-23: only a bar inside a sheet is a box */
 .ds-sheet-body .ds-sheet-actions { display:block; position:sticky; bottom:calc(-1 * var(--sp-24)); z-index:3; margin-top:var(--sp-8); padding-block:var(--sp-8); background:var(--card); box-shadow:0 calc(-1 * var(--bw-1)) 0 var(--line); }
-.ds-sheet-body .ds-sheet-actions .btn, .ds-sheet-body .btn[data-testid$="-save"] { position:static; bottom:auto; box-shadow:none; }   /* the page's own sticky Save (it clears the tab bar) is the bar's job inside a sheet */
+.ds-sheet-body .ds-sheet-actions .btn, .ds-sheet-body .btn[data-testid$="-save"] { position:static; bottom:auto; box-shadow:none; margin-block:0; }   /* margin 0: the bar is exactly --sheet-bar-h tall (button + 2 x 8 px) and the body's scroll-padding is derived from it; the page's own sticky Save is the bar's job inside a sheet */
 .ds-fact { display:flex; justify-content:space-between; gap:var(--sp-12); padding:var(--sp-10) 0; border-bottom:var(--bw-1) solid var(--line); font-size:var(--fs-body); }
 .ds-fact-name { color:var(--muted); }
 .ds-fact-value { font-weight:700; text-align:end; overflow-wrap:anywhere; }
