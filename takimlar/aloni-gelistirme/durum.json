@@ -2211,7 +2211,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-09",
-        "sonuc": "Birleşti: #1214 (c99cb2d). İlk tur RED (WebKit satırları, hi-print bozuk, DECISIONS satırı eksik), düzeltme turunda giderildi. İşçi tek ekran: sekme yok; başlık → Επανείσοδος → veri notu → işler; iki 72 px düğme «Συγκομιδή» / «Σημείωση». worker.worker-data 287 → 332 px (DECISIONS satırı), diğer işçi anahtarları düştü. hata-65 sırası korundu; PLAN metni düzeltilecek (ev-65).",
+        "sonuc": "Birleşti: #1214 (c99cb2d). İlk tur RED (WebKit satırları, hi-print bozuk, DECISIONS satırı eksik), düzeltme turunda giderildi. İşçi tek ekran: sekme yok; başlık → Επανείσοδος → veri notu → işler; iki 72 px düğme «Συγκομιδή» / «Σημείωση». worker.worker-data 287 → 332 px (DECISIONS satırı), diğer işçi anahtarları düştü. Dikkat: «ilk iş ≤ 450 px» ve «sayfa ≤ 2.000 px» ölçütleri Demo'ya özgü şerit ve seçici çıkarılarak tutuyor (giriş yapmış işçide bunlar yok); Demo'daki ham değerler: Hintçe ilk iş 501 px, sayfa 2.045 / 2.164 px. hata-65 sırası korundu; PLAN metni düzeltilecek (ev-65).",
         "pr": 1214
       },
       "gosterim": true
@@ -5599,7 +5599,7 @@
   "gunluk": {
     "tarih": "2026-12-09",
     "kod_isi": 19,
-    "not": "Sağ kolun sayımı (record94 #1206'dan bu kayda): 12 PR (#1203 düzeltme dahil #1207–#1218) + 5 düzeltme/test turu (#1203, #1208, #1212, #1214, #1217) + 2 koşu sürüyor (ar-4a, dv-23). Zamanlayıcının günlük sınırı (yogun_mod) zamanlayıcı koşularına aittir."
+    "not": "Sağ kolun sayımı (record94 #1206'dan bu kayda): 12 yeni PR (#1207–#1218) + 5 düzeltme/test turu (#1203 ikinci tur, #1208, #1212, #1214, #1217) + 2 koşu sürüyor (ar-4a, dv-23). Zamanlayıcının günlük sınırı (yogun_mod) zamanlayıcı koşularına aittir."
   },
   "son_kosu": {
     "tarih": "2026-12-08",
