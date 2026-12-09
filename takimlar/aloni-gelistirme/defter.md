@@ -298,3 +298,11 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-08 · ar-6a · pr-size ekleme ve silmeyi birlikte sayar, push'tan önce betikle ölç; «bir kez» işlerinde kaynağı önce mağazadan alarak (claim-then-write) çift kaydı önle.
 - 2026-12-08 · dv-26 · Bir rozeti ya da öğeyi kaldırmadan önce testid/sınıf adını bütün tests/e2e'de ara; ortak makinede sunucuyu `pkill -f` ile değil PID ile kapat.
 - 2026-12-08 · dv-31 · Görünen yazıyı aria-label'dan ayırırken ekranın bütün axe testlerini, ikiz ekim gibi zor veriyle koş; tek bir spec'in axe'i yetmez.
+- 2026-12-09 · dv-24 · Bir formu ön seçimle açan düğmede her kapıyı (planlı mı, harvestGate, Επανείσοδος) formun açılışında yeniden denetle ve her kapı için ayrı bir kaçış testi yaz.
+- 2026-12-09 · dv-22 · Bir i18n anahtarını silmeden önce scripts/hi-print.mjs dahil app/, scripts/, docs/ içinde grep yap; WebKit yüksekliklerini yerelden tahmin etme, CI'dan oku.
+- 2026-12-09 · hata-155 · Bir satırı tek satıra zorlayan değişiklikte 320 px Güneş modunu ayrıca ölç; en dar ekran ve büyük yazı birlikte taşar.
+- 2026-12-09 · ev-49 · Sıralama işinde önce verinin zaten sıralı olup olmadığına bak: Demo'nun ekili ürünleri katalogun ilk 10'uydu, test main'de de yeşil olurdu; kırmızıyı katalogun sonundaki bir ürünle kur.
+- 2026-12-09 · dt-10 · Kopyalanan node_modules içindeki node_modules/node_modules bağları ikinci preact örneği çekip uygulamayı çökertir; kopyadan sonra sil ya da npm ci çalıştır. Test için token değerini varsayma, gerçek değeri ölç (--fs-18 = 17 px).
+- 2026-12-09 · dt-10 · Bazı e2e spec'leri izlenen resimleri yeniden yazar; commit'ten önce git status bak, ilgisiz değişenleri geri al.
+- 2026-12-09 · ar-5a · no-numeric-default kuralı ?? 0 ve || ile sayı varsayılanını yasaklar; bilinmeyeni undefined taşı. «Yalnız bu çiftlik» filtresini test etmek için bir çiftliğin satırı öbürünün kimliğine işaret etmeli; aynı kimliği iki çiftlikte kullanmak yetmez.
+- 2026-12-09 · dv-28 · «Boşalan dosyaları sil» diyen işte önce hangi dosyanın gerçekten boşaldığını say (12'si de canlıydı); bir değişkene «kullanılmıyor» demeden önce tests/ içinde de adıyla ara.
