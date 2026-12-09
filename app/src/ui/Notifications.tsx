@@ -38,7 +38,7 @@ const NOTICE_TEXT: Record<RuleNotice, () => string> = {
 
 /** dv-33: the look of each rule's state. An unsigned rule is ALWAYS the «unsigned» status (pen-off icon, 2 px solid edge); the state itself still comes from noticeOf (signed sign-off + the switch + quiet hours). */
 const NOTICE_KIND: Record<RuleNotice, Tone> = { unsigned: 'unsigned', allowed: 'info', quiet: 'info', off: 'info' };
-const chipWord = (n: RuleNotice): string => (n === 'unsigned' ? t('notify.rules.unsigned.chip') : NOTICE_TEXT[n]());
+const chipWord = (n: RuleNotice): string => (n === 'unsigned' ? t('labeluse.status.unsigned') : NOTICE_TEXT[n]());
 
 /** More → «Ειδοποιήσεις»: the on/off switch and the quiet hours. Nothing is SENT by the app yet (M4); signed rules only, outside the quiet hours, when it does. */
 export function Notifications() {

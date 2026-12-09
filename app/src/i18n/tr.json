@@ -724,7 +724,6 @@
   "rule.gap": "Programdaki boşluklar",
   "notify.rules.title": "Kurallar ve bildirimler",
   "notify.rules.unsigned": "Ziraat mühendisi onayı yok: yalnız bilgi, bildirim yok.",
-  "notify.rules.unsigned.chip": "İmzasız",
   "notify.rules.allowed": "Onaylı: bildirim gönderebilir.",
   "notify.rules.quiet": "Onaylı, ama şu an sessiz saat.",
   "notify.rules.off": "Onaylı, ama bildirimler kapalı.",

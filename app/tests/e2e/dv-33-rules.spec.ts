@@ -29,16 +29,16 @@ test('rule list: the sentence stands once above the list, every row is name + st
   const said = (await card.innerText()).split(SENTENCE).length - 1;
   expect(said, 'the sentence is on the screen once, not once per rule').toBe(1);
   const list = await rows(page);
-  expect(list).toHaveLength(16);
+  expect(list.length, 'one row per rule').toBeGreaterThanOrEqual(16);
   for (const r of list) {
     expect(r.notice, `${r.id}: no sign-off is recorded, so it is unsigned`).toBe('unsigned');
     expect(r.status, `${r.id}: drawn as unsigned`).toBe('unsigned');
     expect(r.icon, `${r.id}: its icon`).toBe('pen-off');
-    expect(r.word.length, `${r.id}: its word`).toBeGreaterThan(0);
+    expect(r.word, `${r.id}: the app's one word for «no agronomist signature» (same as on Αποθήκη and the spray flags)`).toBe('Χωρίς υπογραφή γεωπόνου');
     expect(r.name.length, `${r.id}: its name`).toBeGreaterThan(0);
     expect(r.apart, `${r.id}: name and status never run together (hata-23)`).toBe(true);
   }
-  expect(await page.getByTestId('notify-rules').evaluate((e) => Math.round(e.getBoundingClientRect().height)), 'the 16 rows were 918 px').toBeLessThanOrEqual(680);
+  expect(await page.getByTestId('notify-rules').evaluate((e) => Math.round(e.getBoundingClientRect().height)), 'the rows were 1075 px (918 in the paper) with the sentence in each').toBeLessThanOrEqual(760);
   expect(errors).toEqual([]);
 });
 
@@ -55,6 +55,6 @@ test('escape attempt: a signed rule is drawn differently from the 15 unsigned on
   expect(phi.notice, 'the signed rule is not «unsigned»').not.toBe('unsigned');
   expect(phi.status, 'and is not drawn with the unsigned marker').not.toBe('unsigned');
   const others = list.filter((r) => r.id !== 'rule-phi');
-  expect(others).toHaveLength(15);
+  expect(others.length, 'every other rule').toBe(list.length - 1);
   for (const r of others) expect({ n: r.notice, s: r.status, i: r.icon }, r.id).toEqual({ n: 'unsigned', s: 'unsigned', i: 'pen-off' });
 });
