@@ -56,3 +56,8 @@ html[data-sun] { --bg:#ffffff; --card:#ffffff; --fg:#000000; --muted:#000000; --
   html[data-sun] .ds-appbar > .list-count { flex:0 1 auto; min-width:0; padding-inline:var(--s-1); }
   html[data-sun] main .cut-empty { padding-inline-end:var(--tap); }
 }
+
+/* hata-157: the «＋» (bottom right, one tap wide) hops off the links of Σήμερα; its hop must not land on the Επανείσοδος (REI) text. The REI lines leave the «＋» column free (as .cut-empty does in hata-156), so no hop can sit on their text. */
+@media (max-width:480px) {
+  main .rei-today .cond-line { padding-inline-end:var(--tap); }
+}
