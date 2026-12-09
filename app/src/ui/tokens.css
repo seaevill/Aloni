@@ -47,3 +47,12 @@ html[data-sun] { --bg:#ffffff; --card:#ffffff; --fg:#000000; --muted:#000000; --
 @media (max-width:359px) { main .seg button.pick.dated { grid-column:1 / -1; } } /* hata-102: a chip with a date in its text takes the whole row (its «Πέμ 10 Δεκ,» unit is wider than half a row at 320 px) */
 @media (max-width:359px) { main .seg.days { grid-template-columns:repeat(2,minmax(0,1fr)); } } /* dv-25: a 320 px phone: the job form day chips are two rows of two, so no word is broken (`main` makes it win over styles.css) */
 @media (max-width:359px) { html[data-sun] nav.tabs button { font-size:calc(var(--fs-14) / 1.125); padding-inline:var(--sp-2); } html[data-sun] nav.tabs .lbl { white-space:nowrap; } }
+/* hata-156: Daylight mode at 320 px. (1) The bar title keeps its word whole (no wrap) and, once the page has scrolled, takes the normal size back out of the 112.5 % (as the tab labels do, hata-71). The Demo chip «ΕΠΙΔΕΙΞΗ» stays (it tells the Demo from the real data) but is a little smaller; the bar gap and the count button side padding tighten, and the count button may shrink, so title + chip + buttons fit the 320 px row and nothing is pushed off the screen (no sideways scroll). (2) The «Χωρίς φύτευση» line leaves the «＋» column free. */
+@media (max-width:359px) {
+  html[data-sun] .ds-appbar { gap:var(--s-1); }
+  html[data-sun] .ds-appbar-title { flex:none; overflow-wrap:normal; white-space:nowrap; }
+  html[data-sun] .ds-appbar[data-line="yes"] .ds-appbar-title { font-size:calc(var(--t-row) / 1.125); }
+  html[data-sun] .ds-appbar-chip { padding-inline:var(--s-1); font-size:calc(var(--t-meta) / 1.125); }
+  html[data-sun] .ds-appbar > .list-count { flex:0 1 auto; min-width:0; padding-inline:var(--s-1); }
+  html[data-sun] main .cut-empty { padding-inline-end:var(--tap); }
+}
