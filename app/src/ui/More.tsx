@@ -10,6 +10,7 @@ import { Photos } from './Photos';
 import { MoreSettings } from './MoreSettings';
 import { lazyScreen } from './lazyScreen';
 import { openBackup, openRegister, tab, workerView } from './nav';
+import { splitBuildId } from './split-build-id';
 import { weeklyCopy } from '../content/weekly-report';
 import './more-v2.css';
 
@@ -86,7 +87,11 @@ export function More() {
           <button key={l} aria-pressed={lang.value === l} onClick={() => setLang(l)}>{LANG_META[l].label}</button>
         ))}
       </div>
-      <p class="muted">{t('more.version', { v: BUILD_DATE ? `${formatDayYear(BUILD_DATE)} · ${BUILD_ID}` : BUILD_ID, name: APP_NAME_EL })}</p>
+      <p class="muted">{(() => {
+        // the build id (a hex hash) is its own element, so a test can tell it from a word (q-3e)
+        const [before, id, after] = splitBuildId(t('more.version', { v: BUILD_DATE ? `${formatDayYear(BUILD_DATE)} · ${BUILD_ID}` : BUILD_ID, name: APP_NAME_EL }), BUILD_ID);
+        return id ? <>{before}<span data-testid="build-id">{id}</span>{after}</> : before;
+      })()}</p>
     </section>
   );
 }
