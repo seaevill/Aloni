@@ -6,6 +6,7 @@ import { activeFarm } from '../../db';
 import { t } from '../../i18n';
 import { DemoRibbon } from '../DemoRibbon';
 import { Icon } from '../icons/Icon';
+import { SyncChip } from '../states';
 
 // The app bar (design system v2, dv-13, docs/design/v2/PLAN.md §3): ONE header for every screen, replacing the forest band.
 // A sticky 52 px bar with at most 2 icon buttons, the Demo strip right under it (in the page, not sticky) and, on a screen with a back button (arrow + the PARENT screen's name), the big title below.
@@ -55,6 +56,7 @@ export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
       <div class="ds-appbar-strip" ref={strip}><DemoRibbon /></div>
       {!inBar && h1 !== null && <div class="ds-appbar-titlerow">{h1}{aside}</div>}
       {subtitle !== undefined && <p class="ds-appbar-sub">{subtitle}</p>}
+      <SyncChip />     {/* dv-23: the sync status is a line under the title, in the subtitle's own style */}
     </>
   );
 }

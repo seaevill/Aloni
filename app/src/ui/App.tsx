@@ -120,7 +120,7 @@ function AppReady() {
   if (onboarding) return <main><Onboarding done={endOnboarding} /></main>;   // owner first run only: never reached by the worker route above
   return (
     <>
-      <main><UpdateBar /><LeaveBar /><DemoRibbon unlessBar /><SyncChip /><RejectedList /><BackupBanner /><Screen key={tab.value === 'more' ? 'more' : activeFarm.value} /></main>
+      <main><UpdateBar /><LeaveBar /><DemoRibbon unlessBar /><SyncChip unlessBar /><RejectedList /><BackupBanner /><Screen key={tab.value === 'more' ? 'more' : activeFarm.value} /></main>
       <Toast />
       <DemoLoadedLive />
       <SheetHost />

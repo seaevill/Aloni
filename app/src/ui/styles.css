@@ -61,7 +61,11 @@ html[data-sun] .btn.secondary { background-color:var(--white); border:var(--bw-2
 .dot { display:inline-block; width:var(--dot); height:var(--dot); margin-right:var(--sp-6); border-radius:50%; background:var(--warn); }
 .empty { text-align:center; padding:var(--sp-24) var(--sp-8); }
 .toast { position:fixed; left:max(var(--sp-16), env(safe-area-inset-left)); right:max(var(--sp-16), env(safe-area-inset-right)); bottom:calc(var(--nav-h) + env(safe-area-inset-bottom)); z-index:30; display:flex; gap:var(--sp-12); align-items:center; justify-content:space-between; padding:var(--sp-8) var(--sp-8) var(--sp-8) var(--sp-16); background:var(--fg); color:var(--white); border-radius:var(--r-md); }
-.toast .btn { width:auto; min-width:var(--btn-min-w); margin:0; }
+.toast .btn { width:auto; min-width:var(--btn-min-w); margin:0; background-color:var(--fg); background-image:none; box-shadow:none; border:var(--bw-2) solid var(--lime); color:var(--lime); }   /* dv-23: «Αναίρεση» is the accent on the ink, not a second green button on a dark bar */
+.toast { box-shadow:var(--shadow-toast); font-weight:500; }
+html[data-sun] .toast { box-shadow:none; }
+/* dv-23: on a screen that carries the «＋» the toast sits ABOVE the place CSS gives it (the plus can still hop up or down to clear the page's own buttons, but it starts clear of the toast), so the toast covers neither the plus at its place nor the tab bar */
+main:has(.quick-fab) ~ .toast { bottom:calc(var(--nav-h) + var(--sp-16) + var(--tap) + var(--sp-16) + env(safe-area-inset-bottom)); }
 .toast .toast-where { display:block; font-size:var(--fs-14); }
 .msg.warn { color:var(--amber-fg); }
 .line { display:flex; flex-direction:column; gap:var(--sp-4); padding:var(--sp-8) 0; border-top:var(--bw-1) solid var(--line); }
@@ -322,7 +326,7 @@ section.today .today-head.band { padding-block:var(--sp-12); }
 .cond .today-register { margin:var(--sp-8) 0 0; width:100%; text-align:start; min-height:var(--tap); }
 
 /* hata-57 (was dt-8 64): «Εκτός σύνδεσης» has its own line in the flow, above the screen title with its icon. It used to float (position:fixed) and covered the title and the content; now it can never sit over text */
-.chip.offline-chip { display:flex; align-items:center; gap:var(--sp-6); inline-size:fit-content; max-inline-size:100%; }
+.chip.offline-chip { display:flex; align-items:center; gap:var(--sp-6); inline-size:fit-content; max-inline-size:100%; background:var(--c-neutral-bg); color:var(--c-neutral-fg); border:var(--bw-1) solid var(--line); }   /* dv-23: offline is not a fault: the worker's line is neutral like the owner's (ds.css .ds-appbar-sync) */
 
 /* dt-6 (57): a setup to-do is an OPEN item (hollow circle), never a red lock: red + lock mean «do not harvest» only */
 .badge.todo { background:var(--card); color:var(--fg); border:var(--bw-1) solid var(--field); --badge-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3C/svg%3E"); }
