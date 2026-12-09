@@ -144,7 +144,7 @@ h3 { font-size:var(--fs-18); font-weight:700; margin:var(--sp-12) 0 var(--sp-6);
 
 /* Worker screen: big cards, one main action per job, a locked job is grey and says why */
 .job { padding:var(--sp-14); }
-.card small.job-dose { font-size:var(--fs-18); font-weight:700; color:var(--fg); }   /* dt-10 (87): the dose is the line a worker reads from an arm's length */
+.card small.job-dose { font-size:var(--fs-dose); font-weight:700; color:var(--fg); }   /* dt-10 (87): the dose is the line a worker reads from an arm's length */
 .job-title { display:block; font-size:var(--fs-22); font-weight:700; margin:0 0 var(--sp-4); }
 .job.locked { background:var(--bg); border:var(--bw-2) solid var(--line); box-shadow:none; }
 .job .seg.big button span[aria-hidden="true"] { font-size:var(--fs-30); line-height:1; margin-inline-end:var(--sp-6); }
@@ -308,6 +308,23 @@ html[data-sun] .card, html[data-sun] .row { border-color:var(--fg); }
 .worker-lang > .btn { width:auto; min-width:var(--tap-big); flex:none; margin:0; }
 .worker-lang .seg { flex:1 0 100%; order:3; }
 .job-what { font-weight:700; color:var(--green); }
+/* dv-32: the worker's job card opens with the crop drawing and the big what-line; the language button is a globe and the language's own name; each observation kind has an icon.
+   The worker screens never go below 16 px (Hindi 18 px): the small size tokens are raised for this screen only. The dose line keeps its own token (dt-10 pins it at 17 px bold). */
+.job-lead { display:flex; align-items:center; gap:var(--sp-12); margin:0 0 var(--sp-4); }
+.job .job-title { font-size:var(--fs-18); }   /* the product comes second: smaller than the what-line */
+.job-pic { flex:none; display:inline-flex; }
+.job-what-line { min-width:0; font-size:var(--fs-20); line-height:1.25; font-weight:700; color:var(--green); }
+.worker-lang > .btn { padding-inline:var(--sp-8); gap:var(--sp-4); font-size:var(--fs-16); }   /* globe + the language's name stay narrow: the title keeps its two lines */
+.seg.big button[data-testid^="kind-"] { display:flex; align-items:center; justify-content:center; gap:var(--sp-8); }
+[data-testid="worker-app"] { --fs-14:var(--fs-16); --fs-meta:var(--fs-16); }
+:lang(hi) [data-testid="worker-app"] .card:not(.worker-data, .worker-done) { padding-block:var(--sp-8); margin-block-end:var(--sp-8); }   /* Hindi at 18 px: the cards keep a little less air so the page stays within its 2 000 px (dv-22) */
+:lang(hi) [data-testid="worker-app"] h2 { margin-block-start:var(--sp-12); }
+:lang(hi) [data-testid="hi-review"] { line-height:1.25; }
+[data-testid="worker-app"] [data-testid="note"] { display:flex; flex-wrap:wrap; column-gap:var(--sp-8); }   /* a note: the text on its own row, its day and «from a worker» share the next one (one line less per note) */
+[data-testid="worker-app"] [data-testid="note"] > span { flex:1 0 100%; }
+[data-testid="worker-app"] [data-testid="note"] > small { display:inline-block; }
+[data-testid="worker-rei"] .badge { line-height:1.25; margin-block:0; }   /* 16 px text on the same two lines: the block keeps its height */
+:lang(hi) [data-testid="worker-app"] { font-size:var(--worker-hi-text); line-height:1.3; --fs-14:var(--worker-hi-text); --fs-meta:var(--worker-hi-text); --fs-16:var(--worker-hi-text); --fs-body:var(--worker-hi-text); --fs-18:var(--worker-hi-text); --fs-row:var(--worker-hi-text); }
 .worker-actions button span { white-space:nowrap; hyphens:none; overflow-wrap:normal; font-size:var(--fs-16); }
 .worker-actions button { padding-inline:var(--sp-4); }
 /* dv-7: the conditions card (weather, re-entry, unknown wait, Μητρώο) is the first block of Σήμερα; the header is two lines */

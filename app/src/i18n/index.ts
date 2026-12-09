@@ -12,7 +12,8 @@ export const LANGS: Lang[] = ['el', 'tr', 'en', 'hi'];
  * One line per language: the locale (dates, plurals) and the label on its button (the language's OWN name for a non-Latin script). Hindi covers the WORKER screens (Bora 2026-11-19, instead of
  * Albanian); a key it does not have falls back to Greek. Adding Punjabi (Gurmukhi) = `pa.json`, an entry here, a font block in ui/fonts.css and a `--font-pa` token.
  */
-export const LANG_META: Record<Lang, { locale: string; label: string }> = { el: { locale: 'el-GR', label: 'EL' }, tr: { locale: 'tr-TR', label: 'TR' }, en: { locale: 'en-GB', label: 'EN' }, hi: { locale: 'hi-IN', label: 'हिन्दी' } };
+/** `label` is the short code (the owner's rows); `name` is the language's OWN name, written in itself (never translated): the worker's language buttons show it (dv-32). */
+export const LANG_META: Record<Lang, { locale: string; label: string; name: string }> = { el: { locale: 'el-GR', label: 'EL', name: 'Ελληνικά' }, tr: { locale: 'tr-TR', label: 'TR', name: 'Türkçe' }, en: { locale: 'en-GB', label: 'EN', name: 'English' }, hi: { locale: 'hi-IN', label: 'हिन्दी', name: 'हिन्दी' } };
 /** The design system's own texts live in `ui.<lang>.json` (every key starts with `ui.`) and are merged here, so two people never edit the same file (design sprint §2). */
 export const withUi = (base: Record<string, string>, ui: Record<string, string>): Record<string, string> => ({ ...base, ...ui });
 /** Greek is always there; the other languages are loaded when they are first needed (they are not part of the first load: JS budget). A missing key falls back to Greek. */
