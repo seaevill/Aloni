@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-09",
   "son_denetim": {
-    "pr": "1218",
-    "sha": "c2319811b901609e19b306e7efd784baf9c86a2a",
-    "takim": "aloni-gelistirme (dv-28 Ρυθμίσεις)",
-    "karar": "ONAY. Birikimli liste (main 345/46'dan bu kayda, 17 ONAY + 2 RED = 362/48): #1203 ONAY 56b3f4b; #1206 ONAY 6c6bc10, ONAY 8a0959d; #1207 ONAY 6dce588; #1208 RED 2d29850, ONAY aaa0448; #1209 ONAY 238b8e0; #1210 ONAY ab07f71; #1211 ONAY eb85d59; #1212 ONAY e46c518, ONAY bcfe8f1; #1213 ONAY 16ec6f7; #1214 RED 504bbf2, ONAY 02dfbfe; #1215 ONAY 2c578d4; #1216 ONAY 635de25; #1217 ONAY e777e5f, ONAY 84ad6b7; #1218 ONAY c231981."
+    "pr": "1233",
+    "sha": "95b1ef1ceabf5ed17734b9b9644fcc4a873fa027",
+    "takim": "aloni-gelistirme (ev-65 madde 6)",
+    "karar": "ONAY. Birikimli liste (main 362/48'den bu kayda, 17 ONAY + 4 RED = 379/52): #1219 ONAY e7fb5b6, ONAY a44a952; #1220 RED f861a1e, ONAY 3a6300d; #1221 RED 0416cd0, ONAY e82746f; #1222 RED f9345e4, ONAY 6cb1bdd; #1223 ONAY abe1db4; #1224 ONAY 6cfd7a3; #1225 ONAY 2208716; #1226 ONAY d11b1e1, ONAY a7c01a0; #1227 RED 2ca7b3d, ONAY db77471; #1228 ONAY ce9cbfc; #1229 ONAY db6453f; #1230 ONAY d2d6d7b; #1231 ONAY 3a71c12; #1232 ONAY 0a6593d; #1233 ONAY 95b1ef1."
   },
   "denetim_sayaci": {
-    "onay": 362,
-    "red": 48
+    "onay": 379,
+    "red": 52
   }
 }
