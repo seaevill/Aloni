@@ -12,6 +12,10 @@ const hits = (a: { left: number; right: number; top: number; bottom: number }, r
 /** What the page looked like when the «＋» was last placed (scroll position and page height), written on the button as data-fab-for. A test can tell «placed for the page as it is now» from «still waiting for the scroll event» (in CI WebKit the plus was seen not placed after the scroll and placed 300 ms later; the cause was not isolated, the page height changing during the walk may also play a part); at rest the two always agree. */
 const placedFor = () => `${scrollY}:${document.documentElement.scrollHeight}`;
 
+/** hata-157: the page's own links (a text link, or a link-style button: .btn.quiet, underlined brand text, e.g. «Δείτε γιατί» of the urgent line). They are not marked data-fab-yield one by one: the «＋» keeps clear of every one that is on Σήμερα itself (not inside an open sheet). The bigger rows and cards (cut rows, plantings, counts) are not links: a finger has the rest of the row beside the «＋». */
+const LINKS = 'section.today a[href], section.today .btn.quiet';
+const yielding = (): Element[] => [...document.querySelectorAll(`[data-fab-yield], ${LINKS}`)].filter((e) => e.closest('.ds-sheet-layer') === null);
+
 /** The boxes the «＋» must keep clear of for one marked element: its own box, or, for data-fab-yield="text" (a long sentence in a full-width row, hata-43), only the lines of text actually drawn: the plus then hops past the line it is on, not past the whole stack of buttons around it. */
 const yieldBoxes = (e: Element): { left: number; right: number; top: number; bottom: number }[] => {
   if (e.getAttribute('data-fab-yield') !== 'text') return [e.getBoundingClientRect()];
@@ -61,7 +65,7 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
       queued = false;
       const f = fab.current; const nav = document.querySelector('nav.tabs'); if (gone || !f || !nav) return;
       f.style.removeProperty('--fab-dy');   // measure where CSS puts it, then hop
-      const own = f.getBoundingClientRect(); const rects = [...document.querySelectorAll('[data-fab-yield]')].flatMap(yieldBoxes).map((r) => ({ left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }));      // a little room: WebKit lets a wrapped line run past its button
+      const own = f.getBoundingClientRect(); const rects = yielding().flatMap(yieldBoxes).map((r) => ({ left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }));      // a little room: WebKit lets a wrapped line run past its button
       const tabTop = nav.getBoundingClientRect().top;
       const dy = fabShift(own, rects, tabTop);
       const over = dy === undefined && rects.some((r) => hits(own, r, 0));   // hata-103: no free spot. The «＋» stays (never hidden) and sits over the page where it covers the least
