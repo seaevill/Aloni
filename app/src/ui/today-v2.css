@@ -34,6 +34,8 @@
 .cut-row .cutline .field-head > [data-testid="cut-line"] { flex:none; margin-inline:auto var(--sp-8); white-space:nowrap; }   /* 8 px clear of the card edge: the floating plus (right edge) covers the chip on fewer scroll steps */
 .cut-row .cutline .ds-chip { max-width:none; padding:0 var(--sp-6); }
 .cut-row .cutline .ds-chip > span { overflow-wrap:normal; }
+/* hata-155: below 360 px (Daylight mode makes the text 112.5 %) crop, field and chip together are wider than the row: the chip may take its own line again instead of pushing the page sideways (2.5 px at 320 px). 375 px keeps the one-line layout. */
+@media (max-width:359px) { .cut-row .cutline .field-head { flex-wrap:wrap; } .cut-row .cutline .field-head > [data-testid="cut-line"] { margin-inline-end:0; } }
 /* the Μητρώο line sits 4 px lower in its button: the «＋» hops above the button and a page that has scrolled 24 px since still leaves it clear of the text (fab-overlap, WebKit) */
 .cond .today-register { padding:var(--sp-12) 0 var(--sp-4); }
 /* hata-71: Daylight mode at 320 px: the four weather tiles' text floors added up to 3 px more than the card, the page scrolled sideways; a smaller left padding gives it back */
