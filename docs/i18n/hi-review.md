@@ -135,7 +135,7 @@
 | harvest.more | +1 | +1 | +1 | |
 | harvest.plus | + | + | + | |
 | harvest.cutby | कटाई किसने की? | Ποιος έκοψε | Kim kesti | |
-| harvest.cutby.none | पहले कर्मचारियों की सूची बनाएँ। | Πρώτα προσθέστε εργάτες στη λίστα (Άλλα → Εργάτες). | Önce işçi listesine işçi ekleyin (Άλλα → Εργάτες). | |
+| harvest.cutby.none | पहले कर्मचारियों की सूची बनाएँ। | Πρώτα προσθέστε εργάτες στη λίστα (Άλλα → Εργάτες). | Önce işçi listesine işçi ekleyin (Diğer → Çalışanlar). | |
 | harvest.cutby.error | चुनें कि कटाई किसने की। | Επιλέξτε ποιος έκοψε. | Kimin kestiğini seçin. | |
 | harvest.cutby.line | कटाई की: {name} | Έκοψε: {name} | Kesen: {name} | |
 | labeluse.unit.ml_str | ml/στρ. | ml/στρ. | ml/dönüm | |
@@ -151,7 +151,7 @@
 | worker.data.why | इस जानकारी से काम की योजना बनती है और छिड़काव का रिकॉर्ड रखा जाता है। | Γιατί: για να οργανώνεται η δουλειά και να τηρείται το αρχείο ψεκασμών. | Neden: işi düzenlemek ve ilaçlama kaydını tutmak için. | |
 | worker.data.noloc | हम यह पता नहीं लगाते कि आप कहाँ हैं। | Δεν παρακολουθούμε τη θέση σας. | Konumunuzu izlemiyoruz. | |
 | worker.data.rights | आप अपनी जानकारी देखने या ठीक करवाने के लिए कह सकते हैं। | Μπορείτε να ζητήσετε να δείτε ή να διορθώσετε τα δεδομένα σας. | Verilerinizi görmeyi veya düzeltmeyi isteyebilirsiniz. | |
-| worker.data.full | पूरी जानकारी के लिए खेत के मालिक से पूछें (Άλλα → जानकारी)। | Πλήρες κείμενο: ρωτήστε τον ιδιοκτήτη (Άλλα → Πληροφορίες). | Tam metin: sahibine sorun (Άλλα → Bilgi). | |
+| worker.data.full | पूरी जानकारी के लिए खेत के मालिक से पूछें (Άλλα → जानकारी)। | Πλήρες κείμενο: ρωτήστε τον ιδιοκτήτη (Άλλα → Πληροφορίες). | Tam metin: sahibine sorun (Diğer → Bilgiler). | |
 | worker.data.ack | समझ गया | Κατάλαβα | Anladım | |
 | lang.name.el | EL – Ελληνικά | EL – Ελληνικά | EL – Ελληνικά | |
 | lang.name.tr | TR – Türkçe | TR – Türkçe | TR – Türkçe | |
