@@ -61,3 +61,35 @@ for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const
     expect(steps, 'the whole page was walked').toBeGreaterThan(5);
   });
 }
+
+// hata-157 round 2 (guard MUST 2): hopping off a link must not land the «+» on the safety text. The «+» never covers a DRAWN LINE OF TEXT of the REI lines (rei-line) or the urgent line (urgent): the lines are read with Range.getClientRects, not the box (a box has empty ends).
+// The same walk and the same 12 configurations. fab-keep-guard only reads the keep boxes in the no-free-spot fallback (data-fab-over); this one reads the real hop.
+const SAFETY_TEXT = '[data-testid=rei-line], [data-testid=urgent]';
+const covered = (page: Page) => page.evaluate((sel) => {
+  const f = document.querySelector('[data-testid=quick-open]')!.getBoundingClientRect(); const out: string[] = [];
+  for (const box of document.querySelectorAll(sel)) {
+    const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
+    for (let n = w.nextNode(); n; n = w.nextNode()) {
+      if (!n.textContent?.trim()) continue; const r = document.createRange(); r.selectNodeContents(n);
+      for (const q of r.getClientRects()) if (q.width > 0 && q.height > 0 && q.left < f.right && f.left < q.right && q.top < f.bottom && f.top < q.bottom) out.push(`${box.getAttribute('data-testid')} «${(n.textContent ?? '').trim().slice(0, 30)}»`);
+    }
+  }
+  return out;
+}, SAFETY_TEXT);
+
+for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const fixture of ['shipped', 'unsigned'] as const) {
+  test(`the «+» never covers a line of REI or urgent text (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels)`, async ({ page }) => {
+    await load(page, width, sun, fixture);
+    const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
+    let seen = 0;
+    for (let y = 0; ; y += 40) {
+      const to = Math.min(y, max);
+      await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), to);
+      await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight), `scroll ${to}: placed`).toBe(true);
+      expect(await covered(page), `scroll ${to}: the «+» covers`).toEqual([]);
+      seen += await page.evaluate((s) => document.querySelectorAll(s).length, SAFETY_TEXT);
+      if (y >= max) break;
+    }
+    expect(seen, 'the walk met the REI / urgent lines').toBeGreaterThan(0);
+  });
+}
