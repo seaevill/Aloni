@@ -167,7 +167,7 @@ Her satır: **Nerede → Ne yap → Doğru sonuç.** Farklıysa **dur**, ekran g
  `VITE_SUPABASE_URL` = `https://jueedypyaxreudapabpr.supabase.co`
  `VITE_SUPABASE_PUBLISHABLE_KEY` = `sb_publishable_11leTWGybU2-Ae4d3u--aw_WKp4WnID`
 2. **Deployments** → son derlemede **Retry deployment** (ya da main'e yeni bir merge bekle).
- Doğru sonuç: uygulamada **Άλλα** altında «Σύνδεση» ve «Εργάτες → Πρόσκληση» görünür; **senkron açılmaz** (sihirbaza basana kadar hiçbir şey gönderilmez).
+ Doğru sonuç: uygulamada **Άλλα → Ρυθμίσεις και σύνδεση** altında «Σύνδεση» ve «Εργάτες → Πρόσκληση» görünür; **senkron açılmaz** (sihirbaza basana kadar hiçbir şey gönderilmez).
 3. **Geri alma:** üç değişkeni sil → Retry deployment → giriş ekranları yine kapalı.
 Sonra §12a'daki 10 satıra geç.
 
@@ -230,7 +230,7 @@ rollback;
 ## 13. Senkronu açma – 8 satır (her adımı sen yaparsın; gizli anahtar yazma)
 1. **Yedek:** Άλλα → **Αντίγραφο** (ya da sihirbazda **Αντίγραφο τώρα**) → dosya telefona iner. Doğru: «Αντίγραφο δεδομένων» satırında «τελευταίο αντίγραφο: …» bugünün saati.
 2. **Hazırlık kartı:** Άλλα → **Σύνδεση λογαριασμού: τι λείπει**. **«Επιβεβαιώνω: εφαρμόστηκαν οι αλλαγές έως 0041»** düğmesine bir kez bas; Advisor için Supabase → **Advisors → Security / Performance → Refresh** («RLS Disabled in Public» yok) sonra onayla. Doğru: bütün satırlar **«Έτοιμο»**.
-3. **Giriş:** Άλλα → **Σύνδεση** → «Συνδεδεμένος: …». (Giriş tek başına hiçbir şey göndermez.)
+3. **Giriş:** Άλλα → Ρυθμίσεις και σύνδεση → **Σύνδεση** → «Συνδεδεμένος: …». (Giriş tek başına hiçbir şey göndermez.)
 4. **Aç:** Άλλα → **Άνοιγμα συγχρονισμού** (düğme yalnızca her satır yeşilken açılır) → bas. Doğru: «Ανεβαίνουν τα στοιχεία…», sonra **«Ο συγχρονισμός είναι ανοιχτός.»**
 5. **Çip:** üstte **«Ο συγχρονισμός δουλεύει · τελευταίος: SS:DD»** (bir tur başarılı olunca; önce «Δεν έχει σταλεί τίποτα ακόμα»). **«N δεν έχουν σταλεί ακόμα»** = henüz gönderilmemiş kayıt (yaptığınız iş sayısı; bir ilaçlama tek kayıttır); **«Εκτός σύνδεσης»** = sinyal yok; **«Δεν στάλθηκε. Θα ξαναδοκιμάσουμε.»** = son tur olmadı, kendiliğinden dener.
 6. **Kontrol:** Supabase → **Table Editor** → `parcels`, `job_spray`: sayılar telefonla aynı olmalı.
