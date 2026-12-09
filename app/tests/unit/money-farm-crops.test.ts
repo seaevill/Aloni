@@ -52,4 +52,13 @@ describe('Ταμείο → Έσοδο: the farm\'s own crops come first', () => 
     expect([...(await farmCropSlugs(db, F))]).toEqual(['radish']);
     expect([...(await farmCropSlugs(db, DEMO_FARM_ID))]).toEqual(['spinach']);
   });
+
+  it('escape attempt (ev-65): a planting that points at the OTHER farm\'s crop id never lists that crop, in either direction', async () => {
+    const db = await newDb();
+    const real = await crop(db, F, 'radish'), demo = await crop(db, DEMO_FARM_ID, 'spinach');
+    await planting(db, F, demo);               // the real farm's planting names a Demo crop id
+    await planting(db, DEMO_FARM_ID, real);    // the Demo farm's planting names a real crop id
+    expect([...(await farmCropSlugs(db, F))]).toEqual([]);              // without the plantings filter OR without the crops filter, one of these two crops leaks
+    expect([...(await farmCropSlugs(db, DEMO_FARM_ID))]).toEqual([]);
+  });
 });
