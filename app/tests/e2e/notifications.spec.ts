@@ -19,27 +19,29 @@ test('Ειδοποιήσεις: the quiet hours are kept (default 21:00–05:30)
   expect(errors).toEqual([]);
 });
 
-test('Ρυθμίσεις → κανόνες: every rule row shows the rule name and its status sentence apart (hata-23: they were glued, «Παράθυρο ψεκασμούΧωρίς έγκριση γεωπόνου…»)', async ({ page }) => {
+test('Ρυθμίσεις → κανόνες: every rule row shows the rule name and its status apart (hata-23: they were glued, «Παράθυρο ψεκασμούΧωρίς έγκριση γεωπόνου…»); dv-33: the status is a chip next to (or under) the name, the sentence stands once above the list', async ({ page }) => {
   const errors = await iphone(page);
   await openSettings(page);
-  const rows = page.getByTestId('notify-rules').locator('li');
+  const rows = page.getByTestId('notify-rules').locator('[data-notice]');
   await expect(rows.first()).toBeVisible();
   const n = await rows.count();
   expect(n).toBeGreaterThanOrEqual(16);
   for (let i = 0; i < n; i++) {
     const row = rows.nth(i);
     const id = (await row.getAttribute('data-testid')) ?? `row ${i}`;
-    const sentence = row.locator('.muted');
+    const chip = row.locator('[data-status]');
+    const nameEl = row.locator('.rule-name');
+    const said = (await chip.innerText()).trim();
+    const name = (await nameEl.innerText()).trim();
     const text = (await row.innerText()).trim();
-    const said = (await sentence.innerText()).trim();
-    const name = text.slice(0, text.length - said.length);
-    expect(said.length, `${id}: status sentence`).toBeGreaterThan(0);
-    expect(name.trim().length, `${id}: rule name`).toBeGreaterThan(0);
-    expect(/\s$/.test(name), `${id}: a line break or space sits between name and sentence (innerText ${JSON.stringify(text)})`).toBe(true);
-    // the sentence starts below the name's line, not beside it
-    const nameBottom = await row.evaluate((li) => { const r = document.createRange(); r.selectNodeContents(li.firstChild as Node); return r.getBoundingClientRect().bottom; });
-    const sentenceTop = (await sentence.boundingBox())!.y;
-    expect(sentenceTop, `${id}: sentence top vs name bottom`).toBeGreaterThanOrEqual(nameBottom - 1);
+    expect(said.length, `${id}: status word`).toBeGreaterThan(0);
+    expect(name.length, `${id}: rule name`).toBeGreaterThan(0);
+    expect(text.replace(name, '').replace(said, '').trim(), `${id}: the row holds nothing but the name and the status`).toBe('');
+    expect(/\s/.test(text.slice(name.length, text.length - said.length)), `${id}: a space or line break sits between name and status (innerText ${JSON.stringify(text)})`).toBe(true);
+    // the status starts beside the name or below it, never on top of it
+    const nameBox = (await nameEl.boundingBox())!; const chipBox = (await chip.boundingBox())!;
+    expect(chipBox.x >= nameBox.x + nameBox.width - 1 || chipBox.y >= nameBox.y + nameBox.height - 1, `${id}: status box vs name box`).toBe(true);
   }
+  await expect(page.getByTestId('notify-rules-note')).toContainText('Χωρίς έγκριση γεωπόνου');
   expect(errors).toEqual([]);
 });

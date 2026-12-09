@@ -8,6 +8,7 @@ import { putSetting } from '../repo';
 import { SaveFailed } from './SaveFailed';
 import { ErrorState } from './states';
 import { useRead } from './useRead';
+import { Card, Status, type Tone } from './ds';
 
 const KEY = 'notifications';
 const RULE_NAME: Record<RuleId, () => string> = {
@@ -35,6 +36,10 @@ const NOTICE_TEXT: Record<RuleNotice, () => string> = {
   off: () => t('notify.rules.off'),
 };
 
+/** dv-33: the look of each rule's state. An unsigned rule is ALWAYS the «unsigned» status (pen-off icon, 2 px solid edge); the state itself still comes from noticeOf (signed sign-off + the switch + quiet hours). */
+const NOTICE_KIND: Record<RuleNotice, Tone> = { unsigned: 'unsigned', allowed: 'info', quiet: 'info', off: 'info' };
+const chipWord = (n: RuleNotice): string => (n === 'unsigned' ? t('notify.rules.unsigned.chip') : NOTICE_TEXT[n]());
+
 /** More → «Ειδοποιήσεις»: the on/off switch and the quiet hours. Nothing is SENT by the app yet (M4); signed rules only, outside the quiet hours, when it does. */
 export function Notifications() {
   const [s, setS] = useState<NotifySettings>(DEFAULT_NOTIFY);
@@ -55,8 +60,9 @@ export function Notifications() {
     if (support !== 'ready') { setMsg(support); return; }
     if (await subscribe(db, PUSH.vapidPublicKey)) await save({ ...s, enabled: true }); else setMsg('denied');
   };
+  const notices = RULE_IDS.map((id) => [id, noticeOf(signoffs, id, new Date(), s)] as const);   // the state of every rule, decided by noticeOf only
   return (
-    <section class="card" data-testid="notifications">
+    <Card testid="notifications">
       <strong>{t('notify.title')}</strong>
       <p class="muted">{t('notify.note')}</p>
       {read.failed ? <ErrorState onRetry={read.retry} /> : <>
@@ -64,12 +70,12 @@ export function Notifications() {
       <label class="field">{t('notify.quiet.from')}<input class="input" type="time" value={typed.quietFrom ?? s.quietFrom} data-testid="quiet-from" disabled={!read.loaded} onInput={(e) => void save({ ...s, ...typed, quietFrom: (e.target as HTMLInputElement).value })} /></label>
       <label class="field">{t('notify.quiet.to')}<input class="input" type="time" value={typed.quietTo ?? s.quietTo} data-testid="quiet-to" disabled={!read.loaded} onInput={(e) => void save({ ...s, ...typed, quietTo: (e.target as HTMLInputElement).value })} /></label>
       <strong>{t('notify.rules.title')}</strong>
-      <ul class="list" data-testid="notify-rules">
-        {RULE_IDS.map((id) => {
-          const n = noticeOf(signoffs, id, new Date(), s);
-          return <li key={id} data-testid={`rule-${id}`} data-notice={n}>{RULE_NAME[id]()}<span class="muted rule-note">{NOTICE_TEXT[n]()}</span></li>;
-        })}
-      </ul>
+      {notices.some(([, n]) => n === 'unsigned') && <p class="ds-muted" data-testid="notify-rules-note">{t('notify.rules.unsigned')}</p>}
+      <div class="rule-list" data-testid="notify-rules">
+        {notices.map(([id, n]) => (
+          <div key={id} class="rule-row" data-testid={`rule-${id}`} data-notice={n}><span class="rule-name">{RULE_NAME[id]()}</span><Status kind={NOTICE_KIND[n]}>{chipWord(n)}</Status></div>
+        ))}
+      </div>
       </>}
       {bad && <p class="msg error" role="alert">{t('notify.error.time')}</p>}
       <SaveFailed failed={failed} />
@@ -77,6 +83,6 @@ export function Notifications() {
       {msg === 'no_key' && <p class="muted" role="status" data-testid="notify-nokey">{t('notify.nokey')}</p>}
       {msg === 'unsupported' && <p class="muted" role="status">{t('notify.unsupported')}</p>}
       {msg === 'denied' && <p class="muted" role="status">{t('notify.denied')}</p>}
-    </section>
+    </Card>
   );
 }

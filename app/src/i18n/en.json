@@ -724,6 +724,7 @@
   "rule.gap": "Gaps in the plan",
   "notify.rules.title": "Rules and notifications",
   "notify.rules.unsigned": "No agronomist approval: information only, no notification.",
+  "notify.rules.unsigned.chip": "Unsigned",
   "notify.rules.allowed": "Approved: may notify.",
   "notify.rules.quiet": "Approved, but it is quiet hours now.",
   "notify.rules.off": "Approved, but notifications are off.",
