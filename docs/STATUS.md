@@ -14,7 +14,7 @@
 - #504/#507: Codex sonucu yok, bekliyor. #508 açık.
 
 ## Güncel (2026-11-26 akşam) — Demo sezonu
-- **Yeni:** Άλλα → Demo bölümünde **«Επίδειξη: πλήρης σεζόν (90 ημέρες)»** düğmesi: 7 parsel (70 στρ., çizili sınırlar, kurgusal ΚΑΕΚ 99…), 12 ekim, hasatlar, 9 ilaçlama, stok ve zor durumlar (bekleme süresindeki ρόκα, bugün REI süren parsel, imzasız/eksik etiket = «άγνωστο», biten ürün), 6 müşteri + 4 haftalık sipariş, 3 işçi, iş panosu, yarın notları, Ταμείο, 10 fotoğraf (kaynak satırlı). Klasik Demo aynen duruyor.
+- **Yeni:** Άλλα → Ρυθμίσεις και σύνδεση → «Επίδειξη (φανταστικά στοιχεία)» bölümünde **«Επίδειξη: πλήρης σεζόν (90 ημέρες)»** düğmesi: 7 parsel (70 στρ., çizili sınırlar, kurgusal ΚΑΕΚ 99…), 12 ekim, hasatlar, 9 ilaçlama, stok ve zor durumlar (bekleme süresindeki ρόκα, bugün REI süren parsel, imzasız/eksik etiket = «άγνωστο», biten ürün), 6 müşteri + 4 haftalık sipariş, 3 işçi, iş panosu, yarın notları, Ταμείο, 10 fotoğraf (kaynak satırlı). Klasik Demo aynen duruyor.
 - **Test listesi (Yunanca, 20 adım):** `docs/milestones/DEMO-SEASON-TEST.md`. Ekran görüntüleri: `docs/design/demo-season-2026-11-26/`.
 - **Dürüst sınır:** ilaçlar uygulamanın ÖRNEK ürünleri (resmî etiket değil). Gerçek etiketler ertelendi (resmî site bu ortamdan açılmıyor).
 
@@ -25,7 +25,7 @@
 
 ## Güncel (2026-11-25 akşam) — 5 satır
 1. **Canlıda (main'e girdi, CI yeşil; canlı doğrulama sende):** Ταμείο (para defteri) · hasat varış yeri senkronu · sezon hedefi senkronu · iş panosu «Το αναλαμβάνω» (sunucu kimin önce aldığına karar verir) · yarın notları (usta/işçi arasında paylaşılır, «από εργάτη» etiketini sunucu koyar) · ekim sınırı alanı güvenle taşınıyor (çizim aracı henüz kullanıcıya açık değil).
-2. **Önce yapman gereken tek adım:** Άλλα → «Σύνδεση λογαριασμού: τι λείπει» → **«Επιβεβαιώνω: εφαρμόστηκαν οι αλλαγές έως 0041»** (üretim 0001–0041 olduğu için doğru). Bu tek onay tüm sunucu modlarını açar; öncesinde her şey eskisi gibi.
+2. **Önce yapman gereken tek adım:** Άλλα → Ρυθμίσεις και σύνδεση → «Για προγραμματιστές» → «Τεχνικά (για τον προγραμματιστή)» → **«Επιβεβαιώνω: εφαρμόστηκαν οι αλλαγές έως 0041»** (üretim 0001–0041 olduğu için doğru). Bu tek onay tüm sunucu modlarını açar; öncesinde her şey eskisi gibi.
 3. **Telefonda dene:** (a) Άλλα → Ταμείο: bir gider ekle, düzelt, iptal et (çift dokunuş tek kayıt); (b) Φυτά → bir bitki → sezon hedefi gir; (c) iki telefonla: işçi «Το αναλαμβάνω», aynı anda ikinci işçi → «Την πήρε ήδη κάποιος άλλος»; (d) usta ve işçi birbirinin «yarın notu»nu görsün.
 4. **Bora'dan beklenen:** 0042 (#500) için telefon tarafı sırada, SQL'i yine yalnızca sen yüklersin · #504/#507 için Codex sonucu repoda yok: bağımsız alt-ajan incelemesi kabul mü? · Ταμείο'daki «Επιστροφή ΦΠΑ» (KDV iadesi) kategorisi kalsın mı?
 5. **Önizleme:** PR'ların Cloudflare yorumunda gerçek önizleme adresi çıkıyor (`https://<dal-adı>-aloni.ormanbora.workers.dev`, örn. #563); bu ortamdan açıp doğrulayamıyorum, telefonda aç.
@@ -53,22 +53,22 @@
 1. 0042'yi yükle (ortam onayı + `verify_applied` yeşil olmalı). Bitince bana «yükleme tamam» yaz → ben tek küçük PR ile sözleşme dosyasını katar ve onay düğmesini 0042'ye çeviririm (o PR birleşip Cloudflare derleyene kadar A.2'yi bekle).
 
 **B. Telefonunda (ustabaşı)**
-2. **Yedek:** Άλλα → Αντίγραφο δεδομένων → Εξαγωγή αντιγράφου → «τελευταίο αντίγραφο: …» bugünün saati olmalı.
-3. **Hazırlık kartı:** Άλλα → Σύνδεση λογαριασμού: τι λείπει → satırlar yeşil (Supabase → Advisors yenile, «RLS Disabled in Public» yok).
-4. **Giriş:** Άλλα → Σύνδεση → e-posta kodu → «Συνδεδεμένος: …».
+2. **Yedek:** Άλλα → Ρυθμίσεις και σύνδεση → Αντίγραφο δεδομένων → Εξαγωγή αντιγράφου → «τελευταίο αντίγραφο: …» bugünün saati olmalı.
+3. **Hazırlık kartı:** Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση λογαριασμού: τι λείπει → satırlar yeşil (Supabase → Advisors yenile, «RLS Disabled in Public» yok).
+4. **Giriş:** Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση → e-posta kodu → «Συνδεδεμένος: …».
 5. **Migration onayı (tek düğme):** aynı kartta **«Επιβεβαιώνω: εφαρμόστηκαν οι αλλαγές έως 0041»** (0042 PR'ı birleşince düğme «…έως 0042» der; ona bas). Bu tek onay müşteri/sipariş/çalışan kartı, sezon hedefi, yarın notları, kesim/gübreleme/sulama kaydı ve ΚΑΕΚ'in sunucu modunu açar; önceden telefonda yazdıkların bir kez sunucuya taşınır (ΚΑΕΚ hariç: onu bir neden yazarak kendin kaydedersin).
-6. **Aç:** Άλλα → Άνοιγμα συγχρονισμού → «Ο συγχρονισμός είναι ανοιχτός.» · Σήμερα'da çip: «Ο συγχρονισμός δουλεύει · τελευταίος: SS:DD».
+6. **Aç:** Άλλα → Ρυθμίσεις και σύνδεση → Άνοιγμα συγχρονισμού → «Ο συγχρονισμός είναι ανοιχτός.» · Σήμερα'da çip: «Ο συγχρονισμός δουλεύει · τελευταίος: SS:DD».
 7. **Kontrol:** Supabase → Table Editor → `parcels`, `job_spray`, `customers`: sayılar telefonla aynı; kırmızı kutu çıkarsa ekrandaki metni yaz.
 
 **C. İşçi telefonuyla ilk deneme**
 8. Άλλα → Εργάτες → işçi satırı → **Email του εργάτη** → Αποθήκευση πρόσκλησης (ya da QR).
-9. **İşçi telefonunda:** Safari → adres → Ana Ekrana Ekle → aç → Άλλα → Σύνδεση → e-posta kodu → yalnızca işçi ekranı (3 sekme) görünmeli; müşteri, para, stok, fiyat YOK.
+9. **İşçi telefonunda:** Safari → adres → Ana Ekrana Ekle → aç → Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση → e-posta kodu → yalnızca işçi ekranı (3 sekme) görünmeli; müşteri, para, stok, fiyat YOK.
 10. **Sen:** Σήμερα → + Ανάθεση δουλειάς → işçiye bir ilaçlama işi ata. **İşçi:** Δουλειές'te işi görür → Έγινε → başlangıç saati → onay.
 11. **İş panosu:** sen bir ilaçlama işini işçisiz (boş) bırak → işçi **Ελεύθερες δουλειές**'te «Το αναλαμβάνω» → «Το αίτημα στάλθηκε…» → iş «Δουλειές»ine geçer. İkinci bir işçi telefonu varsa aynı işi aynı anda almayı dene: biri «Την πήρε ήδη κάποιος άλλος» görmeli.
 12. **Hasat:** işçi Συγκομιδή → bitki → + → Αποθήκη/Απευθείας → Καταγραφή. Sen: Σήμερα → Σήμερα έγιναν'da kasaları ve varış yerini gör.
 13. **Yarın notu:** işçi «Σημείωση για αύριο» yazar; sen Εργασίες'te «από εργάτη» etiketiyle görürsün; sen de bir not yaz, işçi görsün.
 14. **Ταμείο:** Άλλα → Ταμείο: bir gider ekle, düzelt, iptal et; «Αποθήκευση»e çift dokun → tek kayıt (defter yalnızca bu telefonda; sunucuya gitmez).
-15. **Sorun olursa:** Άλλα → Σύνδεση → sync'i kapat (veriler telefonda kalır); ekrandaki kırmızı metni bana yaz. Geri alma yolu: RUNBOOK §13 (yedeği geri yükle).
+15. **Sorun olursa:** Άλλα → Ρυθμίσεις και σύνδεση → Αποσύνδεση → sync'i kapat (veriler telefonda kalır); ekrandaki kırmızı metni bana yaz. Geri alma yolu: RUNBOOK §13 (yedeği geri yükle).
 
 ## R1–R30 tablosu
 | R | İstek | Durum | Kanıt | Not |
@@ -94,7 +94,7 @@
 | R19 | Αποθήκη ⓘ | PASS (yerel) | — | Ürün kartı ürün sayfasını açar (#404) |
 | R20 | Αποθήκη'de depodaki hasat | PASS (yerel) | — | Αποθήκη üstünde bitki · kasa · yaş çipi · «Αύριο φεύγουν» (#410) |
 | R21 | İşçi hasatta depo/sevk | KISMEN | — | İki büyük düğme + alıcı adı/telefonu (#415); cevap yalnızca bu telefonda: sunucu 0036/0037 yüklenmeden eşzamanlanmaz |
-| R22 | Müşteriler + sipariş girişi | KISMEN | — | Άλλα → Πελάτες + «Νέα παραγγελία» → «Αύριο φεύγουν» (#411); yalnızca bu telefonda, sunucu 0037 bekliyor |
+| R22 | Müşteriler + sipariş girişi | KISMEN | — | Παραγγελίες (alt sekme) → Πελάτες + «Νέα παραγγελία» → «Αύριο φεύγουν» (#411); yalnızca bu telefonda, sunucu 0037 bekliyor |
 | R23 | Çalışan kartı | KISMEN | — | Ad, soyad, telefon, doğum tarihi YOK (#414); yalnızca bu telefonda, sunucu 0037 bekliyor |
 | R24 | İşçi düğmeleri | PASS (yerel) | — | Simge + kısa yazı, ≥72 px, basma geri bildirimi (#417) |
 | R25 | İş panosu | KISMEN | — | «Το αναλαμβάνω» (ilk alan kazanır) yalnızca Demo uygulama görünümünde (#416); gerçek çiftlikte B3 SQL gerekir |
@@ -134,8 +134,8 @@ Codex ekran PR'ları: #294 Καλλιέργειες kartları · #296 Χωράφ
 1. **Production 0001–0034.** Giriş + çiftlik sihirbazı açık; senkron kapalı (senin adımın).
 2. **Açık PR'lar (kodu hazır, CI/merge kuyruğunda, sırayla otomatik merge):** #258 «Αύριο φεύγουν» · #259 Hintçe (işçi ekranları) · #260 demo her akışı deneme + «Επαναφορά επίδειξης» · #261 «Έγκριση γεωπόνου» kartı (imzasız → neden kapalı) · #262/#263 senkron durum çipi + «Αντίγραφο τώρα» · #264 reddedilen kayıtlar ekranı · #265 hazırlık sabiti 0034 · #266 işçi daveti uçtan uca test · #267 RUNBOOK §12c/§13 · #268 «Εργασίες» merkezi · #269 Καλλιέργειες/Χωράφια kartlarında son ilaçlama + bekleme · #270 Actions SHA sabitleme + Dependabot · #272 gizlilik/mağaza tasarımı (yalnız belge) · #273 3G ölçümü (belge) · #274 yazı boyutu rem + %200 testi.
 3. **SQL PR'ı Codex'te (MERGE YOK):** #271 = 0035 (weather_daily indeksi + `has_role` search_path). Kanıt: `docs/reviews/team/2026-11-21-0035-evidence.md`.
-4. **LIVE için senden sırayla:** (1) Cloudflare'de son build yeşil mi bak (§12b). (2) §12a 1–6. adım (giriş, «Δημιουργία κτήματος»). (3) **Άλλα → Άνοιγμα συγχρονισμού**: önce «Αντίγραφο τώρα», sonra aç (§13). (4) Bir işçiyi §12c'deki 8 satırla dene.
-5. **Telefonda 5 şey:** (a) Σήμερα → «Αύριο φεύγουν»; (b) Άλλα → επίδειξη → «Επαναφορά επίδειξης»; (c) Καλλιέργειες ve Χωράφια kartında «Τελευταίος ψεκασμός» / «Χωρίς ψεκασμό» / «Κοπή από … άγνωστο»; (d) telefonda yazı boyutunu en büyüğe al: hiçbir ekran yana kaymamalı; (e) çip: uçak modu → «Εκτός σύνδεσης», geri aç → «Συγχρονισμένο».
+4. **LIVE için senden sırayla:** (1) Cloudflare'de son build yeşil mi bak (§12b). (2) §12a 1–6. adım (giriş, «Δημιουργία κτήματος»). (3) **Άλλα → Ρυθμίσεις και σύνδεση → Άνοιγμα συγχρονισμού**: önce «Αντίγραφο τώρα», sonra aç (§13). (4) Bir işçiyi §12c'deki 8 satırla dene.
+5. **Telefonda 5 şey:** (a) Σήμερα → «Αύριο φεύγουν»; (b) Άλλα → Ρυθμίσεις και σύνδεση → «Επίδειξη (φανταστικά στοιχεία)» → «Επαναφορά επίδειξης»; (c) Καλλιέργειες ve Χωράφια kartında «Τελευταίος ψεκασμός» / «Χωρίς ψεκασμό» / «Κοπή από … άγνωστο»; (d) telefonda yazı boyutunu en büyüğe al: hiçbir ekran yana kaymamalı; (e) çip: uçak modu → «Εκτός σύνδεσης», geri aç → «Συγχρονισμένο».
 6. **Bilerek yapılmayanlar:** CI'da `supabase db lint` (sql işinde Supabase CLI yok → BACKLOG); harita offline önbellekte KALDI (ölçüm: ilk açılış yavaş 3G'de 154 kB, 4,3 sn, harita yüklenmiyor); #252 senin onayını bekliyor. **CodeQL (senin ayarın, 3 tık):** GitHub repo → Settings → Code security → «Code scanning» → «Set up» → «Default».
 7. **Hesap silme/işçi takma-adlaştırma tasarımı:** `docs/plan/PRIVACY-STORE-PREP.md` (avukata 3 soru, madde 5).
 
@@ -180,16 +180,16 @@ Codex ekran PR'ları: #294 Καλλιέργειες kartları · #296 Χωράφ
 - **Χωράφια → tarla detayı** (kroki, bilgi tablosu, kesim durumu, hava, ekimler). `docs/design/compare/parcel-detail.png`. 7/10.
 - **Καλλιέργειες → ürün detayı** (ekimler, son ilaçlama + bekleme süresi). 5/10 (öneri kartları ve sipariş tablosu yok).
 - **Αποθήκη** prototip düzeninde: koyu başlık, tür filtre düğmeleri, etiketli kartlar, kalan miktar + son kullanma + onaylı etiketten bekleme süresi. `docs/design/compare/stock.png`. 7/10.
-- **Άλλα → Παραγγελίες**: Κλούβες yedek dosyanı yükle; ürünler ekinlere eşleşir (sen onaylarsın); ekin başına bu/geçen hafta sipariş, kesime hazır ekim sayısı, bekleyenler **sayılmaz**.
-- **Άλλα → Ειδοποιήσεις**: 16 kuralın listesi; agronom onayı kaydedilene kadar hiçbiri bildirim göndermez.
+- **Παραγγελίες** (alt sekme): Κλούβες yedek dosyanı yükle; ürünler ekinlere eşleşir (sen onaylarsın); ekin başına bu/geçen hafta sipariş, kesime hazır ekim sayısı, bekleyenler **sayılmaz**.
+- **Άλλα → Ρυθμίσεις και σύνδεση → Ειδοποιήσεις**: 16 kuralın listesi; agronom onayı kaydedilene kadar hiçbiri bildirim göndermez.
 - Başlangıç saati zorunlu (işçi «Έγινε»), düzeltme bitişi geriye alamaz, tarla/ekim düzenlemede neden zorunlu.
 - Karşılaştırma görüntüleri (sol prototip, sağ uygulama): `docs/design/compare/` (today, parcel-detail, stock, crops-list, parcels-list, more).
 
 ## (c) Telefonda deneyeceğin adımlar (en fazla 7)
-1. Άλλα → Παραγγελίες: Κλούβες'ten aldığın yedek dosyasını yükle; ürün–ekin eşleşmelerini kontrol et.
+1. Παραγγελίες (alt sekme): Κλούβες'ten aldığın yedek dosyasını yükle; ürün–ekin eşleşmelerini kontrol et.
 2. Αποθήκη: tür filtrelerine bas; bir ürünün altındaki «Αναμονή» satırı yalnızca onaylı etiketten gelir.
 3. Σήμερα: «Κλούβες 7/28 ημερών» karolarına bak (bir hasat kaydedince artar).
-4. Άλλα → Ειδοποιήσεις: 16 kural «χωρίς έγκριση» görünür; sessiz saatleri gör.
+4. Άλλα → Ρυθμίσεις και σύνδεση → Ειδοποιήσεις: 16 kural «χωρίς έγκριση» görünür; sessiz saatleri gör.
 5. İlaçlama kaydet (başlangıç saati yaz), sonra «Διόρθωση» ile dozu düzelt.
 6. İki ürünü «Αποθήκευση και άλλο προϊόν» ile aynı karışıma kaydet.
 7. İşçi ekranında «Έγινε» (başlangıç saati iste).
@@ -203,7 +203,7 @@ Codex ekran PR'ları: #294 Καλλιέργειες kartları · #296 Χωράφ
 | 4 | **OpenFreeMap şartları** okunamadı (site bu ortamdan açılmıyor) | Şartları sen ya da ekip openfreemap.org/tos'tan oku. Uygun değilse sağlayıcıyı değiştiririz; o zamana kadar harita yalnızca sahip isteyince açılır. |
 | 5 | **Hintçe kontrolü** | `docs/i18n/hi-print.html`'i yazdırıp Hintçe bilen işçiye okut. |
 | 6 | **Logo / ikon** | Şimdilik geçici ikon. Logo hazır olunca gönder. |
-| 7 | **Veri sorumlusu bilgileri** (ad, adres, telefon) ve **ΑΦΜ** | Άλλα → Πληροφορίες'e sen yaz; depoya yazılmaz. İşçi daveti bunlar olmadan kapalı. |
+| 7 | **Veri sorumlusu bilgileri** (ad, adres, telefon) ve **ΑΦΜ** | Άλλα → Πληροφορίες'e (veri sorumlusu) ve Άλλα → Αρχείο ψεκασμών (προσχέδιο) → «ΑΦΜ της εκμετάλλευσης» alanına (ΑΦΜ) sen yaz; depoya yazılmaz. İşçi daveti bunlar olmadan kapalı. |
 | 8 | **Gerçek Κλούβες yedeği ile deneme** | Bir yedek dosyasını yükleyip eşleşmeleri kontrol et; yanlış eşleşme varsa söyle. |
 | 9 | **LIVE** | Aşağıdaki listenin 1–6. adımı bittikten sonra aç. |
 
@@ -212,8 +212,8 @@ Codex ekran PR'ları: #294 Καλλιέργειες kartları · #296 Χωράφ
 2. ☑ 0001–0034 production'da, `verify_applied` yeşil (run 44799478194, commit ee1dd3a, 2026-11-20).
 3. ☐ Supabase **Advisors** (Security + Performance) temiz.
 4. ☐ Gerçek hesap denemesi yapıldı (RUNBOOK §12, 11 adım).
-5. ☐ Άλλα → «Σύνδεση λογαριασμού: τι λείπει» kartı beş satırda yeşil (veri sorumlusu, çiftlik adı, ΑΦΜ, migration 0028, Advisor).
+5. ☐ Άλλα → Ρυθμίσεις και σύνδεση → «Σύνδεση λογαριασμού: τι λείπει» kartı beş satırda yeşil (veri sorumlusu, çiftlik adı, ΑΦΜ, migration 0028, Advisor).
 6. ☐ Telefonda taze **yedek** alındı.
 7. ☑ «LIVE» = Cloudflare'de 3 genel derleme değişkeni (RUNBOOK §12b); Bora girdi ve yeniden dağıttı (2026-11-20). Kod PR'ı gerekmedi. Giriş ve çiftlik sihirbazı açık; senkron hâlâ kapalı (adım 8).
-8. ☐ Άλλα → «Άνοιγμα συγχρονισμού» (RUNBOOK §13) → «Ο συγχρονισμός είναι ανοιχτός».
+8. ☐ Άλλα → Ρυθμίσεις και σύνδεση → «Άνοιγμα συγχρονισμού» (RUNBOOK §13) → «Ο συγχρονισμός είναι ανοιχτός».
 9. ☐ (İsteğe bağlı, sonra) Hava: RUNBOOK §14 (önce tek tarla dry-run).
