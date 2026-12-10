@@ -3,7 +3,7 @@ import { iphone } from './helpers/iphone';
 import { fixClock, installClock } from './helpers/clock';
 import { setup } from './helpers/farm';
 
-// ev-64 part 3: the job form reads the three chip days ONCE, when it opens (a form left open past midnight must not tear), and the form has no serious or critical accessibility violation.
+// ev-64 part 3: the job form works the three chip days out once per Athens day (a form left open past midnight neither tears nor saves yesterday), and the form has no serious or critical accessibility violation.
 test.use({ viewport: { width: 375, height: 812 } });
 const openForm = async (page: Page) => {
   await setup(page, true);

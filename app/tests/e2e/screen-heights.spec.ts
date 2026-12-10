@@ -46,31 +46,50 @@ async function seasonDemo(page: Page): Promise<void> {
   await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 
-async function allScreens(page: Page, extraToday = 0): Promise<Measured> {
+/** Escape attempt only: appends `px` of empty height where the page really grows (the worker view lives in its own root, every other screen in <main>), right after the screen is shown and before it is measured.
+ *  Returns false when the page did not grow by `px` (the injection missed), so the test can name the screen instead of passing for the wrong reason. */
+async function inject(page: Page, screen: string, px: number): Promise<boolean> {
+  const leaked = await page.evaluate(() => document.querySelectorAll('[data-escape-pad]').length);
+  if (leaked) throw new Error(`a pad from an earlier screen is still in the page before ${screen} (${leaked} left): the cleanup after each measurement is missing, so a pad would mask a loose budget`);
+  return page.evaluate(({ screen, px }) => {
+    const before = document.documentElement.scrollHeight;
+    const host = document.querySelector(screen === 'worker' ? '[data-testid="worker-app"]' : 'main');
+    if (!host) return false;
+    const d = document.createElement('div'); d.dataset.escapePad = ''; d.style.height = `${px}px`; host.appendChild(d);
+    return document.documentElement.scrollHeight >= before + px;
+  }, { screen, px });
+}
+
+async function allScreens(page: Page, extra = 0, missed: string[] = []): Promise<Measured> {
   const got: Measured = {};
+  // <main> outlives a tab switch and the pad is not Preact's, so it is taken out again after each measurement: every screen carries only its own 100 px.
+  const shot = async (screen: string) => {
+    if (extra && !(await inject(page, screen, extra))) missed.push(screen);
+    Object.assign(got, await measure(page, screen));
+    await page.evaluate(() => document.querySelectorAll('[data-escape-pad]').forEach((n) => n.remove()));
+  };
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();
-  if (extraToday) await page.evaluate((px) => { const d = document.createElement('div'); d.style.height = `${px}px`; document.querySelector('main')!.appendChild(d); }, extraToday);
-  Object.assign(got, await measure(page, 'today'));
+  await shot('today');
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).first().click();
   await expect(page.getByTestId('crop-detail')).toBeVisible();
-  Object.assign(got, await measure(page, 'crop'));
+  await shot('crop');
   await goTab(page, 'parcels');
   await page.getByTestId('parcel-open').filter({ hasText: 'Πευκάκια' }).first().click();
   await expect(page.getByTestId('parcel-detail')).toBeVisible();
-  Object.assign(got, await measure(page, 'parcel'));
+  await shot('parcel');
   await goTab(page, 'more');
   await expect(page.getByTestId('more-menu')).toBeVisible();
-  Object.assign(got, await measure(page, 'more'));
+  await shot('more');
   await goTab(page, 'stock');
   await expect(page.getByTestId('product').first()).toBeVisible();
-  Object.assign(got, await measure(page, 'stock'));
+  await shot('stock');
   await goTab(page, 'more');
   await openWorkerView(page);
   await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
-  Object.assign(got, await measure(page, 'worker'));
+  await shot('worker');
   return got;
 }
 
@@ -84,12 +103,15 @@ test('screen heights and section tops stay within 2 % of the committed budget', 
   expect(overBudget(measured, entry!.budget, FILE.tolerance), `measured ${JSON.stringify(measured)}`).toEqual([]);
 });
 
-test('escape attempt: 100 px added to Σήμερα turns the guard red', async ({ page, browserName }) => {
+test('escape attempt: 100 px added to each of the six screens turns every screen\'s height guard red', async ({ page, browserName }) => {
   test.setTimeout(120_000);
   await seasonDemo(page);
-  const grown = await allScreens(page, 100);
+  const missed: string[] = [];
+  const grown = await allScreens(page, 100, missed);
+  expect(missed, `the 100 px did not grow the page on: ${missed.join(', ')} (the injection missed, nothing was tested there)`).toEqual([]);
   const entry = FILE.browsers[browserName];
   expect(entry, `no budget for ${browserName}`).toBeTruthy();
   const bad = overBudget(grown, entry!.budget, FILE.tolerance);
-  expect(bad.some((b) => b.startsWith('today.height')), `the added 100 px must be caught: ${JSON.stringify(bad)}`).toBe(true);
+  const letThrough = Object.keys(SECTIONS).filter((screen) => !bad.some((b) => b.startsWith(`${screen}.height:`)));
+  expect(letThrough, `the guard let 100 px through on: ${letThrough.join(', ')} (the ${browserName} budget for <screen>.height is too loose)\n${JSON.stringify(bad)}`).toEqual([]);
 });
