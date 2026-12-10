@@ -10,6 +10,8 @@ import { Customers } from './Customers';
 import { LoadsSheet } from './LoadsBoard';
 import { openSheet } from './nav';
 import { Orders } from './Orders';
+import { OrdersNav, type OrdersSection } from './OrdersNav';
+import './orders-tab.css';
 import { StoreStock } from './StoreStock';
 import { useRows } from './useRows';
 
@@ -26,9 +28,10 @@ function CratesTile({ harvests }: { harvests: readonly DbRow[] }) {
   );
 }
 
-/** Παραγγελίες (owner, the fifth tab, dv-11): the day's loads (the board, inline) → dispatch per client → the harvest in the store → the crates of 7 days → customers → the Κλούβες import with the available crates. Workers never get this tab (nor customer names or prices). */
+/** Παραγγελίες (owner, the fifth tab, dv-11): four blocks, ONE shown at a time (op-4): the day's loads (the board, inline) · dispatch per client with the customers row · the crates of 7 days and the harvest in the store · the Κλούβες import with the available crates. Workers never get this tab (nor customer names or prices). */
 export function OrdersTab() {
   const [view, setView] = useState<'main' | 'customers'>('main');
+  const [section, setSection] = useState<OrdersSection>('loads');
   useBack(view !== 'main', () => setView('main'));
   const harvests = useRows('job_harvest');
   if (view === 'customers') return <Customers onBack={() => setView('main')} onOrders={() => setView('main')} />;
@@ -36,7 +39,8 @@ export function OrdersTab() {
   return (
     <section class="orders-tab" data-testid="orders-tab">
       <AppBar heading={t('ui.tab.orders')} />
-      <Orders top={<LoadsSheet close={() => undefined} inline />} afterDispatch={<><StoreStock />{harvests.rows && <CratesTile harvests={harvests.rows} />}{customers}</>} />
+      <OrdersNav section={section} onPick={setSection} />
+      <Orders section={section} top={<LoadsSheet close={() => undefined} inline />} customers={customers} store={<>{harvests.rows && <CratesTile harvests={harvests.rows} />}<StoreStock /></>} />
     </section>
   );
 }

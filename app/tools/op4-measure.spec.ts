@@ -17,7 +17,7 @@ const URL = process.env.OP4_URL ?? 'http://localhost:7871';
 const LABEL = process.env.OP4_LABEL ?? 'main';
 const OUT = process.env.OP4_OUT ?? `op4-${LABEL}.json`;
 const SHOTS = process.env.OP4_SHOTS ?? '';
-const WIDTHS = [320, 375, 390, 430];
+const WIDTHS = process.env.OP4_PARTS === 'jobs' ? [] : [320, 375, 390, 430];   // OP4_PARTS=jobs: only the jobs
 const NOON = '2026-11-20T10:30:00Z'; const MORNING = '2026-11-20T05:00:00Z';
 const tomorrow = athensDateTime(Date.parse(TEST_NOW) + DAY_MS).slice(0, 10);
 const data = { 'klv.db.cfg': { products: [{ id: 'sp', name: 'Σπανάκι' }, { id: 'ro', name: 'Ρόκα' }], clients: [{ id: 'c1', name: 'Λαϊκή Νίκαιας' }, { id: 'c2', name: 'Μανάβικο Νίκος' }] },
@@ -35,6 +35,8 @@ const phone = async (browser: import('@playwright/test').Browser, width: number,
   const page = await context.newPage(); page.setDefaultTimeout(15_000); await fixClock(page, instant); await page.goto(`${URL}/`); return { context, page };
 };
 const demo = async (page: Page) => { await openSettings(page); await loadDemoAndSettle(page, 'demo-season-load'); await page.waitForTimeout(500); };
+/** Opens a section of a build that has the section row; a build without one shows everything already. */
+const toSection = async (page: Page, name: string): Promise<void> => { const b = tid(page, `orders-nav-${name}`); if (await b.count()) { await b.click(); await page.waitForTimeout(400); } };
 const tab = (page: Page) => page.locator('nav.tabs [data-tab="orders"]');
 const tid = (page: Page, id: string) => page.getByTestId(id);
 /** A variant with a section selector (op-4) needs one tap to reach a section; the others show everything. No-op when the build has none. */
@@ -50,13 +52,13 @@ const JOBS: Record<string, { at?: string; run: (c: Count, page: Page) => Promise
   } },
   // J3: add an order for a client (10 crates of spinach)
   J3_add_order: { run: async (c, page) => {
-    await c.tap(tab(page)); await goSection(c, page, 'customers'); await c.tap(tid(page, 'open-customers')); await c.tap(tid(page, 'customer').filter({ hasText: 'Πελάτης Α' }).first(), true);
+    await c.tap(tab(page)); await goSection(c, page, 'dispatch'); await c.tap(tid(page, 'open-customers')); await c.tap(tid(page, 'customer').filter({ hasText: 'Πελάτης Α' }).first(), true);
     await c.tap(tid(page, 'order-crop-spinach'), true); await c.type(tid(page, 'order-crates'), '10'); await c.tap(tid(page, 'order-save')); await tid(page, 'order-saved').waitFor();
   } },
   // J4: import the Κλούβες file (the tap that opens the file picker; the file itself is set by the driver)
   J4_import: { run: async (c, page) => { await c.tap(tab(page)); await goSection(c, page, 'klouves'); await c.see(page.locator('label', { has: tid(page, 'orders-file') })); c.taps += 1; await importFile(page); } },
   // J5: find one client in the customer list (the last one)
-  J5_find_client: { run: async (c, page) => { await c.tap(tab(page)); await goSection(c, page, 'customers'); await c.tap(tid(page, 'open-customers')); await c.see(tid(page, 'customer').last()); } },
+  J5_find_client: { run: async (c, page) => { await c.tap(tab(page)); await goSection(c, page, 'dispatch'); await c.tap(tid(page, 'open-customers')); await c.see(tid(page, 'customer').last()); } },
 };
 
 test('op4-measure', async ({ browser }) => {
@@ -74,14 +76,24 @@ test('op4-measure', async ({ browser }) => {
         await page.evaluate(() => { for (const el of document.querySelectorAll<HTMLElement>('body *')) { const p = getComputedStyle(el).position; if (p === 'fixed') el.style.position = 'static'; } });   // tab bar and «+» go to the end of the picture instead of floating mid-image; sticky stays (it is the design)
         await page.screenshot({ path: join(SHOTS, `op-4-${LABEL}-${width}.png`), fullPage: true });
       }
+      // a build with the section row (op-4): the height of every section, and one picture of each at 320 and 375 px
+      const names = await page.evaluate(() => [...document.querySelectorAll('[data-testid^="orders-nav-"]')].map((e) => (e as HTMLElement).dataset.testid!.replace('orders-nav-', '')));
+      if (names.length) {
+        const sec: Record<string, number> = {};
+        for (const n of names) {
+          await tid(page, `orders-nav-${n}`).click(); await page.waitForTimeout(600); await page.evaluate(() => window.scrollTo(0, 0)); sec[n] = await page.evaluate(() => document.documentElement.scrollHeight);
+          if (SHOTS && (width === 375 || width === 320)) await page.screenshot({ path: join(SHOTS, `op-4-${LABEL}-${width}-${n}.png`), fullPage: true });
+        }
+        r.sectionHeights = sec; await tid(page, `orders-nav-${names[0]}`).click();
+      }
       await page.locator('nav.tabs [data-tab="today"]').click(); await page.waitForTimeout(1200);
       const again = await record(page, () => tab(page).click()); r.revisit = { ...summary(again.frames) };
       // B2: a re-import over the Demo's existing orders
-      await page.waitForTimeout(800);
+      await toSection(page, 'klouves'); await page.waitForTimeout(800);
       const re = await record(page, () => importFile(page)); r.reimportDemo = { ...summary(re.frames) };
       await context.close(); }
     // C: the first import of a farm that has none (a fresh phone, no Demo)
-    { const { context, page } = await phone(browser, width); await tab(page).click(); await tid(page, 'orders-file').waitFor({ state: 'attached' }); await page.waitForTimeout(1800);
+    { const { context, page } = await phone(browser, width); await tab(page).click(); await toSection(page, 'klouves'); await tid(page, 'orders-file').waitFor({ state: 'attached' }); await page.waitForTimeout(1800);
       const imp = await record(page, () => importFile(page)); r.firstImport = { ...summary(imp.frames) };
       r.heightAfterFirstImport = await page.evaluate(() => document.documentElement.scrollHeight);
       await context.close(); }

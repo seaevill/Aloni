@@ -12,6 +12,7 @@ import { athensToday } from '../plantings/planting';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
 import { anyFailed, useRows } from './useRows';
+import type { OrdersSection } from './OrdersNav';
 
 const SOW_TEXT: Record<SowHint, () => string> = { ready: () => '', held: () => t('orders.sow.held'), unknown: () => '', none: () => t('orders.sow.none') };
 const DAY = 86_400_000;
@@ -24,7 +25,7 @@ const crates = (v: number | undefined): string => (v === undefined ? t('value.un
 const COPY_NOTE = { shared: '', copied: 'dispatch.copied', manual: 'dispatch.manual', cancelled: '' } as const;
 
 /** Παραγγελίες (dv-11) → the dispatch per client, then the import with the available crates. `top` and `afterDispatch` are the blocks the tab puts around the dispatch (the loads board; the store and the customers row): the Κλούβες backup (read by hand, one way), what is ordered per crop, and what can be cut now. Waiting-period-held plantings never count as supply. */
-export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterDispatch?: ComponentChildren }) {
+export function Orders({ section, top, customers, store }: { section: OrdersSection; top?: ComponentChildren; customers?: ComponentChildren; store?: ComponentChildren }) {
   const [orders, setOrders] = useState<KlouvesOrders | undefined>(undefined);
   const [map, setMap] = useState<Record<string, string>>({});
   const [bad, setBad] = useState(false); const [note, setNote] = useState(0); const [mapFailed, setMapFailed] = useState(false);
@@ -71,8 +72,9 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
   const unmapped = new Set([...now.unmapped, ...before.unmapped]).size;
   return (
     <section data-testid="orders">
-      {top}
-      {orders?.days && (
+      {section === 'loads' && top}
+      {section === 'dispatch' && customers}
+      {section === 'dispatch' && orders?.days && (
         <section data-testid="dispatch">
           <h2>{t('dispatch.title')}</h2>
           <div class="seg dispatch-days" data-testid="dispatch-days">
@@ -97,10 +99,25 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
           {copied === 'manual' && <textarea class="input" readOnly rows={6} value={dispatchTxt} data-testid="dispatch-text" onFocus={(e) => (e.target as HTMLTextAreaElement).select()} />}
         </section>
       )}
-      {afterDispatch}
+      {section === 'store' && store}
+      {section === 'klouves' && <>
       <h2>{t('orders.title')}</h2>
       <p class="muted">{t('orders.note')}</p>
       <label class="btn secondary">{t('orders.import')}<input type="file" accept=".json,application/json" hidden data-testid="orders-file" onChange={(e) => { const el = e.target as HTMLInputElement; const f = el.files?.[0]; el.value = ''; void submit(() => load(f)); }} /></label>
+      {orders && (
+        <details class="card" data-testid="orders-map">
+          <summary>{t('orders.map.toggle', { n: orders.products.length })}</summary>
+          {orders.products.map((p) => (
+            <label class="field" key={p.id}>{p.name}
+              <select class="input" value={map[p.id] ?? ''} data-testid={`orders-map-${p.id}`} onChange={(e) => void choose(p.id, (e.target as HTMLSelectElement).value)}>
+                <option value="">{t('orders.map.none')}</option>
+                {CATALOG.map((c) => <option key={c.slug} value={c.slug}>{cropName(c, lang.value)}</option>)}
+              </select>
+            </label>
+          ))}
+          <SaveFailed failed={mapFailed} />
+        </details>
+      )}
       <SaveFailed failed={importFailed} />
       {bad && <p class="msg error" role="alert" data-testid="orders-bad">{t('orders.bad')}</p>}
       {note > 0 && <p class="muted" role="status" data-testid="orders-skipped">{t('orders.skipped', { n: formatQty(note) })}</p>}
@@ -138,20 +155,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
       })}
       {slugs.length > 0 && <p class="muted">{t('orders.sow.note')}</p>}
       {unmapped > 0 && <p class="muted" data-testid="orders-unmapped">{t('orders.unmapped', { n: formatQty(unmapped) })}</p>}
-      {orders && (
-        <details class="card" data-testid="orders-map">
-          <summary>{t('orders.map.toggle', { n: orders.products.length })}</summary>
-          {orders.products.map((p) => (
-            <label class="field" key={p.id}>{p.name}
-              <select class="input" value={map[p.id] ?? ''} data-testid={`orders-map-${p.id}`} onChange={(e) => void choose(p.id, (e.target as HTMLSelectElement).value)}>
-                <option value="">{t('orders.map.none')}</option>
-                {CATALOG.map((c) => <option key={c.slug} value={c.slug}>{cropName(c, lang.value)}</option>)}
-              </select>
-            </label>
-          ))}
-          <SaveFailed failed={mapFailed} />
-        </details>
-      )}
+      </>}
     </section>
   );
 }
