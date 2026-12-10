@@ -11,14 +11,19 @@ export async function loadOuts(db: AppDB, farm: string): Promise<Record<string, 
   const v = (await db.settings.get(key(farm)))?.value as Record<string, OutRecord> | undefined;
   return v ?? {};
 }
+// Each change reads and writes inside ONE Dexie transaction on `settings`, so two taps that overlap (two fingers on two customers' buttons) are applied one after the other and both stay.
 export async function markLoaded(db: AppDB, farm: string, rec: OutRecord): Promise<void> {
-  const all = await loadOuts(db, farm);
-  await putLocal(db, key(farm), { ...all, [outKey(rec.day, rec.client, rec.slug)]: rec });
+  await db.transaction('rw', db.settings, async () => {
+    const all = await loadOuts(db, farm);
+    await putLocal(db, key(farm), { ...all, [outKey(rec.day, rec.client, rec.slug)]: rec });
+  });
 }
 export async function undoLoaded(db: AppDB, farm: string, day: string, client: string, slug: string): Promise<void> {
-  const all = { ...(await loadOuts(db, farm)) };
-  delete all[outKey(day, client, slug)];
-  await putLocal(db, key(farm), all);
+  await db.transaction('rw', db.settings, async () => {
+    const all = { ...(await loadOuts(db, farm)) };
+    delete all[outKey(day, client, slug)];
+    await putLocal(db, key(farm), all);
+  });
 }
 /** Crates taken off the store, per crop slug (every day up to now). */
 export function outBySlug(outs: Readonly<Record<string, OutRecord>>): Record<string, number> {
