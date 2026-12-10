@@ -45,6 +45,7 @@ function violations(rows: Row[]): string[] {
   const bad: string[] = [];
   for (const r of rows.filter((x) => x.chip !== null)) {
     const chip = r.chip!;
+    if (chip[1] - chip[0] <= 0) bad.push(`job ${r.n}: lock chip has no height (hidden, e.g. display:none)`);
     for (const [what, [top, bottom]] of [['name', r.name], ['dose', r.dose]] as const) {
       const shown = top < r.bar && bottom > 0;
       if (shown && !(chip[0] >= 0 && chip[1] <= r.bar)) bad.push(`job ${r.n}: ${what} ${top}-${bottom} is visible but the lock chip ${chip[0]}-${chip[1]} is not whole above the bar at ${r.bar}`);
@@ -64,6 +65,7 @@ for (const worker of WORKERS) for (const [width, height, lng] of LAYOUTS) {
     expect(locked.length, 'the Demo day has at least one locked job').toBeGreaterThan(0);
     console.log(`HATA164 ${worker} ${lng} ${width}x${height} bar=${rows[0]!.bar} ` + rows.map((r) => `#${r.n}{chip:${r.chip?.join('-') ?? '-'} name:${r.name.join('-')} dose:${r.dose.join('-')} done:${r.done.join('-')}}`).join(' '));
     expect(violations(rows), JSON.stringify(rows)).toEqual([]);
+    for (const chip of await page.getByTestId('worker-lock').all()) { await expect(chip).toBeVisible(); expect((await chip.boundingBox())!.height, 'the chip has a real height').toBeGreaterThan(0); }
     expect(rows[0]!.sw, 'no sideways overflow').toBeLessThanOrEqual(rows[0]!.cw);
     // unchanged: the chip still says the same lock (text present, Greek+Hindi pair per DECISIONS 2026-11-19 stays whatever it was), the dose text and its 17 px size
     await expect(page.getByTestId('worker-lock').first()).not.toHaveText('');
@@ -78,4 +80,14 @@ test('escape attempt: the chip moved back after the dose line is seen as a viola
   expect(violations(await measure(page)), 'clean first').toEqual([]);
   await page.getByTestId('worker-job').evaluateAll((cs) => { for (const c of cs) { const l = c.querySelector('[data-testid="worker-lock"]'); const d = c.querySelector('[data-testid="worker-dose"]'); if (l && d) d.after(l); } });
   expect(violations(await measure(page)).length, 'the old order is caught').toBeGreaterThan(0);
+});
+
+// escape attempt 2: a chip hidden with display:none has a zero-size box, which geometry alone counts as «inside»; the spec must still turn red
+test('escape attempt: a lock chip hidden with display:none is a violation', async ({ page }) => {
+  test.setTimeout(90_000);
+  await firstView(page, 375, 812, 'hi');
+  expect(violations(await measure(page)), 'clean first').toEqual([]);
+  await page.getByTestId('worker-lock').evaluateAll((els) => { for (const e of els) (e as HTMLElement).style.display = 'none'; });
+  expect(violations(await measure(page)).length, 'display:none is caught by the height check').toBeGreaterThan(0);
+  await expect(page.getByTestId('worker-lock').first()).toBeHidden();   // and toBeVisible() in the main test would fail on it
 });
