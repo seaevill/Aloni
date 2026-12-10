@@ -101,7 +101,7 @@ Score on the six contract subjects: **3 of 6** at 375/390/430, 2 of 6 at 320 (KA
 | **FAIL, waits for Bora's answer** | A1 same order in Κλούβες and Aloni counted twice (16 vs 8; Q1 which source wins, plus a client matching); A2 one load debited twice (same Q1); A3 direct-dispatch crates lower the store, −5 (Q4); A5 cancelled order keeps debiting (Q5) |
 | **FAIL, no Bora question needed, not fixed** | B4 «Αύριο φεύγουν» leaves unlinked orders out (5 shown, 10 crates unlinked); B5 board «στην αποθήκη» does not say 30 crates have no destination |
 | **NOT MODELLED** (no number is shown, so nothing misleads) | C2 stock promised to another client, C3 yesterday's untapped loads (Q4), C4 shelf life / discard record (Q2) |
-| Not counted | A6 retried order double count: evidence belonged to PR #1085, now **closed unmerged** (10 Dec 12:32 UTC, reason not in the PR: UNKNOWN); B2, B3 exist in code but the form and server reject such rows |
+| Not counted | A6 retried order double count: evidence belonged to PR #1085, open again (see §5.2); B2, B3 exist in code but the form and server reject such rows |
 
 Count: of the **11 counted violations, 5 are fixed on main, 6 remain** (4 wait for Bora, 2 need only a fix). Eight were reachable in normal use (A1, A2, A3, A5, A7, A9, B4, B5); of those A7, A9 are fixed, **6 reachable violations remain** (KANIT: op-3 table + merge commits `5f37995f`, `9beeecab`, `cf75ce36`). Unknown (op-3 Q7): whether Bora's phone has confirmed migrations 0036/0037.
 
@@ -111,7 +111,7 @@ Count: of the **11 counted violations, 5 are fixed on main, 6 remain** (4 wait f
 |---|---|---|
 | #922 (0043, an archived worker loses access) | open, review-complete (bekçi ONAY + Codex «no major issues» on head `bdfca832`); Bora merges and applies | KANIT |
 | #973 (0044, refuse a write on an old row version) | open, same, applies only after #922; protects nothing until the phone half ships | KANIT |
-| #975, #979 (phone half of ev-38), #1085 | **closed, not merged** on 10 Dec ~12:32 UTC | KANIT (state); reason BİLİNMEYEN |
+| #975, #979 (phone half of ev-38), #1085 | closed by accident on 10 Dec ~12:32 UTC (a closing keyword in #1268's body), reopened ~13:58 UTC; heads unchanged, nothing lost, still unmerged | KANIT (sağ kol, 10 Dec) |
 | Is 0042 applied in production? Archived workers with live access (RUNBOOK §18)? | repo says `EXPECTED_MIGRATION = '0041'`; no read-only check has been run | BİLİNMEYEN: Bora runs the read-only SQL |
 | Number of integrity failures that can reach a spray or harvest record | none found by op-3 (sprays/harvests are append-only); the exposure is ex-worker access (#922) and lost edits (#973) | TAHMİN |
 

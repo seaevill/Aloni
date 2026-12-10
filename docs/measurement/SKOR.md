@@ -14,7 +14,7 @@ Senin sözün: «Başarıyı PR sayısıyla değil, işlem süresi, dokunma say�
 | İşçi ekranı | Girme yasağı hep ilk ekranda; ilk iş ilk gün (gizlilik kartı açıkken) **ilk ekranın dışında**, sonraki günlerde içinde; Hintçede «Έγινε» düğmesi dışında | KANIT |
 | **4. Doğru kayıt oranı** | Hiç örneklenmedi. Demo bunu ölçemez (veri uydurma) | BİLİNMEYEN: senin haftalık örneğin gerek |
 | **5. Veri bütünlüğü** | Siparişten sevkiyata kadar 11 sayım hatası bulunmuştu: **5'i düzeltildi** (#1267, #1269, #1270; testleri bugün yeniden çalıştırdım, 25/25 geçti). **6'sı açık**: aynı sipariş iki yerde iki kez sayılıyor (Κλούβες + Aloni), aynı yükleme iki kez düşüyor, doğrudan araca giden kasa depodan düşüyor, iptal edilen sipariş düşmeye devam ediyor (bu dördü senin cevabını bekliyor), «Αύριο φεύγουν» bağlanmamış siparişi saymıyor, depo satırı «hedefi yazılmamış kasa» demiyor (bu ikisi için soru gerekmiyor, düzeltilmedi) | KANIT |
-| SQL zinciri | #922 (arşivlenen işçinin erişimi) ve #973 açık, incelemesi bitmiş, **yüklemeyi sen yaparsın**. #975, #979, #1085 bugün kapatıldı (neden dosyada yok). Üretimde 0042 yüklü mü, eski işçi hesabı kaç: bilinmiyor | KANIT / BİLİNMEYEN |
+| SQL zinciri | #922 (arşivlenen işçinin erişimi) ve #973 açık, incelemesi bitmiş, **yüklemeyi sen yaparsın**. #975, #979, #1085 bugün yanlışlıkla kapanmıştı (başka bir PR'ın metnindeki bir sözcük GitHub'da kapatma sayıldı), yeniden açıldı; hiçbir şey kaybolmadı. Üretimde 0042 yüklü mü, eski işçi hesabı kaç: bilinmiyor | KANIT / BİLİNMEYEN |
 | **6. İş yükün** | Günde uygulamada kaç dakika, kâğıt/mesajın yerine geçen iş: veri yok. Bildiğimiz: sipariş **iki yerde** yazılıyor olabilir (Κλούβες ve Aloni) | BİLİNMEYEN / TAHMİN |
 
 ## Senin ölçeceklerin
