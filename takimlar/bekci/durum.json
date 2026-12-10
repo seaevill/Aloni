@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-10",
+  "guncelleme": "2026-12-11",
   "son_denetim": {
-    "pr": "1242",
-    "sha": "313be60ba3a1f56f11483ee2fd5706534cc32196",
-    "takim": "aloni-gelistirme (ev-65 madde 5)",
-    "karar": "ONAY. Birikimli liste (main 379/52'den bu kayda, 11 ONAY + 1 RED = 390/53): #1234 ONAY 4d30ae9; #1235 RED 9b5d897, ONAY bd0380b; #1236 ONAY 6b98436, ONAY 3147cc9; #1237 ONAY 248f0f7; #1238 ONAY ffd40b1; #1239 ONAY 53b7402; #1240 ONAY e143b93; #1241 ONAY 34c6108, ONAY ed32e96; #1242 ONAY 313be60."
+    "pr": "1280",
+    "sha": "ad4c513c2103d2279c03244713661d6b378d2393",
+    "takim": "aloni-gelistirme (op-3d, önizleme)",
+    "karar": "ONAY (önizleme; Bora'nın «birleşsin mi?» cevabını bekler). Birikimli liste (main 390/53'ten bu kayda, 45 ONAY + 11 RED = 435/64): #1243 ONAY 56bd7fc; #1244 ONAY 3f88380; #1245 RED a4c8847, ONAY 9aded44; #1246 ONAY 88eeeab; #1247 ONAY 39db717, ONAY 65771a7; #1248 ONAY 3d0e314; #1249 RED 26ca39e, ONAY 87cb64b; #1250 ONAY 9fe220d; #1251 ONAY 31376fe; #1252 ONAY b89af36; #1253 ONAY 6d12cad; #1254 RED 1b0473e, ONAY 969abd7; #1255 RED 55e734b, ONAY e104205; #1256 RED 91a3f39, ONAY d7ab4c9; #1257 RED dba8fdf, RED 32e26ad, 3. çağrı karar yok (iki düzeltme hakkı doldu, Bora); #1258 ONAY 43b809e; #1259 ONAY 29b8321; #1260 ONAY 51c4085; #1261 ONAY c4b271d; #1262 ONAY 48633be; #1263 ONAY 890c26b, ONAY 14e4ec4; #1264 ONAY 9f518ba, ONAY 8ca7ddf; #1265 ONAY f2545b8, ONAY ba83eba; #1266 RED 3bd748e, ONAY 0d99afd; #1267 ONAY 51698b7; #1268 ONAY 20d7dcc, ONAY 8090503; #1269 ONAY e1b929e; #1270 ONAY 9d95186; #1271 ONAY 5ff7d76, ONAY c7e1879; #1272 RED 4fd17d7, ONAY 409d262; #1273 ONAY f050f61; #1274 ONAY a7f6818; #1275 ONAY daede1b, ONAY 8b97fb7; #1276 ONAY ca116a9; #1277 ONAY b4dfe7d, ONAY 56537d7; #1278 RED 735e382, ONAY 8bb1ee9; #1279 RED ef171b0, ONAY c5a7bb0; #1280 ONAY ad4c513."
   },
   "denetim_sayaci": {
-    "onay": 390,
-    "red": 53
+    "onay": 435,
+    "red": 64
   }
 }

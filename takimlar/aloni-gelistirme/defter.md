@@ -322,3 +322,9 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-09 · ev-40 · Hesaplanmış bir değeri yalnız bütün girdiler biliniyorken göster, kullanıcı dokunmadan alana yazma; her «gösterilmez» durumu için ayrı kaçış testi yaz, ekran okuyucu için çıplak sayıyı aria-describedby ile açıkla.
 - 2026-12-09 · ev-65 · Bilinçli bir istisnayı (ikinci birincil düğme) sayı ile değil tam listeyle sabitle; araya fazladan bir düğme sokan mutasyon kırmızı olmalı.
 - 2026-12-10 · sağ kol · Kararları beklerken durmak kilidi bırakmayı da gerektirir: kilit tutulurken 3 saatlik yönetici de durur (21:05Z «kilit başka bir oturumda»). «Kalan iş Bora'yı bekliyor» demeden önce sıradaki işleri tek tek say; 9 Aralık'ta 10 iş karar gerektirmiyordu.
+- 2026-12-10 · op-1 · PR gövdesinde «resolved/fixes/closes #N» yazma: GitHub birleşince o PR'ı kapatır (#1268 üç açık PR'ı kapattı). Bir PR'ı anarken önüne fiil koyma, «PR #975» yaz.
+- 2026-12-10 · q-4 · Yerel e2e başka çalışma ağacının sunucusunu ölçebilir: kanıt koşusunda PW_REUSE_SERVER verme, raporda hangi portta hangi derlemenin koştuğunu yaz.
+- 2026-12-10 · op-7 · Paylaşılan klasörde joker karakterle silme deneme (izin reddetti, hiçbir şey silinmedi); yalnız kendi oluşturduğun adlı dosyayı sil.
+- 2026-12-10 · op-3, op-7, op-9 · Belgedeki ekran, sayı ve davranış iddiaları uygulamada yürünmeden yazılınca bekçi RED verdi (#1266 ulaşılamayan fikstür, #1278 yanlış beklenen değer ve ekran, #1279 Demo'da çevrimdışı iddiası): her iddiaya komut, test ya da dosya:satır.
+- 2026-12-10 · op-4 · «main'de kırmızı» denen test main'de koşulup gösterilir (#1272 test 11 main'de yeşildi); bütçe etkisi ölçülerek yazılır (+90 B değil, +23 B JS).
+- 2026-12-10 · sağ kol · Art arda birleşecek iki PR'dan ikincisi birincinin üstünde CI'dan geçmeden birleşmez (#1246 + #1247 main'i kırmızıya düşürdü, hata-163). Birleştirmeden önce geliştiricinin PR gövdesini kapatma sözcüğü için oku; betik artık bunu da durduruyor.

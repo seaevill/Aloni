@@ -320,3 +320,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-09 (#1236) Bir yol düzeltmesinde aynı eski metnin depodaki diğer yerlerini de ara ve ayrı iş olarak yaz.
 - 2026-12-09 (#1238) Belge denetiminde ekrandaki metinlerin de aynı yolu gösterip göstermediğine bak; ekran metni hatası ayrı iştir.
 - 2026-12-09 (#1241) Bir «gösterilmez» koşulu listedeyse her biri için kaçış testi iste; ekran okuyucunun çıplak sayı duyup duymadığını kontrol et.
+- 2026-12-10 (#1272, #1274) Yerel e2e'yi kendi portunda koş (q-4'ten sonra varsayılan); başka ağacın sunucusunu ölçen koşu kanıt değildir.
+- 2026-12-10 (#1272) «main'de kırmızı» iddiasını main'de koşarak doğrula; bütçe iddiasını ölçümle karşılaştır.
+- 2026-12-10 (#1277) Kanıt ile çıkarımı ayırırken kaynağa bak: PR gövdesindeki bir satır kanıttır (#1268 gövde satırı 12).
+- 2026-12-10 (#1268) Belge bir değeri okumayı istiyorsa, beklenmeyen değer çıkınca ne yapılacağını da sor (RUNBOOK §22 last_recorded).
