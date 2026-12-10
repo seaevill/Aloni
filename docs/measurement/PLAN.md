@@ -6,9 +6,9 @@ Status: draft for Bora, 2026-12-10. Source: team meeting 2026-11-30, paper `docs
 
 The app has 70+ screens; usability was scored 5.5/10 on 2026-11-28 (a team judgement, not a measurement). We have no measured usability number yet. Rule:
 
-> **No new feature without a measurement.** A feature enters the queue as `sirada` only after the first two measurement rounds are recorded in `docs/measurement/RESULTS.md` (created by Bora's first round), unless it is on the always-allowed list (§7).
+> **No new feature without a measurement.**
 
-How it is applied: (1) the right arm (main session) checks `sirada` against §7 before each run; (2) a feature not on the list stays `ertelendi` with a note (never deleted); (3) when the two rounds exist, Bora and the right arm re-read §8 together and move items back.
+**Status: proposed, waiting for Bora's approval. Not in force.** Until Bora approves, nothing here stops any approved `sirada` item. Scope if approved: (a) the seven items already moved to `ertelendi` (§8), and (b) NEW screen proposals that are not on the always-allowed list (§7). Existing approved `sirada` items are not stopped by this rule. If Bora approves: a new screen proposal waits in `ertelendi` (never deleted) until the first two rounds are recorded in `docs/measurement/RESULTS.md` (created after round 1); then Bora and the right arm re-read §8 together and move items back.
 
 ## 2. What is measured, by whom, how often
 
@@ -22,14 +22,14 @@ First owner round: **the first week Bora chooses** (the planned week of 7 Dec 20
 
 ## 3. Owner round (~20 min)
 
-Use the **Demo farm** (Κτήμα επίδειξης) for the five tasks so real records are not changed; use the stopwatch of the iPhone. For each task write: result (`alone` / `with help` / `failed`), seconds, wrong taps (count of taps that did not lead forward). "With help" means Bora asked someone or this plan's author. Do not count reading the task text.
+Use the **Demo farm** (Κτήμα επίδειξης) for the five tasks (safety rule 4: sprays and harvests are append-only, so a task on the real farm would leave a record that cannot be deleted); use the stopwatch of the iPhone. For each task write: result (`alone` / `with help` / `failed`), seconds, wrong taps (count of taps that did not lead forward). "With help" means Bora asked someone or this plan's author. Do not count reading the task text.
 
 | # | Task (5-product §4, verbatim) | Where it starts in the app (Greek as on screen) | `el.json` keys |
 |---|---|---|---|
 | 1 | Record yesterday's spray with start time, dose and 2 parcels. | Σήμερα → «Νέος ψεκασμός»; fields «Ημερομηνία και ώρα έναρξης του ψεκασμού», «Δόση που εφαρμόστηκε» | `spray.add`, `spray.start`, `spray.dose` |
 | 2 | Record a harvest of 6 crates from a free planting and print the label. | Σήμερα → «Καταγραφή συγκομιδής» → «Κλούβες» → «Καταγραφή»; then «Ετικέτα κασέλας» → «Εκτύπωση ετικέτας» | `harvest.add`, `harvest.crates`, `harvest.save`, `ui.crate.open`, `ui.crate.print` |
 | 3 | Find how many crates are missing for tomorrow's orders. | tab «Παραγγελίες»: «Αύριο φεύγουν: {n}» and «Συγκομιδή στην αποθήκη» | `ui.tab.orders`, `ui.store.tomorrow`, `ui.store.title` |
-| 4 | Open the spray register, bring one incomplete record to complete, export the machine CSV. | Άλλα → «Αρχείο ψεκασμών» → «{n} εγγραφές χρειάζονται συμπλήρωση» → «Αρχείο για μηχανή» | `tab.more`, `register.open`, `register.fillcount.other`, `register.csv.machine` |
+| 4 | Open the spray register, bring one incomplete record to complete, export the machine CSV. | Άλλα → «Αρχείο ψεκασμών (προσχέδιο)» (page title «Αρχείο ψεκασμών») → «{n} εγγραφές χρειάζονται συμπλήρωση» → «Αρχείο για μηχανή» | `tab.more`, `register.open`, `register.title`, `register.fillcount.other`, `register.csv.machine` |
 | 5 | (after ar-4) From a crate label, say which sprays and which customer belong to the lot. | **Not runnable yet.** ar-4a (data) is merged, ar-4b (the «Ιχνηλασιμότητα» screen) is not; no screen key exists. | none yet |
 
 Notes found while checking `el.json` (main `4b1d23ae`):
@@ -47,7 +47,7 @@ Notes found while checking `el.json` (main `4b1d23ae`):
 
 ## 4. Worker round (every 2 months, ~10 min, Bora observes)
 
-Three tasks; score **only** `alone` / `with help` / `failed` and number of errors. No SUS, no timing pressure, no questions about the person.
+**Done on the Demo farm with the Demo worker, never on the real farm** (W1 and W2 would leave append-only, legally relevant records; W3 would need a real spraying). On main the Demo worker view is Άλλα → «Προβολή εργάτη (επίδειξη)» (`more.workerView`; shown only while the Demo farm is active). Three tasks; score **only** `alone` / `with help` / `failed` and number of errors. No SUS, no timing pressure, no questions about the person.
 
 | # | Task | Screen text (Greek; the worker sees the Hindi of the same key) | Keys |
 |---|---|---|---|
@@ -70,7 +70,16 @@ No pilot measure reads a neighbour's prices, customers or sprays. Pilot data rul
 
 ## 6. Signals from Bora's own data (no analytics, no tracking)
 
-Computed on the phone, shown only to Bora: sprays entered more than 24 h late (`late_entry` share), incomplete-record count in «Αρχείο ψεκασμών», days since the last backup, records per week. Bora copies them into the table in `OLCUM.md` once a month. Nothing is uploaded.
+Read-only, on the **real** farm (reading changes nothing; tasks are never done there). Only what the app actually shows:
+
+| Signal | What the app shows | Where |
+|---|---|---|
+| Late entries | A spray flagged `late_entry` («καθυστερημένη καταχώριση», `spray.flag.late_entry`) when it was entered **more than 7 days** after it happened (`spray.late.error`). No 24-hour counter exists. | «Σημάνσεις» column (`register.col.flags`) of «Αρχείο ψεκασμών» |
+| Incomplete records | «{n} εγγραφές χρειάζονται συμπλήρωση» (`register.fillcount.other`) | top of «Αρχείο ψεκασμών»; also the line on Σήμερα |
+| Backup age | Only a red warning `backup.stale`: shown on the real farm when the last backup is **older than 7 days or missing**. It shows **no day count**. | any screen; backup page: Άλλα → «Ρυθμίσεις και σύνδεση» → «Αντίγραφο δεδομένων» |
+| Records per week | **The app does not show it**; Bora counts by hand. | none |
+
+Bora copies these into the table in `OLCUM.md` once a month. Nothing is uploaded.
 
 ## 7. Always allowed without a measurement
 
@@ -90,7 +99,7 @@ Moved to `ertelendi` on 2026-11-30 (not deleted; approvals stay):
 | ar-10a | «Σπόροι που χρειάζονται» list |
 | ev-52 | harvest forecast back-test |
 
-Also waiting on the same rounds, from the paper's «park» rule: any new screen that is not in §7. Note: ar-4b («Ιχνηλασιμότητα») serves the order → harvest → label chain and is **not** deferred; it is also the screen task 5 needs.
+Also waiting on the same rounds, from the paper's «park» rule: any new screen proposal that is not in §7 (only if Bora approves the rule, §1). Note: ar-4b («Ιχνηλασιμότητα») serves the order → harvest → label chain and is **not** deferred; it is also the screen task 5 needs.
 
 ## 9. After each round
 
