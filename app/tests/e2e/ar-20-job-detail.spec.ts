@@ -52,7 +52,7 @@ test('an overdue card opens the detail: late days, type, worker, dose as stored,
   await page.getByTestId('jobs-overdue').getByTestId('job-planned').first().click();
   const sheet = page.getByTestId('sheet-job');
   await expect(sheet).toBeVisible();
-  await expect(sheet.getByTestId('job-late-days')).toHaveText('Καθυστερεί 5 ημ.');
+  await expect(sheet.getByTestId('job-late-days')).toHaveText('Καθυστερεί 5 ημέρες');
   await expect(sheet).toContainText('Ψεκασμός');
   await expect(sheet.getByTestId('job-why')).toContainText('Δεν γράφτηκε λόγος.');
   const dose = await sheet.getByTestId('job-dose').innerText();

@@ -16,7 +16,7 @@ test('Safari on iPhone: the card opens a five-step guide with the separate-data 
   await expect(sheet.locator('ol.ds-steps li svg')).toHaveCount(5);                      // every step has its picture
   await expect(sheet.locator('ol.ds-steps')).toContainText('Κοινοποίηση');
   await expect(sheet.locator('ol.ds-steps')).toContainText('Προσθήκη στην αρχική οθόνη');
-  await expect(sheet.getByTestId('install-warning')).toContainText('ΞΕΧΩΡΙΣΤΑ δεδομένα');   // the data of Safari and of the Home Screen app are separate
+  await expect(sheet.getByTestId('install-warning')).toContainText('ξεχωριστά δεδομένα');   // the data of Safari and of the Home Screen app are separate
   await expect.poll(() => page.evaluate(() => location.hash)).toContain('/sheet/install/');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
   await page.getByTestId('sheet-close').click();

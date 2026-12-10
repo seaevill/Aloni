@@ -3,7 +3,7 @@ import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 import { useBack } from './backstack';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
-import { formatDateLong, t } from '../i18n';
+import { formatDateLong, t, tn } from '../i18n';
 import { formatQty } from '../i18n/format';
 import { archived, restored } from '../parcels/parcel';
 import { isCalendarDate } from '@aloni/rules-core';
@@ -56,7 +56,7 @@ export function Stock() {
   /** The waiting period per crop, ONLY from label uses with a signed, complete, unchanged entry (never a default, never an unsigned value). */
   const phiLine = (id: unknown): string => (labelRows.rows ?? []).filter((l) => l.product_id === id && !l.deleted_at).flatMap((l) => {
     const sg = signedUseOf(l); const crop = cropRows.rows?.find((c) => c.id === l.crop_id);
-    return sg.known && crop ? [t('stock.phi.item', { crop: nameOf(crop), n: formatQty(sg.value.phiDays) })] : [];
+    return sg.known && crop ? [tn('stock.phi.item', sg.value.phiDays, { crop: nameOf(crop) })] : [];
   }).join(' · ');
   const archive = (r: Row) => { setTried(String(r.id)); return submit(async () => {
     await put(db, 'products', archived(r, new Date().toISOString()));

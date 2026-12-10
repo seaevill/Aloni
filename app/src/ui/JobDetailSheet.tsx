@@ -1,4 +1,4 @@
-import { formatDate, formatDateTime, t } from '../i18n';
+import { formatDate, formatDateTime, t, tn } from '../i18n';
 import { formatQty } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import { instantOf } from '../spray/time';
@@ -50,7 +50,7 @@ function JobDetailSheet({ id, close }: SheetProps) {
   return (
     <DetailSheet heading={kindTitle(d) ?? (product || t('ui.unknown'))} icon={<Icon name="calendar" />} onClose={close} testid="sheet-job">
       {d.late && <Chip tone="blocked">{t('jobs.group.overdue')}</Chip>}
-      {lateDays !== undefined && <p class="ds-muted" data-testid="job-late-days">{t('ui.job.late', { n: lateDays })}</p>}
+      {lateDays !== undefined && <p class="ds-muted" data-testid="job-late-days">{tn('ui.job.late', lateDays)}</p>}
       <SheetFact name={t('ui.job.type')} value={kindTitle(d) ?? t('ui.job.kind.spray')} />
       <SheetFact name={t('ui.job.day')} value={d.plannedFor === undefined ? undefined : formatDate(d.plannedFor)} unknown={t('ui.jobs.day.none')} />
       <SheetFact name={t('ui.job.worker')} value={worker || undefined} unknown={t('ui.jobs.worker.none')} />
