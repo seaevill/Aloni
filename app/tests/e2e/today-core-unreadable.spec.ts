@@ -62,7 +62,7 @@ for (const table of TABLES) {
       if (NEEDS_CHIPS.includes(table)) {   // the tables the cut chips are drawn from: every chip the farmer can still press says «άγνωστο» and no cut can be saved from it
         const chips = page.getByTestId('harvest-chip');
         const n = await chips.count();
-        for (let i = 0; i < n; i += 1) { if (await chips.nth(i).isDisabled()) continue; await expect(chips.nth(i), 'chip ' + i).toContainText('άγνωστο'); }
+        for (let i = 0; i < n; i += 1) { if (await chips.nth(i).isDisabled()) continue; await expect(chips.nth(i), 'chip ' + i).toContainText('άγνωστη αναμονή'); }
         if (n > 0) {
           await page.locator('[data-testid="harvest-chip"]:not([disabled])').first().click();
           await expect(page.getByTestId('harvest-blocked')).toBeVisible();

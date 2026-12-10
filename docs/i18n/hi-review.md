@@ -4,7 +4,7 @@
 
 - Hintçe metinler **kontrol edilmedi** (makine çevirisi sayılır); uygulamada «gözden geçirilmedi» uyarısı görünür. Güvenlik metinleri (kilit, bekleme süresi) Hintçe **ve** Yunanca birlikte gösterilir.
 - `{...}` içindeki parçalar uygulamanın doldurduğu değerlerdir (tarih, ad); olduğu gibi kalmalı.
-- Bu dosya `app/src/i18n/hi.json` ile birlikte güncellenir (üretildiği tarih: 2026-12-09, 154 anahtar).
+- Bu dosya `app/src/i18n/hi.json` ile birlikte güncellenir (üretildiği tarih: 2026-12-10, 154 anahtar).
 
 | Anahtar | हिन्दी (hi) | Ελληνικά (el) | Türkçe (tr) | Doğru mu? |
 |---|---|---|---|---|
@@ -36,7 +36,7 @@
 | harvest.error.zero | कम से कम 1 क्रेट लिखें। | Γράψτε τουλάχιστον 1 κλούβα. | En az 1 kasa yazın. | |
 | harvest.error.max | एक बार में अधिकतम {max} क्रेट। | Μέχρι {max} κλούβες κάθε φορά. | Her seferde en fazla {max} kasa. | |
 | harvest.chip.until | {d} तक | έως {d} | {d} tarihine kadar | |
-| harvest.chip.unknown | पता नहीं | άγνωστο | bilinmiyor | |
+| harvest.chip.unknown | पता नहीं | άγνωστη αναμονή | bilinmiyor | |
 | harvest.planting | फसल | Φύτευση | Ekim | |
 | harvest.save | दर्ज करें | Καταγραφή | Kaydet | |
 | harvest.saved | कटाई दर्ज हो गई। | Η συγκομιδή καταγράφηκε. | Hasat kaydedildi. | |
@@ -128,7 +128,7 @@
 | labeluse.dosevalue | {v} {unit} | {v} {unit} | {v} {unit} | |
 | labeluse.line | {name}: {value} | {name}: {value} | {name}: {value} | |
 | labeluse.dose | मात्रा | Δόση | Doz | |
-| harvest.others | बाकी सभी फसलें | Όλες οι άλλες φυτείες | Diğer tüm ekimler | |
+| harvest.others | बाकी सभी फसलें | Όλες οι άλλες φυτεύσεις | Diğer tüm ekimler | |
 | planting.status.planned | योजनाबद्ध | Προγραμματισμένη | Planlandı | |
 | harvest.less | −1 | −1 | −1 | |
 | harvest.minus | − | − | − | |

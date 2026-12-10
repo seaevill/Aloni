@@ -33,7 +33,7 @@ async function noChipIsFree(page: Page): Promise<void> {
   for (let i = 0; i < n; i += 1) {
     const chip = chips.nth(i);
     if (await chip.isDisabled()) continue;   // a planting that is only planned has nothing to cut
-    await expect(chip, 'chip ' + i + ' is drawn locked and unknown').toContainText('άγνωστο');
+    await expect(chip, 'chip ' + i + ' is drawn locked and unknown').toContainText('άγνωστη αναμονή');
     await expect(chip.locator('svg[data-icon="lock"]')).toHaveCount(1);
   }
 }

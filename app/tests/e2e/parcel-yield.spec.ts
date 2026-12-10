@@ -52,7 +52,7 @@ test('real farm: 0,8 στρ. and two harvest records (30 + 20 crates) show 62,5 
   await expect(page.getByTestId('detail-planting')).toHaveCount(0);
   await openParcel(page);
   await expect(page.getByTestId('yield-value')).toContainText('62,5 κλούβες/στρ.');
-  await expect(page.getByTestId('yield-archived')).toContainText('Περιλαμβάνει 50 κλούβες από αρχειοθετημένες φυτείες');
+  await expect(page.getByTestId('yield-archived')).toContainText('Περιλαμβάνει 50 κλούβες από αρχειοθετημένες φυτεύσεις');
   await page.getByTestId('parcel-yield').locator(':scope > summary').click();
   await page.getByTestId('yield-bycrop').locator('summary').click();
   await expect(page.getByTestId('yield-crop')).toContainText('Σπανάκι: 62,5 κλούβες/στρ. (50 κλούβες)');

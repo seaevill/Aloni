@@ -4,7 +4,7 @@ import { openSettings, goTab, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 
-// hata-59 (evidence B3): in the season Demo the chip «Μαϊντανός Προγραμματισμένη» (a planned planting, shown under «Όλες οι άλλες φυτείες») was 164 px wide while its text needed 192 px:
+// hata-59 (evidence B3): in the season Demo the chip «Μαϊντανός Προγραμματισμένη» (a planned planting, shown under «Όλες οι άλλες φυτεύσεις») was 164 px wide while its text needed 192 px:
 // the text ran out of the chip at 320, 375 and 390 px, in the owner form and in the worker's «Συγκομιδή». The chip must hold its whole text, and no word may break in the middle.
 for (const width of [320, 375, 390]) {
   for (const view of ['owner', 'worker'] as const) {

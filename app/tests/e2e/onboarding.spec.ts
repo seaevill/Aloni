@@ -9,13 +9,13 @@ test('three cards, skip works on card 1, only a local flag is stored, then the n
   const ob = page.getByTestId('onboarding');
   await expect(ob).toBeVisible();
   await expect(ob).toHaveAttribute('data-step', '1');
-  await expect(ob.locator('h1')).toHaveText('Το Αλώνι σου');
+  await expect(ob.locator('h1')).toHaveText('Το Αλώνι σας');
   await page.getByTestId('onboarding-next').click();
   await expect(ob).toHaveAttribute('data-step', '2');
   await expect(ob.locator('h1')).toHaveText('Κτήμα επίδειξης = φανταστικά στοιχεία');
   await page.getByTestId('onboarding-next').click();
   await expect(ob).toHaveAttribute('data-step', '3');
-  await expect(ob.locator('h1')).toHaveText('Η εφαρμογή προτείνει· εσύ αποφασίζεις');
+  await expect(ob.locator('h1')).toHaveText('Η εφαρμογή προτείνει· εσείς αποφασίζετε');
   await expect(page.getByTestId('onboarding-skip')).toHaveCount(0);               // the last card has «Ξεκινάμε» only
   for (const b of await page.locator('[data-testid="onboarding"] button').all()) expect((await b.boundingBox())!.height).toBeGreaterThanOrEqual(56);
   await page.getByTestId('onboarding-next').click();

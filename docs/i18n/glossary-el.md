@@ -51,7 +51,7 @@ Source: `docs/team-reviews/2026-11-17/greek-editor.md` (inputs, adopted by Bora'
 No «ασφαλές», «Ασφαλής συγκομιδή» or bare «ΠΧΑ». Use «Αναμονή λήγει {d}», «Για κοπή σήμερα», «σε αναμονή». The abbreviations ΠΧΑ/REI may appear only on an explanation screen, spelled out (keys starting with `why.`). Also in `docs/team-reviews/2026-11-17/legal-privacy.md` §2: the app never claims "safe", "recommended product/dose", "disease present/absent".
 
 ## Style
-- Address the user as **«εσείς»** (polite plural). Buttons use **nouns**: «Αποθήκευση», «Φόρτωση», «Διαγραφή», «Κλείσιμο».
+- Address the user as **«εσείς»** (polite plural). Never «εσύ»/«σου» or a singular command («Πάτησε», «Γράψε»): `app/tests/unit/greek-register.test.ts` holds the list of forbidden forms (dt-2a). Buttons use **nouns**: «Αποθήκευση», «Φόρτωση», «Διαγραφή», «Κλείσιμο».
 - Dates: short «Δευ 16 Νοε»; long «Δευτέρα 16 Νοεμβρίου 2026» (month in the **genitive**). 24 h clock «06:40».
 - Numbers: decimal comma, thousands dot («0,6 στρ.», «1.250»). Percent attached («10%»).
 - Units: number + space + unit («12 km/h», «18 °C», «4 mm», «6 ώρ.»). Doses are never rounded.
@@ -71,6 +71,7 @@ Format: `regex | scope | reason` (the regex itself must not contain `|`; use loo
 δοκιμαστικ | * | «Δοκιμαστικό» = test station; use «επίδειξη»
 εγκεκριμ | labeluse.status.blocked,labeluse.status.unsigned,labeluse.status.changed,labeluse.status.signed,signoff.record,signoff.note,signoff.on,signoff.saved | «Εγκεκριμένο» reads like an official licence: say that an agronomist SIGNED («υπογραφή γεωπόνου»)
 ^παραλια$ | * | the coast class is «Παραλιακό» (an adjective, like Πεδινό), not «Παραλία» (a beach)
+φυτει | * | «φυτεία/φυτείες» and «φύτευση» were both in use: the glossary term is «φύτευση» (dt-2a)
 ```
 
 ## Hindi column (hi) — worker screens, 2026-11-19, ALL «προς έλεγχο» (to be checked by a native speaker)

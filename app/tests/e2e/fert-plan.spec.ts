@@ -30,7 +30,7 @@ test('the agronomist\'s line is kept exactly as written, with its day; reminders
   await expect(item).toContainText('Ημέρα 20');
   await expect(item).toContainText('όπως το έγραψε ο γεωπόνος');
   await expect(item).toContainText('Ουρία 20 kg/στρ.');                            // his words, untouched
-  await expect(item.getByTestId('fert-calc')).toHaveText('Για την έκταση της φυτείας: 6,75 kg = τουλάχιστον 1 σακιά');   // 4,5 kg × 1,5 στρ. ÷ a 25 kg bag, counted up
+  await expect(item.getByTestId('fert-calc')).toHaveText('Για την έκταση της φύτευσης: 6,75 kg = τουλάχιστον 1 σακιά');   // 4,5 kg × 1,5 στρ. ÷ a 25 kg bag, counted up
   await page.reload();
   await page.locator('nav.tabs [data-tab="crops"]').click();
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).click();
