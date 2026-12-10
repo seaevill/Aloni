@@ -603,7 +603,7 @@
   "register.missing": "λείπει",
   "register.fill.name": "όνομα προϊόντος",
   "register.fill.area": "επεξεργασμένη έκταση",
-  "register.json": "Μηχανικό αρχείο (JSON)",
+  "register.json": "Μηχανικό αρχείο (2η μορφή)",
   "spray.correct.title": "Διόρθωση ψεκασμού",
   "spray.correct.note": "Η αρχική καταχώριση μένει όπως ήταν. Η διόρθωση είναι νέα εγγραφή με τον λόγο της. Το προϊόν δεν αλλάζει.",
   "spray.correct.reason": "Λόγος διόρθωσης",

@@ -57,6 +57,7 @@ const ACRONYMS = new Set(['ΑΦΜ', 'ΟΣΔΕ', 'ΚΑΕΚ', 'ΦΠΑ', 'ΕΕ']);
 const CAPS_KEYS: Record<string, readonly string[]> = {
   'badge.demo': ['ΕΠΙΔΕΙΞΗ'], 'ui.share.demo': ['ΕΠΙΔΕΙΞΗ'], 'register.draft': ['ΠΡΟΣΧΕΔΙΟ'],
   'labeluse.status.blocked': ['ΑΠΟΚΛΕΙΣΜΕΝΟ'], 'spray.flag.label_none': ['ΑΠΟΚΛΕΙΣΜΕΝΟ'], 'spray.flag.label_blocked': ['ΑΠΟΚΛΕΙΣΜΕΝΟ'],
+  'ui.install.warning': ['ΞΕΧΩΡΙΣΤΑ', 'ΠΡΙΝ'],   // data-loss warning, emphasised in tr and en too: stays until Bora decides
   'ui.weather.dir.ne': ['ΒΑ'], 'ui.weather.dir.se': ['ΝΑ'], 'ui.weather.dir.sw': ['ΝΔ'], 'ui.weather.dir.nw': ['ΒΔ'],
 };
 const capsWords = (k: string, v: string): string[] => (v.replace(/\u00AD/g, '').match(GREEK_CAPS) ?? []).filter((w) => !ACRONYMS.has(w) && !(CAPS_KEYS[k] ?? []).includes(w));
@@ -64,7 +65,7 @@ const capsWords = (k: string, v: string): string[] => (v.replace(/\u00AD/g, '').
 /** Abbreviated words, matched on the folded text (no accents, lower case). The day unit «ημ.», ordinals written with digits («1η», «2η»), «αρ.», «εβδ.», «κ.λπ.». */
 const ABBREVIATIONS = [/(?<![α-ω])ημ\./u, /\d(?:η|ης|ο|ος|ον)(?![α-ω])/u, /(?<![α-ω])αρ\./u, /(?<![α-ω])εβδ\./u, /(?<![α-ω])κ\.λπ/u];
 /** Kept on purpose, per key: the waiting ring is 56 px wide and its small unit «ημ.» is sized to fit it (dv-30b). */
-const ABBR_KEYS: Record<string, readonly string[]> = { 'ui.ring.days.short.one': ['ημ.'], 'ui.ring.days.short.other': ['ημ.'] };
+const ABBR_KEYS: Record<string, readonly string[]> = { 'ui.ring.days.short.one': ['ημ.'], 'ui.ring.days.short.other': ['ημ.'], 'register.json': ['2η'] };   // register.json: «2η μορφή» awaits Bora's decision (is-11)
 const abbreviations = (k: string, v: string): string[] => {
   const f = fold(v);
   return ABBREVIATIONS.flatMap((re) => { const m = re.exec(f); return m && !(ABBR_KEYS[k] ?? []).includes(m[0]) ? [m[0]] : []; });
@@ -105,6 +106,10 @@ describe('escape attempts: capitals and abbreviations', () => {
   });
   for (const bad of ['Καθυστερεί 5 ημ.', 'ΗΜ.', '6 ημ. στην αποθήκη', 'Από σπορά σε 1η κοπή', 'Μηχανικό αρχείο (2η μορφή)', 'η 3ος', 'αρ. 5', 'ΑΡ. 5', 'τρεις εβδ.', 'κλούβες κ.λπ.'])
     it(`planted abbreviation «${bad}»`, () => expect(abbreviations('k', bad)).toHaveLength(1));
+  it('«2η» is allowed only under register.json', () => {
+    expect(emphasisViolations({ 'register.json': 'Μηχανικό αρχείο (2η μορφή)' })).toEqual([]);
+    expect(emphasisViolations({ 'ui.other': 'Μηχανικό αρχείο (2η μορφή)' })).toEqual(['ui.other: abbreviation «2η»']);
+  });
   it('the small ring unit is allowed only under its own key', () => {
     expect(emphasisViolations({ 'ui.ring.days.short.one': 'ημ.' })).toEqual([]);
     expect(emphasisViolations({ 'ui.other': 'ημ.' })).toEqual(['ui.other: abbreviation «ημ.»']);
