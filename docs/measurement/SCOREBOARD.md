@@ -96,7 +96,7 @@ Score on the six contract subjects: **3 of 6** at 375/390/430, 2 of 6 at 320 (KA
 
 | Status | Invariants |
 |---|---|
-| **HOLD** (pass) | B1 unreadable table is unknown, C1 held/unknown planting never counted as supply, A8 half crates (not modelled: harvest is whole crates only) |
+| **HOLD** (pass; A8 holds only because it is not modelled) | B1 unreadable table is unknown, C1 held/unknown planting never counted as supply, A8 half crates: holds / not modelled (a half crate cannot be recorded at harvest) |
 | **FIXED on main**, with their own tests | A4 two «Φορτώθηκε» taps both kept (#1267); B6 server order with no crop row is counted as «not counted» and B7 unmoved order is kept and retried (#1269); A7 and A9 every screen counts the same harvested crates (#1270) |
 | **FAIL, waits for Bora's answer** | A1 same order in Κλούβες and Aloni counted twice (16 vs 8; Q1 which source wins, plus a client matching); A2 one load debited twice (same Q1); A3 direct-dispatch crates lower the store, −5 (Q4); A5 cancelled order keeps debiting (Q5) |
 | **FAIL, no Bora question needed, not fixed** | B4 «Αύριο φεύγουν» leaves unlinked orders out (5 shown, 10 crates unlinked); B5 board «στην αποθήκη» does not say 30 crates have no destination |
@@ -111,7 +111,7 @@ Count: of the **11 counted violations, 5 are fixed on main, 6 remain** (4 wait f
 |---|---|---|
 | #922 (0043, an archived worker loses access) | open, review-complete (bekçi ONAY + Codex «no major issues» on head `bdfca832`); Bora merges and applies | KANIT |
 | #973 (0044, refuse a write on an old row version) | open, same, applies only after #922; protects nothing until the phone half ships | KANIT |
-| #975, #979 (phone half of ev-38), #1085 | closed by accident on 10 Dec ~12:32 UTC (a closing keyword in #1268's body), reopened ~13:58 UTC; heads unchanged, nothing lost, still unmerged | KANIT (sağ kol, 10 Dec) |
+| #975, #979 (phone half of ev-38), #1085 | closed by accident on 10 Dec 12:31:58Z (all three within 2 s of the merge of #1268) and reopened 13:55:39-42Z; heads unchanged, nothing lost, still unmerged. Cause: line 12 of #1268's body reads «unit/typecheck on the resolved #975, #979, #1085 trees», and «resolved #N» is a GitHub closing keyword (body unchanged since 12:31:58Z) | KANIT (sağ kol, 10 Dec; the quoted line) |
 | Is 0042 applied in production? Archived workers with live access (RUNBOOK §18)? | repo says `EXPECTED_MIGRATION = '0041'`; no read-only check has been run | BİLİNMEYEN: Bora runs the read-only SQL |
 | Number of integrity failures that can reach a spray or harvest record | none found by op-3 (sprays/harvests are append-only); the exposure is ex-worker access (#922) and lost edits (#973) | TAHMİN |
 

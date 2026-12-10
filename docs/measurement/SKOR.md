@@ -2,20 +2,34 @@
 
 Senin sözün: «Başarıyı PR sayısıyla değil, işlem süresi, dokunma sayısı, doğru kayıt oranı, veri bütünlüğü ve çiftçinin azalan iş yüküyle ölç.» Bundan sonra günlük özetler PR sayısını değil bu tabloyu gösterir. Ayrıntı (İngilizce): `docs/measurement/SCOREBOARD.md`.
 
-**Hedef yok.** Hedefi sen koyarsın; ben hiçbir sayıyı hedef diye yazmadım. Etiketler: **KANIT** = ölçülmüş ya da dosyada duruyor. **TAHMİN** = makul ama ölçülmedi. **BİLİNMEYEN** = kimsenin elinde yok. Otomatik sayılar demo çiftlikte, bilgisayarda (Chromium); iPhone ya da tarla koşulu değil.
+**Hedef yok.** Hedefi sen koyarsın; ben hiçbir sayıyı hedef diye yazmadım. Etiketler: **KANIT** = ölçülmüş ya da dosyada duruyor. **TAHMİN** = makul ama ölçülmedi. **BİLİNMEYEN** = kimsenin elinde yok. Otomatik sayılar demo çiftlikte, bilgisayarda; iPhone ya da tarla koşulu değil.
 
 ## Bugünkü değerler
 
 | Ne ölçüyoruz | Bugün | Etiket |
 |---|---|---|
 | **1. İşlem süresi** (saniye, boşa dokunuş) | Hiç ölçülmedi | BİLİNMEYEN: senin kronometreli ilk turun gerek |
-| **2. Dokunma + kaydırma** | Hasat kaydı (sahip): 6 dokunuş. Sipariş ekle: 6 dokunuş, 2344 px kaydırma. Sabah yükleme işareti: 4 dokunuş, 1946 px. İşçi «Έγινε»: 4 dokunuş (başlangıç saati düğmesiyle 3). İşçi hasat: 7 dokunuş, 1221 px. İlaçlama kaydı başlat: 1 dokunuş | KANIT (CI'da korunuyor, sadece düşebilir) |
+| **2. Dokunma + kaydırma** | Hasat kaydı (sahip): 6 dokunuş. Sipariş ekle: 6 dokunuş, 2344 px kaydırma. Sabah yükleme işareti: 4 dokunuş, 1946 px. İşçi «Έγινε»: 4 dokunuş (başlangıç saati düğmesiyle 3). İşçi hasat: 7 dokunuş, 1221 px. İlaçlama kaydı başlat: 1 dokunuş | KANIT (her kontrolde korunuyor, sadece düşebilir) |
 | **3. İlk ekranda cevap** (Σήμερα) | 6 sorudan 3'ü kaydırmadan görünüyor: tarlaya giriş yasağı, ilk bilinmeyen bekleme, ilk kesilecek ekim görünüyor; **bekleyen sayısı, siparişin eksiği, geciken iş görünmüyor** (320 px'te kesilecek ekim de yok). «Bugün kaç kasa kes/yükle» **hiçbir ekranda ilk bakışta yok** | KANIT |
 | İşçi ekranı | Girme yasağı hep ilk ekranda; ilk iş ilk gün (gizlilik kartı açıkken) **ilk ekranın dışında**, sonraki günlerde içinde; Hintçede «Έγινε» düğmesi dışında | KANIT |
 | **4. Doğru kayıt oranı** | Hiç örneklenmedi. Demo bunu ölçemez (veri uydurma) | BİLİNMEYEN: senin haftalık örneğin gerek |
-| **5. Veri bütünlüğü** | Siparişten sevkiyata kadar 11 sayım hatası bulunmuştu: **5'i düzeltildi** (#1267, #1269, #1270; testleri bugün yeniden çalıştırdım, 25/25 geçti). **6'sı açık**: aynı sipariş iki yerde iki kez sayılıyor (Κλούβες + Aloni), aynı yükleme iki kez düşüyor, doğrudan araca giden kasa depodan düşüyor, iptal edilen sipariş düşmeye devam ediyor (bu dördü senin cevabını bekliyor), «Αύριο φεύγουν» bağlanmamış siparişi saymıyor, depo satırı «hedefi yazılmamış kasa» demiyor (bu ikisi için soru gerekmiyor, düzeltilmedi) | KANIT |
-| SQL zinciri | #922 (arşivlenen işçinin erişimi) ve #973 açık, incelemesi bitmiş, **yüklemeyi sen yaparsın**. #975, #979, #1085 bugün yanlışlıkla kapanmıştı (başka bir PR'ın metnindeki bir sözcük GitHub'da kapatma sayıldı), yeniden açıldı; hiçbir şey kaybolmadı. Üretimde 0042 yüklü mü, eski işçi hesabı kaç: bilinmiyor | KANIT / BİLİNMEYEN |
+| **5. Veri bütünlüğü** | Siparişten sevkiyata kadar 11 sayım hatası bulunmuştu: 5'i düzeltildi, 6'sı açık (ayrıntı aşağıda) | KANIT |
+| Veritabanı değişiklikleri (Bora yükler) | İki değişiklik hazır ve bekliyor (ayrıntı aşağıda) | KANIT / BİLİNMEYEN |
 | **6. İş yükün** | Günde uygulamada kaç dakika, kâğıt/mesajın yerine geçen iş: veri yok. Bildiğimiz: sipariş **iki yerde** yazılıyor olabilir (Κλούβες ve Aloni) | BİLİNMEYEN / TAHMİN |
+
+## Veri bütünlüğü, ayrıntı
+
+- **Düzeltildi (5):** iki «Φορτώθηκε» dokunuşundan biri kayboluyordu; telefondan sunucuya geçmeyen sipariş kayboluyordu; sunucudaki sipariş ürün kaydı yoksa sessizce siliniyordu; silinen ekimin hasadı bazı ekranlarda sayılıyor bazılarında sayılmıyordu (iki hata). Bunların testlerini bugün yeniden çalıştırdım, hepsi geçti.
+- **Açık, senin cevabını bekliyor (4):** aynı sipariş Κλούβες'te de Aloni'de de varsa iki kez sayılıyor; aynı yükleme depodan iki kez düşüyor; doğrudan araca giden kasa depodan düşüyor; iptal edilen sipariş düşmeye devam ediyor.
+- **Açık, soru gerekmiyor, düzeltilmedi (2):** «Αύριο φεύγουν» ürüne bağlanmamış siparişi saymıyor; depo satırı «hedefi yazılmamış kasa var» demiyor.
+- **Tutuyor:** bekleyen ya da etiketi bilinmeyen ekim «kesilebilir» sayılmıyor; okunamayan tablo «άγνωστο» gösteriyor. Yarım kasa: tutuyor ama modellenmemiş (hasatta yarım kasa yazılamıyor).
+
+## Veritabanı değişiklikleri (yüklemeyi sen yaparsın)
+
+- **#922:** arşivlediğin işçinin erişimi sunucuda da kapanır. Hazır, incelendi, seni bekliyor.
+- **#973:** iki telefon aynı kaydı değiştirirse ikincisi sessizce ezmesin. Hazır, incelendi; #922'den sonra yüklenir.
+- **#975, #979, #1085:** 10 Aralık 12:31'de yanlışlıkla kapandı (başka bir PR'ın metnindeki bir sözcük GitHub'da «kapat» sayıldı), 13:55'te yeniden açıldı. Hiçbir şey kaybolmadı, hâlâ birleşmedi.
+- **Bilinmiyor:** üretimde 0042 yüklü mü; arşivlenmiş ama erişimi açık işçi kaç. Bunu RUNBOOK'taki salt-okunur sorguyla sen bakarsın.
 
 ## Senin ölçeceklerin
 
