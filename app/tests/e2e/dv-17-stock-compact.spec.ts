@@ -58,7 +58,7 @@ test('every moved detail opens from the product sheet', async ({ page }) => {
   await expect(sheet('stock-group')).toHaveText('FRAC M01');
   await expect(sheet('stock-active')).toHaveText('copper hydroxide');
   await expect(sheet('product-expiry')).toBeVisible();
-  await expect(sheet('product-phi')).toContainText('ημ.');
+  await expect(sheet('product-phi')).toContainText(/\d+ ημέρ(α|ες)/);
   await expect(sheet('product-noreg')).toBeVisible();
   await expect(sheet('product-archive')).toHaveCount(0);   // Demo farm is read-only: no archive there; the real farm has it in the sheet (write-refused-archive.spec)
 });

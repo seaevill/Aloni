@@ -57,7 +57,7 @@ No «ασφαλές», «Ασφαλής συγκομιδή» or bare «ΠΧΑ».
 - Units: number + space + unit («12 km/h», «18 °C», «4 mm», «6 ώρ.»). Doses are never rounded.
 - Capitalisation: sentence case, no Title Case. No all-caps emphasis (badges excepted): keep diaeresis, no tonos in capitals («ΕΠΙΔΕΙΞΗ»).
 - Punctuation: question mark «;», quotes «», final sigma «ς».
-- No abbreviations on buttons; in tables with a full stop («στρ.», «εβδ.»). Product names stay as on the label.
+- No abbreviations on buttons; in tables with a full stop («στρ.», «εβδ.»). Product names stay as on the label. Chips and sentences spell the day out («5 ημέρες», «1 ημέρα»), ordinals are words («πρώτη κοπή», not «1η»); the only kept short «ημ.» is the unit inside the 56 px waiting ring. `greek-register.test.ts` holds the capital-word and abbreviation lint with its named exceptions (dt-2b).
 
 ## Banned patterns (checked against `el.json`)
 Format: `regex | scope | reason` (the regex itself must not contain `|`; use lookarounds). Matching ignores case and accents. Scope `*` = every key not starting with `why.`; otherwise a comma-separated list of keys.

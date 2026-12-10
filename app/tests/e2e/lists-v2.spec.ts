@@ -22,7 +22,7 @@ test('Φυτά: the 7-day crates and the field names are on the row; the chip sa
   await season(page, 'crops');
   const spinach = row(page, 'Σπανάκι');
   await expect(spinach.getByTestId('crop-crates7')).toContainText('46');                     // 22 + 24 crates logged in the last 7 days (Demo season)
-  await expect(spinach.getByTestId('crop-crates7')).toContainText('7 ημ.');
+  await expect(spinach.getByTestId('crop-crates7')).toContainText('7 ημέρες');
   await expect(spinach.getByTestId('crop-fields')).toContainText('Μεγάλος Κάμπος');
   await expect(spinach.getByTestId('crop-fields')).toContainText('Πευκάκια');
   const rocket = row(page, 'Ρόκα');

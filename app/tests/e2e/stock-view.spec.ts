@@ -20,7 +20,7 @@ test('Αποθήκη (prototype layout): app bar, type filters narrow the list, 
   for (let i = 0; i < some; i++) {
     await page.getByTestId('product').nth(i).getByTestId('product-source-open').click();
     await expect(sheet.getByTestId('product-details').locator('.tag').last()).toHaveText(type);
-    for (const phi of await sheet.getByTestId('product-phi').all()) await expect(phi).toContainText('ημ.');
+    for (const phi of await sheet.getByTestId('product-phi').all()) await expect(phi).toContainText(/\d+ ημέρ(α|ες)/);
     await sheet.getByTestId('sheet-close').click();
   }
   await page.getByTestId('stock-filter-all').click();

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'preact/hooks';
 import { dataVersion, db, activeFarm } from '../db';
-import { t } from '../i18n';
+import { t, tn } from '../i18n';
 import { formatCrates, formatQty } from '../i18n/format';
 import { loadOrders } from '../orders/store';
 import { nextDay, tomorrowBoard } from '../orders/tomorrow';
@@ -28,7 +28,7 @@ function useHarvestData() {
 }
 
 const cropName = (crops: readonly import('../db/schema').Row[], slug: string): string => nameOf(crops.find((c) => c.slug === slug) ?? {}) || slug;
-const ageChip = (l: StoreLine) => (l.ageDays === undefined ? null : <span data-testid="store-age"><Chip tone={l.ageDays >= 3 ? 'warn' : 'info'}>{l.ageDays === 0 ? t('ui.store.age.today') : t('ui.store.age', { n: formatQty(l.ageDays) })}</Chip></span>);
+const ageChip = (l: StoreLine) => (l.ageDays === undefined ? null : <span data-testid="store-age"><Chip tone={l.ageDays >= 3 ? 'warn' : 'info'}>{l.ageDays === 0 ? t('ui.store.age.today') : tn('ui.store.age', l.ageDays)}</Chip></span>);
 
 export function StoreStock() {
   const { lines, crops, today } = useHarvestData();
