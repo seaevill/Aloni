@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-10",
+  "guncelleme": "2026-12-11",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -13,9 +13,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 1: «Açık güvenlik ve veri bütünlüğü sorunlarını önceliklendir. #922, #973, #975, #979 ve #1085 için bağımlılıkları, regresyon testlerini ve güvenli uygulama sırasını çıkar. Açık insan onayı olmadan canlı SQL uygulama.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Analiz birleşti: #1268 (c3fa61e; docs/reviews/2026-12-10-op-1-safety-order.md, RUNBOOK §22 SQL A). Sıra: adım 0 Bora RUNBOOK §22 + §17/§18'i çalıştırır (salt okur; last_recorded 0041 ya da 0042 değilse sonucu gönderir, başlamaz) → #922 (0043) tek başına → #973 (0044) tazelenip yeniden bekçi ve Codex → #975 (tazeleme; main ile birleşince offline-d05-acceptance kırmızı) → #979 → hata-90 (0045 önerisi) → hata-126 → ev-46 (0046 önerisi). Geri alma betiği yok; 0043 arşivli işçilerin jobs.assigned_to değerini boşaltır. #1085 üçüncü RED (büyük olasılıkla test yardımcısı zamanlaması): Bora karar verir. Bilinmeyen U1: 0042 üretimde uygulandı mı. Kaza: #1268 birleşince gövdesindeki «resolved #975, #979, #1085» GitHub'a üç PR'ı kapattırdı; 13:55Z'de yeniden açıldı, başlar değişmedi (19ff4d2, 7956060, 367da5b).",
+        "pr": 1268
+      },
       "gosterim": false,
       "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
@@ -26,9 +30,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 3: «Sipariş, stok, hasat ve sevkiyat arasındaki bağlantıyı tamamlamak için ürün tasarımı hazırla. Aynı kasayı iki kez sayma. Bilinmeyen değerleri sıfır kabul etme. Ayrılmış veya satılamaz stokları kullanılabilir stok olarak gösterme. Hesaplama formülünü gerçek çiftlik operasyonuna göre doğrula ve onaya sun.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Analiz #1266 (1d6d47d; docs/urun/2026-12-10-op-3-siparis-stok.md + docs/reviews/2026-12-10-op-3-orders-stock-technical.md): 11 sayılan ihlal. Düzeltilen: A4 #1267 (5f37995), B6/B7 #1269 (9beeeca), A7/A9 #1270 (cf75ce3); B4 önizleme #1280 (op-3d). Açık: A1/A2 (S1 + müşteri eşleme), A3 (S4), A5 (S5), B5 («χωρίς προορισμό», yeni Yunanca), B6 yükleme kartında ürün satırı yokken ham kimlik (yeni Yunanca ad). B2/B3 yalnız kodda, ekrandan ulaşılamaz. cropStats bilerek canlı ekimlerde kaldı (ekim alanına bölüyor, kasa sayımı değil). Bora'ya S1–S8, önce S1 ve S4.",
+        "pr": 1266
+      },
       "gosterim": false,
       "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
@@ -39,9 +47,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 4: «Sipariş ekranındaki yer değiştiren düğmeleri ve uzun sayfa problemini çöz. #1129 için mevcut çözüm ile kalıcı navigasyon çözümünü karşılaştır.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Önizleme #1272 (taslak, 409d262; bekçi 1. çağrı RED: test 11 main'de kırmızı değildi, +90 B iddiası yanlıştı; 2. çağrı ONAY): Παραγγελίες'te sabit bölüm başlıkları satırı, #1129 ve #1257 ile ölçülü karşılaştırma. Spec'lerin yaklaşık 19/31'i taşınmadığı için CI kırmızı beklenir (taslak). Bora: sabit gezinme mi, #1257/#1129 mu; çip ipucu yeter mi, kısa etiket (yeni Yunanca) mı.",
+        "pr": 1272
+      },
       "gosterim": true,
       "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
@@ -52,9 +64,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 2: «Today standart ekranı ile B önizlemesini karşılaştır. Güvenlik, sipariş karşılama, geciken işler ve kayıt oluşturma öncelikli olsun. B tasarımının geçici CSS gizleme ve ayrı DOM yerleştirme yaklaşımını, nihai tasarım onaylandıktan sonra tek ekran mimarisine dönüştür.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Karşılaştırma birleşti: #1271 (c0f5b33; docs/reviews/2026-12-10-op-2-today-standard-vs-b.md, Türkçe docs/urun/2026-12-10-op-2-bugun-karsilastirma.md, dört resim). Öneri: B'nin ilk ekran sırası alınsın (güvenlik, bilinmeyen bekleme, siparişler, gecikenler), mekanizması alınmasın. B'nin iki kusuru (F1: sayılamayan siparişi 0 gösteriyor, TodayB.tsx:87; F2: kesim sayısı çizilmiş ama REI/bilinmeyen satırı henüz yok bir kare) yamayla değil op-2b dönüşümünde düzelir; Bora standardı seçerse B silinir. Bora'ya 7 soru (bekleyen_kararlar).",
+        "pr": 1271
+      },
       "gosterim": true,
       "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
@@ -65,9 +81,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 5: «İşçi arayüzünde görev, konum, miktar, güvenlik ve tamamlama işlemlerini sadeleştir. Yönetici ve işçi deneyimlerini ayrı ürün senaryoları olarak değerlendir.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Senaryolar #1273 (193eead; docs/urun/2026-12-10-op-5-isci-ve-sahip-senaryolari.md, docs/reviews/2026-12-10-op-5-worker-owner-technical.md, docs/measurement/op-5/): bugünkü işçi görünümü ölçüldü. Bulgu 4 (Hintçe kilit çipi 375 px'te ilk ekranın altında) → hata-164 önizleme #1275. Bora'ya sorular (bekleyen_kararlar).",
+        "pr": 1273
+      },
       "gosterim": true,
       "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
@@ -78,9 +98,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 6: «ALONI Virtual Farm içerisinde uçtan uca operasyon testlerini oluştur. Gerçek veritabanını kullanma.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Birleşti #1274 (def4215): app/tests/e2e/farm-day.spec.ts + helpers/farm-day.ts, Demo çiftlikte bir gün (ilaçlama → bekleme, sipariş → kesim → depo → yükleme, işçi işi, arşiv); bekçi kendi mutasyonlarıyla, özel portlarda doğruladı. Kapsamadığı: op-3 S1/S4/S5'e bağlı A1/A2, A3, A5; sunucu tarafı (RLS, senkron, işçinin kendi telefonu) bu testte değil. «Virtual Farm = Demo» Bora'nın onayını bekliyor.",
+        "pr": 1274
+      },
       "gosterim": false,
       "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
@@ -91,9 +115,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 7: «320, 375, 390 ve 430 piksel genişliklerinde görsel doğrulama yap. Gerçek iPhone Safari/PWA ve Android cihaz testlerini ayrıca planla. Her önemli değişiklik için önce/sonra kanıtı üret.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "(a) #1265 (052329e): ui-scan 430 px ölçer, UI_SCAN_SHOTS ile ekran başına resim kaydeder. (b) #1278 (0c82a4e): docs/measurement/cihaz-testi/ (CHECKLIST-el.md, OZET-tr.md, SINIFLAR-tr.md). Gerçek iPhone Safari/PWA ve Android denemesini Bora yapar.",
+        "pr": 1278
+      },
       "gosterim": false,
       "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
@@ -104,9 +132,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 8: «Başarıyı PR sayısıyla değil, işlem süresi, dokunma sayısı, doğru kayıt oranı, veri bütünlüğü ve çiftçinin azalan iş yüküyle ölç.»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Birleşti #1277 (58ca512): docs/measurement/SCOREBOARD.md, SKOR.md, scoreboard.mjs; bugünkü taban değerlerle. Doğru kayıt oranı ve iş yükü gerçek çiftlik ölçümü ister (Bora'nın adımları yazıldı); hedef değerler Bora'nın kararı.",
+        "pr": 1277
+      },
       "gosterim": false,
       "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
@@ -117,11 +149,75 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 9: «Ticari demo için en fazla 120 saniyelik isteğe bağlı rehberli çiftlik senaryosu hazırla.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
+      "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Senaryo #1279 (7e30a8f; docs/urun/2026-12-10-op-9-demo-turu.md + docs/reviews/2026-12-10-op-9-demo-tour-technical.md): en fazla 120 s, yalnız Demo, kullanıcı başlatır ve kapatır, izleme yok. Yapım Bora'nın 10 kararından sonra; yeni sözcükler (Ξενάγηση, μέρα, κόβεται, Παύση) Bora'nın.",
+        "pr": 1279
+      },
+      "gosterim": true,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
+    },
+    {
+      "id": "op-3d",
+      "baslik": "[Veri bütünlüğü, önizleme] Παραγγελίες → Αποθήκη «Αύριο φεύγουν»: toplam yerine ürün başına sayı («Μαϊντανός 3 · Σπανάκι 5»); eşlenmemiş ürün varsa ekrandaki mevcut uyarı; hiçbiri eşlenmemişse «0» değil «Δεν μετριέται: …» (op-3 B4). Yalnız mevcut anahtarlar.",
+      "kaynak": "op-3 analizi #1266, B4",
+      "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 3: «Sipariş, stok, hasat ve sevkiyat arasındaki bağlantıyı tamamlamak için ürün tasarımı hazırla. Aynı kasayı iki kez sayma. Bilinmeyen değerleri sıfır kabul etme. Ayrılmış veya satılamaz stokları kullanılabilir stok olarak gösterme. Hesaplama formülünü gerçek çiftlik operasyonuna göre doğrula ve onaya sun.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Önizleme #1280 (ad4c513): 5/6 yeni test main'de gerçek nedenle kırmızı, başta 27/27 yeşil; bekçi kendi mutasyonunu yakalattı; ONAY (önizleme). Satır Παραγγελίες'te (OrdersTab → StoreStock), yükseklik bütçesi olmayan ekran. «1 προϊόντα» tekil/çoğul sorunu önceden vardı (hata-147). Bora'ya resimler ve «birleşsin mi?» gitti.",
+        "pr": 1280
+      },
+      "gosterim": true
+    },
+    {
+      "id": "hata-164",
+      "baslik": "[Güvenlik gösterimi, önizleme] Kilitli işin kilit çipi kartın ilk satırı: Hintçe işçi ekranında 375 px'te kilit ilk ekranın altında kalıyordu (op-5 bulgu 4). Yalnız yerleşim; kilit kuralı ve metinler aynı.",
+      "kaynak": "op-5 #1273 bulgu 4",
+      "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 5: «İşçi arayüzünde görev, konum, miktar, güvenlik ve tamamlama işlemlerini sadeleştir. Yönetici ve işçi deneyimlerini ayrı ürün senaryoları olarak değerlendir.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Önizleme #1275 (8b97fb7): bekçi 1. çağrı ONAY (NIT: toBeVisible + yükseklik, ödünleşim sözle), NIT turu, 2. çağrı ONAY. Önce/sonra Hintçe 375 px resimleri Bora'ya gitti; «birleşsin mi?» bekleniyor.",
+        "pr": 1275
+      },
+      "gosterim": true
+    },
+    {
+      "id": "q-4",
+      "baslik": "[Test kararlılığı] Yerel e2e koşusu başka çalışma ağacının önizleme sunucusunu test etmesin: yerel portlar checkout yolundan türetilir (12000–31999; E2E_APP_PORT / E2E_LIVE_PORT ile değişir), PW_REUSE_SERVER=1 olmadan sunucu yeniden kullanılmaz; CI 4173/4174'te, yeniden kullanmadan kalır. src/config.ts e2e sahte adresi ${location.origin}/mock.",
+      "kaynak": "10 Aralık: iki bekçi koşusu sabit 4173/4174 portlarında başka ağacın derlemesini ölçtü",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-10",
+        "sonuc": "Birleşti #1276 (c26c4a9). Bekçi ONAY ca116a9. NIT: docs/handoff/codex-prompt-2026-11-23.md:17 hâlâ 4173/4174'ü anıyor → bakim-1211.",
+        "pr": 1276
+      },
+      "gosterim": false
+    },
+    {
+      "id": "bakim-1211",
+      "baslik": "[Bakım, küçük, yalnız belge] (1) RUNBOOK §22: last_recorded 0041 ya da 0042 değilse ne yapılacağını bir cümleyle söyle (Bora sonucu gönderir, hiçbir adıma başlamaz; #1268 bekçi NIT). (2) docs/handoff/codex-prompt-2026-11-23.md:17 «4173/4174'teki eski sunucuları öldür» diyor; q-4'ten (#1276) sonra yerel portlar yoldan türetiliyor: eski satır silinmez, altına tarihli bir not eklenir (geçmiş yeniden yazılmaz). Uygulama kodu değişmez.",
+      "kaynak": "#1268 bekçi NIT (§22), #1276 bekçi NIT",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true,
-      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
+      "gosterim": false
     },
     {
       "id": "ar-1a",
@@ -5943,17 +6039,26 @@
     "2026-12-09 · hata-161 (#1239): ΑΦΜ ipucu «ΑΦΜ (Άλλα → Αρχείο ψεκασμών (προσχέδιο))» iç içe parantezli. Böyle kalsın mı, yoksa kısa «Αρχείο ψεκασμών» mı (menü satırının adı da değişir)?",
     "2026-12-09 · bakim-1209: CLAUDE.md:44 örnek yolu «Άλλα → Σύνδεση» eskimiş; doğrusu «Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση». CLAUDE.md Bora'nın dosyası; onaylarsa düzeltilir.",
     "2026-12-09 · hata-161b (#1240): Hintçe worker.data.full hâlâ Yunanca kök «Άλλα → जानकारी» içeriyor. Hintçe metin Bora'nın kararı.",
-    "2026-12-10 · op (Bora'nın 10 Aralık talimatı): Codex «bağımsız araştırmacı ve uygulayıcı». Sağ kol bu oturumdan Codex'i başlatamıyor; bugün Codex yalnız PR'larda otomatik inceleme yapıyor. Codex'e iş nasıl verilecek (Bora mı başlatır, PR yorumuyla mı)? Cevaba dek Codex'in PR incelemesi bağımsız kontrol olarak sayılmaya devam eder."
+    "2026-12-10 · op (Bora'nın 10 Aralık talimatı): Codex «bağımsız araştırmacı ve uygulayıcı». Sağ kol bu oturumdan Codex'i başlatamıyor; bugün Codex yalnız PR'larda otomatik inceleme yapıyor. Codex'e iş nasıl verilecek (Bora mı başlatır, PR yorumuyla mı)? Cevaba dek Codex'in PR incelemesi bağımsız kontrol olarak sayılmaya devam eder.",
+    "2026-12-10 · op-1: Bora RUNBOOK §22 ile §17/§18'i (salt okur) Supabase panelinde çalıştırıp sonucu gönderir; Supabase yedeği var mı; #1085 (3. RED) için test yardımcısı sağlamlaştırılsın mı, PR kapansın mı.",
+    "2026-12-10 · op-2: Σήμερα standart mı, B mi, karışık mı; tek dokunuşla kayıt düğmeleri; «Το πιο σημαντικό σήμερα» kalsın mı; hava tek satır mı 5 günlük şerit mi; sipariş satırı çeşit mi kasa mı; uygulama içinde B anahtarı; karışık önizleme hazırlansın mı (docs/urun/2026-12-10-op-2-bugun-karsilastirma.md).",
+    "2026-12-10 · op-3: S1–S8, önce S1 ve S4 (docs/urun/2026-12-10-op-3-siparis-stok.md). B5 «χωρίς προορισμό» ve yükleme kartında ürün satırı yokken gösterilecek ad yeni Yunanca: Bora.",
+    "2026-12-10 · op-3d (#1280): «{n} προϊόντα χωρίς αντιστοίχιση» bir ürün için de çoğul («1 προϊόντα»; önceden vardı, hata-147). Tekil biçim yeni Yunanca: Bora.",
+    "2026-12-10 · op-4 (#1272): Παραγγελίες için sabit gezinme mi, #1257/#1129 mu; çip ipucu yeter mi, kısa etiket (yeni Yunanca) mı.",
+    "2026-12-10 · op-5: işçiler kendi telefonunu mu kullanır, ortak telefon mu; işçi sayısı ve dilleri; Hintçe gözden geçiren; kasa hedefi metni; başlangıç saati önceden seçilsin mi (#77); gerçek çiftlikte «Δεν έγινε».",
+    "2026-12-10 · op-6: «ALONI Virtual Farm» uygulamanın Demo çiftliği mi (sağ kol yorumu).",
+    "2026-12-10 · op-8: başarı tablosunun hedef değerleri (docs/measurement/SKOR.md).",
+    "2026-12-10 · op-9: demo turunun 10 kararı ve yeni sözcükler (Ξενάγηση, μέρα, κόβεται, Παύση), docs/urun/2026-12-10-op-9-demo-turu.md."
   ],
   "gunluk": {
     "tarih": "2026-12-10",
-    "kod_isi": 20,
-    "not": "Sağ kolun sayımı (10 Aralık Atina, 12:00Z'ye dek): 20 geliştirici PR'ı #1244–#1263 (kayıt #1243 hariç). Ayrıntılı sayım ve bekçi sayacı bir sonraki günlük kayıtta."
+    "kod_isi": 36,
+    "not": "Sağ kolun sayımı (10 Aralık Atina): 36 geliştirici PR'ı (#1244–#1263, #1265–#1280); 30'u birleşti, 6'sı Bora'yı bekleyen önizleme (#1256, #1257, #1262, #1272, #1275, #1280). Kayıt PR'ları #1243 ve #1264 sayılmadı. Bekçi: 45 ONAY, 11 RED (#1257 üçüncü çağrı karar yok)."
   },
   "son_kosu": {
-    "tarih": "2026-12-09",
-    "is": "sağ kol etkileşimli oturum (Bora: «Hepsini su saniyeden itibaren baslat yetki senin»)",
-    "sonuc": "9 Aralık: #1220–#1242 arası 23 PR birleşti (biri kayıt: #1234);#1193, #1195, #1198 Bora'yı bekliyor; 15:32Z–00:05Z boşluk (sağ kol durdu ve kilidi tuttu, zamanlayıcı da durdu); 10 Aralık 00:06Z'de yeniden başladı (ev-17)."
+    "tarih": "2026-12-10",
+    "is": "sağ kol etkileşimli oturum (Bora 2026-12-10 talimatı op-1…op-9)",
+    "sonuc": "10 Aralık: 30 geliştirici PR'ı birleşti; op-1, op-2, op-3, op-5, op-9 analiz/senaryoları ve op-6, op-7, op-8 bitti; 15:00Z'den sonra kalan her iş Bora'nın kararını bekliyor (sağ kol 15:47Z'de sırayı tek tek saydı); önizlemeler #1256, #1257, #1262, #1272, #1275, #1280 ile #1193, #1195, #1198 açık."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
