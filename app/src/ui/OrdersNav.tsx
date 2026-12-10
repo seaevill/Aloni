@@ -13,7 +13,7 @@ export function OrdersNav({ section, onPick }: { section: OrdersSection; onPick:
   const label: Record<OrdersSection, string> = { loads: t(loadsDay(new Date(tick)).isToday ? 'loads.title.today' : 'tomorrow.title'), dispatch: t('dispatch.title'), store: t('ui.store.title'), klouves: t('orders.title') };
   return (
     <div class="filters orders-nav" data-testid="orders-nav" role="group" aria-label={t('ui.tab.orders')}>
-      {ORDERS_SECTIONS.map((s) => <button key={s} type="button" class="tag-btn" aria-pressed={section === s} data-testid={`orders-nav-${s}`} onClick={(e) => { onPick(s); (e.currentTarget as HTMLElement).scrollIntoView({ inline: 'nearest', block: 'nearest' }); }}>{label[s]}</button>)}
+      {ORDERS_SECTIONS.map((s) => <button key={s} type="button" class="tag-btn" aria-pressed={section === s} data-testid={`orders-nav-${s}`} onClick={(e) => { onPick(s); (e.currentTarget as HTMLElement).scrollIntoView({ inline: 'nearest', block: 'nearest' }); if (window.scrollY > 0) window.scrollTo(0, 0); }}>{label[s]}</button>)}
     </div>
   );
 }

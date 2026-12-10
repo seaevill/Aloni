@@ -48,6 +48,15 @@ test('the section row stays on screen while a long section is scrolled, and it n
   await expect(chip(page, 'klouves')).toBeInViewport();   // the row scrolled sideways to the chip that was tapped
 });
 
+test('a chip tap brings the section to its top, and the third chip peeks in at the edge of the row', async ({ page }) => {
+  await demoPhone(page, 375); await openOrders(page); await show(page, 'klouves');
+  await page.evaluate(() => window.scrollTo(0, 900)); await page.waitForTimeout(150);
+  await chip(page, 'klouves').click(); await show(page, 'dispatch'); await page.waitForTimeout(150);
+  expect(await page.evaluate(() => window.scrollY), 'the new section starts at its top').toBeLessThanOrEqual(1);
+  const third = await chip(page, 'store').boundingBox();
+  expect(third && third.x < 375 - 24, 'chip 3 starts inside the screen (a peek), not behind the edge').toBe(true);
+});
+
 // every thing that moved is opened from its new place (zero feature loss, PLAN §7 rule 5)
 test('reachability: each moved thing opens from its own section', async ({ page }) => {
   await demoPhone(page, 375); await openOrders(page);
@@ -93,6 +102,7 @@ test('no button moves when the Κλούβες file is read (a farm without order
 test('no button moves when one switches to the dispatch or the loads after the file was read (the sections draw whole, from the one read)', async ({ page }) => {
   await freshPhone(page); await openOrders(page); await showIfAny(page, 'klouves'); await page.waitForTimeout(1800);
   await importFile(page); await expect(page.getByTestId('orders-map')).toBeVisible();
+  await expect(page.getByTestId('orders-nav'), 'the section row exists (on a build without it this test is red, not idle)').toBeVisible();
   for (const s of ['dispatch', 'loads'] as const) {
     expect(slid(await recordFrames(page, () => showIfAny(page, s))), `after opening ${s}`).toEqual([]);
     expect(await chip(page, s).count() === 0 || await chip(page, s).getAttribute('aria-pressed') === 'true', `${s} is shown`).toBe(true);
