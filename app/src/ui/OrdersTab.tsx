@@ -7,11 +7,10 @@ import { useBack } from './backstack';
 import { AppBar, List, Row, StatTile } from './ds';
 import { Icon } from './icons/Icon';
 import { Customers } from './Customers';
-import { LoadsView, useLoadsData } from './LoadsBoard';
+import { LoadsView, loadRowsReady, useLoadRows, useLoadsData } from './LoadsBoard';
 import { openSheet } from './nav';
 import { Orders } from './Orders';
 import { StoreStock } from './StoreStock';
-import { useRows } from './useRows';
 
 /** The crates LOGGED in 7 days with a small line of the logged days (moved here from Σήμερα). Nothing here is estimated; the 28-day sheet opens from the 7-day one. */
 function CratesTile({ harvests }: { harvests: readonly DbRow[] }) {
@@ -30,14 +29,15 @@ function CratesTile({ harvests }: { harvests: readonly DbRow[] }) {
 export function OrdersTab() {
   const [view, setView] = useState<'main' | 'customers'>('main');
   useBack(view !== 'main', () => setView('main'));
-  const harvests = useRows('job_harvest');
+  const src = useLoadRows(); const harvests = src.harvests;
   const data = useLoadsData();      // hata-150: ONE read of the import, for the board and for the dispatch below it (drawn in the same commit)
   if (view === 'customers') return <Customers onBack={() => setView('main')} onOrders={() => setView('main')} />;
+  const ready = data !== undefined && loadRowsReady(src);      // hata-150: the board, the dispatch, the store and the rest are drawn together, once every table and the import have answered (the cache of the last read comes back at once, the tables do not)
   const customers = <List><Row testid="open-customers" leading={<Icon name="users" />} heading={t('ui.cust.open')} onClick={() => setView('customers')} /></List>;
   return (
     <section class="orders-tab" data-testid="orders-tab">
       <AppBar heading={t('ui.tab.orders')} />
-      <Orders data={data} top={<LoadsView close={() => undefined} data={data} inline />} afterDispatch={<><StoreStock data={data} />{harvests.rows && <CratesTile harvests={harvests.rows} />}{customers}</>} />
+      {ready && <Orders data={data} rows={src} top={<LoadsView close={() => undefined} data={data} src={src} inline />} afterDispatch={<><StoreStock data={data} rows={src} />{harvests.rows && <CratesTile harvests={harvests.rows} />}{customers}</>} />}
     </section>
   );
 }

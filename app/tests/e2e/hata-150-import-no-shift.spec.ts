@@ -18,7 +18,7 @@ const TOLERANCE_PX = 1;   // sub-pixel rounding of getBoundingClientRect, nothin
 interface Frame { t: number; tops: Record<string, number> }
 
 /** Every frame from just before the file is chosen: the top (page coordinates) of the FIRST button of each test id on the tab, only while it can be pressed (it has a box, is not `visibility: hidden`, and no ancestor is `inert`). */
-async function framesAfterImport(page: Page): Promise<Frame[]> {
+async function record(page: Page, act: () => Promise<void>): Promise<Frame[]> {
   await page.evaluate((ms) => {
     const log: Frame[] = []; (window as unknown as { __frames: Frame[] }).__frames = log; const t0 = performance.now();
     const tick = (): void => {
@@ -33,11 +33,13 @@ async function framesAfterImport(page: Page): Promise<Frame[]> {
     };
     requestAnimationFrame(tick);
   }, WINDOW_MS);
-  await page.waitForTimeout(100);   // a few frames of the tab as it is, before the file
-  await page.getByTestId('orders-file').setInputFiles({ name: 'k.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'klouves', at: TEST_NOW, data })) });
+  await page.waitForTimeout(100);   // a few frames before the action
+  await act();
   await page.waitForTimeout(WINDOW_MS + 300);
   return page.evaluate(() => (window as unknown as { __frames: Frame[] }).__frames);
 }
+const importFile = (page: Page): Promise<void> => page.getByTestId('orders-file').setInputFiles({ name: 'k.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'klouves', at: TEST_NOW, data })) });
+const framesAfterImport = (page: Page): Promise<Frame[]> => record(page, () => importFile(page));
 
 test('after the Κλούβες file is read, no button on Παραγγελίες slides under the finger (no settleLayout)', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 }); await fixClock(page); await iphone(page);
@@ -54,6 +56,30 @@ test('after the Κλούβες file is read, no button on Παραγγελίες
     const drawn = log.filter((f) => id in f.tops).map((f) => f.tops[id]!);
     const steps = drawn.filter((y, i) => i === 0 || Math.abs(y - drawn[i - 1]!) > TOLERANCE_PX).length - 1;   // how many times it jumped
     if (id in before ? steps > 1 : steps > 0) problems.push(`${id}: ${id in before ? 'was there' : 'drawn new'} at ${drawn[0]} px, jumped ${steps} time(s), settles at ${settled[id]} px (path ${[...new Set(drawn)].join(' → ')})`);
+  }
+  expect(problems, 'a button that can be pressed slid after it was drawn').toEqual([]);
+});
+
+// Back to the tab after the import (hata-110's cache hands the screen the last read at once): everything on it is drawn new, and nothing that can be pressed may move after it was first drawn.
+test('back on Παραγγελίες after the import (Σήμερα in between): no button slides after it was drawn (no settleLayout)', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 }); await fixClock(page); await iphone(page);
+  await openOrders(page);
+  await expect(page.getByTestId('orders-file')).toBeAttached();
+  await page.waitForTimeout(1800);
+  await importFile(page);
+  await expect(page.getByTestId('dispatch-tomorrow')).toBeVisible();
+  await page.waitForTimeout(1500);
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await expect(page.getByTestId('orders-tab')).toHaveCount(0);
+  await page.waitForTimeout(1500);
+  const log = await record(page, () => openOrders(page));
+  const settled = log[log.length - 1]!.tops;
+  for (const id of ['dispatch-tomorrow', 'dispatch-today', 'tomorrow-open', 'open-customers']) expect(settled[id], `${id} is on the settled tab`).toBeGreaterThan(0);
+  const problems: string[] = [];
+  for (const id of Object.keys(settled)) {
+    const drawn = log.filter((f) => id in f.tops).map((f) => f.tops[id]!);
+    const steps = drawn.filter((y, i) => i === 0 || Math.abs(y - drawn[i - 1]!) > TOLERANCE_PX).length - 1;
+    if (steps > 0) problems.push(`${id}: drawn new at ${drawn[0]} px, jumped ${steps} time(s), settles at ${settled[id]} px (path ${[...new Set(drawn)].join(' → ')})`);
   }
   expect(problems, 'a button that can be pressed slid after it was drawn').toEqual([]);
 });

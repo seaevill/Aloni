@@ -12,7 +12,7 @@ import { openSheet } from './nav';
 import { nameOf } from './screens';
 import { registerSheet, type SheetProps } from './sheets';
 import { useRows } from './useRows';
-import type { LoadsData } from './LoadsBoard';
+import type { LoadRowsIn, LoadsData } from './LoadsBoard';
 
 // Αποθήκη → «Συγκομιδή στην αποθήκη»: per crop the crates that the records say went to the STORE, how long the oldest have been there, and what leaves tomorrow. A row opens the split store / direct dispatch / unknown.
 // Records without a destination are old: they are listed as «άγνωστο – παλιά καταγραφή» and never added to the store. Information only.
@@ -31,8 +31,8 @@ const cropName = (crops: readonly import('../db/schema').Row[], slug: string): s
 const ageChip = (l: StoreLine) => (l.ageDays === undefined ? null : <span data-testid="store-age"><Chip tone={l.ageDays >= 3 ? 'warn' : 'info'}>{l.ageDays === 0 ? t('ui.store.age.today') : tn('ui.store.age', l.ageDays)}</Chip></span>);
 
 /** hata-150: on Παραγγελίες the tab reads the import, the destinations and the store outs ONCE (`data`) and gives them to the board, the dispatch and this block, so all three change in the same commit; the sentence about tomorrow and the rows used to come from reads of their own and arrived at other moments (a line of 22 px came and went above the buttons under it). */
-export function StoreStock({ data }: { data: LoadsData | undefined }) {
-  const harvests = useRows('job_harvest'); const plantings = useRows('plantings'); const cropRows = useRows('crops');
+export function StoreStock({ data, rows }: { data: LoadsData | undefined; rows: LoadRowsIn }) {
+  const { harvests, plantings, crops: cropRows } = rows;
   const today = athensToday(new Date()) ?? '';
   const crops = cropRows.rows ?? [];
   const lines = data && harvests.rows && plantings.rows && cropRows.rows ? storeStock(today, harvests.rows, plantings.rows, cropRows.rows, data.dest, outBySlug(data.outs)) : undefined;

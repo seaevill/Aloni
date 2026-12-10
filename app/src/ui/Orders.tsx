@@ -11,8 +11,8 @@ import { copyText, dispatchDay, dispatchText } from '../orders/dispatch';
 import { athensToday } from '../plantings/planting';
 import { SaveFailed } from './SaveFailed';
 import { useSubmit } from './useSubmit';
-import { anyFailed, useRows } from './useRows';
-import type { LoadsData } from './LoadsBoard';
+import { anyFailed } from './useRows';
+import type { LoadRowsIn, LoadsData } from './LoadsBoard';
 
 const SOW_TEXT: Record<SowHint, () => string> = { ready: () => '', held: () => t('orders.sow.held'), unknown: () => '', none: () => t('orders.sow.none') };
 const DAY = 86_400_000;
@@ -25,7 +25,7 @@ const crates = (v: number | undefined): string => (v === undefined ? t('value.un
 const COPY_NOTE = { shared: '', copied: 'dispatch.copied', manual: 'dispatch.manual', cancelled: '' } as const;
 
 /** Παραγγελίες (dv-11) → the dispatch per client, then the import with the available crates. `top` and `afterDispatch` are the blocks the tab puts around the dispatch (the loads board; the store and the customers row): the Κλούβες backup (read by hand, one way), what is ordered per crop, and what can be cut now. Waiting-period-held plantings never count as supply. */
-export function Orders({ data, top, afterDispatch }: { data: LoadsData | undefined; top?: ComponentChildren; afterDispatch?: ComponentChildren }) {
+export function Orders({ data, rows, top, afterDispatch }: { data: LoadsData | undefined; rows: LoadRowsIn; top?: ComponentChildren; afterDispatch?: ComponentChildren }) {
   // hata-150: the import and the matching come from the SAME read as the loads board above the dispatch (the tab reads it once and hands it to both), so the board and the dispatch card are drawn in one commit and one never slides under the other.
   // The own read this screen had arrived a few ms before the board's and pushed the card down by the board's height (~297 px) under a press in flight (q-2y). A matching chosen on this screen holds only for that read: the next read replaces it.
   const [edit, setEdit] = useState<{ on: LoadsData | undefined; map: Record<string, string> } | undefined>(undefined);
@@ -34,7 +34,7 @@ export function Orders({ data, top, afterDispatch }: { data: LoadsData | undefin
   const orders: KlouvesOrders | undefined = refused ? kept?.orders : data?.orders;
   const map: Record<string, string> = refused ? kept?.map ?? {} : edit !== undefined && edit.on === data ? edit.map : data?.map ?? {};
   const [bad, setBad] = useState(false); const [note, setNote] = useState(0); const [mapFailed, setMapFailed] = useState(false);
-  const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
+  const { crops, plantings, links, sprays, harvests, labels } = rows;
   const { failed: importFailed, submit } = useSubmit(true);   // hata-143i: a refused import is said, never an unhandled rejection
   const [offset, setOffset] = useState(0); const [copied, setCopied] = useState<keyof typeof COPY_NOTE | ''>('');
   const farm = activeFarm.value;

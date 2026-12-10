@@ -18,7 +18,7 @@ import type { Row } from '../db/schema';
 import { DetailSheet } from './ds';
 import { openSheet } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
-import { anyFailed, useReader, useRows } from './useRows';
+import { anyFailed, useReader, useRows, type Rows } from './useRows';
 import { Icon } from './icons/Icon';
 import { retry } from './screens';
 import { ErrorState } from './states';
@@ -124,12 +124,20 @@ const InlineFrame = ({ heading, children }: { heading: string; children?: Compon
 
 /** The board of the day's loads: the sheet the Σήμερα line opens, or (inline) the first block of the Παραγγελίες tab. */
 export function LoadsSheet(props: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
-  return <LoadsView {...props} data={useLoadsData()} />;
+  const src = useLoadRows();
+  return <LoadsView {...props} data={useLoadsData()} src={src} />;
 }
-export function LoadsView({ close, id, inline = false, data }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean; data: LoadsData | undefined }) {
-  const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
+/** The six tables the board (and the dispatch under it) read. Παραγγελίες reads them ONCE and gives them to every block, so the blocks are drawn in the same commit (hata-150). */
+export type LoadRowsIn = { crops: Rows; plantings: Rows; links: Rows; sprays: Rows; harvests: Rows; labels: Rows };
+export function useLoadRows(): LoadRowsIn {
+  return { crops: useRows('crops'), plantings: useRows('plantings'), links: useRows('job_plantings'), sprays: useRows('job_spray'), harvests: useRows('job_harvest'), labels: useRows('label_uses') };
+}
+/** True once every table has answered (a refused read is an answer): hata-129 / hata-137, the board's own condition. */
+export const loadRowsReady = ({ crops, plantings, links, sprays, harvests, labels }: LoadRowsIn): boolean => Boolean((anyFailed(crops, plantings, links, sprays, labels) || (crops.rows && plantings.rows && links.rows && sprays.rows && labels.rows)) && (harvests.rows || harvests.failed));
+export function LoadsView({ close, id, inline = false, data, src }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean; data: LoadsData | undefined; src: LoadRowsIn }) {
+  const { crops, plantings, links, sprays, harvests, labels } = src;
   const unreadable = anyFailed(crops, plantings, links, sprays, labels);      // hata-129: a failed read is an answer («unknown»), not a reason to draw nothing
-  const ready = (unreadable || (crops.rows && plantings.rows && links.rows && sprays.rows && labels.rows)) && (harvests.rows || harvests.failed);   // hata-137: job_harvest that could not be read is an answer too (the error band below), not a sheet that draws nothing
+  const ready = loadRowsReady(src);   // hata-137: job_harvest that could not be read is an answer too (the error band below), not a sheet that draws nothing
   const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [], unreadable };
   const [pick, setPick] = useState<LoadsPick | undefined>(id === 'today' ? 'today' : undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it; the sheet id «today» (the «Φόρτωση σήμερα» button of the B preview) opens today's board whatever the hour
   const loads = useLoadsOf(data, rows, pick);
