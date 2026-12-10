@@ -1,5 +1,6 @@
 import { parseDecimal, parseWhole } from '@aloni/rules-core';
 import type { Row } from '../db/schema';
+import { cropIdByPlanting } from './harvest-crop';
 
 // «Από τις καταγραφές σας» and «Ρυθμός συγκομιδής»: arithmetic on the owner's OWN records and on the owner's OWN estimate. Nothing here comes from a book, nothing is a default:
 // no records = nothing returned (the screen says «άγνωστο»). Information only; it decides nothing and advises nothing.
@@ -59,7 +60,7 @@ export function harvestPace(plan: PlanInput | undefined, today: string): Pace {
 
 /** Crates cut in the last `windowDays` days (today included) for one crop, ÷ the window: what the records show was really picked per day. Unreadable crate numbers are not counted (and not zero). */
 export function recentPace(cropId: string, plantings: readonly Row[], harvests: readonly Row[], today: string, windowDays: number): { perDay: number; crates: number } | undefined {
-  const mine = new Set(plantings.filter((p) => p.crop_id === cropId && !p.deleted_at).map((p) => text(p.id)));
+  const mine = new Set([...cropIdByPlanting(plantings)].filter(([, crop]) => crop === cropId).map(([id]) => id));      // op-3c: archived plantings included (their crates were cut)
   let crates = 0; let any = false;
   for (const h of harvests) {
     if (h.deleted_at || !mine.has(text(h.planting_id))) continue;

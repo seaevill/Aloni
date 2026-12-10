@@ -44,7 +44,7 @@ export function cratesPerDay(harvests: readonly Row[], nowIso: string, days: num
   for (const h of harvests) {
     const n = parseWhole<'Crates'>(typeof h.crates_str === 'string' ? h.crates_str : '');
     const key = dayOf(h.harvested_at);
-    if (!n.known || key === '') continue;
+    if (h.deleted_at || !n.known || key === '') continue;      // op-3c: a deleted harvest row is out here too, like in every other crate count
     const before = sums.get(key);
     if (before === undefined) sums.set(key, n.value); else sums.set(key, before + n.value);
   }

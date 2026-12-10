@@ -1,5 +1,6 @@
 import { parseWhole } from '@aloni/rules-core';
 import type { Row } from '../db/schema';
+import { slugByPlanting } from '../summary/harvest-crop';
 import type { KlouvesOrders } from './klouves';
 
 // «Αύριο φεύγουν»: the crates ordered for a day per crop, and the crates ACTUALLY cut today. Information only; nothing is decided here.
@@ -25,10 +26,10 @@ const sumOf = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, Numb
 
 /** Crates cut on the given Athens day, per crop slug (whole crates only; anything else is not guessed). */
 export function cutTodayBySlug(today: string, harvests: readonly Row[], plantings: readonly Row[], crops: readonly Row[]): Record<string, number> {
-  const slugOfCrop = new Map(crops.map((c) => [text(c.id), text(c.slug)]));
-  const slugOfPlanting = new Map(plantings.filter((p) => !p.deleted_at).map((p) => [text(p.id), slugOfCrop.get(text(p.crop_id))]));
+  const slugOfPlanting = slugByPlanting(plantings, crops);      // op-3c: archived plantings included, like every other crate count
   const parts = new Map<string, number[]>();
   for (const h of harvests) {
+    if (h.deleted_at) continue;
     const slug = slugOfPlanting.get(text(h.planting_id));
     const n = parseWhole<'Crates'>(text(h.crates_str));
     if (slug && n.known && athensDayOf(text(h.harvested_at)) === today) parts.set(slug, [...(parts.get(slug) ?? []), n.value]);

@@ -2,6 +2,7 @@ import { parseWhole } from '@aloni/rules-core';
 import type { Row } from '../db/schema';
 import { CATALOG } from '../crops/catalog';
 import { harvestGate } from '../spray/harvest';
+import { slugByPlanting } from '../summary/harvest-crop';
 import { athensWindow, inWindow, lacksTime } from '../summary/today';
 
 // «Διαθέσιμες κλούβες»: per crop, what can be CUT now and what is held. Only plantings whose waiting periods are over count as supply; one with a running or unknown
@@ -19,19 +20,19 @@ export function supplyByCrop(nowIso: string, crops: readonly Row[], plantings: r
   const week = athensWindow(nowIso, 7);                       // hata-78: the same 7 Athens calendar days as the tile and its sheet, not a rolling 168 h
   const out: Record<string, CropSupply> = {};
   const of = (slug: string): CropSupply => (out[slug] ??= { slug, free: 0, held: 0, unknown: 0, cut7: 0, noTime: 0 });
-  const slugOfPlanting = new Map<string, string>();
   for (const p of plantings) {
     const slug = slugOf.get(text(p.crop_id));
     if (!slug || p.deleted_at) continue;
-    slugOfPlanting.set(text(p.id), slug);
     if (!GROWING.has(text(p.status))) continue;
     const c = of(slug);
     if (unreadable) continue;                                  // hata-129: the waiting periods cannot be known, so the planting is not looked at (and never counted free)
     const g = harvestGate(text(p.id), whole, links, sprayRows, plantings, labels);
     if (g.ok) c.free += 1; else if (g.reason === 'unknown') c.unknown += 1; else c.held += 1;   // a bad clock time also blocks: counted as held
   }
+  const harvestSlug = slugByPlanting(plantings, crops);        // op-3c: the shared harvest → planting → crop answer (archived plantings included)
   for (const h of harvests) {
-    const slug = slugOfPlanting.get(text(h.planting_id));
+    if (h.deleted_at) continue;
+    const slug = harvestSlug.get(text(h.planting_id));
     const n = parseWhole<'Crates'>(text(h.crates_str));
     if (slug && n.known && inWindow(h.harvested_at, week)) of(slug).cut7 += n.value;
     if (slug && lacksTime(h)) of(slug).noTime += 1;               // hata-81: left out of the 7 days for want of a time, and said so on the line
