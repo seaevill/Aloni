@@ -49,6 +49,8 @@ async function seasonDemo(page: Page): Promise<void> {
 /** Escape attempt only: appends `px` of empty height where the page really grows (the worker view lives in its own root, every other screen in <main>), right after the screen is shown and before it is measured.
  *  Returns false when the page did not grow by `px` (the injection missed), so the test can name the screen instead of passing for the wrong reason. */
 async function inject(page: Page, screen: string, px: number): Promise<boolean> {
+  const leaked = await page.evaluate(() => document.querySelectorAll('[data-escape-pad]').length);
+  if (leaked) throw new Error(`a pad from an earlier screen is still in the page before ${screen} (${leaked} left): the cleanup after each measurement is missing, so a pad would mask a loose budget`);
   return page.evaluate(({ screen, px }) => {
     const before = document.documentElement.scrollHeight;
     const host = document.querySelector(screen === 'worker' ? '[data-testid="worker-app"]' : 'main');
