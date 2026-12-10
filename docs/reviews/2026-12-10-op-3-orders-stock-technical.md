@@ -16,7 +16,7 @@ Day rule used by the board: before 12:00 Athens the board is TODAY, from 12:00 i
 | 4 | same card, small line «Έτοιμες φυτεύσεις · σε αναμονή (δεν μετρούν) · άγνωστες (δεν μετρούν)» | `supplyByCrop` `orders/available.ts:16` | plantings, links, sprays, labels (+harvests for cut7) | PLANTINGS; held/unknown never counted free; unreadable table → «άγνωστο» (hata-129) |
 | 5 | Banners «Δεν κόβονται: …», «Φορτώσεις σήμερα που δεν έχουν σημειωθεί: n» | `noCutSlugs` `gap.ts:36`; `unmarkedLoads` `gap.ts:39`, called only `isToday` (`LoadsBoard.tsx:84`) | supply + `store_out` | n = client×crop loads of today without a «Φορτώθηκε» |
 | 6 | Crop sheet (tap a card): customers + crates, «Στην αποθήκη: n», «Φορτώθηκε» / «Φορτώθηκε · αναίρεση», copy text | `ui/TomorrowSheet.tsx:35-40`; `dispatchDay` `orders/dispatch.ts:35`; `markLoaded` `stock/store-out.ts:14`; `dispatchText` `dispatch.ts:55` | orders, harvests, `store_out` | one button per CLIENT id (so a twin client has two buttons) |
-| 7 | Παραγγελίες → Αποστολή: per-client cards, «από Κλούβες», «σε αναμονή» | `ui/Orders.tsx:64,67`; twin mark `dispatch.ts:48` | orders; supply | quarters exact; `oneRowPerCrop` `dispatch.ts:25` merges lines of ONE client id only |
+| 7 | Παραγγελίες → «Αποστολή ανά πελάτη»: per-client cards, «από Κλούβες», «σε αναμονή» | `ui/Orders.tsx:64,67`; twin mark `dispatch.ts:48` | orders; supply | quarters exact; `oneRowPerCrop` `dispatch.ts:25` merges lines of ONE client id only |
 | 8 | Αποθήκη: «Συγκομιδή στην αποθήκη» rows: «{n} κλούβες · φορτώθηκαν {out}» / «άγνωστο – οι φορτώσεις … ξεπερνούν την αποθήκη» | `storeStock` via `ui/StoreStock.tsx:26,33` | job_harvest, plantings, crops, destination, `store_out` | `left = store − out` (`store-stock.ts:37`), negative shown as «άγνωστο – …» |
 | 9 | Αποθήκη sheet: Αποθήκη / Απευθείας φόρτωση / «άγνωστο – παλιά καταγραφή» / unreadable | `ui/StoreStock.tsx:60` | same | the only place the unknown-destination and unreadable crates are said |
 | 10 | Αποθήκη line «Αύριο φεύγουν: n» | `ui/StoreStock.tsx:43-44` (sum of `tomorrowBoard.ordered`) | orders | a TOTAL across crops, mapped products only |
@@ -37,38 +37,41 @@ Day rule used by the board: before 12:00 Athens the board is TODAY, from 12:00 i
 
 | ID | Invariant | Verdict | One-line evidence |
 |---|---|---|---|
-| A1 | one order present in Κλούβες AND typed in Aloni counts once | **VIOLATED** | board 16 not 8; Πελάτες week 16; the card only carries «από Κλούβες» (hata-86 known; Bora decision K2 open) |
-| A2 | one load is debited once | **VIOLATED** | twin clients have two «Φορτώθηκε» buttons: out 16 for one 8-crate load |
-| A3 | crates cut for direct dispatch never lower the store | **VIOLATED** | store 5, direct 10, load 10 confirmed: `left = -5`: the Αποθήκη row says «άγνωστο – οι φορτώσεις … ξεπερνούν την αποθήκη», the board fact (`inStore = line.left`, `gap.ts:20`) prints the negative number |
-| A4 | two quick «Φορτώθηκε» taps are both kept | **VIOLATED** | `markLoaded` read-modify-write is not in a transaction: only `c2` survives (lost update, store overstated) |
-| A5 | cancelled order stops debiting the store | **VIOLATED** | after `cancelLocalOrder` the load record still debits 8 (nothing links order and load) |
-| A6 | the same typed order retried is one order | **VIOLATED on main** | `addCustomerOrder` twice = 24; fix is PR #1085 (open, not merged); I did not re-run its Playwright probe |
-| A7 | a harvest is counted by «cut today» and the store alike | **VIOLATED** | planting later removed: `cutTodayBySlug` 0, `storeStock.store` 7 |
+| A1 | one order present in Κλούβες AND typed in Aloni counts once | **VIOLATED (reachable)** | real shape, two DIFFERENT client ids (Κλούβες `k9x2` = `Math.random().toString(36)`, `reference/klouves/index.html:202`; Aloni `own:<randomUUID>`, `ui/Customers.tsx`; no UI links the two): board `{ spinach: 16 }`, both cards `twin false` so NO «από Κλούβες» mark (hata-86 fires only for identical ids, DECISIONS line 448), Πελάτες customer row `{"kind":"crates","n":8}` plus a separate imported client of 8 (not 16). Bora decision K2 open. My first fixture (`c1` + `own:c1`) cannot occur on a real phone; only the Demo (`own:season-A`) and unit tests produce equal ids |
+| A2 | one load is debited once | **VIOLATED (reachable)** | buttons are per client id, so the two cards of the same person each get one: `outBySlug` 16 for one 8-crate load |
+| A3 | crates cut for direct dispatch never lower the store | **VIOLATED (reachable)** | store 5, direct 10, load 10 confirmed: `left = -5`: the Αποθήκη row says «άγνωστο – οι φορτώσεις … ξεπερνούν την αποθήκη», the board fact (`inStore = line.left`, `gap.ts:20`) prints the negative number |
+| A4 | two «Φορτώθηκε» taps are both kept | **VIOLATED (very rare)** | `markLoaded` read-modify-write is not in a transaction; the overlap needs two taps within milliseconds (two fingers), sequential calls keep both. `Promise.all` of two: only `c2` survives |
+| A5 | cancelled order stops debiting the store | **VIOLATED (reachable)** | after `cancelLocalOrder` the load record still debits 8 (nothing links order and load) |
+| A6 | the same typed order retried is one order | **NOT COUNTED here** | the probe only calls the pure `addCustomerOrder` twice (24), which is by design additive. The real evidence is PR #1085's Playwright test with an injected read-back failure (open, not merged); not re-run here |
+| A7 | a harvest is counted by «cut today» and the store alike | **VIOLATED (reachable if a planting with harvests is removed: ESTIMATE)** | planting later removed: `cutTodayBySlug` 0, `storeStock.store` 7 |
 | A8 | half crates | **HOLDS / NOT MODELLED** | orders keep quarters exactly (4.75); harvest and store are whole-crate only, `buildHarvest('4,5')` refused: a half crate cannot be cut or stored |
-| A9 | the 7-day cut numbers agree | **VIOLATED** | planting removed: tile 7, crop card 0, crop list 0 (three filters, rows 11, 13, 17) |
+| A9 | the 7-day cut numbers agree | **VIOLATED (reachable with a removed planting)** | planting removed, with a second LIVE spinach planting (else the crop card does not exist): tile 7, crop card «κόπηκαν σε 7 ημέρες: 0», crop list `undefined` (`Crops.tsx:58` shows no number, never a zero) (three filters, rows 11, 13, 17) |
 | B1 | a table that could not be read is unknown | **HOLDS** | `supplyByCrop(..., unreadable)` → `free 0, unreadable true` (hata-129/130, 7 existing test files, 52 tests green) |
-| B2 | harvest with unreadable time is not dropped | **VIOLATED** | `storeStock` returns no line at all; `cutTodayBySlug` omits it; only the 7-day card says «noTime» (hata-81) |
-| B3 | unreadable crate number | **HOLDS in store, VIOLATED on board** | store line counts `unreadable: 1`; `cutTodayBySlug` omits it (board «σήμερα κόπηκαν 0», no flag) |
-| B4 | unmapped orders are not dropped from a number | **VIOLATED** | Αποθήκη «Αύριο φεύγουν» shows 5 while 10 crates of an unlinked product exist (`unmapped` = 1 product, never crates) |
-| B5 | board «στην αποθήκη» says when crates have no destination | **VIOLATED** | 6 store + 30 unknown: board shows 6, `CropFacts` has no field for the 30 (only the sheets say it) |
-| B6 | server order with unresolvable crop is not dropped | **VIOLATED** | `loadOrders` `continue`s (`orders/store.ts:26`): 9 crates vanish, `unmapped` stays 0 |
-| B7 | the one-time move to the server loses nothing | **VIOLATED** | no crop row on the phone yet: the order is in neither `customer_orders` nor the local file afterwards (`owner-records/migrate.ts:39-48`) |
+| B2 | harvest with unreadable time is not dropped | **in code, not reachable in practice** | `job_harvest.harvested_at` is `timestamptz not null` (migration 0007) and `buildHarvest` refuses it (`spray/harvest.ts:77`): only a damaged local or imported row gets there.  `storeStock` returns no line at all; `cutTodayBySlug` omits it; only the 7-day card says «noTime» (hata-81) |
+| B3 | unreadable crate number | **in code, not reachable in practice** | `crates_str` is `integer not null check (>0)` (0007) and the form refuses it.  store line counts `unreadable: 1`; `cutTodayBySlug` omits it (board «σήμερα κόπηκαν 0», no flag) |
+| B4 | unmapped orders are not dropped from a number | **VIOLATED (reachable)** | Αποθήκη «Αύριο φεύγουν» shows 5 while 10 crates of an unlinked product exist (`unmapped` = 1 product, never crates) |
+| B5 | board «στην αποθήκη» says when crates have no destination | **VIOLATED (reachable, ESTIMATE for the worker case)** | 6 store + 30 unknown: board shows 6, `CropFacts` has no field for the 30 (only the sheets say it) |
+| B6 | server order with unresolvable CROP row is not dropped | **VIOLATED (transient)** | the missing row is the crop row (not a planting); the server FK prevents it there, so it only happens on a phone until the crop row has synced. | `loadOrders` `continue`s (`orders/store.ts:26`): 9 crates vanish, `unmapped` stays 0 |
+| B7 | the one-time move to the server loses nothing | **VIOLATED (transient)** | no crop row on the phone yet: the order is in neither `customer_orders` nor the local file afterwards (`owner-records/migrate.ts:39-48`) |
 | C1 | PHI-held / unknown planting never counted as supply | **HOLDS** | sprayed, no signed label → `free 0, held+unknown 1`, `noCut true`; plus existing gap, supply-unreadable, store-stock tests |
 | C2 | stock promised to another client is not shown as available | **NOT MODELLED** (not shown as «available» either) | no «available» number exists (hata-67); 20 ordered by two clients vs 12 in store: `CropFacts` keys are only slug, ordered, inStore, cutToday, noCut |
 | C3 | a dispatched load leaves the stock | **NOT MODELLED for past days** | only a manual «Φορτώθηκε» tap debits; the missing-tap count is computed for today only (`LoadsBoard.tsx:84`); yesterday's untapped loads stay in the store forever |
 | C4 | old or discarded crates are not shown as sellable | **NOT MODELLED** | 20-day-old crates still give `inStore 12`; the only signal is an age chip in Αποθήκη (`ui/StoreStock.tsx:31`, tone switches at a hard-coded 3 days, display only, no source in RULES.md) ; no discard/waste record exists (grep `waste|discard|spoil` over `app/src` finds only the [SET] forecast parameter in `content/agronomist-sheet.ts:29` and the unrelated `discardPhoneOnly`) |
 
+**Counts (11 violations counted; A6 is another PR's evidence, B2/B3 are not reachable).** Reachable in normal use (8): A1, A2, A3, A5, A7, A9, B4, B5. Rare or transient (3): A4 (two fingers), B6 and B7 (crop row not yet synced on the phone). In code but not reachable by the normal flow (2, not counted among the 11): B2, B3 (the form and the server columns refuse such rows). So the reachable evidence of unknowns silently becoming 0 is B4 (unlinked product), B5 (crates without destination) and B6/B7 (transient); an undated or unreadable harvest only arises from a damaged local or imported row.
+
+Board day: after 12:00 Athens the board defaults to TOMORROW, so today's loads need the «Σήμερα» button, and the unmarked-load count is computed only when `isToday` (`ui/LoadsBoard.tsx:84`).
+
 Not testable here (UNKNOWN): whether the owner's phone has confirmed migrations 0036/0037 (readiness card lives on his phone); whether a worker's harvest destination reaches the owner's phone in the phone-only mode (worker's choice sits in the WORKER phone's settings, `stock/destination.ts`, so on the owner's phone such a harvest has no destination = «άγνωστο» and is never added to the store: ESTIMATE, follows from the code, not run on two devices).
 
 ## 3. The probe (kept OUT of the PR; run on the unmodified tree)
 
-Command: `cd app && npx vitest run tests/unit/op3-invariants.scratch.test.ts --config vite.config.ts` → `Tests 14 failed | 10 passed (24)`. Each test asserts the invariant, so FAIL = violation. Existing related suites: `supply-unreadable gap store-stock tomorrow store-out order-import-keeps-own orders` → `Test Files 7 passed, Tests 52 passed`.
+Command: `cd app && npx vitest run tests/unit/op3-invariants.scratch.test.ts --config vite.config.ts` → `Tests 13 failed | 10 passed (23)` (11 counted violations + B2, which is code-only, + A6, which is not counted). Each test asserts the invariant, so FAIL = violation. Existing related suites: `supply-unreadable gap store-stock tomorrow store-out order-import-keeps-own orders` → `Test Files 7 passed, Tests 52 passed`.
 
 ```
-× A1  expected 16 to be 8                       × A6  expected 24 to be 12
-× A1b expected { kind: 'crates', n: 16 } to deeply equal { kind: 'crates', n: 8 }
+× A1  expected 16 to be 8   (real shape k9x2 + own:<uuid>)   × A6  expected 24 to be 12 (not counted)
 × A2  expected 16 to be 8                       × A7  expected +0 to be 7
-× A3  expected -5 to be 5                       × A9  expected [ 7, +0, +0 ] to deeply equal [ 7, 7, 7 ]
+× A3  expected -5 to be 5                       × A9  expected [ 7, +0, undefined ] to deeply equal [ 7, 7, 7 ]
 × A4  expected [ '2026-12-11|c2|spinach' ] to deeply equal [ …c1…, …c2… ]
 × A5  expected 8 to be +0
 × B2  expected undefined to be defined
@@ -76,7 +79,7 @@ Command: `cd app && npx vitest run tests/unit/op3-invariants.scratch.test.ts --c
 × B5  expected [ 'slug', 'ordered', 'inStore', 'cutToday', 'noCut' ] to include 'unknownDestination'
 × B6  expected { ordered: 5, unmapped: +0 } to deeply equal { ordered: 5, unmapped: 1 }
 × B7  expected 0 to be greater than 0
-✓ A1c A8 B1 B2b B3 B3b C1 C2 C3 C4      (B2b and B3b are demos: they pass because the fact is ABSENT)
+✓ A1c (DEMO: no «από Κλούβες» mark, twin false on both cards) A8 B1 B2b B3 B3b C1 C2 C3 C4      (A1c, B2b and B3b are demos: they pass because the fact is ABSENT)
 ```
 
 ```ts
@@ -85,7 +88,7 @@ import { describe, expect, it } from 'vitest';
 import type { Row } from '../../src/db/schema';
 import { cropFacts, unmarkedLoads } from '../../src/orders/gap';
 import { supplyByCrop } from '../../src/orders/available';
-import { addCustomerOrder, cancelLocalOrder, customerWeek, weekCratesByClient } from '../../src/orders/customers';
+import { addCustomerOrder, cancelLocalOrder } from '../../src/orders/customers';
 import { dispatchDay } from '../../src/orders/dispatch';
 import { loadOrders } from '../../src/orders/store';
 import { cutTodayBySlug, tomorrowBoard } from '../../src/orders/tomorrow';
@@ -109,20 +112,16 @@ const h = (id: string, planting_id: string, at: string, crates_str: string, dest
 const orders = (days: NonNullable<KlouvesOrders['days']>): KlouvesOrders => ({ products: [{ id: 'sp', name: 'Σπανάκι' }, { id: 'own-crop:spinach', name: 'Σπανάκι' }], weeks: {}, skipped: 0, days, clients: [{ id: 'c1', name: 'Μαρία' }, { id: 'own:c1', name: 'Μαρία' }] });
 const MAP = { sp: 'spinach', 'own-crop:spinach': 'spinach' };
 describe('(a) the same crate is never counted twice', () => {
-  const twin = orders({ [D]: { c1: { sp: 8 }, 'own:c1': { 'own-crop:spinach': 8 } } });
-  it('A1 one 8-crate order present in Κλούβες AND typed in Aloni: the board counts 8', () => {
+  const U = '3f1c2a9e-1111-4222-8333-444455556666';   // real shape: Κλούβες id = Math.random().toString(36), Aloni id = randomUUID(); nothing links them
+  const twin = orders({ [D]: { k9x2: { sp: 8 }, [`own:${U}`]: { 'own-crop:spinach': 8 } } });
+  it('A1 one 8-crate order present in Κλούβες (k9x2) AND typed in Aloni (own:<uuid>): the board counts 8', () => {
     expect(tomorrowBoard(twin, MAP, D).ordered.spinach).toBe(8);
   });
-  it('A1b the week number of that customer counts 8', () => {
-    const w = customerWeek(twin, weekCratesByClient(twin, D), 'c1', ['c1']);
-    expect(w).toEqual({ kind: 'crates', n: 8 });
+  it('A1c DEMO (passes = no mark): with two different client ids the hata-86 «από Κλούβες» mark is NOT set on either card', () => {
+    expect(dispatchDay(twin, MAP, D).map((c) => [c.clientId, c.twin])).toEqual([['k9x2', false], [`own:${U}`, false]]);
   });
-  it('A1c (the existing mitigation) the dispatch card carries the «από Κλούβες» mark: it is a mark, not a merge', () => {
-    const cards = dispatchDay(twin, MAP, D);
-    expect(cards.map((c) => [c.clientId, c.twin])).toEqual([['c1', true], ['own:c1', true]]);
-  });
-  it('A2 the load of that one order is confirmed twice (one «Φορτώθηκε» button per source): the store loses 8, not 16', () => {
-    const outs = { [outKey(D, 'c1', 'spinach')]: { day: D, client: 'c1', slug: 'spinach', crates: 8, at: 'x' }, [outKey(D, 'own:c1', 'spinach')]: { day: D, client: 'own:c1', slug: 'spinach', crates: 8, at: 'x' } };
+  it('A2 the load of that one order is confirmed twice (one «Φορτώθηκε» key per client id): the store loses 8, not 16', () => {
+    const outs = Object.fromEntries(dispatchDay(twin, MAP, D).map((c) => [outKey(D, c.clientId, 'spinach'), { day: D, client: c.clientId, slug: 'spinach', crates: 8, at: 'x' }]));
     expect(outBySlug(outs).spinach).toBe(8);
   });
   it('A3 crates cut for DIRECT dispatch (10) never were in the store; confirming their load must not lower the store (5)', () => {
@@ -144,7 +143,7 @@ describe('(a) the same crate is never counted twice', () => {
     expect(tomorrowBoard(cancelled.orders, o.map, D).hasOrders).toBe(false);   // the order is gone ...
     expect(outBySlug(outs).spinach ?? 0).toBe(0);                              // ... but the load record is untouched: nothing links them
   });
-  it('A6 typing the same 12 crates twice (the retry after a refused read-back, hata-143h, PR #1085 open) is one order of 12', () => {
+  it('A6 (NOT COUNTED: pure-function model of PR #1085, whose evidence is its Playwright test) typing the same 12 crates twice (the retry after a refused read-back, hata-143h, PR #1085 open) is one order of 12', () => {
     const input = { customerId: 'c1', customerName: 'Μαρία', slug: 'spinach', cropName: 'Σπανάκι', day: D, crates: '12' };
     const empty: KlouvesOrders = { products: [], weeks: {}, skipped: 0, days: {}, clients: [] };
     const first = addCustomerOrder(empty, {}, input); if (!first.ok) throw new Error('s');
@@ -160,12 +159,12 @@ describe('(a) the same crate is never counted twice', () => {
   });
   it('A9 the three «cut in 7 days» numbers (Παραγγελίες tile, Παραγγελίες crop card, crop list) agree when the planting of a harvest was later removed', () => {
     const now = `${TODAY}T10:00:00.000Z`;
-    const gone: Row[] = [{ ...plantings[0]!, deleted_at: 'x' }, plantings[1]!];
+    const gone: Row[] = [{ ...plantings[0]!, deleted_at: 'x' }, { id: 'p-sp2', farm_id: F, crop_id: 'c-sp', status: 'growing' }];   // a second LIVE spinach planting, else the crop card does not exist
     const hv: Row[] = [h('1', 'p-sp', `${TODAY}T05:00:00Z`, '7', 'store')];
     const tile = cratesLogged(hv, now, 7);                                          // OrdersTab.tsx:19
     const card = supplyByCrop(now, crops, gone, [], [], hv, []).spinach?.cut7;       // Orders.tsx:132 (undefined here: no growing planting, no card)
     const list = recentPace('c-sp', gone, hv, TODAY, 7)?.crates;                    // Crops.tsx:59
-    expect([tile, card ?? 0, list ?? 0]).toEqual([7, 7, 7]);
+    expect([tile, card, list]).toEqual([7, 7, 7]);
   });
   it('A8 half crates: orders keep quarters exactly, a half crate cannot be harvested (whole crates only)', () => {
     const o = orders({ [D]: { c1: { sp: 4.5 }, c2: { sp: 0.25 } } });
@@ -266,12 +265,12 @@ describe('(c) reserved or unsellable stock is never shown as available', () => {
 
 | For | Minimal fix | Needs Bora first |
 |---|---|---|
-| A1, A2 | one `twins` helper (customer id normalised with `clientIdsOf`, day, crop): count a twin pair once everywhere (`tomorrowBoard`, `weekCratesByClient`, `dispatchDay`) and give the pair ONE «Φορτώθηκε» key; keep the «από Κλούβες» mark | Q1 (which source wins) |
+| A1, A2 | the two ids never match on a real phone, so first a way to say «this Κλούβες client is that Aloni customer» (a client↔customer matching like the product→crop «Αντιστοίχιση»), then a `twins` helper that counts a matched pair once everywhere (`tomorrowBoard`, `weekCratesByClient`, `dispatchDay`) and gives it ONE «Φορτώθηκε» key; until then show a visible «may be counted twice» line | Q1 (which source wins) and the matching |
 | A3 | `OutRecord.from: 'store' \| 'direct'`; `outBySlug` debits the store only for `store` | Q4 |
 | A4 | `markLoaded` / `undoLoaded` read and write inside one Dexie `rw` transaction on `settings` (as `addLocalOrder` in #1085) | none |
 | A5 | store the order quantity in the load record; show «η παραγγελία άλλαξε μετά τη φόρτωση» when it differs or the line is gone; do not debit a gone line | Q5 |
 | A6 | merge PR #1085 | none (review pending) |
-| A7, A9, B2, B3 | one shared harvest selector (`harvest → planting → crop` ignoring removed plantings, because crates exist) used by `cutTodayBySlug`, `storeStock`, `supplyByCrop.cut7`, `cratesLogged`, `recentPace`; it returns `{ crates, undated, unreadable }` and every screen says the two counts when above 0 | none |
+| A7, A9 (B2, B3 only for damaged rows) | one shared harvest selector (`harvest → planting → crop` ignoring removed plantings, because crates exist) used by `cutTodayBySlug`, `storeStock`, `supplyByCrop.cut7`, `cratesLogged`, `recentPace`; it returns `{ crates, undated, unreadable }` and every screen says the two counts when above 0 | none |
 | B4 | drop the cross-crop total in `StoreStock.tsx:44` (hata-67 already forbids totals) or add the `unmapped` note | none |
 | B5 | `CropFacts.unknownDest` + «+ n χωρίς προορισμό» in `FactsLine` | none |
 | B6, B7 | count unresolvable server orders in a visible «n παραγγελίες δεν μετρήθηκαν»; the move keeps an own line in the local file when its crop row is missing and retries | none |
@@ -279,6 +278,8 @@ describe('(c) reserved or unsellable stock is never shown as available', () => {
 | C4 | decide shelf life and a discard record before showing any «sellable» number | Q2 |
 
 ## 5. Formula proposal (needs Bora's confirmation; no [SET] threshold decides anything)
+
+New Greek strings in this proposal («+ n άγνωστα», «χωρίς προορισμό», «1 παραγγελία σε δύο εφαρμογές: μετρήθηκε μία φορά») are DRAFTS awaiting glossary approval (rule 5).
 
 Names: day D = the day being loaded (today before 12:00, else tomorrow); c = crop; all numbers in crates, quarters exact for orders, whole for harvest. «unknown» is a state, never 0.
 
@@ -292,7 +293,7 @@ Names: day D = the day being loaded (today before 12:00, else tomorrow); c = cro
 Worked examples (fictional farm, Thu 10 Dec; today's code in brackets):
 
 - **Ex.1 normal day.** Store holds 5 spinach from Wed (loads settled). 06:30 cut spinach 30: 20 to store, 10 direct to Maria's van for her 10 today. Today also Giorgos 6 from the store. 15:00 loads confirmed: Maria 10 (from direct), Giorgos 6 (from store). S = 5 + 20 − 6 = **19**. [today: Maria's confirmation also debits the store: S = 9, wrong by 10 (A3)]. Tomorrow's orders spinach: Maria 8 + Nikos 14 = O 22 → covered from store 19, to be cut 3.
-- **Ex.2 held planting.** Rocket: parcel A free, parcel B sprayed 8 Dec with a SIGNED label PHI 7 days → held until 15 Dec, so B counts nothing. Coriander: planting sprayed with a product whose label is unsigned → unknown, counts nothing. Orders tomorrow rocket 10, store rocket recorded 0 and no unknown-destination crates → S = 0 (known); card says «to be cut 10 · cut-able: parcel A (1 planting) · held: B until Tue 15 Dec · not counted». If rocket had 12 crates with no destination (a worker's old records) the card says S = «άγνωστο» + «12 χωρίς προορισμό», not 0.
-- **Ex.3 Κλούβες order arrives late.** 12:10 Bora types Maria's spinach 8 for tomorrow in Aloni (`own:`). 20:30 he imports the Κλούβες backup, which holds the same order. [today: O = 22 + 8 = 30 and two «Φορτώθηκε» buttons (A1, A2)]. Proposal: O = 22, one pair line «1 παραγγελία σε δύο εφαρμογές: μετρήθηκε μία φορά», one button. At 21:30 Dimitris orders 6 rocket in Κλούβες after the driver's text was copied at 18:00: O(rocket) 16; the app cannot say the copied text is out of date (no import time versus copy time): NOT MODELLED, Q6.
+- **Ex.2 held planting.** Rocket: parcel A free, parcel B sprayed 8 Dec with a SIGNED label PHI 7 days → held until 15 Dec, so B counts nothing. Coriander: planting sprayed with a product whose label is unsigned → unknown, counts nothing. Orders tomorrow rocket 10; today 12 rocket crates were cut to the store and 12 loaded (so S = 12 − 12 = 0 is KNOWN; with no store record at all S would be «άγνωστο», as today); card says «to be cut 10 · cut-able: parcel A (1 planting) · held: B until Tue 15 Dec · not counted». If rocket had 12 crates with no destination (a worker's old records) the card says S = «άγνωστο» + «12 χωρίς προορισμό», not 0.
+- **Ex.3 Κλούβες order arrives late.** 12:10 Bora types Maria's spinach 8 for tomorrow in Aloni (`own:`). 20:30 he imports the Κλούβες backup, which holds the same order. [today: O = 22 + 8 = 30, no «από Κλούβες» mark because the client ids differ, and two «Φορτώθηκε» buttons (A1, A2)]. Proposal: O = 22, one pair line «1 παραγγελία σε δύο εφαρμογές: μετρήθηκε μία φορά», one button. At 21:30 Dimitris orders 6 rocket in Κλούβες after the driver's text was copied at 18:00: O(rocket) 16; the app cannot say the copied text is out of date (no import time versus copy time): NOT MODELLED, Q6.
 
-Needs Bora to confirm how the farm works: Q1 which source counts when an order exists twice; Q2 does store stock carry to the next day, how long does it last, how is a discarded crate recorded; Q3 are half crates real (a crate split between two clients?); Q4 who records the dispatch, on which phone, and may each load say «from store / direct»; Q5 what happens to a load record when the order changes; Q6 is a second cut in the afternoon normal, and is Κλούβες' own «prepared» tick the same event as «Φορτώθηκε».
+Needs Bora to confirm how the farm works: Q1 which source counts when an order exists twice; Q2 does store stock carry to the next day, how long does it last, how is a discarded crate recorded; Q3 are half crates real (a crate split between two clients?); Q4 who records the dispatch, on which phone, and may each load say «from store / direct»; Q5 what happens to a load record when the order changes; Q6 is a second cut in the afternoon normal, and is Κλούβες' own «prepared» tick the same event as «Φορτώθηκε»; Q7 has he confirmed migrations 0036 and 0037 on the readiness card, and do workers pick «store / direct» when they log a harvest (UNKNOWN from the repo); Q8 when does a server order get status `sent`, and should a sent order still count as ordered (today it does: `orders/store.ts:23` filters only `cancelled` and deleted rows: EVIDENCE by code reading).
