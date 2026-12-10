@@ -14,3 +14,6 @@ supabase/.temp/
 
 # rules-core coverage output (ev-18, never committed)
 packages/rules-core/coverage/
+
+# ev-53: the report written by npm run ui-scan (app/)
+app/ui-scan.md
