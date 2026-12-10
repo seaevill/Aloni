@@ -52,7 +52,7 @@ export function StorageLine() {
   return <button type="button" class="muted tasks-counts" onClick={goBackup}>{t(warnings[0]!)}</button>;
 }
 
-/** More → backup: «Μόνο σε αυτό το τηλέφωνο · τελευταίο αντίγραφο: …», export, restore, and the Home-Screen / storage warnings. */
+/** Άλλα → Ρυθμίσεις και σύνδεση → «Αντίγραφο δεδομένων»: «Μόνο σε αυτό το τηλέφωνο · τελευταίο αντίγραφο: …», export, restore, and the Home-Screen / storage warnings. */
 export function Backup() {
   const [msg, setMsg] = useState('');
   const file = useRef<HTMLInputElement>(null);

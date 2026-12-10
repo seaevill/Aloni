@@ -32,7 +32,7 @@ export function MediaThumb({ id }: { id: string }) {
   return m ? <Picture m={m} /> : null;
 }
 
-/** More → Photos: what is stored on this phone. Add (camera or library), see, open full size. Photos are never deleted or edited. */
+/** Άλλα → Φωτογραφίες: what is stored on this phone. Add (camera or library), see, open full size. Photos are never deleted or edited. */
 export function Photos({ onBack }: { onBack: () => void }) {
   const [rows, setRows] = useState<MediaRow[] | null>(null);
   const [open, setOpen] = useState<MediaRow | undefined>(undefined);

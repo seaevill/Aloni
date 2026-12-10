@@ -9,7 +9,7 @@ import { ErrorState } from './states';
 import { Card } from './ds';
 import { SOON_SETTING, parseSoonDays, soonTextOf } from '../settings/soon';
 
-/** More → Ρυθμίσεις: how many days before a lot expires the stock screen warns (information only). */
+/** Άλλα → Ρυθμίσεις και σύνδεση → «Ρυθμίσεις» (the box inside that screen): how many days before a lot expires the stock screen warns (information only). */
 export function SettingsBox() {
   const [text, setText] = useState('');
   const [state, setState] = useState<'idle' | 'saved' | 'error'>('idle');

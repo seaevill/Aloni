@@ -40,7 +40,7 @@ const NOTICE_TEXT: Record<RuleNotice, () => string> = {
 const NOTICE_KIND: Record<RuleNotice, Tone> = { unsigned: 'unsigned', allowed: 'info', quiet: 'info', off: 'info' };
 const chipWord = (n: RuleNotice): string => (n === 'unsigned' ? t('labeluse.status.unsigned') : NOTICE_TEXT[n]());
 
-/** More → «Ειδοποιήσεις»: the on/off switch and the quiet hours. Nothing is SENT by the app yet (M4); signed rules only, outside the quiet hours, when it does. */
+/** Άλλα → Ρυθμίσεις και σύνδεση → «Ειδοποιήσεις»: the on/off switch and the quiet hours. Nothing is SENT by the app yet (M4); signed rules only, outside the quiet hours, when it does. */
 export function Notifications() {
   const [s, setS] = useState<NotifySettings>(DEFAULT_NOTIFY);
   const [signoffs, setSignoffs] = useState<Record<string, unknown>>({});

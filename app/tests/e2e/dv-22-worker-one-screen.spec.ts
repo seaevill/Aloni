@@ -98,7 +98,7 @@ test('harvest and observation are one tap from home; «Επιστροφή» come
   }
 });
 
-test('«Έχουν γίνει» is closed and opens from its summary (the order is newestFirst, unit-tested, not asserted here)', async ({ page }) => {
+test('«Έχουν γίνει» is closed and opens from its summary (only closed/open and a non-empty list are checked here; the newest-first order is asserted in worker-done-order.spec.ts and worker-newest-first.test.ts)', async ({ page }) => {
   await seasonWorker(page);
   await settle(page);
   const list = page.getByTestId('worker-done');

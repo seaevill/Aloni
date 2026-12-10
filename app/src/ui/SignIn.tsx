@@ -17,7 +17,7 @@ import { Card } from './ds';
 const save = saveSession;
 const ERR_KEY: Record<CodeError, I18nKey> = { wrong: 'signin.err.wrong', expired: 'signin.err.expired', rate: 'signin.err.rate', server: 'signin.err.server', net: 'signin.err.net', other: 'signin.error' };
 
-/** More → sign-in with an e-mail code (owner and worker alike). Shown only when AUTH_ENABLED. After the first sign-in an open invitation for the address is claimed. */
+/** Άλλα → Ρυθμίσεις και σύνδεση → «Σύνδεση»: sign-in with an e-mail code (owner and worker alike). Shown only when AUTH_ENABLED. After the first sign-in an open invitation for the address is claimed. */
 export function SignIn() {
   const [email, setEmail] = useState(''); const [code, setCode] = useState(''); const [sent, setSent] = useState(false); const [failed, setFailed] = useState<CodeError | undefined>(undefined);
   const [asking, setAsking] = useState(false);                  // «Αποσύνδεση» with records not yet sent asks once before it signs out
