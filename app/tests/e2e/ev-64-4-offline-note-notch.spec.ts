@@ -1,11 +1,10 @@
 import { expect, test, type Page } from '@playwright/test';
 import { goTab, openWorkerView } from './helpers/tabs';
-import { pickWorkerLang } from './helpers/worker-lang';
 
 // ev-64 (4), bekçi NIT on #1197: the worker screen's «ready offline» note (`.offline-note:has(~ [data-testid="worker-app"])`) is a centred pill; it had no horizontal env(),
-// so on a phone held sideways its text could run under the notch / the rounded corner. #1197 could not test it (env() is 0 in every browser the tests run), so this file fakes the inset:
-// Chromium has a DevTools command for it (Emulation.setSafeAreaInsetsOverride); WebKit has none, so there the same rule is checked in the style sheet itself.
-async function openWorker(page: Page, width: number, height: number, lang?: RegExp) {
+// so on a phone held sideways its text could run under the notch / the rounded corner. env() is 0 in every browser CI runs (WebKit only), so a real fake-inset test cannot run there:
+// the sideways behaviour was checked by hand in Chromium (Emulation.setSafeAreaInsetsOverride, see the PR). What CI keeps: the declaration check below and the portrait-unchanged checks.
+async function openWorker(page: Page, width: number, height: number) {
   await page.setViewportSize({ width, height });
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();     // the Demo farm
@@ -13,7 +12,6 @@ async function openWorker(page: Page, width: number, height: number, lang?: RegE
   await goTab(page, 'more');
   await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
-  if (lang) await pickWorkerLang(page, lang);
   await page.evaluate(() => window.__aloniTest?.offlineReady());
   await expect(page.getByTestId('offline-ready')).toBeVisible();
 }
@@ -37,39 +35,23 @@ for (const width of [375, 320]) {
   });
 }
 
-test('ev-64 (4): the worker note rule reads the left and right safe-area inset (style-sheet check, runs in every browser)', async ({ page }) => {
+// CI runs WebKit only, which cannot fake a safe-area inset (getComputedStyle gives 16px there, env() = 0, and tells nothing). So the guard reads the SPECIFIED declarations of the rule from the CSSOM:
+// the start side must be exactly max(16px, env(left)), the end side exactly max(16px, env(right)) (a swap, the old 16px or a missing term fails), and the max width must subtract both.
+test('ev-64 (4): the worker note rule keeps out of the notch: the declared inset starts at the left inset, ends at the right one, and the max width takes both', async ({ page }) => {
   await openWorker(page, 375, 667);
-  const rules = await page.evaluate(() => {
-    const out: string[] = [];
+  const d = await page.evaluate(() => {
+    const strip = (v: string) => v.replace(/\s+/g, '');
     for (const sheet of Array.from(document.styleSheets)) for (const r of Array.from((sheet as CSSStyleSheet).cssRules)) {
-      if (r instanceof CSSStyleRule && r.selectorText.includes('.offline-note:has(~ [data-testid="worker-app"])') && !r.selectorText.includes('.worker-actions')) out.push(r.cssText);
+      if (r instanceof CSSStyleRule && r.selectorText.includes('worker-app"])') && r.selectorText.includes('.offline-note') && !r.selectorText.includes('.worker-actions')) {
+        const st = r.style;     // the shorthand may be kept whole (Chromium, with var()) or split into its two sides (another engine): read both, join the sides
+        const both = strip(st.getPropertyValue('inset-inline')) || strip(st.getPropertyValue('inset-inline-start')) + ' ' + strip(st.getPropertyValue('inset-inline-end'));
+        return { both, max: strip(st.getPropertyValue('max-inline-size')) };
+      }
     }
-    return out;
+    return null;
   });
-  expect(rules.length).toBeGreaterThan(0);
-  const css = rules.join(' ');
-  expect(css).toMatch(/safe-area-inset-left/);
-  expect(css).toMatch(/safe-area-inset-right/);
+  expect(d).not.toBeNull();
+  const L = 'max(var(--sp-16),env(safe-area-inset-left))', R = 'max(var(--sp-16),env(safe-area-inset-right))';
+  expect(d!.both.replace(/\s+/g, '')).toBe(`${L}${R}`);                         // start = left, end = right, in this order
+  expect(d!.max).toBe(`calc(100%-${L}-${R})`);                                           // the width left over after BOTH sides
 });
-
-// a phone held sideways: the real notch is ~44-47 px a side; the second size is a stress one (a pill wider than the room the inset leaves: 568 px minus 2 x 200 is 168 px, the pill wants 189-215) so the rule is proven to bite
-for (const [name, lang, width, height, inset] of [
-  ['Greek, notch 47 px', undefined, 568, 320, 47],
-  ['Hindi, notch 47 px', /हिन्दी/, 568, 320, 47],
-  ['Hindi, wide inset 200 px (stress)', /हिन्दी/, 568, 320, 200],
-  ['Greek, wide inset 200 px (stress)', undefined, 568, 320, 200],
-] as const) {
-  test(`ev-64 (4): sideways, the worker note's text stays out of the notch (${name})`, async ({ page, browserName }) => {
-    test.skip(browserName !== 'chromium', 'WebKit has no way to fake a safe-area inset; the style-sheet test above covers it there');
-    const cdp = await page.context().newCDPSession(page);
-    await cdp.send('Emulation.setSafeAreaInsetsOverride' as never, { insets: { top: 0, left: inset, bottom: 0, right: inset } } as never);
-    await openWorker(page, width, height, lang);
-    const probe = await page.evaluate(() => { const p = document.createElement('div'); p.style.cssText = 'position:fixed;inset-inline-start:0;inline-size:env(safe-area-inset-left)'; document.body.append(p); const w = p.getBoundingClientRect().width; p.remove(); return w; });
-    expect(probe).toBe(inset);                                          // the fake inset is really there
-    const m = await noteBox(page);
-    expect(m.tl).toBeGreaterThanOrEqual(inset - 0.5);                   // the text starts right of the left notch
-    expect(m.tr).toBeLessThanOrEqual(m.vw - inset + 0.5);               // and ends left of the right one
-    expect(m.l).toBeGreaterThanOrEqual(inset - 0.5);                    // the pill itself too
-    expect(m.r).toBeLessThanOrEqual(m.vw - inset + 0.5);
-  });
-}
