@@ -302,6 +302,8 @@ Each slice is ≤ 450 changed lines, starts with a red test, and has 375 px befo
 | **S15** Harvest from a cut row | «Κοπή» on a free Cut-block row opens HarvestForm with the planting chosen; held, unknown and planned rows have no such button | 150 | Owner harvest **6 taps** (e2e click count; was 7); no harvest entry point on a held, unknown or planned planting (test) | — |
 | **S16** Job date chips | «Σήμερα · Αύριο · Μεθαύριο · Άλλη…» in JobForm; the picker only behind «Άλλη…» | 120 | Assign a job in **6 taps with 0 pickers** from Σήμερα; the dose is still typed or set with the existing «ίδια με ετικέτα» (signed single value only; existing test) | — |
 
+> Superseded in part (note added 2026-12-10): the block order in the S13b row of the table above (data notice first) was replaced by the hata-65 order (the re-entry block «Επανείσοδος» first, then the data notice), written into PLAN §8 #30 in #1237. The row is kept as the original council text.
+
 Total: 17 slices, roughly 4,000 changed lines. S0–S7 (about 1,950 lines) deliver the Σήμερα and navigation change Bora asked for, so they go first.
 
 **What to show Bora after S6** (Turkish summary, Greek screen names): Σήμερα tek ekrana yakın (4.112 px → ≤ 1.800 px); hava en üstte; «Επανείσοδος» satırı; kesilecekler önce; siparişler tek satır. After S7: «Παραγγελίες» yeni sekme. Ask one question only if the team wants it: may «Σκευάσματα» replace «Αποθήκη»? (The glossary has no word for fertilisers.)

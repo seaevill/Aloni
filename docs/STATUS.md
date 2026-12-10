@@ -68,7 +68,7 @@
 12. **Hasat:** işçi Συγκομιδή → bitki → + → Αποθήκη/Απευθείας → Καταγραφή. Sen: Σήμερα → Σήμερα έγιναν'da kasaları ve varış yerini gör.
 13. **Yarın notu:** işçi «Σημείωση για αύριο» yazar; sen Εργασίες'te «από εργάτη» etiketiyle görürsün; sen de bir not yaz, işçi görsün.
 14. **Ταμείο:** Άλλα → Ταμείο: bir gider ekle, düzelt, iptal et; «Αποθήκευση»e çift dokun → tek kayıt (defter yalnızca bu telefonda; sunucuya gitmez).
-15. **Sorun olursa:** Άλλα → Ρυθμίσεις και σύνδεση → Αποσύνδεση → sync'i kapat (veriler telefonda kalır); ekrandaki kırmızı metni bana yaz. Geri alma yolu: RUNBOOK §13 (yedeği geri yükle).
+15. **Sorun olursa:** Άλλα → Ρυθμίσεις και σύνδεση → Αποσύνδεση (senkron durur; telefondaki veriler silinmez, gönderilmeyenler sırada bekler); ekrandaki kırmızı metni bana yaz. Geri alma yolu: RUNBOOK §13 (yedeği geri yükle).
 
 ## R1–R30 tablosu
 | R | İstek | Durum | Kanıt | Not |
@@ -212,7 +212,7 @@ Codex ekran PR'ları: #294 Καλλιέργειες kartları · #296 Χωράφ
 2. ☑ 0001–0034 production'da, `verify_applied` yeşil (run 44799478194, commit ee1dd3a, 2026-11-20).
 3. ☐ Supabase **Advisors** (Security + Performance) temiz.
 4. ☐ Gerçek hesap denemesi yapıldı (RUNBOOK §12, 11 adım).
-5. ☐ Άλλα → Ρυθμίσεις και σύνδεση → «Σύνδεση λογαριασμού: τι λείπει» kartı beş satırda yeşil (veri sorumlusu, çiftlik adı, ΑΦΜ, migration 0028, Advisor).
+5. ☐ Άλλα → Ρυθμίσεις και σύνδεση → «Σύνδεση λογαριασμού: τι λείπει» kartı yeşil: kartta 3 satır (veri sorumlusu, çiftlik adı, ΑΦΜ); altındaki «Για προγραμματιστές» bölümünde 2 satır daha (veritabanı migration kontrolü, Advisor). Toplam 5 satır. Uygulamanın beklediği migration şu an 0041 (`app/src/settings/readiness.ts`).
 6. ☐ Telefonda taze **yedek** alındı.
 7. ☑ «LIVE» = Cloudflare'de 3 genel derleme değişkeni (RUNBOOK §12b); Bora girdi ve yeniden dağıttı (2026-11-20). Kod PR'ı gerekmedi. Giriş ve çiftlik sihirbazı açık; senkron hâlâ kapalı (adım 8).
 8. ☐ Άλλα → Ρυθμίσεις και σύνδεση → «Άνοιγμα συγχρονισμού» (RUNBOOK §13) → «Ο συγχρονισμός είναι ανοιχτός».

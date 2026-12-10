@@ -80,7 +80,7 @@ describe('hata-161: every «→» step in a hint is a real screen name, in the r
       for (const [k, v] of Object.entries(d)) {
         if (!HAS_ARROW.test(v)) continue;
         for (const p of badPaths(v, TREE, name)) problems.push(`${l}:${k} ${p}`);
-        if (!(k in DESTINATIONS)) problems.push(`${l}:${k} has a path but no entry in DESTINATIONS (add where it must lead)`);
+        if (!(k in DESTINATIONS)) problems.push(`${l}:${k} has a path but no entry in DESTINATIONS (edit app/tests/unit/menu-paths.test.ts: add the key to the DESTINATIONS map, with the full path of keys it must lead to)`);
       }
       expect(problems).toEqual([]);
     });

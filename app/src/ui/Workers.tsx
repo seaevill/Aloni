@@ -21,7 +21,7 @@ import { Icon } from './icons/Icon';
 import './WorkerCard';
 import { archiveWorker, unarchiveWorker } from '../workers/card-erase';
 
-/** More → Εργάτες (dv-28, 1/n: v2 cards, one flat row per name): the roster used to say who sprayed. A name only. Add, archive with 5 s undo; real farm only. */
+/** Άλλα → Εργάτες (dv-28, 1/n: v2 cards, one flat row per name): the roster used to say who sprayed. A name only. Add, archive with 5 s undo; real farm only. */
 /** The invitation of one roster worker: only with a live sign-in AND the data controller's details entered (the same gate the server keeps). */
 function Invite({ worker, controller }: { worker: Row; controller: Controller | undefined }) {
   const [email, setEmail] = useState(''); const [state, setState] = useState<'idle' | 'sent' | 'failed'>('idle');
