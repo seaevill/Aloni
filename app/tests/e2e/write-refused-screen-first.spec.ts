@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { REFUSE_WRITE, refuseWrite } from './helpers/refuse-write';
+import { openWorkerView } from './helpers/tabs';
 
 // hata-143 (class c: the screen changed BEFORE the write): the water card (Kc, flow), the harvest pace and the worker's data notice. When the phone's storage refused the write, the card used to show the new value (or fold) as if saved,
 // and on the next opening it was gone (or nothing was said at all). Now the value is shown only once it is written; on a refusal the form stays open with what was typed and says so (the existing «Κάτι πήγε στραβά. Δοκιμάστε ξανά.»).
@@ -88,7 +89,7 @@ test('harvest pace: a refused write shows no estimate, keeps the form and the ty
 test('worker data notice: a refused «Κατάλαβα» says so and the card stays open (it was never confirmed); once the write works the card folds', async ({ page }) => {
   const errors = await demo(page);
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-data-ack')).toBeVisible();
   await refuseWrite(page, { store: 'settings', keyPrefix: 'notice_seen_at:' });
   await page.getByTestId('worker-data-ack').click();

@@ -4,7 +4,7 @@ import { fixClock, installClock } from './helpers/clock';
 import { setup } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 import { REFUSE_WRITE, refuseWrite, rowsOf } from './helpers/refuse-write';
-import { goTab, openOrders, openSettings } from './helpers/tabs';
+import { goTab, openOrders, openSettings, openWorkerView } from './helpers/tabs';
 
 // hata-143c (class c, the rest of the list): the screen changed BEFORE the write, so a refused write lost what the person did without a word. The worker's observation was the worst: the form was cleared first and then
 // `holdAction` was refused, so the note, the kind and the photo were gone. Now each one is changed only after the write, and a refusal keeps what was typed and says so (the existing «Κάτι πήγε στραβά. Δοκιμάστε ξανά.»).
@@ -21,7 +21,7 @@ test('worker observation: a refused write keeps the field, the kind and the note
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-tab-observe').click();
   await page.getByRole('button', { name: 'Κάτω Κάμπος' }).click();
   await page.getByTestId('kind-pest').click();

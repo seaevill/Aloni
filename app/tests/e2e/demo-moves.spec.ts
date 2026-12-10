@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { openOrders } from './helpers/tabs';
+import { openOrders, openWorkerView } from './helpers/tabs';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -14,7 +14,7 @@ test('the Demo moves with the real today: on another day it still has crates in 
   await expect(sheet.getByTestId('sheet-why')).toHaveCount(0);               // not «άγνωστο»: there are logged harvests in the window
   await sheet.getByTestId('sheet-close').click();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-free-job')).toHaveCount(1);
 });
 

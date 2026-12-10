@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab, openSettings } from './helpers/tabs';
+import { goTab, openSettings, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
@@ -56,7 +56,7 @@ for (const table of ['job_spray', 'job_plantings', 'label_uses']) {
 test('worker: an unreadable job_spray table leaves every planting unknown on the worker harvest screen', async ({ page }) => {
   await demo(page, 'job_spray');
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.evaluate(() => { (window as unknown as { __breakRead: boolean }).__breakRead = true; });
   await page.getByTestId('worker-tab-harvest').click();
   await noChipIsFree(page);
@@ -71,7 +71,7 @@ test('worker jobs: an unreadable job_spray table locks every job as «unknown» 
   await loadDemoAndSettle(page, 'demo-season-load');
   await page.evaluate(() => { (window as unknown as { __breakRead: boolean }).__breakRead = true; });
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByRole('button', { name: 'Νίκος' }).click();
   const jobs = page.getByTestId('worker-job');
   await expect(jobs.first()).toBeVisible();

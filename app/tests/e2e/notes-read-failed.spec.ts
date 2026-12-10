@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { openSettings } from './helpers/tabs';
+import { openSettings, openWorkerView } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 import { tapSettled } from './helpers/settle';
 
@@ -51,7 +51,7 @@ test('worker screen: settings unreadable → the error band in the notes box, no
   await demo(page);
   await page.locator('nav.tabs [data-tab="more"]').click();
   await breakReads(page);
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   const notes = page.getByTestId('notes');
   await expect(notes.getByTestId('error-state')).toBeVisible();
   await expect(notes.getByTestId('note-text')).toHaveCount(0);

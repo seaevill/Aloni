@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings, goTab } from './helpers/tabs';
+import { openSettings, goTab, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { pickWorkerLang } from './helpers/worker-lang';
 import { loadDemoAndSettle } from './helpers/demo';
@@ -15,7 +15,7 @@ async function worker(page: Page): Promise<void> {
   await openSettings(page);
   await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
-  await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
+  await goTab(page, 'more'); await openWorkerView(page); await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
 }
 

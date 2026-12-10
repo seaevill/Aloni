@@ -3,13 +3,14 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { pickWorkerLang } from './helpers/worker-lang';
 import { workerView } from './helpers/worker-view';
+import { openWorkerView } from './helpers/tabs';
 
 test('worker jobs, observations and harvest meet the axe gate in Hindi at 375 px', async ({ page }) => {
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await pickWorkerLang(page, 'हिन्दी');
   await expect(page.getByTestId('hi-review')).toBeVisible();
 

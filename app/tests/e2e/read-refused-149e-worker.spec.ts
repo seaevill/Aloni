@@ -3,6 +3,7 @@ import { DEMO_FARM_ID } from '../../src/config';
 import { REFUSE_READ_KEY, refuseReadKey } from './helpers/refuse-write';
 import { confirmMigration0037 } from './helpers/readiness';
 import { holdSettings, releaseSettings } from './helpers/hold-settings';
+import { openWorkerView } from './helpers/tabs';
 
 // hata-149b. The worker screen's «today's repeating jobs»: a refused read of the list is not «none due today». It said nothing and left an unseen rejection, so a worker could not tell «nothing repeats today» from «not read» and could skip the job.
 // Now it says so with the existing «Κάτι πήγε στραβά» band (state.error / state.retry exist in all four languages), and a retry shows the stored job. A resilience test is never retried.
@@ -20,7 +21,7 @@ async function demo(page: Page): Promise<string[]> {
   await expect(page.getByTestId('today-counts')).toBeVisible();
   return errors;
 }
-const openWorker = async (page: Page) => { await page.locator('nav.tabs [data-tab="more"]').click(); await page.getByTestId('open-worker-view').click(); await expect(page.getByTestId('worker-app')).toBeVisible(); };
+const openWorker = async (page: Page) => { await page.locator('nav.tabs [data-tab="more"]').click(); await openWorkerView(page); await expect(page.getByTestId('worker-app')).toBeVisible(); };
 
 test('worker screen: a refused read of the repeating jobs says so (no unseen rejection, not a silent «none»); the retry shows the stored job', async ({ page }) => {
   const errors = await demo(page);

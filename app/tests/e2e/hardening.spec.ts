@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { setup, openHistory, closeHistory } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 import { workerView } from './helpers/worker-view';
@@ -37,7 +37,7 @@ test('demo, OFFLINE: Σήμερα with «Κοπή ανά χωράφι», the reg
     await expect(page.getByTestId('register-line').first()).toBeVisible();
     await bar(page, `register ${lang}`);
     await page.getByTestId('register').getByRole('button').first().click(); // back
-    await page.getByTestId('open-worker-view').click();
+    await openWorkerView(page);
     await expect(page.getByTestId('worker-job').first()).toBeVisible();
     await bar(page, `worker jobs ${lang}`, 72 - 16); // the big buttons are 72 px; the checks below are for the owner bar
     expect(await page.getByTestId('job-done').first().evaluate((e) => e.getBoundingClientRect().height)).toBeGreaterThanOrEqual(72);

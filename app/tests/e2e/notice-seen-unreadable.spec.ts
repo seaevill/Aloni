@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 // hata-142 (safety rule 1 spirit: unknown = the careful side): the worker's «your data» notice is a notice of acceptance, shown until she taps «Κατάλαβα». Whether she did is a device-only setting (`notice_seen_at:<worker id>`).
 // When that single read was refused, the card stayed on its default «seen» (unknown = seen): drawn, but folded, so a worker who never confirmed was not shown it. Unknown now means NOT seen: the card is open. The refusal is also caught.
@@ -22,7 +23,7 @@ async function loadDemo(page: Page): Promise<void> {
 }
 async function enter(page: Page): Promise<void> {
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-data')).toBeVisible();
 }
 async function leaveAndEnter(page: Page): Promise<void> {

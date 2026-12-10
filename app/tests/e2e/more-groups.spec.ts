@@ -13,8 +13,8 @@ test('Άλλα: the same entries minus Παραγγελίες and Πελάτες
   const menu = page.getByTestId('more-menu');
   await expect(menu.locator('h2.menu-group')).toHaveText(['Καθημερινή δουλειά', 'Αναφορές και φωτογραφίες', 'Πληροφορίες']);
   const order = await menu.locator('button.ds-lrow').evaluateAll((els) => els.map((e) => e.getAttribute('data-testid')));
-  expect(order).toEqual(['open-register', 'open-stock', 'open-worker-view', 'open-money', 'open-workers', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']);   // the order the earlier tests fixed: nothing moved, only headings were added and Αποθήκη (is-7) and the settings row (is-9)
-  for (const id of ['open-workers', 'open-money', 'open-stock', 'open-worker-view', 'open-register', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']) await expect(menu.getByTestId(id), id).toBeVisible();
+  expect(order).toEqual(['open-register', 'open-stock', 'open-money', 'open-workers', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']);   // the order the earlier tests fixed: nothing moved, only headings were added and Αποθήκη (is-7) and the settings row (is-9)
+  for (const id of ['open-workers', 'open-money', 'open-stock', 'open-register', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']) await expect(menu.getByTestId(id), id).toBeVisible();
   for (const id of ['open-orders', 'open-customers']) await expect(menu.getByTestId(id), `${id} moved out of Άλλα`).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Επίδειξη (φανταστικά στοιχεία)' })).toHaveCount(0);   // the Demo block lives on the settings screen, not under the menu
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);

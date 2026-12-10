@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 
 // dt-1: things that look broken (design council 2026-11-28, findings 30, 36, 39, 41, 42, 55, 60, 61, 72, 86). One test per finding, all at 375 px on the Demo farm.
@@ -11,7 +11,7 @@ async function demo(page: Page): Promise<string[]> {
   await expect(page.getByTestId('today-counts')).toBeVisible();
   return errors;
 }
-const openWorker = async (page: Page): Promise<void> => { await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await expect(page.getByTestId('worker-app')).toBeVisible(); };
+const openWorker = async (page: Page): Promise<void> => { await goTab(page, 'more'); await openWorkerView(page); await expect(page.getByTestId('worker-app')).toBeVisible(); };
 
 test('30: the hourly weather rows keep the hour and the temperature apart', async ({ page }) => {
   await demo(page);

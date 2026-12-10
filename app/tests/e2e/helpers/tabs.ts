@@ -16,6 +16,12 @@ export async function openSettings(page: Page): Promise<void> {
   await page.getByTestId('open-settings').click();
 }
 
+/** The Demo-only «Προβολή εργάτη» row opens the worker's screen. Starts on the Άλλα menu (the caller has tapped the Άλλα tab); the row is in Ρυθμίσεις και σύνδεση (dv-11b), and this is the one place that knows it. */
+export async function openWorkerView(page: Page): Promise<void> {
+  await page.getByTestId('open-settings').click();
+  await page.getByTestId('open-worker-view').click();
+}
+
 /** Παραγγελίες is the fifth tab of the owner's bar (dv-11): the loads, the dispatch, the store and the crates of the week are on it. */
 export const openOrders = (page: Page): Promise<void> => page.locator('nav.tabs [data-tab="orders"]').click();
 

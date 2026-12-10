@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 
 // hata-24 (meeting 2026-11-30, M22): the floating «ready offline» note («Έτοιμο και χωρίς σήμα») sat on top of the amber Demo strip.
 // The Demo strip must always be visible (safety rule 4): at 320, 375 and 390 px the note and the strip never share a pixel.
@@ -28,7 +28,7 @@ test('the «ready offline» note never covers the Demo strip in the worker view 
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await page.evaluate(() => window.__aloniTest?.offlineReady());
   const note = page.getByTestId('offline-ready');

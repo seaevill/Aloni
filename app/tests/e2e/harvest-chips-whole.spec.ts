@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { fixClock } from './helpers/clock';
 
@@ -44,7 +44,7 @@ test('the owner harvest form shows its chips once, with their locks (never a chi
 test('the worker harvest screen shows its chips once, with their locks', async ({ page }) => {
   await demo(page);
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-tab-harvest').click();
   const seen = await pictures(page);
   expect(seen, 'every different picture of the chips:\n' + seen.join('\n')).toHaveLength(1);

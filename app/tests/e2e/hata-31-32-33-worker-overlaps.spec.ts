@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { pickWorkerLang } from './helpers/worker-lang';
 
 // hata-31 / hata-32 / hata-33 (the worker screen, Demo farm): three things that sat on top of each other. Every check is geometry: bounding boxes, at 320 and 375 px.
@@ -15,7 +15,7 @@ async function openWorker(page: Page, width: number, tab?: 'harvest' | 'observe'
   await page.getByTestId('empty-state').locator('button').nth(1).click();     // the Demo farm
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   if (lang) await pickWorkerLang(page, lang);
   if (tab && tab !== 'jobs') await page.getByTestId(`worker-tab-${tab}`).click();

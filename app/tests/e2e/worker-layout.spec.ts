@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import type { Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { workerView } from './helpers/worker-view';
+import { openWorkerView } from './helpers/tabs';
 
 // The worker's own buttons are 72 px tall (gloves, sun), on a 320, 375 and 390 px phone, in Greek and in Hindi, with no sideways scroll.
 // Rule: every button, chip, summary and input inside the worker app is at least 72 px tall (kurallar 7). Anything under that is listed here WITH its reason.
@@ -14,7 +15,7 @@ async function openWorker(page: Page, width: number) {
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
 }
 

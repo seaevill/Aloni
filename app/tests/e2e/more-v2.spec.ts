@@ -9,7 +9,7 @@ test('More prioritizes the register, then Αποθήκη, with labelled targets 
   const links = page.getByTestId('more-menu').getByRole('button');
   await expect(links.first()).toHaveAttribute('data-testid', 'open-register');
   await expect(links.nth(1)).toHaveAttribute('data-testid', 'open-stock');
-  await expect(links.nth(2)).toHaveAttribute('data-testid', 'open-worker-view');
+  await expect(links.nth(2)).toHaveAttribute('data-testid', 'open-money');
   for (const link of await links.all()) expect((await link.boundingBox())?.height).toBeGreaterThanOrEqual(56);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
   await links.first().click();

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 // ev-26: a free job says what / where first; the page runs my jobs -> open jobs -> notes; one language row; the tray label «Συγκομιδή» is one line.
 for (const width of [320, 375]) {
@@ -9,7 +10,7 @@ for (const width of [320, 375]) {
     await page.getByTestId('empty-state').locator('button').nth(1).click();
     await expect(page.getByTestId('today-counts')).toBeVisible();
     await page.locator('nav.tabs [data-tab="more"]').click();
-    await page.getByTestId('open-worker-view').click();
+    await openWorkerView(page);
     await expect(page.getByTestId('worker-app')).toBeVisible();
 
     // the four languages are folded behind ONE row

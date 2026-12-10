@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { fixClock } from './helpers/clock';
 
@@ -26,7 +26,7 @@ async function openWorker(page: Page): Promise<void> {
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-job').first()).toBeVisible();
   await page.waitForTimeout(500);   // nothing may change after the first picture; the observer lists every change that did
 }

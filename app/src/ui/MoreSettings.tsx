@@ -4,11 +4,11 @@ import { AUTH_ENABLED, DEMO_FARM_ID } from '../config';
 import { t } from '../i18n';
 import { isStandalone } from '../backup/warnings';
 import { BackBar } from './BackBar';
-import { Card } from './ds';
+import { Card, List, Row } from './ds';
 import { Backup } from './Backup';
 import { DemoLoadError, demoLoaded, focusToday, FRAMES, runDemo } from './demoAction';
 import { GoLive } from './GoLive';
-import { tab } from './nav';
+import { tab, workerView } from './nav';
 import { Notifications } from './Notifications';
 import { Readiness } from './Readiness';
 import { SettingsBox } from './SettingsBox';
@@ -60,6 +60,7 @@ export function MoreSettings({ onBack }: { onBack: () => void }) {
         )}
         <p class="ds-muted">{t('more.demoNote')}</p>
       </Card>
+      {activeFarm.value === DEMO_FARM_ID && <List><Row testid="open-worker-view" heading={t('more.workerView')} onClick={() => { workerView.value = ''; }} /></List>}   {/* dv-11b: moved here from the Άλλα menu; Demo only, as before */}
       <Readiness part="owner" />
       <GoLive />
       <p class="muted" data-testid="this-phone">{t('more.thisPhone')}</p>

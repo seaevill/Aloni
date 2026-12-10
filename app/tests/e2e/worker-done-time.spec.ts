@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { athensInput, installClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { TEST_NOW } from '../helpers/clock';
+import { openWorkerView } from './helpers/tabs';
 
 // hata-5 (P0): the end time of a worker's «Έγινε» is the moment of the press, not the moment the screen was opened.
 // PHI/REI count from the end time: a stale end time would open a field too early and write a wrong Μητρώο.
@@ -12,7 +13,7 @@ test('worker «Έγινε»: the end time is the moment of the press, even hours
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.evaluate(() => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction(['job_spray'], 'readwrite'); tx.objectStore('job_spray').clear(); tx.oncomplete = () => done(); }; }));
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   const job = page.getByTestId('worker-job').first();
   await expect(job.getByTestId('job-done')).toBeVisible();   // the screen is open: its clock reading is taken here
   await page.clock.setSystemTime(Date.parse(TEST_NOW) + 4 * 3_600_000);   // four hours pass on the open screen

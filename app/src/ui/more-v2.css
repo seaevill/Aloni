@@ -17,11 +17,10 @@
 .fw-row strong { display:flex; flex-direction:column; min-width:0; font-size:var(--fs-14); }
 .fw-row { display:grid; grid-template-columns:minmax(0,2fr) repeat(4, minmax(0,1fr)); gap:var(--sp-8); align-items:center; min-height:var(--tap); }
 
-/* Άλλα: the menu is three grouped lists (dv-12); 24 px between groups, 8 px between a heading and its list. The worker-view row is the only tinted one. */
+/* Άλλα: the menu is three grouped lists (dv-12); 24 px between groups, 8 px between a heading and its list. The worker-view row (Demo only, now in Ρυθμίσεις και σύνδεση) is the only tinted one. */
 .more-group { margin:0 0 var(--s-6); }
 .more-v2 h2.menu-group { margin:0 0 var(--s-2); padding-inline:var(--s-1); font-size:var(--t-meta); line-height:var(--t-meta-lh); font-weight:700; letter-spacing:var(--ls-h2); color:var(--c-ink-2); }
 .more-v2 [data-testid="open-worker-view"] { background:var(--c-surface-2); }
-.more-v2 [data-testid="open-worker-view"] .more-menu-icon { background:var(--card); }
 
 .more-v2 [data-testid="demo-load"] {
   margin-block-start: var(--sp-12);

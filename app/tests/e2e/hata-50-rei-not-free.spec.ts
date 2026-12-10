@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings, goTab } from './helpers/tabs';
+import { openSettings, goTab, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -67,7 +67,7 @@ test('owner harvest form: chips on a re-entry field carry the re-entry wording (
 test('worker harvest tab: same chips, same wording', async ({ page }) => {
   await season(page);
   const parcels = await reiParcels(page);
-  await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
+  await goTab(page, 'more'); await openWorkerView(page); await page.getByRole('button', { name: 'Νίκος' }).click();
   await page.getByTestId('worker-tab-harvest').click();
   const chips = page.getByTestId('harvest-chip');
   await expect(chips.filter({ hasText: 'Επανείσοδος' }).first()).toBeVisible();

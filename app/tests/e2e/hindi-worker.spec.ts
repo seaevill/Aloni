@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 // T12: the worker view in Hindi: crop names have a Hindi name beside the Greek one, the dose reads «0,2»-style (comma) and no Greek sentence appears outside elements marked lang="el".
 test('worker view in Hindi: crop names «पालक · Σπανάκι», dose with the Greek comma', async ({ page }) => {
@@ -8,7 +9,7 @@ test('worker view in Hindi: crop names «पालक · Σπανάκι», dose 
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByRole('button', { name: 'हिन्दी' }).first().click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect(page.getByTestId('worker-dose').first()).toBeVisible();
   expect(await page.getByTestId('worker-dose').first().innerText()).toMatch(/\d,\d/);
@@ -28,7 +29,7 @@ test('worker view in Hindi: the repeating-jobs heading comes from Hindi keys, no
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByRole('button', { name: 'हिन्दी' }).first().click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   const box = page.getByTestId('rec-today');
   await expect(box).toBeVisible();
   const heading = await box.locator('h2').innerText();

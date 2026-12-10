@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 // D13: the share card. Owner only; a preview of one 1080 x 1350 PNG made on the phone; the share sheet or a download; no network request at all; the handle is optional and off by default.
 test('owner: share icon on Σήμερα -> preview (1080 x 1350) -> download fallback; nothing leaves the phone', async ({ page, baseURL }) => {
@@ -42,7 +43,7 @@ test('the worker view has no share button; a farm with nothing yet has none eith
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect(page.getByTestId('share-open')).toHaveCount(0);
 });

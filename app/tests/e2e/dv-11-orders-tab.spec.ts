@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { openOrders, openSettings } from './helpers/tabs';
+import { openOrders, openSettings, openWorkerView } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-11 (design v2): Παραγγελίες is the fifth owner tab (loads board, dispatch, store, 7-day crates, customers); Άλλα loses two rows; workers never get the tab, nor customer names or prices.
@@ -62,7 +62,7 @@ test('a worker never sees the owner bar, the Παραγγελίες tab or a cus
   await page.getByTestId('orders-file').setInputFiles(FILE);
   await expect(page.getByTestId('dispatch')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
+  await openWorkerView(page); await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await page.evaluate(() => { location.hash = '#/demo/orders'; });                 // typing the owner's address does not open the owner's screens
   await page.waitForTimeout(300); await expect(page.getByTestId('worker-app')).toBeVisible();

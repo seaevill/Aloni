@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup, spray, openHistory } from './helpers/farm';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 
 // hata-12 (meeting 2026-11-30, M09 / R7): a double tap on a save button wrote two rows in six more places (the shared useSubmit guard was missing). Each test taps the button twice in one moment and counts the rows the tap left behind.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -30,7 +30,7 @@ test('notes for tomorrow (worker phone): a double tap on «Προσθήκη» ad
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('note-text').fill('Να φέρουμε κλούβες');
   await page.getByTestId('note-add').dblclick();
   await expect(page.getByTestId('note')).toHaveCount(1);

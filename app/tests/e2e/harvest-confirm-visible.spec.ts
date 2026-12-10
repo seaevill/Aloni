@@ -1,6 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings } from './helpers/tabs';
+import { openSettings, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -60,7 +60,7 @@ for (const size of SIZES) {
     test(`worker (W2): «Καταγράφηκαν 12 κλούβες – Σπανάκι» is in the viewport right after the save`, async ({ page }) => {
       await seasonDemo(page);
       await page.locator('nav.tabs [data-tab="more"]').click();
-      await page.getByTestId('open-worker-view').click();
+      await openWorkerView(page);
       await expect(page.getByTestId('worker-app')).toBeVisible();
       const ack = page.getByTestId('worker-data-ack');
       if (await ack.count()) await ack.click();
