@@ -1,6 +1,6 @@
 # Golden rule fixtures (Demo farm only)
 
-These files turn the prototype's 10 alerts and 7 recommendations (`reference/prototype/data.json`) into machine-readable test cases for the rules engine. They also cover the QA-REPORT lessons as negative cases. One JSON file holds one case. Built 2026-11-17, before M3. The test `app/tests/unit/golden.test.ts` checks the shape of every case and RUNS the ones the engine has code for (9 of 27 on 2026-11-19; the rest are skipped and counted in docs/STATUS.md); see `docs/milestones/golden-fixtures.md`.
+These files turn the prototype's 10 alerts and 7 recommendations (`reference/prototype/data.json`) into machine-readable test cases for the rules engine. They also cover the QA-REPORT lessons as negative cases. One JSON file holds one case. Built 2026-11-17, before M3. The test `app/tests/unit/golden.test.ts` checks the shape of every case (none is skipped) and RUNS a subset; `packages/rules-core/tests/golden.test.ts` RUNS the cases listed in `LANDED` (22 of 28 on 2026-12-10; the other 6 are pending until their rule is built, and are counted in docs/STATUS.md). The app test derives these numbers from `LANDED.length` and the files and fails when this README or STATUS drifts; see `docs/milestones/golden-fixtures.md`.
 
 **All data is fictional Demo-farm data** (CLAUDE.md safety rule 4). Nothing here may be imported into Bora's real farm. Label values come from the prototype and are illustrative. The `synthetic_inputs` blocks hold TEST-ONLY values; they must never be used as label data.
 
@@ -12,7 +12,7 @@ These files turn the prototype's 10 alerts and 7 recommendations (`reference/pro
 | derived (1) | `REI-after-r01-spray`: re-entry after the R01 spray |
 | negative (10) | `NEG-P0-1-dose-never-rounded`, `NEG-P0-2-phi-lot-not-supply`, `NEG-P0-3-sow-not-on-flagged-parcels`, `NEG-unsigned-rule-info-only`, `NEG-PHI-no-label-row-blocks`, `NEG-PHI-no-end-time-blocks`, `NEG-REG-exclude-unregistered-beds`, `NEG-ROT-unknown-group`, `NEG-N-shared-valve`, `NEG-FROST-thaw-during-phi` |
 
-18 cases need `synthetic_inputs`: hourly weather, sun times, cloud cover, topo class, covers, valve map, planned or draft jobs, job times, worker tasks, or label target/max_apps/min_interval.
+20 cases need `synthetic_inputs`: hourly weather, sun times, cloud cover, topo class, covers, valve map, planned or draft jobs, job times, worker tasks, or label target/max_apps/min_interval.
 
 ## Schema (`schema_version: 1`)
 
