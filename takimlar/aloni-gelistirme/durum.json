@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-03",
+  "guncelleme": "2026-12-10",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -237,12 +237,12 @@
       "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-09",
-        "sonuc": "Birleşen maddeler: (1) işçi «Έχουν γίνει» sıra testi #1224 (a297356); (3) farm-crops reddedilen okuma + çapraz kimlik testi #1231 (453a9cc); (4) en uzun doz/birim 320–390 px koruma testi #1230 (e6e984f); ek madde (6) işçi yazı tabanı koruması (--worker-hi-text birim testi + 15/17 px kaçış sondası, #1232 bekçi NIT 1–2) #1233. Kalan: (2) PLAN §8 #30 metni; (5) Ρυθμίσεις geçici ikinci birincil düğme testi + dt-6-icons data-tone; ek: dv-22 spec başlığı «newestFirst … not asserted here» artık eski (#1224 NIT).",
-        "pr": 1233
+        "sonuc": "Altı madde birleşti: (1) işçi «Έχουν γίνει» sıra testi #1224; (2) PLAN §8 #30 / S13b metni hata-65 sırasıyla #1237 (e27eaa9); (3) farm-crops reddedilen okuma + çapraz kimlik testi #1231; (4) en uzun doz/birim 320–390 px koruma testi #1230; (5) Ρυθμίσεις'te yedek sorusunun geçici ikinci birincil düğmesi tam listeyle sabitlendi (demo-load + backup-confirm-yes; silme düğmesi hiçbir durumda birincil değil) ve dt-6-icons'ta «Λείπει» çipi data-tone=warn #1242 (dd5359d); (6) işçi yazı tabanı koruması #1233. Kalan küçük not (dv-22 spec başlığı eskimiş) bakim-1210'a taşındı.",
+        "pr": 1242
       },
       "gosterim": false
     },
@@ -314,6 +314,78 @@
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "bora-bekliyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "bakim-1209",
+      "baslik": "[Belge] RUNBOOK ve STATUS menü yolları uygulamayla aynı olsun: giriş «Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση», hazırlık kartı ve §13 yolları da «Ρυθμίσεις και σύνδεση» altında.",
+      "kaynak": "#1235 bekçi NIT 2 ve #1236 bekçi NIT 1–2 (2026-12-09)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1236 (ff8e7e5, ikinci çağrıda RUNBOOK 170/233 de eklendi) ve #1238 (6a29542; RUNBOOK 14 + STATUS 36 satır). Denetimde bulunan ekran metni hatası hata-161 oldu. CLAUDE.md:44 örnek yolu Bora'nın dosyası; dokunulmadı (bekleyen_kararlar).",
+        "pr": 1238
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-161",
+      "baslik": "[Metin] Ekrandaki yol tarifleri olmayan ekranları gösteriyordu: ready.vat «ΑΦΜ (Άλλα → Μητρώο ψεκασμών)» (böyle bir ekran yok), golive.backup «(Άλλα → αντίγραφο)» ve ui.install.warning ara adımı atlıyordu; en ve tr de aynı.",
+      "kaynak": "#1238 bekçisinin ayrı bulgusu; council/3-details.md madde 10 (2026-12-09)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1239 (5fb9cd1). ready.vat «ΑΦΜ (Άλλα → Αρχείο ψεκασμών (προσχέδιο))», yedek yolu «Άλλα → Ρυθμίσεις και σύνδεση → Αντίγραφο δεδομένων» (el, en, tr; tr'de 3 ek düzeltme). Yeni menu-paths.test.ts: metindeki her «→» yolu gerçek menü adlarından geçmeli. Yalnız mevcut ekran adları kullanıldı. İç içe parantez sorusu Bora'da.",
+        "pr": 1239
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-161b",
+      "baslik": "[Metin, test] menu-paths testi iç içeliği, bitişi ve «->» oklarını da denetlesin; aynı hata sınıfındaki tomorrow.noimport (en/tr) ve açıklama satırları düzelsin.",
+      "kaynak": "#1239 bekçi NIT 1–3 (2026-12-09)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1240 (73da06d). Test artık hiyerarşi haritası ve DESTINATIONS listesiyle her yolun gerçek bir ekranda bittiğini, adımların doğru iç içe olduğunu ve «->» oklarını denetliyor. tr/en tomorrow.noimport «Siparişler → Mevcut kasalar» / «Orders → Available crates». main.tsx, golive.ts, BackupConfirm, CustomerOrderLines, Customers, nav açıklamaları düzeldi; council notu güncellendi. Kalan açıklama kaymaları bakim-1210'da. Hintçe taranmıyor (Bora).",
+        "pr": 1240
+      },
+      "gosterim": false
+    },
+    {
+      "id": "hata-162",
+      "baslik": "[Güvenlik gösterimi] Hintçe işçi ekranında ilk görünümde ilaç kartının doz satırı alt çubuğun altında kalıyor; görmek için kaydırmak gerekiyor (dv-32 sonrası). Doz değeri ve biçimi değişmez; yalnız yerleşim. Hintçe doz yazı boyu sorusu Bora'da (bekleyen_kararlar 2026-12-09 dv-32).",
+      "kaynak": "#1232 bekçi notu (2026-12-09)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "bakim-1210",
+      "baslik": "[Bakım, küçük] Eskimiş açıklama ve başlıklar: Workers.tsx:24, Photos.tsx:35, SettingsBox.tsx:12, Backup.tsx:55, SignIn.tsx:20, Notifications.tsx:43 açıklamalarındaki kısa menü yolları; dv-22 spec başlığı «newestFirst … not asserted here» (#1224 artık iddia ediyor); docs/STATUS.md 215 «beş satırda yeşil» ve «migration 0028» ile 71 «sync'i kapat»; council/2-flows.md:300 S13b'ye «yerine geçti» notu; menu-paths testi DESTINATIONS'ta satırı olmayan ipucunda düzenlenecek dosyayı söylesin. Her satır koddan doğrulanır; kod davranışı değişmez.",
+      "kaynak": "#1240 NIT 1+3, #1238 NIT 1–2, #1224 NIT, #1237 notu (2026-12-09)",
+      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": false
@@ -4272,12 +4344,12 @@
       "onay": "Bora, 28 Kasım 2026: değerlendirme sonucu alınacak kararları ekibe bıraktı (sorma)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-09",
-        "sonuc": "1. parça birleşti: #1225 (333e816). Lot artık kendiliğinden seçilmiyor (tek lot olsa bile); «Δεν ξέρω» kutusu 44 px, satır ≥ 56 px; seçilen bitki için imzalı etiketli ürünler önde, gübreler «Λίπασμα» grubunda (yalnız sıra, hiçbir ürün seçili değil). Bedel: lot seçilmezse stok hareketi yok; uyarı satırı yeni Yunanca ister (Bora). Kalan 2. parça: hesaplanan miktar düğmesi («Χρήση 1,16 l») ve yapışkan çubuğun ilk satırları örtmesi. Süreç: geliştirici kendi dalında force-push yaptı (kural dışı, zarar yok).",
-        "pr": 1225
+        "sonuc": "İki parça birleşti. 1/2 #1225 (333e816): lot kendiliğinden seçilmiyor, «Δεν ξέρω» 44 px, imzalı etiketli ürünler önde, gübreler ayrı grupta. 2/2 #1241 (61fbf9a): hesaplanan toplam miktar bir düğmede («1,16 kg»), dokununca parti miktarına yazılır; yalnız doz, birim, alan ve parti biliniyor, birimler uyuyor ve «Δεν ξέρω» kapalıyken görünür; uygulama kendisi doldurmaz; aria-describedby ipucu satırına bağlı; alan bilinmiyorsa düğme yok (kaçış testi). Yapışkan çubuk ilk satırları örtmüyor (ölçüldü). Düğmede fiil yok: «Χρήση» sözlükte yok (Bora).",
+        "pr": 1241
       }
     },
     {
@@ -4509,9 +4581,13 @@
       "onay": "Bora, 28 Kasım 2026: araştırma sonucu gerekli görülen özellikleri sormadan eklemeye yetki verdi",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-09",
+        "sonuc": "Birleşti: #1235 (4683726), ikinci çağrıda. RUNBOOK §21 «İşçinin ilk günü» (Türkçe, 10 dakika): önce işçinin telefonunda Demo, sonra gerçek çiftlik; her adım uygulamada yürünerek doğrulandı. İlk tur RED: taslak «bastığın her şey 10 saniye geri alınır» diyordu; yalnız «Έγινε» ve «Παρατήρηση» 10 sn geri alınır, hasat «Καταγραφή» kesin (hata-160). Demo silme için «geri alınabilir» notu da yanıltıcıydı, çıkarıldı.",
+        "pr": 1235
+      }
     },
     {
       "id": "ar-5a",
@@ -5700,17 +5776,21 @@
     "2026-12-09 · hata-159 (#1228): «+» düğmesi «Κοπή» düğmelerinden de kaçsın mı (o sütunda yer yok; «+» o bölgede sola geçebilir), yoksa kısa çakışma kabul mü?",
     "2026-12-09 · hata-160 (#1229): hasat kaydını düzeltme/iptal için SQL değişikliği (yeni migration, kırmızı test, bağımsız denetim) hazırlanıp Bora'ya sunulsun mu?",
     "2026-12-09 · dv-32 (#1232): (1) Hintçe işçi ekranında 18 px yazı, tasarım ölçeğinin (34·28·20·17·16·14) dışında; yalnız işçi ekranı için kabul mü? (2) Hintçe doz satırı 17 px, çevresi 18 px; doz da 18 px olsun mu (dt-10 testi ayrıca değişir)?",
-    "2026-12-09 · hata-158 (#1228): açık bekleme (tutulan) listesi için ayrı yükseklik bütçesi konsun mu (bugün +32…+89 px ölçülmüyor)?"
+    "2026-12-09 · hata-158 (#1228): açık bekleme (tutulan) listesi için ayrı yükseklik bütçesi konsun mu (bugün +32…+89 px ölçülmüyor)?",
+    "2026-12-09 · ev-40 (#1241): hesaplanan miktar düğmesinde yalnız «1,16 kg» yazıyor. Başına «Χρήση» eklensin mi? «Χρήση» sözlükte yok; önce sözlüğe girmeli.",
+    "2026-12-09 · hata-161 (#1239): ΑΦΜ ipucu «ΑΦΜ (Άλλα → Αρχείο ψεκασμών (προσχέδιο))» iç içe parantezli. Böyle kalsın mı, yoksa kısa «Αρχείο ψεκασμών» mı (menü satırının adı da değişir)?",
+    "2026-12-09 · bakim-1209: CLAUDE.md:44 örnek yolu «Άλλα → Σύνδεση» eskimiş; doğrusu «Άλλα → Ρυθμίσεις και σύνδεση → Σύνδεση». CLAUDE.md Bora'nın dosyası; onaylarsa düzeltilir.",
+    "2026-12-09 · hata-161b (#1240): Hintçe worker.data.full hâlâ Yunanca kök «Άλλα → जानकारी» içeriyor. Hintçe metin Bora'nın kararı."
   ],
   "gunluk": {
     "tarih": "2026-12-09",
-    "kod_isi": 19,
-    "not": "Sağ kolun sayımı (record95 #1219'dan bu kayda, 9 Aralık gündüzü): 14 yeni geliştirici PR'ı (#1220–#1233) + 5 düzeltme turu (#1220, #1221, #1222, #1226, #1227). Hepsi bağımsız denetimli; ilk çağrıda RED 4. Zamanlayıcının günlük sınırı (yogun_mod) zamanlayıcı koşularına aittir."
+    "kod_isi": 30,
+    "not": "Sağ kolun sayımı (9 Aralık tüm gün): 22 yeni geliştirici PR'ı (#1220–#1233, #1235–#1242) + 8 düzeltme turu (#1220, #1221, #1222, #1226, #1227, #1235, #1236, #1241). Hepsi bağımsız denetimli; ilk çağrıda RED 5. 15:32Z'den gece yarısına kadar iş yapılmadı (sağ kol durdu, kilidi tuttu). Zamanlayıcının günlük sınırı (yogun_mod) zamanlayıcı koşularına aittir."
   },
   "son_kosu": {
-    "tarih": "2026-12-08",
+    "tarih": "2026-12-09",
     "is": "sağ kol etkileşimli oturum (Bora: «Hepsini su saniyeden itibaren baslat yetki senin»)",
-    "sonuc": "10 PR birleşti (#1192, #1194, #1196, #1197, #1199, #1200, #1201, #1202, #1204, #1205); #1193, #1195, #1198 Bora'yı bekliyor; #1203 düzeltmede; dv-30 ve dv-24 sürüyor."
+    "sonuc": "9 Aralık: #1220–#1242 arası 23 PR birleşti (biri kayıt: #1234);#1193, #1195, #1198 Bora'yı bekliyor; 15:32Z–00:05Z boşluk (sağ kol durdu ve kilidi tuttu, zamanlayıcı da durdu); 10 Aralık 00:06Z'de yeniden başladı (ev-17)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

@@ -316,3 +316,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-09 (#1229) Görev metnindeki bir mekanizmanın veri modelinde gerçekten var olup olmadığını şema, phone-columns ve migration'larla doğrula.
 - 2026-12-09 (#1232) Geliştiricinin yükseklik sayılarını aynı derlemede kendin tekrarla; tekrarlanamazsa yaz.
 - 2026-12-09 (genel) Paylaşılan scratchpad kökünde joker silme yapma; yalnız kendi adlandırdığın klasörü kaldır. Kayıt dosyalarına yazma girişimi yok; sayaçları sağ kol tutar.
+- 2026-12-09 (#1235) Bir kılavuzun her vaadini (geri alma, kalıcılık) uygulamada dene; kullanıcıyı yanlış güvene sokan cümle MUST'tır.
+- 2026-12-09 (#1236) Bir yol düzeltmesinde aynı eski metnin depodaki diğer yerlerini de ara ve ayrı iş olarak yaz.
+- 2026-12-09 (#1238) Belge denetiminde ekrandaki metinlerin de aynı yolu gösterip göstermediğine bak; ekran metni hatası ayrı iştir.
+- 2026-12-09 (#1241) Bir «gösterilmez» koşulu listedeyse her biri için kaçış testi iste; ekran okuyucunun çıplak sayı duyup duymadığını kontrol et.
