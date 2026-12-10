@@ -15,7 +15,7 @@ interface Tree { [key: string]: Tree }
 const TREE: Tree = {
   'more.title': {                                                       // the «Άλλα» tab (More.tsx)
     'register.open': {}, 'tab.stock': {}, 'ui.money.open': {}, 'workers.open': {}, 'photos.title': {}, 'more.info': {},
-    'more.settings': { 'backup.title': {} },                            // MoreSettings.tsx renders <Backup/> whose heading is backup.title
+    'more.settings': { 'more.workerView': {}, 'backup.title': {} },     // MoreSettings.tsx: the Demo-only row «Προβολή εργάτη» (dv-11b) and <Backup/> whose heading is backup.title
   },
   'ui.tab.orders': { 'ui.cust.open': {}, 'orders.title': {} },          // the «Παραγγελίες» tab (OrdersTab.tsx, nav.ts)
 };

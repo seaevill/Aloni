@@ -25,11 +25,12 @@ test('the version line under Άλλα stays one line, and the page the same heig
       const idEl = document.querySelector<HTMLElement>('[data-testid="build-id"]')!;
       const p = idEl.parentElement!;
       const lead = p.firstChild as Text;
+      // NBSP is written as \u00a0 (not typed) so it cannot be lost in an edit: the app's date has U+00A0 between day, month and year, and the variants below must too
       // the text before the date: the real line minus a trailing «<day> <month> <year> · » (a date-less build has none)
-      const base = lead.data.replace(/\d+ \S+ \d{4} · $/, '');
+      const base = lead.data.replace(/\d+\u00a0\S+\u00a0\d{4} · $/, '');
       const out: { key: string; lines: number; p: number; page: number; text: string }[] = [];
       for (let m = 0; m < 12; m++) {
-        const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Athens' }).format(new Date(Date.UTC(2026, m, m === 1 ? 28 : 30, 12))).replace(/ /g, ' ');
+        const date = new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Europe/Athens' }).format(new Date(Date.UTC(2026, m, m === 1 ? 28 : 30, 12))).replace(/ /g, '\u00a0');
         for (const id of ids) {
           lead.data = `${base}${date} · `; idEl.textContent = id;
           const r = document.createRange(); r.selectNodeContents(p);
