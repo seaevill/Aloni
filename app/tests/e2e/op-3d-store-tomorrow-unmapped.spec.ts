@@ -1,3 +1,4 @@
+import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
 import { TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
@@ -62,3 +63,15 @@ test('unchanged: no order at all for tomorrow (import loaded) still reads 0, unk
   await expect(page.getByTestId('store-tomorrow-unmapped')).toHaveCount(0);
   expect(errors).toEqual([]);
 });
+
+for (const width of [375, 320]) {
+  test(`the mixed line (crops + unlinked note) has no horizontal overflow at ${width} px and axe finds nothing serious`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    const errors = await farmWithOrders(page, { '2026-11-21': { p1: 5, p4: 3, p2: 10 } });
+    await expect(page.getByTestId('store-tomorrow-unmapped')).toBeVisible();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBe(0);
+    const { violations } = await new AxeBuilder({ page }).analyze();
+    expect(violations.filter(({ impact }) => impact === 'serious' || impact === 'critical').map(({ id }) => id)).toEqual([]);
+    expect(errors).toEqual([]);
+  });
+}
