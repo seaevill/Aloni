@@ -24,29 +24,13 @@ export function moveLocalOwnerRecords(db: AppDB, farm: string, now = new Date().
   return run;
 }
 async function move(db: AppDB, farm: string, now: string): Promise<boolean> {
-  if ((await db.settings.get(MARK(farm))) !== undefined) return false;
-  const customers = ((await db.settings.get(`customers:${farm}`))?.value as LocalCustomer[] | undefined) ?? [];
-  for (const c of customers) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, now, c.id); if (r.ok) { await put(db, 'customers', r.row, 'insert');  } }
-  const orders = (await db.settings.get(ordersKey(farm)))?.value as KlouvesOrders | undefined;
-  const map = ((await db.settings.get(mapKey(farm)))?.value as Record<string, string> | undefined) ?? {};
-  const crops = await db.crops.where('farm_id').equals(farm).toArray();
-  if (orders?.days) {
-    for (const [day, byClient] of Object.entries(orders.days)) {
-      for (const [client, items] of Object.entries(byClient)) {
-        if (!client.startsWith('own:')) continue;
-        for (const [product, qty] of Object.entries(items)) {
-          const slug = map[product] ?? '';
-          const crop = crops.find((c) => c.slug === slug);
-          const r = crop ? buildCustomerOrder({ customerId: client.slice(4), cropId: String(crop.id), crates: String(qty), day }, farm, now, crypto.randomUUID()) : undefined;
-          if (r?.ok) { await put(db, 'customer_orders', r.row, 'insert');  }
-        }
-      }
-    }
-    const days: NonNullable<KlouvesOrders['days']> = {};
-    for (const [day, byClient] of Object.entries(orders.days)) { const keep = Object.fromEntries(Object.entries(byClient).filter(([c]) => !c.startsWith('own:'))); if (Object.keys(keep).length > 0) days[day] = keep; }
-    const weeks = weeksOf(days);            // the week totals are rebuilt from what is left (own entries gone)
-    await putLocal(db, ordersKey(farm), { ...orders, days, weeks, clients: (orders.clients ?? []).filter((c) => !c.id.startsWith('own:')), products: orders.products.filter((p) => !p.id.startsWith('own-crop:')) });
+  const first = (await db.settings.get(MARK(farm))) === undefined;
+  if (first) {
+    const customers = ((await db.settings.get(`customers:${farm}`))?.value as LocalCustomer[] | undefined) ?? [];
+    for (const c of customers) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, now, c.id); if (r.ok) { await put(db, 'customers', r.row, 'insert');  } }
   }
+  await moveOwnLines(db, farm, now);        // op-3a (B7): every run, not only the first: a line that could not be written stays in the file and follows as soon as it can
+  if (!first) return false;
   const workers = await db.workers.where('farm_id').equals(farm).toArray();
   for (const w of workers) {
     const card = (await db.settings.get(`worker_card:${farm}:${String(w.id)}`))?.value as { surname?: string; phone?: string } | undefined;
@@ -56,6 +40,38 @@ async function move(db: AppDB, farm: string, now: string): Promise<boolean> {
   }
   await putLocal(db, MARK(farm), now);
   return true;
+}
+
+/** op-3a (B7): an own order line leaves the local file ONLY in the same transaction that writes its server row, so a line is never in neither place and never in both. A line that cannot be written yet (the crop row is not on this phone, or the row builder refuses it)
+ * stays in the file and is tried again on the next run; the transaction is the only guard against a second copy, so a retry never makes one. The Κλούβες import part of the file is left untouched. */
+async function moveOwnLines(db: AppDB, farm: string, now: string): Promise<void> {
+  const orders = (await db.settings.get(ordersKey(farm)))?.value as KlouvesOrders | undefined;
+  if (!orders?.days) return;
+  const map = ((await db.settings.get(mapKey(farm)))?.value as Record<string, string> | undefined) ?? {};
+  const crops = await db.crops.where('farm_id').equals(farm).toArray();
+  const hasOwn = Object.values(orders.days).some((d) => Object.keys(d).some((c) => c.startsWith('own:'))) || (orders.clients ?? []).some((c) => c.id.startsWith('own:')) || orders.products.some((p) => p.id.startsWith('own-crop:'));
+  if (!hasOwn) return;                      // nothing of this phone's own in the file: the Κλούβες import (its weekly totals too) is not touched
+  const days: NonNullable<KlouvesOrders['days']> = {};
+  for (const [day, byClient] of Object.entries(orders.days)) {
+    const byClientKept: Record<string, Record<string, number>> = {};
+    for (const [client, items] of Object.entries(byClient)) {
+      if (!client.startsWith('own:')) { byClientKept[client] = items; continue; }
+      const left: Record<string, number> = {};
+      for (const [product, qty] of Object.entries(items)) {
+        const slug = map[product] ?? '';
+        const crop = crops.find((c) => c.slug === slug);
+        const r = crop ? buildCustomerOrder({ customerId: client.slice(4), cropId: String(crop.id), crates: String(qty), day }, farm, now, crypto.randomUUID()) : undefined;
+        if (r?.ok) await put(db, 'customer_orders', r.row, 'insert'); else left[product] = qty;
+      }
+      if (Object.keys(left).length > 0) byClientKept[client] = left;
+    }
+    if (Object.keys(byClientKept).length > 0) days[day] = byClientKept;
+  }
+  const clientsUsed = new Set(Object.values(days).flatMap((d) => Object.keys(d)));
+  const productsUsed = new Set(Object.values(days).flatMap((d) => Object.values(d).flatMap((i) => Object.keys(i))));
+  const weeks = weeksOf(days);            // the week totals are rebuilt from what is left (moved own entries gone)
+  const next = { ...orders, days, weeks, clients: (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') || clientsUsed.has(c.id)), products: orders.products.filter((p) => !p.id.startsWith('own-crop:') || productsUsed.has(p.id)) };
+  if (JSON.stringify(next) !== JSON.stringify(orders)) await putLocal(db, ordersKey(farm), next);          // a run that moved nothing and changed nothing writes nothing
 }
 function weeksOf(days: NonNullable<KlouvesOrders['days']>): KlouvesOrders['weeks'] {
   const weeks: Record<string, Record<string, number>> = {};

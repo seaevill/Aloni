@@ -23,7 +23,12 @@ export async function loadOrders(db: AppDB, farmId: string): Promise<{ orders: K
     let merged: KlouvesOrders = o ?? { products: [], weeks: {}, skipped: 0, days: {}, clients: [] };
     for (const r of orders) {
       const c = customers.find((x) => x.id === r.customer_id); const crop = crops.find((x) => x.id === r.crop_id);
-      if (!c || c.deleted_at || !crop) continue;
+      if (!c || c.deleted_at) continue;
+      if (!crop) {                                                  // op-3a (B6): the crop row is not on this phone (yet): the order is NOT dropped. It goes in under a product with no crop link, so the board's existing «not counted» note (orders.unmapped / tomorrow.unmapped, «δεν μετριέται» on the load card) names it
+        const lost = addCustomerOrder(merged, {}, { customerId: String(c.id), customerName: String(c.name), slug: `?${String(r.crop_id)}`, cropName: String(r.crop_id), day: String(r.for_day), crates: String(r.crates_str) });
+        if (lost.ok) merged = lost.orders;                          // lost.map is NOT taken: a link for this product must not exist
+        continue;
+      }
       const added = addCustomerOrder(merged, m, { customerId: String(c.id), customerName: String(c.name), slug: String(crop.slug), cropName: String(crop.name ?? crop.slug), day: String(r.for_day), crates: String(r.crates_str) });
       if (added.ok) { merged = added.orders; m = added.map; }
     }
