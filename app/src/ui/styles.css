@@ -318,8 +318,9 @@ html[data-sun] .card, html[data-sun] .row { border-color:var(--fg); }
 .seg.big button[data-testid^="kind-"] { display:flex; align-items:center; justify-content:center; gap:var(--sp-8); }
 [data-testid="worker-app"] { --fs-14:var(--fs-16); --fs-meta:var(--fs-16); }
 :lang(hi) [data-testid="worker-app"] .card:not(.worker-data, .worker-done) { padding-block:var(--sp-8); margin-block-end:var(--sp-8); }   /* Hindi at 18 px: the cards keep a little less air so the page stays within its 2 000 px (dv-22) */
-:lang(hi) [data-testid="worker-app"] h2 { margin-block-start:var(--sp-12); }
-:lang(hi) [data-testid="hi-review"] { line-height:1.25; }
+:lang(hi) [data-testid="worker-app"] h2 { margin-block:var(--sp-8) var(--sp-4); }   /* hata-162: Hindi 18 px headings keep less air above and below, so the spray card's dose line is above the bottom bar in the first view (320/375/390 px); text, sizes and order are untouched */
+:lang(hi) [data-testid="worker-app"] h3 { margin-block:var(--sp-6) var(--sp-4); }
+:lang(hi) [data-testid="hi-review"] { line-height:1.25; margin-block:var(--sp-8); }
 [data-testid="worker-app"] [data-testid="note"] { display:flex; flex-wrap:wrap; column-gap:var(--sp-8); }   /* a note: the text on its own row, its day and «from a worker» share the next one (one line less per note) */
 [data-testid="worker-app"] [data-testid="note"] > span { flex:1 0 100%; }
 [data-testid="worker-app"] [data-testid="note"] > small { display:inline-block; }
