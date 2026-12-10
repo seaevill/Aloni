@@ -9,6 +9,7 @@
     "preview": "vite preview --port 4173",
     "typecheck": "tsc --noEmit",
     "e2e": "playwright test",
+    "ui-scan": "npm run build && playwright test -c ui-scan.config.ts",
     "test": "vitest run"
   },
   "dependencies": {
