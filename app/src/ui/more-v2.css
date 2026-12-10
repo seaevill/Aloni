@@ -35,3 +35,7 @@
   align-content: center;
   min-block-size: var(--tap);
 }
+
+/* q-3f: the version line (name · version · date · build id) is ONE line for every date and build id, in every language, at 375 px: at 16 px the long Greek months («Φεβρουαρίου», «Σεπτεμβρίου») with a wide id needed a second line,
+   so the height of Άλλα moved by 23 px with every merge that touched the app. 14 px (the smallest size the app allows) fits the worst combination with room to spare; tests/e2e/q-3f-version-line.spec.ts measures all of them. */
+.more-v2 .build-line { font-size: var(--fs-meta); }

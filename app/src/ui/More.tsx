@@ -87,7 +87,7 @@ export function More() {
           <button key={l} aria-pressed={lang.value === l} onClick={() => setLang(l)}>{LANG_META[l].label}</button>
         ))}
       </div>
-      <p class="muted">{(() => {
+      <p class="muted build-line">{(() => {
         // the build id (a hex hash) is its own element, so a test can tell it from a word (q-3e)
         const [before, id, after] = splitBuildId(t('more.version', { v: BUILD_DATE ? `${formatDayYear(BUILD_DATE)} · ${BUILD_ID}` : BUILD_ID, name: APP_NAME_EL }), BUILD_ID);
         return id ? <>{before}<span data-testid="build-id">{id}</span>{after}</> : before;
