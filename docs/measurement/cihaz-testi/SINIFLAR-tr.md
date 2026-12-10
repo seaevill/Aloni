@@ -19,10 +19,10 @@
 
 **BİLİNMEYEN:** Bora'nın ve işçilerin telefon modelleri. Cevap için tek bilgi yeter: model adı (kişisel veri sayılmaz). Cevaba göre, hangi sınıf gerçekten önemli, o netleşir.
 
-## 2. Otomatik testlerin kanıtladığı
+## 2. Otomatik testlerin ölçtüğü ve gösterdiği
 
 - **KANIT:** CI, WebKit motoruyla 375×667 dokunmatik görünüm penceresinde çalışır (`app/playwright.config.ts:3-10`). WebKit, Safari'nin motoruyla aynı ailedir; iPhone'un kendisi değildir.
-- **KANIT:** `ui-scan` 320/375/390/430/768 genişliklerinde taşma, 44 px'ten küçük dokunma hedefi, küçük yazı, axe erişilebilirlik ve sayfa yüksekliğini ölçer, ekran görüntüsü kaydedebilir (`app/tools/ui-scan.spec.ts:14`).
+- **KANIT:** `ui-scan` 320/375/390/430/768 genişliklerinde yalnızca **ölçüp bildirir** (geçti/kaldı demez): taşma, 44 px'ten küçük dokunma hedefi, küçük yazı, axe erişilebilirlik ve sayfa yüksekliğini ölçer, ekran görüntüsü kaydedebilir (`app/tools/ui-scan.spec.ts:14`).
 - **KANIT:** Sayfa `viewport-fit=cover` ile açılır (`app/index.html:5`); güvenli alan (`safe-area-inset`) CSS'te kullanılır (`app/src/ui/styles.css`, `app/src/ui/ds/ds.css`); uygulama `standalone` açılır (`app/vite.config.ts:39`).
 
 ## 3. Otomatik testlerin görmediği

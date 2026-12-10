@@ -11,14 +11,15 @@ Otomatik testlerimiz telefon değil, bilgisayardaki bir tarayıcı motoruyla ça
 - **Hintçe işçi ekranı:** aynı iPhone'da, Demo içinde. Gerçek işçi telefonu gerekmez.
 
 ## Ne kadar sürer
-- iPhone turu: **yaklaşık 20 dakika** (11 adım).
+- iPhone turu: **yaklaşık 18 dakika** (11 adım).
 - Android turu: **yaklaşık 8 dakika**, ayrı bir gün/telefon olabilir (5 adım).
 - İsteğe bağlı adımlar (Ε1–Ε6: yeni sürüm güncellemesi, gece yarısı, büyük yazı, tarlada güneş/eldiven…) 20 dakikaya sayılmaz.
 
 ## Ne yapacaksın
 Yunanca liste `CHECKLIST-el.md` dosyasında. Her adımda: hangi telefon, hangi ekran, ne yapılacak, **«αναμενόμενο:»** (ne görmelisin) ve ne göndereceksin yazar. Ekran yazıları uygulamadakiyle aynıdır. Sıra önemine göredir: önce verinin ve tarla giriş kilidinin güvenliği (ilaçlamadan sonra «Μην μπείτε στο χωράφι…»), sonra bugünkü değişiklikler, sonra gerisi.
 
-**Her şey Demo çiftlikte olur** (üstte «Επίδειξη – φανταστικά στοιχεία» şeridi). Gerçek çiftliğine hiçbir şey yazılmaz. Şerit görünmeyen ekran görüntüsünü gönderme.
+**Her şey Demo çiftlikte olur** (üstte «Επίδειξη – φανταστικά στοιχεία» şeridi). Gerçek çiftliğine hiçbir şey yazılmaz. Şerit görünmeyen ekran görüntüsünü gönderme. Göndermeden önce ekran görüntüsünün üst durum çubuğunu (saat, operatör, bildirimler) ve görünen bildirimleri **kırp**.
+İşçi ekranı adımları (Α3, Β3, Γ2) yalnızca **okuma**dır: «Έγινε» düğmesine basılmaz, yeni kayıt oluşmaz.
 
 ## Sağ kola ne göndereceksin
 Sohbette, adım numarasıyla kısa cevap: «Α1 ΟΚ, Α2 ΟΚ, Α3 ΔΕΝ ΟΚ (ekran görüntüsü)». Seçenekler: **ΟΚ**, **ΔΕΝ ΟΚ**, **ΔΕΝ ΤΟ ΕΙΔΑ**. Bir şey farklıysa **kendin düzeltme**: ekran görüntüsü ve adım numarası yeter. Bazı adımlarda beklenen sonuç «bilinmiyor» yazar; orada gördüğünü bir cümleyle anlat, doğru ya da yanlış diye bir şey yok.
