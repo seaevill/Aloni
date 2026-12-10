@@ -46,7 +46,7 @@ export function loadsDay(now: Date): { day: string; isToday: boolean } {
 export type LoadsPick = 'today' | 'tomorrow';
 const pickedDay = (now: Date, pick: LoadsPick): { day: string; isToday: boolean } => { const today = athensToday(now) ?? ''; return pick === 'today' ? { day: today, isToday: true } : { day: nextDay(today), isToday: false }; };
 
-type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord> };
+export type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord> };
 /** hata-110: the last read, per farm. Σήμερα shows its loads line again after every save (the form replaces the whole screen); a line that started empty and appeared 0.2 s later pushed everything below it down by its height. The screen now starts from the last read and the re-read replaces it in place. */
 let lastLoads: { farm: string; ver: number; data: LoadsData } | undefined;
 /** The orders import, the destinations and the store outs of this farm; undefined only until the very first read. Re-read when the data changes; Σήμερα keeps one mounted (`useLoadsData()`) so the form's save can wait for it. */
@@ -68,7 +68,10 @@ export function useLoadsData(): LoadsData | undefined {
 
 /** The loads from the Κλούβες import of THIS farm; undefined until it is read. The Athens clock moves the day (and the 12:00 switch) by itself. */
 export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
-  const data = useLoadsData();
+  return useLoadsOf(useLoadsData(), rows, pick);
+}
+/** The same, from a read the caller already holds (hata-150: Παραγγελίες reads once and gives it to the board and to the dispatch). */
+function useLoadsOf(data: LoadsData | undefined, rows: LoadRows, pick?: LoadsPick): Loads | undefined {
   const [tick, setTick] = useState(Date.now());
   useEffect(() => { const id = setInterval(() => setTick(Date.now()), 60_000); return () => clearInterval(id); }, []);
   if (!data) return undefined;
@@ -118,13 +121,16 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
 const InlineFrame = ({ heading, children }: { heading: string; children?: ComponentChildren; icon?: unknown; onClose?: unknown; testid?: string }) => <section data-testid="loads-panel"><h2>{heading}</h2>{children}</section>;
 
 /** The board of the day's loads: the sheet the Σήμερα line opens, or (inline) the first block of the Παραγγελίες tab. */
-export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
+export function LoadsSheet(props: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
+  return <LoadsView {...props} data={useLoadsData()} />;
+}
+export function LoadsView({ close, id, inline = false, data }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean; data: LoadsData | undefined }) {
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const unreadable = anyFailed(crops, plantings, links, sprays, labels);      // hata-129: a failed read is an answer («unknown»), not a reason to draw nothing
   const ready = (unreadable || (crops.rows && plantings.rows && links.rows && sprays.rows && labels.rows)) && (harvests.rows || harvests.failed);   // hata-137: job_harvest that could not be read is an answer too (the error band below), not a sheet that draws nothing
   const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [], unreadable };
   const [pick, setPick] = useState<LoadsPick | undefined>(id === 'today' ? 'today' : undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it; the sheet id «today» (the «Φόρτωση σήμερα» button of the B preview) opens today's board whatever the hour
-  const loads = useLoads(rows, pick);
+  const loads = useLoadsOf(data, rows, pick);
   if (!ready || !loads) return null;
   if (harvests.failed) {   // hata-137: the cut and store numbers come from job_harvest: unread, they are not drawn as «0»; the error band says so
     const today = pick === undefined ? loadsDay(new Date()).isToday : pick === 'today';
