@@ -17,3 +17,5 @@ packages/rules-core/coverage/
 
 # ev-53: the report written by npm run ui-scan (app/)
 app/ui-scan.md
+# op-7: optional screenshots from UI_SCAN_SHOTS=1 npm run ui-scan
+app/ui-scan-shots/
