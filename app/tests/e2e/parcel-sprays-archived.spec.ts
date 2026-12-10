@@ -3,7 +3,7 @@ import { iphone } from './helpers/iphone';
 import { setup, spray } from './helpers/farm';
 
 // Review follow-up S6 (docs/reviews/team/2026-11-25-independent-504-507.md), reshaped by dv-20: the separate «Τελευταίοι ψεκασμοί» list is gone, the sprayings are lines of the one Χρονολόγιο.
-// A spraying of an ARCHIVED planting is no longer left out and explained: it stays in the Χρονολόγιο with its crop name and the tag «αρχειοθετημένη φυτεία» (the same tag the sowing and harvest lines carry).
+// A spraying of an ARCHIVED planting is no longer left out and explained: it stays in the Χρονολόγιο with its crop name and the tag «αρχειοθετημένη φύτευση» (the same tag the sowing and harvest lines carry).
 const archiveAllPlantings = (page: Page) => page.evaluate(() => new Promise<void>((ok, bad) => {
   const o = indexedDB.open('aloni'); o.onerror = () => bad(new Error('open'));
   o.onsuccess = () => {
@@ -31,14 +31,14 @@ test('a spraying of an archived planting stays in the Χρονολόγιο with 
   const line = page.getByTestId('timeline').locator('[data-testid="timeline-event"][data-kind="spray"]');
   await expect(line).toHaveCount(1);
   await expect(line).toContainText('Σπανάκι');                              // the crop it was sprayed on
-  await expect(line).not.toContainText('αρχειοθετημένη φυτεία');            // current planting: no tag
+  await expect(line).not.toContainText('αρχειοθετημένη φύτευση');            // current planting: no tag
   await expect(page.getByTestId('detail-spray')).toHaveCount(0);
   await archiveAllPlantings(page);
   await page.reload();
   await openParcel(page);
   await expect(line).toHaveCount(1);                                        // the history keeps what happened
   await expect(line).toContainText('Σπανάκι');
-  await expect(line).toContainText('αρχειοθετημένη φυτεία');
+  await expect(line).toContainText('αρχειοθετημένη φύτευση');
   await expect(page.getByTestId('detail-sprays-archived')).toHaveCount(0);
   expect(errors).toEqual([]);
 });

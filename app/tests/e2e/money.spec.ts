@@ -56,7 +56,7 @@ test('Ταμείο: a double tap on save writes one row, the note is capped and 
   await page.getByTestId('money-amount').fill('10');
   await page.getByTestId('money-cat-fuel').click();
   await expect(page.getByTestId('money-note')).toHaveAttribute('maxlength', '80');
-  await expect(page.getByText('Μην γράφεις ονόματα ή τηλέφωνα.')).toBeVisible();
+  await expect(page.getByText('Μην γράφετε ονόματα ή τηλέφωνα.')).toBeVisible();
   await page.getByTestId('money-save').dblclick();
   await expect(net).toHaveText('282,60 €');                                          // 292,60 − 10,00 once, not twice
 });
