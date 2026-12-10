@@ -16,7 +16,8 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": false
+      "gosterim": false,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "op-3",
@@ -28,11 +29,12 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": false
+      "gosterim": false,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "op-4",
-      "baslik": "[Kullanılabilirlik] Παραγγελίες: yer değiştiren düğmeler ve uzun sayfa (375 px'te yaklaşık 5.133 px, ev-53 ölçümü). Mevcut çözümler #1129 (hata-146) ve #1257 (hata-150) ile kalıcı gezinme çözümü (ör. ekranı bölümlere ayıran sabit bir seçici) ölçülerek karşılaştırılır: kayma px'i, sayfa boyu, sık işlerin dokunma sayısı, 320/375/390/430 px resimleri. Öneri ve önizleme Bora'ya; Bora seçmeden birleşmez. Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
+      "baslik": "[Kullanılabilirlik] Παραγγελίες: yer değiştiren düğmeler ve uzun sayfa (375 px'te yaklaşık 5.133 px, ev-53 ölçümü). Mevcut çözümler #1129 (hata-146; Bora'nın andığı) ve #1257 (hata-150; sağ kol ekledi, aynı sorun) ile kalıcı gezinme çözümü (ör. ekranı bölümlere ayıran sabit bir seçici) ölçülerek karşılaştırılır: kayma px'i, sayfa boyu, sık işlerin dokunma sayısı, 320/375/390/430 px resimleri. Öneri ve önizleme Bora'ya; Bora seçmeden birleşmez. Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
       "kaynak": "Bora 2026-12-10 (sohbet): «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION» madde 4",
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 4: «Sipariş ekranındaki yer değiştiren düğmeleri ve uzun sayfa problemini çöz. #1129 için mevcut çözüm ile kalıcı navigasyon çözümünü karşılaştır.»",
       "sahip": "aloni-gelistirme",
@@ -40,7 +42,8 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "op-2",
@@ -52,7 +55,8 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "op-5",
@@ -64,11 +68,12 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "op-6",
-      "baslik": "[Test] ALONI Virtual Farm = uygulamanın Demo çiftliği (gerçek veritabanı yok, Demo ayrı kalır): uçtan uca operasyon testleri. Bir çiftlik günü: sipariş → kesim → hasat → depo → yükleme/sevkiyat; ilaçlama → REI/PHI → bekleme; işçi görevi → tamamlama → sahibin ekranı. Sayılar op-3 değişmezleriyle doğrulanır (iki kez sayım yok, bilinmeyen sıfır değil). Her test önce kırmızı kanıt (bir değişmez bozulunca yakalıyor mu). Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
+      "baslik": "[Test] ALONI Virtual Farm (sağ kol yorumu, Bora'nın onayı bekleniyor: uygulamanın Demo çiftliği; Bora'nın sözü: gerçek veritabanı kullanılmaz): uçtan uca operasyon testleri. Bir çiftlik günü: sipariş → kesim → hasat → depo → yükleme/sevkiyat; ilaçlama → REI/PHI → bekleme; işçi görevi → tamamlama → sahibin ekranı. Sayılar op-3 değişmezleriyle doğrulanır (iki kez sayım yok, bilinmeyen sıfır değil). Her test önce kırmızı kanıt (bir değişmez bozulunca yakalıyor mu). Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
       "kaynak": "Bora 2026-12-10 (sohbet): «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION» madde 6",
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 6: «ALONI Virtual Farm içerisinde uçtan uca operasyon testlerini oluştur. Gerçek veritabanını kullanma.»",
       "sahip": "aloni-gelistirme",
@@ -76,11 +81,12 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": false
+      "gosterim": false,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "op-7",
-      "baslik": "[Doğrulama] 320, 375, 390 ve 430 px görsel doğrulama: npm run ui-scan'e 430 px eklenir; önemli her değişiklikte önce/sonra resmi. Gerçek iPhone Safari/PWA ve Android cihaz test planı: Bora'nın telefonda çalıştıracağı Yunanca kontrol listesi + Türkçe özet (ne, hangi sırayla, ne görmeli). Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
+      "baslik": "[Doğrulama] 320, 375, 390 ve 430 px görsel doğrulama: (sağ kol önerisi) npm run ui-scan'e 430 px eklenir; önemli her değişiklikte önce/sonra resmi. Gerçek iPhone Safari/PWA ve Android cihaz test planı: Bora'nın telefonda çalıştıracağı Yunanca kontrol listesi + Türkçe özet (ne, hangi sırayla, ne görmeli). Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
       "kaynak": "Bora 2026-12-10 (sohbet): «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION» madde 7",
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 7: «320, 375, 390 ve 430 piksel genişliklerinde görsel doğrulama yap. Gerçek iPhone Safari/PWA ve Android cihaz testlerini ayrıca planla. Her önemli değişiklik için önce/sonra kanıtı üret.»",
       "sahip": "aloni-gelistirme",
@@ -88,7 +94,8 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": false
+      "gosterim": false,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "op-8",
@@ -100,11 +107,12 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": false
+      "gosterim": false,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "op-9",
-      "baslik": "[Demo] Ticari demo için isteğe bağlı, en fazla 120 saniyelik rehberli çiftlik turu: yalnız Demo çiftlikte, kullanıcı başlatır ve kapatır, izleme yok. Önce adım adım senaryo (hangi ekran, kaç saniye, ne anlatılıyor) ve önizleme; yeni Yunanca metin Bora'nın kararı. Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
+      "baslik": "[Demo] Ticari demo için isteğe bağlı, en fazla 120 saniyelik rehberli çiftlik turu: (sağ kol önerisi, güvenlik kuralları 4 ve 5'ten) yalnız Demo çiftlikte, kullanıcı başlatır ve kapatır, izleme yok. Önce adım adım senaryo (hangi ekran, kaç saniye, ne anlatılıyor) ve önizleme; yeni Yunanca metin Bora'nın kararı. Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
       "kaynak": "Bora 2026-12-10 (sohbet): «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION» madde 9",
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 9: «Ticari demo için en fazla 120 saniyelik isteğe bağlı rehberli çiftlik senaryosu hazırla.»",
       "sahip": "aloni-gelistirme",
@@ -112,7 +120,8 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
     },
     {
       "id": "ar-1a",
@@ -4917,10 +4926,10 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 23)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. ar-1b'nin SQL tarafı; op-3'ten sonra yeniden değerlendirilir."
     },
     {
       "id": "dv-35",
@@ -4929,11 +4938,11 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 6)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 6): «Φως ημέρας» siyah-beyaz çerçeve modu, Σήμερα üst çubuğunda tek dokunuşla açılır; içerikte koyu dolgu yalnız «όχι κοπή / όχι είσοδος» (papers/3-design.md §4.1: marka yeşili yalnız uygulama çubuğunda ve seçili sekmede kalır). gosterim: önce Bora'ya resimle gösterilir, gorsel_onay olmadan birleşmez."
+      "not": "★ (madde 6): «Φως ημέρας» siyah-beyaz çerçeve modu, Σήμερα üst çubuğunda tek dokunuşla açılır; içerikte koyu dolgu yalnız «όχι κοπή / όχι είσοδος» (papers/3-design.md §4.1: marka yeşili yalnız uygulama çubuğunda ve seçili sekmede kalır). gosterim: önce Bora'ya resimle gösterilir, gorsel_onay olmadan birleşmez. op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. Büyük görünüm değişikliği."
     },
     {
       "id": "dv-36",
@@ -4942,11 +4951,11 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 7)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 7): Φυτά, Χωράφια'nın içine girer (üstte «ανά χωράφι | ανά καλλιέργεια»), yeni «Αρχείο» sekmesi (Ψεκασμοί, Συγκομιδές, Αποθήκη, Ταμείο). Αποθήκη 27 Kasım 2026'da Bora'nın seçimiyle alt çubuktan Άλλα altına taşınmıştı (PR #638); şimdi «Αρχείο»ya girer, eski adresler çalışır. dv-11 ve dv-21 önizlemelerinden sonra (YONETICI.md «Preview scope and dependencies»); ilişki ilk dilimde PLAN.md'ye yazılır. gosterim: önce Bora'ya resimle gösterilir."
+      "not": "★ (madde 7): Φυτά, Χωράφια'nın içine girer (üstte «ανά χωράφι | ανά καλλιέργεια»), yeni «Αρχείο» sekmesi (Ψεκασμοί, Συγκομιδές, Αποθήκη, Ταμείο). Αποθήκη 27 Kasım 2026'da Bora'nın seçimiyle alt çubuktan Άλλα altına taşınmıştı (PR #638); şimdi «Αρχείο»ya girer, eski adresler çalışır. dv-11 ve dv-21 önizlemelerinden sonra (YONETICI.md «Preview scope and dependencies»); ilişki ilk dilimde PLAN.md'ye yazılır. gosterim: önce Bora'ya resimle gösterilir. op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. Sekme yapısının yeniden kurulması; op-2/op-4 gezinme karşılaştırmasıyla birlikte yeniden değerlendirilir."
     },
     {
       "id": "dv-37",
@@ -4955,11 +4964,11 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 8)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true,
-      "not": "★ (madde 8): tek «+», açılınca 4 seçenek (Ψεκασμός, Συγκομιδή, Δουλειά, Παρατήρηση). 28 Kasım 2026'da Bora tercih belirtmemişti ve çift düğme + yüzen «+» kalmıştı; 30 Kasım'da ★ onaylandı, «cevap kalsın ise madde kapanır» koşulu düştü. gosterim: önce Bora'ya resimle gösterilir."
+      "not": "★ (madde 8): tek «+», açılınca 4 seçenek (Ψεκασμός, Συγκομιδή, Δουλειά, Παρατήρηση). 28 Kasım 2026'da Bora tercih belirtmemişti ve çift düğme + yüzen «+» kalmıştı; 30 Kasım'da ★ onaylandı, «cevap kalsın ise madde kapanır» koşulu düştü. gosterim: önce Bora'ya resimle gösterilir. op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. Ekleme yolunun yeniden kurulması; op-2 ile birlikte yeniden değerlendirilir."
     },
     {
       "id": "tp-11",
@@ -4968,10 +4977,10 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 21)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 21): okuma için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 21): okuma için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. Yeni SQL özelliği."
     },
     {
       "id": "tp-12",
@@ -4980,10 +4989,10 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 15)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 15): «Δεν έγινε» için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 15): «Δεν έγινε» için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. Yeni SQL özelliği."
     },
     {
       "id": "tp-14",
@@ -5076,10 +5085,10 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 16)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "★ (madde 16a). Belge kuralının yasal dayanağı doğrulanmadı (işçi bildirisi); karar Bora'nın. KKD satırı bu işe dahil değil (★ yok, bekleyen_kararlar). SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»)."
+      "not": "★ (madde 16a). Belge kuralının yasal dayanağı doğrulanmadı (işçi bildirisi); karar Bora'nın. KKD satırı bu işe dahil değil (★ yok, bekleyen_kararlar). SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. Yeni SQL özelliği."
     },
     {
       "id": "tp-22",
@@ -6017,7 +6026,7 @@
   },
   "erteleme_op10": {
     "tarih": "2026-12-10",
-    "neden": "Bora 2026-12-10 madde 10 (yukarıda). Büyük özellik maddeleri (yaklaşık 150–250 satır, yeni ekran ya da yeni akış) bekletildi; tasarım taşıma (dv-27, dv-28), hata, güvenlik ve bakım maddeleri sürer.",
+    "neden": "Bora 2026-12-10 madde 10 (yukarıda). Büyük özellik maddeleri (yaklaşık 150–250 satır, yeni ekran ya da yeni akış), büyük yeniden kurulum maddeleri (dv-35, dv-36, dv-37) ve yeni SQL özellikleri (ar-1d, tp-11, tp-12, tp-21) bekletildi; tasarım taşıma (dv-27, dv-28), hata, güvenlik ve bakım maddeleri ile küçük Bora kararı maddeleri (tp-14, tp-15, tp-18, tp-19) sürer. Hangi maddenin «büyük» sayıldığı sağ kolun okuması; Bora değiştirebilir.",
     "maddeler": [
       "ar-1b",
       "ar-1c",
@@ -6028,7 +6037,14 @@
       "tp-8",
       "tp-22",
       "ar-21",
-      "ev-49"
+      "ev-49",
+      "ar-1d",
+      "dv-35",
+      "dv-36",
+      "dv-37",
+      "tp-11",
+      "tp-12",
+      "tp-21"
     ],
     "geri_donus": "op-1…op-8 bitince sağ kol listeyi Bora'ya sunar; Bora onaylayınca durum yeniden «sirada»."
   }
