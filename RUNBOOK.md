@@ -376,3 +376,21 @@ select count(*) as suspicious_groups, coalesce(sum(n - 1), 0) as extra_rows
 9. **Gerçek çiftliğe geçiş:** §12b yapıldıysa §12c'deki adımlar.
 10. **Gerçek ile Demo farkı:** gerçekte **«✗ Δεν έγινε»** ve **«Έξοδος»** yoktur; işçi yalnızca kendi işlerini görür.
 **İşçi için tek cümle:** «Έγινε» ve «Παρατήρηση» 10 saniye içinde geri alınır. Hasat «Καταγραφή» geri alınmaz: sayıyı yazmadan önce bir daha bak; emin değilsen bana sor. Konumunu izlemiyoruz.
+
+## 22. op-1 Adım 0: güvenlik PR'larından önce kontrol (salt okunur; sen çalıştırırsın)
+**Neden:** #922 (0043) ve #973 (0044) yüklenmeden önce üretimde tam olarak hangi migration'ların olduğunu görmek için. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`), isim göstermez. **Nerede:** Supabase dashboard → **SQL Editor** → yapıştır → **Run**.
+
+```sql
+select (select max(version) from supabase_migrations.schema_migrations) as last_recorded,
+       (select count(*) from supabase_migrations.schema_migrations) as recorded_count,
+       (select md5(prosrc) from pg_proc where oid = to_regprocedure('public.apply_one(jsonb)')) as apply_one_md5,
+       (select md5(prosrc) from pg_proc where oid = to_regprocedure('public.apply_ops(jsonb)')) as apply_ops_md5,
+       (select md5(prosrc) from pg_proc where oid = to_regprocedure('public.accept_invitation()')) as accept_invitation_md5,
+       exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'farm_members' and column_name = 'closed_by_roster') as m0043_column,
+       exists (select 1 from information_schema.columns where table_schema = 'public' and table_name = 'applied_ops' and column_name = 'seq') as m0044_column,
+       to_regclass('public.field_cuts') is not null as field_cuts_exists;
+```
+**Bana gönder:** çıkan tek satırı (hepsi sayı/harf; sır yok). **Beklenen (0042 yüklü, 0043 henüz yok):** `last_recorded` = `0042`, `field_cuts_exists` = true, `m0043_column` = false, `m0044_column` = false, `apply_one_md5` = `895aade3be9d5c2302d69eb0c3fb1ab2`, `apply_ops_md5` = `8b7dd9b50a0012f36801b0b7e2035a65`, `accept_invitation_md5` = `6102d75af23bc67542cdf93d373439e4`.
+- `last_recorded` = `0041` ya da `field_cuts_exists` = false → **0042 yüklü değil**; ilk yüklemede 0042 de gidecek. Haber ver, başlama.
+- Herhangi bir md5 farklıysa ya da `m0043_column`/`m0044_column` zaten true ise → **DUR**, satırı gönder.
+- Diğer iki kontrol: **§17** (bağı kopmuş işçi) ve **§18** (kimin erişimi kapanacak); onları da çalıştırıp sayıları gönder.

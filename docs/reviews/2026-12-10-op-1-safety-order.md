@@ -9,7 +9,7 @@ Labels on every claim:
 - **ESTIMATE**: my reasoning. It can be wrong; the label says what would settle it.
 - **UNKNOWN**: I could not establish it; the label says what would settle it.
 
-Base of all comparisons: `origin/main` = `3c90e1ac` (EVIDENCE: `git rev-parse origin/main`). Local database: PostgreSQL 16.15 + PostGIS 3.4 (EVIDENCE: `select version()`, `select postgis_version()`); the CI `sql` job uses the image `postgis/postgis:16-3.4` (EVIDENCE: `.github/workflows/ci.yml:148`), so the major versions match. The production Postgres major version is UNKNOWN (settle: Supabase dashboard, Project Settings, Infrastructure).
+Base of all comparisons: `origin/main` = `3c90e1ac` when the analysis ran; main is now `518fd604` (docs-only commits since, no fact here is affected) (EVIDENCE: `git rev-parse origin/main`). Local database: PostgreSQL 16.15 + PostGIS 3.4 (EVIDENCE: `select version()`, `select postgis_version()`); the CI `sql` job uses the image `postgis/postgis:16-3.4` (EVIDENCE: `.github/workflows/ci.yml:148`), so the major versions match. The production Postgres major version is UNKNOWN (settle: Supabase dashboard, Project Settings, Infrastructure).
 
 ## 0. Summary
 
@@ -37,10 +37,10 @@ main (migrations 0001-0042 in the repo; production state of 0042: see UNKNOWN U1
  +-- #979  conflict shows what was typed   [app only]
  |
  |   after 0044 is applied (same SQL chain, one at a time, numbers not yet taken):
- +-- hata-90  worker observation fix  -> 0045 (derived from 0044's apply_one; red test on branch 1203-hata-90-observation-red)
+ +-- hata-90  worker observation fix  -> 0045 PROPOSED (derived from 0044's apply_one; red test on branch 1203-hata-90-observation-red)
  |      v
  +-- hata-126 re-send rejected worker observations (phone; needs hata-90 APPLIED)
- +-- ev-46    applied_ops read scope -> 0046 (its item text still says 0043: stale; must not be 0043)
+ +-- ev-46    applied_ops read scope -> 0046 PROPOSED (its item text still says 0043: stale; must not be 0043)
 
  #1085 hata-143h  (phone only, no SQL)  -- independent of all of the above;
         same files as #1195 (ar-6a) and #1107 (Customers.tsx): textual overlap only
@@ -164,16 +164,20 @@ Only two open PRs carry migration files: #922 (0043) and #973 (0044). EVIDENCE: 
 
 Rules behind it: one SQL PR at a time (Bora, «birer birer»); migration files apply in filename order; a PR that merges on main with an unapplied file ahead of it makes the next `db push` apply both, so every step ends with «applied and verified» before the next merge (ESTIMATE for the out-of-order behaviour of CLI 2.122.1, EVIDENCE for «applies everything pending» from the workflow header); the sağ kol and the team never merge `supabase/**` and never apply.
 
-| Step | What | Must be true before | Who | Verified by | Rollback |
+**No down scripts exist.** The repo has no «down» migration for any of these. #922's undo is a NEW file (0045 or higher) described in its PR body and tested only inside `m24` S-08 in a rolled-back transaction. #973's undo exists only as text in the file header and PR body and is untested. So the last column of the table below is not a button: it says what Bora does, what the team must write and test FIRST, and what does NOT come back by itself. Step 1 side effect: archiving a worker, and 0043's apply-time backfill for people already archived, takes their planned jobs off them (`jobs.assigned_to` cleared, `worker_id` kept, `updated_at` touched), as RUNBOOK §18 says. That cannot be undone automatically; a rollback does not hand the jobs back.
+
+**Numbers are proposals.** 0045 and 0046 are proposals only: other queued SQL items (hata-136, hata-160, ar-1d, tp-11, tp-12, tp-21) may take numbers first. Each SQL PR takes the next number after the last APPLIED one, one SQL PR at a time.
+
+| Step | What | Must be true before | Who | Verified by | If it goes wrong (NO down scripts exist) |
 |---|---|---|---|---|---|
 | 0 | Read-only pre-flight, nothing changes | nothing | Bora runs SQL A, RUNBOOK §18 and §17 (below), sends the numbers (not names) | SQL A returns the expected state; §18 lists only people who really left | n/a |
-| 1 | **#922 (0043)**: merge, dry-run, apply | step 0 done and sane; a Supabase backup exists; the merge commit of main is green (`check`, `sql`, Workers Builds) | Bora | SQL B after apply: 3 triggers, function present, `memberships_closed_by_archive` equals the §18 list size, §18 now returns 0 rows; workflow `verify_applied` green | new file ≥ 0045 from the PR body; does not re-open anyone |
-| 2 | **#973 (0044)**: refresh branch (resolve `ev38.sh`/`run.sh`), new bekçi + Codex on the LAST commit, merge, dry-run, apply | step 1 applied and verified; no other SQL PR open (turn #973 into a draft until then) | developer refreshes; Bora merges and applies | SQL C: `apply_one` contains `conflict:`, `applied_ops.seq` exists, `note_op_seq` exists; `verify_applied` green. Nothing visible changes on phones | new file re-creating `apply_one` (0012) and `apply_ops` (0010) |
+| 1 | **#922 (0043)**: merge, dry-run, apply | step 0 done and sane; a Supabase backup exists; the merge commit of main is green (`check`, `sql`, Workers Builds) | Bora | SQL B after apply: 3 triggers, function present, `memberships_closed_by_archive` equals the §18 list size, §18 now returns 0 rows; workflow `verify_applied` green | Bora does nothing alone. The team must first write and test a NEW file (≥ 0045; sketch in the PR body). NOT coming back: re-opened memberships, and the planned jobs taken off archived workers (`assigned_to` cleared) |
+| 2 | **#973 (0044)**: refresh branch (resolve `ev38.sh`/`run.sh`), new bekçi + Codex on the LAST commit, merge, dry-run, apply | step 1 applied and verified; no other SQL PR open (turn #973 into a draft until then) | developer refreshes; Bora merges and applies | SQL C: `apply_one` contains `conflict:`, `applied_ops.seq` exists, `note_op_seq` exists; `verify_applied` green. Nothing visible changes on phones | The team must first write and test a NEW file (header text only, untested today) re-creating `apply_one` (0012) and `apply_ops` (0010). Until then phones keep working without the check |
 | 3 | **#975**: refresh (resolve `engine.ts`, settle D-05, resolve `run.sh`), add a CI step that runs the PG-backed phone test (G8), Codex requested, bekçi on the new head; then merge | step 2 applied and verified (0044 live); all CI green on the refreshed head | developer; Bora merges (contains `supabase/tests`) | after the app deploy: two phones edit one parcel offline, the second shows the red «changed on another phone» line, first change kept (Bora's iPhone test, to be written by the sağ kol) | revert merge; no Dexie schema change |
 | 4 | **#979** | step 3 merged | developer; glossary yes from Bora (U5) | e2e `live-sync-marks` green; Bora sees «Αυτό που είχατε γράψει» after a conflict | revert merge |
 | 5 | hata-94 sentence on the archive notice | step 1 applied | developer | read the notice on a phone | revert |
 | A | **#1085** (parallel track, app only) | Bora decides: option 1 (harden only the test helper, ≥ 10 WebKit repeats) or option 2 (close the PR). CI green on the final head, bekçi ONAY on the head | developer; Bora merges | `write-refused-orders-once` 10/10 in WebKit | revert |
-| 6 | hata-90 → 0045 (and its red test from branch `1203-hata-90-observation-red`), then hata-126, then ev-46 → 0046 | steps 1-2 applied; the migration is derived from 0044's `apply_one` and its guard uses 0044's new md5 | developer; Bora merges and applies, one at a time | each has its own SQL C-style check | each its own |
+| 6 | hata-90 → 0045 PROPOSED (and its red test from branch `1203-hata-90-observation-red`), then hata-126, then ev-46 → 0046 PROPOSED | steps 1-2 applied; the migration is derived from 0044's `apply_one` and its guard uses 0044's new md5 | developer; Bora merges and applies, one at a time | each has its own SQL C-style check | each its own |
 
 Why this order. #922 is first because it closes the only hole that exposes data and the ledger today, it is review-complete on its head, it merges with main cleanly and my local full-suite run on the merge is green (EVIDENCE §3.1). #973 second because its file needs a refresh anyway and it must come after the lower number. #975/#979 last because they need 0044 live and they are the only ones with real rework. #1085 is independent; it can move in parallel only because it contains no SQL.
 
@@ -232,7 +236,7 @@ If any md5 differs, do NOT start: the migration would stop by itself (its guard)
 
 **RUNBOOK §18 and §17** (already in the repo, read-only; run them before step 1): §18 lists the workers whose access 0043 will close; if someone still works, do not start. §17 counts workers whose account link is missing (the G3 case).
 
-**SQL B: after step 1.** Expected: `trigger_function` true, `triggers = 3`; `memberships_closed_by_archive` equals the number of people §18 listed; and re-running §18 returns no rows.
+**SQL B: after step 1.** Expected: `trigger_function` true, `triggers = 3`; `memberships_closed_by_archive` equals the number of DISTINCT ACCOUNTS in the §18 list (not its row count); and re-running §18 returns no rows.
 ```sql
 select to_regprocedure('private.workers_access_follow()') is not null as trigger_function,
        (select count(*) from pg_trigger where tgrelid = 'public.workers'::regclass and not tgisinternal
@@ -262,7 +266,7 @@ No production check can see #1085 (phone-local data) or measure past ev-38 overw
 | U6 (B) | Whether the Supabase plan has a restorable backup / point-in-time recovery, and the production Postgres major version (my tests ran on 16). | Supabase dashboard, Database, Backups and Infrastructure |
 | U7 | Whether a merge to main triggers an automatic production deploy of the web app (Workers Builds check names a `production` target). If yes, merging #975/#979/#1085 is itself the publish action (ANAYASA madde 1: Bora's decision). | Bora confirms how the Cloudflare project is set |
 | U8 | Branch protection: does it require resolved review threads (#922 has 4 flagged «unresolved» though answered)? | The merge button state |
-| U9 | e2e behaviour of #979 and #1085 locally: Playwright browsers are not installed here, so no e2e was run. | CI WebKit, repeated ≥ 10 times for the #1085 spec |
+| U9 | e2e behaviour of #979 and #1085 locally: no e2e was run in this analysis (no browsers found in the default cache). Chromium is available here via PW_BROWSER/PW_CHROMIUM_PATH, so the #1085 spec can be narrowed locally (WebKit only in CI). | CI WebKit, repeated ≥ 10 times for the #1085 spec |
 | U10 | Whether the `m18_job_board.sql:90` flaky SQL test (item q-2b, `bora-bekliyor`) can turn a SQL PR's CI red for no reason. In my three plain runs it passed every time. | q-2b's own fix; re-run the job if red |
 | U11 | Out-of-order behaviour of the pinned CLI 2.122.1 if 0044 were ever merged before 0043 is applied. | Avoid the situation (the order above does) |
 
