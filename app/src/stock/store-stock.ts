@@ -1,5 +1,6 @@
 import { parseWhole } from '@aloni/rules-core';
 import type { Row } from '../db/schema';
+import { slugByPlanting } from '../summary/harvest-crop';
 import { isDispatch } from './destination-words';
 
 // «Συγκομιδή στην αποθήκη»: the crates cut, by where the record says they went (store / direct dispatch). A harvest without a destination is OLD or unknown: it is counted apart and never added to the store.
@@ -16,8 +17,7 @@ function ageOf(day: string | undefined, today: string): number | undefined {
 
 /** `dest` is the phone's own answers (harvest id → where it went) for records whose row carries no `destination` yet; the row's own field wins. */
 export function storeStock(today: string, harvests: readonly Row[], plantings: readonly Row[], crops: readonly Row[], dest: Readonly<Record<string, { d: string }>> = {}, outBySlug: Readonly<Record<string, number>> = {}): StoreLine[] {
-  const slugOfCrop = new Map(crops.map((c) => [text(c.id), text(c.slug)]));
-  const slugOfPlanting = new Map(plantings.map((p) => [text(p.id), slugOfCrop.get(text(p.crop_id)) ?? '']));
+  const slugOfPlanting = slugByPlanting(plantings, crops);
   const by = new Map<string, StoreLine>();
   for (const h of harvests) {
     const day = dayOf(text(h.harvested_at)); const slug = slugOfPlanting.get(text(h.planting_id)) ?? '';
