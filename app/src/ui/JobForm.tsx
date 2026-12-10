@@ -1,10 +1,11 @@
-import { useState } from 'preact/hooks';
+import { useMemo, useState } from 'preact/hooks';
 import { SheetActions } from './ds';
 import { known } from '@aloni/rules-core';
 import { dataVersion, db, activeFarm } from '../db';
 import { t } from '../i18n';
 import { bindFormulation, formatDose } from '../i18n/format';
 import { DOSE_UNITS, readUse, statusOf } from '../labels/label-use';
+import { athensToday } from '../plantings/planting';
 import { putMany } from '../repo';
 import { buildJob } from '../spray/plan';
 import { chipOf, jobDays, type DayChip } from '../spray/job-days';
@@ -31,8 +32,8 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
   const live = (q: { rows: Row[] | null }) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const [sel, setSel] = useState<string[]>([]); const [productId, setProductId] = useState(''); const [workerId, setWorkerId] = useState('');
   const [dose, setDose] = useState(''); const [unit, setUnit] = useState<(typeof DOSE_UNITS)[number] | undefined>(undefined);
-  const [days] = useState(() => jobDays(new Date()));   // ev-64: the chips' days are read ONCE, when the form opens, so a form left open past midnight keeps its chips and its chosen day in step (dv-25: the picker is only behind the last chip, or when the clock cannot be read)
-  const [day, setDay] = useState(startDay ?? days?.today ?? ''); const [failed, setFailed] = useState(false);
+  const today = athensToday(new Date()); const days = useMemo(() => jobDays(new Date()), [today]);   // ev-64: the chip days are worked out once per Athens day, never frozen past midnight
+  const [day, setDay] = useState(startDay ?? today ?? ''); const [failed, setFailed] = useState(false);
   const [other, setOther] = useState(chipOf(day, days) === 'other');
   const chip: DayChip = other ? 'other' : chipOf(day, days);
   const chosen = live(plantings).filter((p) => sel.includes(p.id));
