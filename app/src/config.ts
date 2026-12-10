@@ -24,7 +24,7 @@ export const SYNC_CONNECTED = LIVE || E2E;
 /** Sign-in and worker invitations (src/auth, SignIn, Workers). OFF: nothing is shown and no request is made. Turned on by Bora after the 0001–0018 migrations and the real-account trial (RUNBOOK 12). */
 export const AUTH_ENABLED = LIVE || E2E;
 /** The Supabase project's PUBLIC address and publishable key (both are meant to be public; never a secret key). Empty until the live switch. */
-export const BACKEND = { url: E2E ? 'http://localhost:4174/mock' : (LIVE ? (ENV?.VITE_SUPABASE_URL ?? '') : ''), apiKey: E2E ? 'e2e-publishable-key' : (LIVE ? (ENV?.VITE_SUPABASE_PUBLISHABLE_KEY ?? '') : '') };
+export const BACKEND = { url: E2E ? `${globalThis.location?.origin ?? ''}/mock` : (LIVE ? (ENV?.VITE_SUPABASE_URL ?? '') : ''), apiKey: E2E ? 'e2e-publishable-key' : (LIVE ? (ENV?.VITE_SUPABASE_PUBLISHABLE_KEY ?? '') : '') };
 
 /**
  * The base map (owner only, opened on request). OpenFreeMap vector tiles: free, no key. ⚠ Its terms of use could NOT be read from the build environment (the site was unreachable):
