@@ -36,7 +36,7 @@ export function StoreStock({ data }: { data: LoadsData | undefined }) {
   const today = athensToday(new Date()) ?? '';
   const crops = cropRows.rows ?? [];
   const lines = data && harvests.rows && plantings.rows && cropRows.rows ? storeStock(today, harvests.rows, plantings.rows, cropRows.rows, data.dest, outBySlug(data.outs)) : undefined;
-  const tomorrow = data === undefined ? undefined : !data.orders?.days ? t('ui.store.tomorrow.unknown') : t('ui.store.tomorrow', { n: formatCrates(Object.values(tomorrowBoard(data.orders, data.map, nextDay(today)).ordered).reduce((a, q) => a + q, Number('0'))) });
+  const tomorrow = data === undefined ? undefined : data.failed.orders || !data.orders?.days ? t('ui.store.tomorrow.unknown') : t('ui.store.tomorrow', { n: formatCrates(Object.values(tomorrowBoard(data.orders, data.map, nextDay(today)).ordered).reduce((a, q) => a + q, Number('0'))) });
   const shown = (lines ?? []).filter((l) => l.store > 0);
   return (
     <section data-testid="store-stock">

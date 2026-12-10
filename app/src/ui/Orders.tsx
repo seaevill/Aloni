@@ -29,8 +29,10 @@ export function Orders({ data, top, afterDispatch }: { data: LoadsData | undefin
   // hata-150: the import and the matching come from the SAME read as the loads board above the dispatch (the tab reads it once and hands it to both), so the board and the dispatch card are drawn in one commit and one never slides under the other.
   // The own read this screen had arrived a few ms before the board's and pushed the card down by the board's height (~297 px) under a press in flight (q-2y). A matching chosen on this screen holds only for that read: the next read replaces it.
   const [edit, setEdit] = useState<{ on: LoadsData | undefined; map: Record<string, string> } | undefined>(undefined);
-  const orders: KlouvesOrders | undefined = data?.orders;
-  const map: Record<string, string> = edit !== undefined && edit.on === data ? edit.map : data?.map ?? {};
+  const [kept, setKept] = useState<{ orders: KlouvesOrders | undefined; map: Record<string, string> } | undefined>(undefined);      // what the import just wrote: shown only while the re-read is refused (as before), never ahead of the board
+  const refused = data?.failed.orders === true;
+  const orders: KlouvesOrders | undefined = refused ? kept?.orders : data?.orders;
+  const map: Record<string, string> = refused ? kept?.map ?? {} : edit !== undefined && edit.on === data ? edit.map : data?.map ?? {};
   const [bad, setBad] = useState(false); const [note, setNote] = useState(0); const [mapFailed, setMapFailed] = useState(false);
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const { failed: importFailed, submit } = useSubmit(true);   // hata-143i: a refused import is said, never an unhandled rejection
@@ -42,8 +44,8 @@ export function Orders({ data, top, afterDispatch }: { data: LoadsData | undefin
     if (!parsed.ok) { setBad(true); return; }
     if (activeFarm.value !== farm) return;      // the farm was switched while the file was read: nothing is shown or saved under the wrong farm
     const next = { ...suggestCropMap(parsed.orders.products), ...map };
-    await importOrders(db, farm, parsed.orders, next);      // the phone's own lines and cancelled list are carried over (hata-80)
-    setBad(false); setNote(parsed.orders.skipped);
+    const written = await importOrders(db, farm, parsed.orders, next);      // the phone's own lines and cancelled list are carried over (hata-80)
+    setBad(false); setNote(parsed.orders.skipped); setKept({ orders: written, map: next });
     dataVersion.value++;      // the tab's one read picks up the import (hata-150: nothing is drawn from `kept` ahead of the board)
   };
   const choose = async (productId: string, slug: string) => {

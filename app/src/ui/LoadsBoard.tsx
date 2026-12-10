@@ -46,7 +46,9 @@ export function loadsDay(now: Date): { day: string; isToday: boolean } {
 export type LoadsPick = 'today' | 'tomorrow';
 const pickedDay = (now: Date, pick: LoadsPick): { day: string; isToday: boolean } => { const today = athensToday(now) ?? ''; return pick === 'today' ? { day: today, isToday: true } : { day: nextDay(today), isToday: false }; };
 
-export type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord> };
+/** `failed` names the reads the phone refused (hata-150): each is read on its own, so a refused one never takes the others with it (the dispatch and the store rows still draw, as before the three blocks shared one read); the board needs all three and draws nothing without them. */
+export type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord>; failed: { orders: boolean; dest: boolean; outs: boolean } };
+const attempt = async <T,>(read: () => Promise<T>, fallback: T): Promise<{ v: T; failed: boolean }> => { try { return { v: await read(), failed: false }; } catch { return { v: fallback, failed: true }; } };
 /** hata-110: the last read, per farm. Σήμερα shows its loads line again after every save (the form replaces the whole screen); a line that started empty and appeared 0.2 s later pushed everything below it down by its height. The screen now starts from the last read and the re-read replaces it in place. */
 let lastLoads: { farm: string; ver: number; data: LoadsData } | undefined;
 /** The orders import, the destinations and the store outs of this farm; undefined only until the very first read. Re-read when the data changes; Σήμερα keeps one mounted (`useLoadsData()`) so the form's save can wait for it. */
@@ -59,7 +61,7 @@ export function useLoadsData(): LoadsData | undefined {
   useEffect(() => {
     if (lastLoads?.farm === farm && lastLoads.ver === ver) { reader.ver = Math.max(reader.ver, ver); setHeld({ farm, data: lastLoads.data }); return undefined; }
     let live = true;
-    void (async () => { const r = await loadOrders(db, farm); const dest = await loadDestinations(db, farm); const outs = await loadOuts(db, farm); const next = { ...r, dest, outs }; if (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver) lastLoads = { farm, ver, data: next }; reader.ver = Math.max(reader.ver, ver); if (live) setHeld({ farm, data: next }); })();
+    void (async () => { const r = await attempt(() => loadOrders(db, farm), { orders: undefined, map: {} }); const dest = await attempt(() => loadDestinations(db, farm), {}); const outs = await attempt(() => loadOuts(db, farm), {}); const failed = { orders: r.failed, dest: dest.failed, outs: outs.failed }; const next: LoadsData = { ...r.v, dest: dest.v, outs: outs.v, failed }; if (!(failed.orders || failed.dest || failed.outs) && (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver)) lastLoads = { farm, ver, data: next }; reader.ver = Math.max(reader.ver, ver); if (live) setHeld({ farm, data: next }); })();
     return () => { live = false; };
   }, [farm, ver]);
   if (held?.farm === farm) return held.data;
@@ -74,7 +76,7 @@ export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
 function useLoadsOf(data: LoadsData | undefined, rows: LoadRows, pick?: LoadsPick): Loads | undefined {
   const [tick, setTick] = useState(Date.now());
   useEffect(() => { const id = setInterval(() => setTick(Date.now()), 60_000); return () => clearInterval(id); }, []);
-  if (!data) return undefined;
+  if (!data || data.failed.orders || data.failed.dest || data.failed.outs) return undefined;      // a refused read draws no board (as before), never a board from the rest
   if (!data.orders?.days) return { kind: 'noimport' };
   const now = new Date(tick);
   const { day, isToday } = pick === undefined ? loadsDay(now) : pickedDay(now, pick);
