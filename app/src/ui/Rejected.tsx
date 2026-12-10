@@ -3,7 +3,8 @@ import { db } from '../db';
 import { rejectedOps } from '../repo';
 import { dismissRejected } from '../repo/sync-apply';
 import { t, type I18nKey } from '../i18n';
-import { explainRejection } from '../sync/rejection';
+import { explainRejection, isConflict } from '../sync/rejection';
+import { ConflictTyped } from './ConflictTypedLazy';
 
 /** The records the server REFUSED (only with a live sync), each explained in plain words: what it was, why it was refused, what to do. Nothing is lost: the record stays on the phone. «Το είδα» only removes the line (the record is not deleted). */
 export function RejectedList() {
@@ -20,7 +21,7 @@ export function RejectedList() {
             <strong>{what}</strong>
             <small data-testid="rejected-why">{t(e.why as I18nKey)}</small>
             <small data-testid="rejected-fix">{t(e.fix as I18nKey)}</small>
-            <small class="muted">{t('rejected.kept')}</small>
+            {isConflict(o.code, o.reason) ? <ConflictTyped op={o} testid="rejected-typed" kept={<small class="muted">{t('rejected.kept')}</small>} /> : <small class="muted">{t('rejected.kept')}</small>}
             {e.raw !== '' && <small class="muted" data-testid="rejected-raw">{t('rejected.raw', { reason: e.raw })}</small>}
             <button class="btn secondary" onClick={() => void dismissRejected(db, o.op_id)}>{t('sync.rejected.dismiss')}</button>
           </div>

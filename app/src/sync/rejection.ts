@@ -18,8 +18,11 @@ const REASONS: Array<[RegExp, string, string]> = [
   [/row-level security|not available to you|sign in first|permission denied/i, 'rejected.why.permission', 'rejected.fix.sign_in'],
 ];
 
+/** A refusal for conflict (migration 0044), by its code or by the server's own words. */
+export const isConflict = (code: string | undefined, reason: string | undefined): boolean => code === CONFLICT_CODE || /conflict: /i.test(reason ?? '');
+
 export function explainRejection(table: string, reason: string | undefined, code: string | undefined): Explained {
   const raw = reason ?? '';
-  const hit = code === CONFLICT_CODE || /conflict: /i.test(raw) ? CONFLICT : REASONS.find(([re]) => re.test(raw));
+  const hit = isConflict(code, raw) ? CONFLICT : REASONS.find(([re]) => re.test(raw));
   return { what: WHAT[table], why: hit ? hit[1] : 'rejected.why.unknown', fix: hit ? hit[2] : 'rejected.fix.tell_owner', raw };
 }

@@ -487,6 +487,8 @@
   "rejected.fix.sign_in": "Sign in again. If it persists, tell the owner.",
   "rejected.fix.tell_owner": "Tell the owner; the record is not lost.",
   "rejected.kept": "The record stays on the phone; it was not sent to the server.",
+  "rejected.typed.title": "What you had entered",
+  "rejected.typed.line": "{field}: you «{typed}» · now «{now}»",
   "rejected.raw": "Server's reason: {reason}",
   "signin.title": "Sign in",
   "signin.email": "Email",
