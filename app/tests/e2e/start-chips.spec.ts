@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { installClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { openWorkerView } from './helpers/tabs';
 
 /** «YYYY-MM-DDTHH:mm» minus some minutes, on the same wall clock (the tests run away from the clock changes). */
 const minus = (local: string, minutes: number) => new Date(Date.parse(`${local}:00Z`) - minutes * 60000).toISOString().slice(0, 16);
@@ -34,7 +35,7 @@ test('worker «Έγινε»: start chips on 72 px buttons, empty until tapped', 
   // the demo's older sprays have unknown waiting periods and keep «Έγινε» closed: clear them, as worker-view.spec does
   await page.evaluate(() => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction(['job_spray'], 'readwrite'); tx.objectStore('job_spray').clear(); tx.oncomplete = () => done(); }; }));
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-job').first().getByTestId('job-done').click();
   const chips = page.getByTestId('start-chips');
   await expect(page.getByTestId('worker-start')).toHaveValue('');

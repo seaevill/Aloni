@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { goTab, openSettings } from './helpers/tabs';
+import { goTab, openSettings, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 import { workerView } from './helpers/worker-view';
@@ -61,7 +61,7 @@ test('buttons: one primary per view, 48 px minimum, named, icons centred, never 
   await goTab(page, 'stock'); await at('stock'); await page.getByTestId('product-source-open').first().click(); await at('product-sheet'); await closeSheet(page);
   await goTab(page, 'more'); await at('more');
   await page.getByTestId('open-settings').click(); await at('settings'); await leave(page);
-  await page.getByTestId('open-worker-view').click(); await expect(page.getByTestId('worker-app')).toBeVisible();
+  await openWorkerView(page); await expect(page.getByTestId('worker-app')).toBeVisible();
   for (const tab of ['jobs', 'harvest', 'observe'] as const) { await workerView(page, tab); await at(`worker-${tab}`); }
   expect(visited.length).toBe(15);
   expect(bad).toEqual([]);

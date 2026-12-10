@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { goTab, openSettings } from './helpers/tabs';
+import { goTab, openSettings, openWorkerView } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-130 (safety rule 1): Σήμερα and the worker's page drew the cut lines and the re-entry (REI) lines from `rows ?? []`. When the phone could not READ the spray rows, their planting links or the
@@ -79,7 +79,7 @@ test('the cut sheet («Κοπή σήμερα») lists no planting as free when j
 test('worker: an unreadable job_spray table makes the re-entry line «άγνωστο» (the line is not missing)', async ({ page }) => {
   await seasonDemo(page, 'job_spray');
   await brk(page);   // set before the worker view opens (it has no tab bar to remount from); hata-65 and worker-rei cover the readable case
-  await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
+  await goTab(page, 'more'); await openWorkerView(page); await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
   const lines = page.getByTestId('worker-rei-line');
   await expect(lines.first()).toBeVisible();
@@ -88,7 +88,7 @@ test('worker: an unreadable job_spray table makes the re-entry line «άγνωσ
 
 test('worker: control (hata-132): with every table readable the worker\'s re-entry line is not «άγνωστο»', async ({ page }) => {
   await seasonDemo(page, 'job_spray');   // the same page, the refusal not switched on (no brk)
-  await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
+  await goTab(page, 'more'); await openWorkerView(page); await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
   const lines = page.getByTestId('worker-rei-line');
   await expect(lines.first()).toBeVisible();

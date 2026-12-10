@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { goTab, openOrders, openSettings } from './helpers/tabs';
+import { goTab, openOrders, openSettings, openWorkerView } from './helpers/tabs';
 import { pickWorkerLang } from './helpers/worker-lang';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -22,7 +22,7 @@ async function seasonWorker(page: Page, withOrders = false, open = true): Promis
   if (open) await openWorker(page);
 }
 async function openWorker(page: Page): Promise<void> {
-  await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
+  await goTab(page, 'more'); await openWorkerView(page); await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
 }
 const top = (page: Page, id: string) => page.getByTestId(id).first().evaluate((e) => Math.round(e.getBoundingClientRect().top + window.scrollY));

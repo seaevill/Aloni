@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 
@@ -22,7 +22,7 @@ test('demo: exactly one ribbon on Σήμερα, Φυτά, Χωράφια, Απο
   await expect(ribbon.locator('button')).toHaveCount(0);                               // never dismissable
   await expect(ribbon.locator('svg[data-icon="info"]')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('demo-banner')).toHaveCount(1);
   await expect(page.getByTestId('worker-app').getByText(WORD)).toHaveCount(1);         // and no second intro sentence in the worker view
   expect(await page.getByTestId('demo-banner').evaluate((e) => getComputedStyle(e).position)).toBe('sticky');   // the worker view has no bar yet: its strip stays sticky, the Demo mark is never missing

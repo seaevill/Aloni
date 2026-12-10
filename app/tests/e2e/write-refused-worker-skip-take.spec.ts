@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { installClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { REFUSE_WRITE, refuseWrite, rowsOf } from './helpers/refuse-write';
+import { openWorkerView } from './helpers/tabs';
 
 // hata-143e (rest of the worker screens): «Ο ψεκασμός δεν έγινε» (confirmSkip) had no `useSubmit`, so a refused write was an uncaught rejection and the open form said nothing; «Το αναλαμβάνω» (take) was the same.
 // Now both write first, say so (the existing «Κάτι πήγε στραβά. Δοκιμάστε ξανά.»), keep the form / the board as it was, and a second tap cannot write twice.
@@ -16,7 +17,7 @@ async function demoWorker(page: Page): Promise<string[]> {
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect(page.getByTestId('worker-job').first()).toBeVisible();                // q-2p: the screen is up before its nine reads have answered; the cards are drawn only after (q-2g), so count them only once the first one is there
   return errors;

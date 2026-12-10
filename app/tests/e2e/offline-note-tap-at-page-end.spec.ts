@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 // q-2k (2026-12-04): on the worker screen the «ready offline» note makes room at the page end (hata-99: the tray's top margin). A touch anywhere dismissed the note on POINTERDOWN, the room went away while the finger was still down,
 // the page (scrolled to its end) shrank and the button slid 56 px under the finger: the release landed beside the button and the tap did nothing («Προσθήκη» without an answer; 9 of 40 local runs of tomorrow-notes.spec.ts).
@@ -11,7 +12,7 @@ test('worker screen at the page end: a tap on «Προσθήκη» while the «r
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('note-text')).toBeVisible();
   await page.evaluate(() => window.__aloniTest?.offlineReady());
   await expect(page.getByTestId('offline-ready')).toBeVisible();

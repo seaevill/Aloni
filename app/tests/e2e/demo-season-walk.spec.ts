@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -42,7 +42,7 @@ for (const [language, width] of RUNS) {
     await tab('orders'); await visit('orders'); await lower('orders-lower'); await page.getByTestId('open-customers').click(); await visit('open-customers'); if ((await page.getByTestId('customer').count()) > 0) { await page.getByTestId('customer').first().click(); await visit('customer-page'); await back(page); } await back(page);      // dv-11: Παραγγελίες and Πελάτες left Άλλα
     await tab('more'); await visit('more');
     for (const id of ['open-register', 'open-money', 'open-workers', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']) { await page.getByTestId(id).click(); await visit(id); if (id === 'open-money' && (await page.getByTestId('money-entry').count()) > 0) { await page.getByTestId('money-entry').first().click(); await visit('money-entry'); await page.getByTestId('sheet-close').first().click(); } await back(page); }
-    await page.getByTestId('open-worker-view').click(); await visit('worker-view');
+    await openWorkerView(page); await visit('worker-view');
     expect(problems, 'serious/critical accessibility problems (axe)').toEqual([]);
     expect(errors, `console errors at ${width}`).toEqual([]);
   });

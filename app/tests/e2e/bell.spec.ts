@@ -2,7 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { closeSheetAndSettle } from './helpers/sheet';
 import { setup, spray } from './helpers/farm';
-import { openSettings } from './helpers/tabs';
+import { openSettings, openWorkerView } from './helpers/tabs';
 
 // E2 the bell on Σήμερα: nothing new at first (the first look starts the clock, old jobs are not «new»); a job finished afterwards shows a count; opening the list shows it and clears the count.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -76,7 +76,7 @@ test('the worker screen has the bell: 56 px, no count at first, and a reason whe
   await page.locator('main button.btn').first().click();          // the demo farm (it has the worker view)
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // wait until the demo is loaded: its banner pushes the page down, a tap sent before it lands on the wrong spot
   await page.locator('nav.tabs [data-tab="more"]').click();          // ev-48: the load left the settings page (it opens Σήμερα): Άλλα opens its menu
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   const bell = page.getByTestId('worker-app').getByTestId('bell');
   await expect(bell).toBeVisible();
   expect((await bell.boundingBox())!.height).toBeGreaterThanOrEqual(56);

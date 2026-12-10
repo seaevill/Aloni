@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 
 // hata-27 (meeting 2026-11-30, M25): a locked chip («🔒 Ρόκα άγνωστο») was clipped in the harvest form at 320/375 px. Every chip must show its whole text: the text is never wider
@@ -56,7 +56,7 @@ async function check(page: Page, o: { width: number; view: 'owner' | 'worker'; a
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
-  if (o.view === 'worker') { await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByTestId('worker-tab-harvest').click(); } else { await page.getByTestId('harvest-open').click(); }
+  if (o.view === 'worker') { await goTab(page, 'more'); await openWorkerView(page); await page.getByTestId('worker-tab-harvest').click(); } else { await page.getByTestId('harvest-open').click(); }
   await expect(page.getByTestId('harvest-chip').first()).toBeVisible();
   const all = await measure(page);
   expect(all.filter((c) => c.locked).length, 'the Demo farm has locked chips (the drawn lock, dt-6: no colour emoji)').toBeGreaterThan(0);

@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { goTab, openOrders, openSettings } from './helpers/tabs';
+import { goTab, openOrders, openSettings, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 import { closeSheetAndSettle } from './helpers/sheet';
@@ -33,7 +33,7 @@ async function ownerStart(page: Page, instant = NOON): Promise<Count> {
 async function workerStart(page: Page): Promise<Count> {
   await ownerStart(page);
   await goTab(page, 'more');
-  await tid(page, 'open-worker-view').click();
+  await openWorkerView(page);
   await expect(tid(page, 'worker-app')).toBeVisible();
   await expect(tid(page, 'worker-job').first()).toBeAttached();
   const ack = tid(page, 'worker-data-ack');   // a fresh phone has not seen the privacy card: acknowledge it and wait until it has folded, or the page is 500 px taller for a moment (WebKit, CI)

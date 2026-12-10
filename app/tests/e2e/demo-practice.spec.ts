@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings } from './helpers/tabs';
+import { openSettings, openWorkerView } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // T14: the demo farm is writable (practice) and can be reset; nothing of it is queued for sync.
@@ -61,7 +61,7 @@ test('demo: a harvest is recorded for real, and the reset restores the original 
   expect(recorded).toBe(true);
   expect(await count(page, 'job_harvest')).toBe(before + 1);
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();                                        // the worker's screen of the demo: «Σημερινές δουλειές»
+  await openWorkerView(page);                                        // the worker's screen of the demo: «Σημερινές δουλειές»
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await page.getByRole('button', { name: /Έξοδος/ }).click();
   await openSettings(page);

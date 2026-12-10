@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { installClock } from './helpers/clock';
+import { openWorkerView } from './helpers/tabs';
 
 // a safety test is never retried: a failure that comes and goes is a real race, not noise (see playwright.config.ts)
 test.describe.configure({ retries: 0 });
@@ -12,7 +13,7 @@ const demoWorker = async (page: Page) => {
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
 };
 const count = (page: Page, store: string, status?: string) => page.evaluate(([s, st]) => new Promise<number>((res) => {

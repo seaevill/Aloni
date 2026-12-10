@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup, closeHistory } from './helpers/farm';
+import { openWorkerView } from './helpers/tabs';
 
 // Harvest: «+5» and «+10» next to «+1» so 40 crates are not 40 taps; the typed value, the cutter, the unit and every block stay as they were.
 test('owner harvest form: +1, +5, +10 add exactly; the record keeps the total', async ({ page }) => {
@@ -28,7 +29,7 @@ test('worker harvest counter (Demo worker view): the +5 and +10 buttons are 72 p
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-tab-harvest').click();
   for (const id of ['harvest-more', 'harvest-more5', 'harvest-more10']) expect((await page.getByTestId(id).boundingBox())!.height, id).toBeGreaterThanOrEqual(72);
   await page.getByTestId('harvest-more10').click();
@@ -58,7 +59,7 @@ test('owner and worker harvest forms share one counter: same buttons, names, siz
   await expect(page.getByTestId('harvest-crates')).toHaveValue('4');
   await page.getByTestId('appbar-back').click();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-tab-harvest').click();
   const worker = await read();
   expect(worker, 'the worker\'s counter is the owner\'s counter').toEqual(owner);

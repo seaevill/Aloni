@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { athensInput, installClock, fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { workerView } from './helpers/worker-view';
+import { openWorkerView } from './helpers/tabs';
 
 const count = (page: Page, store: string) => page.evaluate((s) => new Promise<number>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction(s).objectStore(s).count(); q.onsuccess = () => res(q.result); }; }), store);
 
@@ -14,7 +15,7 @@ test('worker view (demo only): assigned sprays «Έγινε / Δεν έγινε�
   // the demo's older sprays have unknown waiting periods (that keeps the buttons closed, see the next test): clear them so this flow can run
   await page.evaluate(() => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction(['job_spray'], 'readwrite'); tx.objectStore('job_spray').clear(); tx.oncomplete = () => done(); }; }));
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect(page.locator('nav.tabs')).toHaveCount(0);
   const jobs = page.getByTestId('worker-job');
@@ -78,7 +79,7 @@ async function openObserveTab(page: Page): Promise<string[]> {
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-tab-observe').click();
   return errors;
 }
@@ -143,7 +144,7 @@ test('worker view: a field that was just sprayed shows a red re-entry warning an
     };
   }));
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-lock').first()).toContainText(/μην μπείτε/i);      // running or unknown: both lock (the injected spray has no label of the crop: unknown = locked)
   await expect(page.getByTestId('job-done').first()).toBeDisabled();
   await expect(page.getByTestId('job-skip').first()).toBeEnabled(); // «Δεν έγινε» stays possible
@@ -154,7 +155,7 @@ test('worker view: an UNKNOWN re-entry period keeps «Έγινε» closed too, a
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-lock').first()).toContainText('Άγνωστο διάστημα επανεισόδου');
   for (const b of await page.getByTestId('job-done').all()) await expect(b).toBeDisabled();
   await expect(page.getByTestId('job-skip').first()).toBeEnabled();
@@ -166,7 +167,7 @@ test('worker view: the big crate counter (72 px buttons, a number of at least 40
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.evaluate(() => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction(['job_spray'], 'readwrite'); tx.objectStore('job_spray').clear(); tx.oncomplete = () => done(); }; })); // no waiting period in the way
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-tab-harvest').click();
   const h = (id: string) => page.getByTestId(id).evaluate((e) => e.getBoundingClientRect().height);
   expect(await h('harvest-less')).toBeGreaterThanOrEqual(72);
@@ -194,7 +195,7 @@ test('observation photo: 72 px shutter, thumbnail with a time chip, EXIF (GPS) s
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-tab-observe').click();
   expect((await page.getByTestId('observe-photo').boundingBox())!.height).toBeGreaterThanOrEqual(72);
   // a real JPEG with an EXIF segment holding GPS text, built in the page

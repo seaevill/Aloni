@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'preact/hooks';
 import { useBack } from './backstack';
 import { activeFarm } from '../db';
-import { APP_NAME_EL, DEMO_FARM_ID } from '../config';
+import { APP_NAME_EL } from '../config';
 import { BUILD_DATE, BUILD_ID } from '../version';
 import { LANGS, LANG_META, formatDayYear, lang, setLang, t } from '../i18n';
 
@@ -9,7 +9,7 @@ import { AppBar, List, Row } from './ds';
 import { Photos } from './Photos';
 import { MoreSettings } from './MoreSettings';
 import { lazyScreen } from './lazyScreen';
-import { openBackup, openRegister, tab, workerView } from './nav';
+import { openBackup, openRegister, tab } from './nav';
 import { splitBuildId } from './split-build-id';
 import { weeklyCopy } from '../content/weekly-report';
 import './more-v2.css';
@@ -23,7 +23,6 @@ const WeeklyReport = lazyScreen(() => import('./cx/WeeklyReport').then((m) => m.
 
 const MENU_ICONS = {
   register: 'M6 3h12v18H6zM9 8h6M9 12h6M9 16h4',
-  worker: 'M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM17 10l2 2 3-4',
   workers: 'M16 20v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2M13 7a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM18 4a3 3 0 0 1 0 6m1 4a4 4 0 0 1 2 4v2',
   weekly: 'M4 5h16v15H4zM4 10h16M8 3v4M16 3v4M8 14h3M13 14h3M8 17h3',
   photos: 'M3 5h18v14H3zM3 16l5-5 4 4 3-3 6 5M15 9h1',
@@ -60,7 +59,6 @@ export function More() {
           <List>
             <Row testid="open-register" leading={<MenuIcon name="register" />} heading={t('register.open')} onClick={() => setView('register')} />
             <Row testid="open-stock" leading={<MenuIcon name="stock" />} heading={t('tab.stock')} onClick={() => { tab.value = 'stock'; }} />
-            {activeFarm.value === DEMO_FARM_ID && <Row testid="open-worker-view" leading={<MenuIcon name="worker" />} heading={t('more.workerView')} onClick={() => { workerView.value = ''; }} />}
             <Row testid="open-money" leading={<MenuIcon name="money" />} heading={t('ui.money.open')} onClick={() => setView('money')} />
             <Row testid="open-workers" leading={<MenuIcon name="workers" />} heading={t('workers.open')} onClick={() => setView('workers')} />
           </List>

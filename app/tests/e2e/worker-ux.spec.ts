@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { athensInput, fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { rowsOf } from './helpers/refuse-write';
+import { openWorkerView } from './helpers/tabs';
 
 // The worker's screens: a closed button still answers, every panel has a way back, the undo button is big, the view survives a reload.
 async function demoWorker(page: import('@playwright/test').Page) {
@@ -10,7 +11,7 @@ async function demoWorker(page: import('@playwright/test').Page) {
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.evaluate(() => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction(['job_spray'], 'readwrite'); tx.objectStore('job_spray').clear(); tx.oncomplete = () => done(); }; }));
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
 }
 
@@ -45,7 +46,7 @@ test('a locked «Έγινε» looks closed and says WHY when it is pressed', asy
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   const done = page.getByTestId('job-done').first();
   await expect(done).toBeVisible();
   // the demo's older sprays have unknown waiting periods: the button is closed

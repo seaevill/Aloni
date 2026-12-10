@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings, goTab } from './helpers/tabs';
+import { openSettings, goTab, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -17,7 +17,7 @@ for (const width of [320, 375, 390]) {
       await expect(page.getByTestId('demo-banner')).toBeVisible();
       await goTab(page, 'today');
       await expect(page.getByTestId('today-counts')).toBeVisible();
-      if (view === 'worker') { await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByTestId('worker-tab-harvest').click(); } else { await page.getByTestId('harvest-open').click(); }
+      if (view === 'worker') { await goTab(page, 'more'); await openWorkerView(page); await page.getByTestId('worker-tab-harvest').click(); } else { await page.getByTestId('harvest-open').click(); }
       const chips = page.getByTestId('harvest-chip').filter({ hasText: 'Προγραμματισμένη' });
       await expect(chips.first()).toBeVisible();
       const all = await chips.evaluateAll((els) => els.map((e) => {

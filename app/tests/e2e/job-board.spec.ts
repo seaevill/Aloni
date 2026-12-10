@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -26,7 +27,7 @@ test('Demo worker view: an open job nobody has is listed with «Το αναλα�
   }));
   await page.reload();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   const free = page.getByTestId('worker-free-job');
   await expect(free).toHaveCount(2);                            // the Demo's own open job + the one this test made
   const take = free.first().getByTestId('worker-take');

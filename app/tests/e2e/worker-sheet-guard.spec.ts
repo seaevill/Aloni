@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { OWNER_SHEETS } from '../../src/ui/sheets';
+import { openWorkerView } from './helpers/tabs';
 
 // hata-40: the worker's screen mounts the same SheetHost as the owner's. An owner address typed on a worker's phone (a reload on «#/demo/today/sheet/job/<id>») must open nothing:
 // no dose, no label cut-from date, no weather, no stock or prices. The worker stays on her own screen. Only her own bell (notices) may open.
@@ -11,7 +12,7 @@ async function enterWorkerView(page: Page) {
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect.poll(() => page.evaluate(() => new Promise<boolean>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('settings').objectStore('settings').get('worker_view'); q.onsuccess = () => res(!!(q.result as { value?: unknown } | undefined)?.value); }; }))).toBe(true);   // the worker view is kept on this phone
 }

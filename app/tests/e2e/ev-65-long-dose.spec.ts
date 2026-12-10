@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { goTab, openSettings } from './helpers/tabs';
+import { goTab, openSettings, openWorkerView } from './helpers/tabs';
 import { pickWorkerLang } from './helpers/worker-lang';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -26,7 +26,7 @@ for (const width of [320, 375, 390]) {
         };
       }));
       await page.reload();
-      await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await page.getByRole('button', { name: 'Νίκος' }).click();
+      await goTab(page, 'more'); await openWorkerView(page); await page.getByRole('button', { name: 'Νίκος' }).click();
       await expect(page.getByTestId('worker-app')).toBeVisible();
       if (hindi) await pickWorkerLang(page, 'हिन्दी');
       const doses = page.getByTestId('worker-dose');

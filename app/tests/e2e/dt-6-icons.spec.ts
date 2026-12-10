@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab, openSettings } from './helpers/tabs';
+import { goTab, openSettings, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { fixClock } from './helpers/clock';
 
@@ -22,7 +22,7 @@ test('56: no colour emoji anywhere: the lock on a harvest chip and on the worker
   await page.goBack();
   await page.getByRole('alertdialog').getByRole('button').nth(1).click();   // dt-5 (71): the form hides the tabs, so it is left through its own «leave?» question
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   expect(await page.getByTestId('worker-app').innerText()).not.toContain('🔒');
 });
@@ -44,7 +44,8 @@ test('58: every row of Άλλα has its own icon (no two rows share a drawing)',
   await demo(page);
   await goTab(page, 'more');
   const shapes = await page.locator('.more-menu-icon path').evaluateAll((els) => els.map((e) => e.getAttribute('d') ?? ''));
-  expect(shapes.length).toBeGreaterThan(8);
+  expect(shapes.length).toBeGreaterThanOrEqual(8);   // dv-11b: eight rows once «Προβολή εργάτη» moved to Ρυθμίσεις και σύνδεση
+  expect(await page.getByTestId('more-menu').locator('button.ds-lrow').count(), 'every row has an icon').toBe(shapes.length);
   expect(new Set(shapes).size, 'two rows share an icon').toBe(shapes.length);
 });
 

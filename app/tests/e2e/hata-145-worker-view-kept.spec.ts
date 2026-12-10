@@ -1,5 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 // hata-145 (hata-40 family, privacy): a phone in worker view is the owner's phone set to «Προβολή εργάτη» and handed to a worker. The stored worker view must never be erased
 // by the start-up itself: App used to write «null» to it at every start, before the stored value had been read back, so a page left in that gap (closed, killed, reloaded) left «null»
@@ -32,7 +33,7 @@ async function demoPhone(page: Page, inWorkerView: boolean) {
   await expect(page.getByTestId('today-counts')).toBeVisible();
   if (!inWorkerView) return;
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect.poll(() => stored(page)).toMatchObject({ id: expect.any(String) });   // the worker view is kept on this phone
 }
@@ -87,6 +88,6 @@ test('turning the worker view OFF still erases it: the next start is the owner s
   await expect(page.locator('nav.tabs')).toBeVisible();
   await expect(page.getByTestId('worker-app')).toHaveCount(0);
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
 });

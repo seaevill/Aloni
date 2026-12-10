@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { pickWorkerLang } from './helpers/worker-lang';
 
 // hata-99 (bekçi NIT on #989): at the very END of the worker screen (Demo farm) the floating «ready / offline» note sat on the bottom edge of the last button
@@ -14,7 +14,7 @@ async function openWorker(page: Page, width: number, lang?: RegExp) {
   await page.getByTestId('empty-state').locator('button').nth(1).click();     // the Demo farm
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   if (lang) await pickWorkerLang(page, lang);
   await expect(page.getByTestId('demo-banner')).toBeVisible();

@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 // Hindi on the worker screens: Devanagari shown with the bundled font (offline), the safety texts TOGETHER with the Greek ones, the translation marked «προς έλεγχο»,
 // language-free symbols (✓ ✗ 🔒) always visible, and 375 px with no sideways scroll.
@@ -9,7 +10,7 @@ test('worker screens in Hindi: translated, the lock in Hindi AND Greek, marked f
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
   await page.getByRole('button', { name: 'हिन्दी' }).click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect(page.getByTestId('worker-app')).toContainText('आज के काम');           // «today's jobs»
   await expect(page.getByTestId('hi-review')).toContainText('προς έλεγχο');          // the marker is in Greek too

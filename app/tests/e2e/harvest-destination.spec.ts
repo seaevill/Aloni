@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { openWorkerView } from './helpers/tabs';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -8,7 +9,7 @@ test('the worker says where the crates went: two big tiles, a direct dispatch as
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('worker-tab-harvest').click();
   await page.getByTestId('harvest-chip').filter({ hasText: 'Σπανάκι' }).first().click();
   await page.getByTestId('harvest-more').click();

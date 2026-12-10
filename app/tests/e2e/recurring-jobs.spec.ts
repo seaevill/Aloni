@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openWorkerView } from './helpers/tabs';
 
 // Εργασίες › «Επαναλαμβανόμενες»: written once, it shows its next day, and on its weekday it is on the worker screen of the same phone. Kept on the phone, and says so.
 test('a Monday rule: «Κάθε Δευ», the next day, it comes back after a reload, and the worker screen shows it today (a Monday)', async ({ page }) => {
@@ -24,7 +25,7 @@ test('a Monday rule: «Κάθε Δευ», the next day, it comes back after a re
   await expect(page.getByTestId('recurring').getByTestId('rec-rule')).toHaveCount(3);
   await page.keyboard.press('Escape');
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await expect(page.getByTestId('rec-today-item')).toHaveText(['Έλεγχος χωραφιού', 'Έλεγχος χωραφιού']);         // the Demo's Monday example and the one just added
 });

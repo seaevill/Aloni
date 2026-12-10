@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { goTab } from './helpers/tabs';
+import { goTab, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { athensInput } from './helpers/clock';
 import { setup } from './helpers/farm';
@@ -53,7 +53,7 @@ test('worker confirm: a refused hold keeps the typed note and the open form, say
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.evaluate(() => new Promise<void>((done) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction(['job_spray'], 'readwrite'); tx.objectStore('job_spray').clear(); tx.oncomplete = () => done(); }; }));
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   const jobs = page.getByTestId('worker-job');
   await expect(jobs).toHaveCount(2);
   await jobs.first().getByTestId('job-done').click();

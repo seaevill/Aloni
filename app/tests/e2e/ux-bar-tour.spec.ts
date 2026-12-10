@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { goTab, openOrders } from './helpers/tabs';
+import { goTab, openOrders, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { loadDemoAndSettle } from './helpers/demo';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
@@ -75,7 +75,7 @@ test('UX bar on detail screens, sheets, forms and worker tabs with the season De
   await page.getByTestId('detail-weather').click(); await at('parcel-weather-sheet'); await closeSheet(page); await leave(page);
   await goTab(page, 'stock'); await page.getByTestId('product-source-open').first().click(); await at('product-sheet'); await closeSheet(page);
 
-  await goTab(page, 'more'); await page.getByTestId('open-worker-view').click(); await expect(page.getByTestId('worker-app')).toBeVisible();
+  await goTab(page, 'more'); await openWorkerView(page); await expect(page.getByTestId('worker-app')).toBeVisible();
   for (const tab of ['jobs', 'harvest', 'observe'] as const) { await workerView(page, tab); await at(`worker-${tab}`); }
 
   // every screen in the tour was reached; an unreachable one fails here instead of passing silently
@@ -93,7 +93,7 @@ test('the tour audit catches a small worker target and small text', async ({ pag
   await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
-  await goTab(page, 'more'); await page.getByTestId('open-worker-view').click();
+  await goTab(page, 'more'); await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await page.getByTestId('worker-app').evaluate((app) => {
     const b = document.createElement('button'); b.dataset.testid = 'smuggled'; b.textContent = 'x'; b.style.cssText = 'min-height:0;height:60px;width:80px';

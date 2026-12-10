@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { openWorkerView } from './helpers/tabs';
 
 // D9: owner first-run onboarding: three skippable cards, a local seen-flag only, then the normal screen. A farm that already has a field never sees it; the worker route never renders it.
 test.use({ storageState: { cookies: [], origins: [] } });   // a brand-new phone
@@ -49,7 +50,7 @@ test('the worker view never shows the onboarding', async ({ page }) => {
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await expect(page.getByTestId('worker-app')).toBeVisible();
   await page.evaluate(() => localStorage.removeItem('onboarding_seen'));
   await page.reload();

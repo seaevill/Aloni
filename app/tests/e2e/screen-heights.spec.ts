@@ -1,7 +1,7 @@
 import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { goTab, openSettings } from './helpers/tabs';
+import { goTab, openSettings, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { overBudget, type BudgetFile, type Measured } from '../helpers/screen-budget';
 import { loadDemoAndSettle } from './helpers/demo';
@@ -67,7 +67,7 @@ async function allScreens(page: Page, extraToday = 0): Promise<Measured> {
   await expect(page.getByTestId('product').first()).toBeVisible();
   Object.assign(got, await measure(page, 'stock'));
   await goTab(page, 'more');
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByRole('button', { name: 'Νίκος' }).click();
   await expect(page.getByTestId('worker-app')).toBeVisible();
   Object.assign(got, await measure(page, 'worker'));

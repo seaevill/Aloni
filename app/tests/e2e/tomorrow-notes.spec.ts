@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { tapSettled } from './helpers/settle';
+import { openWorkerView } from './helpers/tabs';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -9,7 +10,7 @@ test('a worker writes a note for tomorrow; the owner sees it in Εργασίες
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-worker-view').click();
+  await openWorkerView(page);
   await page.getByTestId('note-add').click();
   await expect(page.getByTestId('note-error')).toBeVisible();
   await page.getByTestId('note-text').fill('Να φέρουμε κλούβες');
