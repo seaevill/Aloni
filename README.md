@@ -20,6 +20,10 @@ Field-management app (installable PWA) for a leafy-greens grower on the Megara p
 | `RUNBOOK.md` | One-page guide for Bora (Turkish) |
 | `reference/` | Read-only: the clickable prototype, the Κλούβες order app, images |
 
+## Running the e2e tests locally (`npm run e2e` in `app/`)
+
+Each checkout starts its own two preview servers on a pair of ports derived from its path (12000-31999), so parallel worktrees never test each other's build; a busy port fails loudly and an existing server is never reused. Override with `E2E_APP_PORT` / `E2E_LIVE_PORT`; `PW_REUSE_SERVER=1` is the explicit opt-in to reuse. CI keeps 4173 / 4174. Never hard-code a port in a test: use `baseURL`.
+
 ## Local measuring tool: `npm run ui-scan`
 
 Run from `app/`. It builds the app, serves `dist/` on port 7852 (`UI_SCAN_PORT` to change) and walks the season Demo (fixed clock) through Σήμερα, Χωράφια, a crop page, Παραγγελίες, Άλλα and the worker view (Greek and Hindi) at 320, 375, 390, 430 (iPhone Pro Max class) and 768 px. Per screen and width it prints one Markdown table (also `app/ui-scan.md`, git-ignored): sideways overflow, targets under 44 px, text under 14 px (worker 16 px, Hindi 18 px), axe serious/critical count, page height. Paste the table into a PR body. It is a report, not a test: it asserts nothing, is not part of CI, and exits 1 only if the run itself breaks. Without WebKit use `PW_BROWSER=chromium PW_CHROMIUM_PATH=<chrome>`.
