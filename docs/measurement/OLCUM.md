@@ -22,7 +22,7 @@
 Not: Görev 3'te uygulama iki sayı gösterir (yarın giden, depodaki). Uygulamada «eksik» diyen bir satır yoktur (arandı); farkı kendin bulabiliyor musun, ölçtüğümüz bu. Satır eklenmesini isteme, önce yaz.
 
 ## İşçi turu (iki ayda bir, 10 dakika, sen yanında durursun)
-**Demo çiftlikte, Demo işçiyle yapılır** (gerçek çiftlikte silinemeyen kayıt kalır): Άλλα → «Προβολή εργάτη (επίδειξη)».
+**Demo çiftlikte, Demo işçiyle yapılır** (gerçek çiftlikte silinemeyen kayıt kalır): Άλλα → «Ρυθμίσεις και σύνδεση» → «Προβολή εργάτη (επίδειξη)».
 Üç iş: (a) «Σημερινές δουλειές» içinde bir işi «Έγινε» yap ve başlangıç saatini seç; (b) «Συγκομιδή» ile kasa sayısı gir; (c) «Μην μπείτε στο χωράφι…» yazısını okuyup tarlaya girilip girilmeyeceğini söylet. Yalnız **tek başına / yardımla / olmadı** ve hata sayısını yaz.
 **İşçinin adını yazma.** Kâğıda «İşçi 1, İşçi 2» yaz. Uygulamaya hiçbir şey kaydedilmez. Sonuç işçiyi değil ekranı yargılar.
 

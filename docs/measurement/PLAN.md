@@ -47,7 +47,7 @@ Notes found while checking `el.json` (main `4b1d23ae`):
 
 ## 4. Worker round (every 2 months, ~10 min, Bora observes)
 
-**Done on the Demo farm with the Demo worker, never on the real farm** (W1 and W2 would leave append-only, legally relevant records; W3 would need a real spraying). On main the Demo worker view is Άλλα → «Προβολή εργάτη (επίδειξη)» (`more.workerView`; shown only while the Demo farm is active). Three tasks; score **only** `alone` / `with help` / `failed` and number of errors. No SUS, no timing pressure, no questions about the person.
+**Done on the Demo farm with the Demo worker, never on the real farm** (W1 and W2 would leave append-only, legally relevant records; W3 would need a real spraying). On main the Demo worker view is Άλλα → «Ρυθμίσεις και σύνδεση» → «Προβολή εργάτη (επίδειξη)» (`more.workerView`, `more.settings`; shown below the Demo card, only while the Demo farm is active). Three tasks; score **only** `alone` / `with help` / `failed` and number of errors. No SUS, no timing pressure, no questions about the person.
 
 | # | Task | Screen text (Greek; the worker sees the Hindi of the same key) | Keys |
 |---|---|---|---|
