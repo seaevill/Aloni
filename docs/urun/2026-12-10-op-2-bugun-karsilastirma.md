@@ -19,7 +19,7 @@ Etiketler: **KANIT** = ölçtüm (nasıl ölçtüğüm raporda). **TAHMİN** = m
 | Sipariş | **görünmez**, 1043 px aşağıda: «Για αύριο παραγγέλθηκαν: …» | görünür: «5 είδη με παραγγελία για αύριο» ve «Δεν κόβονται: Αντίδια, Ρόκα» |
 | Geciken iş | **görünmez**, 1193 px aşağıda: «Καθυστερημένες 2» | görünür: «2 δουλειές καθυστερούν» |
 | Kaç ekim bekliyor | **görünmez**, 943 px aşağıda | görünür: «4 χωρίς αναμονή» ve «5 σε αναμονή» |
-| Kayıt düğmeleri | «Νέος ψεκασμός» ve «Καταγραφή συγκομιδής» | «Φόρτωση σήμερα» ve «Καταγραφή» |
+| Kayıt düğmeleri | «Νέος ψεκασμός» ve «Καταγραφή συγκομιδής» | «Φόρτωση σήμερα» (kayıt değil, yükleme ekranını açar) ve «Καταγραφή» |
 | Hava | 4 kutu ve 5 günlük şerit | tek satır; 5 gün hava ekranına dokununca açılıyor (1 dokunuş) |
 | Sayfa uzunluğu | 1984 px | 2122 px (**138 px uzun**) |
 
@@ -37,7 +37,7 @@ Etiketler: **KANIT** = ölçtüm (nasıl ölçtüğüm raporda). **TAHMİN** = m
 | Geciken işi aç | 1 dokunuş + 541 px kaydırma | 2 dokunuş, kaydırma yok | karışık |
 | İlaçlama kaydı başlat | **1 dokunuş** | 2 dokunuş | **bugünkü** |
 | Hasat kaydı başlat (12 kasa kaydı: 6 dokunuş, B'de 7) | **1 dokunuş** | 2 dokunuş | **bugünkü** |
-| İş ata («+ Ανάθεση») | 1 dokunuş + 426 px kaydırma | 2 dokunuş, kaydırma yok | karışık |
+| İş ata («+ Ανάθεση») | 1 dokunuş + 426 px kaydırma | 2 dokunuş, kaydırma yok (eski «+ Ανάθεση» B'de de 1255 px'te duruyor: 1 dokunuş + kaydırma) | karışık |
 | Not/gözlem | 2 dokunuş | 2 dokunuş | eşit |
 | Serbest ekimden «Κοπή» | 1 dokunuş, 0 px | 1 dokunuş, 156 px kaydırma (B, ekimleri aşağı itiyor) | bugünkü |
 
@@ -47,11 +47,11 @@ Etiketler: **KANIT** = ölçtüm (nasıl ölçtüğüm raporda). **TAHMİN** = m
 
 **Hata 1: sipariş var ama «0» yazıyor.** Siparişler tarlaya bağlı olmayan bir ürün içinse bugünkü ekran doğru söylüyor: «Δεν μετριέται: 2 είδη χωρίς αντιστοίχιση.» B ise **«0 είδη με παραγγελία για αύριο»** yazıyor. Kuralımız «bilinmeyen sıfır değildir». (KANIT: aynı veriyle ikisini de çalıştırdım.)
 
-**Hata 2: açılışta güvenlik satırı kısa süre kayboluyor.** B'de ekran yüklenirken «4 φυτεύσεις» sayısı çizilip tarla girişi yasağı ve «άγνωστη αναμονή» satırları henüz çizilmemiş bir an oluyor: bilgisayarda 3 milisaniye, yavaşlatılmış telefonda yaklaşık 0,2 saniye. Bugünkü ekranda böyle bir an yok (q-2z bunu kapatmıştı). Zararı küçük (sayı zaten bekleyenleri saymıyor); ama aynı hata sınıfı. (KANIT: an var; TAHMİN: zarar düşük; BİLİNMEYEN: gerçek telefondaki süre.) Yavaş internetle ilk açılışta ayrıca bugünkü ekran önce görünüp sonra B'ye **atlıyor** (kayma ölçüsü 0,44 yerine 1,66).
+**Hata 2: açılışta güvenlik satırı kısa süre kayboluyor.** B'de ekran yüklenirken «4 φυτεύσεις» sayısı çizilip adı yazılı tarla girişi yasağı satırı ve adı yazılı «άγνωστη αναμονή» satırları henüz çizilmemiş bir an oluyor (aynı anda alttaki «7 φυτεύσεις σε αναμονή ή με άγνωστη αναμονή» satırı görünüyor, yani bekleme işareti tümüyle kaybolmuyor): bilgisayarda 3 milisaniye, yavaşlatılmış telefonda yaklaşık 0,2 saniye. Bugünkü ekranda böyle bir an yok (q-2z bunu kapatmıştı). Zararı küçük (sayı zaten bekleyenleri saymıyor); ama aynı hata sınıfı. (KANIT: an var; TAHMİN: zarar düşük; BİLİNMEYEN: gerçek telefondaki süre.) Yavaş internetle ilk açılışta ayrıca bugünkü ekran önce görünüp sonra B'ye **atlıyor** (ölçümlerde ekran kayması bugünkü ekranda yavaşta 0,44–0,70, B'de 0,68–1,66 arasında değişti; sayı koşudan koşuya oynuyor, ama «önce eski ekran, sonra B» her koşuda oldu).
 
 ## 5. «Geçici gizleme» yönteminin bedeli (sade dille)
 
-- Eski ekran silinmedi, sadece gizli: telefon her veriyi **iki kez** okuyor (31 % fazla okuma), ekranda 66 fazladan parça tutuyor. (KANIT)
+- Eski ekran silinmedi, sadece gizli: okumaların yaklaşık %31'i fazladan (55 yerine 72), ekranda 66 fazladan parça tutuyor. (KANIT)
 - Aynı sayı ekranda iki yerde, farklı sözlerle: «4 χωρίς αναμονή» ve «4 φυτεύσεις»; «5 σε αναμονή» ve «7 φυτεύσεις σε αναμονή ή με άγνωστη αναμονή» (7 = 5 + 2 bilinmeyen). (KANIT)
 - Bugünkü ekrandaki her güvenlik düzeltmesi B'ye ikinci kez yapılmak zorunda kaldı: 2–5 Aralık'ta beş düzeltme. (KANIT)
 - B'nin kodu geç yükleniyorsa önce eski ekran görünüyor. B'yi iPhone'da uygulamadan açacak bir düğme yok, yalnız adres çubuğundan `?today=b`. (KANIT)
