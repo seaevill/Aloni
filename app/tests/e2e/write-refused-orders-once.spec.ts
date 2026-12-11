@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openCustomers } from './helpers/tabs';
+import { setup } from './helpers/farm';
 import { REFUSE_WRITE, refuseWrite, rowsOf } from './helpers/refuse-write';
 import { REFUSE_READ, isInjectedRefusal, refuseRead } from './helpers/refuse-read';
 
@@ -21,11 +22,13 @@ async function open(page: Page, server: boolean): Promise<string[]> {
   await page.addInitScript(REFUSE_WRITE); await page.addInitScript(REFUSE_READ);
   await page.clock.setFixedTime(new Date('2026-11-16T10:00:00Z'));
   const errors = await iphone(page);
-  await page.getByTestId('empty-state').locator('button').nth(1).click();
-  await expect(page.getByTestId('today-counts')).toBeVisible();
-  if (server) {   // the owner confirmed 0037: customers and orders are SERVER rows (the Demo farm keeps them on the phone and queues nothing)
-    await page.evaluate(() => new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction('settings', 'readwrite'); tx.objectStore('settings').put({ key: 'readiness', value: { migration: '0037', advisor: true } }); tx.oncomplete = () => ok(); }; }));
+  if (server) {   // a REAL farm (hata-165: the Demo farm keeps its records on the phone whatever was confirmed): the owner confirmed 0037, so customers and orders are SERVER rows
+    await setup(page, false);
+    await page.evaluate(() => new Promise<void>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const tx = r.result.transaction('settings', 'readwrite'); tx.objectStore('settings').put({ key: 'readiness', value: { migration: '0037' } }); tx.oncomplete = () => ok(); }; }));
     await page.reload();
+    await page.locator('nav.tabs [data-tab="more"]').click();
+  } else {   // the Demo farm: phone-only
+    await page.getByTestId('empty-state').locator('button').nth(1).click();
     await expect(page.getByTestId('today-counts')).toBeVisible();
   }
   await openCustomers(page);
@@ -33,7 +36,7 @@ async function open(page: Page, server: boolean): Promise<string[]> {
   await page.getByTestId('customer-name').fill('Μαρία Παπά');
   await page.getByTestId('customer-save').click();
   await page.getByTestId('customer').filter({ hasText: 'Μαρία Παπά' }).click();
-  await page.getByTestId('order-crop-parsley').click();
+  await page.getByTestId(server ? 'order-crop-spinach' : 'order-crop-parsley').click();   // the real farm has a spinach planting from `setup`
   return errors;
 }
 async function leave(page: Page, errors: string[]): Promise<void> { await page.goto('about:blank'); expect(errors).toEqual([]); }
