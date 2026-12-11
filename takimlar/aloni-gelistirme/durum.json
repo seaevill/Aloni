@@ -6141,8 +6141,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-11",
-    "is": "yönetici koşusu 20261211-1805 (tp-18)",
-    "sonuc": "tp-18 birleşti (#1299, ba9480c), bir bekçi RED'inden sonra. Akşam listesi REPORT.md'de. Bugünkü kod işi 4/4 (sınır doldu). q-3d kendi notu gereği alınmadı (son 24 saatte o testlerden biri düşmedi). Zincir yok (izin 1 Aralık'ta bitti)."
+    "is": "yönetici koşusu 20261211-2105 (yalnız rapor)",
+    "sonuc": "Kod işi yok: bugünkü sınır 4/4 doldu (Atina tarihi 11 Aralık). Ana dal yeşil (c01519c), simdi boş, Bora onaylı önizleme (gorsel_onay) yok, tasarım incelemesi ve akşam listesi bugün yapıldı. Zincir yok (izin 1 Aralık'ta bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
