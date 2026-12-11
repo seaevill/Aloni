@@ -31,11 +31,12 @@ import { doneRecords, jobsWithoutRecord, lastHarvestOf } from '../summary/today'
 import { lastCutDay, skippedToday, whatHappened } from '../summary/what-happened';
 import { TodayDone, usePhoneDestinationState } from './TodayDone';
 import { TodayRegister } from './TodayRegister';
+import { SafetyBlock } from './SafetyBlock';
 import { LoadsLine, useLoadsData, type LoadRows } from './LoadsBoard';
 import { AppBar, BigNum, Chip, CropIcon, type Tone } from './ds';
 import { Icon } from './icons/Icon';
 import { reiByParcel, reiToday } from '../summary/rei';
-import { reiText as reiTextOf, reiWhen } from './ReiLines';
+import { reiWhen } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { nextDay } from '../orders/tomorrow';
 import { useWeather } from './useWeather';
@@ -51,12 +52,9 @@ import type { Row } from '../db/schema';
 // Σήμερα (Design 2): the date and the farm, ONE big card for the most urgent thing, the weather strip (empty until the data exists), a card per field with its cut counter,
 // today's jobs and «+ Ανάθεση εργασίας». The records of the past live on their own screen («Ιστορικό»). Nothing here decides anything: the numbers come from the same functions as before.
 
-/** Symbols that mean the same in every language (a word always sits next to them: colour is never the only signal). */
-const MARK = { blocked: 'lock', wait: 'clock', info: 'info' } as const;      // drawn icons by tone (a text glyph such as × looked like a close button)
 const CARD_GROUPS = [['overdue', 'jobs.group.overdue'], ['today', 'jobs.group.today']] as const;   // dv-9: tomorrow and later are no cards on Σήμερα, they are one row (upcomingLine) to the jobs sheet
 const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const SP = ' ';
-const BADGE = { unknown: { cls: 'badge blocked', mark: MARK.blocked }, from: { cls: 'badge unsigned', mark: MARK.wait }, free: { cls: 'badge neutral', mark: MARK.info } } as const;
 /** dt-8 (32): a part of the task counts that says 0 is left out (same wording, same order as «tasks.counts»). */
 const tasksLine = (c: { overdue: number; today: number; upcoming: number; doneToday: number }): string => t('tasks.counts', { o: c.overdue, t: c.today, u: c.upcoming, d: c.doneToday }).split(' · ').filter((part) => !/^0\s/.test(part)).join(' · ');
 /** dv-9: «Αύριο 2 · Αργότερα 2», the one row that stands for the jobs of tomorrow and later (a part that says 0 is left out, dt-8 32). With nothing upcoming the row only names the sheet it opens. */
@@ -237,18 +235,7 @@ export function Today() {
         <section class="cond" data-testid="conditions" aria-label={t('today.weather')}>
           <button type="button" class="cond-title" data-testid="weather-open" onClick={() => openSheet('weather', 'farm')}><span class="sr-only">{t('today.weather')}</span><span aria-hidden="true" class="chev" /></button>
           <WeatherStrip perParcel={[...weatherOf.values()]} />
-          {rei.length > 0 && (
-            <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
-            </div>
-          )}
-          {urgent && (
-            <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep aria-label={t('today.urgent')}>
-              <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
-              <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
-              <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
-            </div>
-          )}
+          <SafetyBlock rei={rei} urgent={urgent && { state: urgent.state === 'unknown' ? 'unknown' : 'from', parcel: text(urgent.p.name), at: urgent.at, crop: urgent.crops.split(', ')[0] ?? '' }} onWhy={() => { const id = urgent && urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }} />
           <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
         </section>
       )}
