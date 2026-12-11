@@ -327,3 +327,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-11 (#1282) Eski bir talimata «geçmişte kaldı» notu düşülürken aynı dosyada o talimata dayanan başka satır var mı diye ara; bulunmazsa raporda «aranmadı» diye yaz.
 - 2026-12-11 (#1286) «Kod yazılmadı, SQL gerekir» iddiasını üç yerden doğrula: phone-columns (jobs kolonları), uygulamadaki kayıt yolu (putLocal) ve varsa sunucudaki alternatif tablo (farm_settings yalnız owner RLS) ve işçi okuyabilir mi; açık PR numarasını yazan notun doğrulanamadığını raporda söyle.
 - 2026-12-11 (#1298) Kayıt PR'ında «durum» alanlarını PR numaralarının GitHub durumuyla (birleşti/açık, head SHA) ve rapordaki sayıları (açık önizleme listesi, plan bütçeleri) tek tek eşleştir; kayıt özeti kendi içinde tutarlı olsa da kaynağı GitHub'dır.
+- 2026-12-11 (#1294) Taşınmış ya da rebase edilmiş PR'da önce `git diff origin/main --stat` ve `--diff-filter=D`; konu dışı bir dosya geri alma şüphesidir ve 1. katman bulgusudur.
+- 2026-12-11 (#1292) Bir güvenlik kapısını çağıran her yer için ayrı mutasyon dene; hiçbir testin yakalamadığı çağıran SHOULD'dur.
+- 2026-12-11 (#1297) «Yoksa hiçbir şey yapma» yardımcıları sahte yeşil üretebilir; sonraki PR'da sıkılaştırma iddiasını iste ve not düş.
+- 2026-12-11 (#1288) Saat ya da olay kaynağı sağ kolun defteriyse satırda «kaynak: sağ kol defteri» yazılmasını iste (ANAYASA 2).

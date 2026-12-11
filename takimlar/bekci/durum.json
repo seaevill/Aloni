@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-11",
+  "guncelleme": "2026-12-12",
   "son_denetim": {
-    "pr": "1298",
-    "sha": "a406ec2250e48a4ad3d7dd1adb369f43124f1f61",
-    "takim": "aloni-gelistirme (kayıt PR'ı)",
-    "karar": "ONAY"
+    "pr": "1301",
+    "sha": "cf07e2919b98ff2a2cb0bf4d1bb6db9eb55e988b",
+    "takim": "aloni-gelistirme (yönetici kayıt PR'ı)",
+    "karar": "ONAY. Birikimli liste (main 439/64'ten bu kayda, 19 ONAY + 3 RED = 458/67): #1281 ONAY ab450c6; #1283 ONAY; #1285 ONAY; #1287 ONAY; #1288 ONAY acad15c, ONAY 4dd0b88; #1289 ONAY 2e2af38; #1290 ONAY 4789537; #1291 ONAY eaf210b, ONAY 917bfc5; #1292 ONAY e69c981, ONAY 845be8c; #1293 ONAY 3701d8e; #1294 RED 67a7df4, RED 6dd88fb; #1295 ONAY 4fc7efe; #1296 ONAY 6d0417f; #1297 ONAY 56c6524; #1299 RED 9ac63ce, ONAY a79ea2c; #1300 ONAY 8247437; #1301 ONAY cf07e29. Notlar: yöneticinin kayıt PR'ları #1283, #1285, #1287'nin kararları önceki sayaçta yoktu; #1299'un iki kararı ve #1300, #1301 kayıtları da yoktu. #1193/#1195 için salt okur bekçi analizi karar sayılmadı."
   },
   "denetim_sayaci": {
-    "onay": 439,
-    "red": 64
+    "onay": 458,
+    "red": 67
   }
 }
