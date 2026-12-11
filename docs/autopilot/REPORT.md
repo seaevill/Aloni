@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-11 05:40 Atina — yönetici koşusu 20261211-0305
+1. **Uygulamada ne değişti:** İşçinin hasat formunda varış yeri («Αποθήκη» / «Απευθείας φόρτωση») artık zorunlu değil. İşçi seçmeden kaydedebilir; o zaman kayıtta varış yeri «bilinmiyor» olarak kalır. Uygulama kendiliğinden hiçbir seçeneği işaretlemez ve «Δεν ξέρω» diye üçüncü bir düğme eklenmedi (senin 13a kararın). Kaydederken çıkan eski kırmızı uyarı kalktı.
+2. **Senin için faydası:** İşçi kasaları sayıp hemen kaydedebilir; nereye gittiğini bilmiyorsa takılmaz. Kesimden hasada 4 dokunuş hedefinin (ar-1c/dv-24) önündeki engel kalktı.
+3. **Ne denendi, ne başarısız oldu:** Yeni test: işçi varış yeri seçmeden kaydediyor → kayıt oluyor, uyarı yok, hiçbir düğme basılı değil, uydurma bir varış yeri yazılmıyor; ardından «Αποθήκη» ile ikinci kayıt da çalışıyor. Bekçi ONAY verdi; tüm otomatik kontroller (check, sql, static, e2e 1–3, pr-size, Cloudflare derlemesi) yeşil; birleşti. Başarısız bir şey yok. Birleşti ≠ canlıda. q-3d (test kararlılığı) alınmadı: kendi notu «yalnız o testlerden biri düşerse» diyor ve son 24 saatte düşme yok.
+4. **Önerim:** Varış yeri boş kalan hasatların Αποθήκη ve yükleme ekranlarında nasıl görüneceğine bir gün bakalım (şu an hesaplara dokunulmadı). Sıradaki önizlemesiz işler tp-15 (işçi kartında depo hesabı satırı), tp-18, tp-19.
+5. **Senden gereken karar:** Açık önizlemeler hâlâ seni bekliyor (#1280, #1275, #1272, #1262, #1256, #1198, #1195, #1193, #1147, #1129): her biri için «birleşsin» / «değiştir». #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor.
+
+PR: https://github.com/seaevill/Aloni/pull/1284 (birleşti, 8aa323c). Bugünkü kod işi: 2 / 4.
+
 ## 2026-12-11 02:50 Atina — yönetici koşusu 20261211-0005
 1. **Uygulamada ne değişti:** Hiçbir ekran değişmedi; yalnız belge. RUNBOOK §22'deki (0042 kontrolü) sonuç satırında `last_recorded` ne 0041 ne 0042 çıkarsa ne yapacağın artık yazıyor: **dur, satırı bana gönder, hiçbir adıma başlama.** Ekip için eski bir yerel test notunun altına tarihli düzeltme eklendi (eski satır silinmedi).
 2. **Senin için faydası:** §22'yi çalıştırdığında beklenmeyen bir sürüm görürsen tahmin etmen gerekmiyor; ne yapacağın tek cümlede yazılı.
