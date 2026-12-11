@@ -17,8 +17,6 @@
 
 /* Surfaces (D3) */
 .ds-card { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-3); padding:var(--sp-16); margin:0 0 var(--sp-12); }
-/* ev-64 (5/6): the privacy card's first paragraph carried the browser's 16 px top margin on top of the card's 16 px padding (~35 px of empty band). Only this card; the gaps BETWEEN the three notices stay. */
-[data-testid="info-privacy-card"] > p:first-child { margin-block-start:0; }
 /* Grouped list and row (dv-12): a card with no padding; rows at least 56 px (72 on the worker screens); the divider is inset to the start of the text and only sits BETWEEN rows. */
 .ds-list { --row-min:var(--tap); background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-3); padding:0; margin:0; overflow:hidden; }
 [data-testid="worker-app"] .ds-list { --row-min:var(--tap-big); }
