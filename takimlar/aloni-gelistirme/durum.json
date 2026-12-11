@@ -33,7 +33,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-11",
-        "sonuc": "Birleşti #1292 (7c1764b). Bekçi 1. çağrı ONAY e69c981 (SHOULD: WorkerCard çağıranı için test yok, mutasyon hayatta kaldı), düzeltme 845be8c (3 çağıran testi, her mutasyon kırmızı), 2. çağrı ONAY. CI iki kez kırmızı: önce #1290'ın sunucu yolu testi Demo'da koşuyordu (anlamsal çakışma → #1296 testi gerçek çiftliğe taşıdı), sonra birleşmeden 1 sn sonra yeniden açılınca eski main'e karşı koştu (yarış). Önceden taşınmış Demo satırları onarılmadı (var mı bilinmiyor).",
+        "sonuc": "Birleşti #1292 (7c1764b). Bekçi 1. çağrı ONAY e69c981 (SHOULD: WorkerCard çağıranı için test yok, mutasyon hayatta kaldı), düzeltme 845be8c (3 çağıran testi, her mutasyon kırmızı), 2. çağrı ONAY. CI iki kez kırmızı: önce #1290'ın sunucu yolu testi Demo'da koşuyordu (anlamsal çakışma → #1296 testi gerçek çiftliğe taşıdı), sonra #1296 birleştikten ~13 sn sonra yeniden açılınca eski main'e karşı koştu (yarış; günlük: «Merge 845be8c into 87fcf66»). Önceden taşınmış Demo satırları onarılmadı (var mı bilinmiyor).",
         "pr": 1292
       },
       "gosterim": false
@@ -81,7 +81,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-11",
-        "sonuc": "1. parça önizleme #1295 (4fc7efe) bekçi ONAY: SafetyBlock, varsayılan ekran piksel piksel aynı, B'de F2 düzeldi (kare testi). 2. parça yalnız yerel prototip (19c1943, push yok): hava tek satır + bir adlı bilinmeyen satırı ve «+N» + bekleme satırı, acil satır kalır → 375 px'te today.* bütçelerini 94–123 px aşıyor (sipariş ve geciken satırları eklenmeden). Bora: bütçeler yeniden tabanlansın mı, standart ekran mı kalsın? Bütçe yükseltilmedi.",
+        "sonuc": "1. parça önizleme #1295 (4fc7efe) bekçi ONAY: SafetyBlock, varsayılan ekran piksel piksel aynı, B'de F2 düzeldi (kare testi). 2. parça yalnız yerel prototip (19c1943, push yok; ölçüm tablosu #1295'e yorum olarak eklendi, kaynak geliştiricinin raporu): hava tek satır + bir adlı bilinmeyen satırı ve «+N» + bekleme satırı, acil satır kalır → 375 px'te today.* bütçelerini 94–123 px aşıyor (sipariş ve geciken satırları eklenmeden). Bora: bütçeler yeniden tabanlansın mı, standart ekran mı kalsın? Bütçe yükseltilmedi.",
         "pr": 1295
       },
       "gosterim": true
@@ -314,7 +314,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-11",
-        "sonuc": "2026-12-11 bekçi analizi (salt okur): başlıktaki «Να κοπούν σήμερα» aynı sipariş Κλούβες ve Aloni'de yazılıysa 16 diyor (beklenen 8; op-3 A1); depo düşülmüyor (soru 4). Main ile tek çakışma DECISIONS.md. Bora'nın op-3 soru 1 cevabına kadar bekler.",
+        "sonuc": "2026-12-11 bekçi analizi (salt okur; PR'a yorum olarak eklendi): başlıktaki «Να κοπούν σήμερα» aynı sipariş Κλούβες ve Aloni'de yazılıysa 16 diyor (beklenen 8; op-3 A1); depo düşülmüyor (soru 4). Main ile tek çakışma DECISIONS.md. Bora'nın op-3 soru 1 cevabına kadar bekler.",
         "pr": 1193
       }
     },
@@ -329,7 +329,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-11",
-        "sonuc": "2026-12-11 bekçi analizi (salt okur): taslak onaylanınca aynı gün/ürüne elle yazılmış sipariş varsa ekleniyor (tahta 16, beklenen 8); `clearDemoGuide` `order_drafts:<demo>` anahtarını silmiyor; main ile çakışma Customers.tsx (#1290 imzası). Soru 1 cevabından sonra uyarlanacak: onay anında aynı slot kontrolü, Demo temizlik anahtarı, iki kırmızı test.",
+        "sonuc": "2026-12-11 bekçi analizi (salt okur; PR'a yorum olarak eklendi): taslak onaylanınca aynı gün/ürüne elle yazılmış sipariş varsa ekleniyor (tahta 16, beklenen 8); `clearDemoGuide` `order_drafts:<demo>` anahtarını silmiyor; main ile çakışma Customers.tsx (#1290 imzası). Soru 1 cevabından sonra uyarlanacak: onay anında aynı slot kontrolü, Demo temizlik anahtarı, iki kırmızı test.",
         "pr": 1195
       }
     },
@@ -3887,7 +3887,7 @@
         "pr": 1290
       },
       "gosterim": false,
-      "not": "2026-12-11: hata-143n olarak bugünkü main'den yeniden yapılıyor (sağ kol, Bora'nın yetkisiyle)."
+      "not": "2026-12-11: hata-143n olarak bugünkü main'den yeniden yapılıyor (sağ kol, Bora'nın yetkisiyle). 2026-12-11: hata-143n (#1290) birleşti; bu madde tamam."
     },
     {
       "id": "hata-145",

@@ -340,5 +340,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-11 · hata-143n · Kayıt bitmeden listede görünen sonucu bekleyip ikinci girdiyi yazan test, uygulamanın geç «formu boşalt» adımıyla yarışır; «kaydedildi» + boş form + etkin düğmeyi bekle; kararsızlığı hata anındaki sayfa görüntüsünden bul.
 - 2026-12-11 · hata-165 · Bir kural değişikliği (Demo'da sunucu modu kapalı) başka bir PR'ın test öncülünü geçersiz kılabilir; testin hangi çiftlikte, hangi modda koştuğunu başlıkta ya da yorumda yaz.
 - 2026-12-11 · genel · `npm ci` worktree KÖKÜNDE çalıştırılır (app/ içinde vite kurulmaz); worktree içindeyken `cd /home/user/aloni/...` ana checkout'a gider.
-- 2026-12-11 · sağ kol · Bir birleşmeden hemen sonra yeniden açılan PR'ın CI'ı eski main'e karşı koşabilir; en az 60 sn bekle, merge ref'in ebeveynlerini kontrol et (#1292 1 sn sonra yeniden açılınca eski testi koştu).
+- 2026-12-11 · sağ kol · Bir birleşmeden hemen sonra yeniden açılan PR'ın CI'ı eski main'e karşı koşabilir; en az 60 sn bekle, merge ref'in ebeveynlerini kontrol et (#1292 birleşmeden ~13 sn sonra yeniden açılınca CI eski main'e karşı koştu: «Merge 845be8c into 87fcf66»).
 - 2026-12-11 · sağ kol · Yetki sonrası açılan yeni önizlemeler PR başına Bora'nın «evet»ini ister; izin kontrolü #1289'u durdurdu, yeniden denenmedi.
