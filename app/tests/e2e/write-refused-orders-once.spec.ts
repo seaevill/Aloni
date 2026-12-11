@@ -98,6 +98,8 @@ async function savedThenRefusedReadBack(page: Page, first: string, second: strin
   await page.getByTestId('order-crates').fill(first);
   await tap(page);
   await expect(page.getByTestId('customer-order')).toContainText(`${first} κλούβες`);
+  // the list shows the first order BEFORE the save has ended: the form empties (`setCrates('')`) and the button frees only after the read-back. Typing the second order earlier lost it to that late empty (proven: the form then said «write a number»).
+  await expect(page.getByTestId('order-saved')).toBeVisible(); await expect(page.getByTestId('order-crates')).toHaveValue(''); await expect(page.getByTestId('order-save')).toBeEnabled();
   await page.getByTestId('order-crates').fill(second);
   await refuseRead(page, { store: 'settings', keyPrefix: 'klouves_orders:', afterWrite: true });
   await tap(page);
