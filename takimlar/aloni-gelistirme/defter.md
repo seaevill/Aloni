@@ -329,3 +329,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-10 · op-4 · «main'de kırmızı» denen test main'de koşulup gösterilir (#1272 test 11 main'de yeşildi); bütçe etkisi ölçülerek yazılır (+90 B değil, +23 B JS).
 - 2026-12-10 · sağ kol · Art arda birleşecek iki PR'dan ikincisi birincinin üstünde CI'dan geçmeden birleşmez (#1246 + #1247 main'i kırmızıya düşürdü, hata-163). Birleştirmeden önce geliştiricinin PR gövdesini kapatma sözcüğü için oku; betik artık bunu da durduruyor.
 - 2026-12-11 · bakim-1211 · Eski bir talimatı geçersiz kılarken satırı silme, altına tarihli not ekle; notu yazmadan önce yeni davranışı koddan doğrula (port türetmesi playwright.config.ts'te).
+- 2026-12-11 · tp-14 · Bir zorunluluğu kaldırırken önce o zorunluluğun hatasına bağlı tüm testid, i18n anahtarı ve testi grep'le; eski «seçmeden kaydedilmez» testini «seçmeden kaydedilir ve hiçbir kayıt uydurulmaz» kaçış testine çevir.

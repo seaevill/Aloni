@@ -179,7 +179,13 @@ test('worker view: the big crate counter (72 px buttons, a number of at least 40
   await page.getByTestId('harvest-less').click();
   await expect(page.getByTestId('harvest-count')).toHaveText('2');
   await page.getByTestId('harvest-save').click();
-  await expect(page.getByTestId('harvest-dest-error')).toBeVisible();              // the worker must say where the crates went
+  // tp-14 (★ item 13a): the destination is optional; saving without it works and stays unknown (no default, no error, nothing pressed)
+  await expect(page.getByTestId('harvest-dest-error')).toHaveCount(0);
+  await expect(page.getByTestId('harvest-saved-line')).toContainText('Καταγράφηκαν 2 κλούβες');
+  await expect(page.locator('[data-testid="harvest-dest"] [aria-pressed="true"]')).toHaveCount(0);
+  expect(await page.evaluate(() => new Promise<number>((res) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction(['settings']).objectStore('settings').getAll(); q.onsuccess = () => res((q.result as Array<{ key?: string }>).filter((x) => String(x.key).startsWith('harvest_dest:')).length); }; }))).toBe(0);   // no destination record was invented
+  await page.getByTestId('harvest-chip').filter({ hasText: 'Σπανάκι' }).first().click();
+  for (let i = 0; i < 2; i += 1) await page.getByTestId('harvest-more').click();
   await page.getByTestId('harvest-dest-store').click();
   await page.getByTestId('harvest-save').click();
   await expect(page.locator('main')).not.toContainText('σήμα'); // there is no sync yet: no promise to send «on signal»
