@@ -28,6 +28,11 @@ Source: `docs/team-reviews/2026-11-17/greek-editor.md` (inputs, adopted by Bora'
 | pest / disease | εχθρός / ασθένεια | – |
 | leaf wetness | διύγρανση φύλλων | Διύγρανση |
 | gust | ριπή | – |
+| crates cut with no destination written (op-3 B5) | χωρίς προορισμό («στην αποθήκη: 6 · 30 χωρίς προορισμό») | – |
+| an order line whose crop row is missing (op-3 B6) | άγνωστο είδος | – |
+| item on an order line (op-3, singular/plural) | είδος / είδη («1 είδος», «2 είδη»), never «προϊόν» | – |
+
+Source of the three rows above: DECISIONS 2026-12-11 (sağ kol, Bora's authority). Bora can change them. «Προϊόν» stays for plant-protection products only.
 | irrigation / fertilising | άρδευση (spoken: πότισμα) / λίπανση | Πότισμα |
 | order / client | παραγγελία / πελάτης | – |
 | IACS | ΟΣΔΕ | – |
@@ -63,6 +68,7 @@ No «ασφαλές», «Ασφαλής συγκομιδή» or bare «ΠΧΑ».
 Format: `regex | scope | reason` (the regex itself must not contain `|`; use lookarounds). Matching ignores case and accents. Scope `*` = every key not starting with `why.`; otherwise a comma-separated list of keys.
 ```banned
 ^προϊόντα$ | tab.crops,crops.title | «Προϊόν» is a spray/fertiliser; the crops tab is «Καλλιέργειες»
+προϊον | tomorrow.unmapped.one,tomorrow.unmapped.other,orders.unmapped.one,orders.unmapped.other,dispatch.unknownCrop,loads.facts.nodest | order lines say «είδος/είδη», never «προϊόν» (the glossary keeps it for plant-protection products; DECISIONS 2026-12-11)
 ασφαλ | * | never promise safety («ασφαλές», «Ασφαλής συγκομιδή»)
 (?<![α-ω])πχα(?![α-ω]) | * | bare «ΠΧΑ»: use «Αναμονή λήγει {d}» / «σε αναμονή»
 προσφορ | * | read as "discount": use «Διαθέσιμες κλούβες»
