@@ -108,7 +108,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   useEffect(() => { if (failed > 0) document.querySelector<HTMLElement>('main [data-error]')?.focus(); }, [failed]);
   const save = async () => {
     const r = buildHarvest({ plantingId: planting, crates, harvestedAt: at, note, cutBy }, links.rows ?? [], sprays.rows ?? [], farmId, new Date().toISOString(), crypto.randomUUID(), plantings.rows ?? [], labelRows.rows ?? []);
-    if (unreadable || !r.ok || (big && dest === undefined)) { setFailed((n) => n + 1); return; }   // hata-128: also when a waiting-period table could not be read
+    if (unreadable || !r.ok) { setFailed((n) => n + 1); return; }   // hata-128: also when a waiting-period table could not be read. tp-14: a missing destination is not a failure on any screen: blank = unknown, no default
     const where = dest !== undefined && await serverRecordsOn(db) ? { destination: serverDestination(dest) } : {};   // the server column exists (0036) once the owner confirmed it; before that the answer stays on this phone
     // hata-143b: the record and «where it went» are ONE transaction: a refusal of either writes NOTHING, so the form that stays open can never be tapped into a second (duplicate) append-only record
     try {
@@ -154,7 +154,6 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
         <button aria-pressed={dest === 'store'} data-testid="harvest-dest-store" onClick={() => setDest('store')}>{t('ui.dest.store')}</button>
         <button aria-pressed={dest === 'dispatch'} data-testid="harvest-dest-dispatch" onClick={() => setDest('dispatch')}>{t('ui.dest.dispatch')}</button>
       </div>
-      {big && failed > 0 && dest === undefined && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="harvest-dest-error">{t('ui.dest.error')}</p>}
       {dest === 'dispatch' && !big && (   // the receiver is the owner's: never asked, never kept on a worker screen (hata-68)
         <>
           <label class="field">{t('ui.dest.recv.name')}<input class="input" value={recvName} autoComplete="off" data-testid="harvest-recv-name" onInput={(e) => setRecvName((e.target as HTMLInputElement).value)} /></label>
