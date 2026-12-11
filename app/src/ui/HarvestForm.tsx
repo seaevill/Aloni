@@ -12,6 +12,7 @@ import { athensToday } from '../plantings/planting';
 import { reiByParcel, reiToday } from '../summary/rei';
 import { reiWhen } from './ReiLines';
 import { athensInstant, athensLocalNow, instantOf } from '../spray/time';
+import { clockWrong } from '../sync/clock';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 import { CropIcon, SheetActions } from './ds';
@@ -58,6 +59,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const gateOf = (id: string): Gate => (unreadable ? UNKNOWN : harvestGate(id, instantOf(new Date()) ?? '', links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []));
   const gate = planting ? gateOf(planting) : undefined;
   const blocked = gate && !gate.ok ? gate : undefined;
+  const wrongClock = clockWrong(Date.now());   // tp-18 (Bora): a doubtful phone clock = a red line and a shut gate until the clock is right
   // hata-50 (display only): the field's re-entry line, the same rows as Σήμερα. A planting the per-planting gate calls free is still never drawn as free while its field has such a line; nothing is blocked.
   const reiOf = reiByParcel(reiToday((parcels.rows ?? []).filter((x) => !x.deleted_at), instantOf(new Date()) ?? '', athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable || parcels.failed));   // hata-131: the same flag as the gate above (display only: the form is already blocked then)
   // q-2f: the six tables below are read one by one; chips drawn before the last read are shown without their crop name or their lock / «until» mark (a locked chip looks free for a moment).
@@ -107,7 +109,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const cratesError = failed > 0 ? (!cratesN.known ? t('harvest.error.crates') : cratesN.value < 1 ? t('harvest.error.zero') : cratesN.value > MAX_CRATES ? t('harvest.error.max', { max: MAX_CRATES }) : '') : '';
   useEffect(() => { if (failed > 0) document.querySelector<HTMLElement>('main [data-error]')?.focus(); }, [failed]);
   const save = async () => {
-    const r = buildHarvest({ plantingId: planting, crates, harvestedAt: at, note, cutBy }, links.rows ?? [], sprays.rows ?? [], farmId, new Date().toISOString(), crypto.randomUUID(), plantings.rows ?? [], labelRows.rows ?? []);
+    const r = buildHarvest({ plantingId: planting, crates, harvestedAt: at, note, cutBy }, links.rows ?? [], sprays.rows ?? [], farmId, new Date().toISOString(), crypto.randomUUID(), plantings.rows ?? [], labelRows.rows ?? [], clockWrong(Date.now()));
     if (unreadable || !r.ok) { setFailed((n) => n + 1); return; }   // hata-128: also when a waiting-period table could not be read. tp-14: a missing destination is not a failure on any screen: blank = unknown, no default
     const where = dest !== undefined && await serverRecordsOn(db, farmId) ? { destination: serverDestination(dest) } : {};   // the server column exists (0036) once the owner confirmed it; before that the answer stays on this phone
     // hata-143b: the record and «where it went» are ONE transaction: a refusal of either writes NOTHING, so the form that stays open can never be tapped into a second (duplicate) append-only record
@@ -138,6 +140,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       {picker(others)}
       {failed > 0 && !planting && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="harvest-planting-error">{t('harvest.error.planting')}</p>}
       {!blocked && chosen && reiOf.has(text(chosen.parcel_id)) && <p class="badge blocked bi" role="status" data-testid="harvest-rei"><Icon name="lock" size="var(--icon-sm)" /> {reiNote}</p>}
+      {wrongClock && <p class="badge blocked bi" role="alert" data-testid="harvest-clock-wrong"><Icon name="lock" size="var(--icon-sm)" /> {t('harvest.clock.wrong')}</p>}
       {blocked && <p class="badge blocked bi" role="alert" data-testid="harvest-blocked"><Icon name="lock" size="var(--icon-sm)" /> {reason}</p>}
       {chosen && <p class="caption" data-testid="harvest-chosen"><strong>{labelOf(chosen)}</strong><small>{parcelOf(chosen)}</small></p>}
       <CrateCounter value={crates} onChange={setCrates} typed={!big} />
@@ -169,7 +172,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
         <input class="input" value={note} autoComplete="off" onInput={(e) => setNote((e.target as HTMLInputElement).value)} />
       </label>
       <SaveFailed failed={saveFailed} />
-      <SheetActions><button class={big ? 'btn big' : 'btn'} data-testid="harvest-save" data-picked={planting ? '' : undefined} disabled={busy || blocked !== undefined} onClick={() => void submit(save)}>{t('harvest.save')}</button></SheetActions>
+      <SheetActions><button class={big ? 'btn big' : 'btn'} data-testid="harvest-save" data-picked={planting ? '' : undefined} disabled={busy || blocked !== undefined || wrongClock} onClick={() => void submit(save)}>{t('harvest.save')}</button></SheetActions>
       <button class={big ? 'btn secondary big' : 'btn secondary'} data-testid="harvest-cancel" onClick={() => onDone(false)}>{t('product.cancel')}</button>
     </section>
   );

@@ -359,6 +359,7 @@
   "harvest.blocked.running": "{d} tarihine kadar beklemede: hasat yapılamaz.",
   "harvest.blocked.rei": "{d} tarihine kadar tarlaya giriş yasağı sürüyor: hasat başlatılamaz.",
   "harvest.blocked.time": "Geçersiz saat.",
+  "harvest.clock.wrong": "telefonun saati yanlış",
   "harvest.error.crates": "Kasa sayısını tam sayı yazın, örn. 12.",
   "harvest.count.one": "{n} kasa",
   "harvest.count.other": "{n} kasa",
