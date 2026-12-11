@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { openOrders, openSettings, openWorkerView } from './helpers/tabs';
+import { openOrders, openSettings, openWorkerView, showOrdersSection } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-11 (design v2): Παραγγελίες is the fifth owner tab (loads board, dispatch, store, 7-day crates, customers); Άλλα loses two rows; workers never get the tab, nor customer names or prices.
@@ -44,7 +44,7 @@ test('Σήμερα keeps one loads line (it opens the board as a sheet) and no 7
   await page.locator('nav.tabs [data-tab="more"]').click(); await expect(page.getByTestId('more-menu')).toBeVisible();
   for (const gone of ['open-orders', 'open-customers']) await expect(page.getByTestId(gone), gone).toHaveCount(0);
   await page.getByTestId('open-stock').click(); await expect(page.getByTestId('store-stock')).toHaveCount(0);
-  await openOrders(page); await page.getByTestId('store-row').first().click();                             // moved, not dropped: the same rows open the same sheet
+  await openOrders(page, 'store'); await page.getByTestId('store-row').first().click();                             // moved, not dropped: the same rows open the same sheet
   await expect(page.getByTestId('store-sheet')).toBeVisible();
 });
 
@@ -58,8 +58,9 @@ test('old and new addresses: #/own/more, #/own/stock and #/own/orders open their
 
 test('a worker never sees the owner bar, the Παραγγελίες tab or a customer name (escape attempt: the owner address in the worker view)', async ({ page }) => {
   await seasonDemo(page);
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await page.getByTestId('orders-file').setInputFiles(FILE);
+  await showOrdersSection(page, 'dispatch');
   await expect(page.getByTestId('dispatch')).toBeVisible();
   await page.locator('nav.tabs [data-tab="more"]').click();
   await openWorkerView(page); await page.getByRole('button', { name: 'Νίκος' }).click();
@@ -75,8 +76,9 @@ for (const width of [320, 375]) {
   test(`the dispatch day picker is one row at ${width} px: four controls on the same top, none overflows, arrows are at least 44 px`, async ({ page }) => {
     await seasonDemo(page);
     await page.setViewportSize({ width, height: 812 });
-    await openOrders(page);
+    await openOrders(page, 'klouves');
     await page.getByTestId('orders-file').setInputFiles(FILE);
+    await showOrdersSection(page, 'dispatch');
     await expect(page.getByTestId('dispatch-days')).toBeVisible();      // hata-80: the import now reads the stored file first, so the picker is there a moment later
     const boxes = await page.getByTestId('dispatch-days').locator('button').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { top: r.top, left: r.left, right: r.right, w: r.width, h: r.height }; }));
     expect(boxes).toHaveLength(4);

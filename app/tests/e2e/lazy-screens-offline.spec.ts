@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { showOrdersSection } from './helpers/tabs';
 
 // Queue item 7 (first-load budget): the Άλλα screens Μητρώο, Παραγγελίες, Πελάτες, Εργάτες, Πληροφορίες and the weekly
 // report are separate chunks now. The first session is the hard case (DECISIONS 2026-11-22): the service worker does
@@ -34,6 +35,7 @@ test('first session, then no signal: every Άλλα screen kept out of the first
   await page.locator('nav.tabs [data-tab="orders"]').click();
   await expect(page.getByTestId('lazy-screen-failed')).toHaveCount(0);
   await expect(page.getByTestId('orders-tab')).toBeVisible();
+  await showOrdersSection(page, 'dispatch');      // the Πελάτες row is the first thing of the dispatch block when the tab shows one block at a time
   await page.getByTestId('open-customers').click();
   await expect(page.getByTestId('customers')).toBeVisible();
   await context.setOffline(false);
