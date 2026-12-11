@@ -109,7 +109,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const save = async () => {
     const r = buildHarvest({ plantingId: planting, crates, harvestedAt: at, note, cutBy }, links.rows ?? [], sprays.rows ?? [], farmId, new Date().toISOString(), crypto.randomUUID(), plantings.rows ?? [], labelRows.rows ?? []);
     if (unreadable || !r.ok) { setFailed((n) => n + 1); return; }   // hata-128: also when a waiting-period table could not be read. tp-14: a missing destination is not a failure on any screen: blank = unknown, no default
-    const where = dest !== undefined && await serverRecordsOn(db) ? { destination: serverDestination(dest) } : {};   // the server column exists (0036) once the owner confirmed it; before that the answer stays on this phone
+    const where = dest !== undefined && await serverRecordsOn(db, farmId) ? { destination: serverDestination(dest) } : {};   // the server column exists (0036) once the owner confirmed it; before that the answer stays on this phone
     // hata-143b: the record and «where it went» are ONE transaction: a refusal of either writes NOTHING, so the form that stays open can never be tapped into a second (duplicate) append-only record
     try {
       await db.transaction('rw', [db.job_harvest, db.outbox, db.settings], async () => {

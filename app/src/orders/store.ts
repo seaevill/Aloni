@@ -12,7 +12,7 @@ export const ordersKey = (farmId: string): string => `${ORDERS}:${farmId}`;
 export const mapKey = (farmId: string): string => `${MAP}:${farmId}`;
 
 export async function loadOrders(db: AppDB, farmId: string): Promise<{ orders: KlouvesOrders | undefined; map: Record<string, string> }> {
-  const server = await serverRecordsOn(db);
+  const server = await serverRecordsOn(db, farmId);
   if (server) await moveLocalOwnerRecords(db, farmId);              // once: what was typed on this phone goes to the server tables, and leaves the local order file
   let o = (await db.settings.get(ordersKey(farmId)))?.value as KlouvesOrders | undefined;
   let m = ((await db.settings.get(mapKey(farmId)))?.value as Record<string, string> | undefined) ?? {};
