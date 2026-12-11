@@ -12,6 +12,23 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-11 17:20 Atina — yönetici koşusu 20261211-1505
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir ekran değişmedi. Bugün 09:00'dan sonraki ilk koşu olduğu için kural gereği yeni iş yerine günlük tasarım incelemesi yapıldı.
+2. **Senin için faydası:** Bugün birleşen ekranlar ve seni bekleyen önizlemeler tasarım planıyla karşılaştırıldı; aşağıdaki tutanakta neyin uyduğu, neyin kaydığı ve hangi işin düzelteceği yazıyor. Ayrıca sağ kolun bugün bitirdiği işler kayıtta eksikti; düzeltildi: hata-143n (#1290), op-3d (#1280), hata-164 (#1275) bitti; op-3e (#1291) ve op-2b (#1295) senin bakmanı bekliyor; op-4b'nin 1. parçası (#1297) birleşti, 2. parçası yapılmadı.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (check, sql, static, e2e 1–3, Cloudflare derlemesi). Ekran görüntüleri Demo «πλήρης σεζόν» ile 375 px'te alındı; işçi ekranının çevrimdışı notu (#1256) ve Hintçe kilit (#1275) çekilemedi, doğrulanmadı. Başarısız bir şey yok. Birleşti ≠ canlıda.
+4. **Önerim:** Önizlemeler 10 tane açık, sınır 3; bunlara cevap verince tasarım işleri yeniden akar. Sıradaki önizlemesiz iş q-3d (test kararlılığı); sonraki koşu onu alabilir (bugünkü kod işi 3/4).
+5. **Senden gereken karar:** Açık önizlemeler: #1295, #1293, #1291, #1289, #1272, #1198, #1195, #1193, #1147, #1129 — her biri için «birleşsin» ya da «değiştir». #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor. tp-15 sorusu (SQL yolu mu, kapat mı) duruyor.
+
+**Tasarım tutanağı (11 Aralık):**
+- Uyuyor: Πληροφορίες gizlilik kartında boş şerit artık yok (#1262). Αποθήκη yaklaşık 3.420 px, planın 3.500 px sınırının altında. Παραγγελίες sekmeleri 375 px'te kesilmeden sığıyor.
+- Kayıyor: Σήμερα yaklaşık 1.980 px, plan sınırı 1.800 px; hava hâlâ dört kutu ve beş günlük şerit olarak üstte. Düzeltecek işler sırada: dv-7, dv-9 (dv-6 → dv-10 sırasıyla).
+- Kayıyor: işçi ekranı yaklaşık 2.550 px (plan ≤ 2.000), ilk kendi işi yaklaşık 1.100 px'te (plan ≤ 450). Düzeltecek işler: ev-26 → dv-22.
+- Kayıyor: #1195'te koyu «Επιβεβαίωση» düğmeleri ile alttaki «Αποθήκευση» aynı ekranda birden çok ana düğme gibi duruyor; plan «ekranda tek ana düğme» diyor. dv-27'nin Πελάτες parçası bunu toparlayacak (kayıtta yazılı).
+- Önizlemeler: #1295 ekranı değiştirmiyor (önce/sonra aynı), #1291 yalnız yazı, #1293 ve #1147 aynı hata bandı (ikisi aynı iş), #1289 ve #1198 aynı ekran (Αρχείο ψεκασμών, ikisi aynı iş), #1272 Παραγγελίες'i bölümlere ayırıyor, #1193 «Κοπή σήμερα», #1195 geçen haftanın kopyası; #1129'da resim yok.
+- Sıra değişikliği yok; yeni iş eklenmedi.
+
+PR'lar: bu koşunun kayıt PR'ı. Bugünkü kod işi: 3 / 4 (tasarım incelemesi sayılmaz).
+
 ## 2026-12-11 08:45 Atina — yönetici koşusu 20261211-0606
 1. **Uygulamada ne değişti:** Hiçbir ekran değişmedi. Sıradaki iş tp-15'ti (işçi kartında «Ψεκαστήρας 16 L: …» depo satırı). Ekip kod yazmadı, çünkü depo hesabı (ψεκαστήρας hacmi ve στρέμμα başına su) bugün yalnızca senin telefonunda, o telefonun kendi ayarlarında duruyor. Sunucuya gitmiyor, iş kaydında da böyle bir alan yok. Yani işçinin telefonu bu sayıyı hiçbir yoldan göremez.
 2. **Senin için faydası:** İşçi kartında boş ya da uydurma bir depo satırı çıkmadı. Uygulama dozu kendisi hesaplamıyor (güvenlik kuralı 1 korunuyor).
