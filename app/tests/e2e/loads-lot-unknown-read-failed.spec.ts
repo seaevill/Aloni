@@ -3,7 +3,7 @@ import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { setup, fillStart, pickLot } from './helpers/farm';
-import { goTab, openOrders, openSettings } from './helpers/tabs';
+import { goTab, openOrders, openSettings, showOrdersSection } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-137 (safety rule 1, constitution 2), the leftovers of hata-134: (1) the loads board drew NOTHING when job_harvest could not be read (no false claim, but it vanished without a word) → the existing error band;
@@ -35,8 +35,9 @@ async function ordersWithImport(page: Page): Promise<void> {
   await page.addInitScript(BREAK('job_harvest'));
   await fixClock(page); await iphone(page); await openSettings(page);
   await loadDemoAndSettle(page, 'demo-season-load');
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await page.getByTestId('orders-file').setInputFiles(FILE);
+  await showOrdersSection(page, 'loads');
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();
 }
 

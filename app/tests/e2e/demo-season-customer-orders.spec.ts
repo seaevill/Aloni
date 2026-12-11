@@ -26,7 +26,7 @@ test('season Demo: «Πελάτης Α» page lists his orders; an order added t
   await expect(page.getByTestId('customer-order')).toHaveCount(before + 1);
   await page.getByTestId('customer-back').click();
   await page.getByTestId('customers-back').click();
-  await openOrders(page);
+  await openOrders(page, 'dispatch');
   await page.getByTestId('dispatch-tomorrow').click();
   await expect(page.getByTestId('dispatch-client').filter({ hasText: 'Πελάτης Α' })).toHaveCount(1);
   await expect(page.getByTestId('dispatch-client').filter({ hasText: 'Πελάτης Α' })).toContainText('= 20½ κλούβες');       // 10½ seeded for tomorrow + the 10 typed, all on the one card (the typed line keeps its own product id, as before)

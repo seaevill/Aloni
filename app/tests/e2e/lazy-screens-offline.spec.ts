@@ -34,6 +34,7 @@ test('first session, then no signal: every Άλλα screen kept out of the first
   await page.locator('nav.tabs [data-tab="orders"]').click();
   await expect(page.getByTestId('lazy-screen-failed')).toHaveCount(0);
   await expect(page.getByTestId('orders-tab')).toBeVisible();
+  await page.getByTestId('orders-nav-dispatch').click();      // op-4b: the Πελάτες row is the first thing of the dispatch block
   await page.getByTestId('open-customers').click();
   await expect(page.getByTestId('customers')).toBeVisible();
   await context.setOffline(false);

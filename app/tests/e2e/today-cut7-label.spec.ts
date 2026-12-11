@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings } from './helpers/tabs';
+import { openOrders, openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-22: the Σήμερα tile «Κλούβες 7 ημ.» shows the SUM of seven days (77 = 46+12+19 in the weekly report) but its caption said «ανά ημέρα», which reads as 77 crates per day.
@@ -12,7 +12,7 @@ for (const [lang, perDay] of [['el', /ανά ημέρα/], ['en', /per day/i], [
     await openSettings(page);
     await loadDemoAndSettle(page, 'demo-season-load');
     await expect(page.getByTestId('demo-banner')).toBeVisible();
-    await page.locator('nav.tabs [data-tab="orders"]').click();
+    await openOrders(page, 'store');
     const tile = page.getByTestId('today-cut7-big');
     await expect(tile.locator('.ds-bignum-value')).toHaveText(/\d/);
     expect(Number((await tile.locator('.ds-bignum-value').innerText()).replace(/\D/g, '')), 'the tile shows a 7-day total').toBeGreaterThan(0);

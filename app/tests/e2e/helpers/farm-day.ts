@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { fixClock, installClock } from './clock';
 import { loadDemoAndSettle } from './demo';
 import { iphone } from './iphone';
-import { goTab, openCustomers, openOrders, openSettings } from './tabs';
+import { goTab, openCustomers, openOrders, openSettings, showOrdersSection } from './tabs';
 import { tapSettled } from './settle';
 
 // op-6: the shared steps of the «farm day» spec (farm-day.spec.ts). Everything runs in the Demo farm of the app (fictional data, no server, fixed clock, a fresh browser profile per test).
@@ -65,11 +65,10 @@ export async function typeOrder(page: Page, customer: string, cropSlug: string, 
   await expect(page.getByTestId('order-saved')).toBeVisible();
 }
 
-/** Παραγγελίες with the board drawn: the loads board is drawn from the same import as the store and the tile, in stages (q-2y), so wait for the board's own cards and the tile's number. */
+/** Παραγγελίες with the board drawn (the loads block, the one the tab opens on): the board is drawn in stages (q-2y), so wait for its own cards. The tile's number is read by `tile7`, which goes to its block and back. */
 export async function ordersTab(page: Page): Promise<void> {
   await openOrders(page);
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();
-  await expect(page.getByTestId('today-cut7-big')).toContainText(/\d/);
 }
 
 /** The board card of a crop on Παραγγελίες. */
@@ -77,7 +76,10 @@ export const boardRow = (page: Page, crop: string): Locator => page.getByTestId(
 
 /** The crates tile «Κλούβες που κόπηκαν, 7 ημέρες» as a number. */
 export async function tile7(page: Page): Promise<number> {
+  await showOrdersSection(page, 'store');   // op-4b: the tile sits in the store block; the read goes there and comes back to the loads, where the board is
+  await expect(page.getByTestId('today-cut7-big')).toContainText(/\d/);
   const text = await page.getByTestId('today-cut7-big').innerText();
+  await showOrdersSection(page, 'loads');
   return Number(text.match(/(\d+)\s*$/m)?.[1] ?? NaN);
 }
 

@@ -54,6 +54,7 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
     await expect(tid(page, 'tomorrow-row').first()).toBeVisible();   // the read-only parts must have something to read: an emptied board would otherwise pass as a «lower» scroll
     expect(await tid(page, 'tomorrow-row').count()).toBeGreaterThan(0);
     for (const row of await tid(page, 'tomorrow-row').all()) await c.see(row);
+    await c.tap(tid(page, 'orders-nav-dispatch'));   // op-4b: the dispatch is the next block of the tab, one counted tap away (it was below the board on the same page)
     await c.see(tid(page, 'dispatch-date'));
     expect(await tid(page, 'dispatch-client').count()).toBeGreaterThan(0);
     for (const client of await tid(page, 'dispatch-client').all()) await c.see(client);
@@ -82,6 +83,7 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
   // O7: a client wants 10 crates of spinach tomorrow
   O7: { start: (p) => ownerStart(p), run: async (c, page) => {
     await c.tap(page.locator('nav.tabs [data-tab="orders"]'));
+    await c.tap(tid(page, 'orders-nav-dispatch'));   // op-4b: the Πελάτες row is the first line of the dispatch block, one counted tap away
     await c.tap(tid(page, 'open-customers'));
     await c.tap(tid(page, 'customer').filter({ hasText: 'Πελάτης Α' }), true);
     await c.tap(tid(page, 'order-crop-spinach'), true);
@@ -93,9 +95,6 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
   O8: { start: (p) => ownerStart(p, MORNING), run: async (c, page) => {
     await c.tap(page.locator('nav.tabs [data-tab="orders"]'));
     await c.see(page.locator('[data-testid="loads-panel"] h2'));
-    await c.see(tid(page, 'dispatch-date'));
-    expect(await tid(page, 'dispatch-client').count()).toBeGreaterThan(0);   // see O2: an emptied dispatch list must not pass as a lower scroll
-    for (const client of await tid(page, 'dispatch-client').all()) await c.see(client);
     expect(await tid(page, 'tomorrow-open').filter({ hasText: 'Σπανάκι' }).count()).toBeGreaterThan(0);
     await c.tap(tid(page, 'tomorrow-open').filter({ hasText: 'Σπανάκι' }), true);
     const sheet = page.locator('.ds-sheet').last();
@@ -104,6 +103,10 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
     await c.tap(btn);
     await expect(btn).not.toHaveText(before);
     await closeSheetAndSettle(page); c.taps += 1;
+    await c.tap(tid(page, 'orders-nav-dispatch'));   // op-4b: the per-client list is the next block (one counted tap); it is read after the load is marked, the same two things as before
+    await c.see(tid(page, 'dispatch-date'));
+    expect(await tid(page, 'dispatch-client').count()).toBeGreaterThan(0);   // see O2: an emptied dispatch list must not pass as a lower scroll
+    for (const client of await tid(page, 'dispatch-client').all()) await c.see(client);
   } },
   // W1: the worker (Νίκος) marks his first job of today done
   W1: { start: workerStart, run: async (c, page) => {

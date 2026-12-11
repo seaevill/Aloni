@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings } from './helpers/tabs';
+import { openOrders, openSettings } from './helpers/tabs';
 import { setup } from './helpers/farm';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
@@ -73,7 +73,7 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     await expect(crop.locator('.ds-fact-name').first()).toHaveText(t.cropName);
     await expect(crop.locator('.ds-fact-value').first()).toHaveText(t.cropNone);
     await page.getByTestId('sheet-close').click();
-    await page.locator('nav.tabs [data-tab="orders"]').click();
+    await openOrders(page, 'store');
     await page.getByTestId('today-cut7-big').click();
     const sheet = page.getByTestId('sheet-crates');
     await expect(sheet.getByTestId('sheet-why')).toHaveText(t.cratesNone);
@@ -99,7 +99,7 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     expect(text.replace(NOTE[lang], '')).not.toMatch(RIPE);
     await noOverflow(page, 'sheet-cut');
     await page.getByTestId('sheet-close').click();
-    await page.locator('nav.tabs [data-tab="orders"]').click();
+    await openOrders(page, 'store');
     await page.getByTestId('today-cut7-big').click();
     await noOverflow(page, 'sheet-crates');
   });

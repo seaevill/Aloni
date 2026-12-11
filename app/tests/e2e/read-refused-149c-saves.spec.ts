@@ -113,7 +113,7 @@ test('«Αρχείο ψεκασμών»: while the tax number is unread the prin
 test('«Πελάτες»: while the list is still being read there is no «add» and no «no customers»; when the read finishes the list and the button appear', async ({ page }) => {
   const errors = await demo(page);
   await seed(page, `customers:${DEMO_FARM_ID}`, customers);
-  await openOrders(page);
+  await openOrders(page, 'dispatch');
   await expect(page.getByTestId('open-customers')).toBeVisible();
   await holdSettings(page);                                                       // from here every read of `settings` waits
   await page.getByTestId('open-customers').click();
@@ -132,7 +132,7 @@ test('«Πελάτες»: while the list is still being read there is no «add»
 test('a read that never ends: after the cap the screen says so (the failure band and «Δοκιμή ξανά»), still no «add»; a read that ends late clears the band and shows the list', async ({ page }) => {
   const errors = await demo(page);
   await seed(page, `customers:${DEMO_FARM_ID}`, customers);
-  await openOrders(page);
+  await openOrders(page, 'dispatch');
   await expect(page.getByTestId('open-customers')).toBeVisible();
   await holdSettings(page);
   await page.getByTestId('open-customers').click();

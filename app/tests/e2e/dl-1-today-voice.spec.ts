@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings } from './helpers/tabs';
+import { openOrders, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -43,7 +43,7 @@ for (const lang of ['el', 'tr', 'en'] as const) {
 
   test(`Παραγγελίες (${lang}): the 7-day tile says what was cut and whose records are counted`, async ({ page }) => {
     await seasonDemo(page, lang);
-    await page.locator('nav.tabs [data-tab="orders"]').click();
+    await openOrders(page, 'store');
     const tile = page.getByTestId('today-cut7-big');
     await expect(tile.locator('.ds-bignum-caption')).toHaveText(T[lang].cut7);
     await expect(tile.locator('figcaption')).toHaveText(T[lang].logged);
