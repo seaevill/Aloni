@@ -5122,7 +5122,7 @@
       "son_deneme": {
         "tarih": "2026-12-11",
         "sonuc": "Kod yazılmadı: işçi kartına gidecek «depo hesabı» bugün hiçbir yerde kayıtlı değil (SprayCalcSheet yalnız bu telefonda çiftlik başına depo hacmi ve su oranını tutar; iş satırında depo/su alanı yok), bu yüzden sunucu değişikliği (SQL) gerekir. Soru bekleyen_kararlar alanında.",
-        "pr": null
+        "pr": 1286
       },
       "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
     },
@@ -6065,13 +6065,13 @@
   ],
   "gunluk": {
     "tarih": "2026-12-11",
-    "kod_isi": 2,
-    "not": "Yönetici 20261211-0005: bakim-1211 (#1282); yönetici 20261211-0305: tp-14 (#1284). Sınır 4."
+    "kod_isi": 3,
+    "not": "Yönetici 20261211-0005: bakim-1211 (#1282); yönetici 20261211-0305: tp-14 (#1284); yönetici 20261211-0606: tp-15 (#1286, kod yok, SQL sorusu). Sınır 4."
   },
   "son_kosu": {
     "tarih": "2026-12-11",
-    "is": "yönetici koşusu 20261211-0305 (tp-14)",
-    "sonuc": "#1284 birleşti: işçi hasat formunda varış yeri isteğe bağlı (boş = bilinmiyor). q-3d alınmadı (kendi koşulu: yalnız bir test düşerse; kanıt yok). Zincir yok (yoğun mod 1 Aralık'ta bitti)."
+    "is": "yönetici koşusu 20261211-0606 (tp-15)",
+    "sonuc": "#1286 birleşti (yalnız kayıt): tp-15 kodlanmadı, depo hesabı yalnız telefonda yerel ayarda, iş satırında alan yok; SQL gerekir, soru bekleyen_kararlar'da, tp-15 bora-bekliyor. Zincir yok (yoğun mod 1 Aralık'ta bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
