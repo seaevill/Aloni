@@ -324,3 +324,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-10 (#1272) «main'de kırmızı» iddiasını main'de koşarak doğrula; bütçe iddiasını ölçümle karşılaştır.
 - 2026-12-10 (#1277) Kanıt ile çıkarımı ayırırken kaynağa bak: PR gövdesindeki bir satır kanıttır (#1268 gövde satırı 12).
 - 2026-12-10 (#1268) Belge bir değeri okumayı istiyorsa, beklenmeyen değer çıkınca ne yapılacağını da sor (RUNBOOK §22 last_recorded).
+- 2026-12-11 (#1282) Eski bir talimata «geçmişte kaldı» notu düşülürken aynı dosyada o talimata dayanan başka satır var mı diye ara; bulunmazsa raporda «aranmadı» diye yaz.
