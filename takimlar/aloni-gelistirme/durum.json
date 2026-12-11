@@ -5117,9 +5117,13 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 14)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-11",
+        "sonuc": "Kod yazılmadı: işçi kartına gidecek «depo hesabı» bugün hiçbir yerde kayıtlı değil (SprayCalcSheet yalnız bu telefonda çiftlik başına depo hacmi ve su oranını tutar; iş satırında depo/su alanı yok), bu yüzden sunucu değişikliği (SQL) gerekir. Soru bekleyen_kararlar alanında.",
+        "pr": null
+      },
       "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
     },
     {
@@ -6056,7 +6060,8 @@
     "2026-12-10 · op-5: işçiler kendi telefonunu mu kullanır, ortak telefon mu; işçi sayısı ve dilleri; Hintçe gözden geçiren; kasa hedefi metni; başlangıç saati önceden seçilsin mi (#77); gerçek çiftlikte «Δεν έγινε».",
     "2026-12-10 · op-6: «ALONI Virtual Farm» uygulamanın Demo çiftliği mi (sağ kol yorumu).",
     "2026-12-10 · op-8: başarı tablosunun hedef değerleri (docs/measurement/SKOR.md).",
-    "2026-12-10 · op-9: demo turunun 10 kararı ve yeni sözcükler (Ξενάγηση, μέρα, κόβεται, Παύση), docs/urun/2026-12-10-op-9-demo-turu.md."
+    "2026-12-10 · op-9: demo turunun 10 kararı ve yeni sözcükler (Ξενάγηση, μέρα, κόβεται, Παύση), docs/urun/2026-12-10-op-9-demo-turu.md.",
+    "tp-15 (işçi kartında depo satırı): Bugün «Bora o iş için depo hesabını kaydetti» diye bir kayıt yok. SprayCalcSheet yalnız o telefonda, çiftlik başına depo hacmi ve litre/στρέμμα değerini saklar; jobs tablosunda (phone-columns.json) depo ya da su alanı yok, bu yüzden işçinin telefonuna hiçbir şey ulaşmaz. Satırın görünmesi için jobs'a yeni bir kolon (ör. tank_l ve water_l_per_str) eklemek gerekir: bu yeni bir SQL migrasyonudur (ekip yazar ve kırmızı testini ekler; Bora birleştirir ve yükler; SQL PR #922 hâlâ açık). Soru: SQL yolundan gidelim mi? Gidersek satır yalnız Bora iki sayıyı o iş için girdiyse görünür; uygulama dozu kendisi hesaplamaz (güvenlik kuralı 1)."
   ],
   "gunluk": {
     "tarih": "2026-12-11",
