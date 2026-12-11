@@ -4,7 +4,22 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "tp-14",
+    "baslik": "[Bora kararı] İşçi hasat formunda varış yeri (Αποθήκη / Απευθείας φόρτωση) isteğe bağlı olsun (boş = bilinmiyor, varsayılan yok) ya da üçüncü seçenek «Δεν ξέρω»; şimdi zorunlu ve hata ancak kaydetmede çıkıyor. ar-1c/dv-24 ile 4 dokunuş hedefi buna bağlı.",
+    "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M52; papers/2-worker.md C8/P12",
+    "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 13)",
+    "sahip": "aloni-gelistirme",
+    "tur": "ozellik",
+    "durum": "pr-acik",
+    "deneme": 1,
+    "son_deneme": {
+      "tarih": "2026-12-11",
+      "sonuc": "PR açıldı; yerelde typecheck, lint, vitest ve 34 e2e (chromium) yeşil; WebKit bu makinede yok, CI koşar",
+      "pr": 1284
+    },
+    "not": "★ (madde 13a): varış yeri isteğe bağlı, boş = bilinmiyor, varsayılan yok; «Δεν ξέρω» seçeneği eklenmez. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
+  },
   "sirada": [
     {
       "id": "op-1",
@@ -5095,18 +5110,6 @@
       "not": "★ (madde 15): «Δεν έγινε» için SQL. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. Yeni SQL özelliği."
     },
     {
-      "id": "tp-14",
-      "baslik": "[Bora kararı] İşçi hasat formunda varış yeri (Αποθήκη / Απευθείας φόρτωση) isteğe bağlı olsun (boş = bilinmiyor, varsayılan yok) ya da üçüncü seçenek «Δεν ξέρω»; şimdi zorunlu ve hata ancak kaydetmede çıkıyor. ar-1c/dv-24 ile 4 dokunuş hedefi buna bağlı.",
-      "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M52; papers/2-worker.md C8/P12",
-      "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 13)",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
-      "not": "★ (madde 13a): varış yeri isteğe bağlı, boş = bilinmiyor, varsayılan yok; «Δεν ξέρω» seçeneği eklenmez. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
-    },
-    {
       "id": "tp-15",
       "baslik": "[Bora kararı] İşçi kartında depo miktarı: Bora o iş için depo hesabını (SprayCalcSheet) kaydettiyse kartta «Ψεκαστήρας 16 L: …» satırı, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz (güvenlik kuralı 1).",
       "kaynak": "Toplantı 2026-11-30: docs/meetings/2026-11-30/MINUTES.md M53; papers/1-farmer.md F12, #13; papers/2-worker.md C11/P15",
@@ -6061,8 +6064,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-11",
-    "is": "yönetici koşusu 20261211-0005 (bakim-1211)",
-    "sonuc": "#1282 birleşti: RUNBOOK §22 beklenmeyen sürüm adımı + eski port talimatına tarihli not. Kalan onaylı işlerin çoğu önizleme (açık önizleme 10 > 3) ya da SQL/bağımlı; zincir yok (yoğun mod 1 Aralık'ta bitti)."
+    "is": "aloni-gelistirme tp-14",
+    "sonuc": "PR #1284 açıldı: işçi hasat formunda varış yeri isteğe bağlı (boş = bilinmiyor)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
