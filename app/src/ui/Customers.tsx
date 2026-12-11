@@ -19,6 +19,7 @@ import type { KlouvesOrders } from '../orders/klouves';
 import { BackBar } from './BackBar';
 import { Card, ListRow, SheetActions } from './ds';
 import { OrderLines, type OrderLine } from './CustomerOrderLines';
+import { CustomerDrafts } from './CustomerDrafts';
 
 // Παραγγελίες → Πελάτες: the owner's customers (name, phone, note) and the orders he types for them. Everything stays on this phone, per farm; only the owner opens this screen. The orders go into the same shape the Κλούβες import
 // uses, so «Αύριο φεύγουν» and the supply table read them.
@@ -50,7 +51,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
-  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server) await saveOrders(db, farm, o, m); dataVersion.value++; await reload(); }} />;
+  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onRefresh={async () => { dataVersion.value++; await reload(); }} onSaved={async (o, m) => { if (!server) await saveOrders(db, farm, o, m); dataVersion.value++; await reload(); }} />;
   if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={async (c) => { if (server) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id); if (r.ok) await put(db, 'customers', r.row, 'insert'); dataVersion.value++; } else await putLocal(db, key(farm), [...(list ?? []), c]); await reload(); setAdding(false); }} />;
   return (
     <section data-testid="customers">
@@ -99,7 +100,7 @@ function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Custo
   );
 }
 
-function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows, orderRows, farm }: { customer: Customer; orders: KlouvesOrders; map: Record<string, string>; onBack: () => void; onSaved: (o: KlouvesOrders, m: Record<string, string>) => Promise<void>; server: boolean; cropRows: readonly import('../db/schema').Row[]; orderRows: readonly import('../db/schema').Row[]; farm: string }) {
+function CustomerPage({ customer, orders, map, onBack, onSaved, onRefresh, server, cropRows, orderRows, farm }: { customer: Customer; onRefresh: () => Promise<void>; orders: KlouvesOrders; map: Record<string, string>; onBack: () => void; onSaved: (o: KlouvesOrders, m: Record<string, string>) => Promise<void>; server: boolean; cropRows: readonly import('../db/schema').Row[]; orderRows: readonly import('../db/schema').Row[]; farm: string }) {
   const today = athensToday(new Date()) ?? '';
   const [slug, setSlug] = useState(''); const [crates, setCrates] = useState(''); const [day, setDay] = useState(nextDay(today));
   const [err, setErr] = useState<'crates' | 'day' | 'crop' | undefined>(undefined); const [saved, setSaved] = useState(false);
@@ -143,6 +144,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
         <p data-testid="customer-phone-line">{customer.phone === '' ? t('ui.cust.phone.none') : <a href={telHref(customer.phone)}>{customer.phone}</a>}</p>
         {customer.note !== '' && <p>{customer.note}</p>}
       </Card>
+      <CustomerDrafts customer={customer} farm={farm} server={server} today={today} orders={orders} map={map} orderRows={orderRows} cropRows={cropRows} onRefresh={onRefresh} />
       <h2>{t('ui.cust.neworder')}</h2>
       <div class="seg two" role="group" aria-label={t('ui.cust.crop')}>
         {CATALOG.filter((c) => !server || cropRows.some((r) => r.slug === c.slug && !r.deleted_at)).map((c) => <button key={c.slug} aria-pressed={slug === c.slug} data-testid={`order-crop-${c.slug}`} onClick={() => setSlug(c.slug)}>{c.el}</button>)}
