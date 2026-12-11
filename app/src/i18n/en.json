@@ -359,6 +359,7 @@
   "harvest.blocked.running": "Waiting until {d}: no harvest possible.",
   "harvest.blocked.rei": "The re-entry period runs until {d}: a harvest cannot start.",
   "harvest.blocked.time": "Invalid time.",
+  "harvest.clock.wrong": "the phone's clock is wrong",
   "harvest.error.crates": "Write the number of crates as a whole number, e.g. 12.",
   "harvest.count.one": "{n} crate",
   "harvest.count.other": "{n} crates",

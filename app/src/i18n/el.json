@@ -359,6 +359,7 @@
   "harvest.blocked.running": "Σε αναμονή μέχρι {d}: δεν μπορεί να γίνει συγκομιδή.",
   "harvest.blocked.rei": "Διάστημα επανεισόδου σε εξέλιξη μέχρι {d}: δεν μπορεί να ξεκινήσει συγκομιδή.",
   "harvest.blocked.time": "Μη έγκυρη ώρα.",
+  "harvest.clock.wrong": "η ώρα του κινητού είναι λάθος",
   "harvest.error.crates": "Γράψτε ακέραιο αριθμό κλουβών, π.χ. 12.",
   "harvest.count.one": "{n} κλούβα",
   "harvest.count.other": "{n} κλούβες",

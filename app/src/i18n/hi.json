@@ -13,6 +13,7 @@
   "harvest.blocked.rei": "{d} तक खेत में न जाएँ। तब तक कटाई नहीं कर सकते।",
   "harvest.blocked.running": "{d} तक कटाई न करें। इंतज़ार की अवधि अभी बाकी है।",
   "harvest.blocked.time": "दर्ज किया गया समय सही नहीं है।",
+  "harvest.clock.wrong": "फ़ोन की घड़ी गलत है",
   "harvest.blocked.unknown": "अभी कटाई न करें। कितना इंतज़ार करना है, यह मालूम नहीं है। मैनेजर लेबल देखकर अवधि दर्ज करें।",
   "harvest.count.one": "{n} क्रेट",
   "harvest.count.other": "{n} क्रेट",
