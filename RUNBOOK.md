@@ -392,5 +392,6 @@ select (select max(version) from supabase_migrations.schema_migrations) as last_
 ```
 **Bana gönder:** çıkan tek satırı (hepsi sayı/harf; sır yok). **Beklenen (0042 yüklü, 0043 henüz yok):** `last_recorded` = `0042`, `field_cuts_exists` = true, `m0043_column` = false, `m0044_column` = false, `apply_one_md5` = `895aade3be9d5c2302d69eb0c3fb1ab2`, `apply_ops_md5` = `8b7dd9b50a0012f36801b0b7e2035a65`, `accept_invitation_md5` = `6102d75af23bc67542cdf93d373439e4`.
 - `last_recorded` = `0041` ya da `field_cuts_exists` = false → **0042 yüklü değil**; ilk yüklemede 0042 de gidecek. Haber ver, başlama.
+- `last_recorded` ne `0041` ne de `0042` ise (örneğin `0040` ya da `0043` ve üstü, ya da boş) → **DUR**: hiçbir adıma başlama, satırı bana gönder; hangi sürümde olduğunu ben bakıp söylerim.
 - Herhangi bir md5 farklıysa ya da `m0043_column`/`m0044_column` zaten true ise → **DUR**, satırı gönder.
 - Diğer iki kontrol: **§17** (bağı kopmuş işçi) ve **§18** (kimin erişimi kapanacak); onları da çalıştırıp sayıları gönder.

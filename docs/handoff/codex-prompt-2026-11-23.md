@@ -15,6 +15,7 @@ You are working on **Aloni** (Αλώνι), a Greek-first offline PWA for one gro
 - Branch from fresh `origin/main`, **one branch per task, in your own worktree**, never `git add -A` across tasks. Never push to `main`; open a PR. Add a dated row to `docs/DECISIONS.md` (English) for each decision. CI must be green (`check`, `sql`, `static`, `pr-size`; Cloudflare "Workers Builds" is red on PR branches and is not a blocker).
 - Merge conflicts you will meet: `app/src/i18n/ui.{el,en,tr}.json` (add your keys under a **unique prefix**, e.g. `ui.pdf.*`, at the end), `docs/DECISIONS.md` (append). Keep both sides.
 - Local e2e: `PW_BROWSER=chromium PW_CHROMIUM_PATH=/opt/pw-browsers/chromium npx playwright test --project=app <spec>`; kill stale `vite preview` servers on ports 4173/4174 before running (Playwright reuses them).
+  - Note (2026-12-11, after #1276 / q-4): local e2e ports are now derived from the checkout path, so the 4173/4174 advice above is historical. Do not kill servers by those ports; stop only the preview servers you started yourself.
 - Messages to Bora are Turkish and short; code, commits, PR text, docs are English.
 
 ## Claude's files — do not touch (to avoid conflicts)

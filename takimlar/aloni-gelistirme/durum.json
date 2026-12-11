@@ -214,9 +214,13 @@
       "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-11",
+        "sonuc": "Belge: RUNBOOK §22 last_recorded 0041/0042 değilse DUR maddesi; codex-prompt-2026-11-23.md altına tarihli port notu. Uygulama kodu yok. Bekçi bekleniyor.",
+        "pr": "#1282"
+      },
       "gosterim": false
     },
     {
@@ -6056,7 +6060,7 @@
     "not": "Sağ kolun sayımı (10 Aralık Atina): 36 geliştirici PR'ı (#1244–#1263, #1265–#1280); 30'u birleşti, 6'sı Bora'yı bekleyen önizleme (#1256, #1257, #1262, #1272, #1275, #1280). Kayıt PR'ları #1243 ve #1264 sayılmadı. Bekçi: 45 ONAY, 11 RED (#1257 üçüncü çağrı karar yok)."
   },
   "son_kosu": {
-    "tarih": "2026-12-10",
+    "tarih": "2026-12-11",
     "is": "sağ kol etkileşimli oturum (Bora 2026-12-10 talimatı op-1…op-9)",
     "sonuc": "10 Aralık: 30 geliştirici PR'ı birleşti; op-1, op-2, op-3, op-5, op-9 analiz/senaryoları ve op-6, op-7, op-8 bitti; 15:00Z'den sonra kalan her iş Bora'nın kararını bekliyor (sağ kol 15:47Z'de sırayı tek tek saydı); önizlemeler #1256, #1257, #1262, #1272, #1275, #1280 ile #1193, #1195, #1198 açık."
   },
