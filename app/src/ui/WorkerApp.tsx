@@ -223,11 +223,12 @@ export function WorkerApp() {
           {JOB_GROUPS.map(([gk, glabel]) => groups[gk].length > 0 && (<section key={gk}><h3 class={gk === 'overdue' ? 'late' : undefined} data-testid={`worker-group-${gk}`}>{t(glabel)} <span class="count">{groups[gk].length}</span></h3>
           {groups[gk].map((j) => (
             <div class={lockOf(j).state === 'none' ? 'card job' : 'card job locked'} key={j.id} data-testid="worker-job">
+              {/* hata-164: the lock chip is the FIRST row of a locked card: whenever any part of the job (its name, its dose) is on screen, its lock is on screen too (in Hindi the chip is 117-159 px and used to sit under the bottom bar) */}
+              {lockOf(j).state !== 'none' && <div class="ds-chip-block" role="alert" data-testid="worker-lock"><Chip tone="blocked">{lockText(lockOf(j))}</Chip></div>}
               <div class="job-lead"><span class="job-pic" data-testid="worker-what-pic"><CropIcon slug={slugOf(j)} size="var(--pic-job)" /></span><strong class="job-what-line" data-testid="worker-job-what">{whatLine(j)}{lateDay(j) !== '' && <span class="late" data-testid="worker-job-date">{lateDay(j)}</span>}</strong></div>{/* dv-32: the picture and what, where (and the day when it is not today) first; the product name is second */}
               <strong class="job-title">{nameOf(products.rows?.find((p) => p.id === j.product_id) ?? {})}</strong>
               <small class="job-dose" data-testid="worker-dose">{t('labeluse.line', { name: t('labeluse.dose'), value: doseText(j) })}</small>
               <small>{t('worker.fixed')}</small>
-              {lockOf(j).state !== 'none' && <div class="ds-chip-block" role="alert" data-testid="worker-lock"><Chip tone="blocked">{lockText(lockOf(j))}</Chip></div>}
               {open?.job !== j.id && (
                 <div class="seg two big">
                   <button class="go" data-testid="job-done" aria-disabled={doneBlocked(lockOf(j)) ? 'true' : undefined} onClick={() => { if (doneBlocked(lockOf(j))) { setLockMsg({ job: j.id, text: lockText(lockOf(j)) }); return; } setLockMsg(undefined); setWhen(athensLocalNow(new Date()) ?? ''); setOpen({ job: j.id, mode: 'done' }); }}><span aria-hidden="true">{MARK.ok}</span> {t('worker.done')}</button>
