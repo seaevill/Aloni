@@ -65,7 +65,7 @@ export function RecurringJobs() {
 export function RecurringToday() {
   const farm = activeFarm.value; const [rules, setRules] = useState<Rule[]>([]);
   const read = useRead(async () => setRules(await loadRules(db, farm)), [farm]);   // hata-149b: a refused read is not «nothing repeats today»: the existing band (state.error / state.retry, all four languages), never a silent nothing
-  if (read.failed) return <section data-testid="rec-today-unread"><ErrorState onRetry={read.retry} /></section>;
+  if (read.failed) return <section data-testid="rec-today-unread"><h2>{t('ui.rec.today')}</h2><ErrorState onRetry={read.retry} /></section>;
   const due = dueToday(rules, athensToday(new Date()) ?? '');
   if (!read.loaded || due.length === 0) return null;
   return (
