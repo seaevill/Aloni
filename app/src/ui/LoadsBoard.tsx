@@ -18,7 +18,7 @@ import type { Row } from '../db/schema';
 import { DetailSheet } from './ds';
 import { openSheet } from './nav';
 import { registerSheet, type SheetProps } from './sheets';
-import { anyFailed, useReader, useRows } from './useRows';
+import { anyFailed, useReader, useRows, type Rows } from './useRows';
 import { Icon } from './icons/Icon';
 import { retry } from './screens';
 import { ErrorState } from './states';
@@ -46,7 +46,9 @@ export function loadsDay(now: Date): { day: string; isToday: boolean } {
 export type LoadsPick = 'today' | 'tomorrow';
 const pickedDay = (now: Date, pick: LoadsPick): { day: string; isToday: boolean } => { const today = athensToday(now) ?? ''; return pick === 'today' ? { day: today, isToday: true } : { day: nextDay(today), isToday: false }; };
 
-type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord> };
+/** `failed` names the reads the phone refused (hata-150): each is read on its own, so a refused one never takes the others with it (the dispatch and the store rows still draw, as before the three blocks shared one read); the board needs all three and draws nothing without them. */
+export type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord>; failed: { orders: boolean; dest: boolean; outs: boolean } };
+const attempt = async <T,>(read: () => Promise<T>, fallback: T): Promise<{ v: T; failed: boolean }> => { try { return { v: await read(), failed: false }; } catch { return { v: fallback, failed: true }; } };
 /** hata-110: the last read, per farm. Σήμερα shows its loads line again after every save (the form replaces the whole screen); a line that started empty and appeared 0.2 s later pushed everything below it down by its height. The screen now starts from the last read and the re-read replaces it in place. */
 let lastLoads: { farm: string; ver: number; data: LoadsData } | undefined;
 /** The orders import, the destinations and the store outs of this farm; undefined only until the very first read. Re-read when the data changes; Σήμερα keeps one mounted (`useLoadsData()`) so the form's save can wait for it. */
@@ -59,7 +61,7 @@ export function useLoadsData(): LoadsData | undefined {
   useEffect(() => {
     if (lastLoads?.farm === farm && lastLoads.ver === ver) { reader.ver = Math.max(reader.ver, ver); setHeld({ farm, data: lastLoads.data }); return undefined; }
     let live = true;
-    void (async () => { const r = await loadOrders(db, farm); const dest = await loadDestinations(db, farm); const outs = await loadOuts(db, farm); const next = { ...r, dest, outs }; if (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver) lastLoads = { farm, ver, data: next }; reader.ver = Math.max(reader.ver, ver); if (live) setHeld({ farm, data: next }); })();
+    void (async () => { const r = await attempt(() => loadOrders(db, farm), { orders: undefined, map: {} }); const dest = await attempt(() => loadDestinations(db, farm), {}); const outs = await attempt(() => loadOuts(db, farm), {}); const failed = { orders: r.failed, dest: dest.failed, outs: outs.failed }; const next: LoadsData = { ...r.v, dest: dest.v, outs: outs.v, failed }; if (!(failed.orders || failed.dest || failed.outs) && (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver)) lastLoads = { farm, ver, data: next }; reader.ver = Math.max(reader.ver, ver); if (live) setHeld({ farm, data: next }); })();
     return () => { live = false; };
   }, [farm, ver]);
   if (held?.farm === farm) return held.data;
@@ -68,10 +70,13 @@ export function useLoadsData(): LoadsData | undefined {
 
 /** The loads from the Κλούβες import of THIS farm; undefined until it is read. The Athens clock moves the day (and the 12:00 switch) by itself. */
 export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
-  const data = useLoadsData();
+  return useLoadsOf(useLoadsData(), rows, pick);
+}
+/** The same, from a read the caller already holds (hata-150: Παραγγελίες reads once and gives it to the board and to the dispatch). */
+function useLoadsOf(data: LoadsData | undefined, rows: LoadRows, pick?: LoadsPick): Loads | undefined {
   const [tick, setTick] = useState(Date.now());
   useEffect(() => { const id = setInterval(() => setTick(Date.now()), 60_000); return () => clearInterval(id); }, []);
-  if (!data) return undefined;
+  if (!data || data.failed.orders || data.failed.dest || data.failed.outs) return undefined;      // a refused read draws no board (as before), never a board from the rest
   if (!data.orders?.days) return { kind: 'noimport' };
   const now = new Date(tick);
   const { day, isToday } = pick === undefined ? loadsDay(now) : pickedDay(now, pick);
@@ -118,13 +123,24 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
 const InlineFrame = ({ heading, children }: { heading: string; children?: ComponentChildren; icon?: unknown; onClose?: unknown; testid?: string }) => <section data-testid="loads-panel"><h2>{heading}</h2>{children}</section>;
 
 /** The board of the day's loads: the sheet the Σήμερα line opens, or (inline) the first block of the Παραγγελίες tab. */
-export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
-  const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
+export function LoadsSheet(props: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean }) {
+  const src = useLoadRows();
+  return <LoadsView {...props} data={useLoadsData()} src={src} />;
+}
+/** The six tables the board (and the dispatch under it) read. Παραγγελίες reads them ONCE and gives them to every block, so the blocks are drawn in the same commit (hata-150). */
+export type LoadRowsIn = { crops: Rows; plantings: Rows; links: Rows; sprays: Rows; harvests: Rows; labels: Rows };
+export function useLoadRows(): LoadRowsIn {
+  return { crops: useRows('crops'), plantings: useRows('plantings'), links: useRows('job_plantings'), sprays: useRows('job_spray'), harvests: useRows('job_harvest'), labels: useRows('label_uses') };
+}
+/** True once every table has answered (a refused read is an answer): hata-129 / hata-137, the board's own condition. */
+export const loadRowsReady = ({ crops, plantings, links, sprays, harvests, labels }: LoadRowsIn): boolean => Boolean((anyFailed(crops, plantings, links, sprays, labels) || (crops.rows && plantings.rows && links.rows && sprays.rows && labels.rows)) && (harvests.rows || harvests.failed));
+export function LoadsView({ close, id, inline = false, data, src }: Pick<SheetProps, 'close'> & { id?: string; inline?: boolean; data: LoadsData | undefined; src: LoadRowsIn }) {
+  const { crops, plantings, links, sprays, harvests, labels } = src;
   const unreadable = anyFailed(crops, plantings, links, sprays, labels);      // hata-129: a failed read is an answer («unknown»), not a reason to draw nothing
-  const ready = (unreadable || (crops.rows && plantings.rows && links.rows && sprays.rows && labels.rows)) && (harvests.rows || harvests.failed);   // hata-137: job_harvest that could not be read is an answer too (the error band below), not a sheet that draws nothing
+  const ready = loadRowsReady(src);   // hata-137: job_harvest that could not be read is an answer too (the error band below), not a sheet that draws nothing
   const rows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [], unreadable };
   const [pick, setPick] = useState<LoadsPick | undefined>(id === 'today' ? 'today' : undefined);   // undefined = the clock's choice (today before 12:00, tomorrow after); a tap on the day buttons fixes it; the sheet id «today» (the «Φόρτωση σήμερα» button of the B preview) opens today's board whatever the hour
-  const loads = useLoads(rows, pick);
+  const loads = useLoadsOf(data, rows, pick);
   if (!ready || !loads) return null;
   if (harvests.failed) {   // hata-137: the cut and store numbers come from job_harvest: unread, they are not drawn as «0»; the error band says so
     const today = pick === undefined ? loadsDay(new Date()).isToday : pick === 'today';
