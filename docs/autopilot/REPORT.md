@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-11 08:45 Atina — yönetici koşusu 20261211-0606
+1. **Uygulamada ne değişti:** Hiçbir ekran değişmedi. Sıradaki iş tp-15'ti (işçi kartında «Ψεκαστήρας 16 L: …» depo satırı). Ekip kod yazmadı, çünkü depo hesabı (ψεκαστήρας hacmi ve στρέμμα başına su) bugün yalnızca senin telefonunda, o telefonun kendi ayarlarında duruyor. Sunucuya gitmiyor, iş kaydında da böyle bir alan yok. Yani işçinin telefonu bu sayıyı hiçbir yoldan göremez.
+2. **Senin için faydası:** İşçi kartında boş ya da uydurma bir depo satırı çıkmadı. Uygulama dozu kendisi hesaplamıyor (güvenlik kuralı 1 korunuyor).
+3. **Ne denendi, ne başarısız oldu:** Ekibin tespitini bekçi koddan ayrıca doğruladı ve ONAY verdi. Yalnız kayıt değişen PR'da tüm otomatik kontroller (check, sql, static, e2e 1–3, pr-size, Cloudflare derlemesi) yeşil; birleşti. Başarısız bir şey yok. Birleşti ≠ canlıda.
+4. **Önerim:** tp-15 için sunucuda iş kaydına iki alan (depo hacmi ve su oranı) eklemek gerekir. Bu bir SQL işi: ekip dosyayı ve testini yazar, sen birleştirir ve yüklersin. #922 açıkken ikinci SQL işi başlamıyor. Sıradaki önizlemesiz işler tp-18 ve tp-19.
+5. **Senden gereken karar:** (a) tp-15: «SQL yolundan gidelim» mi, yoksa «kapat» mı? Gidersek satır yalnızca sen o iş için iki sayıyı girdiysen görünür. (b) Açık önizlemeler hâlâ seni bekliyor: #1280, #1275, #1272, #1262, #1256, #1198, #1195, #1193, #1147, #1129. Her biri için «birleşsin» ya da «değiştir». (c) #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor.
+
+PR: https://github.com/seaevill/Aloni/pull/1286 (birleşti, 6394741; yalnız kayıt). Bugünkü kod işi: 3 / 4.
+
 ## 2026-12-11 05:40 Atina — yönetici koşusu 20261211-0305
 1. **Uygulamada ne değişti:** İşçinin hasat formunda varış yeri («Αποθήκη» / «Απευθείας φόρτωση») artık zorunlu değil. İşçi seçmeden kaydedebilir; o zaman kayıtta varış yeri «bilinmiyor» olarak kalır. Uygulama kendiliğinden hiçbir seçeneği işaretlemez ve «Δεν ξέρω» diye üçüncü bir düğme eklenmedi (senin 13a kararın). Kaydederken çıkan eski kırmızı uyarı kalktı.
 2. **Senin için faydası:** İşçi kasaları sayıp hemen kaydedebilir; nereye gittiğini bilmiyorsa takılmaz. Kesimden hasada 4 dokunuş hedefinin (ar-1c/dv-24) önündeki engel kalktı.
