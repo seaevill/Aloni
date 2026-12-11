@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-11 02:50 Atina — yönetici koşusu 20261211-0005
+1. **Uygulamada ne değişti:** Hiçbir ekran değişmedi; yalnız belge. RUNBOOK §22'deki (0042 kontrolü) sonuç satırında `last_recorded` ne 0041 ne 0042 çıkarsa ne yapacağın artık yazıyor: **dur, satırı bana gönder, hiçbir adıma başlama.** Ekip için eski bir yerel test notunun altına tarihli düzeltme eklendi (eski satır silinmedi).
+2. **Senin için faydası:** §22'yi çalıştırdığında beklenmeyen bir sürüm görürsen tahmin etmen gerekmiyor; ne yapacağın tek cümlede yazılı.
+3. **Ne denendi, ne başarısız oldu:** Ekip PR'ı açtı, bekçi kendi kontrolüyle ONAY verdi (port iddiasını koddan doğruladı), tüm otomatik kontroller (check, sql, static, e2e 1–3, pr-size, Cloudflare derlemesi) yeşil; birleşti. Başarısız bir şey yok. Birleşti ≠ canlıda.
+4. **Önerim:** Sıradaki onaylı işlerin çoğu tasarım önizlemesi (dv-27, dt-2, dv-28); şu an 10 önizleme PR'ı sana bakmayı bekliyor, sınır 3 olduğu için yenileri başlamıyor. Bekleyenlere «birleşsin» ya da «şunu değiştir» dersen iş akmaya devam eder. Sıradaki önizlemesiz iş q-3d (test kararlılığı); sonraki koşu onu alır.
+5. **Senden gereken karar:** Açık önizlemeler: #1280, #1275, #1272, #1262, #1256, #1198, #1195, #1193, #1147, #1129 — her biri için «birleşsin» / «değiştir». Ayrıca #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor.
+
+PR: https://github.com/seaevill/Aloni/pull/1282 (birleşti, 21e536a). Bugünkü kod işi: 1 / 4.
+
 ## 2026-12-07 07:45 Atina — sağ kol: haftalık denetim (adımlar 1–3)
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu pazartesi yönetici koşusu yerine (oturum kilidi sağ kolda) haftalık denetimi sağ kol yaptı (YONETICI.md «Weekly audit», Bora 28 Kasım onayı): yalnız adım 1–3; `kurallar.md` ve `defter.md` dosyalarına DOKUNULMADI.
 2. **Ne yapıldı:** İki defterdeki 30 Kasım'dan beri yazılmış dersler okundu (geliştirme 194, bekçi 138; eskileri tekrar kontrolü için). Geçen haftanın adayları (#779) tekrarlanmadı. Wiki kontrolü: 8 sayfada eskimiş ya da tarihsiz 23 bilgiye «(2026-12-07 update)» satırı eklendi, eski metin silinmedi; index.md temiz.

@@ -214,12 +214,12 @@
       "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-11",
-        "sonuc": "Belge: RUNBOOK §22 last_recorded 0041/0042 değilse DUR maddesi; codex-prompt-2026-11-23.md altına tarihli port notu. Uygulama kodu yok. Bekçi bekleniyor.",
-        "pr": "#1282"
+        "sonuc": "birleşti (squash 21e536a); bekçi ONAY a09ab95, tüm CI kapıları yeşil",
+        "pr": 1282
       },
       "gosterim": false
     },
@@ -6055,14 +6055,14 @@
     "2026-12-10 · op-9: demo turunun 10 kararı ve yeni sözcükler (Ξενάγηση, μέρα, κόβεται, Παύση), docs/urun/2026-12-10-op-9-demo-turu.md."
   ],
   "gunluk": {
-    "tarih": "2026-12-10",
-    "kod_isi": 36,
-    "not": "Sağ kolun sayımı (10 Aralık Atina): 36 geliştirici PR'ı (#1244–#1263, #1265–#1280); 30'u birleşti, 6'sı Bora'yı bekleyen önizleme (#1256, #1257, #1262, #1272, #1275, #1280). Kayıt PR'ları #1243 ve #1264 sayılmadı. Bekçi: 45 ONAY, 11 RED (#1257 üçüncü çağrı karar yok)."
+    "tarih": "2026-12-11",
+    "kod_isi": 1,
+    "not": "Yönetici 20261211-0005: bakim-1211 (#1282). Sınır 4."
   },
   "son_kosu": {
     "tarih": "2026-12-11",
-    "is": "sağ kol etkileşimli oturum (Bora 2026-12-10 talimatı op-1…op-9)",
-    "sonuc": "10 Aralık: 30 geliştirici PR'ı birleşti; op-1, op-2, op-3, op-5, op-9 analiz/senaryoları ve op-6, op-7, op-8 bitti; 15:00Z'den sonra kalan her iş Bora'nın kararını bekliyor (sağ kol 15:47Z'de sırayı tek tek saydı); önizlemeler #1256, #1257, #1262, #1272, #1275, #1280 ile #1193, #1195, #1198 açık."
+    "is": "yönetici koşusu 20261211-0005 (bakim-1211)",
+    "sonuc": "#1282 birleşti: RUNBOOK §22 beklenmeyen sürüm adımı + eski port talimatına tarihli not. Kalan onaylı işlerin çoğu önizleme (açık önizleme 10 > 3) ya da SQL/bağımlı; zincir yok (yoğun mod 1 Aralık'ta bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
