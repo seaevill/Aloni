@@ -13,9 +13,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 1: «Açık güvenlik ve veri bütünlüğü sorunlarını önceliklendir. #922, #973, #975, #979 ve #1085 için bağımlılıkları, regresyon testlerini ve güvenli uygulama sırasını çıkar. Açık insan onayı olmadan canlı SQL uygulama.» + Bora 2026-12-11 (sohbet, 07:27Z özetine cevap): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-11",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "tamam",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-11",
+        "sonuc": "Sağ kol birleştirdi: #1290 (87fcf66) ve takip testi #1296 (1eb4bde). Kayıt yönetici koşusu 20261211-1505 ile GitHub'dan eşitlendi.",
+        "pr": 1290
+      },
       "gosterim": false
     },
     {
@@ -25,9 +29,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 3: «Sipariş, stok, hasat ve sevkiyat arasındaki bağlantıyı tamamlamak için ürün tasarımı hazırla. Aynı kasayı iki kez sayma. Bilinmeyen değerleri sıfır kabul etme. Ayrılmış veya satılamaz stokları kullanılabilir stok olarak gösterme. Hesaplama formülünü gerçek çiftlik operasyonuna göre doğrula ve onaya sun.» + Bora 2026-12-11 (sohbet, 07:27Z özetine cevap): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-11",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "bora-gorsel-bekliyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-11",
+        "sonuc": "Önizleme #1291 açık (head 917bfc5), birleşmedi. Kayıt yönetici koşusu 20261211-1505 ile eşitlendi.",
+        "pr": 1291
+      },
       "gosterim": true
     },
     {
@@ -39,7 +47,11 @@
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-11",
+        "sonuc": "1. parça (yalnız test yardımcıları) birleşti: #1297 (9ff8b17). 2. parça (bölüm düzeni) yapılmadı; önizleme sınırı (3) dolu olduğundan yönetici almadı.",
+        "pr": 1297
+      },
       "gosterim": true
     },
     {
@@ -49,9 +61,13 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 2: «Today standart ekranı ile B önizlemesini karşılaştır. Güvenlik, sipariş karşılama, geciken işler ve kayıt oluşturma öncelikli olsun. B tasarımının geçici CSS gizleme ve ayrı DOM yerleştirme yaklaşımını, nihai tasarım onaylandıktan sonra tek ekran mimarisine dönüştür.» + Bora 2026-12-11 (sohbet, 07:27Z özetine cevap): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-11",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-gorsel-bekliyor",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-11",
+        "sonuc": "1. parça önizleme #1295 açık (head 4fc7efe): ekran değişmiyor, bütçe sorusu sağ kolda (PR gövdesi). 2. parça yapılmadı. Kayıt yönetici koşusu 20261211-1505 ile eşitlendi.",
+        "pr": 1295
+      },
       "gosterim": true
     },
     {
@@ -214,11 +230,11 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 3: «Sipariş, stok, hasat ve sevkiyat arasındaki bağlantıyı tamamlamak için ürün tasarımı hazırla. Aynı kasayı iki kez sayma. Bilinmeyen değerleri sıfır kabul etme. Ayrılmış veya satılamaz stokları kullanılabilir stok olarak gösterme. Hesaplama formülünü gerçek çiftlik operasyonuna göre doğrula ve onaya sun.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "bora-bekliyor",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
-        "tarih": "2026-12-10",
-        "sonuc": "Önizleme #1280 (ad4c513): 5/6 yeni test main'de gerçek nedenle kırmızı, başta 27/27 yeşil; bekçi kendi mutasyonunu yakalattı; ONAY (önizleme). Satır Παραγγελίες'te (OrdersTab → StoreStock), yükseklik bütçesi olmayan ekran. «1 προϊόντα» tekil/çoğul sorunu önceden vardı (hata-147). Bora'ya resimler ve «birleşsin mi?» gitti.",
+        "tarih": "2026-12-11",
+        "sonuc": "Önizleme #1280 sağ kol tarafından birleşti (2026-12-11 09:17Z, Bora 11 Aralık yetkisi, DECISIONS 2026-12-11). Kayıt yönetici koşusu 20261211-1505 ile eşitlendi.",
         "pr": 1280
       },
       "gosterim": true
@@ -230,11 +246,11 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 5: «İşçi arayüzünde görev, konum, miktar, güvenlik ve tamamlama işlemlerini sadeleştir. Yönetici ve işçi deneyimlerini ayrı ürün senaryoları olarak değerlendir.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "bora-bekliyor",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
-        "tarih": "2026-12-10",
-        "sonuc": "Önizleme #1275 (8b97fb7): bekçi 1. çağrı ONAY (NIT: toBeVisible + yükseklik, ödünleşim sözle), NIT turu, 2. çağrı ONAY. Önce/sonra Hintçe 375 px resimleri Bora'ya gitti; «birleşsin mi?» bekleniyor.",
+        "tarih": "2026-12-11",
+        "sonuc": "Önizleme #1275 sağ kol tarafından birleşti (2026-12-11 09:37Z, Bora 11 Aralık yetkisi). Kayıt yönetici koşusu 20261211-1505 ile eşitlendi.",
         "pr": 1275
       },
       "gosterim": true
@@ -6120,8 +6136,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-11",
-    "is": "yönetici koşusu 20261211-0606 (tp-15)",
-    "sonuc": "#1286 birleşti (yalnız kayıt): tp-15 kodlanmadı, depo hesabı yalnız telefonda yerel ayarda, iş satırında alan yok; SQL gerekir, soru bekleyen_kararlar'da, tp-15 bora-bekliyor. Zincir yok (yoğun mod 1 Aralık'ta bitti)."
+    "is": "yönetici koşusu 20261211-1505 (günlük tasarım incelemesi)",
+    "sonuc": "Kod işi yok: 09:00 sonrası ilk koşu tasarım incelemesi yaptı (tutanak REPORT.md'de). Önizleme sınırı dolu (10 açık), önizlemesiz ilk iş q-3d tasarım incelemesi yüzünden bu koşuda alınmadı. Sağ kolun bugünkü işleri (hata-143n, op-3d, hata-164, op-3e, op-2b, op-4b) kayda GitHub'dan eşitlendi. Zincir yok (izin 1 Aralık'ta bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
