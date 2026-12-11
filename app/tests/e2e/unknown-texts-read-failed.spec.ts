@@ -109,12 +109,12 @@ test('Παραγγελίες: job_harvest unreadable → «κόπηκαν σε 7
   const tomorrow = athensDateTime(Date.parse(TEST_NOW) + DAY_MS).slice(0, 10);
   const data = { 'klv.db.cfg': { products: [{ id: 'sp', name: 'Σπανάκι' }], clients: [{ id: 'c1', name: 'Λαϊκή Νίκαιας' }] }, [`klv.db.day.${tomorrow}`]: { orders: { c1: { sp: 6 } } } };
   await seasonDemo(page, 'job_harvest');
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await page.getByTestId('orders-file').setInputFiles({ name: 'k.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'klouves', at: TEST_NOW, data })) });
   await expect(page.getByTestId('orders-spinach-free')).toBeVisible();
   await expect(page.getByTestId('orders-spinach-free')).not.toContainText('άγνωστο');   // control
   await brk(page);
-  await goTab(page, 'today'); await openOrders(page);
+  await goTab(page, 'today'); await openOrders(page, 'klouves');
   await expect(page.getByTestId('orders-spinach-free')).toBeVisible();
   await expect(page.getByTestId('orders-spinach-free')).toContainText(/κόπηκαν σε 7 ημέρες: — άγνωστο/);
 });

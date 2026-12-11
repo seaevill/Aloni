@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { openOrders } from './helpers/tabs';
 
 // D11: Σήμερα order and numbers. First screen (375 x 812): the urgent hero, the weather, the two numbers and both big buttons; nothing hides under the tab bar; the numbers come from records only.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -20,7 +21,7 @@ test('demo: hero, weather, the cut number and both big buttons are in the first 
   await expect(page.getByTestId('today-numbers')).toHaveCount(0);                      // dv-11: the 7-day number moved to Παραγγελίες
   await expect(page.locator('[data-testid="cut-today"] h2')).toHaveText('Για κοπή σήμερα');
   await expect(page.getByTestId('num-cut').locator('strong')).toContainText(/^\d+/);
-  await page.locator('nav.tabs [data-tab="orders"]').click();
+  await openOrders(page, 'store');
   const nums = page.locator('[data-testid="today-numbers"] .ds-bignum');
   await expect(nums).toHaveCount(1);
   await expect(nums.nth(0).locator('.ds-bignum-caption')).toHaveText('Κλούβες που κόπηκαν, 7 ημέρες');
@@ -33,7 +34,7 @@ test('real farm with nothing logged: the 7-day number says «άγνωστο», n
   await setup(page, true);
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('num-cut').locator('strong')).toContainText(/^\d+/);
-  await page.locator('nav.tabs [data-tab="orders"]').click();
+  await openOrders(page, 'store');
   const cut7 = page.getByTestId('today-cut7-big').locator('.ds-bignum-value');
   await expect(cut7).toHaveText('άγνωστο');
 });

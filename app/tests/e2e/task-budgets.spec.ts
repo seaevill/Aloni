@@ -44,6 +44,8 @@ async function workerStart(page: Page): Promise<Count> {
   await page.evaluate(() => window.scrollTo(0, 0)); await settled(page);
   return new Count(page);
 }
+/** A block chip of the Παραγγελίες tab is one counted tap, when the tab has a chip row (op-4b); while it shows every block at once there is nothing to tap and the count is the one of main. */
+const chipTap = async (c: Count, page: Page, name: string): Promise<void> => { const chip = tid(page, `orders-nav-${name}`); await page.getByTestId('orders-tab').waitFor(); if (await chip.count()) await c.tap(chip); };
 const chipOf = (page: Page, parcel: string) => page.locator('div', { has: page.locator('h3', { hasText: new RegExp(`^${parcel}$`) }) }).getByTestId('harvest-chip').filter({ hasText: /^\s*Σπανάκι\s*$/ }).first();
 
 const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Count, page: Page) => Promise<void> }> = {
@@ -54,6 +56,7 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
     await expect(tid(page, 'tomorrow-row').first()).toBeVisible();   // the read-only parts must have something to read: an emptied board would otherwise pass as a «lower» scroll
     expect(await tid(page, 'tomorrow-row').count()).toBeGreaterThan(0);
     for (const row of await tid(page, 'tomorrow-row').all()) await c.see(row);
+    await chipTap(c, page, 'dispatch');
     await c.see(tid(page, 'dispatch-date'));
     expect(await tid(page, 'dispatch-client').count()).toBeGreaterThan(0);
     for (const client of await tid(page, 'dispatch-client').all()) await c.see(client);
@@ -82,6 +85,7 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
   // O7: a client wants 10 crates of spinach tomorrow
   O7: { start: (p) => ownerStart(p), run: async (c, page) => {
     await c.tap(page.locator('nav.tabs [data-tab="orders"]'));
+    await chipTap(c, page, 'dispatch');
     await c.tap(tid(page, 'open-customers'));
     await c.tap(tid(page, 'customer').filter({ hasText: 'Πελάτης Α' }), true);
     await c.tap(tid(page, 'order-crop-spinach'), true);

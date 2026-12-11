@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openOrders, openSettings } from './helpers/tabs';
+import { openOrders, openSettings, showOrdersSection } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-66 (evidence O8-noon): after 12:00 Athens the loads board and its crop sheets switched to tomorrow, so today's loads could not be marked «Φορτώθηκε» and the store count stayed too high.
@@ -20,8 +20,10 @@ const storeSpinach = (page: Page) => page.getByTestId('store-row').filter({ hasT
 
 test('12:30: today\'s load of Πελάτης Α · Σπανάκι is marked in 4 taps and the store row goes 46 → 38', async ({ page }) => {
   await seasonDemo(page, NOON_30);
-  await openOrders(page);                                                                                    // tap 1
+  await openOrders(page);                                                                                    // tap 1 (openOrders now also taps the loads chip, which is already pressed: no state change, and it is not part of the counted job)
+  await showOrdersSection(page, 'store');                                                                    // op-4b: reading the store is a look, not a step of the job; the chip taps are not counted
   await expect(storeSpinach(page)).toContainText('46');
+  await showOrdersSection(page, 'loads');
   const board = page.getByTestId('loads-panel');
   await expect(board.getByRole('heading', { name: 'Αύριο φεύγουν' })).toBeVisible();                       // after 12:00 tomorrow is shown FIRST
   await board.getByTestId('loads-day-today').click();                                                      // tap 2
@@ -33,6 +35,7 @@ test('12:30: today\'s load of Πελάτης Α · Σπανάκι is marked in 4
   await mine.locator('xpath=..').getByTestId('tomorrow-loaded').click();                                   // tap 4
   await expect(mine.locator('xpath=..').getByTestId('tomorrow-loaded')).toContainText('Φορτώθηκε');
   await sheet.getByTestId('sheet-close').click();
+  await showOrdersSection(page, 'store');
   await expect(storeSpinach(page)).toContainText('38');
 });
 

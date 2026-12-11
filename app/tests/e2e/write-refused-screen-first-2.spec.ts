@@ -52,7 +52,7 @@ test('orders, crop matching: a refused write leaves the matching as it was (the 
   await fixClock(page);
   const errors = await iphone(page);
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   const day = athensDateTime(Date.parse(TEST_NOW)).slice(0, 10);
   const cfg = { products: [{ id: 'p1', name: 'Σπανάκι' }, { id: 'p2', name: 'Κάτι άγνωστο' }], clients: [] };
   await page.getByTestId('orders-file').setInputFiles(backup({ 'klv.db.cfg': cfg, [`klv.db.day.${day}`]: { orders: { c1: { p1: 2.5, p2: 3 } } } }));
@@ -69,7 +69,7 @@ test('orders, crop matching: a refused write leaves the matching as it was (the 
   await expect(page.getByTestId('save-failed')).toHaveCount(0);
   await page.reload();
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await expect(page.getByTestId('orders-rocket-week')).toContainText('3');
   await leave(page, errors);
 });

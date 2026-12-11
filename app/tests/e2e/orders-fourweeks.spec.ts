@@ -9,7 +9,7 @@ test('Orders: a four-week comparison per crop next to the dispatch (ordered crat
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
   const cell = async (): Promise<number> => {
-    await openOrders(page);
+    await openOrders(page, 'klouves');
     const row = page.getByTestId('fourweeks-row').filter({ hasText: 'Μαϊντανός' });
     const text = (await row.getByTestId('fourweeks-cell').nth(1).innerText().catch(() => '—')).replace(',', '.');
     return text === '—' ? 0 : Number.parseFloat(text);
@@ -27,7 +27,7 @@ test('Orders: a four-week comparison per crop next to the dispatch (ordered crat
   await expect(page.getByTestId('order-saved')).toBeVisible();
   await page.getByTestId('customer-back').click();
   await page.getByTestId('customers-back').click();
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   const table = page.getByTestId('fourweeks');
   await expect(table).toBeVisible();
   await expect(table.getByTestId('fourweeks-head')).toHaveCount(4);
