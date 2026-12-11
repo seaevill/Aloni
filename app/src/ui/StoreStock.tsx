@@ -8,6 +8,7 @@ import { athensToday } from '../plantings/planting';
 import { storeStock, type StoreLine } from '../stock/store-stock';
 import { loadDestinations } from '../stock/destination';
 import { loadOuts, outBySlug } from '../stock/store-out';
+import { orderedList } from './LoadsBoard';
 import { Chip, CropIcon, DetailSheet, ListRow, SheetFact } from './ds';
 import { openSheet } from './nav';
 import { nameOf } from './screens';
@@ -32,17 +33,20 @@ const ageChip = (l: StoreLine) => (l.ageDays === undefined ? null : <span data-t
 
 export function StoreStock() {
   const { lines, crops, today } = useHarvestData();
-  const [tomorrow, setTomorrow] = useState<string | undefined>(undefined);
+  const [tomorrow, setTomorrow] = useState<{ line: string; unmapped?: string } | undefined>(undefined);
   const harvests = useRows('job_harvest');
   const farm = activeFarm.value;
   useEffect(() => {
     let live = true;
     void loadOrders(db, farm).then((o) => {
       if (!live) return;
-      if (!o.orders?.days) { setTomorrow(t('ui.store.tomorrow.unknown')); return; }
+      if (!o.orders?.days) { setTomorrow({ line: t('ui.store.tomorrow.unknown') }); return; }
       const board = tomorrowBoard(o.orders, o.map, nextDay(today));
-      setTomorrow(t('ui.store.tomorrow', { n: formatCrates(Object.values(board.ordered).reduce((a, q) => a + q, Number('0'))) }));
-    }).catch(() => { if (live) setTomorrow(t('ui.store.tomorrow.unknown')); });
+      // op-3d (B4): per crop, each with ITS count, never a total across crops (hata-67); a product without a crop link is said as «not counted», never left out (hata-147).
+      const list = orderedList(Object.entries(board.ordered).map(([slug, ordered]) => ({ slug, ordered })));
+      if (list === '' && board.unmapped > 0) { setTomorrow({ line: t('orders.unmapped', { n: board.unmapped }) }); return; }
+      setTomorrow({ line: t('ui.store.tomorrow', { n: list === '' ? formatCrates(Number('0')) : list }), ...(board.unmapped > 0 ? { unmapped: t('tomorrow.unmapped', { n: board.unmapped }) } : {}) });
+    }).catch(() => { if (live) setTomorrow({ line: t('ui.store.tomorrow.unknown') }); });
     return () => { live = false; };
   }, [farm, dataVersion.value, crops.length, harvests.rows?.length]);
   const shown = (lines ?? []).filter((l) => l.store > 0);
@@ -51,7 +55,8 @@ export function StoreStock() {
       <h2>{t('ui.store.title')}</h2>
       {lines !== undefined && shown.length === 0 && <p class="muted" data-testid="store-none">{t('ui.store.none')}</p>}
       {shown.map((l) => <ListRow key={l.slug} testid="store-row" icon={<CropIcon slug={l.slug} size="calc(var(--tile) - var(--sp-8))" />} heading={cropName(crops, l.slug)} meta={l.out === 0 ? t('ui.store.crates', { n: formatQty(l.store) }) : l.left < 0 ? t('ui.out.over', { out: formatQty(l.out) }) : t('ui.out.left', { n: formatQty(l.left), out: formatQty(l.out) })} trailing={ageChip(l)} onClick={() => openSheet('store', l.slug)} />)}
-      {tomorrow !== undefined && <p class="muted" data-testid="store-tomorrow">{tomorrow}</p>}
+      {tomorrow !== undefined && <p class="muted" data-testid="store-tomorrow">{tomorrow.line}</p>}
+      {tomorrow?.unmapped !== undefined && <p class="muted" data-testid="store-tomorrow-unmapped">{tomorrow.unmapped}</p>}
       <p class="muted">{t('ui.store.note')}</p>
     </section>
   );
