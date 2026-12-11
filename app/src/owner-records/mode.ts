@@ -9,8 +9,9 @@ export function serverRecordsOf(confirmed: Confirmed | undefined): boolean {
   const m = confirmed?.migration;
   return typeof m === 'string' && /^\d{4}$/.test(m) && m >= OWNER_RECORDS_MIGRATION;
 }
-export async function serverRecordsOn(db: AppDB): Promise<boolean> {
-  return serverRecordsOf((await db.settings.get(READINESS_KEY))?.value as Confirmed | undefined);
+// hata-165 (safety rule 4): never on the Demo farm — its orders, customers and cards stay on this phone, as serverFieldOn already does.
+export async function serverRecordsOn(db: AppDB, farm: string): Promise<boolean> {
+  return farm !== DEMO_FARM_ID && serverRecordsOf((await db.settings.get(READINESS_KEY))?.value as Confirmed | undefined);
 }
 
 // The season target lives on the server (SQL 0041) only after the owner confirmed a migration ≥ 0041; before that it stays on this phone exactly as before.

@@ -48,7 +48,7 @@ export function Money({ onBack }: { onBack: () => void }) {
   const restoreGuard = useSubmit(true);   // the same for «Αναίρεση» on a cancelled entry
   const reload = async () => setRows(await loadMoney(db, farm));
   useEffect(() => { void reload(); }, [farm]);
-  useEffect(() => { void serverRecordsOn(db).then((on) => loadCustomers(farm, on)).then(setCustomers, () => setCustomers([])); }, [farm]);   // a customer list that cannot be read only hides the names
+  useEffect(() => { void serverRecordsOn(db, farm).then((on) => loadCustomers(farm, on)).then(setCustomers, () => setCustomers([])); }, [farm]);   // a customer list that cannot be read only hides the names
   useEffect(() => { void farmCropSlugs(db, farm).then(setOwn, () => setOwn(new Set())); }, [farm]);
   const who = (id: string | undefined): string => customers.find((c) => c.id === id)?.name ?? '';
   if (rows === undefined || own === undefined) return null;

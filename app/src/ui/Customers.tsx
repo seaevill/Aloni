@@ -41,7 +41,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const crops = useRows('crops');
   const orderRows = useRows('customer_orders');
   const [open, setOpen] = useState<string | undefined>(undefined);
-  const reload = async () => { const on = await serverRecordsOn(db); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
+  const reload = async () => { const on = await serverRecordsOn(db, farm); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
   const read = useRead(reload, [farm]);   // hata-149 part 2: an unread list is not «no customers»: «add» would write the one new customer over the stored list, so it waits for the read
   const week = weekCratesByClient(orders, athensToday(new Date()) ?? '');
   const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? '' : t('ui.cust.week', { n: formatCrates(n) }); };
