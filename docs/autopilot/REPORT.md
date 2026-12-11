@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-11 23:10 Atina — yönetici koşusu 20261211-2105
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnızca durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, c01519c); yarım kalmış bir iş yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı, çünkü bugünkü kod işi sınırı (4/4) doldu. Senin «birleşsin» dediğin bir önizleme de yok; tasarım incelemesi ve akşam listesi bugün zaten yazıldı (bir önceki bölüm).
+4. **Önerim:** Yarın (12 Aralık) ilk koşu sıradaki onaylı işe geçer: önizlemesiz ilk iş tp-19 (tarlalara numara ve renk).
+5. **Senden gereken karar:** Bir önceki bölümdeki gibi: açık önizlemeler için «birleşsin» ya da «değiştir»; #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor. Not: 15 Aralık'tan itibaren dondurma başlıyor; o tarihe kadar birleşmeyen önizlemeler (ilaçlama kaydı, yedek ve hata düzeltmeleri hariç) 6 Ocak'a kadar bekler.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 4 / 4.
+
 ## 2026-12-11 20:55 Atina — yönetici koşusu 20261211-1805
 1. **Uygulamada ne değişti:** Hasat formunda (senin ekranında ve işçi ekranında) telefonun saati şüpheliyse artık kırmızı bir satır çıkıyor: «η ώρα του κινητού είναι λάθος» (senin 30 Kasım'daki tam cümlen). Saat düzelene kadar kaydet düğmesi kapalı; uygulama arka planda da böyle bir hasadı kaydetmiyor. Saat doğruyken hiçbir şey değişmedi.
 2. **Senin için faydası:** Saati ileri alınmış bir telefon, bekleme süresi (PHI) bitmemiş bir parseli «serbest» gösterip hasada açamaz. Şüpheli saatle kapı hiç açılmaz.
