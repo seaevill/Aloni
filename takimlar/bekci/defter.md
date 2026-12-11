@@ -326,3 +326,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-10 (#1268) Belge bir değeri okumayı istiyorsa, beklenmeyen değer çıkınca ne yapılacağını da sor (RUNBOOK §22 last_recorded).
 - 2026-12-11 (#1282) Eski bir talimata «geçmişte kaldı» notu düşülürken aynı dosyada o talimata dayanan başka satır var mı diye ara; bulunmazsa raporda «aranmadı» diye yaz.
 - 2026-12-11 (#1286) «Kod yazılmadı, SQL gerekir» iddiasını üç yerden doğrula: phone-columns (jobs kolonları), uygulamadaki kayıt yolu (putLocal) ve varsa sunucudaki alternatif tablo (farm_settings yalnız owner RLS) ve işçi okuyabilir mi; açık PR numarasını yazan notun doğrulanamadığını raporda söyle.
+- 2026-12-11 (#1298) Kayıt PR'ında «durum» alanlarını PR numaralarının GitHub durumuyla (birleşti/açık, head SHA) ve rapordaki sayıları (açık önizleme listesi, plan bütçeleri) tek tek eşleştir; kayıt özeti kendi içinde tutarlı olsa da kaynağı GitHub'dır.
