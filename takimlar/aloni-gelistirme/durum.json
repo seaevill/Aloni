@@ -7,6 +7,54 @@
   "simdi": null,
   "sirada": [
     {
+      "id": "hata-143n",
+      "baslik": "[Veri bütünlüğü, öncelik 1] #1085'in (hata-143h) yeniden yapımı, bugünkü main'den: Πελάτες'te sipariş yazıldıktan sonra geri okuma reddedilirse sipariş bir kez sayılır ve ekran «kaydedilmedi» demez (telefon yolu: ikinci dokunuş 12'yi 24 yapıyordu, KANIT #1085 gövdesi). #1085'in üçüncü RED'indeki başarısız test yardımcısı sağlamlaştırılır (zamanlama), orders/store.ts çakışması çözülür. Önce main'de kırmızı test. Yeni PR açılınca #1085 «yerine geçti» notuyla kapatılır. Her bulgu üç başlıkta: kanıt, tahmin, bilinmeyen. Hiçbir test gevşetilmez, atlanmaz, silinmez. Bekçi ONAY ve head SHA'da tüm CI kapıları yeşil olmadan birleşmez.",
+      "kaynak": "op-1 #1268 (en büyük 3 risk, madde 3); #1085 üçüncü RED",
+      "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 1: «Açık güvenlik ve veri bütünlüğü sorunlarını önceliklendir. #922, #973, #975, #979 ve #1085 için bağımlılıkları, regresyon testlerini ve güvenli uygulama sırasını çıkar. Açık insan onayı olmadan canlı SQL uygulama.» + Bora 2026-12-11 (sohbet, 07:27Z özetine cevap): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-11",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "op-3e",
+      "baslik": "[Veri bütünlüğü] op-3 B5, B6 ve tekil/çoğul: (1) B5: varış yeri yazılmamış kasalar tahtadaki «στην αποθήκη» sayısının yanında «χωρίς προορισμό» ile söylenir, 0 ya da yok sayılmaz (CropFacts'e alan; tp-14'ten sonra işçi hasadında sık); (2) B6: ürün satırı bulunamayan yükleme kartında ham kimlik yerine «άγνωστο προϊόν»; (3) «{n} προϊόντα χωρίς αντιστοίχιση» tekilde «1 προϊόν». Üç terim docs/i18n/glossary-el.md'ye bu kararla eklenir; tr/en karşılıkları da. Önce kırmızı test (op-3 teknik ekindeki B5/B6 testleri). Görünüm değişikliği: 375 px önce/sonra resmi. Her bulgu üç başlıkta: kanıt, tahmin, bilinmeyen. Hiçbir test gevşetilmez, atlanmaz, silinmez. Bekçi ONAY ve head SHA'da tüm CI kapıları yeşil olmadan birleşmez.",
+      "kaynak": "op-3 #1266 B5, B6; #1280 bekçi notu (hata-147)",
+      "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 3: «Sipariş, stok, hasat ve sevkiyat arasındaki bağlantıyı tamamlamak için ürün tasarımı hazırla. Aynı kasayı iki kez sayma. Bilinmeyen değerleri sıfır kabul etme. Ayrılmış veya satılamaz stokları kullanılabilir stok olarak gösterme. Hesaplama formülünü gerçek çiftlik operasyonuna göre doğrula ve onaya sun.» + Bora 2026-12-11 (sohbet, 07:27Z özetine cevap): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-11",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "op-4b",
+      "baslik": "[Kullanılabilirlik] op-4'ün bitirilmesi: #1272'deki sabit bölüm satırı (çipler soluklaşır, üçüncü çip görünür; yeni Yunanca yok; açılış bölümü yüklemeler). Kalan spec'ler yeni düzene taşınır (taşınmamış ~19/31), test gevşetilmez; tam bekçi incelemesi; CI tümü yeşil. Birleşince #1129 ve #1257 «yerine geçti» notuyla kapanır. 320/375/390/430 px önce/sonra resmi. Her bulgu üç başlıkta: kanıt, tahmin, bilinmeyen. Hiçbir test gevşetilmez, atlanmaz, silinmez. Bekçi ONAY ve head SHA'da tüm CI kapıları yeşil olmadan birleşmez.",
+      "kaynak": "op-4 #1272 önerisi",
+      "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 4: «Sipariş ekranındaki yer değiştiren düğmeleri ve uzun sayfa problemini çöz. #1129 için mevcut çözüm ile kalıcı navigasyon çözümünü karşılaştır.» + Bora 2026-12-11 (sohbet, 07:27Z özetine cevap): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-11",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "op-2b",
+      "baslik": "[Tasarım] Σήμερα karma düzen, tek ekran mimarisi: B'nin ilk ekran sırası (güvenlik/REI, bilinmeyen bekleme, siparişler, gecikenler, bekleme defteri) standart ekranın kendi bileşenleriyle; ?today=b, TodayB.tsx, today-b.css ve tb.* anahtarları aynı işte kalkar; F1 (sayılamayan sipariş 0 değil «Δεν μετριέται») ve F2 (kesim sayısı REI/bilinmeyen satırı olmadan çizilmez) içeride düzelir; güvenlik satırları ilk karede. Parçalara bölünebilir (her biri ≤ 450 satır). Önizleme: 320/375/390/430 px önce/sonra; sağ kol bekçi ONAY'ından sonra birleştirir. Her bulgu üç başlıkta: kanıt, tahmin, bilinmeyen. Hiçbir test gevşetilmez, atlanmaz, silinmez. Bekçi ONAY ve head SHA'da tüm CI kapıları yeşil olmadan birleşmez.",
+      "kaynak": "op-2 #1271 önerisi (öneri 1 ve 4, dönüşüm planı)",
+      "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 2: «Today standart ekranı ile B önizlemesini karşılaştır. Güvenlik, sipariş karşılama, geciken işler ve kayıt oluşturma öncelikli olsun. B tasarımının geçici CSS gizleme ve ayrı DOM yerleştirme yaklaşımını, nihai tasarım onaylandıktan sonra tek ekran mimarisine dönüştür.» + Bora 2026-12-11 (sohbet, 07:27Z özetine cevap): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-11",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
       "id": "op-1",
       "baslik": "[Güvenlik ve veri, öncelik 1] Açık güvenlik/veri PR'ları #922 (hata-63, migration 0043), #973 (ev-38 B, 0044), #975 ve #979 (ev-38 C, telefon), #1085 (hata-143h): her biri ne düzeltiyor; bağımlılıklar (migration numarası, yığılı PR, ortak dosya); mevcut ve eksik regresyon testleri (gerçek authenticated sahip/işçi rolleri); bugünkü main ile çakışma; güvenli uygulama sırası ve Bora'nın adımları (birleştir, «Supabase migrate (manual)», doğrula, geri dönüş). Çıktı: docs/reviews/2026-12-10-op-1-safety-order.md (İngilizce) + Bora'ya Türkçe özet. Eksik regresyon testi ayrı küçük PR olur (önce kırmızı); SQL dosyalı PR'ı yalnız Bora birleştirir ve yükler; tek SQL PR'ı kuralı sürer. Canlı veritabanına yazılmaz, okunmaz; üretim kontrolü gerekiyorsa salt-okur SQL RUNBOOK'a Bora için yazılır. Her bulgu üç başlıkta: kanıt (komut, test, ölçüm, dosya:satır), tahmin, bilinmeyen. Görsel öneri canlıya doğrudan girmez: önce karşılaştırmalı önizleme (320/375/390/430 px önce/sonra) Bora'ya. Anayasa ve güvenlik kuralları aynen geçerli.",
       "kaynak": "Bora 2026-12-10 (sohbet): «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION» madde 1",
@@ -47,7 +95,7 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 4: «Sipariş ekranındaki yer değiştiren düğmeleri ve uzun sayfa problemini çöz. #1129 için mevcut çözüm ile kalıcı navigasyon çözümünü karşılaştır.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "bora-bekliyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-10",
@@ -55,7 +103,7 @@
         "pr": 1272
       },
       "gosterim": true,
-      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı. 2026-12-11: sağ kol Bora'nın yetkisiyle #1272 düzenini seçti; bitirme op-4b'de."
     },
     {
       "id": "op-2",
@@ -64,7 +112,7 @@
       "onay": "Bora 2026-12-10 (sohbet, «ALONI — PRODUCT EXCELLENCE & OPERATIONAL INTEGRATION», tam metin docs/DECISIONS.md 2026-12-10), madde 2: «Today standart ekranı ile B önizlemesini karşılaştır. Güvenlik, sipariş karşılama, geciken işler ve kayıt oluşturma öncelikli olsun. B tasarımının geçici CSS gizleme ve ayrı DOM yerleştirme yaklaşımını, nihai tasarım onaylandıktan sonra tek ekran mimarisine dönüştür.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "bora-bekliyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-10",
@@ -72,7 +120,7 @@
         "pr": 1271
       },
       "gosterim": true,
-      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı. 2026-12-11: sağ kol Bora'nın yetkisiyle karma düzeni seçti; dönüşüm op-2b'de (docs/DECISIONS.md 2026-12-11)."
     },
     {
       "id": "op-5",
@@ -106,7 +154,7 @@
         "pr": 1274
       },
       "gosterim": false,
-      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı. 2026-12-11: «Virtual Farm» = Demo çiftlik (sağ kol, Bora'nın yetkisiyle)."
     },
     {
       "id": "op-7",
@@ -3799,14 +3847,15 @@
       "onay": "Bora 2 Aralık 2026 (sohbet): «ChatGPT'nin gerçekleştirdiği ikinci bağımsız ALONI denetiminin kapsamlı uygulama paketini gönderiyorum. … Mevcut şirket anayasamızı, organizasyonumuzu, görev kuyruğumuzu ve güvenlik kurallarımızı koruyarak önerileri mevcut çalışmalarımızla bütünleştir. Öncelikle kritik güvenlik ve veri bütünlüğü problemlerini ele al. Ardından tasarım, kullanılabilirlik ve operasyonel iyileştirmelere geç. … Onay gerektiren üretim işlemlerinde mevcut yetki sınırlarımızı koru.»",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "bora-bekliyor",
+      "durum": "ertelendi",
       "deneme": 3,
       "son_deneme": {
         "tarih": "2026-12-04",
         "sonuc": "ÜÇÜNCÜ RED → koşu durdu (sirket/AJAN-KIMLIGI.md «Sistem nasıl döner» adım 4 ve bekçi kuralları; önceki kayıtta yanlışlıkla «ANAYASA md. 4» yazılmıştı, #1091 bekçi notu), Bora'ya bildirildi; PR #1085 AÇIK, birleşmedi. Uygulama tarafı son turda doğrulandı (ONAY 5551526, bekçi kendi derlemesi): yalnız-telefon yolunda ekle, düzelt ve iptal artık depodaki sipariş dosyasından tek Dexie işleminde hesaplanır (`addLocalOrder`, `changeLocalOrder`, putLocal ile; lint yeşil), her yazmadan sonra ekran kaydedilen sonucu gösterir; bekçi probe'ları: F 5+3 → liste 8, 4'e düzeltme 4 saklar; D 12 sonra 3 → 15; E bayat okumada liste kaydedilen 12'yi gösterir; G iptal listelenen satırı siler; sunucu yolunda liste «12 κλούβες» + bant. Main uygulama koduyla 6/6 kırmızı → 6/6, 60/60 (Chromium); CI 5551526'da 3 shard yeşil, ✘ yok. Üçüncü RED (367da5b, yalnız ana dal birleştirmesi, `app/` farkı 0 satır): PR'ın KENDİ yeni testi write-refused-orders-once.spec.ts:109 WebKit e2e shard 3/3'te (iş 144964161423) ilk denemede kırmızı (retries 0): satır 102'de `orders-list-failed` 10 sn'de görünmedi; tahmin (kanıtlanmadı): test yardımcısı refuse-read.ts'nin `skip: 1` sayacını aynı anda açık başka bir ekranın `klouves_orders:` okuması tüketiyor, yazma içindeki okuma reddediliyor. Bekçi SHOULD (5551526): depodan düzeltme ikinci savunma hattı, hiçbir test sabitlemiyor (ekran kopyası artık hep güncel; mutasyon yeşil kaldı). Bora'dan karar: (1) yalnız test yardımcısını sağlamlaştıran bir ek tur (sayaç yerine yazma tamamlandıktan sonra reddi kurmak; WebKit'te en az 10 tekrar) — sağ kol önerisi; (2) PR'ı kapat, sorun main'deki hâliyle kalsın (main'de kayıtlı kasalar bayat ekrandan üstüne yazılabiliyor).",
         "pr": 1085
       },
-      "gosterim": false
+      "gosterim": false,
+      "not": "2026-12-11: hata-143n olarak bugünkü main'den yeniden yapılıyor (sağ kol, Bora'nın yetkisiyle)."
     },
     {
       "id": "hata-145",
@@ -5124,7 +5173,7 @@
         "sonuc": "Kod yazılmadı: işçi kartına gidecek «depo hesabı» bugün hiçbir yerde kayıtlı değil (SprayCalcSheet yalnız bu telefonda çiftlik başına depo hacmi ve su oranını tutar; iş satırında depo/su alanı yok), bu yüzden sunucu değişikliği (SQL) gerekir. Soru bekleyen_kararlar alanında.",
         "pr": 1286
       },
-      "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
+      "not": "★ (madde 14a): yalnız Bora o iş için depo hesabını kaydettiyse kartta görünür, yoksa hiçbir şey; uygulama dozu kendisi hesaplamaz. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler. 2026-12-11: sağ kol Bora'nın yetkisiyle SQL yolunu seçti; #922 ve #973 uygulanınca sıra gelir (aynı anda tek SQL PR'ı)."
     },
     {
       "id": "tp-16",
@@ -6061,7 +6110,8 @@
     "2026-12-10 · op-6: «ALONI Virtual Farm» uygulamanın Demo çiftliği mi (sağ kol yorumu).",
     "2026-12-10 · op-8: başarı tablosunun hedef değerleri (docs/measurement/SKOR.md).",
     "2026-12-10 · op-9: demo turunun 10 kararı ve yeni sözcükler (Ξενάγηση, μέρα, κόβεται, Παύση), docs/urun/2026-12-10-op-9-demo-turu.md.",
-    "tp-15 (işçi kartında depo satırı): Bugün «Bora o iş için depo hesabını kaydetti» diye bir kayıt yok. SprayCalcSheet yalnız o telefonda, çiftlik başına depo hacmi ve litre/στρέμμα değerini saklar; jobs tablosunda (phone-columns.json) depo ya da su alanı yok, bu yüzden işçinin telefonuna hiçbir şey ulaşmaz. Satırın görünmesi için jobs'a yeni bir kolon (ör. tank_l ve water_l_per_str) eklemek gerekir: bu yeni bir SQL migrasyonudur (ekip yazar ve kırmızı testini ekler; Bora birleştirir ve yükler; SQL PR #922 hâlâ açık). Soru: SQL yolundan gidelim mi? Gidersek satır yalnız Bora iki sayıyı o iş için girdiyse görünür; uygulama dozu kendisi hesaplamaz (güvenlik kuralı 1)."
+    "tp-15 (işçi kartında depo satırı): Bugün «Bora o iş için depo hesabını kaydetti» diye bir kayıt yok. SprayCalcSheet yalnız o telefonda, çiftlik başına depo hacmi ve litre/στρέμμα değerini saklar; jobs tablosunda (phone-columns.json) depo ya da su alanı yok, bu yüzden işçinin telefonuna hiçbir şey ulaşmaz. Satırın görünmesi için jobs'a yeni bir kolon (ör. tank_l ve water_l_per_str) eklemek gerekir: bu yeni bir SQL migrasyonudur (ekip yazar ve kırmızı testini ekler; Bora birleştirir ve yükler; SQL PR #922 hâlâ açık). Soru: SQL yolundan gidelim mi? Gidersek satır yalnız Bora iki sayıyı o iş için girdiyse görünür; uygulama dozu kendisi hesaplamaz (güvenlik kuralı 1).",
+    "2026-12-11 · Bora «Tam yetkiye sahipsin devam» dedi; sağ kol şunları karara bağladı (docs/DECISIONS.md 2026-12-11): op-2 karma düzen, op-4 #1272 düzeni, «χωρίς προορισμό» / «άγνωστο προϊόν» / «1 προϊόν», #1085 → hata-143n, Virtual Farm = Demo, tp-15 SQL yolu, önizleme birleştirmeleri. Hâlâ Bora'nın: RUNBOOK §22 ve §17/§18 sonucu, SQL'leri birleştirme ve yükleme, op-3 soruları 1–8 (çiftliğin gerçek işleyişi), op-5 (telefonlar, işçi sayısı, diller), op-8 hedefleri, op-9 kararları."
   ],
   "gunluk": {
     "tarih": "2026-12-11",
