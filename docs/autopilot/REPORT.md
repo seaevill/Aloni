@@ -12,6 +12,36 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-11 20:55 Atina — yönetici koşusu 20261211-1805
+1. **Uygulamada ne değişti:** Hasat formunda (senin ekranında ve işçi ekranında) telefonun saati şüpheliyse artık kırmızı bir satır çıkıyor: «η ώρα του κινητού είναι λάθος» (senin 30 Kasım'daki tam cümlen). Saat düzelene kadar kaydet düğmesi kapalı; uygulama arka planda da böyle bir hasadı kaydetmiyor. Saat doğruyken hiçbir şey değişmedi.
+2. **Senin için faydası:** Saati ileri alınmış bir telefon, bekleme süresi (PHI) bitmemiş bir parseli «serbest» gösterip hasada açamaz. Şüpheli saatle kapı hiç açılmaz.
+3. **Ne denendi, ne başarısız oldu:** Bekçi ilk bakışta RED verdi: canlı işçi akışı testi düşüyordu, çünkü test sunucusu gerçek bugünün tarihini söylüyor, telefon ise 20 Kasım'a sabitti; yeni kapı bunu «saat yanlış» sayıp hasadı kapattı. Ekip test sunucusunu düzeltti ve iki yönlü yeni bir test ekledi (sunucu 8 gün ileri derse kırmızı satır, kayıt yok; doğru saatte kayıt oluyor). İkinci bakışta ONAY; tüm otomatik kontroller yeşil; birleşti. Birleşti ≠ canlıda.
+4. **Önerim:** Hintçe karşılık «फ़ोन की घड़ी गलत है» henüz Hintçe bilen biri tarafından okunmadı; işçilerinden birine gösterebilirsen iyi olur. Bugünkü kod işi sınırı (4/4) doldu; sıradaki önizlemesiz iş tp-19 (tarlalara numara ve renk; numarayı ve rengi sen seçeceksin).
+5. **Senden gereken karar:** (a) Hintçe cümle doğru mu? (b) Açık önizlemeler (aşağıda) için «birleşsin» ya da «değiştir». (c) #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor.
+
+**Günün arayüz değişiklikleri (11 Aralık):**
+Önce seni bekleyen önizlemeler (soru her biri için aynı: «birleşsin mi, değiştireyim mi?»):
+- https://github.com/seaevill/Aloni/pull/1295 op-2b (1. parça): Σήμερα güvenlik satırları tek parça; ekran görünüşü değişmiyor — resimler https://github.com/seaevill/Aloni/pull/1295 (op-2b-1-375-before/after, aynı).
+- https://github.com/seaevill/Aloni/pull/1293 hata-149c-b (tazelenmiş): işçinin tekrarlanan işlerinde hata bandı başlığın altında — resim yok.
+- https://github.com/seaevill/Aloni/pull/1291 op-3e: «χωρίς προορισμό», «άγνωστο είδος», «είδος/είδη» yazıları — resim yok (yalnız yazı).
+- https://github.com/seaevill/Aloni/pull/1289 dv-26 (tazelenmiş): Αρχείο ψεκασμών yeni bileşenlerle, taslak uyarısı bugünkü vurguda — resim yok (PR gövdesinde).
+- https://github.com/seaevill/Aloni/pull/1195 ar-6a: geçen haftanın siparişlerini telefonda taslak olarak kopyala — resim yok.
+- https://github.com/seaevill/Aloni/pull/1193 ar-1a: «Κοπή σήμερα» sayfası (yalnız sahip) — resim yok.
+- https://github.com/seaevill/Aloni/pull/1129 hata-146: Παραγγελίες düğmeleri veri gelirken yerinde kalır — resim yok.
+- Kapatılanlar (17:30Z, birleşmedi, yerlerine yukarıdaki tazelenmiş PR'lar): #1272, #1198, #1147.
+Sonra bugün birleşen arayüz değişiklikleri:
+- https://github.com/seaevill/Aloni/pull/1299 tp-18: hasat formunda şüpheli saat için kırmızı satır, kaydet kapalı — resim yok.
+- https://github.com/seaevill/Aloni/pull/1290 hata-143n: kaydedilen müşteri siparişi bir kez sayılır, «kaydedilmedi» denmez — resim yok.
+- https://github.com/seaevill/Aloni/pull/1292 hata-165: Demo çiftliğin siparişleri sunucuya gitmez (ekran aynı) — resim yok.
+- https://github.com/seaevill/Aloni/pull/1280 op-3d: Αποθήκη «Αύριο φεύγουν» eşleşmeyen siparişleri artık gizlemiyor — [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/op-3d-before-375.png), [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/op-3d-after-375.png).
+- https://github.com/seaevill/Aloni/pull/1275 hata-164: kilitli işin kilit çipi kartın ilk satırında (Hintçe) — [sonra el](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-164-after-el-375.png), [sonra hi](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-164-after-hi-375.png).
+- https://github.com/seaevill/Aloni/pull/1256 ev-64 (4): işçi ekranının çevrimdışı notu çentiğe girmiyor — [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-64-4-offline-note-portrait-375-before.png), [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-64-4-offline-note-portrait-375-after.png).
+- https://github.com/seaevill/Aloni/pull/1262 ev-64 (5): Πληροφορίες gizlilik kartının üstündeki boş şerit kalktı — [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-64-5-info-before.png), [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-64-5-info-after.png).
+
+Not: Bu koşudan 35 dakika önce başka bir Claude oturumu üç eski önizlemeyi kapattı; bunlar sıradaki işlerin dalları olduğu için kural (§1) koşuyu durdurmadı.
+
+PR'lar: https://github.com/seaevill/Aloni/pull/1299 (birleşti, ba9480c) ve bu koşunun kayıt PR'ı. Bugünkü kod işi: 4 / 4.
+
 ## 2026-12-11 17:20 Atina — yönetici koşusu 20261211-1505
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir ekran değişmedi. Bugün 09:00'dan sonraki ilk koşu olduğu için kural gereği yeni iş yerine günlük tasarım incelemesi yapıldı.
 2. **Senin için faydası:** Bugün birleşen ekranlar ve seni bekleyen önizlemeler tasarım planıyla karşılaştırıldı; aşağıdaki tutanakta neyin uyduğu, neyin kaydığı ve hangi işin düzelteceği yazıyor. Ayrıca sağ kolun bugün bitirdiği işler kayıtta eksikti; düzeltildi: hata-143n (#1290), op-3d (#1280), hata-164 (#1275) bitti; op-3e (#1291) ve op-2b (#1295) senin bakmanı bekliyor; op-4b'nin 1. parçası (#1297) birleşti, 2. parçası yapılmadı.

@@ -4,7 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": "tp-18",
+  "simdi": null,
   "sirada": [
     {
       "id": "hata-143n",
@@ -2742,8 +2742,8 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-08",
-        "sonuc": "PR #1198 (39eca31) bekçi ONAY (ikinci çağrı; ilk tur Demo rozeti kaldırıldığı için RED). Yazdırma ve dışa aktarma main ile bayt bayt aynı; ekrandaki doz satırını sabitleyen test eklendi. Bora'dan: ekrandaki taslak uyarısının tonu (sarımsı çip mi, kırmızı mı).",
-        "pr": 1198
+        "sonuc": "PR #1198 (39eca31) bekçi ONAY (ikinci çağrı; ilk tur Demo rozeti kaldırıldığı için RED). Yazdırma ve dışa aktarma main ile bayt bayt aynı; ekrandaki doz satırını sabitleyen test eklendi. Bora'dan: ekrandaki taslak uyarısının tonu (sarımsı çip mi, kırmızı mı). 2026-12-11 17:30Z: #1198 kapatıldı (birleşmedi), yerine tazelenmiş önizleme #1289 (head 2e2af38) açık. Kayıt yönetici koşusu 20261211-1805 ile eşitlendi.",
+        "pr": 1289
       },
       "gosterim": true
     },
@@ -5222,12 +5222,12 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 22)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-11",
-        "sonuc": "PR #1299 açıldı: şüpheli saatte kırmızı satır «η ώρα του κινητού είναι λάθος» ve hasat kapısı kapalı (buildHarvest clock:true). vitest 1923 yeşil, typecheck ve lint temiz; Playwright bu ortamda koşmadı (CI koşar).",
-        "pr": "https://github.com/seaevill/Aloni/pull/1299"
+        "sonuc": "Birleşti: #1299 (squash ba9480c). Şüpheli telefon saatinde hasat formunda kırmızı satır «η ώρα του κινητού είναι λάθος», kaydet kapalı; buildHarvest de reddeder (clock:true). Bekçi 1. çağrı RED (9ac63ce: live-worker-flow düştü, sahte sunucu gerçek Date veriyordu); düzeltme a79ea2c (sahte sunucu sabit saatin Date'ini verir, yeni live-clock-gate.spec iki yolu da sınar); 2. çağrı ONAY a79ea2c; check, sql, static, e2e 1–3, pr-size, Workers Builds yeşil. Hintçe cümle Bora'nın kontrolünde (bekleyen_kararlar).",
+        "pr": 1299
       },
       "not": "★ (madde 22): metin «η ώρα του κινητού είναι λάθος» ve saat düzelene kadar hasat kapısı kapalı. İfade docs/i18n/glossary-el.md'de yok; Bora'nın bu tam metni onaylaması kural 5 için terim onayı sayılır, ekip PR'ında sözlüğe kaynağıyla («Bora, 30 Kasım 2026, BORA.md madde 22») eklenir. hata-13 (algılama) birleştikten sonra."
     },
@@ -6137,12 +6137,12 @@
   "gunluk": {
     "tarih": "2026-12-11",
     "kod_isi": 4,
-    "not": "Yönetici 20261211-0005: bakim-1211 (#1282); yönetici 20261211-0305: tp-14 (#1284); yönetici 20261211-0606: tp-15 (#1286, kod yok, SQL sorusu). Sınır 4. Yönetici 20261211-1805: tp-18."
+    "not": "Yönetici 20261211-0005: bakim-1211 (#1282); yönetici 20261211-0305: tp-14 (#1284); yönetici 20261211-0606: tp-15 (#1286, kod yok, SQL sorusu). Sınır 4. Yönetici 20261211-1805: tp-18 (#1299)."
   },
   "son_kosu": {
     "tarih": "2026-12-11",
-    "is": "yönetici koşusu 20261211-1505 (günlük tasarım incelemesi)",
-    "sonuc": "Kod işi yok: 09:00 sonrası ilk koşu tasarım incelemesi yaptı (tutanak REPORT.md'de). Önizleme sınırı dolu (10 açık), önizlemesiz ilk iş q-3d tasarım incelemesi yüzünden bu koşuda alınmadı. Sağ kolun bugünkü işleri (hata-143n, op-3d, hata-164, op-3e, op-2b, op-4b) kayda GitHub'dan eşitlendi. Zincir yok (izin 1 Aralık'ta bitti)."
+    "is": "yönetici koşusu 20261211-1805 (tp-18)",
+    "sonuc": "tp-18 birleşti (#1299, ba9480c), bir bekçi RED'inden sonra. Akşam listesi REPORT.md'de. Bugünkü kod işi 4/4 (sınır doldu). q-3d kendi notu gereği alınmadı (son 24 saatte o testlerden biri düşmedi). Zincir yok (izin 1 Aralık'ta bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
