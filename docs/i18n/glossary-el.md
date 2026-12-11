@@ -31,8 +31,6 @@ Source: `docs/team-reviews/2026-11-17/greek-editor.md` (inputs, adopted by Bora'
 | crates cut with no destination written (op-3 B5) | χωρίς προορισμό («στην αποθήκη: 6 · 30 χωρίς προορισμό») | – |
 | an order line whose crop row is missing (op-3 B6) | άγνωστο είδος | – |
 | item on an order line (op-3, singular/plural) | είδος / είδη («1 είδος», «2 είδη»), never «προϊόν» | – |
-
-Source of the three rows above: DECISIONS 2026-12-11 (sağ kol, Bora's authority). Bora can change them. «Προϊόν» stays for plant-protection products only.
 | irrigation / fertilising | άρδευση (spoken: πότισμα) / λίπανση | Πότισμα |
 | order / client | παραγγελία / πελάτης | – |
 | IACS | ΟΣΔΕ | – |
@@ -49,6 +47,8 @@ Source of the three rows above: DECISIONS 2026-12-11 (sağ kol, Bora's authority
 | destination of a harvest; direct loading; Loaded | προορισμός / απευθείας φόρτωση / Φορτώθηκε | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
 | was written / you wrote (spoken «καταγράφηκε») | γράφτηκε / γράψατε – buttons keep «Καταγραφή» | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
 | order matching (Κλούβες import) | αντιστοίχιση | – *(Bora 2026-12-01 «tam yetkiye sahipsin» → sağ kol accepted VOICE.md terms; revisable)* |
+
+Source of the op-3 rows (crates cut with no destination, an order line whose crop row is missing, item on an order line): DECISIONS 2026-12-11 (sağ kol, Bora's authority). Bora can change them. «Προϊόν» stays for plant-protection products only.
 
 «Προϊόν» means only a spray or fertiliser, never a crop. The crops tab is «Καλλιέργειες».
 

@@ -809,7 +809,7 @@
   "loads.line.more": "and {n} more",
   "loads.facts": "Ordered {o} · in store: {s} · cut today {c}",
   "loads.store.unknown": "unknown",
-  "loads.facts.nodest": "{u} no destination",
+  "loads.facts.nodest": "{u}\u00A0no destination",
   "loads.nocut": "Can’t be cut yet: {names}",
   "loads.unmarked": "Today’s loads not marked yet: {n}",
   "tomorrow.noimport": "Load the Κλούβες backup (Orders → Available crates) to see tomorrow's orders.",

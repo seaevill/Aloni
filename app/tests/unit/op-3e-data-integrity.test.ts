@@ -31,14 +31,14 @@ describe('B5 crates with no destination are named next to «στην αποθή�
   });
   it('the sentence says it in Greek, tr and en', () => {
     const f = cropFacts('spinach', 20, 36, six30, undefined);
-    expect(factsText(f)).toBe('Παραγγέλθηκαν 20 · στην αποθήκη: 6 · 30 χωρίς προορισμό · σήμερα κόπηκαν 36');
-    lang.value = 'tr'; expect(factsText(f)).toContain('30 varış yeri yok');
-    lang.value = 'en'; expect(factsText(f)).toContain('30 no destination');
+    expect(factsText(f)).toBe('Παραγγέλθηκαν 20 · στην αποθήκη: 6 · 30\u00A0χωρίς προορισμό · σήμερα κόπηκαν 36');
+    lang.value = 'tr'; expect(factsText(f)).toContain('30\u00A0varış yeri yok');
+    lang.value = 'en'; expect(factsText(f)).toContain('30\u00A0no destination');
   });
   it('no store record at all, only crates without destination: «άγνωστο» and the 30 are both said (never «0»)', () => {
     const f = cropFacts('spinach', 20, 30, lineOf([h('2', `${TODAY}T05:10:00Z`, '30')]), undefined);
     expect(f.inStore).toBeUndefined();
-    expect(factsText(f)).toBe('Παραγγέλθηκαν 20 · στην αποθήκη: άγνωστο · 30 χωρίς προορισμό · σήμερα κόπηκαν 30');
+    expect(factsText(f)).toBe('Παραγγέλθηκαν 20 · στην αποθήκη: άγνωστο · 30\u00A0χωρίς προορισμό · σήμερα κόπηκαν 30');
   });
   it('escape: when every crate has a destination, the fact is absent and the sentence is the old one', () => {
     const f = cropFacts('spinach', 20, 6, lineOf([h('1', `${TODAY}T05:00:00Z`, '6', 'store')]), undefined);
