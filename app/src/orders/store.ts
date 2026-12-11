@@ -1,7 +1,7 @@
 import type { AppDB } from '../db/schema';
 import { delLocal, putLocal } from '../repo';
 import type { KlouvesOrders } from './klouves';
-import { addCustomerOrder, keepOwnLines } from './customers';
+import { addCustomerOrder, cancelLocalOrder, correctLocalOrder, keepOwnLines, type AddOrderResult, type CustomerOrderInput, type LocalLine } from './customers';
 import { serverRecordsOn } from '../owner-records/mode';
 import { moveLocalOwnerRecords } from '../owner-records/migrate';
 import { athensDayOf, nextDay } from './tomorrow';
@@ -38,6 +38,25 @@ export async function loadOrders(db: AppDB, farmId: string): Promise<{ orders: K
 }
 /** The import and its crop matching go together or not at all (hata-143i: a refusal between the two puts left the new orders under the OLD matching). */
 export const saveOrders = (db: AppDB, farmId: string, orders: KlouvesOrders, map: Record<string, string>): Promise<void> => db.transaction('rw', db.settings, async () => { await putLocal(db, ordersKey(farmId), orders); await putLocal(db, mapKey(farmId), map); });
+const EMPTY_ORDERS: KlouvesOrders = { products: [], weeks: {}, skipped: 0, days: {}, clients: [] };
+/** hata-143n: the phone-only add, correct and cancel. The new order file is built from what is STORED now, read inside the same Dexie transaction that writes it (the order file and the crop map together, or neither), never from the
+ * screen's copy: a screen that could not read the list back (or an older copy) must not turn 12 saved crates into 3. The result carries what was written, so the screen can show it without another read. */
+async function inStoredOrders<R extends { ok: boolean }>(db: AppDB, farmId: string, step: (o: KlouvesOrders, m: Record<string, string>) => R & ({ ok: true; orders: KlouvesOrders; map: Record<string, string> } | { ok: false })): Promise<R> {
+  return db.transaction('rw', db.settings, async () => {
+    const o = (await db.settings.get(ordersKey(farmId)))?.value as KlouvesOrders | undefined ?? EMPTY_ORDERS;
+    const m = ((await db.settings.get(mapKey(farmId)))?.value as Record<string, string> | undefined) ?? {};
+    const r = step(o, m);
+    if (r.ok) { await putLocal(db, ordersKey(farmId), r.orders); await putLocal(db, mapKey(farmId), r.map); }
+    return r;
+  });
+}
+export const addLocalOrder = (db: AppDB, farmId: string, input: CustomerOrderInput): Promise<AddOrderResult> => inStoredOrders(db, farmId, (o, m) => addCustomerOrder(o, m, input));
+export type ChangeStoredResult = { ok: true; orders: KlouvesOrders; map: Record<string, string> } | { ok: false; reason: 'crates' | 'missing' };
+/** Correct (`crates` given) or cancel (`crates` undefined) one line typed on this phone, on the STORED order file. */
+export const changeLocalOrder = (db: AppDB, farmId: string, line: LocalLine, crates: string | undefined): Promise<ChangeStoredResult> => inStoredOrders<ChangeStoredResult>(db, farmId, (o, m) => {
+  const r = crates === undefined ? cancelLocalOrder(o, line) : correctLocalOrder(o, line, crates);
+  return r.ok ? { ok: true, orders: r.orders, map: m } : r;
+});
 export async function saveMap(db: AppDB, farmId: string, map: Record<string, string>): Promise<void> { await putLocal(db, mapKey(farmId), map); }
 
 /** An import made before this change sat under one unkeyed key: it belongs to the REAL farm (never to the demo). */
