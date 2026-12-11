@@ -101,60 +101,60 @@ export function Orders({ section, top, customers, store }: { section: OrdersSect
       )}
       {section === 'store' && store}
       {section === 'klouves' && <>
-      <h2>{t('orders.title')}</h2>
-      <p class="muted">{t('orders.note')}</p>
-      <label class="btn secondary">{t('orders.import')}<input type="file" accept=".json,application/json" hidden data-testid="orders-file" onChange={(e) => { const el = e.target as HTMLInputElement; const f = el.files?.[0]; el.value = ''; void submit(() => load(f)); }} /></label>
-      {orders && (
-        <details class="card" data-testid="orders-map">
-          <summary>{t('orders.map.toggle', { n: orders.products.length })}</summary>
-          {orders.products.map((p) => (
-            <label class="field" key={p.id}>{p.name}
-              <select class="input" value={map[p.id] ?? ''} data-testid={`orders-map-${p.id}`} onChange={(e) => void choose(p.id, (e.target as HTMLSelectElement).value)}>
-                <option value="">{t('orders.map.none')}</option>
-                {CATALOG.map((c) => <option key={c.slug} value={c.slug}>{cropName(c, lang.value)}</option>)}
-              </select>
-            </label>
-          ))}
-          <SaveFailed failed={mapFailed} />
-        </details>
-      )}
-      <SaveFailed failed={importFailed} />
-      {bad && <p class="msg error" role="alert" data-testid="orders-bad">{t('orders.bad')}</p>}
-      {note > 0 && <p class="muted" role="status" data-testid="orders-skipped">{t('orders.skipped', { n: formatQty(note) })}</p>}
-      {orders && !orders.days && <p class="muted" data-testid="dispatch-reimport">{t('dispatch.reimport')}</p>}
-      {orders && weeksAhead.length > 0 && fourSlugs.length > 0 && (
-        <section data-testid="fourweeks">
-          <h2>{t('ui.fw.title')}</h2>
-          <div class="fw-grid" role="table">
-            <div class="fw-row" role="row"><span /> {weeksAhead.map((w) => <strong key={w} role="columnheader" data-testid="fourweeks-head" aria-label={dayLabel(w)}><span>{dayLabel(w).split('\u00A0')[0]}</span> <span>{dayLabel(w).split('\u00A0').slice(1).join('\u00A0')}</span></strong>)}</div>
-            {fourSlugs.map((c) => (
-              <div class="fw-row" role="row" key={c.slug} data-testid="fourweeks-row">
-                <span role="rowheader">{cropName(c, lang.value)}</span>
-                {perWeek.map((w, i) => <span key={weeksAhead[i]} role="cell" data-testid="fourweeks-cell">{w.bySlug[c.slug] === undefined ? t('ui.fw.none') : crates(w.bySlug[c.slug])}</span>)}
-              </div>
+        <h2>{t('orders.title')}</h2>
+        <p class="muted">{t('orders.note')}</p>
+        <label class="btn secondary">{t('orders.import')}<input type="file" accept=".json,application/json" hidden data-testid="orders-file" onChange={(e) => { const el = e.target as HTMLInputElement; const f = el.files?.[0]; el.value = ''; void submit(() => load(f)); }} /></label>
+        {orders && (
+          <details class="card" data-testid="orders-map">
+            <summary>{t('orders.map.toggle', { n: orders.products.length })}</summary>
+            {orders.products.map((p) => (
+              <label class="field" key={p.id}>{p.name}
+                <select class="input" value={map[p.id] ?? ''} data-testid={`orders-map-${p.id}`} onChange={(e) => void choose(p.id, (e.target as HTMLSelectElement).value)}>
+                  <option value="">{t('orders.map.none')}</option>
+                  {CATALOG.map((c) => <option key={c.slug} value={c.slug}>{cropName(c, lang.value)}</option>)}
+                </select>
+              </label>
             ))}
-          </div>
-          <p class="muted">{t('ui.fw.note')}</p>
-        </section>
-      )}
-      {!orders && <p class="muted" data-testid="orders-empty">{t('orders.empty')}</p>}
-      {orders && slugs.length === 0 && <p class="muted" data-testid="orders-none">{t('orders.none')}</p>}
-      {slugs.map((c) => {
-        const s = supply[c.slug];
-        const hint = sowHint(s);
-        return (
-          <section class="card" key={c.slug} data-testid={`orders-${c.slug}`}>
-            <strong>{cropName(c, lang.value)}</strong>
-            <p data-testid={`orders-${c.slug}-week`}>{t('orders.line.week', { a: crates(now.bySlug[c.slug]), b: crates(before.bySlug[c.slug]) })}</p>
-            <p data-testid={`orders-${c.slug}-free`}>{t('orders.line.free', { n: crates(s?.unreadable ? undefined : s?.free), c: crates(anyFailed(crops, plantings, harvests) ? undefined : s?.cut7) })}</p>
-            {s && s.noTime > 0 && <p class="muted" data-testid={`orders-${c.slug}-notime`}>{tn('ui.harvest.notime', s.noTime)}</p>}
-            {s && !s.unreadable && s.held + s.unknown > 0 && <p class="muted" data-testid={`orders-${c.slug}-held`}>{t('orders.held', { n: formatCrates(s.held + s.unknown) })}</p>}
-            {hint !== 'ready' && hint !== 'unknown' && <p class="msg" role="status" data-testid={`orders-${c.slug}-sow`}>{SOW_TEXT[hint]()}</p>}
+            <SaveFailed failed={mapFailed} />
+          </details>
+        )}
+        <SaveFailed failed={importFailed} />
+        {bad && <p class="msg error" role="alert" data-testid="orders-bad">{t('orders.bad')}</p>}
+        {note > 0 && <p class="muted" role="status" data-testid="orders-skipped">{t('orders.skipped', { n: formatQty(note) })}</p>}
+        {orders && !orders.days && <p class="muted" data-testid="dispatch-reimport">{t('dispatch.reimport')}</p>}
+        {orders && weeksAhead.length > 0 && fourSlugs.length > 0 && (
+          <section data-testid="fourweeks">
+            <h2>{t('ui.fw.title')}</h2>
+            <div class="fw-grid" role="table">
+              <div class="fw-row" role="row"><span /> {weeksAhead.map((w) => <strong key={w} role="columnheader" data-testid="fourweeks-head" aria-label={dayLabel(w)}><span>{dayLabel(w).split('\u00A0')[0]}</span> <span>{dayLabel(w).split('\u00A0').slice(1).join('\u00A0')}</span></strong>)}</div>
+              {fourSlugs.map((c) => (
+                <div class="fw-row" role="row" key={c.slug} data-testid="fourweeks-row">
+                  <span role="rowheader">{cropName(c, lang.value)}</span>
+                  {perWeek.map((w, i) => <span key={weeksAhead[i]} role="cell" data-testid="fourweeks-cell">{w.bySlug[c.slug] === undefined ? t('ui.fw.none') : crates(w.bySlug[c.slug])}</span>)}
+                </div>
+              ))}
+            </div>
+            <p class="muted">{t('ui.fw.note')}</p>
           </section>
-        );
-      })}
-      {slugs.length > 0 && <p class="muted">{t('orders.sow.note')}</p>}
-      {unmapped > 0 && <p class="muted" data-testid="orders-unmapped">{t('orders.unmapped', { n: formatQty(unmapped) })}</p>}
+        )}
+        {!orders && <p class="muted" data-testid="orders-empty">{t('orders.empty')}</p>}
+        {orders && slugs.length === 0 && <p class="muted" data-testid="orders-none">{t('orders.none')}</p>}
+        {slugs.map((c) => {
+          const s = supply[c.slug];
+          const hint = sowHint(s);
+          return (
+            <section class="card" key={c.slug} data-testid={`orders-${c.slug}`}>
+              <strong>{cropName(c, lang.value)}</strong>
+              <p data-testid={`orders-${c.slug}-week`}>{t('orders.line.week', { a: crates(now.bySlug[c.slug]), b: crates(before.bySlug[c.slug]) })}</p>
+              <p data-testid={`orders-${c.slug}-free`}>{t('orders.line.free', { n: crates(s?.unreadable ? undefined : s?.free), c: crates(anyFailed(crops, plantings, harvests) ? undefined : s?.cut7) })}</p>
+              {s && s.noTime > 0 && <p class="muted" data-testid={`orders-${c.slug}-notime`}>{tn('ui.harvest.notime', s.noTime)}</p>}
+              {s && !s.unreadable && s.held + s.unknown > 0 && <p class="muted" data-testid={`orders-${c.slug}-held`}>{t('orders.held', { n: formatCrates(s.held + s.unknown) })}</p>}
+              {hint !== 'ready' && hint !== 'unknown' && <p class="msg" role="status" data-testid={`orders-${c.slug}-sow`}>{SOW_TEXT[hint]()}</p>}
+            </section>
+          );
+        })}
+        {slugs.length > 0 && <p class="muted">{t('orders.sow.note')}</p>}
+        {unmapped > 0 && <p class="muted" data-testid="orders-unmapped">{t('orders.unmapped', { n: formatQty(unmapped) })}</p>}
       </>}
     </section>
   );

@@ -20,7 +20,7 @@ const storeSpinach = (page: Page) => page.getByTestId('store-row').filter({ hasT
 
 test('12:30: today\'s load of Πελάτης Α · Σπανάκι is marked in 4 taps and the store row goes 46 → 38', async ({ page }) => {
   await seasonDemo(page, NOON_30);
-  await openOrders(page);                                                                                    // tap 1
+  await openOrders(page);                                                                                    // tap 1 (openOrders now also taps the loads chip, which is already pressed: no state change, and it is not part of the counted job)
   await showOrdersSection(page, 'store');                                                                    // op-4b: reading the store is a look, not a step of the job; the chip taps are not counted
   await expect(storeSpinach(page)).toContainText('46');
   await showOrdersSection(page, 'loads');
