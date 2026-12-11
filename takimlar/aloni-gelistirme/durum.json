@@ -4,7 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": "tp-18",
   "sirada": [
     {
       "id": "hata-143n",
@@ -5222,9 +5222,13 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 22)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-11",
+        "sonuc": "PR #1299 açıldı: şüpheli saatte kırmızı satır «η ώρα του κινητού είναι λάθος» ve hasat kapısı kapalı (buildHarvest clock:true). vitest 1923 yeşil, typecheck ve lint temiz; Playwright bu ortamda koşmadı (CI koşar).",
+        "pr": "https://github.com/seaevill/Aloni/pull/1299"
+      },
       "not": "★ (madde 22): metin «η ώρα του κινητού είναι λάθος» ve saat düzelene kadar hasat kapısı kapalı. İfade docs/i18n/glossary-el.md'de yok; Bora'nın bu tam metni onaylaması kural 5 için terim onayı sayılır, ekip PR'ında sözlüğe kaynağıyla («Bora, 30 Kasım 2026, BORA.md madde 22») eklenir. hata-13 (algılama) birleştikten sonra."
     },
     {
@@ -6131,8 +6135,8 @@
   ],
   "gunluk": {
     "tarih": "2026-12-11",
-    "kod_isi": 3,
-    "not": "Yönetici 20261211-0005: bakim-1211 (#1282); yönetici 20261211-0305: tp-14 (#1284); yönetici 20261211-0606: tp-15 (#1286, kod yok, SQL sorusu). Sınır 4."
+    "kod_isi": 4,
+    "not": "Yönetici 20261211-0005: bakim-1211 (#1282); yönetici 20261211-0305: tp-14 (#1284); yönetici 20261211-0606: tp-15 (#1286, kod yok, SQL sorusu). Sınır 4. Yönetici 20261211-1805: tp-18."
   },
   "son_kosu": {
     "tarih": "2026-12-11",
