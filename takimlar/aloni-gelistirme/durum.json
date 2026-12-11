@@ -219,7 +219,7 @@
       "son_deneme": {
         "tarih": "2026-12-11",
         "sonuc": "Belge: RUNBOOK §22 last_recorded 0041/0042 değilse DUR maddesi; codex-prompt-2026-11-23.md altına tarihli port notu. Uygulama kodu yok. Bekçi bekleniyor.",
-        "pr": "(açılacak)"
+        "pr": "#1282"
       },
       "gosterim": false
     },
