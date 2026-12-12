@@ -12,6 +12,26 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-12 20:07 Atina — yönetici koşusu 20261212-1805
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu durumu kontrol etti ve akşam listesini yazdı.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 12d7f95). Öğleden sonraki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler önceki bölümlerle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; ara sıra düşen testlerde yeni düşüş yok — son düşüş 11 Aralık öğlen). Başarısız bir şey yok.
+4. **Önerim:** Önizlemelerden birkaçına «birleşsin» ya da «değiştir» demen; böylece dv-27, dt-2, dv-28 başlayabilir. 15 Aralık'ta (pazartesi) dondurma başlıyor; o tarihe kadar birleşmeyen tasarım işleri 6 Ocak'a kadar bekler. Önizlemeler için yalnız iki gün kaldı.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi; (e) aşağıdaki açık önizlemeler.
+
+**Günün arayüz değişiklikleri (12 Aralık):**
+Önce seni bekleyen önizlemeler (soru her biri için aynı: «birleşsin mi, değiştireyim mi?»):
+- https://github.com/seaevill/Aloni/pull/1295 op-2b (1. parça): Σήμερα güvenlik satırları tek parça; ekran görünüşü değişmiyor — resimler PR'da (op-2b-1-375-before/after, aynı).
+- https://github.com/seaevill/Aloni/pull/1293 hata-149c-b: işçinin tekrarlanan işlerinde hata bandı başlığın altında — resim yok.
+- https://github.com/seaevill/Aloni/pull/1291 op-3e: «χωρίς προορισμό», «άγνωστο είδος», «είδος/είδη» yazıları — resim yok (yalnız yazı).
+- https://github.com/seaevill/Aloni/pull/1289 dv-26: Αρχείο ψεκασμών yeni bileşenlerle — resim yok (PR gövdesinde). Bu ilaçlama kaydı işi; dondurmada da birleşebilir.
+- https://github.com/seaevill/Aloni/pull/1195 ar-6a: geçen haftanın siparişlerini telefonda taslak olarak kopyala — resim yok.
+- https://github.com/seaevill/Aloni/pull/1193 ar-1a: «Κοπή σήμερα» sayfası (yalnız sahip) — resim yok.
+- https://github.com/seaevill/Aloni/pull/1129 hata-146: Παραγγελίες düğmeleri veri gelirken yerinde kalır — resim yok. Hata düzeltmesi; dondurmada da birleşebilir.
+Sonra bugün birleşen arayüz değişiklikleri: yok (bugün yalnız kayıt PR'ları birleşti).
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-12 17:08 Atina — yönetici koşusu 20261212-1505
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
 2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 771dbcf). Öğleden sonraki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
