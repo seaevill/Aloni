@@ -6162,7 +6162,8 @@
     "2026-12-11 · Önizlemeler (Bora, yetki sonrası açıldıkları için PR başına evet gerekir): #1291 (op-3e «χωρίς προορισμό»), #1289 (dv-26 yeni görünüm, taslak uyarısı aynen), #1293 (işçi hata bandına başlık), #1295 (Σήμερα güvenlik bloğu, görünüm aynı).",
     "2026-12-12 · tp-19 (SQL, yeni migration): parcels tablosuna isteğe bağlı iki sütun gerekir: tarla numarası (küçük tam sayı) ve renk (sabit listeden seçim, NULL = Bora seçmedi), telefon sözleşmesi ve gerçek authenticated sahip/işçi rolleriyle kırmızı test birlikte. Aynı anda tek SQL PR'ı: #922 ve #973 birleşip yüklenene kadar yazılamaz.",
     "2026-12-12 · tp-19 (kural 5, Bora): renk adları Yunanca/Hintçe/Türkçe sözlükte yok («χρώμα», κόκκινο, μπλε…). Ya renk adları sözlüğe eklenir (kaç renk?) ya da ekranda yalnız renkli daire + numara gösterilir (terim gerekmez). Hangisi?",
-    "2026-12-12 · tp-19 (Bora yapacak): hangi tarlaya hangi numara ve renk verileceğini Bora seçer; uygulama atamaz, direği Bora boyar."
+    "2026-12-12 · tp-19 (Bora yapacak): hangi tarlaya hangi numara ve renk verileceğini Bora seçer; uygulama atamaz, direği Bora boyar.",
+    "2026-12-12 · test kararlılığı (yönetici 20261212-0606): hata-157-fab-touch.spec.ts:49 («+» Σήμερα bağlantılarını örtmüyor, 320 px, unsigned labels) 2026-12-11 11:16 UTC ana dal CI'ında (1eb4bde, e2e shard 2/3, iş 149936639445) ilk denemede ve yeniden denemede düştü; sonraki 9 ana dal koşusu yeşil. q-3d'nin listesinde değil. q-3d'ye eklensin mi (bakım işi olarak incelensin) yoksa yalnız izlensin mi?"
   ],
   "gunluk": {
     "tarih": "2026-12-12",
@@ -6171,8 +6172,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-12",
-    "is": "yönetici 20261212-0305: yalnız rapor",
-    "sonuc": "Kod yazılmadı. Ana dal yeşil (77f4d8b). Uygun iş yok: tasarım işleri önizleme sınırında (7 açık / 3), q-3d yeni kanıt bekliyor (son 24 saatte ana dalda izlenen test düşmedi), dl-1 sağ kolun, hata-90/ev-46 SQL (#922 açık), hata-94/hata-126 yüklenmemiş migration'a bağlı. Zincir yok (yoğun mod 1 Aralık'ta bitti)."
+    "is": "yönetici 20261212-0606: yalnız rapor",
+    "sonuc": "Kod yazılmadı. Ana dal yeşil (db1f732). Uygun iş yok: tasarım işleri önizleme sınırında (7 açık / 3), dl-1 sağ kolun, hata-90/ev-46 SQL (#922 açık), hata-94/hata-126 yüklenmemiş migration'a bağlı. q-3d'nin listesindeki testler son 24 saatte ana dalda düşmedi; ancak 2026-12-11 11:16 UTC ana dal koşusunda (1eb4bde, e2e 2/3) hata-157-fab-touch.spec.ts:49 «320 px, unsigned labels» iki denemede de düştü, sonraki koşular yeşil. Onaylı bir maddeye girmediği için alınmadı; soru bekleyen_kararlar'a yazıldı. Zincir yok (yoğun mod 1 Aralık'ta bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
