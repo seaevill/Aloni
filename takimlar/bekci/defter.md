@@ -331,3 +331,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-11 (#1292) Bir güvenlik kapısını çağıran her yer için ayrı mutasyon dene; hiçbir testin yakalamadığı çağıran SHOULD'dur.
 - 2026-12-11 (#1297) «Yoksa hiçbir şey yapma» yardımcıları sahte yeşil üretebilir; sonraki PR'da sıkılaştırma iddiasını iste ve not düş.
 - 2026-12-11 (#1288) Saat ya da olay kaynağı sağ kolun defteriyse satırda «kaynak: sağ kol defteri» yazılmasını iste (ANAYASA 2).
+- 2026-12-12 (#1309) Kayıt PR'ındaki «yeni yorum yok / bugün birleşen yok» iddiasını `gh api issues/comments?since=` ve kapalı PR listesiyle doğrula; ilk kez bu ikisi yeterli oldu.
