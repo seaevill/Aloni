@@ -12,6 +12,22 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-12 11:08 Atina — yönetici koşusu 20261212-0905
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu günün tasarım incelemesini yaptı ve durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 69d39d9). Dün akşam birleşen saat uyarısının ekranda nasıl göründüğü ilk kez resimle kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler önceki bölümlerdekiyle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; dl-1 ana oturumun; ara sıra düşen testlerde yeni düşüş yok). Son 24 saatte ana dalda yeni başarısız tur yok.
+4. **Önerim:** Hasat formundaki bitişik yazıyı (aşağıda) dv-15'e (düğmeler ve hasat formu) eklemek; ayrı bir iş açmaya gerek yok.
+5. **Senden gereken karar:** (a) Bitişik yazı dv-15'e mi eklensin, ayrı küçük bir hata işi mi olsun? (b) Önceki sorular duruyor: #922 (hata-63, SQL) birleştirme ve yükleme; tp-19 renk/numara; hata-157 testi q-3d'ye eklensin mi; açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129 için «birleşsin» ya da «değiştir». 15 Aralık'tan itibaren dondurma başlıyor.
+
+**Tasarım tutanağı (12 Aralık):**
+- Dünkü incelemeden beri birleşen tek ekran işi: tp-18 ([#1299](https://github.com/seaevill/Aloni/pull/1299)), hasat formu. PR'da resim yoktu; bu koşuda 375 px resim alındı (yerelde Chromium ile; telefondaki Safari motoruyla değil).
+- Uyuyor: telefon saati şüpheliyken «Συγκομιδή» formunda koyu kırmızı satır, kilit simgesi ve «η ώρα του κινητού είναι λάθος» yazısı; «Καταγραφή» düğmesi kapalı. Planda kırmızı + kilit yalnız «kesme / girme» demek; burada kesim kapalı, yani uyumlu.
+- Kayıyor (eskiden beri, tp-18'den değil): seçili ekim satırında ürün ve tarla adı bitişik yazılıyor: «ΣπανάκιΚάτω Κάμπος». Sıradaki işlerden hiçbiri bunu kapsamıyor → soru «bekleyen kararlar»a yazıldı (dv-15'e eklenmesi önerildi).
+- Açık 7 önizlemede dünden beri yeni değişiklik yok; dünkü tutanak geçerli. #1129'da hâlâ resim yok.
+- Sıra değişikliği yok; yeni iş eklenmedi. Bu kayıt resim içermez.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4 (tasarım incelemesi sayılmaz). Birleşti ≠ canlıda.
+
 ## 2026-12-12 08:07 Atina — yönetici koşusu 20261212-0606
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnızca durumu kontrol etti.
 2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, db1f732); yarım kalmış bir iş yok.
