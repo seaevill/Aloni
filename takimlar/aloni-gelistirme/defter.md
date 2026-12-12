@@ -342,3 +342,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-11 · genel · `npm ci` worktree KÖKÜNDE çalıştırılır (app/ içinde vite kurulmaz); worktree içindeyken `cd /home/user/aloni/...` ana checkout'a gider.
 - 2026-12-11 · sağ kol · Bir birleşmeden hemen sonra yeniden açılan PR'ın CI'ı eski main'e karşı koşabilir; en az 60 sn bekle, merge ref'in ebeveynlerini kontrol et (#1292 birleşmeden ~13 sn sonra yeniden açılınca CI eski main'e karşı koştu: «Merge 845be8c into 87fcf66»).
 - 2026-12-11 · sağ kol · Yetki sonrası açılan yeni önizlemeler PR başına Bora'nın «evet»ini ister; izin kontrolü #1289'u durdurdu, yeniden denenmedi.
+- 2026-12-12 · tp-19 · Bir özellik «işçi telefonunda görünsün» diyorsa kodlamadan önce alanın telefona hangi yoldan geldiğine bak (phone-columns.json): sütun yoksa iş SQL'dir; açık SQL PR'ı (#922/#973) varken kod yazma, soruyu bekleyen_kararlar'a yaz; yalnız-telefon yarım uygulama sync sözleşmesini bozar.
