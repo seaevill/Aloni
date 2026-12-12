@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-12 08:07 Atina — yönetici koşusu 20261212-0606
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnızca durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, db1f732); yarım kalmış bir iş yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler bir önceki bölümdekiyle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; dl-1 ana oturumun). Yeni bulgu: dün (11 Aralık) 13:16 Atina'da ana daldaki bir otomatik test turunda «+» düğmesinin Σήμερα'daki bağlantıları örtmediğini ölçen test (320 px genişlik, imzasız etiketler) iki denemede de başarısız oldu; ondan sonraki 7 tur yeşil. Yani ara sıra düşen bir test; uygulamada bir hata görülmedi. Onaylı bir işe girmediği için dokunulmadı.
+4. **Önerim:** Bu testi q-3d (ara sıra düşen testler) işine eklemek; böylece bir sonraki koşu nedenini inceleyebilir.
+5. **Senden gereken karar:** (a) Bu test q-3d'ye eklensin mi, yoksa yalnız izlensin mi? (b) Önceki sorular duruyor: #922 (hata-63, SQL) birleştirme ve yükleme; tp-19 renk/numara; açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129 için «birleşsin» ya da «değiştir». 15 Aralık'tan itibaren dondurma başlıyor.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-12 05:05 Atina — yönetici koşusu 20261212-0305
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnızca durumu kontrol etti.
 2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 77f4d8b); yarım kalmış bir iş yok.
