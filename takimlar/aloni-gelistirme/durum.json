@@ -6163,7 +6163,7 @@
     "2026-12-12 · tp-19 (SQL, yeni migration): parcels tablosuna isteğe bağlı iki sütun gerekir: tarla numarası (küçük tam sayı) ve renk (sabit listeden seçim, NULL = Bora seçmedi), telefon sözleşmesi ve gerçek authenticated sahip/işçi rolleriyle kırmızı test birlikte. Aynı anda tek SQL PR'ı: #922 ve #973 birleşip yüklenene kadar yazılamaz.",
     "2026-12-12 · tp-19 (kural 5, Bora): renk adları Yunanca/Hintçe/Türkçe sözlükte yok («χρώμα», κόκκινο, μπλε…). Ya renk adları sözlüğe eklenir (kaç renk?) ya da ekranda yalnız renkli daire + numara gösterilir (terim gerekmez). Hangisi?",
     "2026-12-12 · tp-19 (Bora yapacak): hangi tarlaya hangi numara ve renk verileceğini Bora seçer; uygulama atamaz, direği Bora boyar.",
-    "2026-12-12 · test kararlılığı (yönetici 20261212-0606): hata-157-fab-touch.spec.ts:49 («+» Σήμερα bağlantılarını örtmüyor, 320 px, unsigned labels) 2026-12-11 11:16 UTC ana dal CI'ında (1eb4bde, e2e shard 2/3, iş 149936639445) ilk denemede ve yeniden denemede düştü; sonraki 7 ana dal koşusu yeşil. q-3d'nin listesinde değil. q-3d'ye eklensin mi (bakım işi olarak incelensin) yoksa yalnız izlensin mi?"
+    "2026-12-12 · test kararlılığı (yönetici 20261212-0606): hata-157-fab-touch.spec.ts:49 («+» Σήμερα bağlantılarını örtmüyor, 320 px, unsigned labels) 2026-12-11 11:16 UTC ana dal CI'ında (1eb4bde, e2e shard 2/3, iş 149936639445) ilk denemede ve yeniden denemede düştü; sonraki 9 ana dal koşusu yeşil. q-3d'nin listesinde değil. q-3d'ye eklensin mi (bakım işi olarak incelensin) yoksa yalnız izlensin mi?"
   ],
   "gunluk": {
     "tarih": "2026-12-12",
