@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-12 05:05 Atina — yönetici koşusu 20261212-0305
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnızca durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 77f4d8b); yarım kalmış bir iş yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı, çünkü sırada alınabilecek onaylı iş yok: tasarım işleri senin bakmanı bekliyor (7 önizleme açık, sınır 3); q-3d yalnız bir test düşerse ele alınır ve son 24 saatte ana dalda böyle bir düşüş olmadı; hata-90 ve ev-46 SQL işi, #922 açıkken ikinci SQL PR'ı açılmaz; hata-94 ve hata-126 henüz yüklenmemiş bir SQL'e bağlı; dl-1 sağ kolun (ana oturumun) işi. Bir önceki koşudan beri hiçbir şey değişmedi.
+4. **Önerim:** İş yeniden akması için en kısa yol: #922'yi birleştirip yüklemen ya da açık önizlemelerden birkaçına «birleşsin» demen.
+5. **Senden gereken karar:** Bir önceki bölümdeki gibi: (a) #922 (hata-63, SQL) birleştirme ve yükleme; (b) tp-19 renk/numara soruları; (c) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129 için «birleşsin» ya da «değiştir». 15 Aralık'tan itibaren dondurma başlıyor.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-12 02:15 Atina — yönetici koşusu 20261212-0005
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda kod yazılmadı.
 2. **Senin için faydası:** Sıradaki önizlemesiz iş tp-19 (tarlalara numara ve renk) incelendi. İşçi telefonu tarla bilgisini sunucudan alıyor ve sunucuda numara/renk alanı yok; bu yüzden iş önce bir SQL dosyası istiyor. Yarım bir «yalnız senin telefonunda» çözüm yapılmadı, çünkü işçilere hiç ulaşmazdı.

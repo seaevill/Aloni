@@ -6171,8 +6171,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-12",
-    "is": "yönetici 20261212-0005: tp-19",
-    "sonuc": "Kod yazılmadı; tp-19 SQL gerektiriyor (#922/#973 açık), bora-bekliyor. Başka uygun iş yok: tasarım işleri önizleme sınırında (7 açık / 3), q-3d yeni kanıt bekliyor, hata-90/ev-46 SQL, hata-94/hata-126 yüklenmemiş migration'a bağlı."
+    "is": "yönetici 20261212-0305: yalnız rapor",
+    "sonuc": "Kod yazılmadı. Ana dal yeşil (77f4d8b). Uygun iş yok: tasarım işleri önizleme sınırında (7 açık / 3), q-3d yeni kanıt bekliyor (son 24 saatte ana dalda izlenen test düşmedi), dl-1 sağ kolun, hata-90/ev-46 SQL (#922 açık), hata-94/hata-126 yüklenmemiş migration'a bağlı. Zincir yok (yoğun mod 1 Aralık'ta bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
