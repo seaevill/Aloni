@@ -1,6 +1,6 @@
 import type { ComponentChildren } from 'preact';
 import { render } from 'preact';
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useState } from 'preact/hooks';
 import { dictionaries, ensureLang, formatDateTime, lang, t, tn, type Lang } from '../i18n';
 import tbEl from '../i18n/tb.el.json';
 import { formatCrates, formatQty, tempNumber } from '../i18n/format';
@@ -58,10 +58,10 @@ function LedgerRow({ num, heading, facts, testid, onClick }: { num: string; head
 
 export function TodayB() {
   useTb();
-  useEffect(() => { document.documentElement.dataset.b = '1'; return () => { delete document.documentElement.dataset.b; }; }, []);   // switches the hiding of the old blocks on (today-b.css)
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const jobs = useRows('jobs'); const workers = useRows('workers'); const parcels = useRows('parcels'); const products = useRows('products'); const lots = useRows('stock_lots');
   const settled = [crops, plantings, links, sprays, harvests, labels, jobs, workers, parcels, products, lots].every((q) => q.rows !== null || q.failed);   // q-2z: drawn from the tables that had loaded so far, the ledger said «0 plantings free» and no re-entry line for a moment
+  useLayoutEffect(() => { if (!settled) return undefined; document.documentElement.dataset.b = '1'; return () => { delete document.documentElement.dataset.b; }; }, [settled]);   // switches the hiding of the old blocks on (today-b.css) in the SAME commit that draws B's rows, never before (op-2b F2: while B waited for its reads, the old REI lines were hidden and B's were not drawn yet)
   const unreadable = anyFailed(crops, plantings, links, sprays, labels);   // hata-130: one flag for the loads, the cut lines and the re-entry lines
   const loads = useLoads({ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvests.rows ?? [], labels: labels.rows ?? [], unreadable });
   const now = instantOf(new Date()) ?? ''; const today = athensToday(new Date()) ?? '';
