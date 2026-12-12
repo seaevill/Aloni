@@ -1,7 +1,7 @@
 import type { ComponentChildren } from 'preact';
 import { useEffect, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
-import { lang, t } from '../i18n';
+import { lang, t, tn } from '../i18n';
 import { formatCrates } from '../i18n/format';
 import { CATALOG, cropName } from '../crops/catalog';
 import { supplyByCrop } from '../orders/available';
@@ -105,10 +105,10 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
   const list = orderedList(loads.rows);
   // hata-147: «no orders» is only said when the day has NO order at all. A product without a crop link is an order the line cannot name: it is said as «not counted», never as «none» (and in a mix, after the named crops).
   const unmappedOnly = list === '' && loads.unmapped > 0;
-  const text = unmappedOnly ? t('orders.unmapped', { n: loads.unmapped }) : list === '' ? t(loads.isToday ? 'loads.none.today' : 'tomorrow.none') : t(loads.isToday ? 'loads.line.today' : 'loads.line.tomorrow', { list });
+  const text = unmappedOnly ? tn('orders.unmapped', loads.unmapped) : list === '' ? t(loads.isToday ? 'loads.none.today' : 'tomorrow.none') : t(loads.isToday ? 'loads.line.today' : 'loads.line.tomorrow', { list });
   return (
     <button type="button" class="row loads-line" data-testid="loads-line" data-fab-yield="text" data-state={unmappedOnly ? 'unmapped' : list === '' ? 'none' : 'ordered'} onClick={() => openSheet('loads', 'all')}>
-      <span class="loads-text">{loads.noCut.length > 0 && <span aria-hidden="true" class="loads-ico" data-fab-keep><Icon name="clock" size="var(--icon-sm)" /></span>}<span>{text}{list !== '' && loads.unmapped > 0 && <small class="muted loads-unmapped" data-testid="loads-unmapped">{t('tomorrow.unmapped', { n: loads.unmapped })}</small>}</span></span>
+      <span class="loads-text">{loads.noCut.length > 0 && <span aria-hidden="true" class="loads-ico" data-fab-keep><Icon name="clock" size="var(--icon-sm)" /></span>}<span>{text}{list !== '' && loads.unmapped > 0 && <small class="muted loads-unmapped" data-testid="loads-unmapped">{tn('tomorrow.unmapped', loads.unmapped)}</small>}</span></span>
       <span aria-hidden="true" class="chev" />
     </button>
   );
@@ -156,7 +156,7 @@ export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'clos
             <small data-testid="tomorrow-supply">{r.unreadable ? t('tomorrow.supply', { free: t('value.unknown'), held: t('value.unknown'), unknown: t('value.unknown') }) : t('tomorrow.supply', { free: r.free, held: r.held, unknown: r.unknown })}</small>
           </div>
         ))}
-        {loads.kind === 'board' && loads.unmapped > 0 && <p class="muted" data-testid="tomorrow-unmapped">{t('tomorrow.unmapped', { n: loads.unmapped })}</p>}
+        {loads.kind === 'board' && loads.unmapped > 0 && <p class="muted" data-testid="tomorrow-unmapped">{tn('tomorrow.unmapped', loads.unmapped)}</p>}
       </section>
     </Frame>
   );

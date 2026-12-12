@@ -41,7 +41,7 @@ test('tomorrow: every order is for a product without a crop -> the line does NOT
   await expect(line).not.toContainText('Για αύριο παραγγέλθηκαν');            // nothing is named: no crop is known
   await expect(line).not.toContainText(/λείπουν|σύνολο/i);                     // hata-67: no shortfall, no total
   await line.click();                                                          // the board behind it says the same thing
-  await expect(page.getByTestId('tomorrow-unmapped')).toContainText('2 προϊόντα');
+  await expect(page.getByTestId('tomorrow-unmapped')).toContainText('2 είδη');
   expect(errors).toEqual([]);
 });
 
@@ -50,7 +50,7 @@ test('tomorrow: a mapped crop plus an unmapped product -> the line names the cro
   const line = page.getByTestId('loads-line');
   await expect(line).toHaveAttribute('data-state', 'ordered');
   await expect(line).toContainText('Για αύριο παραγγέλθηκαν: Σπανάκι 2');
-  await expect(line).toContainText('1 προϊόντα χωρίς αντιστοίχιση καλλιέργειας δεν εμφανίζονται παραπάνω.');
+  await expect(line).toContainText('1 είδος χωρίς αντιστοίχιση καλλιέργειας δεν εμφανίζεται παραπάνω.');
   await expect(line).not.toContainText('5');                                   // the unmapped 3 crates are never added to the crop's 2 (hata-67)
   expect(errors).toEqual([]);
 });
@@ -60,7 +60,7 @@ test('today (before noon): every order is for a product without a crop -> not «
   const line = page.getByTestId('loads-line');
   await expect(line).not.toContainText('Δεν υπάρχουν παραγγελίες');
   await expect(line).not.toHaveAttribute('data-state', 'none');
-  await expect(line).toContainText('Δεν μετριέται: 1 είδη χωρίς αντιστοίχιση.');
+  await expect(line).toContainText('Δεν μετριέται: 1 είδος χωρίς αντιστοίχιση.');
   expect(errors).toEqual([]);
 });
 
