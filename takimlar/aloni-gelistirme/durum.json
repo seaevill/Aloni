@@ -5257,10 +5257,14 @@
       "onay": "Bora, 30 Kasım 2026: «Hepsi harika fikirler» (★ önerisi, BORA.md madde 12)",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
-      "not": "★ (madde 12a): her tarlaya numara + renk; numarayı ve rengi Bora seçer (uygulama atamaz, uydurmaz), tarladaki direği Bora boyar. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler."
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-12",
+        "sonuc": "Kod yazılmadı: numara ve renk işçi telefonuna sunucudan gelmeli; tarla sütunlarında (supabase/tests/phone-columns.json, parcels) böyle bir alan yok, yeni migration gerekir. #922 ve #973 açık olduğu için ikinci SQL PR'ı açılamaz (Bora: «birer birer»). Renk adları sözlükte yok (kural 5). Sorular bekleyen_kararlar alanında.",
+        "pr": null
+      },
+      "not": "★ (madde 12a): her tarlaya numara + renk; numarayı ve rengi Bora seçer (uygulama atamaz, uydurmaz), tarladaki direği Bora boyar. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler. 2026-12-12 (yönetici 20261212-0005): SQL sırası #922 → #973 → tp-19. Telefon planı sunucu hazır olunca: ParcelForm'a iki isteğe bağlı alan (boş = bilinmiyor, varsayılan yok), tarla düğmelerinde ve işçi iş kartında numara + renkli daire (renk tek başına değil), phone-columns.json + phone-contract testi; kaçış testi: boşken hiçbir değer uydurulmaz."
     },
     {
       "id": "tp-20",
@@ -6155,17 +6159,20 @@
     "2026-12-11 · op-3 soru 1 (Bora): siparişleri nereye yazıyorsun: Κλούβες'e mi, Aloni'ye mi, ikisine birden mi? #1193 (Κοπή σήμερα: çift sipariş 16 der) ve #1195 (taslak onayı aynı slota ekler) bu cevaba bağlı.",
     "2026-12-11 · op-2b (Bora): Σήμερα karma düzen today.* yükseklik bütçelerini 94–123 px aşıyor (375 px). Bütçeler yeniden tabanlansın mı (güvenlik, sipariş, gecikenler üstte; kesim listesi aşağı), yoksa standart ekran mı kalsın?",
     "2026-12-11 · op-4b (Bora): Παραγγελίες bölüm çipleri üç işte +1 dokunuş (O2 2→3, O7 6→7, O8 4→5), kaydırma çok azalıyor. tap-budgets artışı ve DECISIONS satırı onaylansın mı?",
-    "2026-12-11 · Önizlemeler (Bora, yetki sonrası açıldıkları için PR başına evet gerekir): #1291 (op-3e «χωρίς προορισμό»), #1289 (dv-26 yeni görünüm, taslak uyarısı aynen), #1293 (işçi hata bandına başlık), #1295 (Σήμερα güvenlik bloğu, görünüm aynı)."
+    "2026-12-11 · Önizlemeler (Bora, yetki sonrası açıldıkları için PR başına evet gerekir): #1291 (op-3e «χωρίς προορισμό»), #1289 (dv-26 yeni görünüm, taslak uyarısı aynen), #1293 (işçi hata bandına başlık), #1295 (Σήμερα güvenlik bloğu, görünüm aynı).",
+    "2026-12-12 · tp-19 (SQL, yeni migration): parcels tablosuna isteğe bağlı iki sütun gerekir: tarla numarası (küçük tam sayı) ve renk (sabit listeden seçim, NULL = Bora seçmedi), telefon sözleşmesi ve gerçek authenticated sahip/işçi rolleriyle kırmızı test birlikte. Aynı anda tek SQL PR'ı: #922 ve #973 birleşip yüklenene kadar yazılamaz.",
+    "2026-12-12 · tp-19 (kural 5, Bora): renk adları Yunanca/Hintçe/Türkçe sözlükte yok («χρώμα», κόκκινο, μπλε…). Ya renk adları sözlüğe eklenir (kaç renk?) ya da ekranda yalnız renkli daire + numara gösterilir (terim gerekmez). Hangisi?",
+    "2026-12-12 · tp-19 (Bora yapacak): hangi tarlaya hangi numara ve renk verileceğini Bora seçer; uygulama atamaz, direği Bora boyar."
   ],
   "gunluk": {
-    "tarih": "2026-12-11",
-    "kod_isi": 4,
-    "not": "Yönetici 20261211-0005: bakim-1211 (#1282); yönetici 20261211-0305: tp-14 (#1284); yönetici 20261211-0606: tp-15 (#1286, kod yok, SQL sorusu). Sınır 4. Yönetici 20261211-1805: tp-18 (#1299). Sağ kol oturumu (11 Aralık): 9 geliştirici PR'ı (#1289–#1297); birleşen #1290, #1292, #1296, #1297; dünkü önizlemelerden #1280, #1275, #1256, #1262 Bora'nın yetkisiyle birleşti; kayıt #1288. kod_isi yalnız yöneticinin sayımıdır."
+    "tarih": "2026-12-12",
+    "kod_isi": 1,
+    "not": "Yönetici 20261212-0005: tp-19 (kod yok, SQL ve terim sorusu; tp-15 emsali). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
-    "tarih": "2026-12-11",
-    "is": "sağ kol etkileşimli oturum (Bora 11 Aralık «Tam yetkiye sahipsin devam»)",
-    "sonuc": "Birleşenler: #1288, #1280, #1275, #1256, #1262, #1290, #1296, #1292, #1297. Kapatılanlar (yerine geçti): #1085, #1294, #1147, #1198, #1272. Bora'yı bekleyen: #1289, #1291, #1293, #1295; op-2b bütçe, op-4b dokunma bütçesi, op-3 soru 1, güvenlik SQL'leri (§22, §17/§18)."
+    "tarih": "2026-12-12",
+    "is": "yönetici 20261212-0005: tp-19",
+    "sonuc": "Kod yazılmadı; tp-19 SQL gerektiriyor (#922/#973 açık), bora-bekliyor. Başka uygun iş yok: tasarım işleri önizleme sınırında (7 açık / 3), q-3d yeni kanıt bekliyor, hata-90/ev-46 SQL, hata-94/hata-126 yüklenmemiş migration'a bağlı."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
