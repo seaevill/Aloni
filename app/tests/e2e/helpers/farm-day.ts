@@ -47,9 +47,10 @@ export async function harvestOnce(page: Page, parcel: string, crop: string, crat
   await expect(page.getByTestId('harvest-saved')).toBeVisible();
 }
 
-/** The harvest chip of a crop under a parcel's heading. */
+/** The harvest chip of a crop in a parcel: under the parcel's heading (a free planting), or, in the list below the free ones (rk-5), the chip that names the field itself («Σπανάκι · Κάτω Κάμπος»). */
 export const chipIn = (page: Page, parcel: string, crop: string): Locator =>
-  page.locator('main div').filter({ has: page.locator(`> h3:text-is("${parcel}")`) }).getByTestId('harvest-chip').filter({ hasText: crop });
+  page.locator('main div').filter({ has: page.locator(`> h3:text-is("${parcel}")`) }).getByTestId('harvest-chip').filter({ hasText: crop })
+    .or(page.getByTestId('harvest-chip').filter({ hasText: `${crop} · ${parcel}` }));
 
 /** Πελάτες: a new customer with ONE order of `crates` of a crop for the day the form offers (tomorrow). One customer, one order: no twin of it exists anywhere. */
 export async function typeOrder(page: Page, customer: string, cropSlug: string, crates: number): Promise<void> {

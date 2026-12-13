@@ -49,8 +49,6 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const [recvName, setRecvName] = useState(''); const [recvPhone, setRecvPhone] = useState('');
   const [failed, setFailed] = useState(0);        // how many times a save was refused: the first error is focused each time
   const [savedLine, setSavedLine] = useState('');
-  const [viaCut, setViaCut] = useState(false);   // rk-5: the planting came from «Κοπή»: the list is folded shut under its chosen line (a tap opens it)
-  const [listOpen, setListOpen] = useState(false);
   const [savedN, setSavedN] = useState(0);      // counts the saves: a second identical line must scroll into view again
   useEffect(() => { if (savedN > 0) document.querySelector<HTMLElement>('[data-testid="harvest-saved-line"]')?.scrollIntoView({ block: 'start' }); }, [savedN]);   // the worker's form stays open and long: bring the line into view (hata-51)
   const at = athensInstant(when) ?? '';
@@ -101,12 +99,11 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     if (preselect === undefined || preselected.current || !settled) return;
     preselected.current = true;
     const p = live.find((x) => x.id === preselect);
-    if (p !== undefined && !isPlanned(p) && gateOf(preselect).ok && !reiOf.has(text(p.parcel_id))) { setPlanting(preselect); setViaCut(true); }
+    if (p !== undefined && !isPlanned(p) && gateOf(preselect).ok && !reiOf.has(text(p.parcel_id))) setPlanting(preselect);
   });
-  const pickChip = (p: Row) => { setPlanting(String(p.id)); setListOpen(false); };
   /** `field`: the chip names its field itself («Ρόκα · Πευκάκια») because no parcel heading stands over it (the list below the free ones). */
   const chip = (p: Row, field: boolean) => (
-    <button class={classOf(p)} key={p.id} data-testid="harvest-chip" disabled={isPlanned(p)} aria-pressed={planting === p.id} onClick={() => pickChip(p)}>
+    <button class={classOf(p)} key={p.id} data-testid="harvest-chip" disabled={isPlanned(p)} aria-pressed={planting === p.id} onClick={() => setPlanting(String(p.id))}>
       <CropIcon slug={slugOf(p)} size="var(--icon-sm)" />
       <span><b data-name>{planting === p.id ? `${MARK.ok} ` : ''}{field ? t('spray.planting', { crop: labelOf(p), parcel: parcelOf(p) }) : labelOf(p)}</b>{markOf(p) ? <small data-mark><Icon name="lock" size="var(--icon-md)" />{markOf(p)}</small> : null}</span>
     </button>
@@ -142,7 +139,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const chosenRei = chosen ? reiOf.get(text(chosen.parcel_id)) : undefined;
   const reiNote = chosenRei === undefined ? '' : chosenRei.state === 'running' ? ts('worker.lock.running', { d: formatDateTime(chosenRei.until) }) : ts('worker.lock.unknown');
   const chosenLine = chosen ? <span class="chosen-text"><strong>{labelOf(chosen)}</strong>{' '}<small>{parcelOf(chosen)}</small></span> : null;   // hata-166: the crop and its field on two lines, with a space between them in the text too
-  const folded = viaCut && chosen !== undefined;
+  const folded = preselect !== undefined && planting === preselect;   // rk-5: the planting that «Κοπή» chose is the summary of the folded list (a tap opens it); any other choice shows the list
   const title = t(big ? 'worker.tab.harvest' : 'harvest.add');   // dt-10 (49): on the worker screen the form's title IS the label of the button that opened it
   return (
     <section>
@@ -151,7 +148,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       <h2>{t('harvest.planting')}</h2>
       {savedLine && <p class="msg" role="status" data-testid="harvest-saved-line">{savedLine}</p>}
       {folded
-        ? <details class="fold pick-fold" open={listOpen} data-testid="harvest-fold" onToggle={(e) => setListOpen((e.currentTarget as HTMLDetailsElement).open)}><summary data-testid="harvest-chosen">{chosenLine}<span aria-hidden="true" class="chev" /></summary>{lists}</details>
+        ? <details class="fold pick-fold" data-testid="harvest-fold"><summary data-testid="harvest-chosen">{chosenLine}<span aria-hidden="true" class="chev" /></summary>{lists}</details>
         : lists}
       {failed > 0 && !planting && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="harvest-planting-error">{t('harvest.error.planting')}</p>}
       {!blocked && chosen && reiOf.has(text(chosen.parcel_id)) && <p class="badge blocked bi" role="status" data-testid="harvest-rei"><Icon name="lock" size="var(--icon-sm)" /> {reiNote}</p>}

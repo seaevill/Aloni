@@ -74,6 +74,7 @@ for (const width of WIDTHS) {
     const c = new Count(page);
     await c.tap(page.getByTestId('cut-harvest').first());
     await expect(page.getByTestId('harvest-save')).toBeVisible();
+    await expect(page.getByTestId('harvest-chosen')).toBeVisible();   // «Κοπή» chooses the planting once the form has read its tables (WebKit is slower than Chromium to get there)
     const at = await page.evaluate(() => {
       const box = (id: string) => { const e = document.querySelector<HTMLElement>(`[data-testid="${id}"]`); if (!e) return null; const r = e.getBoundingClientRect(); return { top: Math.round(r.top + scrollY), bottom: Math.round(r.bottom + scrollY) }; };
       return { chosen: box('harvest-chosen'), crates: box('harvest-crates'), chips: [...document.querySelectorAll<HTMLElement>('[data-testid="harvest-chip"]')].filter((e) => e.checkVisibility()).length, inner: innerHeight };
