@@ -33,7 +33,7 @@ Kaynak: yedi koltuk raporu (`koltuklar/`), hepsi main `f5493b6` üzerinde, yaln�
 | «+» düğmesi «Κοπή»nun üstünde (hata-159); Σήμερα açılırken kayıyor (hata-153) | 1, 2, 5 | `img/urun-simera-375.png` |
 | Güvenlik gösterimi açıkları: REI tarlada yalnız uyarı, sahibin iş formunda hiç yok; yüklenirken yanlış «yok»; okunamayan veride REI satırı kayboluyor | 1, 2 | `app/src/ui/HarvestForm.tsx:63`; `img/kullanici-okunamayan-veri-375.png` |
 
-Korunacak: PHI kilidi ve etiket kartı (`img/ciftci-ilac-etiket-375.png`), «άγνωστο» dürüstlüğü, 399 e2e + 276 birim + 57 SQL test dosyası, 20 ekranda erişilebilirlik hatası 0 [1-ciftci §5][2-kullanici §3][6a §1].
+Korunacak: PHI kilidi ve etiket kartı (`img/ciftci-ilac-etiket-375.png`), «άγνωστο» dürüstlüğü, 399 e2e + 276 birim test dosyası, `supabase/tests/` altında 57 test dosyası (41'i SQL), 20 ekranda erişilebilirlik hatası 0 [1-ciftci §5][2-kullanici §3][6a §1].
 
 ### Çelişkiler: hangisi doğru
 
@@ -141,7 +141,7 @@ Değişmezler: aynı kasa iki kez sayılmaz; bilinmeyen sıfır değildir, «ά�
 
 ## e) Şirket süreci
 
-**Korunmalı:** 450 satır sınırı (bu sentez de dört PR'a bölündü); iki düzeltme hakkı; bekçi (RED oranı ~%7, sessiz bilgi kaybını o yakalıyor [6b bulgu 3]); SQL'lerin birer birer gitmesi; ana checkout'a dokunmamak; süreci PID ile kapatmak.
+**Korunmalı:** 450 satır sınırı (bu sentez de üç PR'a bölündü); iki düzeltme hakkı; bekçi (RED oranı ~%7, sessiz bilgi kaybını o yakalıyor [6b bulgu 3]); SQL'lerin birer birer gitmesi; ana checkout'a dokunmamak; süreci PID ile kapatmak.
 
 **Değişmeli** (çoğu `YONETICI.md` değişikliği, senin onayın):
 - Hiçbir şey olmayan koşuda kayıt PR'ı açılmasın: birleşen 573 PR'ın 202'si kayıt PR'ı [6a bulgu 5].
@@ -166,7 +166,7 @@ Değişmezler: aynı kasa iki kez sayılmaz; bilinmeyen sıfır değildir, «ά�
 1. **RUNBOOK §22, §17, §18, §19 sorguları.** Öneri: bu hafta (~30 dk). Gerekçe: #922 zincirinin tek engeli; salt okur.
 2. **0043 ve 0044'ü yükle** (sonra #975/#979, hata-90). Öneri: sorgular temizse ikisini aynı oturumda, sırayla. Gerekçe: arşivli işçinin erişimi ve sessiz veri kaybı kapanır. **[GERİ DÖNÜLMEZ]**
 3. **Kendi e-posta servisi + alan adı.** Öneri: AB'de bir sağlayıcı; ekip 2–3 seçenekli kurulum sayfası hazırlasın, sen seç. Gerekçe: bu olmadan işçi ve komşu giriş yapamaz (doğrulandı). **[PARA]**
-4. **Sunucu yedeği.** Öneri: şimdi ücretsiz haftalık `pg_dump` (ekip yazar, sen AB'de kova açarsın); pilot başlarken Supabase Pro (25 $/ay). Gerekçe: Free'de yedek yok; Pro günlük yedek ekler ve projeyi durdurmaz. **[PARA]**
+4. **Sunucu yedeği.** Öneri: şimdi ücretsiz haftalık `pg_dump` (ekip yazar, sen AB'de kova açarsın; iş akışı üretime bağlandığı için ayrıca bekçi denetiminden ve senin onayından geçer); pilot başlarken Supabase Pro (25 $/ay). Gerekçe: Free'de yedek yok; Pro günlük yedek ekler ve projeyi durdurmaz. **[PARA]**
 5. **op-3 soru 1, 4, 5.** Öneri: (1) geçiş döneminde siparişin esas yeri Κλούβες olsun, Aloni içe aktarsın, aynı sipariş Aloni'ye ikinci kez yazılmasın; Aloni'de yarım kasa ve kopyalama gelince yeniden bakılır; (5) yüklemeden sonra değişen siparişte uyarı, kendiliğinden düzeltme değil; (4) senin işleyişini bilmiyoruz, cevabın yeter. Gerekçe: bugün Aloni'de sipariş yazmak daha yavaş [1-ciftci bulgu 2]; tek kaynak çift sayımı bitirir.
 6. **Dört hazır önizleme** (#1289, #1291, #1293, #1295). Öneri: dördüne evet; #1129 ve #1257 op-4b gelince «yerine geçti» diye kapansın. Gerekçe: bekçi ONAY, CI yeşil, çakışmasız; kuyruk 7'den 3'e iner.
 7. **Σήμερα ve Παραγγελίες bütçeleri** (op-2b, op-4b). Öneri: hava tek satıra insin, sayfa ~130 px uzasın; Παραγγελίες'e +1 dokunuş kabul. Gerekçe: ilk ekranda 6/6 hedefi (TAHMİN); sipariş eklerken kaydırma 2.344 → 227 px [5-urun-arayuz §2].
