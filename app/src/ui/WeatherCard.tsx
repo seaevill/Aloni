@@ -14,10 +14,11 @@ export function WeatherStrip({ perParcel }: { perParcel: ReadonlyArray<readonly 
   const src = provenance(perParcel, Date.now());
   const stale = src?.stale === true;
   const kmh = (n: number): string => t('wx.kmh', { v: formatQty(n) });
-  const parts = now === undefined ? [] : [
-    now.tmin !== undefined && now.tmax !== undefined ? t('wx.temp', { min: tempNumber(now.tmin), max: tempNumber(now.tmax) }) : DASH,
-    [now.wind === undefined ? DASH : kmh(now.wind), now.gust === undefined ? '' : [t('ui.weather.gust'), formatQty(now.gust)].join(' ')].filter(Boolean).join(' '),
-    now.rain === undefined ? DASH : t('wx.rain', { mm: formatQty(now.rain) }),
+  const known: Partial<Day> | undefined = now ?? (perParcel.some((d) => d.length > 0) ? {} : undefined);   // stored weather without an entry for today: dashes, not the «put a location» prompt
+  const parts = known === undefined ? [] : [
+    known.tmin !== undefined && known.tmax !== undefined ? t('wx.temp', { min: tempNumber(known.tmin), max: tempNumber(known.tmax) }) : DASH,
+    [known.wind === undefined ? DASH : kmh(known.wind), known.gust === undefined ? '' : [t('ui.weather.gust'), formatQty(known.gust)].join(' ')].filter(Boolean).join(' '),
+    known.rain === undefined ? DASH : t('wx.rain', { mm: formatQty(known.rain) }),
   ];
   const sourceText = parts.length > 0 && src ? t('wx.source', { name: src.names.join(', '), when: src.issued === undefined ? t('value.unknown') : formatDateTime(src.issued) }) : '';
   const body = parts.length === 0
