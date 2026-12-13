@@ -67,28 +67,33 @@ describe('lp-32 aloni/no-bare-now', () => {
 });
 
 describe('lp-32 the rules are wired into the real configs', () => {
-  const lint = async (code: string, file: string, config?: string) => {
-    const [res] = await new ESLint({ cwd: root, ...(config ? { overrideConfigFile: config } : {}) }).lintText(code, { filePath: file });
-    return res.messages.filter((m) => m.ruleId?.startsWith('aloni-day/'));
+  // Cheap on purpose: the REAL config objects are used, but only the blocks that carry an aloni-day rule (plus the plugin) and a plain parser,
+  // so no project is loaded (no type-aware parsing) and each snippet is linted in memory.
+  const lint = async (config: unknown[], code: string, file: string, ignore = false) => {
+    const [res] = await new ESLint({ cwd: root, ignore, overrideConfigFile: true, overrideConfig: config as never }).lintText(code, { filePath: file });
+    return res.messages.filter((m) => m.ruleId !== null).map((m) => [m.ruleId, m.severity]); // an ignored file only gives a «file ignored» notice
   };
-  it('eslint.config.js: a new day cut in app/src and a new waitForTimeout in e2e are errors', async () => {
-    const cut = await lint('export const d = (x: number): string => new Date(x).toISOString().slice(0, 10);\n', 'app/src/config.ts');
-    expect(cut.map((m) => [m.ruleId, m.severity])).toEqual([['aloni-day/no-utc-day-cut', 2]]);
-    const wait = await lint("import type { Page } from '@playwright/test';\nexport const f = async (p: Page) => { await p.waitForTimeout(1); };\n", 'app/tests/e2e/helpers/who.ts');
-    expect(wait.map((m) => [m.ruleId, m.severity])).toEqual([['aloni-day/no-wait-for-timeout', 2]]);
+  const real = async () => {
+    const all = (await import('../../../eslint.config.js')).default as Array<{ plugins?: Record<string, unknown>; rules?: Record<string, unknown> }>;
+    const plugin = all.find((b) => b.plugins?.['aloni-day'])?.plugins?.['aloni-day'];
+    const rulesBlocks = all.filter((b) => Object.keys(b.rules ?? {}).some((r) => r.startsWith('aloni-day/')));
+    return [{ languageOptions: { parser: tseslint.parser }, plugins: { 'aloni-day': plugin } }, ...rulesBlocks];
+  };
+  it('eslint.config.js: a new day cut in app/src and a new waitForTimeout in e2e are errors (severity 2)', async () => {
+    const cfg = await real();
+    expect(await lint(cfg, 'export const d = (x: number): string => new Date(x).toISOString().slice(0, 10);\n', 'app/src/zz-lp32-new.ts')).toEqual([['aloni-day/no-utc-day-cut', 2]]);
+    expect(await lint(cfg, 'export const f = async (p: { waitForTimeout(n: number): Promise<void> }) => { await p.waitForTimeout(1); };\n', 'app/tests/e2e/zz-lp32-new.spec.ts')).toEqual([['aloni-day/no-wait-for-timeout', 2]]);
+    expect(await lint(cfg, 'export const n = new Date(0).toISOString().slice(0, 10);\n', 'app/tests/e2e/zz-lp32-new.spec.ts')).toEqual([]); // the day-cut rule is for app/src only
   });
-  it('eslint.clock.config.js: a bare Date.now() in a test is a warning; the fixed-clock helper is exempt', async () => {
-    const w = await lint('export const n = Date.now();\n', 'app/tests/unit/zz-lp32-new.test.ts', 'eslint.clock.config.js');
-    expect(w.map((m) => [m.ruleId, m.severity])).toEqual([['aloni-day/no-bare-now', 1]]);
-    expect(await lint('export const n = Date.now();\n', 'app/tests/e2e/helpers/clock.ts', 'eslint.clock.config.js')).toEqual([]);
+  it('eslint.clock.config.js: a bare Date.now() in a test is a warning (severity 1); the fixed-clock helper is exempt', async () => {
+    const cfg = (await import('../../../eslint.clock.config.js')).default as unknown[];
+    expect(await lint(cfg, 'export const n = Date.now();\n', 'app/tests/unit/zz-lp32-new.test.ts', true)).toEqual([['aloni-day/no-bare-now', 1]]);
+    expect(await lint(cfg, 'export const n = Date.now();\n', 'app/tests/e2e/helpers/clock.ts', true)).toEqual([]);
   });
-  it('the baselines only name files that still exist and still have the use (a count never hides a fixed file)', async () => {
-    const { readFileSync, existsSync } = await import('node:fs');
-    for (const [file, n] of [...Object.entries(UTC_DAY_CUT), ...Object.entries(WAIT_FOR_TIMEOUT)] as Array<[string, number]>) {
-      expect(existsSync(root + file), file).toBe(true);
-      const text = readFileSync(root + file, 'utf8');
-      const found = (text.match(/toISOString\(\)\s*\.(slice|substring)\(\s*0\s*,\s*10\s*\)|waitForTimeout\(/g) ?? []).length;
-      expect(found, `${file}: baseline ${n} is higher than the real count`).toBeGreaterThanOrEqual(n);
-    }
+  it('each baseline equals the real count in its file, exactly (a stale, too high allowance fails: lower it)', async () => {
+    const { readFileSync } = await import('node:fs');
+    const count = (re: RegExp, baseline: Record<string, number>) => Object.fromEntries(Object.keys(baseline).map((f) => [f, (readFileSync(root + f, 'utf8').match(re) ?? []).length]));
+    expect(count(/toISOString\(\)\s*\.(slice|substring)\(\s*0\s*,\s*10\s*\)/g, UTC_DAY_CUT)).toEqual(UTC_DAY_CUT);
+    expect(count(/waitForTimeout\(/g, WAIT_FOR_TIMEOUT)).toEqual(WAIT_FOR_TIMEOUT);
   });
 });
