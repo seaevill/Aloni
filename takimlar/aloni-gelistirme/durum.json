@@ -306,13 +306,14 @@
       "id": "lp-21",
       "baslik": "[Tasarım, ilk 5 dakika; yeni Yunanca Bora'da] Yeni kullanıcı akışı: tanıtımın ilk kartında dil seçimi (Ελληνικά · Türkçe · English, tam adla) ve «1/3» işareti; Demo şeridinde çıkış düğmesi (Demo'yu silmez, kendi çiftliğe döner); ilk tarladan sonra «Δοκιμή: Χωρίς φύτευση» satırında «ekim ekle»; «Θα σταλεί όταν…» ve tarayıcı uyarısı tek satırda (güvenlik sözü kalır, yeri değişir); boş Παραγγελίες'te önce Πελάτες/sipariş ekleme, Κλούβες satırı altta. Neden: ilk dakikada uyarı yığını, gizli dil, görünmeyen Demo çıkışı. Bitti sayılır: parça parça önizlemeler (≤450 satır), Bora'nın onayladığı metinler, 320/375/390/430 px resimler. Kaynak: 2-kullanici «İlk 5 dakika» 1–3, 6; N2, N6, N9, N11, N16.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici §İlk 5 dakika",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
+      "onay": null,
+      "durum": "bora-bekliyor",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "gosterim": true,
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "soru": "Yeni Yunanca metinler (dil seçimi kartı, Demo çıkışı, «ekim ekle») Bora'nın onayını bekler."
     },
     {
       "id": "lp-22",
@@ -344,7 +345,7 @@
     },
     {
       "id": "lp-24",
-      "baslik": "[SQL, Bora kararı] Siparişte yarım kasa: sunucu yalnız tam sayı kabul ediyor (`supabase/migrations/0037_owner_records.sql:56`, `crates_str`), telefon «Γράψτε αριθμό κλούβων (ακέραιο…)» diyor; defterde ve Κλούβες'te yarım kasa bol. Yeni, daha yüksek numaralı SQL dosyası + gerçek `authenticated` sahip/işçi rolleriyle kırmızı test + telefon doğrulaması; «½» gösterimi Κλούβες'le aynı; op-3 değişmezleri (aynı kasa iki kez sayılmaz, bilinmeyen sıfır değil). Neden: sipariş girişi defterden yavaş. Bitti sayılır: Bora birleştirip yükler; toplamlar yarım kasayla doğru. Kaynak: 1-ciftci bulgu 2; bu sentez. SQL dosyası ve testi ekipçe yazılır; Bora birleştirir ve yükler (CLAUDE.md «Production rules»); aynı anda tek SQL PR'ı açık olur.",
+      "baslik": "[SQL; Bora birleştirir ve yükler] Siparişte yarım kasa: sunucu yalnız tam sayı kabul ediyor (`supabase/migrations/0037_owner_records.sql:56`, `crates_str`), telefon «Γράψτε αριθμό κλούβων (ακέραιο…)» diyor; defterde ve Κλούβες'te yarım kasa bol. Yeni, daha yüksek numaralı SQL dosyası + gerçek `authenticated` sahip/işçi rolleriyle kırmızı test + telefon doğrulaması; «½» gösterimi Κλούβες'le aynı; op-3 değişmezleri (aynı kasa iki kez sayılmaz, bilinmeyen sıfır değil). Neden: sipariş girişi defterden yavaş. Bitti sayılır: Bora birleştirip yükler; toplamlar yarım kasayla doğru. Kaynak: 1-ciftci bulgu 2; bu sentez. SQL dosyası ve testi ekipçe yazılır; Bora birleştirir ve yükler (CLAUDE.md «Production rules»); aynı anda tek SQL PR'ı açık olur. Bora'da kalan: birleştirme ve üretime yükleme; yarım kasa isteği Bora'nın 13 Aralık talimatında («Yarım kasa desteği için veri modeli ve arayüz»).",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 1-ciftci bulgu 2",
       "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
       "durum": "sirada",
@@ -517,7 +518,7 @@
     },
     {
       "id": "lp-37",
-      "baslik": "[Bakım, belge; Bora kararı, para] Pilot hazırlık sayfası (RUNBOOK, Türkçe): ayrı Supabase projesi ve başka yönetici (BORA.md 18a ★), maliyet (aynı Pro hesabında ek proje ~10 $/ay ya da ayrı hesap), davet akışı, destek kanalı, RUNBOOK §21 benzeri tek sayfa eğitim, izleme olmadan ölçüm (görüşme, SUS, toplam sayılar). Neden: pilotun işletme ön koşulları dağınık. Bitti sayılır: Bora'nın adım adım izleyebileceği sayfa; ekip hesap açmaz. Kaynak: 3-pazarlama §6, §9; 4-hazirlik «Pilot için minimum».",
+      "baslik": "[Bakım, belge; hesap ve para Bora'da] Pilot hazırlık sayfası (RUNBOOK, Türkçe): ayrı Supabase projesi ve başka yönetici (BORA.md 18a ★), maliyet (aynı Pro hesabında ek proje ~10 $/ay ya da ayrı hesap), davet akışı, destek kanalı, RUNBOOK §21 benzeri tek sayfa eğitim, izleme olmadan ölçüm (görüşme, SUS, toplam sayılar). Neden: pilotun işletme ön koşulları dağınık. Bitti sayılır: Bora'nın adım adım izleyebileceği sayfa; ekip hesap açmaz. Kaynak: 3-pazarlama §6, §9; 4-hazirlik «Pilot için minimum». Onay yalnız sayfanın yazılması içindir; hesap açma ve her harcama Bora'nın kararıdır.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 3-pazarlama §6",
       "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
       "durum": "sirada",
@@ -6820,7 +6821,9 @@
     "2026-12-13 · lp-27 (Bora): Ziraat mühendisinin cevabı gerekir (kullanım türü değerleri).",
     "2026-12-13 · lp-38 (Bora): Atılabilir ayrı bir Supabase projesi açılsın mı? Hesabı Bora açar.",
     "2026-12-13 · lp-39 (Bora): Mağaza başlığı adla ilgili; Bora seçer.",
-    "2026-12-13 · lp-40 (Bora): 9 Aralık kararını değiştirir (işçi ilk ekranında gizlilik kartının yeri); Bora seçer."
+    "2026-12-13 · lp-40 (Bora): 9 Aralık kararını değiştirir (işçi ilk ekranında gizlilik kartının yeri); Bora seçer.",
+    "2026-12-13 · lp-21 (Bora): İlk kullanım akışındaki yeni Yunanca metinler (dil seçimi kartı, Demo çıkışı, «ekim ekle») onayını bekler.",
+    "2026-12-13 · önizlemeler (Bora): Maraton boyunca bekçi ONAY'lı, testleri yeşil, düşük riskli ve geri alınabilir önizlemeler («[Önizleme]» PR'ları, resimleri PR'da) senin bakmanı beklemeden birleşsin mi? Cevap gelene kadar eski kural: önizleme senin «evet»inle birleşir. Bekleyenler: #1289, #1291, #1293, #1295, #1325."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
@@ -6929,7 +6932,7 @@
     "basladi": "2026-12-13T18:00Z (yaklaşık)",
     "talimat": "docs/urun/2026-12-13-maraton/00-kurucu-talimati.md",
     "kota": "başlangıçta %64 kaldı; yaklaşık 8 puan yedek tutulur; ölçüm sağ kolun günlüğünde",
-    "yayin_politikasi": "Takvime bağlı dondurma iptal (Bora 2026-12-13). Bir PR, head SHA'da bütün CI kapıları (check dahil) yeşil, bekçi ONAY ve mümkünse ikinci model incelemesi (Codex, PR yorumu «@codex review») ile birleşir. SQL, canlı veri, para, hukuk, tarım güvenliği politikası Bora'da kalır.",
+    "yayin_politikasi": "Takvime bağlı dondurma iptal (Bora 2026-12-13). Bir PR, head SHA'da bütün CI kapıları (check dahil) yeşil, bekçi ONAY ve mümkünse ikinci model incelemesi (Codex, PR yorumu «@codex review») ile birleşir. SQL, canlı veri, para, hukuk, tarım güvenliği politikası Bora'da kalır. Önizlemeler (gosterim: true) eskisi gibi Bora'nın görsel onayını bekler; maraton için gevşetme Bora'ya soruldu.",
     "codex": "Konteynerde Codex CLI/SDK yok; yetkili yol GitHub bağlayıcısı (chatgpt-codex-connector, PR yorumu «@codex review»). Yeni ücretli API yok, kimlik bilgisi yok. Codex yorumu ikinci görüştür; kapı bekçi + testlerdir.",
     "kilit": "lock/aloni dalının kilidi sağ kolun oturumunda (relock); zamanlayıcı bu sürede rapor yazar, iş almaz. Sağ kolun yürüttüğü işler sahip: sag-kol.",
     "oncelik_sirasi": [
