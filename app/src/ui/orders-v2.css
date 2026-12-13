@@ -15,3 +15,12 @@
 /* a crop of the board: the name row keeps its 56 px (the UX bar's minimum target), the card around it loses its padding */
 .orders-tab .card[data-testid="tomorrow-row"] { padding: var(--sp-6) var(--sp-12) var(--sp-8); margin-block-end: var(--sp-6); }
 .orders-tab .card[data-testid="tomorrow-row"] small { line-height: var(--lh-compact); }
+
+/* rk-2b: the order form. Crop names are 14 px in tight tiles so «Μαϊντανός» and «Καυκαλήθρα» are never broken inside the word; four columns from 430 px, three below; once the customer is chosen the chips fold to that one customer (a tap on it opens the list again). Crates and day side by side. */
+.seg.order-crops button, .seg.order-who button { font-size: var(--fs-14); padding-inline: var(--none); border-width: var(--bw-1); text-align: center; }
+.order-crops, .order-who { gap: var(--sp-4); margin-block-end: var(--sp-8); }
+.order-pair { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--sp-8); }
+@media (min-width: 430px) { .order-crops { grid-template-columns: repeat(4, minmax(0, 1fr)); } }   /* «Καυκαλήθρα» is ~86 px: 4 columns only where a tile is that wide */
+@media (max-width: 374px) { .order-pair { grid-template-columns: minmax(0, 1fr); } }   /* the date field needs its width at 320 px */
+.seg.orders-views { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) var(--pill-w); }   /* the third cell is «Νέα παραγγελία» as a plus (aria-label and title carry the words): on the main view and on the customers view, one tap away; it costs no height */
+.orders-plus { display: inline-flex; align-items: center; justify-content: center; }
