@@ -29,3 +29,7 @@ Long-lived memory of how this repo is run. English. Started 2026-11-28.
 
 - [meeting-2026-11-30.md](meeting-2026-11-30.md): five-seat team meeting on main 7db392a (farmer, worker, design, reliability, product), merged findings M01–M70, where they went in the queue (hata-6 … hata-28, tp-1 … tp-20, dv-29 … dv-37) and Bora's decision list (as of 2026-11-30).
 - [night-2026-11-30.md](night-2026-11-30.md): Bora's emergency night (23:40 → 05:00 Athens): tracks, the main session's choices (bekçi fast mode, CI gate, rollback point 522cdae) (as of 2026-11-30).
+
+## Programmes
+
+- [launch-program-2026-12-13.md](launch-program-2026-12-13.md): Bora's 2026-12-13 market-launch programme: seven research seats, synthesis, then UI and feature development as previews; freeze and production limits (as of 2026-12-13).
