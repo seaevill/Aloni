@@ -8,7 +8,11 @@ import { loadDemoAndSettle } from './helpers/demo';
 // rk-2b: the customers view of Παραγγελίες and the order form, measured and photographed at 320/375/390/430 (RK2_SHOTS=<dir>, RK2_PHASE=before|after). The crop names must not be cut or overflow in the three columns, 320 px included.
 const SHOTS = process.env.RK2_SHOTS; const PHASE = process.env.RK2_PHASE ?? 'after';
 const tid = (page: Page, id: string) => page.getByTestId(id);
-const settle = (page: Page) => page.waitForTimeout(600);
+/** The layout has stopped moving: the page height is the same on four reads in a row. */
+async function settle(page: Page): Promise<void> {
+  let last = -1; let still = 0;
+  await expect.poll(async () => { const h = await page.evaluate(() => document.documentElement.scrollHeight); still = h === last ? still + 1 : 0; last = h; return still; }, { intervals: [150] }).toBeGreaterThanOrEqual(4);
+}
 
 test.describe('rk-2b customers and order form', () => {
   for (const w of [320, 375, 390, 430]) {
