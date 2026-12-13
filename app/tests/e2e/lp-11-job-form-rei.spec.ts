@@ -50,3 +50,26 @@ test('escape: a field with no REI (nothing sprayed) shows no line in the form', 
   await expect(page.getByTestId('job-rei')).toHaveCount(0);
   await expect(page.getByTestId('job-rei-line')).toHaveCount(0);
 });
+
+// Codex P1: when the PARCELS read fails but plantings are readable, the owner can still choose a planting; reiToday then returns one unnamed «άγνωστο» line, which must reach the form (never «no line»).
+const BREAK_PARCELS = `(() => {
+  const bad = (self) => { const n = (self.objectStore ? self.objectStore.name : self.name); if (window.__breakRead && n === 'parcels') throw new DOMException('read refused by the test', 'UnknownError'); };
+  for (const [proto, names] of [[IDBIndex.prototype, ['getAll', 'openCursor', 'openKeyCursor', 'get', 'count']], [IDBObjectStore.prototype, ['getAll', 'openCursor', 'get', 'count']]]) {
+    for (const m of names) { const orig = proto[m]; proto[m] = function (...a) { bad(this); return orig.apply(this, a); }; }
+  }
+})();`;
+test('escape: parcels unreadable, planting chosen: the form line says «Επανείσοδος: άγνωστο» and save stays enabled', async ({ page }) => {
+  test.info().annotations.push({ type: 'note', description: 'a safety test is never retried' });
+  await page.addInitScript(BREAK_PARCELS);
+  await iphone(page);
+  await setup(page, true);
+  await spray(page);
+  await page.getByTestId('spray-save').click();
+  await expect(page.getByTestId('rei-line').first()).toBeVisible();
+  await page.evaluate(() => { (window as unknown as { __breakRead: boolean }).__breakRead = true; });
+  await open(page);
+  await page.getByRole('button', { name: /^Σπανάκι/ }).click();
+  await expect(page.getByTestId('job-rei-line')).toContainText('Επανείσοδος: άγνωστο');
+  await expect(page.getByTestId('job-rei-line')).toHaveAttribute('data-state', 'unknown');
+  await expect(page.getByTestId('job-save')).toBeEnabled();
+});

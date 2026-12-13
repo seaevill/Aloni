@@ -60,4 +60,9 @@ describe('reiForPlantings', () => {
   it('an unsigned label stays «unknown» in the form, as on Σήμερα (never free, never hidden)', () => {
     expect(reiForPlantings(reiToday(parcels, NOW, TODAY, pls, links('j1', 'x1'), [spray()], []), [pls[0]!])).toEqual([{ parcelId: 'P', parcel: 'Βόρειο', state: 'unknown', until: '' }]);
   });
+  it('escape: parcels unreadable (no parcel rows, unreadable flag) and a planting chosen keeps the unnamed «unknown» line; nothing chosen shows none', () => {
+    const l = reiToday([], NOW, TODAY, pls, links('j1', 'x1'), [spray()], [signedLabelFor('pq', 'cx', '3', '24')], true);
+    expect(reiForPlantings(l, [pls[0]!])).toEqual([{ parcelId: '', parcel: '', state: 'unknown', until: '' }]);
+    expect(reiForPlantings(l, [])).toEqual([]);
+  });
 });
