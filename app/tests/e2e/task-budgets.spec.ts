@@ -75,6 +75,19 @@ const TASKS: Record<string, { start: (page: Page) => Promise<Count>; run: (c: Co
     await c.tap(page.locator('main button', { hasText: /^Καταγραφή$/ }));
     await expect(tid(page, 'harvest-saved')).toBeVisible();
   } },
+  // S1 (rk-4, lp-19): the owner records a spray from Σήμερα: Σπανάκι · Πευκάκια, copper hydroxide, Νίκος, «1 hour before», a dose TYPED by the person (0,2, the number the label shows) with the unit chosen by the person (kg/στρ.), Save.
+  // Nothing here uses «Ίδια με την ετικέτα»: the dose is never copied from the label. Taken before the redesign of the form: from here on the number only goes down.
+  S1: { start: (p) => ownerStart(p), run: async (c, page) => {
+    await c.tap(tid(page, 'spray-open'));
+    await c.tap(tid(page, 'spray-planting').filter({ hasText: 'Σπανάκι' }).first(), true);
+    await c.tap(page.getByRole('button', { name: 'Υδροξείδιο του χαλκού 35% WG', exact: true }), true);
+    await c.tap(page.getByRole('button', { name: 'Νίκος', exact: true }), true);
+    await c.tap(tid(page, 'startchip.h1'), true);
+    await c.type(tid(page, 'spray-dose'), '0,2');
+    await c.tap(tid(page, 'spray-units').getByRole('button', { name: 'kg/στρ.', exact: true }), true);
+    await c.tap(tid(page, 'spray-save'));
+    await expect(tid(page, 'spray-saved')).toBeVisible();
+  } },
   // O5-note: the current substitute for «assign non-spray work»: a note for tomorrow in the Εργασίες sheet (the job form plans a spray only)
   'O5-note': { start: (p) => ownerStart(p), run: async (c, page) => {
     await c.tap(tid(page, 'tasks-counts'));
