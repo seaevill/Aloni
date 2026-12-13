@@ -7,6 +7,22 @@
   "simdi": null,
   "sirada": [
     {
+      "id": "bakim-1213",
+      "baslik": "Bakım: main kırmızı (12 Aralık 21:29 UTC, 3a483f9) — hata-157-fab-touch.spec.ts:49 «+» Σήμερα'da «Δείτε γιατί» (urgent-action) bağlantısını örtüyor, 320 px, scroll 40; unsigned labels iki denemede düştü, shipped labels ilk denemede (flaky). Kök neden bulunsun (yeniden koşu düzeltme değildir); test gevşetilmez.",
+      "kaynak": "Yönetici 20261213-0005: CI run 49028304914, iş 150806057319 (e2e 2/3). Önceki düşüş 2026-12-11 11:16 UTC (1eb4bde, iş 149936639445).",
+      "onay": "YONETICI.md §4 adım 1 (main kırmızı → bakım; Bora 2026-11-27 onaylı tek yönetici düzeni)",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-13",
+        "sonuc": "Birleşti: #1311 (91373a0). Kök neden: QuickAdd.check() «+»nın yerini scrollY ile damgalıyordu, kutular ise eski kaydırma konumundan ölçülebiliyordu (WebKit gecikmesi) → bayat yer «yerleşti» görünüyordu. Düzeltme: ölçüm konumu (-documentElement.top) scrollY ile uyuşmazsa damga yazılmaz, sonraki karede yeniden ölçülür (tavan 90 kare). Yeni test hata-157-fab-stale-scroll önce kırmızı (Chromium'da gecikme zorlanarak), bekçi düzeltmeyi kapatıp kırmızıyı doğruladı. PR CI'ında üç e2e shard'ı titremesiz yeşil. WebKit'te yerel doğrulama yok; ana dalda tekrar düşerse yeniden açılır.",
+        "pr": 1311
+      },
+      "gosterim": false
+    },
+    {
       "id": "hata-143n",
       "baslik": "[Veri bütünlüğü, öncelik 1] #1085'in (hata-143h) yeniden yapımı, bugünkü main'den: Πελάτες'te sipariş yazıldıktan sonra geri okuma reddedilirse sipariş bir kez sayılır ve ekran «kaydedilmedi» demez (telefon yolu: ikinci dokunuş 12'yi 24 yapıyordu, KANIT #1085 gövdesi). #1085'in üçüncü RED'indeki başarısız test yardımcısı sağlamlaştırılır (zamanlama), orders/store.ts çakışması çözülür. Önce main'de kırmızı test. Yeni PR açılınca #1085 «yerine geçti» notuyla kapatılır. Her bulgu üç başlıkta: kanıt, tahmin, bilinmeyen. Hiçbir test gevşetilmez, atlanmaz, silinmez. Bekçi ONAY ve head SHA'da tüm CI kapıları yeşil olmadan birleşmez.",
       "kaynak": "op-1 #1268 (en büyük 3 risk, madde 3); #1085 üçüncü RED",
@@ -6016,6 +6032,11 @@
       "id": "dv-2",
       "baslik": "Stil bekçileri: aynı özel değişkenin iki kez tanımını yakalayan test, 22 ikiz satır silindi, 6:1 kontrast kaçma denemesi",
       "pr": 758
+    },
+    {
+      "id": "bakim-1213",
+      "baslik": "Bakım: main kırmızı — Σήμερα'da «+» kaydırmadan sonra eski yerinde kalıp «Δείτε γιατί» bağlantısını örtebiliyordu (WebKit ölçüm gecikmesi); yer artık ölçülen konumdan doğrulanıyor",
+      "pr": 1311
     }
   ],
   "bekleyen_kararlar": [
@@ -6167,14 +6188,14 @@
     "2026-12-12 · tasarım incelemesi (yönetici 20261212-0905): hasat formunda seçili ekim satırı (HarvestForm.tsx harvest-chosen: <strong>ürün</strong><small>tarla</small>) 375 px'te «ΣπανάκιΚάτω Κάμπος» gibi arada boşluk/ayraç olmadan bitişik çiziliyor (yerel Chromium resmi; WebKit'te doğrulanmadı). Sıradaki hiçbir madde bunu kapsamıyor; dv-15'in (hasat formu ilk taşınan form) kapsamına mı eklensin, yoksa küçük bir hata maddesi mi açılsın?"
   ],
   "gunluk": {
-    "tarih": "2026-12-12",
+    "tarih": "2026-12-13",
     "kod_isi": 1,
-    "not": "Yönetici 20261212-0005: tp-19 (kod yok, SQL ve terim sorusu; tp-15 emsali). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
+    "not": "Yönetici 20261213-0005: bakim-1213 (main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
-    "tarih": "2026-12-12",
-    "is": "yönetici 20261212-2106: yalnız rapor",
-    "sonuc": "Kod yazılmadı (kod_isi 1/4, değişmedi). Ana dal yeşil (dddd53b; tüm kontroller başarılı). 18:26 UTC'den beri GitHub'da yeni commit, PR güncellemesi ya da Bora yorumu yok; açık 7 önizlemede yeni commit yok, hiçbirinde gorsel_onay yok. Uygun iş yok (aynı nedenler: önizleme sınırı 7/3 → dv-27, dt-2, dv-28 alınamaz; hata-90/ev-46 SQL, #922 açık; hata-94/126 yüklenmemiş migration'a bağlı; dl-1 sağ kolun; q-3d yeni kanıt yok, main'deki son düşüş 11 Aralık 11:16 UTC, 24 saatten eski). Akşam listesi 20:07 koşusunda yazıldı. Sıra değişmedi. Zincir yok (zincir izni 1 Aralık'ta bitti)."
+    "tarih": "2026-12-13",
+    "is": "yönetici 20261213-0005: bakim-1213 (main kırmızı)",
+    "sonuc": "Main 3a483f9 kırmızıydı (hata-157-fab-touch.spec.ts:49, WebKit, iki denemede). Takım kök nedeni buldu (QuickAdd damgası scrollY'den, kutular eski konumdan), PR #1311; bekçi ONAY e9cdce6; tüm kapılar yeşil; squash birleşti 91373a0. kod_isi 1/4. Zincir yok (zincir izni 1 Aralık'ta bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

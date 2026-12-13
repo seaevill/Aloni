@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-13 02:05 Atina — yönetici koşusu 20261213-0005
+1. **Uygulamada ne değişti:** Σήμερα ekranında sağ alttaki «+» düğmesi, sayfayı kaydırınca bazen bir an eski yerinde kalıp kırmızı uyarı satırındaki «Δείτε γιατί» bağlantısının üstüne biniyordu (dar ekranda, 320 px). Artık «+» yerini ancak sayfanın gerçekten kaydığı konumu ölçtükten sonra kesinleştiriyor; ölçüm henüz yetişmediyse bir sonraki karede yeniden bakıyor. Görünüş aynı.
+2. **Senin için faydası:** Uyarıdaki «Δείτε γιατί»ye basmak isterken yanlışlıkla «+» menüsünü açma ihtimali kapandı. Ayrıca ana daldaki otomatik kontroller yeniden yeşil.
+3. **Ne denendi, ne başarısız oldu:** Gece ana dal kırmızıya döndü: bu «+» testi iPhone motorunda (WebKit) iki denemede de düştü. Takım nedeni buldu (konum bilgisi ile kutuların ölçümü bir an birbirini tutmuyordu), önce bu durumu zorla üreten yeni bir test yazdı (düzeltmeden önce kırmızı), sonra düzeltti. Bekçi düzeltmeyi geçici olarak kapatıp yeni testin kırmızıya döndüğünü kendisi doğruladı ve ONAY verdi. PR'da bütün kontroller yeşil, üç test grubunda hiç titreme yok. Sınır: bu ortamda iPhone motoru yok; kanıt GitHub'daki WebKit koşusu. Ana dalda yeniden düşerse iş yeniden açılır.
+4. **Önerim:** Telefonda Σήμερα'yı Demo ile açıp hızlıca aşağı yukarı kaydır; «+» yerine geç oturuyor mu bak (bekçinin notu: iPhone'daki yaylanmalı kaydırmada en fazla 1,5 saniye gecikebilir). Önizlemeler için 15 Aralık dondurmasına iki gün kaldı.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi (artık kök nedeni düzeltildi; yalnız izlemeyi öneriyorum); (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: https://github.com/seaevill/Aloni/pull/1311 (birleşti, 91373a0) ve bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-12 23:06 Atina — yönetici koşusu 20261212-2106
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
 2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, dddd53b). Akşamki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
