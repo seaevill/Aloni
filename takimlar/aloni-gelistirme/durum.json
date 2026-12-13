@@ -92,12 +92,12 @@
     },
     {
       "id": "lp-8",
-      "baslik": "[Geliştirme] lp-7'nin sırasıyla ayrıntılı arayüz ve özellik geliştirmesi: her görünüm değişikliği önce karşılaştırmalı önizleme (320/375/390/430 px) ve Bora'nın evet'i; her iş önce kırmızı test, bekçi ONAY, tüm CI yeşil. Dondurma (Bora 2026-11-30, 15 Aralık–5 Ocak: yalnız ilaçlama kaydı, yedek ve hata düzeltmeleri birleşir) bu talimatla kaldırılmadı: geliştirme sürer, birleştirme Bora kaldırmazsa 6 Ocak'ı bekler (Bora'ya soruldu).",
+      "baslik": "[Geliştirme] lp-7'nin sırasıyla ayrıntılı arayüz ve özellik geliştirmesi: her görünüm değişikliği önce karşılaştırmalı önizleme (320/375/390/430 px) ve Bora'nın evet'i; her iş önce kırmızı test, bekçi ONAY, tüm CI yeşil. Dondurma (Bora 2026-11-30, 15 Aralık–5 Ocak: yalnız ilaçlama kaydı, yedek ve hata düzeltmeleri birleşir) bu talimatla kaldırılmadı: dondurma içinde sağ kol önizleme hazırlatabilir, yönetici bu işler için yeni dal açmaz (YONETICI «Freeze»), birleştirme Bora kaldırmazsa 6 Ocak'ı bekler (Bora'ya soruldu). lp-7 birleşmeden başlamaz; sağ kol lp-7'nin sırasından ayrı, küçük sirada maddeleri açar (yönetici lp-8'i kendisi almaz).",
       "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
       "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
       "gosterim": true
