@@ -1,0 +1,83 @@
+import { expect, test, type Page } from '@playwright/test';
+import { fixClock } from './helpers/clock';
+import { iphone } from './helpers/iphone';
+import { goTab, openSettings } from './helpers/tabs';
+import { loadDemoAndSettle } from './helpers/demo';
+
+// lp-9 / lp-10 (safety display, «unknown is never empty»): (9) a sheet drew «no plantings to cut» / «no fields» while its rows were still on their way (`rows ?? []`, 80-200 ms on a real phone);
+// (10) when the planting table could not be READ, Σήμερα said only «something went wrong» and the conditions card with the re-entry line vanished. Both are the same rule: a list nobody has read yet,
+// or could not read, is not an empty list. A safety test is never retried.
+test.describe.configure({ retries: 0 });
+test.use({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' });
+
+// a slow phone without CDP (WebKit has none): once `__slow` is set, every IndexedDB read answers after a fixed delay (the same pattern as dl-1-what-happened-load); a refused read is the hata-130 pattern (the app has no hook)
+const INIT = `(() => {
+  const SLOW_MS = 900;
+  const own = Object.getOwnPropertyDescriptor(IDBRequest.prototype, 'onsuccess');
+  Object.defineProperty(IDBRequest.prototype, 'onsuccess', { configurable: true, get() { return own.get.call(this); }, set(h) {
+    own.set.call(this, typeof h === 'function' && window.__slow ? function (ev) { setTimeout(() => h.call(this, ev), SLOW_MS); } : h);
+  } });
+  const bad = (self) => { const n = (self.objectStore ? self.objectStore.name : self.name); if (window.__breakRead && n === 'plantings') throw new DOMException('read refused by the test', 'UnknownError'); };
+  for (const [proto, names] of [[IDBIndex.prototype, ['getAll', 'openCursor', 'openKeyCursor', 'get', 'count']], [IDBObjectStore.prototype, ['getAll', 'openCursor', 'get', 'count']]]) {
+    for (const m of names) { const orig = proto[m]; proto[m] = function (...a) { bad(this); return orig.apply(this, a); }; }
+  }
+})();`;
+const flag = (page: Page, name: '__slow' | '__breakRead'): Promise<void> => page.evaluate((n) => { (window as unknown as Record<string, boolean>)[n] = true; }, name);
+
+async function seasonDemo(page: Page): Promise<void> {
+  await page.addInitScript(INIT);
+  await fixClock(page);
+  await iphone(page);
+  await openSettings(page);
+  await loadDemoAndSettle(page, 'demo-season-load');
+}
+/** records every frame in which the sheet says «nothing here» (the why-line) while it is open */
+const watchEmptyClaim = (page: Page, sheet: string): Promise<void> => page.evaluate((s) => {
+  const w = window as unknown as { __claims: string[] }; w.__claims = [];
+  new MutationObserver(() => { const el = document.querySelector(`[data-testid="${s}"] [data-testid="sheet-why"]`); if (el) w.__claims.push(el.textContent ?? ''); }).observe(document.body, { childList: true, subtree: true, characterData: true });
+}, sheet);
+const claims = (page: Page): Promise<string[]> => page.evaluate(() => (window as unknown as { __claims: string[] }).__claims);
+
+test('lp-9: «Για κοπή σήμερα» says «loading» while its rows are on the way, never «no plantings to cut»', async ({ page }) => {
+  await seasonDemo(page);
+  await expect(page.getByTestId('num-cut').locator('strong')).not.toContainText('άγνωστο');   // control: the readable Demo has plantings to cut
+  await flag(page, '__slow'); await watchEmptyClaim(page, 'sheet-cut');
+  await page.getByTestId('num-cut').click();
+  await expect(page.getByTestId('sheet-cut')).toBeVisible();
+  await expect(page.getByTestId('sheet-cut').getByTestId('sheet-loading')).toHaveText('Φόρτωση…');
+  await expect(page.getByTestId('sheet-cut').getByTestId('sheet-why')).toHaveCount(0);
+  await expect(page.getByTestId('sheet-cut').getByTestId('sheet-group').first(), 'the groups come with the data').toBeVisible({ timeout: 15_000 });
+  await expect(page.getByTestId('sheet-cut').getByTestId('sheet-loading')).toHaveCount(0);
+  expect(await claims(page), 'never a frame that said «nothing here»').toEqual([]);
+});
+
+test('lp-9: the field list and the crop list say «loading» while their rows are on the way', async ({ page }) => {
+  await seasonDemo(page);
+  await page.locator('nav.tabs [data-tab="parcels"]').click();
+  await flag(page, '__slow'); await watchEmptyClaim(page, 'sheet-parcels');
+  await page.getByTestId('kpi-parcels').click();
+  await expect(page.getByTestId('sheet-parcels').getByTestId('sheet-loading')).toBeVisible();
+  await expect(page.getByTestId('sheet-parcels').locator('.ds-row').first()).toBeVisible({ timeout: 15_000 });
+  expect(await claims(page)).toEqual([]);
+  await page.getByTestId('sheet-close').click();
+  await page.locator('nav.tabs [data-tab="crops"]').click();
+  await watchEmptyClaim(page, 'sheet-crops');
+  await page.getByTestId('kpi-crops').click();
+  await expect(page.getByTestId('sheet-crops').getByTestId('sheet-loading')).toBeVisible();
+  await expect(page.getByTestId('sheet-crops').locator('.ds-row').first()).toBeVisible({ timeout: 15_000 });
+  expect(await claims(page)).toEqual([]);
+});
+
+test('lp-10: an unreadable planting table keeps the conditions card and a re-entry line «άγνωστο» for every field (and the error band says why)', async ({ page }) => {
+  await seasonDemo(page);
+  await expect(page.getByTestId('rei-line').first()).toBeVisible();   // control: readable, the Demo has a re-entry line, and it is not «unknown»
+  await expect(page.getByTestId('rei-line').first()).not.toContainText('άγνωστο');
+  await flag(page, '__breakRead');
+  await goTab(page, 'more'); await goTab(page, 'today');
+  await expect(page.getByTestId('error-state')).toBeVisible();
+  await expect(page.getByTestId('conditions'), 'the card is not swallowed by the error band').toBeVisible();
+  const rei = page.getByTestId('rei-line');
+  await expect(rei.first()).toBeVisible();
+  for (let i = 0; i < await rei.count(); i += 1) { await expect(rei.nth(i), 'rei line ' + i).toContainText('Επανείσοδος: άγνωστο'); await expect(rei.nth(i)).toHaveAttribute('data-state', 'unknown'); }
+  await expect(page.getByTestId('cut-line').filter({ hasText: 'ελεύθερη' })).toHaveCount(0);   // escape: no planting is drawn free from a table nobody read
+});
