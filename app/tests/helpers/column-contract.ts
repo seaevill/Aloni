@@ -148,3 +148,15 @@ export function compareContract(i: ContractInput): string[] {
   }
   return out;
 }
+
+/** UPDATE_CONTRACT=1 rewrites committed contract files; CI must never rewrite what it is supposed to check (a failing run would turn green by itself). */
+export function updateAllowed(env: Record<string, string | undefined> = process.env): boolean {
+  if (!env.UPDATE_CONTRACT) return false;
+  if (env.CI) throw new Error('UPDATE_CONTRACT is not allowed when CI is set: the contract files are updated by hand, reviewed in the diff, and committed');
+  return true;
+}
+
+/** The fields a builder writes with every optional box filled in that the committed phone contract does not list (empty = complete). */
+export function missingFromPhone(phone: Columns, full: Columns): string[] {
+  return Object.entries(full).flatMap(([t, keys]) => keys.filter((k) => !phone[t]?.includes(k)).map((k) => `${t}.${k}`));
+}

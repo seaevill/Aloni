@@ -16,11 +16,13 @@ import { buildWorker } from '../../src/workers/worker';
 import { buildCropTarget, buildDayNote, buildCustomer, buildCustomerOrder, buildWorkerCard } from '../../src/owner-records/records';
 import type { Row } from '../../src/db/schema';
 import { TEST_FARM_ID as F, newDb } from '../helpers/factories';
+import { fullSampleFields } from '../helpers/full-samples';
+import { updateAllowed } from '../helpers/column-contract';
 
 // The phone ↔ server contract: every field a phone record carries must be a column of the server table apply_ops writes it to, otherwise apply_ops rejects the
 // record («unknown column») and it sits in the outbox for ever. The rows come from the app's REAL builders (not the demo import, which has prototype-only
 // fields and is never synced) and are read back from the outbox. The field list is committed as supabase/tests/phone-columns.json; supabase/tests/contract.sh
-// compares it with the real tables in CI. After a deliberate change:  UPDATE_CONTRACT=1 npx vitest run tests/unit/phone-contract.test.ts
+// compares it with the real tables in CI (and column-contract.test.ts with the migrations on every pull request). After a deliberate change:  UPDATE_CONTRACT=1 npx vitest run tests/unit/phone-contract.test.ts
 const FILE = new URL('../../../supabase/tests/phone-columns.json', import.meta.url);
 const OPS = new URL('../../../supabase/tests/phone-ops.json', import.meta.url);
 const now = '2026-11-10T10:00:00.000Z'; // in the past for ANY clock the SQL test runs on
@@ -79,6 +81,8 @@ describe('phone ↔ server contract', () => {
       for (const [k, v] of Object.entries(o.row as object)) if (v !== undefined) keys.add(k); // an undefined value is not on the wire
       out[o.table] = [...keys].sort();
     }
+    // lp-30: also every field a record carries when the optional boxes are filled in (the samples above only show what they happen to set)
+    for (const [t, keys] of Object.entries(await fullSampleFields())) out[t] = [...new Set([...(out[t] ?? []), ...keys])].sort();
     // the ops, in the order the phone wrote them, for the SQL end-to-end test (supabase/tests/phone.sql)
     const used = new Set<string>();
     const ordered = [...writes.map((w) => { const op = ops.find((o) => !used.has(o.op_id) && o.table === w.table && o.row_id === w.row.id && o.op === w.op); if (!op) throw new Error(`no op for ${w.table}`); used.add(op.op_id); return op; }), ops.find((o) => o.table === 'settings')!];
@@ -87,7 +91,7 @@ describe('phone ↔ server contract', () => {
     out.__op_fields = [...new Set(ops.flatMap((o) => Object.keys(o)))].filter((k) => k !== 'seq').sort();   // `seq` is the phone's own send order: toWire never sends it, so it is not part of the contract
     expect(Object.keys(out).sort()).toEqual(['__op_fields', 'crop_targets', 'crops', 'customer_orders', 'customers', 'day_notes', 'job_harvest', 'job_plantings', 'job_spray', 'jobs', 'label_uses', 'media', 'observations', 'parcels', 'plantings', 'products', 'settings', 'soil_tests', 'stock_lots', 'stock_movements', 'worker_cards', 'workers']);
     // the contract file has one line per table, so a change shows as one changed line
-    if (process.env.UPDATE_CONTRACT) { writeFileSync(FILE, `{\n${Object.entries(out).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);  writeFileSync(OPS, `${JSON.stringify(opsFile)}\n`); }
+    if (updateAllowed()) { writeFileSync(FILE, `{\n${Object.entries(out).sort(([a], [b]) => (a < b ? -1 : 1)).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);  writeFileSync(OPS, `${JSON.stringify(opsFile)}\n`); }
     expect(opsFile).toEqual(JSON.parse(readFileSync(OPS, 'utf8')));
     expect(out).toEqual(JSON.parse(readFileSync(FILE, 'utf8')));
   });

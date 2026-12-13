@@ -2,7 +2,10 @@ import 'fake-indexeddb/auto';
 import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { AppDB, FARM_TABLES } from '../../src/db/schema';
-import { compareContract, readColumns, unwritten, type ContractInput, type Columns } from '../helpers/column-contract';
+import { compareContract, missingFromPhone, readColumns, unwritten, updateAllowed, type ContractInput, type Columns } from '../helpers/column-contract';
+import { fullSampleFields } from '../helpers/full-samples';
+import { buildSpray } from '../../src/spray/spray';
+import { TEST_FARM_ID as F } from '../helpers/factories';
 
 // lp-30: the phone ↔ server column contract, checked on every pull request with no database. Three places have to agree for every synced table: what the phone
 // writes (phone-columns.json, produced by the app's real builders by phone-contract.test.ts), Dexie (the tables and the fields it indexes) and the columns the SQL
@@ -38,8 +41,12 @@ const clone = <T>(x: T): T => JSON.parse(JSON.stringify(x)) as T;
 describe('phone ↔ server column contract (Dexie, phone-columns.json, SQL migrations)', () => {
   it('the three agree: no difference', () => {
     const i = real();
-    if (process.env.UPDATE_CONTRACT) writeFileSync(BASELINE, `{\n${Object.entries(unwritten(i)).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
+    if (updateAllowed()) writeFileSync(BASELINE, `{\n${Object.entries(unwritten(i)).map(([k, v]) => `  ${JSON.stringify(k)}: ${JSON.stringify(v)}`).join(',\n')}\n}\n`);
     expect(compareContract({ ...i, baseline: JSON.parse(readFileSync(BASELINE, 'utf8')) as Columns })).toEqual([]);
+  });
+
+  it('phone-columns.json holds every field the builders write when every optional box is filled in', async () => {
+    expect(missingFromPhone(real().phone, await fullSampleFields())).toEqual([]);
   });
 
   it('the SQL reader sees the columns the app is known to rely on (a reader that finds nothing would pass everything)', () => {
@@ -61,9 +68,24 @@ describe('phone ↔ server column contract (Dexie, phone-columns.json, SQL migra
       const i = real(); i.server.job_spray.push('new_label_field');
       expect(compareContract(i)).toEqual([expect.stringContaining('job_spray.new_label_field: a server column the phone never writes')]);
     });
-    it('the phone stopped writing a column the baseline lists as unwritten → the baseline is stale', () => {
-      const i = real(); i.phone.job_spray.push('bbch');
-      expect(compareContract(i)).toEqual([expect.stringContaining('job_spray.bbch: in the baseline of unwritten columns')]);
+    it('the phone starts writing a column the baseline lists as unwritten → the baseline is stale', () => {
+      const i = real(); i.phone.soil_tests.push('n_ppm');
+      expect(compareContract(i)).toEqual([expect.stringContaining('soil_tests.n_ppm: in the baseline of unwritten columns')]);
+    });
+    it('a builder writes a field only when an optional input is set: the sample that leaves it empty must not hide it', async () => {
+      // the blind spot of the first version: buildSpray with no bbch has no bbch key, so a contract made from such samples never lists it
+      const spray = (extra: object) => buildSpray({ plantingIds: ['p'], productId: 'x', applicatorId: 'w', sprayedAt: '2026-11-10T08:00:00Z', startedAt: '2026-11-10T07:30:00Z', dose: '1', doseUnit: 'ml/str', lotKey: undefined, qty: '', water: '', note: '', ...extra },
+        { label: undefined, plantings: [{ id: 'p', farm_id: F, crop_id: 'c', area_str: '1' }], lot: undefined, lotBalance: undefined, today: '2026-11-10' }, F, '2026-11-10T10:00:00.000Z', { job: 'j', spray: 's', movement: 'm', plantingLinks: ['l'] });
+      const bare = spray({}); const filled = spray({ bbch: '65' });
+      expect(bare.ok && 'bbch' in bare.spray).toBe(false);
+      expect(filled.ok && 'bbch' in filled.spray).toBe(true);
+      const phone = real().phone; phone.job_spray = phone.job_spray.filter((k) => k !== 'bbch');   // the contract as the first version had it
+      expect(missingFromPhone(phone, await fullSampleFields())).toEqual(['job_spray.bbch']);
+    });
+    it('UPDATE_CONTRACT cannot rewrite the contract files in CI', () => {
+      expect(updateAllowed({})).toBe(false);
+      expect(updateAllowed({ UPDATE_CONTRACT: '1' })).toBe(true);
+      expect(() => updateAllowed({ UPDATE_CONTRACT: '1', CI: 'true' })).toThrow(/not allowed when CI is set/);
     });
     it('a field the phone writes loses its column in the SQL (the migration text is broken on purpose)', () => {
       const text = sql().map((m) => m.replace('alter table label_uses rename column rei_h to rei_hours;', ''));
