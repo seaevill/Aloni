@@ -17,7 +17,8 @@ async function season(page: Page, width: number): Promise<void> {
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();
   await expect(page.getByTestId('loads-line')).toBeVisible();   // the orders are read after the rows: the screen is settled when the line is drawn
-  await page.waitForTimeout(600);
+  let last = -1; let still = 0;   // settled = the page height is the same on four reads in a row (150 ms apart)
+  await expect.poll(async () => { const h = await page.evaluate(() => document.documentElement.scrollHeight); still = h === last ? still + 1 : 0; last = h; return still; }, { intervals: [150] }).toBeGreaterThanOrEqual(4);
 }
 const box = (page: Page, sel: string, nth = 0): Promise<Box | undefined> => page.evaluate(({ sel, nth }) => {
   const el = document.querySelectorAll(sel)[nth]; if (!el) return undefined;
