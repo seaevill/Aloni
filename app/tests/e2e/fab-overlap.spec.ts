@@ -52,14 +52,24 @@ for (const width of [320, 375, 390]) {
   });
 }
 
-// Escape attempt (the old guards had none against a regression): a floating plus put back over the page IS caught by the same check.
-test('escape attempt: a fixed box over the spray button is reported as covering it', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 667 });
+// Escape attempts: a floating box put back over the page is caught even when it covers only PART of a button (its last 30 %, not its centre) or only the end of a text line.
+test('escape attempt: a fixed box over only the last 30 % of the spray button and of the loads sentence is reported', async ({ page }) => {
+  await fixClock(page);
+  await page.setViewportSize({ width: 375, height: 812 });
   await page.goto('/');
   await openSettings(page);
-  await page.locator('main button.btn').first().click();
+  await loadDemoAndSettle(page, 'demo-season-load');
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await expect(page.getByTestId('spray-open')).toBeVisible();
-  await page.evaluate(() => { const r = document.querySelector('[data-testid=spray-open]')!.getBoundingClientRect(); const d = document.createElement('div'); d.style.cssText = `position:fixed;z-index:6;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.append(d); });
-  expect((await coveredBy(page, '[data-testid=spray-open]')).length).toBeGreaterThan(0);
+  await expect(page.getByTestId('loads-line')).toBeVisible();
+  expect(await coveredBy(page, '[data-testid=spray-open]')).toEqual([]);
+  expect(await coveredBy(page, '[data-testid=loads-line]', true)).toEqual([]);
+  const over = (sel: string, text: boolean) => page.evaluate(([s2, byText]) => {
+    const e = document.querySelector(s2 as string)!; let r = e.getBoundingClientRect();
+    if (byText) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); let last: Range | null = null; for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent?.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); last = rg; } r = [...last!.getClientRects()].pop()!; }
+    const d = document.createElement('div'); d.style.cssText = `position:fixed;z-index:30;left:${r.left + r.width * 0.7}px;top:${r.top - 2}px;width:${r.width * 0.3 + 4}px;height:${r.height + 4}px;background:#f0f`; document.body.append(d);
+  }, [sel, text] as const);
+  await over('[data-testid=spray-open]', false);
+  expect((await coveredBy(page, '[data-testid=spray-open]')).length, 'the last 30 % of the button is covered').toBeGreaterThan(0);
+  await over('[data-testid=loads-line]', true);
+  expect((await coveredBy(page, '[data-testid=loads-line]', true)).length, 'the end of the last text line is covered').toBeGreaterThan(0);
 });
