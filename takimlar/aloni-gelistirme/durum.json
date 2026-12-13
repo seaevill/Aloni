@@ -7,6 +7,102 @@
   "simdi": null,
   "sirada": [
     {
+      "id": "lp-1",
+      "baslik": "[Araştırma, koltuk: çiftçi] Megara ovasında yapraklı sebze yetiştiren, kasa ile satan, işçi çalıştıran bir çiftçinin gözüyle uygulamanın son hali: günlük işler (sabah, ilaçlama, kesim, yükleme, sipariş, işçi), neyi kolaylaştırıyor, neyi zorlaştırıyor, eksik ne, parasını neden öder ya da ödemez. Main f5493b6 üzerinde, yalnız Demo çiftlik; üretim okunmaz ve yazılmaz. Her bulgu kanıt / tahmin / bilinmeyen diye etiketli; rapor Türkçe, Bora için. Çıktı docs/urun/2026-12-13-pazara-cikis/ altında (sentez PR'ı).",
+      "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
+      "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "sag-kol",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "lp-2",
+      "baslik": "[Araştırma, koltuk: uygulama kullanıcısı] İlk kez kuran ve her gün kullanan biri gözüyle: kurulum (PWA), ilk açılış, gezinme, okunabilirlik, erişilebilirlik, çevrimdışı, hız, 320/375/390/430 px resimlerle. Main f5493b6 üzerinde, yalnız Demo çiftlik; üretim okunmaz ve yazılmaz. Her bulgu kanıt / tahmin / bilinmeyen diye etiketli; rapor Türkçe, Bora için. Çıktı docs/urun/2026-12-13-pazara-cikis/ altında (sentez PR'ı).",
+      "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
+      "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "sag-kol",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "lp-3",
+      "baslik": "[Araştırma, koltuk: pazarlama uzmanı] Pazar (Yunanistan ve AB küçük üretici), rakipler, konumlandırma, fiyat modeli, kanallar (kooperatif, ziraat mühendisi, komşu üretici pilotu), ad ve marka (Aloni geçici), mağaza sayfası, yasal iddia sınırları (ör. «güvenli» denmez); kaynaklar bağlantılı. Main f5493b6 üzerinde, yalnız Demo çiftlik; üretim okunmaz ve yazılmaz. Her bulgu kanıt / tahmin / bilinmeyen diye etiketli; rapor Türkçe, Bora için. Çıktı docs/urun/2026-12-13-pazara-cikis/ altında (sentez PR'ı).",
+      "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
+      "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "sag-kol",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "lp-4",
+      "baslik": "[Araştırma, koltuk: pazara çıkış hazırlığı] Uygulamayı piyasaya sürmek için gereken TÜM adımlar ve eksiklikler: hesaplar, üretim (Supabase/Cloudflare), güvenlik SQL'leri (#922, #973), GDPR (gizlilik metni, veri dışa aktarma/silme, işleyici sözleşmesi), AB 2023/564 elektronik ilaçlama kaydı, mağazalar (Capacitor, Apple/Google, hesap silme şartı), destek, izleme, yedek/geri yükleme provası, çok çiftlikli pilot; her madde: durum (var/kısmi/yok), kanıt, kim yapar (ekip/Bora), para gerekir mi. Main f5493b6 üzerinde, yalnız Demo çiftlik; üretim okunmaz ve yazılmaz. Her bulgu kanıt / tahmin / bilinmeyen diye etiketli; rapor Türkçe, Bora için. Çıktı docs/urun/2026-12-13-pazara-cikis/ altında (sentez PR'ı).",
+      "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
+      "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "sag-kol",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "lp-5",
+      "baslik": "[Araştırma, koltuk: ürün ve arayüz] Ayrıntılı arayüz geliştirme planı (tasarım v2'nin kalanı, Σήμερα karma düzen, Παραγγελίες bölümleri, işçi ekranı, ilaçlama ve hasat formları) ve özellik geliştirme planı (op-10 ile bekletilen ar-*, tp-*, dv-35…37; pazar için gerekenler) önceliklendirilmiş liste; her öğe: fayda, dokunma/süre etkisi, risk, büyüklük. Main f5493b6 üzerinde, yalnız Demo çiftlik; üretim okunmaz ve yazılmaz. Her bulgu kanıt / tahmin / bilinmeyen diye etiketli; rapor Türkçe, Bora için. Çıktı docs/urun/2026-12-13-pazara-cikis/ altında (sentez PR'ı).",
+      "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
+      "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "sag-kol",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "lp-6",
+      "baslik": "[Araştırma, koltuk: şirket çalışanları] Geliştirme ekibinin (aloni-gelistirme) ve bekçinin kendi gözünden görüş ve önerileri: ürün, kalite, süreç (önizleme sınırı, SQL sırası, test kararlılığı, Bora'yı bekleyen kararlar), neyi farklı yapmalıyız. Main f5493b6 üzerinde, yalnız Demo çiftlik; üretim okunmaz ve yazılmaz. Her bulgu kanıt / tahmin / bilinmeyen diye etiketli; rapor Türkçe, Bora için. Çıktı docs/urun/2026-12-13-pazara-cikis/ altında (sentez PR'ı).",
+      "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
+      "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "sag-kol",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "lp-7",
+      "baslik": "[Sentez] lp-1…lp-6 raporlarından: pazara çıkış yol haritası (aşamalar, adımlar, sahip, para/geri dönülmez işler Bora'ya), eksiklik listesi, arayüz ve özellik geliştirme sırası (yeni sirada maddeleri), Bora'ya numaralı karar listesi. Raporlar ve sentez tek docs PR'ında, bekçi denetimiyle; Bora'ya Türkçe özet. Main f5493b6 üzerinde, yalnız Demo çiftlik; üretim okunmaz ve yazılmaz. Her bulgu kanıt / tahmin / bilinmeyen diye etiketli; rapor Türkçe, Bora için. Çıktı docs/urun/2026-12-13-pazara-cikis/ altında (sentez PR'ı).",
+      "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
+      "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "sag-kol",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "lp-8",
+      "baslik": "[Geliştirme] lp-7'nin sırasıyla ayrıntılı arayüz ve özellik geliştirmesi: her görünüm değişikliği önce karşılaştırmalı önizleme (320/375/390/430 px) ve Bora'nın evet'i; her iş önce kırmızı test, bekçi ONAY, tüm CI yeşil. Dondurma (Bora 2026-11-30, 15 Aralık–5 Ocak: yalnız ilaçlama kaydı, yedek ve hata düzeltmeleri birleşir) bu talimatla kaldırılmadı: dondurma içinde sağ kol önizleme hazırlatabilir, yönetici bu işler için yeni dal açmaz (YONETICI «Freeze»), birleştirme Bora kaldırmazsa 6 Ocak'ı bekler (Bora'ya soruldu). lp-7 birleşmeden başlamaz; sağ kol lp-7'nin sırasından ayrı, küçük sirada maddeleri açar (yönetici lp-8'i kendisi almaz).",
+      "kaynak": "Bora 2026-12-13 talimatı (pazara çıkış programı)",
+      "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "sag-kol",
+      "tur": "ozellik",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
       "id": "bakim-1213",
       "baslik": "Bakım: main kırmızı (12 Aralık 21:29 UTC, 3a483f9) — hata-157-fab-touch.spec.ts:49 «+» Σήμερα'da «Δείτε γιατί» (urgent-action) bağlantısını örtüyor, 320 px, scroll 40; unsigned labels iki denemede düştü, shipped labels ilk denemede (flaky). Kök neden bulunsun (yeniden koşu düzeltme değildir); test gevşetilmez.",
       "kaynak": "Yönetici 20261213-0005: CI run 49028304914, iş 150806057319 (e2e 2/3). Önceki düşüş 2026-12-11 11:16 UTC (1eb4bde, iş 149936639445).",
@@ -6200,7 +6296,8 @@
     "2026-12-12 · test kararlılığı (yönetici 20261212-0606): hata-157-fab-touch.spec.ts:49 («+» Σήμερα bağlantılarını örtmüyor, 320 px, unsigned labels) 2026-12-11 11:16 UTC ana dal CI'ında (1eb4bde, e2e shard 2/3, iş 149936639445) ilk denemede ve yeniden denemede düştü; sonraki 9 ana dal koşusu yeşil. q-3d'nin listesinde değil. q-3d'ye eklensin mi (bakım işi olarak incelensin) yoksa yalnız izlensin mi? → 2026-12-13 cevaplandı (sağ kol, Bora'nın yetkisiyle): q-3d izleme listesine eklendi; bakim-1213 (#1311) main kırmızısını düzeltti.",
     "2026-12-12 · tasarım incelemesi (yönetici 20261212-0905): hasat formunda seçili ekim satırı (HarvestForm.tsx harvest-chosen: <strong>ürün</strong><small>tarla</small>) 375 px'te «ΣπανάκιΚάτω Κάμπος» gibi arada boşluk/ayraç olmadan bitişik çiziliyor (yerel Chromium resmi; WebKit'te doğrulanmadı). Sıradaki hiçbir madde bunu kapsamıyor; dv-15'in (hasat formu ilk taşınan form) kapsamına mı eklensin, yoksa küçük bir hata maddesi mi açılsın? → 2026-12-13 cevaplandı (sağ kol, Bora'nın yetkisiyle): dv-15 tamam olduğu için ayrı küçük iş hata-166 açıldı.",
     "2026-12-13 · test kararlılığı (yönetici 20261213-0606): account-wipe-two-tabs-143m.spec.ts:20 → q-3d izleme listesine eklendi (sağ kol, Bora'nın yetkisiyle).",
-    "2026-12-13 · hata-166 (yönetici 20261213-0905): madde gosterim=true işaretli; açık önizleme 7, sınır 3 olduğu için YONETICI §4 «Preview» kuralıyla alınamıyor (sınır doluyken yalnız gosterim'siz işler). Küçük bir hata düzeltmesi (bitişik yazı) olduğu için gosterim=false yapılsın mı (önce/sonra resmi yine PR'a konur), yoksa önizlemelerden biri kapanana kadar beklesin mi?"
+    "2026-12-13 · hata-166 (yönetici 20261213-0905): madde gosterim=true işaretli; açık önizleme 7, sınır 3 olduğu için YONETICI §4 «Preview» kuralıyla alınamıyor (sınır doluyken yalnız gosterim'siz işler). Küçük bir hata düzeltmesi (bitişik yazı) olduğu için gosterim=false yapılsın mı (önce/sonra resmi yine PR'a konur), yoksa önizlemelerden biri kapanana kadar beklesin mi?",
+    "2026-12-13 · lp-8 (Bora): Dondurma (30 Kasım, karar 5 ★: 15 Aralık–5 Ocak yalnız ilaçlama kaydı, yedek ve hata düzeltmesi birleşir) pazara çıkış programının arayüz ve özellik işleri için sürsün mü (geliştirme ve önizlemeler devam eder, birleştirme 6 Ocak'ta), yoksa bu program için kaldırılsın mı?"
   ],
   "gunluk": {
     "tarih": "2026-12-13",
