@@ -266,6 +266,19 @@ h3 .count { display:inline-block; min-width:var(--sp-24); padding:0 var(--sp-6);
 /* hata-102: the same for a chip with a date or a number in its text (its «Πέμ 10 Δεκ,» unit is unbreakable and wider than half a row at 320 px); HarvestForm decides, this is the whole-row rule. */
 /* hata-59: «Μαϊντανός Προγραμματισμένη» needs 192 px, a half-row chip is 136–164: the planned chip takes the whole row, so its long word stays whole (min-width:0 above is the safety net: the text can never leave the chip) */
 .seg button.pick.wide { grid-column:1 / -1; }
+/* rk-5: a chip is the crop on one line; a waiting / unknown / re-entry chip adds a line of its own with the lock (24 px, never squeezed) and the date, and takes the whole row, so nothing breaks into 3-5 lines. */
+.pick > svg { flex:none; }
+.seg.lower { row-gap:var(--sp-6); }   /* the list under the free chips is a column of whole-row chips: a little less air between them, so the page is not taller than before */
+.pick > span { display:flex; flex-direction:column; gap:var(--sp-2); }
+.pick > span > b { line-height:var(--lh-compact); }
+.pick [data-mark] { display:flex; align-items:center; gap:var(--sp-6); font-size:var(--fs-14); font-weight:600; line-height:var(--lh-compact); }
+.pick [data-mark] svg { flex:none; color:var(--danger); }
+.pick[aria-pressed="true"] [data-mark] svg { color:inherit; }
+/* rk-5, hata-166: the chosen planting is the crop with its field under it (a space between them in the text as well); from «Κοπή» it is the summary of the folded list */
+.chosen-text { display:flex; flex-direction:column; align-items:center; min-width:0; }
+.chosen-text small { display:block; }
+.pick-fold > summary { justify-content:space-between; gap:var(--sp-12); }
+.pick-fold > summary .chosen-text { align-items:flex-start; text-align:start; }
 
 /* «ready offline»: a short note that moves nothing (fixed) and takes no taps. hata-24b: it sits OVER THE TAB BAR (chrome, not content), never over the page: floating above the bar hid the cards and buttons under it. A touch anywhere dismisses it (UpdateBar), otherwise it goes by itself. */
 .offline-note { position:fixed; inset-block-end:0; inset-inline:0; margin:0; box-sizing:border-box; min-block-size:calc(var(--tap) + var(--bw-1) + env(safe-area-inset-bottom)); max-block-size:calc(var(--tap) + var(--bw-1) + env(safe-area-inset-bottom)); overflow:hidden; padding:0 max(var(--sp-16), env(safe-area-inset-right)) env(safe-area-inset-bottom) max(var(--sp-16), env(safe-area-inset-left)); display:flex; align-items:center; justify-content:center; text-align:center; border-radius:0; z-index:11; pointer-events:none; background:var(--card); border-block-start:var(--bw-1) solid var(--line); }

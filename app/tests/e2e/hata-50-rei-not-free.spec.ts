@@ -45,13 +45,14 @@ test('«Κοπή σήμερα» sheet: a planting on a field with a re-entry lin
   for (const r of rei) { expect(r).toContain('Επανείσοδος'); expect(parcels.some((p) => r.includes(p))).toBe(true); }
 });
 
+// rk-5: a chip below the free ones has no parcel heading over it (it names its field itself: «Κόλιανδρο · Πευκάκια»), so the chip's field is the re-entry parcel named in its own text, else the heading over it.
 test('owner harvest form: chips on a re-entry field carry the re-entry wording (no free chip); selecting one shows the line, selection stays possible', async ({ page }) => {
   await season(page);
   const parcels = await reiParcels(page);
   await page.getByTestId('harvest-open').click();
   const chips = page.getByTestId('harvest-chip');
   await expect(chips.filter({ hasText: 'Επανείσοδος' }).first()).toBeVisible();
-  const texts = await page.getByTestId('harvest-chip').evaluateAll((els) => els.map((e) => ({ t: (e as HTMLElement).innerText, parcel: (e.closest('div')?.parentElement?.querySelector('h3')?.textContent ?? '') })));
+  const texts = await page.getByTestId('harvest-chip').evaluateAll((els, ps) => els.map((e) => ({ t: (e as HTMLElement).innerText, parcel: ps.find((n) => (e as HTMLElement).innerText.includes(n)) ?? (e.closest('div')?.parentElement?.querySelector('h3')?.textContent ?? '') })), parcels);
   const mine = texts.filter((x) => parcels.includes(x.parcel));
   expect(mine.length).toBeGreaterThan(0);
   for (const x of mine) expect(x.t).toMatch(/Επανείσοδος|έως|άγνωστο/);   // a chip already held by its own waiting period keeps that line
@@ -71,7 +72,7 @@ test('worker harvest tab: same chips, same wording', async ({ page }) => {
   await page.getByTestId('worker-tab-harvest').click();
   const chips = page.getByTestId('harvest-chip');
   await expect(chips.filter({ hasText: 'Επανείσοδος' }).first()).toBeVisible();
-  const texts = await chips.evaluateAll((els) => els.map((e) => ({ t: (e as HTMLElement).innerText, parcel: (e.closest('div')?.parentElement?.querySelector('h3')?.textContent ?? '') })));
+  const texts = await chips.evaluateAll((els, ps) => els.map((e) => ({ t: (e as HTMLElement).innerText, parcel: ps.find((n) => (e as HTMLElement).innerText.includes(n)) ?? (e.closest('div')?.parentElement?.querySelector('h3')?.textContent ?? '') })), parcels);
   const mine = texts.filter((x) => parcels.includes(x.parcel));
   expect(mine.length).toBeGreaterThan(0);
   for (const x of mine) expect(x.t).toMatch(/Επανείσοδος|έως|άγνωστο/);   // a chip already held by its own waiting period keeps that line
