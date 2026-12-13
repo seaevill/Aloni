@@ -39,6 +39,10 @@ export async function setup(page: Page, signed: boolean) {
     await page.getByTestId('signoff-open').click();
     await page.locator('input.input').nth(0).fill('Test Agronomist');
     await page.getByTestId('signoff-save').click();
+    // bakim-1213b: the save is async (a write, then the form leaves and the row is drawn signed). Wait for that end state before «Επιστροφή»: a Back tapped while the sheet is still being redrawn
+    // can be lost, and the list (stock-open) then never appears (main f5493b6, harvest.spec.ts:82, WebKit).
+    await expect(page.getByTestId('signoff-form')).toHaveCount(0);
+    await expect(page.getByTestId('labeluse-status')).toContainText('Test Agronomist');
   }
   await page.getByRole('button', { name: 'Επιστροφή' }).click();
   await page.getByTestId('stock-open').click();
