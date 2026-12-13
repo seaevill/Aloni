@@ -26,3 +26,4 @@
 
 /* the old blocks this layout replaces stay in the page (their code is untouched) and are only hidden */
 html[data-b] .today > .cond, html[data-b] .today > .pair, html[data-b] .today .loads-line { display:none; }
+html[data-b] .ds-appbar > .quick-btn { display:none; }

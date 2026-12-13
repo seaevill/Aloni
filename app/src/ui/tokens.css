@@ -55,3 +55,8 @@ html[data-sun] { --bg:#ffffff; --card:#ffffff; --fg:#000000; --muted:#000000; --
   html[data-sun] .ds-appbar-chip { padding-inline:var(--s-1); font-size:calc(var(--t-meta) / 1.125); }
   html[data-sun] .ds-appbar > .list-count { flex:0 1 auto; min-width:0; padding-inline:var(--s-1); }
 }
+
+/* hata-158 (kept in rk-1 b): in a held / waiting row the wait chip and the source line are their own block (they no longer need to leave a column free: the «＋» is in the bar now). */
+@media (max-width:480px) {
+  main .cutline .cut-body > [data-testid="cut-line"], main .cutline .cut-body > [data-testid="cut-source-manual"] { display:block; }
+}

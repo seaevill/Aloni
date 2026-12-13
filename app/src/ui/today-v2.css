@@ -30,7 +30,7 @@
 @media (max-width:359px) { .cut-row .cutline .field-head { flex-wrap:wrap; } .cut-row .cutline .field-head > [data-testid="cut-line"] { margin-inline-end:0; } }
 
 /* rk-1: the top of Σήμερα. The re-entry and unknown-wait lines sit in ONE card (nothing else is in it); the loads line and the weather line are plain rows under it. */
-.cond.top { background:none; border:0; border-radius:0; padding:0; margin:0 0 var(--sp-4); }
+.cond.top { background:none; border:0; border-radius:0; padding:0; margin:0 0 var(--sp-8); }
 .cond.top > .safe-card { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-4) var(--sp-14) var(--sp-8); margin:0 0 var(--sp-4); }
 .cond.top > .loads-line { margin:0; }
 .today > .today-register { margin:0 0 var(--sp-8); width:100%; text-align:start; min-height:var(--tap); }

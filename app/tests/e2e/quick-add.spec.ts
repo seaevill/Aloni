@@ -4,18 +4,21 @@ import { setup } from './helpers/farm';
 import { athensInput, fixClock } from './helpers/clock';
 import { DAY_MS } from '../helpers/clock';
 
-// Quick add: one round «＋» on Σήμερα in the thumb zone; four 56 px rows; each opens the right form; the observation form saves a record; Back closes the menu.
+// Quick add: one «＋» in the sticky title bar of Σήμερα (rk-1 b: it used to float at the bottom right and covered rows); four 56 px rows; each opens the right form; the observation form saves a record; Back closes the menu.
 test.use({ viewport: { width: 375, height: 812 } });
 
-test('the plus sits at the bottom right above the tab bar (thumb zone, 56 px); the menu has four rows of at least 56 px', async ({ page }) => {
+test('the plus sits in the title bar, right of the title and left of the bell and share buttons (a 56 px target, never over the page or the tab bar); the menu has four rows of at least 56 px', async ({ page }) => {
   await iphone(page);
   await setup(page, true);
   await page.locator('nav.tabs [data-tab="today"]').click();
   const fab = page.getByTestId('quick-open');
   const b = (await fab.boundingBox())!;
-  expect(b.width).toBeGreaterThanOrEqual(56); expect(b.height).toBeGreaterThanOrEqual(56);
-  expect(b.y).toBeGreaterThan(812 * 0.6);                                              // lower 40 % of the screen: reachable with the thumb
-  expect(b.x + b.width).toBeGreaterThan(375 - 40);                                     // right edge
+  expect(b.width).toBeGreaterThanOrEqual(44); expect(b.height).toBeGreaterThanOrEqual(56);
+  const bar = (await page.locator('.ds-appbar').boundingBox())!;
+  expect(b.y + b.height / 2, 'its centre is in the bar').toBeLessThanOrEqual(bar.y + bar.height);
+  const bell = (await page.getByTestId('appbar-actions').boundingBox())!;
+  expect(b.x + b.width, 'left of the bell and share buttons').toBeLessThanOrEqual(bell.x + 1);
+  expect(await page.evaluate(() => getComputedStyle(document.querySelector('[data-testid=quick-open]')!).position), 'it does not float over the page').not.toBe('fixed');
   const tab = (await page.locator('nav.tabs').boundingBox())!;
   expect(b.y + b.height).toBeLessThanOrEqual(tab.y);                                   // never under the tab bar
   await fab.click();

@@ -19,7 +19,8 @@ export const plusState = (page: Page) => page.evaluate(() => {
 /** Elements of Σήμερα matching `sel` that are on screen below the bar and have something ELSE on top at their centre (a floating button, banner or bar over them). Empty = nothing covers them.
  *  `text`: look at every drawn line of text of each element instead of the element's box (a long sentence has empty ends). Closed <details> and sheets are not looked at. */
 export const coveredBy = (page: Page, sel: string, text = false) => page.evaluate(([selector, byText]) => {
-  const bar = document.querySelector('.ds-appbar')!.getBoundingClientRect().bottom; const nav = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
+  const barEl = document.querySelector('.ds-appbar')!; const bar = Math.max(barEl.getBoundingClientRect().bottom, ...[...barEl.querySelectorAll('button')].map((b) => b.getBoundingClientRect().bottom));   // the bar's 56 px buttons overhang the 52 px bar by a few px: what peeks out below them is not looked at const nav = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
+  const nav = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
   const out: string[] = [];
   for (const e of document.querySelector('section.today')!.querySelectorAll(selector!)) {
     if (e.closest('.ds-sheet-layer') !== null || e.closest('.ds-appbar') !== null || !(e as HTMLElement).checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
