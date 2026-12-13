@@ -8,7 +8,6 @@ export const UTC_DAY_CUT = {
   'app/src/fieldwork/server-rows.ts': 1,
   'app/src/money/ledger.ts': 1,
   'app/src/orders/klouves.ts': 3,
-  'app/src/orders/store.ts': 1,
   'app/src/orders/tomorrow.ts': 1,
   'app/src/owner-records/records.ts': 1,
   'app/src/plantings/planting.ts': 1,
