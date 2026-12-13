@@ -1,4 +1,4 @@
-import type { Page } from '@playwright/test';
+import { expect, type Page } from '@playwright/test';
 import { settleLayout } from './settle';
 
 /** Αποθήκη is not in the bottom bar (is-7): it opens from the Άλλα menu. */
@@ -22,16 +22,17 @@ export async function openWorkerView(page: Page): Promise<void> {
   await page.getByTestId('open-worker-view').click();
 }
 
-/** The four blocks the Παραγγελίες tab can show one at a time (op-4b): the chip testids are `orders-nav-<section>`.
- * loads = the day's loads · dispatch = «Πελάτες» row + dispatch per client · store = the 7-day crates tile + the harvest in the store · klouves = the Κλούβες import, the mapping and the crops.
- * While the tab has no chip row (it shows every block at once) the section is where the test already is, and the helpers below touch nothing more: the same spec runs on both layouts. */
+/** The four blocks of the Παραγγελίες tab (rk-2). loads = the board of crops · dispatch = the day per client and the Πελάτες button: both are on the MAIN view. store = the page «Συγκομιδή στην αποθήκη» (the harvest in the store + the crates of 7 days) and klouves = the page «Διαθέσιμες κλούβες»
+ * (the import, the per-crop table, the mapping): each opens from a row at the bottom of the main view (`orders-nav-store`, `orders-nav-klouves`) and has a back bar (`orders-sub-back`). */
 export type OrdersSection = 'loads' | 'dispatch' | 'store' | 'klouves';
 
-/** Taps the chip of a section when the open Παραγγελίες tab has a chip row; does nothing when it has none. The chip row is drawn with the tab (same component), so once `orders-tab` is there its absence is final. */
+/** Ends on the section it names: the main view for loads and dispatch (a sub page is left by its back button, which is what a person taps), the row's page for store and klouves (the page that is open is left first). */
 export async function showOrdersSection(page: Page, section: OrdersSection): Promise<void> {
   await page.getByTestId('orders-tab').waitFor();
-  const chip = page.getByTestId(`orders-nav-${section}`);
-  if ((await chip.count()) > 0) await chip.click();
+  const back = page.getByTestId('orders-sub-back');
+  if ((await back.count()) > 0) { await back.click({ timeout: 3_000 }).catch(() => undefined); await expect(back).toHaveCount(0); }      // the page must be gone before the next step looks for its own button. A tap on the Παραγγελίες tab while a page is open also closes it, a moment after the helper saw the button: the click then finds nothing to press, and only a back button that is STILL there fails the check
+  if (section === 'loads' || section === 'dispatch') return;
+  await page.getByTestId(`orders-nav-${section}`).click();
 }
 
 /** Παραγγελίες is the fifth tab of the owner's bar (dv-11): the loads, the dispatch, the store and the crates of the week are on it. A section goes on to that block when the tab shows one block at a time (one more tap, the one a person makes); the call then always ends on the block it names. */

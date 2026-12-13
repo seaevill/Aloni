@@ -5,7 +5,7 @@ import { iphone } from './helpers/iphone';
 import { openOrders, openSettings, openWorkerView, showOrdersSection } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
-// dv-11 (design v2): Παραγγελίες is the fifth owner tab (loads board, dispatch, store, 7-day crates, customers); Άλλα loses two rows; workers never get the tab, nor customer names or prices.
+// dv-11 (design v2): Παραγγελίες is the fifth owner tab (dispatch per client, loads board, customers; rk-2: the store with the 7-day crates and the Κλούβες import are pages one row away); Άλλα loses two rows; workers never get the tab, nor customer names or prices.
 test.use({ serviceWorkers: 'block' });      // no service worker: a reload cannot be cut short by it
 const tomorrow = athensDateTime(Date.parse(TEST_NOW) + DAY_MS).slice(0, 10);
 const data = { 'klv.db.cfg': { products: [{ id: 'sp', name: 'Σπανάκι' }, { id: 'ro', name: 'Ρόκα' }], clients: [{ id: 'c1', name: 'Λαϊκή Νίκαιας' }, { id: 'c2', name: 'Μανάβικο Νίκος' }] },
@@ -17,21 +17,22 @@ async function seasonDemo(page: Page): Promise<void> {
   await loadDemoAndSettle(page, 'demo-season-load'); await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 
-test('five tabs; Παραγγελίες opens the day in one tap: board, dispatch, store, crates, customers, in that order', async ({ page }) => {
+test('five tabs; Παραγγελίες opens the day in one tap: Πελάτες, dispatch, board, in that order; the store and the crates of 7 days are one row away', async ({ page }) => {
   await seasonDemo(page);
   expect(await page.locator('nav.tabs button').evaluateAll((els) => els.map((e) => (e as HTMLElement).dataset.tab))).toEqual(['today', 'crops', 'parcels', 'orders', 'more']);
   await expect(page.locator('nav.tabs [data-tab="orders"] .lbl')).toHaveText('Παραγγελίες');
   await openOrders(page); await expect(page.locator('nav.tabs [data-tab="orders"]')).toHaveAttribute('aria-current', 'page'); await expect(page).toHaveURL(/#\/demo\/orders/);
-  await page.getByTestId('orders-file').setInputFiles(FILE);
+  await showOrdersSection(page, 'klouves'); await page.getByTestId('orders-file').setInputFiles(FILE); await showOrdersSection(page, 'loads');      // rk-2: the import is on the page «Διαθέσιμες κλούβες»; the main view shows its result
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();           // the board is on the tab itself: no second tap
   await page.getByTestId('dispatch-tomorrow').click();
   for (const name of ['Λαϊκή Νίκαιας', 'Μανάβικο Νίκος']) await expect(page.getByTestId('dispatch-client').filter({ hasText: name })).toHaveCount(1);      // hata-80: the import adds its two clients; the Demo's own typed orders stay (before, the import replaced them)
   const shown = await page.getByTestId('dispatch-client').locator('strong').allTextContents();      // the EXACT set: the file's two clients plus the six typed clients of the season Demo, nothing else (no duplicate under another name)
   expect([...shown].sort()).toEqual(['Λαϊκή Νίκαιας', 'Μανάβικο Νίκος', ...['Α', 'Β', 'Γ', 'Δ', 'Ε', 'ΣΤ'].map((c) => `Πελάτης ${c}`)].sort());
-  const ids = ['loads-panel', 'dispatch', 'store-stock', 'today-numbers', 'open-customers'];
+  const ids = ['open-customers', 'dispatch', 'loads-panel', 'orders-nav-store', 'orders-nav-klouves'];
   const tops = await page.evaluate((list) => list.map((id) => { const r = document.querySelector(`[data-testid="${id}"]`)?.getBoundingClientRect(); return r ? r.top + window.scrollY : -1; }), ids);
   expect(tops.every((x) => x >= 0) && [...tops].sort((a, b) => a - b).join() === tops.join(), `${ids.join(' < ')}: ${tops.join(', ')}`).toBe(true);
   await page.getByTestId('open-customers').click(); await page.getByTestId('customers-back').click();      // Πελάτες › opens and comes back to the tab
+  await showOrdersSection(page, 'store'); await expect(page.getByTestId('store-stock')).toBeVisible();      // the store and the crates of 7 days: one row, one page
   await page.getByTestId('today-cut7-big').click(); await page.getByTestId('crates-28-open').click();      // the 7-day number opens the sheet, the 28-day one opens from it
   await expect(page.getByTestId('sheet-crates')).toBeVisible();
 });

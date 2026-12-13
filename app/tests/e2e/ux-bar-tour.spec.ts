@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { goTab, openOrders, openWorkerView } from './helpers/tabs';
+import { goTab, openOrders, openWorkerView, showOrdersSection } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { loadDemoAndSettle } from './helpers/demo';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
@@ -57,8 +57,9 @@ test('UX bar on detail screens, sheets, forms and worker tabs with the season De
   // tomorrow's orders (a Κλούβες file for the Demo farm's crops) so that «Αύριο φεύγουν» has rows to open
   const tomorrow = athensDateTime(Date.parse(TEST_NOW) + DAY_MS).slice(0, 10);
   const data = { 'klv.db.cfg': { products: [{ id: 'sp', name: 'Σπανάκι' }, { id: 'ro', name: 'Ρόκα' }], clients: [{ id: 'c1', name: 'Demo πελάτης' }] }, [`klv.db.day.${tomorrow}`]: { orders: { c1: { sp: 6, ro: 4 } } } };
-  await openOrders(page);
+  await openOrders(page, 'klouves');      // rk-2: the import is on the page «Διαθέσιμες κλούβες»; the tour then looks at the main view it fills
   await page.getByTestId('orders-file').setInputFiles({ name: 'k.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify({ app: 'klouves', at: new Date().toISOString(), data })) });
+  await showOrdersSection(page, 'loads');
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible(); await at('orders');      // dv-11: the Παραγγελίες tab with its board, dispatch, store and tile
   await goTab(page, 'today'); await at('today');
   await page.getByTestId('weather-strip').click(); await at('weather-sheet'); await closeSheet(page);

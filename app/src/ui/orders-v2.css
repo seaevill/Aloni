@@ -1,0 +1,17 @@
+/* rk-2: the Παραγγελίες tab. The main view is for «who gets how many crates»: the switch on top, one compact card per client, then one compact card per crop. Layout only: every text, badge and test id is the one it had. */
+.orders-views { margin-block: var(--sp-4) var(--sp-8); }
+.orders-views button { font-size: var(--fs-16); }
+
+/* a client: the name and the total on one line, the crops in a wrapping row, the red «σε αναμονή» lock sits INSIDE the row of its crop (it is never hidden or shortened) */
+.dispatch-card { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: baseline; column-gap: var(--sp-8); row-gap: var(--sp-2); padding: var(--sp-8) var(--sp-12); margin: 0 0 var(--sp-6); }
+.dispatch-card > strong { grid-column: 1; }
+.dispatch-card > .dispatch-total { grid-column: 2; font-weight: 700; color: var(--fg); text-align: end; }
+.dispatch-card .dispatch-items { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-12); }
+.dispatch-card .dispatch-items small { display: inline-flex; align-items: center; gap: var(--sp-6); }
+.dispatch-card .badge.blocked { display: inline-flex; margin: 0; padding: var(--sp-2) var(--sp-8); }
+.dispatch-card strong .badge { margin-inline-start: var(--sp-8); }
+[data-testid="dispatch"] .btn { margin-block-end: var(--sp-8); }
+
+/* a crop of the board: the name row keeps its 56 px (the UX bar's minimum target), the card around it loses its padding */
+.orders-tab .card[data-testid="tomorrow-row"] { padding: var(--sp-6) var(--sp-12) var(--sp-8); margin-block-end: var(--sp-6); }
+.orders-tab .card[data-testid="tomorrow-row"] small { line-height: var(--lh-compact); }
