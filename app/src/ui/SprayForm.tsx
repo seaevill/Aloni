@@ -36,7 +36,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 /** rk-4: a finished choice shown as ONE line (the value, a chevron drawn by the stylesheet); a tap opens or folds the choice again. The heading above it stays. */
 function FoldRow({ testId, open, labelledBy, onToggle, children }: { testId: string; open: boolean; labelledBy: string; onToggle: () => void; children: string }) {
-  return <button type="button" class="spray-sum" aria-expanded={open} aria-labelledby={`${labelledBy} ${testId}-v`} data-testid={testId} onClick={onToggle}><span id={`${testId}-v`}>{children}</span></button>;
+  return <button type="button" class="spray-sum" aria-expanded={open} aria-labelledby={`${labelledBy} ${testId}`} data-testid={testId} id={testId} onClick={onToggle}>{children}</button>;
 }
 
 /**
@@ -63,12 +63,12 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const [note, setNote] = useState('');
   const [lateReason, setLateReason] = useState(''); const [overReason, setOverReason] = useState(''); const [doseReason, setDoseReason] = useState('');
   const [failed, setFailed] = useState(false);
-  const [reopen, setReopen] = useState({ product: false, worker: false });   // rk-4: a finished choice folds into one summary line; a tap on the line opens it again
+  const [reopen, setReopen] = useState(false);
+   // rk-4: a finished choice folds into one summary line; a tap on the line opens it again
 
   const chosen = live(plantings).filter((p) => sel.includes(p.id));
   const label = productId && chosen.length ? live(labels).find((l) => l.product_id === productId && l.crop_id === chosen[0].crop_id) : undefined;
   const product = live(products).find((p) => p.id === productId);
-  const worker = live(workers).find((w) => w.id === workerId);
   const myLots = effectiveLots(lots.rows?.filter((l) => l.product_id === productId) ?? []);
   const lot = myLots.find((l) => l.lot_key === lotKey);
   const balance = lot ? balanceOf((moves.rows ?? []).filter((m) => m.lot_key === lotKey)) : undefined;
@@ -83,7 +83,6 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const sprayCtx = { priorApps: prior, label, plantings: chosen, lot, lotBalance: balance, today: athensToday(new Date()) ?? '' };
   const r = buildSpray(input, sprayCtx, openedFor, new Date().toISOString(), ids);
   const rMix = buildSpray({ ...input, mixId: mixDraft }, sprayCtx, openedFor, new Date().toISOString(), ids);   // the same record as the FIRST product of a tank mix
-  const pickLabelDefaults = (_l: Row | undefined) => undefined;   // NOTHING is filled in for the owner: the label's dose is shown beside the field and a tap on «Ίδια με την ετικέτα» copies it (T6)
   const lu = label ? readUse(label) : undefined;
   const labelDose = lu && lu.dose.known ? { min: formatDose(known(lu.dose.value.min)), max: formatDose(known(lu.dose.value.max)), single: lu.dose.value.kind === 'single', unit: lu.dose.value.unit } : undefined;
   const perStr = unit !== undefined && /^(ml|g|l|kg)\/str$/.test(unit) ? unit.split('/')[0] : undefined;
@@ -112,13 +111,14 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   // the accessible name STARTS with the visible tile text («crop · date»), then the field (WCAG 2.5.3 label-in-name): «Ρόκα · Τρί 17 Νοε · Μεσαίο Χωράφι»
   const plantingLabel = (p: Row): string => t('spray.planting', { crop: tileText(p), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
   const otherCrop = (p: Row): boolean => chosen.length > 0 && !sel.includes(p.id) && p.crop_id !== chosen[0]?.crop_id;   // rk-4: once a crop is chosen the other crops cannot be picked (one crop per record, as before): their tiles are out of the way, not removed
+  const inField = (pid: string) => live(plantings).filter((p) => text(p.parcel_id) === pid);
   const toggle = (id: string) => setSel(sel.includes(id) ? sel.filter((x) => x !== id) : [...sel, id]);
   const unitText = text(product?.unit);
   const lotQtyCopy = lotKey && totalHint && ((perStr === 'l' && unitText === 'L') || (perStr === 'kg' && unitText === 'kg')) ? formatQty(totalHint.total) : undefined;
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
 
   const ordered = orderProducts(live(products), live(labels), chosen[0]?.crop_id);   // ev-40: signed label for the chosen crop first, fertilisers apart; an order only, nothing leaves the list
-  const productTile = (p: Row) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setReopen({ ...reopen, product: false }); setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); pickLabelDefaults(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0].crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>;
+  const productTile = (p: Row) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setReopen(false); setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); }}>{bindFormulation(nameOf(p))}</button>;
 
   const missing = r.ok ? [] : missingKeys({ ...r.errors, dose: r.errors.dose && dose.trim() === '' }, ['plantings', 'product', 'applicator', 'time', 'dose', 'doseUnit'] as const);
   return (
@@ -127,17 +127,17 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
       <h1 tabIndex={-1}>{t('spray.add')}</h1>
       {inMix > 0 && <p class="msg" role="status" data-testid="spray-mix-note">{t('spray.mix.note', { n: inMix })}</p>}
       {needs && <p class="msg error" role="alert" tabIndex={-1} data-testid="spray-needs">{t('spray.needs')}</p>}
-      <h2 class="step" id="spray-plantings-h" data-done={sel.length > 0 ? 'yes' : 'no'}>{t('spray.plantings')}</h2>
+      <h2 class="step" data-done={sel.length > 0 ? 'yes' : 'no'}>{t('spray.plantings')}</h2>
       <div class="spray-choices spray-fields" role="group" aria-label={t('spray.plantings')} data-testid="spray-plantings">{fieldIds.map((pid) => (
-        <div key={pid} class="spray-field" hidden={chosen.length > 0 && live(plantings).filter((p) => text(p.parcel_id) === pid).every(otherCrop)}>
+        <div key={pid} class="spray-field" hidden={inField(pid).every(otherCrop)}>
           <h3>{parcelName(pid)}</h3>
-          <div class="seg two">{live(plantings).filter((p) => text(p.parcel_id) === pid).map((p) => <button key={p.id} class={twinDate(p) ? 'dated' : undefined} aria-label={plantingLabel(p)} aria-pressed={sel.includes(p.id)} data-testid="spray-planting" hidden={otherCrop(p)} disabled={otherCrop(p)} onClick={() => toggle(p.id)}>{tileText(p)}</button>)}</div>
+          <div class="seg two">{inField(pid).map((p) => <button key={p.id} class={twinDate(p) ? 'dated' : undefined} aria-label={plantingLabel(p)} aria-pressed={sel.includes(p.id)} data-testid="spray-planting" hidden={otherCrop(p)} disabled={otherCrop(p)} onClick={() => toggle(p.id)}>{tileText(p)}</button>)}</div>
         </div>
       ))}</div>
       {chosen.length > 0 && <p class="muted" data-testid="spray-onecrop">{t('spray.oneCrop')}</p>}
       <h2 class="step" id="spray-product-h" data-done={productId !== '' ? 'yes' : 'no'}>{t('spray.product')}</h2>
-      {product && <FoldRow testId="spray-sum-product" open={reopen.product} labelledBy="spray-product-h" onToggle={() => setReopen({ ...reopen, product: !reopen.product })}>{bindFormulation(nameOf(product))}</FoldRow>}
-      {(!product || reopen.product) && <div class="spray-choices spray-products" role="group" aria-label={t('spray.product')}>
+      {product && <FoldRow testId="spray-sum-product" open={reopen} labelledBy="spray-product-h" onToggle={() => setReopen(!reopen)}>{bindFormulation(nameOf(product))}</FoldRow>}
+      {(!product || reopen) && <div class="spray-choices spray-products" role="group" aria-label={t('spray.product')}>
         <div class="seg two">{ordered.main.map(productTile)}</div>
         {ordered.fertilisers.length > 0 && <><h3 data-testid="spray-products-fert">{t('product.type.fertiliser')}</h3><div class="seg two">{ordered.fertilisers.map(productTile)}</div></>}
       </div>}
@@ -160,9 +160,8 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
           <input class="input" value={doseReason} autoComplete="off" data-testid="spray-dose-reason" onInput={(e) => setDoseReason((e.target as HTMLInputElement).value)} />
         </label>
       )}
-      <h2 class="step" id="spray-worker-h" data-done={workerId !== '' ? 'yes' : 'no'}>{t('spray.worker')}</h2>
-      {worker && <FoldRow testId="spray-sum-worker" open={reopen.worker} labelledBy="spray-worker-h" onToggle={() => setReopen({ ...reopen, worker: !reopen.worker })}>{String(worker.name)}</FoldRow>}
-      {(!worker || reopen.worker) && <div class="seg two spray-choices" role="group" aria-label={t('spray.worker')}>{live(workers).map((w) => <button key={w.id} aria-pressed={workerId === w.id} onClick={() => { setReopen({ ...reopen, worker: false }); setWorkerId(w.id); }}>{String(w.name)}</button>)}</div>}
+      <h2 class="step" data-done={workerId !== '' ? 'yes' : 'no'}>{t('spray.worker')}</h2>
+      <div class="seg two spray-choices" role="group" aria-label={t('spray.worker')}>{live(workers).map((w) => <button key={w.id} aria-pressed={workerId === w.id} onClick={() => setWorkerId(w.id)}>{String(w.name)}</button>)}</div>
       <label class="field">{t('spray.start')}
         <input class="input" type="datetime-local" value={startWhen} data-testid="spray-start" onInput={(e) => setStartWhen((e.target as HTMLInputElement).value)} />
       </label>
