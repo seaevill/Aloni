@@ -46,3 +46,25 @@ test('a box over only the right edge of a chip is reported', async ({ page }) =>
   await cover(page, { l: r.l + r.w - 12, t: r.t - 4, w: 30, h: r.h + 8 });
   expect((await coveredBy(page, '.badge')).length).toBeGreaterThan(0);
 });
+
+// Gaps between sample points were the hole of the first fix: a box 10 px wide in the MIDDLE of a long line, or 10 px tall in the middle of a tall element, sits between the old sample points. The helper now intersects exact rectangles.
+test('a 10 px wide box in the middle of a long REI line is reported (it sits between any sample points)', async ({ page }) => {
+  await setup(page);
+  const r = await rectOf(page, '[data-testid=rei-line]', true);
+  await cover(page, { l: r.l + r.w * 0.32, t: r.t - 2, w: 10, h: r.h + 4 });
+  expect((await coveredBy(page, '[data-testid=rei-line]', true)).length).toBeGreaterThan(0);
+});
+
+test('a 10 px tall band across the upper part of a tall element is reported', async ({ page }) => {
+  await setup(page);
+  const r = await rectOf(page, '[data-testid=loads-line]', false);
+  await cover(page, { l: r.l - 2, t: r.t + r.h * 0.2, w: r.w + 4, h: 10 });
+  expect((await coveredBy(page, '[data-testid=loads-line]')).length).toBeGreaterThan(0);
+});
+
+test('a layer that covers nothing of the element is not reported (the check is exact, not nervous)', async ({ page }) => {
+  await setup(page);
+  const r = await rectOf(page, '[data-testid=rei-line]', true);
+  await cover(page, { l: r.l + r.w * 0.32, t: r.t + r.h + 6, w: 10, h: 10 });   // just under the line
+  expect(await coveredBy(page, '[data-testid=rei-line]', true)).toEqual([]);
+});

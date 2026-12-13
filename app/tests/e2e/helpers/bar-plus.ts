@@ -16,12 +16,16 @@ export const plusState = (page: Page) => page.evaluate(() => {
   };
 });
 
-/** Elements of Σήμερα matching `sel` that are on screen below the bar and have something ELSE on top at ANY of 15 sample points (corners, edge middles, centre, 15 % / 85 % along the middle line) (a floating button, banner or bar over them). Empty = nothing covers them.
- *  `text`: look at every drawn line of text of each element instead of the element's box (a long sentence has empty ends). Closed <details> and sheets are not looked at. */
+/** Elements of Σήμερα matching `sel` that a FLOATING layer covers, by EXACT rectangle intersection (no sampling, so no gap: the same thing the old rectangle guards of hata-2 / 157 / 158 said).
+ *  Rule: (1) the floating layers are every element that is visible and has computed `position:fixed` or `position:sticky`, EXCEPT the app bar and its children (the sticky bar covers what scrolls under it: that is not on screen),
+ *  the tab bar (the screen above it is what counts), and any layer that is an ancestor or a descendant of the element itself. (2) Only the part of an element that is on screen counts: its box is clipped to the viewport and to
+ *  the strip between the bar (including the 2-6 px its buttons overhang) and the tab bar. (3) Any intersection of more than half a pixel each way is a cover, however small.
+ *  `text`: use every drawn line box of the element's text instead of its box (a long sentence has empty ends). Closed <details> and sheets are not looked at. */
 export const coveredBy = (page: Page, sel: string, text = false) => page.evaluate(([selector, byText]) => {
   const barEl = document.querySelector('.ds-appbar')!; const bar = Math.max(barEl.getBoundingClientRect().bottom, ...[...barEl.querySelectorAll('button')].map((b) => b.getBoundingClientRect().bottom));   // the bar's 56 px buttons overhang the 52 px bar by a few px: what peeks out below them is not looked at const nav = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
   const nav = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
   const out: string[] = [];
+  const layers = [...document.body.querySelectorAll('*')].filter((l) => { const pos = getComputedStyle(l).position; return (pos === 'fixed' || pos === 'sticky') && l.closest('.ds-appbar') === null && l.closest('nav.tabs') === null && l.getBoundingClientRect().width > 0 && (l as HTMLElement).checkVisibility({ checkOpacity: true, checkVisibilityCSS: true }); });
   for (const e of document.querySelector('section.today')!.querySelectorAll(selector!)) {
     if (e.closest('.ds-sheet-layer') !== null || e.closest('.ds-appbar') !== null || !(e as HTMLElement).checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
     let folded = false; for (let d = e.closest('details'); d; d = d.parentElement?.closest('details') ?? null) if (!d.open && e.closest('summary')?.parentElement !== d) folded = true;
@@ -29,14 +33,10 @@ export const coveredBy = (page: Page, sel: string, text = false) => page.evaluat
     const boxes: DOMRect[] = [];
     if (byText) { const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT); for (let n = w.nextNode(); n; n = w.nextNode()) { if (!n.textContent?.trim()) continue; const rg = document.createRange(); rg.selectNodeContents(n); boxes.push(...rg.getClientRects()); } } else boxes.push(e.getBoundingClientRect());
     for (const r of boxes) {
-      const top = Math.max(r.top, bar); const bottom = Math.min(r.bottom, nav);
-      if (r.width < 2 || bottom - top < 2) continue;
-      // ANY partial cover counts: the four corners (inset 1 px), the middle of each edge, the centre and the points 15 % / 85 % along the middle line are all looked at (the end of a long line, the edge of a link or a chip)
-      const left = Math.max(r.left, 0) + 1; const right = Math.min(r.right, innerWidth) - 1; const mid = (top + bottom) / 2;
-      const xs = [left, left + (right - left) * 0.15, (left + right) / 2, left + (right - left) * 0.85, right]; const ys = [top + 1, mid, bottom - 1];
-      const floats = (n: Element): boolean => { for (let x: Element | null = n; x !== null; x = x.parentElement) { const pos = getComputedStyle(x).position; if (pos === 'fixed' || pos === 'sticky') return true; } return false; };   // only a FLOATING layer (fixed or sticky) counts as «on top»: a neighbour in the page's own flow overlapping by a pixel is a layout matter, not what these guards are about
-      const hit = xs.flatMap((x) => ys.map((y) => document.elementFromPoint(x, y))).find((h) => h !== null && !e.contains(h) && !h.contains(e) && floats(h)) ?? null;
-      if (hit !== null) out.push(`${e.tagName.toLowerCase()}[${e.getAttribute('data-testid') ?? e.className}] «${(e.textContent ?? '').trim().slice(0, 30)}» under ${hit.tagName.toLowerCase()}[${hit.getAttribute('data-testid') ?? hit.className}]`);
+      const top = Math.max(r.top, bar); const bottom = Math.min(r.bottom, nav); const left = Math.max(r.left, 0); const right = Math.min(r.right, innerWidth);
+      if (right - left < 2 || bottom - top < 2) continue;
+      const hit = layers.find((l) => !l.contains(e) && !e.contains(l) && (() => { const q = l.getBoundingClientRect(); return Math.min(right, q.right) - Math.max(left, q.left) > 0.5 && Math.min(bottom, q.bottom) - Math.max(top, q.top) > 0.5; })());
+      if (hit !== undefined) out.push(`${e.tagName.toLowerCase()}[${e.getAttribute('data-testid') ?? e.className}] «${(e.textContent ?? '').trim().slice(0, 30)}» under ${hit.tagName.toLowerCase()}[${hit.getAttribute('data-testid') ?? hit.className}]`);
     }
   }
   return [...new Set(out)];
