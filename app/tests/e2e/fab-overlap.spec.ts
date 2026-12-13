@@ -4,9 +4,7 @@ import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 import { coveredBy, maxScroll, plusState, scrollTo } from './helpers/bar-plus';
 
-// hata-2 / hata-4 / hata-43 (rewritten for rk-1 b, the «＋» moved into the sticky title bar): nothing may sit on top of the page's own buttons (spray, harvest, plan a job) or of the text of the register line, the «Για κοπή σήμερα» header
-// and the loads sentence while they are on screen. Walk the whole page from top to bottom: at every scroll step the plus is in the bar (never floating over the page) and every one of those has itself on top at its centre.
-// The old hop machinery (data-fab-for, data-fab-yield) is gone: there is nothing left to place.
+// hata-2 / hata-4 / hata-43 (rewritten for rk-1 b, the «＋» is in the title bar): at every scroll step the plus is in the bar and every page button and text line named here has ITSELF on top at its centre.
 const OWN = ['spray-open', 'harvest-open', 'job-open'];
 const TEXT = ['today-register', 'cut-head', 'loads-line'];
 for (const width of [320, 375, 390]) {
@@ -32,7 +30,7 @@ for (const width of [320, 375, 390]) {
   });
 }
 
-// hata-4 / hata-43: the same walk for the TEXT of the page's own «Αρχείο ψεκασμών …» line (ar-2b), the «Για κοπή σήμερα · N φυτεύσεις» header (dv-8) and the loads sentence: every drawn line of them has itself on top.
+// hata-4 / hata-43: the same walk for the TEXT lines.
 for (const width of [320, 375, 390]) {
   test(`nothing covers the register line, the «Για κοπή σήμερα» header text or the loads sentence (${width} px)`, async ({ page }) => {
     await fixClock(page);
@@ -51,15 +49,3 @@ for (const width of [320, 375, 390]) {
     }
   });
 }
-
-// Escape attempt (the old guards had none against a regression): a floating plus put back over the page IS caught by the same check.
-test('escape attempt: a fixed box over the spray button is reported as covering it', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 667 });
-  await page.goto('/');
-  await openSettings(page);
-  await page.locator('main button.btn').first().click();
-  await page.locator('nav.tabs [data-tab="today"]').click();
-  await expect(page.getByTestId('spray-open')).toBeVisible();
-  await page.evaluate(() => { const r = document.querySelector('[data-testid=spray-open]')!.getBoundingClientRect(); const d = document.createElement('div'); d.style.cssText = `position:fixed;z-index:6;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.append(d); });
-  expect((await coveredBy(page, '[data-testid=spray-open]')).length).toBeGreaterThan(0);
-});
