@@ -107,3 +107,18 @@ test('hata-166: the crop and its field are told apart in the chosen line (text a
   expect(text, 'a space or a dot between them').toMatch(new RegExp(`${crop}[\\s·]+${parcel}`));
   expect(await chosen.innerText(), 'drawn on two lines or with a dot between').toMatch(new RegExp(`${crop}(\\s*·\\s*|\\n+)${parcel}`));
 });
+
+// no layout shift: the first frame in which the chips are drawn from «Κοπή» is already folded (the list is never drawn open for one frame and then shut). A MutationObserver sees every commit; a chip counts when it is visible.
+test('«Κοπή»: the list is never drawn open before it folds (no layout shift)', async ({ page }) => {
+  await page.addInitScript(`(() => {
+    window.__open = []; const snap = () => { const chips = [...document.querySelectorAll('[data-testid="harvest-chip"]')]; if (chips.length) window.__open.push(chips.filter((c) => c.checkVisibility()).length); };
+    new MutationObserver(snap).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
+  })();`);
+  await seasonDemo(page, 375);
+  await page.getByTestId('cut-harvest').first().click();
+  await expect(page.getByTestId('harvest-chosen')).toBeVisible();
+  await page.waitForTimeout(300);   // nothing may change after the first picture; the observer lists every change that did
+  const seen = await page.evaluate(() => (window as unknown as { __open: number[] }).__open);
+  expect(seen.length, 'the chips were drawn').toBeGreaterThan(0);
+  expect(seen, `visible chips in every picture: ${seen.join(',')}`).toEqual(seen.map(() => 0));
+});

@@ -93,14 +93,12 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const others = live.filter((p) => !MAIN.has(text(p.status)));
   const freeNow = main.filter((p) => markOf(p) === '');      // rk-5: the plantings that can be cut come first; every one with a lock line (waiting, unknown, re-entry) goes below, with the other plantings
   const lockedNow = main.filter((p) => markOf(p) !== '');
-  const chosen = live.find((p) => p.id === planting);
   const preselected = useRef(false);
-  useEffect(() => {   // dv-24: once, after every read has answered; the decision is the chip's own (markOf is '' only for a free planting without a re-entry line)
-    if (preselect === undefined || preselected.current || !settled) return;
-    preselected.current = true;
-    const p = live.find((x) => x.id === preselect);
-    if (p !== undefined && !isPlanned(p) && gateOf(preselect).ok && !reiOf.has(text(p.parcel_id))) setPlanting(preselect);
-  });
+  const pre = preselect !== undefined && settled ? live.find((x) => x.id === preselect) : undefined;
+  const preOk = pre !== undefined && !isPlanned(pre) && gateOf(String(preselect)).ok && !reiOf.has(text(pre.parcel_id));   // dv-24: the decision is the chip's own (markOf is '' only for a free planting without a re-entry line)
+  const cur = planting || (preOk && !preselected.current ? String(preselect) : '');   // rk-5: the first settled frame already shows the «Κοπή» planting (folded), the effect below only stores the choice: no frame with the list open
+  const chosen = live.find((p) => p.id === cur);
+  useEffect(() => { if (preselect !== undefined && settled && !preselected.current) { preselected.current = true; if (preOk) setPlanting(preselect); } });   // once, after every read has answered
   /** `field`: the chip names its field itself («Ρόκα · Πευκάκια») because no parcel heading stands over it (the list below the free ones). */
   const chip = (p: Row, field: boolean) => (
     <button class={classOf(p)} key={p.id} data-testid="harvest-chip" disabled={isPlanned(p)} aria-pressed={planting === p.id} onClick={() => setPlanting(String(p.id))}>
@@ -139,7 +137,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const chosenRei = chosen ? reiOf.get(text(chosen.parcel_id)) : undefined;
   const reiNote = chosenRei === undefined ? '' : chosenRei.state === 'running' ? ts('worker.lock.running', { d: formatDateTime(chosenRei.until) }) : ts('worker.lock.unknown');
   const chosenLine = chosen ? <span class="chosen-text"><strong>{labelOf(chosen)}</strong>{' '}<small>{parcelOf(chosen)}</small></span> : null;   // hata-166: the crop and its field on two lines, with a space between them in the text too
-  const folded = preselect !== undefined && planting === preselect;   // rk-5: the planting that «Κοπή» chose is the summary of the folded list (a tap opens it); any other choice shows the list
+  const folded = preselect !== undefined && cur === preselect;   // rk-5: the planting that «Κοπή» chose is the summary of the folded list (a tap opens it); any other choice shows the list
   const title = t(big ? 'worker.tab.harvest' : 'harvest.add');   // dt-10 (49): on the worker screen the form's title IS the label of the button that opened it
   return (
     <section>
