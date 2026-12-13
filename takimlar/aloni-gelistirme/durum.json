@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-12",
+  "guncelleme": "2026-12-13",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -450,6 +450,18 @@
       "gosterim": false
     },
     {
+      "id": "hata-166",
+      "baslik": "[Görünüm, küçük hata] Hasat formunda seçili ekim satırında ürün ve tarla adı bitişik yazılıyor: «ΣπανάκιΚάτω Κάμπος» (`HarvestForm.tsx` harvest-chosen: <strong>ürün</strong><small>tarla</small>; tasarım incelemesi 2026-12-12). İkisi arasında görünür bir ayırma (mevcut « · » ayırıcısı ya da satır kırılması; yeni Yunanca yok). Önce kırmızı test (erişilebilir ad ve görünen metin ayrı), 375 px önce/sonra resmi.",
+      "kaynak": "yönetici 20261212-0905 tasarım tutanağı",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-13",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
       "id": "q-3d",
       "baslik": "[Test kararlılığı] `tapSettled`'a geçmeyen aynı sınıftan dokunuşlar: `job-detail.spec.ts:28`, `jobs-sheet.spec.ts:23`, `tomorrow-notes.spec.ts:19`, incele `hata-115-farm-switch.spec.ts:104`. Ayrıca `settleLayout` için tavan ve «durulmadı» mesajı; 20 kare (~333 ms) eşiği görülen 295–347 ms boşluklara karşı gözden geçirilsin. Yalnız biri düşerse ya da bir işi engellerse ele alınır.",
       "kaynak": "#1200 ve #1202 bekçi (2026-12-08)",
@@ -459,7 +471,8 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": false
+      "gosterim": false,
+      "not": "2026-12-13 (sağ kol, Bora'nın yetkisiyle): izleme listesine eklendi: (1) hata-157-fab-touch.spec.ts:49 (11 Aralık iki denemede düştü; 12 Aralık main kırmızı → bakim-1213 #1311 düzeltti, izleme sürer); (2) account-wipe-two-tabs-143m.spec.ts:20 (13 Aralık #1314'ün ilk koşusunda WebKit'te 60 sn zaman aşımı, diğer 431 test yeşil). Biri yeniden düşerse q-3d alınır."
     },
     {
       "id": "ar-6b",
@@ -6184,8 +6197,9 @@
     "2026-12-12 · tp-19 (SQL, yeni migration): parcels tablosuna isteğe bağlı iki sütun gerekir: tarla numarası (küçük tam sayı) ve renk (sabit listeden seçim, NULL = Bora seçmedi), telefon sözleşmesi ve gerçek authenticated sahip/işçi rolleriyle kırmızı test birlikte. Aynı anda tek SQL PR'ı: #922 ve #973 birleşip yüklenene kadar yazılamaz.",
     "2026-12-12 · tp-19 (kural 5, Bora): renk adları Yunanca/Hintçe/Türkçe sözlükte yok («χρώμα», κόκκινο, μπλε…). Ya renk adları sözlüğe eklenir (kaç renk?) ya da ekranda yalnız renkli daire + numara gösterilir (terim gerekmez). Hangisi?",
     "2026-12-12 · tp-19 (Bora yapacak): hangi tarlaya hangi numara ve renk verileceğini Bora seçer; uygulama atamaz, direği Bora boyar.",
-    "2026-12-12 · test kararlılığı (yönetici 20261212-0606): hata-157-fab-touch.spec.ts:49 («+» Σήμερα bağlantılarını örtmüyor, 320 px, unsigned labels) 2026-12-11 11:16 UTC ana dal CI'ında (1eb4bde, e2e shard 2/3, iş 149936639445) ilk denemede ve yeniden denemede düştü; sonraki 9 ana dal koşusu yeşil. q-3d'nin listesinde değil. q-3d'ye eklensin mi (bakım işi olarak incelensin) yoksa yalnız izlensin mi?",
-    "2026-12-12 · tasarım incelemesi (yönetici 20261212-0905): hasat formunda seçili ekim satırı (HarvestForm.tsx harvest-chosen: <strong>ürün</strong><small>tarla</small>) 375 px'te «ΣπανάκιΚάτω Κάμπος» gibi arada boşluk/ayraç olmadan bitişik çiziliyor (yerel Chromium resmi; WebKit'te doğrulanmadı). Sıradaki hiçbir madde bunu kapsamıyor; dv-15'in (hasat formu ilk taşınan form) kapsamına mı eklensin, yoksa küçük bir hata maddesi mi açılsın?"
+    "2026-12-12 · test kararlılığı (yönetici 20261212-0606): hata-157-fab-touch.spec.ts:49 («+» Σήμερα bağlantılarını örtmüyor, 320 px, unsigned labels) 2026-12-11 11:16 UTC ana dal CI'ında (1eb4bde, e2e shard 2/3, iş 149936639445) ilk denemede ve yeniden denemede düştü; sonraki 9 ana dal koşusu yeşil. q-3d'nin listesinde değil. q-3d'ye eklensin mi (bakım işi olarak incelensin) yoksa yalnız izlensin mi? → 2026-12-13 cevaplandı (sağ kol, Bora'nın yetkisiyle): q-3d izleme listesine eklendi; bakim-1213 (#1311) main kırmızısını düzeltti.",
+    "2026-12-12 · tasarım incelemesi (yönetici 20261212-0905): hasat formunda seçili ekim satırı (HarvestForm.tsx harvest-chosen: <strong>ürün</strong><small>tarla</small>) 375 px'te «ΣπανάκιΚάτω Κάμπος» gibi arada boşluk/ayraç olmadan bitişik çiziliyor (yerel Chromium resmi; WebKit'te doğrulanmadı). Sıradaki hiçbir madde bunu kapsamıyor; dv-15'in (hasat formu ilk taşınan form) kapsamına mı eklensin, yoksa küçük bir hata maddesi mi açılsın? → 2026-12-13 cevaplandı (sağ kol, Bora'nın yetkisiyle): dv-15 tamam olduğu için ayrı küçük iş hata-166 açıldı.",
+    "2026-12-13 · test kararlılığı (yönetici 20261213-0606): account-wipe-two-tabs-143m.spec.ts:20 → q-3d izleme listesine eklendi (sağ kol, Bora'nın yetkisiyle)."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
