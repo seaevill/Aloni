@@ -43,7 +43,7 @@ for (const width of WIDTHS) {
       return {
         height: Math.max(document.documentElement.scrollHeight, document.body.scrollHeight),
         chips: chips.map((c) => {
-          const r = c.getBoundingClientRect(); const lock = c.querySelector('svg[data-icon="lock"]'); const mark = c.querySelector<HTMLElement>('[data-mark]'); const name = c.querySelector<HTMLElement>('[data-name]');
+          const r = c.getBoundingClientRect(); const lock = c.querySelector('svg[data-icon="lock"]'); const mark = c.querySelector<HTMLElement>('[data-mark]'); const name = c.querySelector<HTMLElement>('b');
           const lines = (e: HTMLElement | null) => (e ? Math.round(e.getBoundingClientRect().height / parseFloat(getComputedStyle(e).lineHeight)) : 0);
           return { text: c.innerText.replace(/\s+/g, ' '), top: Math.round(r.top + scrollY), h: Math.round(r.height), locked: lock !== null, lock: lock ? Math.round(lock.getBoundingClientRect().width) : 0, markLines: lines(mark), nameLines: lines(name),
             markBelowName: mark !== null && name !== null && mark.getBoundingClientRect().top >= name.getBoundingClientRect().bottom - 1, markInside: mark !== null && mark.getBoundingClientRect().right <= r.right && mark.getBoundingClientRect().left >= r.left };
@@ -117,7 +117,8 @@ test('«Κοπή»: the list is never drawn open before it folds (no layout shif
   await seasonDemo(page, 375);
   await page.getByTestId('cut-harvest').first().click();
   await expect(page.getByTestId('harvest-chosen')).toBeVisible();
-  await page.evaluate(() => new Promise<void>((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))));   // two frames after the chosen line: any later change has been drawn and recorded by the observer
+  let last = -1;   // no time window: wait until the observer has recorded the same number of pictures on two reads in a row
+  await expect.poll(async () => { const n = await page.evaluate(() => (window as unknown as { __open: number[] }).__open.length); const same = n === last; last = n; return same; }, { intervals: [150] }).toBe(true);
   const seen = await page.evaluate(() => (window as unknown as { __open: number[] }).__open);
   expect(seen.length, 'the chips were drawn').toBeGreaterThan(0);
   expect(seen, `visible chips in every picture: ${seen.join(',')}`).toEqual(seen.map(() => 0));

@@ -87,25 +87,25 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     return g.reason === 'running' && g.until ? t('harvest.chip.until', { d: formatDateTime(g.until) }) : t('harvest.chip.unknown');
   };
   /** hata-102: a chip whose text holds a date or a number («έως Πέμ 10 Δεκ, 09:00», «Ρόκα · Πέμ 26 Νοε») has an unbreakable «Πέμ 10 Δεκ,» unit wider than a half-row chip's text at 320 px, so the comma or the month broke off: tokens.css gives such a chip the whole row below 360 px (375 px keeps two to a row). */
-  const classOf = (p: Row): string => (isPlanned(p) || markOf(p) !== '' ? 'pick wide' : /\p{Nd}/u.test(labelOf(p)) ? 'pick dated' : 'pick');   // rk-5: a chip with a lock line takes the whole row (the lock and its date have a line of their own)
+  const classOf = (p: Row): string => (isPlanned(p) || markOf(p) ? 'pick wide' : /\p{Nd}/u.test(labelOf(p)) ? 'pick dated' : 'pick');   // rk-5: a chip with a lock line takes the whole row (the lock and its date have a line of their own)
   const mainFirst = (a: Row, b: Row): number => Number(text(b.status) === 'harvesting') - Number(text(a.status) === 'harvesting');
   const main = live.filter((p) => MAIN.has(text(p.status))).sort(mainFirst);
   const others = live.filter((p) => !MAIN.has(text(p.status)));
-  const freeNow = main.filter((p) => markOf(p) === '');      // rk-5: the plantings that can be cut come first; every one with a lock line (waiting, unknown, re-entry) goes below, with the other plantings
-  const lockedNow = main.filter((p) => markOf(p) !== '');
+  const freeNow = main.filter((p) => !markOf(p));      // rk-5: the plantings that can be cut come first; every one with a lock line (waiting, unknown, re-entry) goes below, with the other plantings
+  const lockedNow = main.filter(markOf);
   const preselected = useRef(false);
-  const pre = preselect !== undefined && settled ? live.find((x) => x.id === preselect) : undefined;
-  const preOk = pre !== undefined && !isPlanned(pre) && gateOf(String(preselect)).ok && !reiOf.has(text(pre.parcel_id));   // dv-24: the decision is the chip's own (markOf is '' only for a free planting without a re-entry line)
-  const cur = planting || (preOk && !preselected.current ? String(preselect) : '');   // rk-5: the first settled frame already shows the «Κοπή» planting (folded), the effect below only stores the choice: no frame with the list open
+  const pre = settled ? live.find((x) => x.id === preselect) : undefined;
+  const preOk = pre !== undefined && !isPlanned(pre) && gateOf(String(pre.id)).ok && !reiOf.has(text(pre.parcel_id));   // dv-24: the decision is the chip's own (markOf is '' only for a free planting without a re-entry line)
+  const cur = planting || (preOk && !preselected.current ? String(pre.id) : '');   // rk-5: the first settled frame already shows the «Κοπή» planting (folded), the effect below only stores the choice: no frame with the list open
   const chosen = live.find((p) => p.id === cur);
   useEffect(() => { if (preselect !== undefined && settled && !preselected.current) { preselected.current = true; if (preOk) setPlanting(preselect); } });   // once, after every read has answered
   /** `field`: the chip names its field itself («Ρόκα · Πευκάκια») because no parcel heading stands over it (the list below the free ones). */
-  const chip = (p: Row, field: boolean) => (
+  const chip = (p: Row, field: boolean) => { const mk = markOf(p); return (
     <button class={classOf(p)} key={p.id} data-testid="harvest-chip" disabled={isPlanned(p)} aria-pressed={planting === p.id} onClick={() => setPlanting(String(p.id))}>
       <CropIcon slug={slugOf(p)} size="var(--icon-sm)" />
-      <span><b data-name>{planting === p.id ? `${MARK.ok} ` : ''}{field ? t('spray.planting', { crop: labelOf(p), parcel: parcelOf(p) }) : labelOf(p)}</b>{markOf(p) ? <small data-mark><Icon name="lock" size="var(--icon-md)" />{markOf(p)}</small> : null}</span>
+      <span><b>{planting === p.id ? `${MARK.ok} ` : ''}{field ? t('spray.planting', { crop: labelOf(p), parcel: parcelOf(p) }) : labelOf(p)}</b>{mk ? <small data-mark><Icon name="lock" size="var(--icon-md)" />{mk}</small> : null}</span>
     </button>
-  );
+  ); };
   const picker = (list: Row[]) => [...new Set(list.map((p) => text(p.parcel_id)))].map((pid) => (
     <div key={pid}>
       <h3>{text(parcels.rows?.find((x) => x.id === pid)?.name)}</h3>
@@ -146,13 +146,13 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       <h2>{t('harvest.planting')}</h2>
       {savedLine && <p class="msg" role="status" data-testid="harvest-saved-line">{savedLine}</p>}
       {folded
-        ? <details class="fold pick-fold" data-testid="harvest-fold"><summary data-testid="harvest-chosen">{chosenLine}<span aria-hidden="true" class="chev" /></summary>{lists}</details>
+        ? <details class="fold pick-fold"><summary data-testid="harvest-chosen">{chosenLine}<span aria-hidden="true" class="chev" /></summary>{lists}</details>
         : lists}
       {failed > 0 && !planting && <p class="msg error" role="alert" tabIndex={-1} data-error data-testid="harvest-planting-error">{t('harvest.error.planting')}</p>}
       {!blocked && chosen && reiOf.has(text(chosen.parcel_id)) && <p class="badge blocked bi" role="status" data-testid="harvest-rei"><Icon name="lock" size="var(--icon-sm)" /> {reiNote}</p>}
       {wrongClock && <p class="badge blocked bi" role="alert" data-testid="harvest-clock-wrong"><Icon name="lock" size="var(--icon-sm)" /> {t('harvest.clock.wrong')}</p>}
       {blocked && <p class="badge blocked bi" role="alert" data-testid="harvest-blocked"><Icon name="lock" size="var(--icon-sm)" /> {reason}</p>}
-      {chosen && !folded && <p class="caption chosen-line" data-testid="harvest-chosen">{chosenLine}</p>}
+      {chosen && !folded && <p class="caption" data-testid="harvest-chosen">{chosenLine}</p>}
       <CrateCounter value={crates} onChange={setCrates} typed={!big} />
       {actorId === undefined && (
         <>
