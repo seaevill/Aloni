@@ -81,6 +81,7 @@ export function useBack(active: boolean, close: () => void, askIfDirty = false, 
   }, []);
   useEffect(() => {
     if (!(active && askIfDirty)) return undefined;
+    dirty.value = false;      // lp-13: the tap that OPENED the form (the «+», a menu row, a button) is not something unsaved: a form asks only after something is chosen or typed in it
     guarding.value += 1;
     return () => { guarding.value -= 1; };
   }, [active, askIfDirty]);
