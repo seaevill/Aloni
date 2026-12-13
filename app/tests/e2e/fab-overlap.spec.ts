@@ -73,3 +73,21 @@ test('escape attempt: a fixed box over only the last 30 % of the spray button an
   await over('[data-testid=loads-line]', true);
   expect((await coveredBy(page, '[data-testid=loads-line]', true)).length, 'the end of the last text line is covered').toBeGreaterThan(0);
 });
+
+// The middle of an element: a box 10 px wide in the middle of a long text line, and a 10 px tall band across the upper part of a tall button (both sit between any sample points; the check is an exact intersection).
+test('escape attempt: a 10 px box in the middle of the loads sentence and a 10 px band across the spray button are reported', async ({ page }) => {
+  await fixClock(page);
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.goto('/');
+  await openSettings(page);
+  await loadDemoAndSettle(page, 'demo-season-load');
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await expect(page.getByTestId('loads-line')).toBeVisible();
+  const put = (l: number, t: number, w: number, h: number) => page.evaluate(([a, b, c, d]) => { const x = document.createElement('div'); x.style.cssText = `position:fixed;z-index:30;left:${a}px;top:${b}px;width:${c}px;height:${d}px;background:#f0f`; document.body.append(x); return x; }, [l, t, w, h] as const);
+  const line = await page.evaluate(() => { const e = document.querySelector('[data-testid=loads-line]')!; const q = document.createRange(); q.selectNodeContents(e); const r = [...q.getClientRects()].sort((x, y) => y.width - x.width)[0]!; return { l: r.left, t: r.top, w: r.width, h: r.height }; });
+  await put(line.l + line.w * 0.32, line.t - 2, 10, line.h + 4);
+  expect((await coveredBy(page, '[data-testid=loads-line]', true)).length, 'a 10 px box in the middle of a long line').toBeGreaterThan(0);
+  const btn = (await page.getByTestId('spray-open').boundingBox())!;
+  await put(btn.x - 2, btn.y + btn.height * 0.2, btn.width + 4, 10);
+  expect((await coveredBy(page, '[data-testid=spray-open]')).length, 'a 10 px band across the upper part of the button').toBeGreaterThan(0);
+});
