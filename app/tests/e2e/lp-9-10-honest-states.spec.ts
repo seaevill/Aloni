@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { goTab, openSettings } from './helpers/tabs';
+import { goTab, openOrders, openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // lp-9 / lp-10 (safety display, «unknown is never empty»): (9) a sheet drew «no plantings to cut» / «no fields» while its rows were still on their way (`rows ?? []`, 80-200 ms on a real phone);
@@ -88,6 +88,10 @@ const noNone = async (page: Page, sheet: string): Promise<void> => {
   await expect(page.getByTestId(sheet).getByTestId('sheet-unreadable-read').getByTestId('error-state')).toBeVisible();
   await expect(page.getByTestId(sheet).getByTestId('sheet-why')).toHaveCount(0);
   await expect(page.getByTestId(sheet).getByTestId('sheet-loading')).toHaveCount(0);
+  // round 2 (Codex P2): the fact lines count too. A value drawn from a table nobody could read says «άγνωστο», never «no cut was written» / «no harvest recorded» / «nothing was cut»
+  const facts = await page.getByTestId(sheet).locator('.ds-fact-value').allInnerTexts();
+  for (const f of facts) expect(f, 'fact value').not.toMatch(/δεν έχει γραφτεί|δεν έχει καταγραφεί|καμία κοπή|δεν γράφτηκε/);
+  await expect(page.getByTestId(sheet)).not.toContainText(/Δεν είναι μηδέν|δεν έχει γραφτεί κοπή|δεν έχει καταγραφεί συγκομιδή/);
 };
 for (const table of ['plantings', 'parcels']) {
   test(`lp-9 failure path: «Για κοπή σήμερα» with ${table} unreadable shows the error band, never «no plantings to cut»`, async ({ page }) => {
@@ -127,4 +131,35 @@ test('lp-9 failure path: a crop sheet with plantings unreadable shows the error 
   await breakTable(page, 'plantings'); await page.reload();
   await expect(page.getByTestId('sheet-crop')).toBeVisible();
   await noNone(page, 'sheet-crop');
+});
+
+for (const table of ['job_harvest', 'plantings']) {
+  test(`lp-9 failure path (round 2): a crop sheet with ${table} unreadable says «άγνωστο» in its fact lines, not «no cut written» / «no harvest recorded»`, async ({ page }) => {
+    await seasonDemo(page);
+    await page.locator('nav.tabs [data-tab="crops"]').click();
+    await page.getByTestId('kpi-crops').click();
+    await page.getByTestId('sheet-crops').locator('button.ds-row').first().click();
+    await expect(page.getByTestId('sheet-crop').locator('.ds-fact-value').first()).toBeVisible();
+    await breakTable(page, table); await page.reload();
+    await expect(page.getByTestId('sheet-crop')).toBeVisible();
+    await noNone(page, 'sheet-crop');
+    await expect(page.getByTestId('sheet-crop').locator('.ds-fact-value').filter({ hasText: 'άγνωστο' }).first()).toBeVisible();
+  });
+}
+test('lp-9 failure path (round 2): the crates sheet with job_harvest unreadable shows the error band, no total, never «nothing was cut»', async ({ page }) => {
+  await seasonDemo(page);
+  await openOrders(page, 'store');
+  await page.getByTestId('today-cut7-big').click();
+  await expect(page.getByTestId('sheet-crates').locator('.ds-bignum-value')).toHaveText(/\d/);   // control: readable, a number
+  await breakTable(page, 'job_harvest'); await page.reload();
+  await expect(page.getByTestId('sheet-crates')).toBeVisible();
+  await noNone(page, 'sheet-crates');
+  await expect(page.getByTestId('sheet-crates').locator('.ds-bignum-value')).not.toHaveText(/^\d+$/);
+});
+test('lp-9 failure path (round 2): Σήμερα with the jobs table unreadable says no «no jobs» line (error band instead)', async ({ page }) => {
+  await seasonDemo(page);
+  await breakTable(page, 'jobs');
+  await goTab(page, 'more'); await goTab(page, 'today');
+  await expect(page.getByTestId('error-state')).toBeVisible();
+  await expect(page.getByTestId('jobs-none')).toHaveCount(0);
 });

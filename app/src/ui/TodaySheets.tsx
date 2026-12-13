@@ -32,7 +32,7 @@ const cropRowOf = (crops: Row[] | null, slug: string | undefined): Row | undefin
 /** «Κλούβες 7 / 28 ημ.»: the logged harvests that add up to the number, newest first; counts nobody can read are listed apart. */
 export function CratesSheet({ id, close }: SheetProps) {
   const harvests = useRows('job_harvest'); const plantings = useRows('plantings'); const parcels = useRows('parcels'); const crops = useRows('crops');
-  const days = id === '28' ? 28 : 7;
+  const days = id === '28' ? 28 : 7; const bad = anyFailed(harvests, plantings, parcels, crops);   // lp-9 (round 2): a total drawn from a table nobody could read is not «nothing was cut»: the error band, no total, no rows, no «none» line
   const loaded = [harvests, plantings, parcels, crops].every((r) => r.rows !== null || r.failed);   // hata-78: until the rows are in, the sheet says nothing about them (it used to claim «unknown, not zero» for a frame)
   const tbl = harvestTable(harvests.rows ?? [], plantings.rows ?? [], parcels.rows ?? [], crops.rows ?? [], new Date().toISOString(), days);
   const line = (l: HarvestLine) => {
@@ -42,11 +42,12 @@ export function CratesSheet({ id, close }: SheetProps) {
   return (
     <DetailSheet heading={t(days === 28 ? 'ui.sheet.crates28' : 'ui.sheet.crates7')} icon={<Icon name="crate" />} onClose={close} testid="sheet-crates">
       {!loaded && <Loading />}
-      {loaded && <StatTile caption={t('ui.sheet.crates.total')} value={tbl.total === undefined ? undefined : formatQty(tbl.total)} />}
-      {loaded && tbl.total === undefined && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crates.none')}</p>}
-      {loaded && tbl.rows.map(line)}
-      {loaded && tbl.unreadable.length > 0 && <p class="ds-muted" data-testid="sheet-unreadable">{t('ui.sheet.crates.unreadable', { n: formatQty(tbl.unreadable.length) })}</p>}
-      {loaded && tbl.unreadable.map(line)}
+      {loaded && <StatTile caption={t('ui.sheet.crates.total')} value={bad || tbl.total === undefined ? undefined : formatQty(tbl.total)} />}
+      {bad && <Bad />}
+      {loaded && !bad && tbl.total === undefined && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crates.none')}</p>}
+      {loaded && !bad && tbl.rows.map(line)}
+      {loaded && !bad && tbl.unreadable.length > 0 && <p class="ds-muted" data-testid="sheet-unreadable">{t('ui.sheet.crates.unreadable', { n: formatQty(tbl.unreadable.length) })}</p>}
+      {loaded && !bad && tbl.unreadable.map(line)}
       {days === 7 && <ListRow heading={t('ui.sheet.crates28')} onClick={() => openSheet('crates', '28')} testid="crates-28-open" />}
     </DetailSheet>
   );
@@ -121,13 +122,13 @@ export function CropSheet({ id, close }: SheetProps) {
   return (
     <DetailSheet heading={nameOf(crop)} icon={<CropIcon slug={String(crop.slug)} size="calc(var(--tile) - var(--sp-16))" />} onClose={close} testid="sheet-crop">
       {!loaded && <Loading />}
-      {loaded && <SheetFact name={t('ui.sheet.crop.today')} value={s.today === undefined ? undefined : formatQty(s.today)} unknown={t('ui.sheet.crop.today.none')} />}
-      {loaded && <SheetFact name={t('ui.sheet.crop.logged')} value={s.logged === undefined ? undefined : formatQty(s.logged)} unknown={t('ui.sheet.crop.logged.none')} />}
+      {loaded && <SheetFact name={t('ui.sheet.crop.today')} value={bad || s.today === undefined ? undefined : formatQty(s.today)} unknown={bad ? t('ui.unknown') : t('ui.sheet.crop.today.none')} />}
+      {loaded && <SheetFact name={t('ui.sheet.crop.logged')} value={bad || s.logged === undefined ? undefined : formatQty(s.logged)} unknown={bad ? t('ui.unknown') : t('ui.sheet.crop.logged.none')} />}
       <TargetBlock cropId={id} />
       <h3>{t('ui.sheet.crop.plantings')}</h3>
       {bad && <Bad />}
       {loaded && !bad && s.plantings.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.crop.plantings.none')}</p>}
-      {loaded && s.plantings.map((p) => <ListRow key={p.id} heading={p.parcel === '' ? t('ui.unknown') : p.parcel} meta={p.area === '' ? t('ui.sheet.area.unknown') : formatArea(p.area)} onClick={() => openSheetFrom('planting', p.id, { kind: 'crop', id })} />)}   {/* hata-46: a row you can tap opens the planting sheet */}
+      {loaded && !bad && s.plantings.map((p) => <ListRow key={p.id} heading={p.parcel === '' ? t('ui.unknown') : p.parcel} meta={p.area === '' ? t('ui.sheet.area.unknown') : formatArea(p.area)} onClick={() => openSheetFrom('planting', p.id, { kind: 'crop', id })} />)}   {/* hata-46: a row you can tap opens the planting sheet */}
     </DetailSheet>
   );
 }
