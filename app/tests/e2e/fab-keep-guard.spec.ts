@@ -1,3 +1,4 @@
+import { coveredBy, maxScroll, plusState, scrollTo } from './helpers/bar-plus';
 import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 
@@ -81,62 +82,25 @@ for (const layout of ['today', 'b'] as const) for (const fixture of ['unsigned',
   });
 }
 
-// The «+» covers the cut chips (data-fab-keep="chip") as little as the page allows: «minimise, not avoid» (the plus is the only path to Παρατήρηση and the page scrolls under it). It covers a chip only on
-// a step where no spot clears every other marked box. Before the flush spots and the chip tier (9b0ac6e) the plus touched a chip on 9 of 56 steps at 320 px; measured now (Chromium, 2026-12-03):
-// 0 steps at 320 px in both fixtures, 0 at 375 px unsigned, 2 of 54 at 375 px signed (8% of the plus). The bounds leave room for WebKit's text metrics, and are 7% of a walk, not 16%.
-const CHIP_STEPS: Record<number, number> = { 320: 4, 375: 4 };      // the most scroll steps (of the whole walk, 50-65) on which the plus may touch a cut chip
-const CHIP_AREA = 0.25;                                             // and the most of the plus's own area that chips may take on any one step
+// Guard 2 (rewritten for rk-1 b). The old guard forced the floating plus into a «no free spot» wall and bounded how much of a cut chip it could cover (≤4 steps, ≤25 % of the plus): «minimise, not avoid».
+// With the plus in the sticky title bar there is no fallback and nothing to minimise: the claim is the strict one. At every scroll step NOTHING sits on a safety text line, a chip, a badge or a wait ring of Σήμερα (each has itself on top at its centre),
+// and the plus is in the bar and reachable. Both fixtures, 320 and 375 px, the held group open so the chips are on screen.
 const NEVER = ['urgent', 'rei-line', 'today-held', 'wait-ring', 'cut-late', 'cut-source', 'cut-source-manual'];
-
 for (const fixture of ['unsigned', 'signed'] as const) for (const width of [320, 375]) {
-  test(`with no free spot the plus never covers a safety line and covers the cut chips at most ${CHIP_STEPS[width]} steps, ${fixture} fixture (${width} px)`, async ({ page }) => {
+  test(`nothing ever sits on a safety line or a cut chip, ${fixture} fixture (${width} px)`, async ({ page }) => {
     await load(page, width, 'today', fixture);
-    // the page's own marked buttons are unmarked and ONE box covers the whole plus column above the tab bar: no free spot anywhere, the fallback decides
-    await page.evaluate(() => {
-      document.querySelectorAll('[data-fab-yield]').forEach((e) => e.removeAttribute('data-fab-yield'));
-      const f = document.querySelector('[data-testid=quick-open]') as HTMLElement; f.style.removeProperty('--fab-dy'); const r = f.getBoundingClientRect();
-      const tab = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
-      const d = document.createElement('div'); d.id = 'h103-wall'; d.setAttribute('data-fab-yield', '');
-      d.style.cssText = `position:fixed;z-index:1;left:${r.left - 8}px;width:${r.width + 16}px;top:0;height:${tab}px;pointer-events:none`;
-      document.body.append(d);
-      window.dispatchEvent(new Event('resize'));
-    });
-    await expect(page.getByTestId('quick-open')).toHaveAttribute('data-fab-over', /.*/);   // placed against the wall (not the stale placement from before it)
-    let steps = 0; let clear = 0; let chipSteps = 0; let chipMax = 0; const touched: string[] = []; const seen = new Set<string>();
+    const max = await maxScroll(page);
+    let steps = 0; const seen = new Set<string>();
     for (let y = 0; ; y += 40) {
-      await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); window.dispatchEvent(new Event('resize')); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), y);
-      await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight)).toBe(true);
-      const s = await page.evaluate(() => {
-        const f = document.querySelector('[data-testid=quick-open]')!; const a = f.getBoundingClientRect(); const vh = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
-        const hit = [...document.querySelectorAll('[data-fab-keep]')].map((e) => ({ id: e.getAttribute('data-testid') ?? e.className, r: e.getBoundingClientRect() }))
-          .filter(({ r }) => r.width > 0 && r.height > 0 && r.left < a.right && a.left < r.right && r.top < a.bottom && a.top < r.bottom && r.bottom > 0 && r.top < vh);
-        const share = hit.filter((h) => h.id === 'cut-line').reduce((n, { r }) => n + Math.max(0, Math.min(a.right, r.right) - Math.max(a.left, r.left)) * Math.max(0, Math.min(a.bottom, r.bottom) - Math.max(a.top, r.top)), 0) / (a.width * a.height);
-        const present = [...document.querySelectorAll('[data-fab-keep]')].map((e) => e.getAttribute('data-testid') ?? '');
-        return { hit: hit.map((h) => h.id), share, present, over: f.hasAttribute('data-fab-over'), live: getComputedStyle(f).visibility !== 'hidden', max: document.documentElement.scrollHeight - innerHeight };
-      });
-      expect(s.over, `scroll ${y}: the fallback is in use`).toBe(true);
-      expect(s.live, `scroll ${y}: the plus is visible`).toBe(true);
-      steps += 1; if (s.hit.length === 0) clear += 1; else touched.push(`${y}:${[...new Set(s.hit)].join('+')}`);
-      s.present.forEach((p) => seen.add(p));
-      if (s.hit.includes('cut-line')) chipSteps += 1; chipMax = Math.max(chipMax, s.share);
-      for (const n of NEVER) expect(s.hit.filter((h) => h === n), `scroll ${y}: the plus covers «${n}»`).toEqual([]);
-      if (y >= s.max) break;
+      await scrollTo(page, Math.min(y, max));
+      expect(await coveredBy(page, '[data-fab-keep]', true), `scroll ${y}: something sits on a marked safety text`).toEqual([]);
+      expect(await coveredBy(page, '.badge, .chip, .ds-chip, .ds-ring'), `scroll ${y}: something sits on a badge, chip or ring`).toEqual([]);
+      const p = await plusState(page); expect(p.inBar && p.hit && p.visible, `scroll ${y}: the plus is in the bar and reachable`).toBe(true);
+      (await page.evaluate(() => [...document.querySelectorAll('[data-fab-keep]')].map((e) => e.getAttribute('data-testid') ?? ''))).forEach((n) => seen.add(n));
+      steps += 1;
+      if (y >= max) break;
     }
-    test.info().annotations.push({ type: 'fallback', description: `${width}px ${fixture}: ${clear}/${steps} scroll steps clear of every marked box; cut chips touched on ${chipSteps} steps (most of the plus's area: ${chipMax.toFixed(2)}); ${touched.join(' ') || 'none'}` });
-    console.log(`FALLBACK ${width}px ${fixture} (Σήμερα): ${clear}/${steps} steps clear of every data-fab-keep box; cut-line touched on ${chipSteps} steps, at most ${(chipMax * 100).toFixed(0)}% of the plus; minimum overlap at ${touched.join(' ') || 'none'}`);
-    for (const n of MUST.today[fixture].filter((i) => NEVER.includes(i))) expect(seen.has(n), `the walk met «${n}» (else the «never covers» check above proves nothing)`).toBe(true);
-    expect(chipSteps, `the plus touches a cut chip on ${chipSteps} of ${steps} steps (minimise, not avoid: the plus is the only path to Παρατήρηση and the page scrolls under it)`).toBeLessThanOrEqual(CHIP_STEPS[width]!);
-    expect(chipMax, 'the most of the plus a cut chip covers').toBeLessThanOrEqual(CHIP_AREA);
-  });
-}
-
-for (const width of [320, 375]) {
-  test(`?today=b: the floating plus is not drawn, and «Καταγραφή» opens the same add list (${width} px)`, async ({ page }) => {
-    await load(page, width, 'b', 'signed');
-    const drawn = await page.getByTestId('quick-open').evaluate((e) => { const b = e.getBoundingClientRect(); return getComputedStyle(e).display !== 'none' && b.width > 0; });
-    console.log(`FALLBACK ${width}px (?today=b): the floating plus is ${drawn ? 'DRAWN' : 'not drawn (today-b.css: display none)'}; the marked lines are guarded by the marks test`);
-    expect(drawn, 'the floating plus is not drawn on ?today=b: if it is, walk it like Σήμερα (add the layout to the fallback loop above)').toBe(false);
-    await page.getByTestId('b-add').click();
-    await expect(page.getByTestId('quick-observe')).toBeVisible();   // Παρατήρηση stays one tap from the first screen
+    expect(steps, 'the whole page was walked').toBeGreaterThan(5);
+    for (const n of MUST.today[fixture].filter((i) => NEVER.includes(i))) expect(seen.has(n), `the walk met «${n}» (else the check above proves nothing)`).toBe(true);
   });
 }

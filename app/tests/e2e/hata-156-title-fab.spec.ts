@@ -3,10 +3,11 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { coveredBy, plusState } from './helpers/bar-plus';
 
 // hata-156 (#1213 guard NITs; guard RED on #1222 round 1): in Daylight mode («Φως ημέρας», text 112.5 %) at 320 px, season Demo, page scrolled (the sticky bar then shows the title, the «ΕΠΙΔΕΙΞΗ» chip and the buttons):
 //   (a) the title is never broken inside its word; (b) the page never scrolls sideways and nothing in the bar leaves the screen (the first fix pushed the buttons off: +3 px on Σήμερα, +46 px on Χωράφια);
-//   (c) the chip stays visible (it is what tells the Demo from the real data); (d) the «+» covers no text of the «Χωρίς φύτευση» line.
+//   (c) the chip stays visible (it is what tells the Demo from the real data); (d) (rk-1 b) the «+», now in the bar, is on screen, reachable and touches neither the title nor the chip, and nothing sits on the «Χωρίς φύτευση» text.
 // Every scroll position (step 40 px) of Σήμερα and Χωράφια is measured.
 test.use({ viewport: { width: 320, height: 700 } });
 
@@ -51,23 +52,23 @@ async function sweep(page: Page, withFab: boolean): Promise<number> {
     expect(m.titleOver, `the title is wider than its box (scrolled to ${y})`).toBeLessThanOrEqual(0);
     if (m.chipShown) { chipSeen += 1; expect(m.chipText, 'the Demo chip keeps its word').not.toBe(''); }
     if (withFab) {
-      const hits = await page.evaluate(() => {
-        const f = document.querySelector('[data-testid=quick-open]')!.getBoundingClientRect();
-        const out: string[] = [];
-        const w = document.createTreeWalker(document.querySelector('[data-testid=cut-empty]')!, NodeFilter.SHOW_TEXT);
-        for (let n = w.nextNode(); n; n = w.nextNode()) {
-          const r = document.createRange(); r.selectNodeContents(n);
-          for (const q of r.getClientRects()) if (q.width > 0 && q.height > 0 && q.left < f.right && f.left < q.right && q.top < f.bottom && f.top < q.bottom) out.push(`«${(n.textContent ?? '').trim().slice(0, 40)}»`);
-        }
+      const pl = await plusState(page);   // rk-1 b: the plus is the third button of the bar: it must fit on a 320 px Daylight screen without touching the title or the chip
+      expect(pl.inBar && pl.onScreen && pl.hit && pl.visible, `the plus is in the bar, on screen and reachable (scrolled to ${y}): ${JSON.stringify(pl)}`).toBe(true);
+      const clash = await page.evaluate(() => {
+        const f = document.querySelector('[data-testid=quick-open]')!.getBoundingClientRect(); const out: string[] = [];
+        const title = document.querySelector('main h1.ds-appbar-title')!; const chip = document.querySelector('.ds-appbar-chip');
+        const rg = document.createRange(); rg.selectNodeContents(title);
+        for (const q of [...rg.getClientRects(), ...(chip ? [chip.getBoundingClientRect()] : [])]) if (q.width > 0 && q.height > 0 && q.left < f.right && f.left < q.right && q.top < f.bottom && f.top < q.bottom) out.push('title or chip');
         return out;
       });
-      expect(hits, `the «+» covers the «Χωρίς φύτευση» text (scrolled to ${y})`).toEqual([]);
+      expect(clash, `the plus sits on the title or the chip (scrolled to ${y})`).toEqual([]);
+      expect(await coveredBy(page, '[data-testid=cut-empty]', true), `something sits on the «Χωρίς φύτευση» text (scrolled to ${y})`).toEqual([]);
     }
   }
   return chipSeen;
 }
 
-test('Daylight mode at 320 px, Σήμερα: title whole, no sideways scroll, chip kept, the «+» off the «Χωρίς φύτευση» text', async ({ page }) => {
+test('Daylight mode at 320 px, Σήμερα: title whole, no sideways scroll, chip kept, the «+» in the bar clear of title and chip, nothing on the «Χωρίς φύτευση» text', async ({ page }) => {
   await daylight(page, 'today');
   await expect(page.getByTestId('cut-empty')).toBeAttached();   // the Demo has fields without a planting
   const top = await bar(page);

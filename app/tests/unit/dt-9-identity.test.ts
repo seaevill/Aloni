@@ -46,6 +46,5 @@ describe('dt-9: status bar, splash and landscape notch', () => {
       expect(rule(sel), sel).toMatch(/safe-area-inset-left/);
       expect(rule(sel), sel).toMatch(/safe-area-inset-right/);
     }
-    expect(rule('.quick-fab {')).toMatch(/right:max\(var\(--sp-16\), env\(safe-area-inset-right\)\)/);      // the button sits at the right edge only
   });
 });

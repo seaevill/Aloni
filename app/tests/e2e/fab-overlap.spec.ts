@@ -2,15 +2,15 @@ import { expect, test } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { coveredBy, maxScroll, plusState, scrollTo } from './helpers/bar-plus';
 
-// hata-2: the floating «＋» on Σήμερα must never sit on top of the page's own buttons (spray, harvest, plan a job) while it can be tapped.
-// Walk the whole page from top to bottom: at every scroll step the «＋» is either out of the way hops clear of them; its rectangle never meets any of those buttons.
-// hata-39: in CI WebKit the page is not always placed for the new scroll position two animation frames after window.scrollTo (measured only as «not placed after the scroll, placed 300 ms later»; the cause was not isolated, the page height changing during the walk, 2134 vs 2200, may also play a part).
-// The app says what it placed the plus for (data-fab-for = scroll position:page height); a step is measured only once that matches the page as it is in the same instant, within the expect timeout.
-// Nothing is loosened: every step still has to show no overlap. At rest the plus always matches the page; the only gap is the frame(s) between a scroll and the app's reaction to it.
+// hata-2 / hata-4 / hata-43 (rewritten for rk-1 b, the «＋» moved into the sticky title bar): nothing may sit on top of the page's own buttons (spray, harvest, plan a job) or of the text of the register line, the «Για κοπή σήμερα» header
+// and the loads sentence while they are on screen. Walk the whole page from top to bottom: at every scroll step the plus is in the bar (never floating over the page) and every one of those has itself on top at its centre.
+// The old hop machinery (data-fab-for, data-fab-yield) is gone: there is nothing left to place.
 const OWN = ['spray-open', 'harvest-open', 'job-open'];
+const TEXT = ['today-register', 'cut-head', 'loads-line'];
 for (const width of [320, 375, 390]) {
-  test(`the plus never covers the spray / harvest / job buttons while visible (${width} px)`, async ({ page }) => {
+  test(`nothing covers the spray / harvest / job buttons and the plus stays in the bar (${width} px)`, async ({ page }) => {
     await page.setViewportSize({ width, height: 667 });
     await page.goto('/');
     await openSettings(page);
@@ -18,38 +18,23 @@ for (const width of [320, 375, 390]) {
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
     await expect(page.getByTestId('harvest-open')).toBeAttached();
-    const state = () => page.evaluate((ids) => {
-      const settled = document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight;   // hata-39: the app has placed the plus for the page as it is right now
-      const box = (e: Element) => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
-      const fab = document.querySelector('[data-testid=quick-open]')!;
-      const cs = getComputedStyle(fab);
-      const live = cs.visibility !== 'hidden' && cs.display !== 'none' && cs.pointerEvents !== 'none' && Number(cs.opacity) > 0;
-      const f = box(fab);
-      const hit = ids.filter((id) => { const e = document.querySelector(`[data-testid=${id}]`); if (!e) return false; const r = box(e); return r.l < f.r && f.l < r.r && r.t < f.b && f.t < r.b; });
-      const tab = document.querySelector('nav.tabs')!.getBoundingClientRect();
-      const placed = f.t >= 0 && f.b <= tab.top && f.r <= innerWidth;   // on screen and never under the tab bar
-      return { settled, live, placed, hit, at: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight };
-    }, OWN);
-    const first = await state();
-    expect(first.live, 'the plus is there when the page opens').toBe(true);
-    let sawLive = 0;
+    const max = await maxScroll(page);
+    let steps = 0;
     for (let y = 0; ; y += 24) {
-      await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), y);   // two frames: the page reacts to the scroll
-      let s = await state();
-      await expect.poll(async () => { s = await state(); return s.settled; }, `scroll ${y}: the plus is placed for the page as it is now`).toBe(true);
-      expect(s.live && s.hit.length > 0 ? s.hit : [], `scroll ${s.at}: the visible plus covers`).toEqual([]);
-      expect(s.placed, `scroll ${s.at}: the plus is on screen above the tab bar`).toBe(true);
-      if (s.live) sawLive++;
-      if (y >= s.max) { expect(s.live, 'the plus is back at the page end').toBe(true); break; }
+      await scrollTo(page, Math.min(y, max));
+      const p = await plusState(page);
+      expect(p.inBar && p.position !== 'fixed' && p.onScreen && p.hit && p.visible, `scroll ${y}: the plus is in the bar, on screen and reachable (${JSON.stringify(p)})`).toBe(true);
+      expect(await coveredBy(page, OWN.map((id) => `[data-testid=${id}]`).join(', ')), `scroll ${y}: something sits on a page button`).toEqual([]);
+      steps++;
+      if (y >= max) break;
     }
-    expect(sawLive, 'the plus stays reachable on most of the page').toBeGreaterThan(20);
+    expect(steps, 'the whole page was walked').toBeGreaterThan(20);
   });
 }
 
-// hata-4 / hata-43: the same walk for the TEXT of the page's own «Αρχείο ψεκασμών …» line (ar-2b), the «Για κοπή σήμερα · N φυτεύσεις» header (dv-8) and the loads sentence «Για αύριο λείπουν N κλούβες …» (dl-1): the visible plus never meets a text box of any of them (season Demo, fixed clock).
-const TEXT = ['today-register', 'cut-head', 'loads-line'];
+// hata-4 / hata-43: the same walk for the TEXT of the page's own «Αρχείο ψεκασμών …» line (ar-2b), the «Για κοπή σήμερα · N φυτεύσεις» header (dv-8) and the loads sentence: every drawn line of them has itself on top.
 for (const width of [320, 375, 390]) {
-  test(`the plus never covers the register line or the «Για κοπή σήμερα» header text while visible (${width} px)`, async ({ page }) => {
+  test(`nothing covers the register line, the «Για κοπή σήμερα» header text or the loads sentence (${width} px)`, async ({ page }) => {
     await fixClock(page);
     await page.setViewportSize({ width, height: 667 });
     await page.goto('/');
@@ -58,37 +43,23 @@ for (const width of [320, 375, 390]) {
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
     for (const id of TEXT) await expect(page.getByTestId(id), `${id} is on the page`).toBeAttached();
-    const state = () => page.evaluate((ids) => {
-      const settled = document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight;   // hata-39: the app has placed the plus for the page as it is right now
-      const fab = document.querySelector('[data-testid=quick-open]')!;
-      const cs = getComputedStyle(fab);
-      const live = cs.visibility !== 'hidden' && cs.display !== 'none' && cs.pointerEvents !== 'none' && Number(cs.opacity) > 0;
-      const f = fab.getBoundingClientRect();
-      const hit: string[] = [];
-      for (const id of ids) {
-        const e = document.querySelector(`[data-testid=${id}]`);
-        if (!e) continue;
-        const w = document.createTreeWalker(e, NodeFilter.SHOW_TEXT);
-        for (let n = w.nextNode(); n; n = w.nextNode()) {
-          if (!n.textContent || n.textContent.trim() === '') continue;
-          const rg = document.createRange();
-          rg.selectNodeContents(n);
-          for (const r of Array.from(rg.getClientRects())) if (r.width > 0 && r.left < f.right && f.left < r.right && r.top < f.bottom && f.top < r.bottom) hit.push(`${id}: «${n.textContent.trim()}»`);
-        }
-      }
-      const tab = document.querySelector('nav.tabs')!.getBoundingClientRect();
-      return { settled, live, hit, placed: f.top >= 0 && f.bottom <= tab.top, at: Math.round(scrollY), max: document.documentElement.scrollHeight - innerHeight };
-    }, TEXT);
-    let sawLive = 0;
+    const max = await maxScroll(page);
     for (let y = 0; ; y += 24) {
-      await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), y);
-      let s = await state();
-      await expect.poll(async () => { s = await state(); return s.settled; }, `scroll ${y}: the plus is placed for the page as it is now`).toBe(true);
-      expect(s.live && s.hit.length > 0 ? s.hit : [], `scroll ${s.at}: the visible plus covers text`).toEqual([]);
-      expect(s.placed, `scroll ${s.at}: the plus is on screen above the tab bar`).toBe(true);
-      if (s.live) sawLive++;
-      if (y >= s.max) break;
+      await scrollTo(page, Math.min(y, max));
+      expect(await coveredBy(page, TEXT.map((id) => `[data-testid=${id}]`).join(', '), true), `scroll ${y}: something sits on the text`).toEqual([]);
+      if (y >= max) break;
     }
-    expect(sawLive, 'the plus stays reachable on most of the page').toBeGreaterThan(20);
   });
 }
+
+// Escape attempt (the old guards had none against a regression): a floating plus put back over the page IS caught by the same check.
+test('escape attempt: a fixed box over the spray button is reported as covering it', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 667 });
+  await page.goto('/');
+  await openSettings(page);
+  await page.locator('main button.btn').first().click();
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await expect(page.getByTestId('spray-open')).toBeVisible();
+  await page.evaluate(() => { const r = document.querySelector('[data-testid=spray-open]')!.getBoundingClientRect(); const d = document.createElement('div'); d.style.cssText = `position:fixed;z-index:6;left:${r.left}px;top:${r.top}px;width:${r.width}px;height:${r.height}px`; document.body.append(d); });
+  expect((await coveredBy(page, '[data-testid=spray-open]')).length).toBeGreaterThan(0);
+});
