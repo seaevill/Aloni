@@ -49,14 +49,14 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     await expect(tile.locator('figcaption')).toHaveText(T[lang].logged);
   });
 
-  test(`escape attempt (${lang}): the Κοπή block never says «ready» or «must be cut»; at 320 px nothing overflows and the loads line stays a block of at most four lines (56–112 px; rk-1: it names up to five crops)`, async ({ page }) => {
+  test(`escape attempt (${lang}): the Κοπή block never says «ready» or «must be cut»; at 320 px nothing overflows and the loads line stays one line-block of 56–72 px (rk-1: under 360 px it keeps two crops and «και N ακόμα»)`, async ({ page }) => {
     await seasonDemo(page, lang, 320);
     const text = (await page.getByTestId('cut-today').innerText()).toLowerCase();
     expect(text, 'the app does not know ripeness').not.toMatch(/hazır|ready|έτοιμ|να κοπούν|must|gerek|lazım/);
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, line: document.querySelector('[data-testid="loads-line"]')!.getBoundingClientRect().height }));
     expect(m.sw, 'no horizontal scroll at 320 px').toBeLessThanOrEqual(m.cw);
     expect(m.line).toBeGreaterThanOrEqual(56);
-    expect(m.line).toBeLessThanOrEqual(112);
+    expect(m.line).toBeLessThanOrEqual(72);
     const badge = (await page.getByTestId('today-held').locator('.badge').boundingBox())!;
     expect(badge.x + badge.width, 'the held badge stays inside the screen').toBeLessThanOrEqual(320);
   });
