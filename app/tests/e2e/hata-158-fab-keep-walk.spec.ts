@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
-import { coveredBy } from './helpers/bar-plus';
+import { coveredBy, plusState } from './helpers/bar-plus';
 
 // hata-158 (guard NIT 3 of #1227): QuickAdd.tsx says everything that states a REI / PHI / wait / «άγνωστο» state carries data-fab-keep, but the boxes were read only in the «no free spot» fallback (data-fab-over).
 // On the normal hop the «+» could land on the held-planting row (today-held) and its «blocked» badge, the cut chips (cut-line), the wait rings and the cut-source text (on main too).
@@ -42,7 +42,7 @@ async function load(page: Page, width: number, sun: boolean, fixture: Fixture, g
   if (groupOpen) await page.getByTestId('cut-held-group').evaluate((d) => { (d as HTMLDetailsElement).open = true; });
 }
 
-/** What of the marked elements something sits on right now: a drawn text line, or a badge / chip / ring box (the marks are looked at by their centre). rk-1 b1: shared helper, same walk. */
+/** What of the marked elements something sits on right now: a drawn text line, or a badge / chip / ring box (the marks are looked at by their own centre). */
 const covered = async (page: Page) => {
   const out = [...await coveredBy(page, '[data-fab-keep]', true), ...await coveredBy(page, MARKS)];
   const names = await page.evaluate(() => [...new Set([...document.querySelectorAll('section.today [data-fab-keep]')].map((e) => e.getAttribute('data-testid') ?? e.className))]);
@@ -50,17 +50,17 @@ const covered = async (page: Page) => {
 };
 
 for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const fixture of ['shipped', 'unsigned'] as const) for (const groupOpen of [false, true]) {
-  test(`the «+» at rest covers no safety text line or mark (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels${groupOpen ? ', held group open' : ''})`, async ({ page }) => {
+  test(`nothing sits on a safety text line or mark, the plus is in the bar (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels${groupOpen ? ', held group open' : ''})`, async ({ page }) => {
     await load(page, width, sun, fixture, groupOpen);
     const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
     const met = new Set<string>(); let steps = 0;
     for (let y = 0; ; y += 40) {
       const to = Math.min(y, max);
       await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), to);
-      await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight), `scroll ${to}: placed`).toBe(true);
       const c = await covered(page);
       for (const n of c.names) met.add(n);
       expect(c.out, `scroll ${to}: something sits on a safety text or mark`).toEqual([]);
+      const pl = await plusState(page); expect(pl.inBar && pl.hit && pl.visible, `scroll ${to}: the plus is in the bar and reachable`).toBe(true);
       steps++;
       if (y >= max) break;
     }

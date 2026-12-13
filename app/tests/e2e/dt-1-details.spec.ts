@@ -65,7 +65,7 @@ test('42: the last row of a list has no divider under it', async ({ page }) => {
     seen += r.n; expect(r.bad, where).toBe(0);
   };
   await check('today');
-  await page.locator('.quick-fab').click();
+  await page.getByTestId('quick-open').click();
   await expect(page.locator('.ds-sheet')).toBeVisible();
   await check('quick-add');
   await page.keyboard.press('Escape');

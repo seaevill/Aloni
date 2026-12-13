@@ -13,7 +13,7 @@ async function demo(page: Page): Promise<void> {
 
 /** Visible surfaces (a drop shadow: what makes a card look like a card) that sit inside another one: a card in a card. */
 const nested = (page: Page): Promise<string[]> => page.evaluate(() => {
-  const surface = (e: Element): boolean => { if (e.matches('.btn, .seg button, .badge, .chip, .quick-fab, .counter button')) return false; const cs = getComputedStyle(e); return cs.boxShadow !== 'none' && cs.display !== 'none'; };
+  const surface = (e: Element): boolean => { if (e.matches('.btn, .seg button, .badge, .chip, .quick-btn, .counter button')) return false; const cs = getComputedStyle(e); return cs.boxShadow !== 'none' && cs.display !== 'none'; };
   const out: string[] = [];
   for (const e of document.querySelectorAll('main *')) {
     if (!surface(e)) continue;
@@ -57,7 +57,7 @@ test('43: the same role has the same weight: parcel, worker and crop names are a
 
 test('44: choice chips start-align their text in the job form', async ({ page }) => {
   await demo(page);
-  await page.locator('.quick-fab').click();
+  await page.getByTestId('quick-open').click();
   await page.getByTestId('quick-job').click();
   const chip = page.locator('main .seg button').first();
   await expect(chip).toBeVisible();

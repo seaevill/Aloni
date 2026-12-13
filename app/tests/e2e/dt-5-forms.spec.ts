@@ -13,7 +13,7 @@ async function demo(page: Page): Promise<void> {
 const openSpray = async (page: Page): Promise<void> => { await page.getByTestId('spray-open').click(); await expect(page.getByTestId('spray-save')).toBeVisible(); };
 
 test('68: a form opens at the top and Back puts the page where it was', async ({ page }) => {
-  await page.setViewportSize({ width: 375, height: 560 });   // short screen: Today is long enough to scroll
+  await page.setViewportSize({ width: 375, height: 440 });   // short screen: Today is long enough to scroll (rk-1: the page lost the weather card and the floating plus, 560 px was no longer short enough)
   await demo(page);
   await page.evaluate(() => window.scrollTo(0, 300));      // hata-115: scrolled by hand. scrollIntoViewIfNeeded only scrolled while the page was still settling after the Demo load (the button sits at y 408, in view at 560 px); the Demo load now builds Σήμερα again
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(150);      // the page really is scrolled
@@ -106,7 +106,7 @@ test('78: a customer phone number is a tap-to-call link', async ({ page }) => {
 
 test('79: a sheet does not pass its scrolling on to the page behind it', async ({ page }) => {
   await demo(page);
-  await page.locator('.quick-fab').click();
+  await page.getByTestId('quick-open').click();
   await expect(page.locator('.ds-sheet')).toBeVisible();
   expect(await page.locator('.ds-sheet-body').first().evaluate((e) => getComputedStyle(e).overscrollBehaviorY)).toBe('contain');
 });

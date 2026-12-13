@@ -5,7 +5,7 @@ import { goTab } from './helpers/tabs';
 // hata-24b (night 2026-11-30): after hata-24 the «ready offline» note («Έτοιμο και χωρίς σήμα») floated over page content above the tab bar
 // (it hid «Αρχείο ψεκασμών … συμπλήρωση», «Αναφορές και φωτογραφίες»). It must never share a pixel with visible content or the Demo strip.
 // The tab bar is chrome, not content: the note sits over it for its few seconds.
-const CONTENT = 'main :is(h1,h2,h3,p,small,label,a,button,input,select,textarea,li,summary,img), .demo-ribbon, [data-testid="demo-banner"], .quick-fab, .toast, .btn';
+const CONTENT = 'main :is(h1,h2,h3,p,small,label,a,button,input,select,textarea,li,summary,img), .demo-ribbon, [data-testid="demo-banner"], .quick-btn, .toast, .btn';
 
 async function overlaps(page: Page): Promise<string[]> {
   return page.evaluate((selector) => {

@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
-import { coveredBy } from './helpers/bar-plus';
+import { coveredBy, plusState } from './helpers/bar-plus';
 
 // hata-157: on Σήμερα at 375 px (Demo, page at the top) the «+» sat on the «Δείτε γιατί» link of the urgent line and covered it: a tap meant for the link could open the «+» menu.
 // The «+» hops away from the page's own spray / harvest / job buttons (data-fab-yield) but knew nothing of the other things a finger can press.
@@ -31,19 +31,19 @@ async function load(page: Page, width: number, sun: boolean, fixture: Fixture): 
   if (fixture === 'unsigned') await expect(page.getByTestId('urgent-action')).toBeAttached();
 }
 
-/** The links of Σήμερα that something else sits on right now (empty when nothing does): drawn, on screen between the bar and the tab bar, and not the topmost thing at their centre. (rk-1 b1: shared helper, same walk, holds for anything that floats.) */
+/** The links of Σήμερα that something else sits on right now (empty when nothing does). Only what a finger can reach: drawn, on screen between the bar and the tab bar. */
 const hits = (page: Page) => coveredBy(page, LINK);
 
 for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const fixture of ['shipped', 'unsigned'] as const) {
-  test(`the «+» at rest overlaps no link of Σήμερα (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels)`, async ({ page }) => {
+  test(`nothing sits on a link of Σήμερα, the plus is in the bar (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels)`, async ({ page }) => {
     await load(page, width, sun, fixture);
     const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
     let steps = 0;
     for (let y = 0; ; y += 40) {
       const to = Math.min(y, max);
       await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), to);
-      await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight), `scroll ${to}: placed`).toBe(true);
       expect(await hits(page), `scroll ${to}: something sits on a link`).toEqual([]);
+      const pl = await plusState(page); expect(pl.inBar && pl.hit && pl.visible, `scroll ${to}: the plus is in the bar and reachable`).toBe(true);
       steps++;
       if (y >= max) break;
     }
@@ -57,14 +57,13 @@ const SAFETY_TEXT = '[data-testid=rei-line], [data-testid=urgent]';
 const covered = (page: Page) => coveredBy(page, SAFETY_TEXT, true);
 
 for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const fixture of ['shipped', 'unsigned'] as const) {
-  test(`the «+» never covers a line of REI or urgent text (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels)`, async ({ page }) => {
+  test(`nothing sits on a line of REI or urgent text (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels)`, async ({ page }) => {
     await load(page, width, sun, fixture);
     const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
     let seen = 0;
     for (let y = 0; ; y += 40) {
       const to = Math.min(y, max);
       await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), to);
-      await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight), `scroll ${to}: placed`).toBe(true);
       expect(await covered(page), `scroll ${to}: something sits on a line of REI / urgent text`).toEqual([]);
       seen += await page.evaluate((s) => document.querySelectorAll(s).length, SAFETY_TEXT);
       if (y >= max) break;
