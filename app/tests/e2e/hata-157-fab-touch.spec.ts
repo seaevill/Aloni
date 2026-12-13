@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { coveredBy } from './helpers/bar-plus';
 
 // hata-157: on Σήμερα at 375 px (Demo, page at the top) the «+» sat on the «Δείτε γιατί» link of the urgent line and covered it: a tap meant for the link could open the «+» menu.
 // The «+» hops away from the page's own spray / harvest / job buttons (data-fab-yield) but knew nothing of the other things a finger can press.
@@ -30,20 +31,8 @@ async function load(page: Page, width: number, sun: boolean, fixture: Fixture): 
   if (fixture === 'unsigned') await expect(page.getByTestId('urgent-action')).toBeAttached();
 }
 
-/** The links the «+» overlaps right now (empty when it overlaps none). Only what a finger can reach: drawn, on screen above the tab bar. */
-const hits = (page: Page) => page.evaluate((sel) => {
-  const fab = document.querySelector('[data-testid=quick-open]')!; const f = fab.getBoundingClientRect();
-  const tab = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
-  const out: string[] = [];
-  for (const e of document.querySelectorAll(sel)) {
-    if (e === fab || fab.contains(e) || e.contains(fab)) continue;
-    const r = e.getBoundingClientRect();
-    if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.top >= tab) continue;
-    if (!(e as HTMLElement).checkVisibility({ checkOpacity: true, checkVisibilityCSS: true })) continue;
-    if (r.left < f.right && f.left < r.right && r.top < f.bottom && f.top < r.bottom) out.push(`${e.tagName.toLowerCase()}[${e.getAttribute('data-testid') ?? e.className}] «${(e.textContent ?? '').trim().slice(0, 30)}»`);
-  }
-  return out;
-}, LINK);
+/** The links of Σήμερα that something else sits on right now (empty when nothing does): drawn, on screen between the bar and the tab bar, and not the topmost thing at their centre. (rk-1 b1: shared helper, same walk, holds for anything that floats.) */
+const hits = (page: Page) => coveredBy(page, LINK);
 
 for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const fixture of ['shipped', 'unsigned'] as const) {
   test(`the «+» at rest overlaps no link of Σήμερα (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels)`, async ({ page }) => {
@@ -54,7 +43,7 @@ for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const
       const to = Math.min(y, max);
       await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), to);
       await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight), `scroll ${to}: placed`).toBe(true);
-      expect(await hits(page), `scroll ${to}: the «+» overlaps`).toEqual([]);
+      expect(await hits(page), `scroll ${to}: something sits on a link`).toEqual([]);
       steps++;
       if (y >= max) break;
     }
@@ -65,17 +54,7 @@ for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const
 // hata-157 round 2 (guard MUST 2): hopping off a link must not land the «+» on the safety text. The «+» never covers a DRAWN LINE OF TEXT of the REI lines (rei-line) or the urgent line (urgent): the lines are read with Range.getClientRects, not the box (a box has empty ends).
 // The same walk and the same 12 configurations. fab-keep-guard only reads the keep boxes in the no-free-spot fallback (data-fab-over); this one reads the real hop.
 const SAFETY_TEXT = '[data-testid=rei-line], [data-testid=urgent]';
-const covered = (page: Page) => page.evaluate((sel) => {
-  const f = document.querySelector('[data-testid=quick-open]')!.getBoundingClientRect(); const out: string[] = [];
-  for (const box of document.querySelectorAll(sel)) {
-    const w = document.createTreeWalker(box, NodeFilter.SHOW_TEXT);
-    for (let n = w.nextNode(); n; n = w.nextNode()) {
-      if (!n.textContent?.trim()) continue; const r = document.createRange(); r.selectNodeContents(n);
-      for (const q of r.getClientRects()) if (q.width > 0 && q.height > 0 && q.left < f.right && f.left < q.right && q.top < f.bottom && f.top < q.bottom) out.push(`${box.getAttribute('data-testid')} «${(n.textContent ?? '').trim().slice(0, 30)}»`);
-    }
-  }
-  return out;
-}, SAFETY_TEXT);
+const covered = (page: Page) => coveredBy(page, SAFETY_TEXT, true);
 
 for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const fixture of ['shipped', 'unsigned'] as const) {
   test(`the «+» never covers a line of REI or urgent text (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels)`, async ({ page }) => {
@@ -86,7 +65,7 @@ for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const
       const to = Math.min(y, max);
       await page.evaluate((v) => new Promise<void>((done) => { window.scrollTo(0, v); requestAnimationFrame(() => requestAnimationFrame(() => done())); }), to);
       await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight), `scroll ${to}: placed`).toBe(true);
-      expect(await covered(page), `scroll ${to}: the «+» covers`).toEqual([]);
+      expect(await covered(page), `scroll ${to}: something sits on a line of REI / urgent text`).toEqual([]);
       seen += await page.evaluate((s) => document.querySelectorAll(s).length, SAFETY_TEXT);
       if (y >= max) break;
     }

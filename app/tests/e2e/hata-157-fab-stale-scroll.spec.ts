@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { coveredBy } from './helpers/bar-plus';
 
 // bakim-1213: main went red on hata-157-fab-touch («the «+» overlaps button[urgent-action] «Δείτε γιατί»», 320 px, scroll 40, the first step of the walk; CI WebKit, twice on main, 2026-12-11 and 2026-12-12).
 // Root cause (read from the failure): the «+» was placed for the page as it was one step earlier, yet data-fab-for said «40:<height>». The stamp was written from scrollY, but the boxes were measured with
@@ -40,16 +41,6 @@ test('the «+» is measured again when the boxes lag behind scrollY (320 px, uns
   await page.evaluate(() => new Promise<void>((done) => { (window as unknown as { __lag: number }).__lag = 0; requestAnimationFrame(() => done()); }));   // the engine catches up; no new scroll event
 
   await expect.poll(() => page.evaluate(() => document.querySelector('[data-testid=quick-open]')?.getAttribute('data-fab-for') === scrollY + ':' + document.documentElement.scrollHeight), 'placed for scroll 40').toBe(true);
-  const hits = await page.evaluate((sel) => {
-    const fab = document.querySelector('[data-testid=quick-open]')!; const f = fab.getBoundingClientRect();
-    const tab = document.querySelector('nav.tabs')!.getBoundingClientRect().top; const out: string[] = [];
-    for (const e of document.querySelectorAll(sel)) {
-      if (e === fab || fab.contains(e) || e.contains(fab)) continue;
-      const r = e.getBoundingClientRect();
-      if (r.width < 2 || r.height < 2 || r.bottom <= 0 || r.top >= tab) continue;
-      if (r.left < f.right && f.left < r.right && r.top < f.bottom && f.top < r.bottom) out.push(`${e.tagName.toLowerCase()}[${e.getAttribute('data-testid') ?? e.className}]`);
-    }
-    return out;
-  }, LINK);
+  const hits = await coveredBy(page, LINK);   // rk-1 b1: shared helper, same claim
   expect(hits, 'the «+» overlaps no link once the boxes caught up').toEqual([]);
 });
