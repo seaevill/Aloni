@@ -88,7 +88,9 @@ export function t(key: I18nKey, params?: Params, locale?: Lang): string {
 /** A SAFETY message (a lock, a waiting period): in Hindi it is shown TOGETHER with the Greek text until a native speaker has approved the translation, so a mistranslation is never the only thing a worker reads. */
 export function ts(key: I18nKey, params?: Params): string {
   const own = t(key, params);
-  return lang.value === 'hi' ? `${own}\n${fill(dictionaries.el[key] ?? key, params)}` : own;
+  // lp-12: a date in the params is written in the page language; the Greek original under a Hindi line must carry the Greek date, so a caller may pass `dEl` (the same date in Greek) and it replaces `d` in the Greek half only
+  const elParams = params && 'dEl' in params ? { ...params, d: params.dEl } : params;
+  return lang.value === 'hi' ? `${own}\n${fill(dictionaries.el[key] ?? key, elParams)}` : own;
 }
 
 /** Keys that come in `.one` / `.other` pairs, e.g. `time.daysAgo.one` + `time.daysAgo.other` → base `time.daysAgo`. */
@@ -117,8 +119,8 @@ export function formatMonth(yearMonth: string): string {
 }
 
 /** ISO date -> «Δευ 16 Νοε» in Europe/Athens: THE day style of the app (dt-3). Non-breaking spaces: the date never splits at a line end. */
-export function fmtDay(iso: string): string {
-  return new Intl.DateTimeFormat(LOCALES[lang.value], { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ })
+export function fmtDay(iso: string, locale: Lang = lang.value): string {
+  return new Intl.DateTimeFormat(LOCALES[locale], { weekday: 'short', day: 'numeric', month: 'short', timeZone: TZ })
     .format(new Date(`${iso}T12:00:00Z`)).replace(/ /g, '\u00A0');
 }
 export const formatDate = fmtDay;
@@ -126,12 +128,12 @@ export const formatDate = fmtDay;
 const athensKey = (d: Date): string => new Intl.DateTimeFormat('en-CA', { timeZone: TZ, year: 'numeric', month: '2-digit', day: '2-digit' }).format(d);
 
 /** A UTC second «2026-11-20T08:00:00Z» -> «Παρ 20 Νοε, 10:00» in Europe/Athens; on TODAY (Athens) only «10:00». An unusable value prints «unknown», nothing made up. `now` is a parameter for tests. */
-export function fmtDayTime(iso: string, now: Date = new Date()): string {
+export function fmtDayTime(iso: string, now: Date = new Date(), locale: Lang = lang.value): string {
   const d = new Date(iso);
-  if (Number.isNaN(d.getTime())) return t('value.unknown');
-  const time = new Intl.DateTimeFormat(LOCALES[lang.value], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: TZ }).format(d);   // 24-hour clock (Greek 12-hour would print «π.μ.»)
+  if (Number.isNaN(d.getTime())) return t('value.unknown', undefined, locale);
+  const time = new Intl.DateTimeFormat(LOCALES[locale], { hour: '2-digit', minute: '2-digit', hourCycle: 'h23', timeZone: TZ }).format(d);   // 24-hour clock (Greek 12-hour would print «π.μ.»)
   const day = athensKey(d);
-  return day === athensKey(now) ? time : `${fmtDay(day)}, ${time}`;
+  return day === athensKey(now) ? time : `${fmtDay(day, locale)}, ${time}`;
 }
 export const formatDateTime = fmtDayTime;
 
