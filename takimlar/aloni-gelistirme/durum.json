@@ -17,7 +17,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "Rapor main'de: #1322 (bekçi ONAY, CI yeşil). Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
+        "sonuc": "Rapor main'de: #1322. Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
         "pr": 1322
       },
       "gosterim": false
@@ -33,7 +33,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "Rapor main'de: #1322 (bekçi ONAY, CI yeşil). Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
+        "sonuc": "Rapor main'de: #1322. Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
         "pr": 1322
       },
       "gosterim": false
@@ -49,7 +49,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "Rapor main'de: #1323 (bekçi ONAY, CI yeşil). Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
+        "sonuc": "Rapor main'de: #1323. Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
         "pr": 1323
       },
       "gosterim": false
@@ -65,7 +65,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "Rapor main'de: #1323 (bekçi ONAY, CI yeşil). Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
+        "sonuc": "Rapor main'de: #1323. Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
         "pr": 1323
       },
       "gosterim": false
@@ -81,7 +81,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "Rapor main'de: #1322 (bekçi ONAY, CI yeşil). Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
+        "sonuc": "Rapor main'de: #1322. Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
         "pr": 1322
       },
       "gosterim": false
@@ -97,7 +97,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "Rapor main'de: #1321 (bekçi ONAY, CI yeşil). Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
+        "sonuc": "Rapor main'de: #1321. Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
         "pr": 1321
       },
       "gosterim": false
@@ -113,7 +113,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "Rapor main'de: #1321 (bekçi ONAY, CI yeşil). Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
+        "sonuc": "Rapor main'de: #1321. Sentez docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md.",
         "pr": 1321
       },
       "gosterim": false
@@ -125,499 +125,254 @@
       "onay": "Bora 2026-12-13 (sohbet, /chief-of-staff ile), birebir: «Tum ekibi topla uygulamanin son guncel haline girip depdetayli bir arayuz gelistirmesi ve ozellik gelistirmesi bekliyorum Uygulamayi piyasaya surmek icin gereken tum adimlari cikartin eksiklikleri not alin bir ciftci bir aplikasyon kullanicisi ve bir marketing uzmani gozuylede arastirmalarinizi ortaya koyun.Sirket calisanlarindanda ayni efektifligi gorus ve onerileri bekliyorum» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "ozellik",
-      "durum": "calisiyor",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "lp-7 bitti; geliştirme lp-9…lp-43 olarak sıraya girdi (maraton). İlk PR'lar #1324, #1325, #1326.",
+        "sonuc": "Geliştirme lp-9… olarak sıraya girdi; 13 Aralık akşamı Bora kurtarma modunu verdi: önce rk-0…rk-5. Sentezin öbür önerileri (lp-15, lp-19…lp-29, lp-31, lp-33…lp-43) yol haritasında bekler, durum.json'a alınmadı.",
         "pr": null
       },
+      "gosterim": true
+    },
+    {
+      "id": "rk-0",
+      "baslik": "[Ölçüm] İlk 5 ekranın gerileme denetimi: 30 gün önceki main, ac384f8 (tasarım v2 öncesi) ve bugünkü main; aynı Demo veri, sabit saat 2026-11-16 07:30 Atina, 375 px; yükseklik, dokunuş, ilk ekranda ana öğe; eski sürümün daha iyi olduğu yerler. Rapor değil iş listesi (sağ kolun not defterinde); rk-1…rk-5'in girdisi.",
+      "kaynak": "Bora 2026-12-13 PRODUCT RECOVERY",
+      "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
+      "sahip": "sag-kol",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "rk-1",
+      "baslik": "[Yeniden tasarım] Σήμερα (sahip ana ekranı): rk-0 ölçümüne göre kapsamlı yeniden tasarım (CSS yaması değil). Ölçüt: görev süresi, dokunuş, kaydırma, ilk ekranda doğru bilgi, görsel hiyerarşi. Güvenlik uyarıları, REI/PHI, «άγνωστο»/okunamayan durumlar ve kritik işlevler kalır. Aynı veri setiyle önce/sonra 320/375/390/430 px resim, ölçüm tablosu PR gövdesinde; Codex incelemesi. Parça parça (her PR ≤450 satır), ilk yük sınırı yükselmez, bütçeler gevşemez. Yeni Yunanca metin Bora'da. Önizleme: Bora'nın görsel onayıyla birleşir.",
+      "kaynak": "Bora 2026-12-13 PRODUCT RECOVERY",
+      "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "rk-2",
+      "baslik": "[Yeniden tasarım] Παραγγελίες: rk-0 ölçümüne göre kapsamlı yeniden tasarım (CSS yaması değil). Ölçüt: görev süresi, dokunuş, kaydırma, ilk ekranda doğru bilgi, görsel hiyerarşi. Güvenlik uyarıları, REI/PHI, «άγνωστο»/okunamayan durumlar ve kritik işlevler kalır. Aynı veri setiyle önce/sonra 320/375/390/430 px resim, ölçüm tablosu PR gövdesinde; Codex incelemesi. Parça parça (her PR ≤450 satır), ilk yük sınırı yükselmez, bütçeler gevşemez. Yeni Yunanca metin Bora'da. Önizleme: Bora'nın görsel onayıyla birleşir.",
+      "kaynak": "Bora 2026-12-13 PRODUCT RECOVERY",
+      "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "rk-3",
+      "baslik": "[Yeniden tasarım] İşçi ekranı (Yunanca ve Hintçe): rk-0 ölçümüne göre kapsamlı yeniden tasarım (CSS yaması değil). Ölçüt: görev süresi, dokunuş, kaydırma, ilk ekranda doğru bilgi, görsel hiyerarşi. Güvenlik uyarıları, REI/PHI, «άγνωστο»/okunamayan durumlar ve kritik işlevler kalır. Aynı veri setiyle önce/sonra 320/375/390/430 px resim, ölçüm tablosu PR gövdesinde; Codex incelemesi. Parça parça (her PR ≤450 satır), ilk yük sınırı yükselmez, bütçeler gevşemez. Yeni Yunanca metin Bora'da. Önizleme: Bora'nın görsel onayıyla birleşir.",
+      "kaynak": "Bora 2026-12-13 PRODUCT RECOVERY",
+      "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "rk-4",
+      "baslik": "[Yeniden tasarım] İlaçlama formu «Νέος ψεκασμός»: rk-0 ölçümüne göre kapsamlı yeniden tasarım (CSS yaması değil). Ölçüt: görev süresi, dokunuş, kaydırma, ilk ekranda doğru bilgi, görsel hiyerarşi. Güvenlik uyarıları, REI/PHI, «άγνωστο»/okunamayan durumlar ve kritik işlevler kalır. Aynı veri setiyle önce/sonra 320/375/390/430 px resim, ölçüm tablosu PR gövdesinde; Codex incelemesi. Parça parça (her PR ≤450 satır), ilk yük sınırı yükselmez, bütçeler gevşemez. Yeni Yunanca metin Bora'da. Önizleme: Bora'nın görsel onayıyla birleşir.",
+      "kaynak": "Bora 2026-12-13 PRODUCT RECOVERY",
+      "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "rk-5",
+      "baslik": "[Yeniden tasarım] Hasat formu «Καταγραφή συγκομιδής»: rk-0 ölçümüne göre kapsamlı yeniden tasarım (CSS yaması değil). Ölçüt: görev süresi, dokunuş, kaydırma, ilk ekranda doğru bilgi, görsel hiyerarşi. Güvenlik uyarıları, REI/PHI, «άγνωστο»/okunamayan durumlar ve kritik işlevler kalır. Aynı veri setiyle önce/sonra 320/375/390/430 px resim, ölçüm tablosu PR gövdesinde; Codex incelemesi. Parça parça (her PR ≤450 satır), ilk yük sınırı yükselmez, bütçeler gevşemez. Yeni Yunanca metin Bora'da. Önizleme: Bora'nın görsel onayıyla birleşir.",
+      "kaynak": "Bora 2026-12-13 PRODUCT RECOVERY",
+      "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
       "gosterim": true
     },
     {
       "id": "lp-9",
       "baslik": "[Hata, güvenlik gösterimi] Liste yüklenirken yanlış «yok» ya da «άγνωστο» deme: Παραγγελίες'ten Σήμερα'ya dönüp «Για κοπή σήμερα ›» açılınca 80–200 ms boyunca «Δεν υπάρχουν φυτεύσεις για κοπή…» ya da κόλιανδρο için «Επανείσοδος: άγνωστο» çıkıyor, çünkü veri gelmeden boş liste sayılıyor (`app/src/ui/TodaySheets.tsx:74-90`, `rows ?? []`). Neden: sabah 05:00'te hızlı bakan biri yanlış karar verebilir. Bitti sayılır: veri gelene kadar «yok» yerine yükleniyor durumu gösterilir (var olan metin kullanılır; yeni metin gerekirse sözlük/Bora onayı); yavaşlatılmış okumayla kırmızı-önce e2e testi (WebKit CI) ve aynı kalıbın öbür sayfalarda taraması. Kaynak: 1-ciftci bulgu 4.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 1-ciftci bulgu 4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "pr-acik",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "gosterim": false,
+      "durum": "pr-acik",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "PR açıldı (sağ kolun geliştiricisi); bekçi ve Codex incelemesi",
+        "sonuc": "PR açık; bekçi + Codex incelemesi",
         "pr": 1326
-      }
+      },
+      "gosterim": false
     },
     {
       "id": "lp-10",
       "baslik": "[Hata, güvenlik gösterimi] Okunamayan ekim tablosunda Σήμερα yalnız «Κάτι πήγε στραβά. Δοκιμάστε ξανά.» diyor; koşullar kartı ve içindeki «Επανείσοδος» satırı tamamen kayboluyor, geciken işler normal görünüyor. Neden: güvenlik bilgisi sessizce gidiyor (bilinmeyen boş sayılmaz). Bitti sayılır: okunamayınca REI yerinde «άγνωστο» satırı kalır ve neyin gösterilemediği söylenir; okuma hatası enjekte eden kırmızı-önce test; yeni cümle gerekirse sözlük/Bora onayı. Kaynak: 2-kullanici N4, resim `img/kullanici-okunamayan-veri-375.png`.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici N4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "pr-acik",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "gosterim": false,
+      "durum": "pr-acik",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "PR açıldı (sağ kolun geliştiricisi); bekçi ve Codex incelemesi",
+        "sonuc": "PR açık; bekçi + Codex incelemesi",
         "pr": 1326
-      }
+      },
+      "gosterim": false
     },
     {
       "id": "lp-11",
       "baslik": "[Hata, güvenlik gösterimi] Sahibin iş formunda («+ Ανάθεση») REI süren tarlaya bugün için ilaçlama işi atanabiliyor ve formda hiçbir REI satırı görünmüyor. Neden: işçi REI sürerken tarlaya gönderilebilir. Bitti sayılır: seçilen ekimin tarlasında REI sürüyorsa formda Σήμερα'daki aynı REI satırı (ReiLines) gösterilir; yalnız gösterim, iş engellenmez (kilit kararı ev-37, mühendis); kırmızı-önce test ve kaçış testi. Kaynak: 1-ciftci bulgu 3.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 1-ciftci bulgu 3",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "pr-acik",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "gosterim": true,
+      "durum": "pr-acik",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "PR açıldı (sağ kolun geliştiricisi); bekçi ve Codex incelemesi",
+        "sonuc": "Önizleme; bekçi ONAY 4a76736 (Codex P1 düzeltildi); Bora'nın görsel onayını bekler",
         "pr": 1325
-      }
+      },
+      "gosterim": true
     },
     {
       "id": "lp-12",
       "baslik": "[Hata, işçi ekranı] Hintçe işçi ekranındaki REI kutusunda Yunanca «Επανείσοδος έως» satırının tarihi Hintçe ay adıyla yazılıyor («सोम, 14 दिस॰»). Neden: iki dilli güvenlik satırında karışık tarih yanlış okunabilir. Bitti sayılır: Yunanca satır Yunan tarih biçimini, Hintçe satır Hintçe biçimi kullanır; birim testi ve 375 px resim. Kaynak: 1-ciftci §3, resim `img/ciftci-isci-hintce-375.png`.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 1-ciftci §3",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "pr-acik",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "gosterim": false,
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "PR açıldı (sağ kolun geliştiricisi); bekçi ve Codex incelemesi",
+        "sonuc": "Birleşti #1324 (3fe8ddb). Codex'in bulduğu test saati sorunu (14 Aralık'ta kırmızı) #1330 ile düzeltiliyor.",
         "pr": 1324
-      }
+      },
+      "gosterim": false
     },
     {
       "id": "lp-13",
       "baslik": "[Hata, kullanılabilirlik] «+» menüsü açıkken geri hareketi uygulamadan çıkarıyor (`app/src/ui/QuickAdd.tsx:113`, `history={false}`); hiçbir şey yazılmamış «Νέος ψεκασμός» formunda geri yine «Να φύγω χωρίς αποθήκευση;» soruyor. Neden: Android'in geri tuşu bunu her gün tetikler. Bitti sayılır: geri önce menüyü kapatır; boş formda soru çıkmaz, dolu formda çıkmaya devam eder; e2e testi. Kaynak: 2-kullanici N5, N15.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici N5, N15",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "calisiyor",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "gosterim": false,
+      "durum": "pr-acik",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-13",
+        "sonuc": "PR açık; bekçi + Codex incelemesi",
+        "pr": 1327
+      },
+      "gosterim": false
     },
     {
       "id": "lp-14",
       "baslik": "[Hata] Εβδομαδιαία αναφορά'da ilaçlamalar tarih sırasında değil (12, 11, «04:59», 9, 10 Δεκ; `app/src/ui/cx/WeeklyReport.tsx:81` sıralamıyor) ve bugünkü satırda tarih yok, yalnız saat var. Neden: rapor yanlış okunuyor. Bitti sayılır: satırlar Atina zamanına göre sıralı, her satırda tarih; birim testi. Metin değişikliği yok (etiket lp-15'te). Kaynak: 1-ciftci §3.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 1-ciftci §3",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "calisiyor",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "gosterim": false,
+      "durum": "pr-acik",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-13",
+        "sonuc": "PR açık; bekçi + Codex incelemesi",
+        "pr": 1331
+      },
+      "gosterim": false
     },
     {
-      "id": "lp-15",
-      "baslik": "[Hata, Yunanca metin; Bora onayı] Üç yanıltıcı ifade: (a) Εβδομαδιαία αναφορά kesilmiş 46 kasayı «Έτοιμες για κοπή 46» diye yazıyor (`WeeklyReport.tsx:122`); (b) Αρχείο ψεκασμών kartında «Λήξη» ilacın son kullanma tarihi sanılabilir; (c) ürün formunda «Αριθμός έγκρισης (προαιρετικό)» ve ΟΣΔΕ «προαιρετικό» diyor, ilaçlama formu ise denetim için gerekli diyor (`app/src/i18n/el.json:138,149,595`). Neden: yanlış okuma. Bitti sayılır: Bora (ya da Yunanca editör) yeni ifadeleri onaylar, sözlüğe girer, metinler değişir; tr/en eşleri de. Kaynak: 1-ciftci §3, öneri 6.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 1-ciftci §3",
-      "onay": null,
-      "durum": "bora-bekliyor",
-      "soru": "Yeni Yunanca ifadeler Bora'nın (ya da Yunanca editörün) onayını bekler.",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-16",
-      "baslik": "[Hata] Ρυθμίσεις, uygulama ana ekrana kurulu değilse her tarayıcıda «Ανοιχτό από: Σαφάρι» diyor (`app/src/ui/MoreSettings.tsx:28`); Android'de ve bilgisayarda yanlış. Neden: kurulum yardımı yanlış yönlendiriyor. Bitti sayılır: yalnız iPhone Safari'de «Σαφάρι» yazar, başka tarayıcıda mevcut genel ifade ya da (yeni metin gerekirse) Bora onaylı ifade; birim testi. Kaynak: 2-kullanici N13.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici N13",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "calisiyor",
+      "id": "lp-30",
+      "baslik": "[Bakım, başarı çukuru] Telefon↔sunucu sütun sözleşme testi: `supabase/tests/phone-columns.json`, Dexie şeması ve SQL tablo sütunlarını karşılaştıran otomatik test; fark = kırmızı. Neden: her yeni tablo üç yerde elle eşleniyor; ev-32'de `bbch`/`prescription_no` eksik kalmıştı. Bitti sayılır: CI'da çalışan test ve bilerek bozulan bir sütunla kaçış testi. Kaynak: 6a §1h, §4.4.",
+      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6a §4.4",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
-      "tur": "hata",
-      "gosterim": false,
+      "tur": "bakim",
+      "durum": "pr-acik",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-13",
+        "sonuc": "PR açık; bekçi RED 1 (taban çizgisi telefonun yazdığı bbch/prescription_no'yu sunucuya ait sayıyor) → düzeltme turu 1",
+        "pr": 1332
+      },
+      "gosterim": false
+    },
+    {
+      "id": "lp-32",
+      "baslik": "[Bakım, başarı çukuru] Lint kuralları: `toISOString().slice(0, 10)` ile gün kesme yasağı (Atina günü yardımcısı kullanılır), testte sabit test saati dışında `Date.now()`/`new Date()` uyarısı, e2e'de `page.waitForTimeout` yasağı. Neden: hata-8 ve iki tarih bombası testi aynı kalıptan; düşen e2e'lerin çoğu zamanlama. Bitti sayılır: kurallar + kaçış testleri; mevcut kullanımlar önce sayılır, test gevşetilmez. Kaynak: 6a §4.1–3.",
+      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6a §4",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
+      "sahip": "codex",
+      "tur": "bakim",
+      "durum": "calisiyor",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-13",
+        "sonuc": "Codex'e GitHub konusu #1329 ile verildi (bağımsız iş denemesi)",
+        "pr": null
+      },
+      "gosterim": false
     },
     {
       "id": "lp-17",
       "baslik": "[Bakım, belge] RUNBOOK'a e-posta (SMTP) bölümü, Türkçe: §5'teki eski «Supabase ☐» düzeltilir; Supabase'in kendi e-postasının yalnız organizasyon ekibindeki adreslere gönderdiği kaynağıyla yazılır (supabase.com/docs/guides/auth/auth-smtp; `docs/STATUS.md:119` da düzeltilir); AB'de 2–3 sağlayıcı seçeneği, ücret, adım adım kurulum (alan adı, SPF/DKIM, Auth → SMTP ayarı, saatlik sınır, CAPTCHA ve kayıt politikası kararı). Neden: giriş yalnız e-posta koduyla; bu olmadan işçi ve komşu giriş yapamaz. Bitti sayılır: Bora'nın seçip uygulayabileceği tek sayfa; ekip hiçbir hesap açmaz. Kaynak: 4-hazirlik bulgu 1, öneri 2.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 4-hazirlik bulgu 1",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
+      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "gosterim": false,
+      "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "gosterim": false
     },
     {
       "id": "lp-18",
       "baslik": "[Bakım, yedek; Bora kararı, para] Sunucu yedeği: tek sayfada (a) haftalık `pg_dump` GitHub iş akışı → Bora'nın AB'deki kovası, (b) Supabase Pro (25 $/ay, günlük yedek, durdurma yok) karşılaştırması; Bora seçince seçilen yol kurulur ve RUNBOOK'taki adımlarla (yetkilerle döküm, `bump_sync_generation()`, `verify_applied`) bir geri yükleme provası yapılır. Neden: Free planda günlük yedek yok (supabase.com/docs/guides/platform/backups). Bitti sayılır: ilk yedek alındı, bir prova kaydı RUNBOOK'ta; iş akışı Bora'nın onayladığı yollardan biri olur (Claude üretimi okumaz). Kaynak: 4-hazirlik bulgu 2.",
       "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 4-hazirlik bulgu 2",
       "onay": null,
-      "durum": "bora-bekliyor",
-      "soru": "Para kararı: haftalık pg_dump → Bora'nın AB kovası mı, Supabase Pro (25 $/ay) mı?",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "lp-17"
-      ]
-    },
-    {
-      "id": "lp-19",
-      "baslik": "[Bakım, ilaçlama defteri] «Νέος ψεκασμός» için ölçü: ekran yüksekliği bütçesi ve dokunma/kaydırma bütçesi (bugün yok; form 2.919 px, doz 2.372 px'te). Taban = bugünkü ölçüm (Chromium yerel, WebKit CI'dan); hedef sayıyı Bora koyar. Neden: en uzun ve en önemli formun ölçüsü yok, kötüleşme fark edilmez. Bitti sayılır: `tap-budgets.json` ve `screen-heights` girdileri + DECISIONS satırı; ekran değişmez. Kaynak: 5-urun-arayuz bulgu 2, öneri 6.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 5-urun-arayuz bulgu 2",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-20",
-      "baslik": "[Tasarım, ilaçlama defteri] Αρχείο ψεκασμών: kayıt kayıt eksik listesi neden satırlarının («›») arkasına katlanır; indirme düğmeleri ilk 800 px'e gelir (bugün 2.566 px); «ΠΡΟΣΧΕΔΙΟ» uyarısı ve dışa aktarılan dosyalar harfi harfine aynı kalır. Neden: 6.483 px'lik sayfada dışa aktarma görünmüyor. Bitti sayılır: önce/sonra 375 px resim, yazı dökümünde kayıp yok, bütçe testi. Kaynak: 5-urun-arayuz §4.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 5-urun-arayuz §4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": true,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "dv-26 (#1289)"
-      ]
-    },
-    {
-      "id": "lp-21",
-      "baslik": "[Tasarım, ilk 5 dakika; yeni Yunanca Bora'da] Yeni kullanıcı akışı: tanıtımın ilk kartında dil seçimi (Ελληνικά · Türkçe · English, tam adla) ve «1/3» işareti; Demo şeridinde çıkış düğmesi (Demo'yu silmez, kendi çiftliğe döner); ilk tarladan sonra «Δοκιμή: Χωρίς φύτευση» satırında «ekim ekle»; «Θα σταλεί όταν…» ve tarayıcı uyarısı tek satırda (güvenlik sözü kalır, yeri değişir); boş Παραγγελίες'te önce Πελάτες/sipariş ekleme, Κλούβες satırı altta. Neden: ilk dakikada uyarı yığını, gizli dil, görünmeyen Demo çıkışı. Bitti sayılır: parça parça önizlemeler (≤450 satır), Bora'nın onayladığı metinler, 320/375/390/430 px resimler. Kaynak: 2-kullanici «İlk 5 dakika» 1–3, 6; N2, N6, N9, N11, N16.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici §İlk 5 dakika",
-      "onay": null,
       "durum": "bora-bekliyor",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": true,
       "deneme": 0,
       "son_deneme": null,
-      "soru": "Yeni Yunanca metinler (dil seçimi kartı, Demo çıkışı, «ekim ekle») Bora'nın onayını bekler."
+      "gosterim": false
     },
     {
-      "id": "lp-22",
-      "baslik": "[Özellik] Yeni çiftlik için adım adım kurulum yolu: tarla → ekim → ürün ve etiket (değerleri insan girer, mühendis imzası ayrı) → işçi daveti; bugün Ρυθμίσεις'teki hazırlık kartına ve boş ekranlara dağılmış. Neden: komşu üreticinin ilk günü. Bitti sayılır: her adım tek ekranda, geri dönülebilir, Demo'ya dokunmaz; uygulama ürün ya da doz önermez; e2e yolu. Kaynak: 5-urun-arayuz §5 (olmazsa olmaz 6), 2-kullanici.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 5-urun-arayuz §5",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": true,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "lp-21"
-      ]
-    },
-    {
-      "id": "lp-23",
-      "baslik": "[Bora kararı] Sahip ekranında «हिन्दी» seçilebiliyor ve ekran yarı Yunanca yarı Hintçe oluyor. Neden: tutarsız ekran; Hintçe henüz kontrol edilmedi. Bitti sayılır: Bora'nın kararına göre sahip ekranında Hintçe kapatılır (yalnız işçi ekranında kalır) ya da sahip ekranı tamamlanır; test. Kaynak: 2-kullanici N8.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici N8",
+      "id": "lp-16",
+      "baslik": "[Hata] Ρυθμίσεις, uygulama ana ekrana kurulu değilse her tarayıcıda «Ανοιχτό από: Σαφάρι» diyor (`app/src/ui/MoreSettings.tsx:28`); Android'de ve bilgisayarda yanlış. Neden: kurulum yardımı yanlış yönlendiriyor. Bitti sayılır: yalnız iPhone Safari'de «Σαφάρι» yazar, başka tarayıcıda mevcut genel ifade ya da (yeni metin gerekirse) Bora onaylı ifade; birim testi. Kaynak: 2-kullanici N13.",
+      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici N13",
       "onay": null,
-      "durum": "bora-bekliyor",
-      "soru": "Sahip ekranında Hintçe kapatılsın mı, yoksa sahip ekranı Hintçe tamamlansın mı?",
-      "sahip": "aloni-gelistirme",
+      "sahip": "sag-kol",
       "tur": "hata",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-24",
-      "baslik": "[SQL; Bora birleştirir ve yükler] Siparişte yarım kasa: sunucu yalnız tam sayı kabul ediyor (`supabase/migrations/0037_owner_records.sql:56`, `crates_str`), telefon «Γράψτε αριθμό κλούβων (ακέραιο…)» diyor; defterde ve Κλούβες'te yarım kasa bol. Yeni, daha yüksek numaralı SQL dosyası + gerçek `authenticated` sahip/işçi rolleriyle kırmızı test + telefon doğrulaması; «½» gösterimi Κλούβες'le aynı; op-3 değişmezleri (aynı kasa iki kez sayılmaz, bilinmeyen sıfır değil). Neden: sipariş girişi defterden yavaş. Bitti sayılır: Bora birleştirip yükler; toplamlar yarım kasayla doğru. Kaynak: 1-ciftci bulgu 2; bu sentez. SQL dosyası ve testi ekipçe yazılır; Bora birleştirir ve yükler (CLAUDE.md «Production rules»); aynı anda tek SQL PR'ı açık olur. Bora'da kalan: birleştirme ve üretime yükleme; yarım kasa isteği Bora'nın 13 Aralık talimatında (AŞAMA 2: «Yarım kasa desteğini veri modeli ve arayüzle birlikte hazırla.»).",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 1-ciftci bulgu 2",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "op-3 soru 1",
-        "hata-63 (#922)",
-        "ev-38 (#973)"
-      ]
-    },
-    {
-      "id": "lp-25",
-      "baslik": "[Özellik] «Φορτώθηκε» müşteri başına: Αποστολή ανά πελάτη kartında her müşteriye bir düğme (bugün yalnız ürün sayfasında; `app/src/ui/Orders.tsx:87`, `TomorrowSheet.tsx:60`). Neden: kamyon müşteri müşteri yükleniyorsa ~25 dokunuş ~8'e iner (TAHMİN). Bitti sayılır: aynı yükleme iki kez düşmez (op-3), kırmızı-önce test. Kaynak: 1-ciftci §4 madde 3, öneri 5.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 1-ciftci öneri 5",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "op-3 soru 4"
-      ]
-    },
-    {
-      "id": "lp-26",
-      "baslik": "[SQL, gizlilik] Sunucuda hesap silme ve işçi takma adı (`docs/plan/PRIVACY-STORE-PREP.md` §2–3 tasarımı) + statik `/delete-account` sayfası (el + en). Yeni SQL dosyası, kırmızı test, bekçi; Bora birleştirir ve yükler. Neden: GDPR; Apple uygulama içinden, Google ayrıca web sayfasından silme istiyor; ekran bugün «θα ενεργοποιηθεί πριν από την έναρξη» diyor. Bitti sayılır: 3 yıllık saklama kuralı korunur, işçi «Πρώην εργάτης N» olur; avukatın soruları cevaplanmış. Kaynak: 4-hazirlik bulgu 4. SQL dosyası ve testi ekipçe yazılır; Bora birleştirir ve yükler (CLAUDE.md «Production rules»); aynı anda tek SQL PR'ı açık olur.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 4-hazirlik bulgu 4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "hata-63 (#922)",
-        "ev-38 (#973)",
-        "lp-28"
-      ]
-    },
-    {
-      "id": "lp-27",
-      "baslik": "[SQL, mühendis kararı] İlaçlama kaydında kullanım türü (açık alan / sera / tünel / tohum) sütunu ve makine dosyasında karşılığı. Neden: 2023/564 alanı; bugün yok (BORA.md madde 4, bekleyen karar). Bitti sayılır: mühendisin cevabından sonra yeni SQL dosyası + kırmızı test; boşsa «άγνωστο», varsayılan yok. Kaynak: 4-hazirlik §4, bulgu 5.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 4-hazirlik §4",
-      "onay": null,
       "durum": "bora-bekliyor",
-      "soru": "Ziraat mühendisinin cevabı gerekir (kullanım türü değerleri).",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": false,
       "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "lp-29"
-      ]
-    },
-    {
-      "id": "lp-28",
-      "baslik": "[Bakım, belge; avukat] Avukat paketi tek belgede: tp-20 soruları, `PRIVACY-STORE-PREP.md` §5'teki 3 soru, gizlilik politikası ve kullanım koşulları taslak soruları, çiftlikle veri sözleşmesi (m.28), 72 saatlik veri ihlali prosedürü taslağı, şirket yapısı sorusu, işçi metnine OpenFreeMap (harita) ve e-posta sağlayıcısının eklenmesi, denetim günlüğünde kalan eski bilgiler. Neden: pilotun hukuki ön koşulu; tek gidiş-dönüş. Bitti sayılır: Bora'nın avukata gönderebileceği belge; ekip hukuki görüş yazmaz. Kaynak: 4-hazirlik öneri 4, §3, §9.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 4-hazirlik öneri 4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-29",
-      "baslik": "[Bakım, ilaçlama defteri; mühendis] Mühendis görüşme paketi: Demo verisiyle Yunanca PDF ve makine dosyası örneği + soru listesi (Yunanistan 2025/2203'te 1 Ocak 2027 öncesi muafiyeti kullandı mı, denetimde hangi biçim isteniyor, σέλινο/μυρώνι/βλήτα EPPO kodları, kullanım türü, ΟΣΔΕ'siz tarla için kimlik, ev-37: REI kilidi aynı tarladaki öbür ekimlere uzansın mı). Neden: 2027 kayıt defteri ve imzasız kurallar. Bitti sayılır: Bora'nın götüreceği paket; cevaplar gelince `docs/compliance/2023-564-mapping.md` güncellenir. Kaynak: 4-hazirlik öneri 5; 1-ciftci soru 5; 3-pazarlama öneri 9.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 4-hazirlik öneri 5",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-30",
-      "baslik": "[Bakım, başarı çukuru] Telefon↔sunucu sütun sözleşme testi: `supabase/tests/phone-columns.json`, Dexie şeması ve SQL tablo sütunlarını karşılaştıran otomatik test; fark = kırmızı. Neden: her yeni tablo üç yerde elle eşleniyor; ev-32'de `bbch`/`prescription_no` eksik kalmıştı. Bitti sayılır: CI'da çalışan test ve bilerek bozulan bir sütunla kaçış testi. Kaynak: 6a §1h, §4.4.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6a §4.4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-31",
-      "baslik": "[Bakım, başarı çukuru] CI kontrolleri: (a) test gevşemesi: PR'da yeni `skip`/`only`/`fixme`, silinen `expect` satırı ya da silinen test dosyası; (b) konu dışı geri alma: PR, main'de son günlerde birleşmiş bir değişikliği geri alıyorsa uyarı (#1294 türü). Neden: bu sınıf bugün yalnız bekçide yakalanıyor. Bitti sayılır: her kontrol için kaçış testi; gerekirse iki PR. Kaynak: 6b §3.1–3.2.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6b §3",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-32",
-      "baslik": "[Bakım, başarı çukuru] Lint kuralları: `toISOString().slice(0, 10)` ile gün kesme yasağı (Atina günü yardımcısı kullanılır), testte sabit test saati dışında `Date.now()`/`new Date()` uyarısı, e2e'de `page.waitForTimeout` yasağı. Neden: hata-8 ve iki tarih bombası testi aynı kalıptan; düşen e2e'lerin çoğu zamanlama. Bitti sayılır: kurallar + kaçış testleri; mevcut kullanımlar önce sayılır, test gevşetilmez. Kaynak: 6a §4.1–3.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6a §4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-33",
-      "baslik": "[Bakım, başarı çukuru] Sayılar betikten: bekçi ONAY/RED sayacı GitHub yorumlarından türetilir; kayıt PR'ının durum/defter/rapor güncellemesini yapan `scripts/record.mjs`. Neden: üç kaynak üç farklı bekçi sayısı veriyor (585/544/41, 28/27/1, 458/67); kayıt PR'larında iki kez sayım hatası. Bitti sayılır: betik + birim testi; YONETICI.md'de kullanılması Bora onayına bağlı. Kaynak: 6b §3.3, 6a §4.7.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6b §3",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-34",
-      "baslik": "[Bakım] Düşen test panosu: CI'daki `flaky` ve `failure` sonuçlarını JSON'a yazan betik (spec, sayı, son tarih); 30 günde 3 vuruşta karantina işi önerir (kuralın kendisi Bora'nın kararı). Neden: 34 q-* işi elle açıldı; ana dalın son 288 koşusunun 19'u kırmızı. Bitti sayılır: betik + örnek çıktı; hiçbir test atlanmaz. Kaynak: 6a bulgu 4, §4.6.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6a §4.6",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-35",
-      "baslik": "[Bakım, ölçüm] Performans yeniden ölçümü: `first-open.mjs` (yavaş 3G modeli) 21 Kasım'dan beri koşmadı; ilk yükleme payı bugün ~672 B (199.230 / 199.902 B). Neden: her yeni ekran bu sınıra takılır; pilot öncesi gerçek açılış süresi bilinmiyor. Bitti sayılır: `docs/perf/` altında tarihli ölçüm, pay ve en ağır modüller listesi; sınır değişmez. Kaynak: 2-kullanici §5, 6a §1i.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici §5",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-36",
-      "baslik": "[Bakım] PR şablonu kutuları (SQL var mı, yeni Yunanca terim var mı, ekran boyu değişti mi, WebKit sayısı CI'dan mı) ve Dependabot'ta büyük sürüm güncellemelerinin dışarıda tutulması (preact 11, TypeScript 7, maplibre 6; açık #1187–#1189 için ne yapılacağı sağ kolun kararı). Neden: pazar öncesi kararlılık ve bekçi yükü. Bitti sayılır: `.github` dosyaları; büyük sürümler pilottan sonra bilinçli bir pencerede. Kaynak: 6a §4.8–9, 6b §5.8.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6a §4.8-9",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-37",
-      "baslik": "[Bakım, belge; hesap ve para Bora'da] Pilot hazırlık sayfası (RUNBOOK, Türkçe): ayrı Supabase projesi ve başka yönetici (BORA.md 18a ★), maliyet (aynı Pro hesabında ek proje ~10 $/ay ya da ayrı hesap), davet akışı, destek kanalı, RUNBOOK §21 benzeri tek sayfa eğitim, izleme olmadan ölçüm (görüşme, SUS, toplam sayılar). Neden: pilotun işletme ön koşulları dağınık. Bitti sayılır: Bora'nın adım adım izleyebileceği sayfa; ekip hesap açmaz. Kaynak: 3-pazarlama §6, §9; 4-hazirlik «Pilot için minimum». Onay yalnız sayfanın yazılması içindir; hesap açma ve her harcama Bora'nın kararıdır.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 3-pazarlama §6",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "lp-17",
-        "lp-18"
-      ]
-    },
-    {
-      "id": "lp-38",
-      "baslik": "[Bakım; Bora kararı] Gerçek Supabase girişiyle uçtan uca duman testi planı: atılabilir bir projede e-posta kodu → çiftlik → işçi daveti → kayıt → eşitleme. Neden: CI'da giriş şeması taklit (STUB); gerçek giriş hiç uçtan uca denenmedi. Bitti sayılır: Bora'nın onayladığı plan ve bir koşu kaydı; üretime dokunulmaz. Kaynak: 6b §3.9.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 6b §3",
-      "onay": null,
-      "durum": "bora-bekliyor",
-      "soru": "Atılabilir ayrı bir Supabase projesi açılsın mı? Hesabı Bora açar.",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "lp-17"
-      ]
-    },
-    {
-      "id": "lp-39",
-      "baslik": "[Bakım; Bora kararı] Mağaza başlıkları: `app/src/config.ts:8-9` «Αλώνι: Βιβλίο Ψεκασμών & Σπορά» / «Aloni: Spray Log & Crop Plan» yerine «Αλώνι: Ψεκασμοί & Κλούβες» / «Aloni: Spray Log & Crates» (≤30 karakter). Neden: «Σπορά» mühendis onaylı olmayan bir ekim planı vaat ediyor; ekranda «Βιβλίο» değil «Αρχείο ψεκασμών» yazıyor. Bitti sayılır: Bora onayı DECISIONS'ta, tek satırlık değişiklik. Kaynak: 3-pazarlama bulgu 5, §8.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 3-pazarlama bulgu 5",
-      "onay": null,
-      "durum": "bora-bekliyor",
-      "soru": "Mağaza başlığı adla ilgili; Bora seçer.",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-40",
-      "baslik": "[Tasarım; Bora kararı] İşçi ekranı ilk gün: «Τα δεδομένα σας» kartı işlerin altına iner ya da tek satır olur, ilk iş ≤450 px'te (bugün 996 px; gizlilik kartı açıkken), Hintçede «Έγινε» ilk ekranda. 9 Aralık kararını değiştirir; metin aynı kalır. Neden: işçi ilk gün işini görmüyor. Bitti sayılır: önizleme, 320/375 px resim, ekran yüksekliği bütçesi. Kaynak: 1-ciftci bulgu 5a, 5-urun-arayuz §4.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 5-urun-arayuz §4",
-      "onay": null,
-      "durum": "bora-bekliyor",
-      "soru": "9 Aralık kararını değiştirir (işçi ilk ekranında gizlilik kartının yeri); Bora seçer.",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": true,
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "lp-41",
-      "baslik": "[Tasarım] «Καταγραφή συγκομιδής» «Κοπή»dan açılınca seçili ekim ve sayaç ilk ekranda (bugün 1.127 px), ekim listesi kapalı gelir. Neden: hasat kaydında gereksiz kaydırma. Bitti sayılır: önizleme, dokunma bütçesi O4 kötüleşmez. Kaynak: 5-urun-arayuz §4.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 5-urun-arayuz §4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": true,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "hata-166"
-      ]
-    },
-    {
-      "id": "lp-42",
-      "baslik": "[Tasarım] «Νέος ψεκασμός» kısaltma: seçimi yapılan bölüm tek özet satırına katlanır, sıradaki bölüm ilk ekrana gelir; hedef kaydırma ≤800 px (öneri). Doz her zaman insan tarafından yazılır, uygulama doldurmaz, ürün sırası değişmez. Neden: en uzun form (2.919 px). Bitti sayılır: lp-19 bütçesine göre ölçüm, önizleme, yazı dökümünde kayıp yok. Kaynak: 5-urun-arayuz §4.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 5-urun-arayuz §4",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": true,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "lp-19"
-      ]
-    },
-    {
-      "id": "lp-43",
-      "baslik": "[Tasarım] Ρυθμίσεις και σύνδεση (3.872 px) bölümlere: «τι λείπει» listesi ve «Λείπει» çipleri ancak giriş yapılınca, 17 satırlık «Χωρίς υπογραφή γεωπόνου» listesi katlanır (söz kalır, yeri değişir). Neden: ilk kullanıcıya teknik eksik listeleri. Bitti sayılır: önizleme, yazı dökümünde güvenlik metni kaybı yok. Kaynak: 2-kullanici N12, N14.",
-      "kaynak": "lp-7 sentezi (docs/urun/2026-12-13-pazara-cikis/00-yol-haritasi.md), 2-kullanici N14",
-      "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON», tam metin docs/urun/2026-12-13-maraton/00-kurucu-talimati.md), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.»; sağ kolun sıralaması docs/DECISIONS.md 2026-12-13",
-      "durum": "sirada",
-      "sahip": "aloni-gelistirme",
-      "tur": "ozellik",
-      "gosterim": true,
-      "deneme": 0,
-      "son_deneme": null,
-      "bagimlilik": [
-        "dv-28"
-      ]
+      "son_deneme": {
+        "tarih": "2026-12-13",
+        "sonuc": "Durdu: yeni Yunanca anahtar gerekiyor (more.openedFrom.browser); soru bekleyen_kararlar'da",
+        "pr": null
+      },
+      "gosterim": false
     },
     {
       "id": "bakim-1213",
@@ -6814,16 +6569,10 @@
     "2026-12-12 · tasarım incelemesi (yönetici 20261212-0905): hasat formunda seçili ekim satırı (HarvestForm.tsx harvest-chosen: <strong>ürün</strong><small>tarla</small>) 375 px'te «ΣπανάκιΚάτω Κάμπος» gibi arada boşluk/ayraç olmadan bitişik çiziliyor (yerel Chromium resmi; WebKit'te doğrulanmadı). Sıradaki hiçbir madde bunu kapsamıyor; dv-15'in (hasat formu ilk taşınan form) kapsamına mı eklensin, yoksa küçük bir hata maddesi mi açılsın? → 2026-12-13 cevaplandı (sağ kol, Bora'nın yetkisiyle): dv-15 tamam olduğu için ayrı küçük iş hata-166 açıldı.",
     "2026-12-13 · test kararlılığı (yönetici 20261213-0606): account-wipe-two-tabs-143m.spec.ts:20 → q-3d izleme listesine eklendi (sağ kol, Bora'nın yetkisiyle).",
     "2026-12-13 · hata-166 (yönetici 20261213-0905): madde gosterim=true işaretli; açık önizleme 7, sınır 3 olduğu için YONETICI §4 «Preview» kuralıyla alınamıyor (sınır doluyken yalnız gosterim'siz işler). Küçük bir hata düzeltmesi (bitişik yazı) olduğu için gosterim=false yapılsın mı (önce/sonra resmi yine PR'a konur), yoksa önizlemelerden biri kapanana kadar beklesin mi?",
-    "2026-12-13 · lp-8 (Bora): Dondurma (30 Kasım, karar 5 ★: 15 Aralık–5 Ocak yalnız ilaçlama kaydı, yedek ve hata düzeltmesi birleşir) pazara çıkış programının arayüz ve özellik işleri için sürsün mü (geliştirme ve önizlemeler devam eder, birleştirme 6 Ocak'ta), yoksa bu program için kaldırılsın mı? → CEVAPLANDI 2026-12-13: Bora dondurmayı iptal etti («15 Aralık–5 Ocak arasındaki takvime bağlı geliştirme ve yayın dondurmasını iptal ediyorum.»; docs/DECISIONS.md 2026-12-13).",
-    "2026-12-13 · lp-15 (Bora): Yeni Yunanca ifadeler Bora'nın (ya da Yunanca editörün) onayını bekler.",
-    "2026-12-13 · lp-18 (Bora): Para kararı: haftalık pg_dump → Bora'nın AB kovası mı, Supabase Pro (25 $/ay) mı?",
-    "2026-12-13 · lp-23 (Bora): Sahip ekranında Hintçe kapatılsın mı, yoksa sahip ekranı Hintçe tamamlansın mı?",
-    "2026-12-13 · lp-27 (Bora): Ziraat mühendisinin cevabı gerekir (kullanım türü değerleri).",
-    "2026-12-13 · lp-38 (Bora): Atılabilir ayrı bir Supabase projesi açılsın mı? Hesabı Bora açar.",
-    "2026-12-13 · lp-39 (Bora): Mağaza başlığı adla ilgili; Bora seçer.",
-    "2026-12-13 · lp-40 (Bora): 9 Aralık kararını değiştirir (işçi ilk ekranında gizlilik kartının yeri); Bora seçer.",
-    "2026-12-13 · lp-21 (Bora): İlk kullanım akışındaki yeni Yunanca metinler (dil seçimi kartı, Demo çıkışı, «ekim ekle») onayını bekler.",
-    "2026-12-13 · önizlemeler (Bora): Maraton boyunca bekçi ONAY'lı, testleri yeşil, düşük riskli ve geri alınabilir önizlemeler («[Önizleme]» PR'ları, resimleri PR'da) senin bakmanı beklemeden birleşsin mi? Cevap gelene kadar eski kural: önizleme senin «evet»inle birleşir. Bekleyenler: #1289, #1291, #1293, #1295, #1325."
+    "2026-12-13 · lp-8 (Bora): Dondurma (30 Kasım, karar 5 ★: 15 Aralık–5 Ocak yalnız ilaçlama kaydı, yedek ve hata düzeltmesi birleşir) pazara çıkış programının arayüz ve özellik işleri için sürsün mü (geliştirme ve önizlemeler devam eder, birleştirme 6 Ocak'ta), yoksa bu program için kaldırılsın mı? → CEVAPLANDI 2026-12-13: Bora dondurmayı iptal etti («15 Aralık–5 Ocak arasındaki takvime bağlı geliştirme ve yayın dondurmasını iptal ediyorum.»).",
+    "2026-12-13 · önizlemeler (Bora): Maraton boyunca bekçi ONAY'lı, testleri yeşil, düşük riskli ve geri alınabilir önizlemeler («[Önizleme]» PR'ları, resimleri PR'da) senin bakmanı beklemeden birleşsin mi? Cevap gelene kadar eski kural: önizleme senin «evet»inle birleşir. Bekleyenler: #1289, #1291, #1293, #1295, #1325.",
+    "2026-12-13 · lp-16 (Bora): Uygulama ana ekrana kurulu değilken Ρυθμίσεις'te «Σαφάρι» yerine yeni satır: el «Ανοιχτό από: πρόγραμμα περιήγησης.» / tr «Şuradan açıldı: tarayıcı.» / en «Opened from: browser.» Onay mı, yoksa iPhone dışında bu satır hiç gösterilmesin mi?",
+    "2026-12-13 · lp-18 (Bora, para): Sunucu yedeği: haftalık pg_dump → senin AB kovan mı, Supabase Pro (25 $/ay, günlük yedek) mı?"
   ],
   "gunluk": {
     "tarih": "2026-12-13",
@@ -6929,20 +6678,11 @@
     "geri_donus": "op-1…op-8 bitince sağ kol listeyi Bora'ya sunar; Bora onaylayınca durum yeniden «sirada»."
   },
   "maraton": {
-    "basladi": "2026-12-13T18:00Z (yaklaşık)",
-    "talimat": "docs/urun/2026-12-13-maraton/00-kurucu-talimati.md",
-    "kota": "başlangıçta %64 kaldı; yaklaşık 8 puan yedek tutulur; ölçüm sağ kolun günlüğünde",
-    "yayin_politikasi": "Takvime bağlı dondurma iptal (Bora 2026-12-13). Bir PR, head SHA'da bütün CI kapıları (check dahil) yeşil, bekçi ONAY ve mümkünse ikinci model incelemesi (Codex, PR yorumu «@codex review») ile birleşir. SQL, canlı veri, para, hukuk, tarım güvenliği politikası Bora'da kalır. Önizlemeler (gosterim: true) eskisi gibi Bora'nın görsel onayını bekler; maraton için gevşetme Bora'ya soruldu.",
-    "codex": "Konteynerde Codex CLI/SDK yok; yetkili yol GitHub bağlayıcısı (chatgpt-codex-connector, PR yorumu «@codex review»). Yeni ücretli API yok, kimlik bilgisi yok. Codex yorumu ikinci görüştür; kapı bekçi + testlerdir.",
-    "kilit": "lock/aloni dalının kilidi sağ kolun oturumunda (relock); zamanlayıcı bu sürede rapor yazar, iş almaz. Sağ kolun yürüttüğü işler sahip: sag-kol.",
-    "oncelik_sirasi": [
-      "1 Güvenlik ve veri: lp-9/lp-10 (#1326), lp-11 (#1325), lp-12 (#1324), hata-63 (#922) → ev-38 (#973) → #975/#979 (Bora yükler), lp-17 (SMTP sayfası), lp-18 (yedek, Bora), lp-30, lp-31, lp-32",
-      "2 Sipariş, kasa, kesim: önizlemeler #1289, #1291 (op-3e), #1293, #1295; op-3 bugün/yarın kesim sayıları (#1193/#1195 yeniden), lp-25, lp-24 (yarım kasa, SQL sırası #922/#973'ten sonra), lp-14, lp-15 (Bora metni), lp-41",
-      "3 Arayüz: lp-13, lp-16, op-4b 2. parça, op-2b 2. parça, lp-19 → lp-42, lp-43, lp-20, hata-166, lp-40 (Bora)",
-      "4 İlaçlama kaydı: lp-29 (mühendis paketi), lp-27 (mühendis), EPPO kodları yalnız doğrulanabilir kaynaktan",
-      "5 Pilot ve ticari: lp-22, lp-21, lp-26 (SQL), lp-28, lp-37, lp-38, lp-23, lp-39 (Bora)",
-      "6 Kalite: lp-35, lp-33, lp-34, lp-36, q-3d"
-    ],
-    "bekleyen_kararlar_farki": "39 = sirada içinde durum «bora-bekliyor» olan iş sayısı (bugün). 148 = bekleyen_kararlar listesinin satır sayısı: 23 Kasım'dan beri sorulan her sorunun birikimli günlüğü; çoğu cevaplandı ya da eskidi, silinmedi. Gerçek açık soru kuyruğu 39 iş + bu maratonun kısa kurucu listesidir."
+    "basladi": "2026-12-13 yaklaşık 18:00Z; 18:56Z kurtarma modu",
+    "mod": "urun-kurtarma: önce rk-0 ölçüm, sonra rk-1…rk-5 (5 ekranın yeniden tasarımı); rapor, toplantı, kayıt PR'ı ve tekrar araştırma yok (günde tek kayıt PR'ı)",
+    "yayin_politikasi": "Dondurma iptal. PR, head SHA'da bütün CI kapıları (check dahil) yeşil ve bekçi ONAY ile birleşir; kod PR'larında Codex incelemesi istenir ve cevaplanmamış Codex bulgusu varken birleştirilmez. Önizlemeler eskisi gibi Bora'nın görsel onayını bekler (gevşetme Bora'ya soruldu). SQL, canlı veri, para, hukuk, tarım güvenliği politikası Bora'da.",
+    "codex": "Konteynerde Codex CLI/SDK yok. Yetkili yol GitHub bağlayıcısı: PR yorumu «@codex review» çalışıyor (13 Aralık: #1324, #1325, #1326'da cevap verdi; #1324'te gerçek bir tarih hatası buldu). GitHub konusunda iş verme (#1329) cevapsız kaldı. Yeni ücretli API yok.",
+    "kilit": "lock/aloni kilidi sağ kolun oturumunda; zamanlayıcı bu sürede iş almaz. Sağ kolun yürüttüğü işler sahip: sag-kol.",
+    "bekleyen_kararlar_farki": "39 = sirada içinde durum «bora-bekliyor» olan iş sayısı (13 Aralık). 148 = bekleyen_kararlar satır sayısı: 23 Kasım'dan beri her sorunun birikimli günlüğü; çoğu cevaplandı ya da eskidi."
   }
 }
