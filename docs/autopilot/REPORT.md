@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-13 14:06 Atina — yönetici koşusu 20261213-1205
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, de31d88). Sabahki tasarım incelemesinden beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (aynı nedenler: 7 önizleme seni bekliyor, sınır 3 — bu yüzden dv-27, hata-166, dt-2, dv-28 bekliyor; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; izlenen ara sıra düşen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** Dondurma yarından sonra (15 Aralık) başlıyor. Önizlemelerden birkaçına «birleşsin» ya da «değiştir» dersen ya da hata-166'nın «önce bana göster» işaretini kaldırırsan, sıradaki koşular hemen iş alabilir.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hata-166 önizleme sırasını beklemeden yapılsın mı; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-159 («+» «Κοπή» düğmelerinin üstüne biniyor); (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-13 11:08 Atina — yönetici koşusu 20261213-0905
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu günün tasarım incelemesini yaptı ve durumu kontrol etti.
 2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, c3473ac). Gece düzeltilen «+» düğmesinin ekranda nasıl durduğu resimle kontrol edildi.
