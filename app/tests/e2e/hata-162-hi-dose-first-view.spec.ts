@@ -54,10 +54,12 @@ for (const [width, lng] of LAYOUTS) {
 }
 
 // escape attempt: the check above must catch a dose line that is pushed under the bar (it must not pass because it measures nothing)
-test('escape attempt: 60 px of extra space above the job puts the dose line under the bar and the measure sees it', async ({ page }) => {
+test('escape attempt: extra space above the job (the room that is left, plus 20 px) puts the dose line under the bar and the measure sees it', async ({ page }) => {
   test.setTimeout(90_000);
   await firstView(page, 375, 'hi');
-  expect((await room(page)).below, 'clean first').toBeGreaterThanOrEqual(0);
-  await page.getByTestId('worker-job').first().evaluate((c) => { const d = document.createElement('div'); d.style.height = '60px'; c.before(d); });
+  const clean = (await room(page)).below;
+  expect(clean, 'clean first').toBeGreaterThanOrEqual(0);
+  // rk-3: the spacer is the room that is left plus 20 px (it was a fixed 60 px, which stopped being enough once the review band got smaller)
+  await page.getByTestId('worker-job').first().evaluate((c, h) => { const d = document.createElement('div'); d.style.height = `${h}px`; c.before(d); }, clean + 20);
   expect((await room(page)).below, 'the spacer pushes the dose under the bar').toBeLessThan(0);
 });
