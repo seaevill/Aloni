@@ -16,7 +16,7 @@ export const plusState = (page: Page) => page.evaluate(() => {
   };
 });
 
-/** Elements of Σήμερα matching `sel` that are on screen below the bar and have something ELSE on top at their centre (a floating button, banner or bar over them). Empty = nothing covers them.
+/** Elements of Σήμερα matching `sel` that are on screen below the bar and have something ELSE on top at ANY of 15 sample points (corners, edge middles, centre, 15 % / 85 % along the middle line) (a floating button, banner or bar over them). Empty = nothing covers them.
  *  `text`: look at every drawn line of text of each element instead of the element's box (a long sentence has empty ends). Closed <details> and sheets are not looked at. */
 export const coveredBy = (page: Page, sel: string, text = false) => page.evaluate(([selector, byText]) => {
   const barEl = document.querySelector('.ds-appbar')!; const bar = Math.max(barEl.getBoundingClientRect().bottom, ...[...barEl.querySelectorAll('button')].map((b) => b.getBoundingClientRect().bottom));   // the bar's 56 px buttons overhang the 52 px bar by a few px: what peeks out below them is not looked at const nav = document.querySelector('nav.tabs')!.getBoundingClientRect().top;
@@ -31,8 +31,12 @@ export const coveredBy = (page: Page, sel: string, text = false) => page.evaluat
     for (const r of boxes) {
       const top = Math.max(r.top, bar); const bottom = Math.min(r.bottom, nav);
       if (r.width < 2 || bottom - top < 2) continue;
-      const hit = document.elementFromPoint(r.left + r.width / 2, (top + bottom) / 2);
-      if (hit !== null && !e.contains(hit) && !hit.contains(e)) out.push(`${e.tagName.toLowerCase()}[${e.getAttribute('data-testid') ?? e.className}] «${(e.textContent ?? '').trim().slice(0, 30)}» under ${hit.tagName.toLowerCase()}[${hit.getAttribute('data-testid') ?? hit.className}]`);
+      // ANY partial cover counts: the four corners (inset 1 px), the middle of each edge, the centre and the points 15 % / 85 % along the middle line are all looked at (the end of a long line, the edge of a link or a chip)
+      const left = Math.max(r.left, 0) + 1; const right = Math.min(r.right, innerWidth) - 1; const mid = (top + bottom) / 2;
+      const xs = [left, left + (right - left) * 0.15, (left + right) / 2, left + (right - left) * 0.85, right]; const ys = [top + 1, mid, bottom - 1];
+      const floats = (n: Element): boolean => { for (let x: Element | null = n; x !== null; x = x.parentElement) { const pos = getComputedStyle(x).position; if (pos === 'fixed' || pos === 'sticky') return true; } return false; };   // only a FLOATING layer (fixed or sticky) counts as «on top»: a neighbour in the page's own flow overlapping by a pixel is a layout matter, not what these guards are about
+      const hit = xs.flatMap((x) => ys.map((y) => document.elementFromPoint(x, y))).find((h) => h !== null && !e.contains(h) && !h.contains(e) && floats(h)) ?? null;
+      if (hit !== null) out.push(`${e.tagName.toLowerCase()}[${e.getAttribute('data-testid') ?? e.className}] «${(e.textContent ?? '').trim().slice(0, 30)}» under ${hit.tagName.toLowerCase()}[${hit.getAttribute('data-testid') ?? hit.className}]`);
     }
   }
   return [...new Set(out)];
