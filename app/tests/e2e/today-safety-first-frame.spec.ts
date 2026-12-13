@@ -26,7 +26,9 @@ async function slowReads(page: Page, delay: Record<string, number>): Promise<voi
     Object.defineProperty(IDBRequest.prototype, 'onsuccess', { configurable: true, get() { return own.get!.call(this); }, set(h: ((this: IDBRequest, ev: Event) => unknown) | null) {
       const src = this.source as IDBIndex | IDBObjectStore | null; const store = src instanceof IDBIndex ? src.objectStore.name : src instanceof IDBObjectStore ? src.name : '';
       const ms = DELAY[store] ?? 0;
-      own.set!.call(this, typeof h === 'function' && ms > 0 ? function (this: IDBRequest, ev: Event) { setTimeout(() => h.call(this, ev), ms); } : h);
+      const w = window as unknown as { __wait: { pending: number; arrived: Record<string, number> } };
+      w.__wait ??= { pending: 0, arrived: {} };
+      own.set!.call(this, typeof h === 'function' && ms > 0 ? function (this: IDBRequest, ev: Event) { w.__wait.pending++; setTimeout(() => { try { h.call(this, ev); } finally { w.__wait.pending--; w.__wait.arrived[store] = (w.__wait.arrived[store] ?? 0) + 1; } }, ms); } : h);
     } });
   }, delay);
 }
@@ -57,7 +59,15 @@ for (const L of LAYOUTS) for (const [last, delay] of LAST) {
     await slowReads(page, delay);
     await page.reload();
     await expect(page.locator(L.rei).first()).toBeVisible({ timeout: 30_000 });
-    await page.waitForTimeout(1800);
+    // State, not time: every delayed read has been delivered (none pending, the table meant to come last has arrived), the settled screen is up, and the frame log stayed unchanged over 3 consecutive double-rAF passes.
+    await expect.poll(() => page.evaluate((lastTable) => { const w = window as unknown as { __wait?: { pending: number; arrived: Record<string, number> } }; return !!w.__wait && w.__wait.pending === 0 && (w.__wait.arrived[lastTable] ?? 0) > 0; }, last), { timeout: 30_000 }).toBe(true);
+    await expect.poll(() => page.evaluate(async () => {
+      const w = window as unknown as { __f: Frame[] };
+      const frames = (): Promise<void> => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+      const n = w.__f.length;
+      for (let i = 0; i < 3; i++) { await frames(); if (w.__f.length !== n) return false; }
+      return true;
+    }), { timeout: 30_000 }).toBe(true);
     const frames = await page.evaluate(() => (window as unknown as { __f: Frame[] }).__f);
     const done = frames[frames.length - 1]!;
     expect(done.cut, 'the settled screen states a cut count').not.toBe('');
