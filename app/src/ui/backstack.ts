@@ -79,9 +79,11 @@ export function useBack(active: boolean, close: () => void, askIfDirty = false, 
     leaveAsk.value = undefined;
     if (pushed.current) { pushed.current = false; leave(entry.current); }
   }, []);
+  useLayoutEffect(() => {      // lp-13: in the commit that draws the form (before any tap can follow), the tap that OPENED it (the «+», a menu row, a button) is cleared: it is not something unsaved. A form asks only after something is chosen or typed in it, and a choice made after the draw is never wiped
+    if (active && askIfDirty) dirty.value = false;
+  }, [active && askIfDirty]);
   useEffect(() => {
     if (!(active && askIfDirty)) return undefined;
-    dirty.value = false;      // lp-13: the tap that OPENED the form (the «+», a menu row, a button) is not something unsaved: a form asks only after something is chosen or typed in it
     guarding.value += 1;
     return () => { guarding.value -= 1; };
   }, [active, askIfDirty]);

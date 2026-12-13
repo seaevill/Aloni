@@ -42,3 +42,22 @@ test('escape attempt: the same form with a field chosen still asks before Back l
   await page.getByTestId('leave-stay').click();
   await expect(page.getByTestId('spray-save')).toBeVisible();
 });
+
+// the menu's own entry is handed to the screen it opens (no entry left under it): Back from the form lands on Σήμερα, the next Back stays inside the app history, the menu does not come back
+for (const [row, save] of [['quick-observe', 'observe-save'], ['quick-job', 'job-save']] as const) {
+  test(`${row}: the form opened from «+» closes on one Back and leaves no menu entry behind`, async ({ page }) => {
+    const errors = await iphone(page);
+    await setup(page, true);
+    await closeHistory(page);
+    await page.getByTestId('quick-open').click();
+    await page.getByTestId(row).click();
+    await expect(page.getByTestId(save)).toBeVisible();
+    await page.goBack();
+    await expect(page.getByTestId('leave-ask')).toHaveCount(0);
+    await expect(page.getByTestId(save)).toHaveCount(0);
+    await expect(page.getByTestId('quick-open')).toBeVisible();
+    await expect(page.getByTestId('quick-menu')).toHaveCount(0);
+    expect(page.url()).toContain('#/own/today');
+    expect(errors).toEqual([]);
+  });
+}

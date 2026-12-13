@@ -202,3 +202,34 @@ describe('hata-61: the half-second timer of a wait belongs to that wait', () => 
     } finally { vi.useRealTimers(); }
   });
 });
+
+describe('lp-13: the tap that opened a form is cleared in the commit that draws it, and an edit made right after that commit stays', () => {
+  it('the opening tap does not make an untouched form ask; a tap between the commit and the passive effects still does', async () => {
+    const b = browser('#/demo/today');
+    const m = await load();
+    const { dirty } = await import('../../src/pwa/update');
+    const close = vi.fn();
+    dirty.value = true;                                                           // the tap on the button that opens the form
+    const s = screen();
+    s.render(() => m.useBack(true, close, true));                                 // the commit that draws the form (layout effects)
+    expect(dirty.value, 'the opening tap is cleared by the commit itself').toBe(false);
+    dirty.value = true;                                                           // the farmer chooses something after the draw, before the passive effects run
+    s.flushPassive();
+    expect(dirty.value, 'the late passive effects must not wipe that edit').toBe(true);
+    history.back(); b.settle();
+    expect(close, 'the form asks first').not.toHaveBeenCalled();
+    expect(m.leaveAsk.value).toBeDefined();
+  });
+
+  it('escape attempt: an untouched form closes on Back without asking', async () => {
+    const b = browser('#/demo/today');
+    const m = await load();
+    const { dirty } = await import('../../src/pwa/update');
+    const close = vi.fn();
+    dirty.value = true;
+    const s = screen(); s.render(() => m.useBack(true, close, true)); s.flushPassive();
+    history.back(); b.settle();
+    expect(close).toHaveBeenCalledTimes(1);
+    expect(m.leaveAsk.value).toBeUndefined();
+  });
+});
