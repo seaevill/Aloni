@@ -21,7 +21,7 @@ for (const [width, height] of [[320, 568], [320, 667], [375, 667]] as const) {
       await scrollTo(page, Math.min(y, max));
       const p = await plusState(page);
       expect(p.visible && p.onScreen && p.hit && p.inBar, `scroll ${y}: the plus is visible, on screen, reachable and in the bar (${JSON.stringify(p)})`).toBe(true);
-      expect(p.w >= 44 && p.h >= 44, `scroll ${y}: a finger-sized target`).toBe(true);
+      expect(p.w >= (width >= 360 ? 56 : 44) && p.h >= 56, `scroll ${y}: a full-size target (56 px; only under 360 px the plus is 44 px wide)`).toBe(true);
       const share = await page.getByTestId('share-open').evaluate((e) => Math.round(e.getBoundingClientRect().top));   // the bar's buttons move together when its title shrinks; the plus never moves on its own (nothing hops any more)
       rest ??= p.top - share; expect(p.top - share, `scroll ${y}: the plus keeps its place next to the share button`).toBe(rest);
       if (y >= max) break;

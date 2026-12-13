@@ -13,7 +13,7 @@ test('the plus sits in the title bar, right of the title and left of the bell an
   await page.locator('nav.tabs [data-tab="today"]').click();
   const fab = page.getByTestId('quick-open');
   const b = (await fab.boundingBox())!;
-  expect(b.width).toBeGreaterThanOrEqual(44); expect(b.height).toBeGreaterThanOrEqual(56);
+  expect(b.width).toBeGreaterThanOrEqual(56); expect(b.height).toBeGreaterThanOrEqual(56);   // 375 px: a full 56 px target (under 360 px the plus is 44 wide, fab-away.spec)
   const bar = (await page.locator('.ds-appbar').boundingBox())!;
   expect(b.y + b.height / 2, 'its centre is in the bar').toBeLessThanOrEqual(bar.y + bar.height);
   const bell = (await page.getByTestId('appbar-actions').boundingBox())!;
