@@ -17,12 +17,13 @@ const INIT = `(() => {
   Object.defineProperty(IDBRequest.prototype, 'onsuccess', { configurable: true, get() { return own.get.call(this); }, set(h) {
     own.set.call(this, typeof h === 'function' && window.__slow ? function (ev) { setTimeout(() => h.call(this, ev), SLOW_MS); } : h);
   } });
-  const bad = (self) => { const n = (self.objectStore ? self.objectStore.name : self.name); if (window.__breakRead && n === 'plantings') throw new DOMException('read refused by the test', 'UnknownError'); };
+  const bad = (self) => { const n = (self.objectStore ? self.objectStore.name : self.name); if ((window.__breakRead || sessionStorage.getItem('__breakRead') === '1') && n === (window.__breakTable || sessionStorage.getItem('__breakTable') || 'plantings')) throw new DOMException('read refused by the test', 'UnknownError'); };
   for (const [proto, names] of [[IDBIndex.prototype, ['getAll', 'openCursor', 'openKeyCursor', 'get', 'count']], [IDBObjectStore.prototype, ['getAll', 'openCursor', 'get', 'count']]]) {
     for (const m of names) { const orig = proto[m]; proto[m] = function (...a) { bad(this); return orig.apply(this, a); }; }
   }
 })();`;
 const flag = (page: Page, name: '__slow' | '__breakRead'): Promise<void> => page.evaluate((n) => { (window as unknown as Record<string, boolean>)[n] = true; }, name);
+const breakTable = (page: Page, table: string): Promise<void> => page.evaluate((tb) => { const w = window as unknown as { __breakTable: string; __breakRead: boolean }; w.__breakTable = tb; w.__breakRead = true; sessionStorage.setItem('__breakTable', tb); sessionStorage.setItem('__breakRead', '1'); }, table);   // the session flags survive a reload: a sheet address comes back with the read refused from its first read
 
 async function seasonDemo(page: Page): Promise<void> {
   await page.addInitScript(INIT);
@@ -80,4 +81,50 @@ test('lp-10: an unreadable planting table keeps the conditions card and a re-ent
   await expect(rei.first()).toBeVisible();
   for (let i = 0; i < await rei.count(); i += 1) { await expect(rei.nth(i), 'rei line ' + i).toContainText('Επανείσοδος: άγνωστο'); await expect(rei.nth(i)).toHaveAttribute('data-state', 'unknown'); }
   await expect(page.getByTestId('cut-line').filter({ hasText: 'ελεύθερη' })).toHaveCount(0);   // escape: no planting is drawn free from a table nobody read
+});
+
+// the failure path of lp-9: a table that could not be READ is not «nothing here». The sheet says so with the existing error band and never draws its «none» line (a refused read, same injection as lp-10).
+const noNone = async (page: Page, sheet: string): Promise<void> => {
+  await expect(page.getByTestId(sheet).getByTestId('sheet-unreadable-read').getByTestId('error-state')).toBeVisible();
+  await expect(page.getByTestId(sheet).getByTestId('sheet-why')).toHaveCount(0);
+  await expect(page.getByTestId(sheet).getByTestId('sheet-loading')).toHaveCount(0);
+};
+for (const table of ['plantings', 'parcels']) {
+  test(`lp-9 failure path: «Για κοπή σήμερα» with ${table} unreadable shows the error band, never «no plantings to cut»`, async ({ page }) => {
+    await seasonDemo(page);
+    await page.getByTestId('num-cut').click();
+    await expect(page.getByTestId('sheet-cut').getByTestId('sheet-group').first()).toBeVisible();   // control: readable, the Demo has groups
+    await breakTable(page, table);
+    await page.reload();   // the sheet address comes back, the read refused from its first read
+    await expect(page.getByTestId('sheet-cut')).toBeVisible();
+    await noNone(page, 'sheet-cut');
+  });
+}
+test('lp-9 failure path: the field list with parcels unreadable shows the error band, never «no fields»', async ({ page }) => {
+  await seasonDemo(page);
+  await page.locator('nav.tabs [data-tab="parcels"]').click();
+  await page.getByTestId('kpi-parcels').click();
+  await expect(page.getByTestId('sheet-parcels').locator('.ds-row').first()).toBeVisible();
+  await breakTable(page, 'parcels'); await page.reload();
+  await expect(page.getByTestId('sheet-parcels')).toBeVisible();
+  await noNone(page, 'sheet-parcels');
+});
+test('lp-9 failure path: the crop list with crops unreadable shows the error band, never «no crops»', async ({ page }) => {
+  await seasonDemo(page);
+  await page.locator('nav.tabs [data-tab="crops"]').click();
+  await page.getByTestId('kpi-crops').click();
+  await expect(page.getByTestId('sheet-crops').locator('.ds-row').first()).toBeVisible();
+  await breakTable(page, 'crops'); await page.reload();
+  await expect(page.getByTestId('sheet-crops')).toBeVisible();
+  await noNone(page, 'sheet-crops');
+});
+test('lp-9 failure path: a crop sheet with plantings unreadable shows the error band, never «no plantings»', async ({ page }) => {
+  await seasonDemo(page);
+  await page.locator('nav.tabs [data-tab="crops"]').click();
+  await page.getByTestId('kpi-crops').click();
+  await page.getByTestId('sheet-crops').locator('button.ds-row').first().click();
+  await expect(page.getByTestId('sheet-crop')).toBeVisible();
+  await breakTable(page, 'plantings'); await page.reload();
+  await expect(page.getByTestId('sheet-crop')).toBeVisible();
+  await noNone(page, 'sheet-crop');
 });
