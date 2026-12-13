@@ -1,9 +1,13 @@
 import { expect, type Page } from '@playwright/test';
+import { TEST_NOW } from '../../helpers/clock';
 import { setup } from './farm';
 import { openSettings } from './tabs';
 
 // Shared by the live two-phone specs: a MOCK server shared by an owner phone and a worker phone (nothing leaves the machine).
-export const json = (body: unknown, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(body) });
+/** tp-18: the mock server's own `Date` header is the phone's fixed time (fixClock): a phone whose clock the server contradicts by more than 10 minutes gets a red line and a shut harvest gate. A spec that wants that gate shut sets its own date. */
+export const SERVER_DATE = new Date(TEST_NOW).toUTCString();
+export const mockDate = { value: SERVER_DATE };   // a spec may move it to play a server that contradicts the phone's clock
+export const json = (body: unknown, status = 200) => ({ status, contentType: 'application/json', headers: { date: mockDate.value }, body: JSON.stringify(body) });
 export type Row = Record<string, unknown>;
 
 export class Server {
@@ -22,10 +26,12 @@ export class Server {
 
 export async function mockFor(page: Page, srv: Server, role: 'owner' | 'worker', email: string) {
   const grant = { access_token: `a-${role}`, refresh_token: `r-${role}`, expires_in: 3600, user: { id: `u-${role}`, email } };
+  // A call no route below answers (the weather read, say) goes on to the test server, but with the mock's own time in its `Date` header: a REAL date would put the fixed phone clock weeks off the «server» (tp-18).
+  await page.route('**/mock/**', async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), date: mockDate.value } }); });
   await page.route('**/mock/auth/v1/otp', (r) => r.fulfill(json({})));
   await page.route('**/mock/auth/v1/verify', (r) => r.fulfill(json(grant)));
   await page.route('**/mock/rest/v1/farm_members*', (r) => r.fulfill(json(role === 'owner' ? [] : [{ farm_id: 'x' }])));
-  await page.route('**/mock/rest/v1/invitations', async (r) => { srv.invitations.push(JSON.parse(r.request().postData() ?? '{}') as { email: string; farm_id: string }); await r.fulfill({ status: 201, body: '' }); });
+  await page.route('**/mock/rest/v1/invitations', async (r) => { srv.invitations.push(JSON.parse(r.request().postData() ?? '{}') as { email: string; farm_id: string }); await r.fulfill({ status: 201, headers: { date: mockDate.value }, body: '' }); });
   await page.route('**/mock/rest/v1/invitations?*', (r) => r.fulfill(json([])));
   await page.route('**/mock/rest/v1/rpc/accept_invitation', (r) => {
     const inv = srv.invitations.find((i) => i.email === email);

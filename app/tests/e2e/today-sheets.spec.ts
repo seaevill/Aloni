@@ -13,7 +13,8 @@ for (const [label, at] of HOURS) test(`demo ${label}: the 7-day number opens the
   if (at !== undefined) await fixClock(page, at);
   const errors = await iphone(page);
   await page.getByTestId('empty-state').locator('button').nth(1).click();
-  await openOrders(page);                                                                  // dv-11: the 7-day number sits on Παραγγελίες
+  await expect(page.getByTestId('demo-banner')).toBeVisible();                                     // op-4b: the tab remounts when the farm switches to the Demo, which takes the chosen block with it: open the tab after that
+  await openOrders(page, 'store');                                                                  // dv-11: the 7-day number sits on Παραγγελίες
   await expect(page.getByTestId('today-cut7-big')).toBeVisible();
   await expect(page.getByTestId('today-cut7-big').locator('.ds-bignum-value')).toHaveText(/\d/);          // the harvest rows load after the tile first shows: wait for the number (the Demo always has crates in the last 7 days)
   const kpi = Number((await page.getByTestId('today-cut7-big').locator('.ds-bignum-value').innerText()).replace(/\D/g, ''));
@@ -58,7 +59,7 @@ test('Χωράφια / Καλλιέργειες / the two big numbers each open 
   await expect(page.getByTestId('sheet-cut')).toBeVisible();
   await expect(page.getByTestId('sheet-cut').locator('h3').first()).toBeVisible();
   await page.getByTestId('sheet-close').click();
-  await openOrders(page);
+  await openOrders(page, 'store');
   await page.getByTestId('today-cut7-big').click();
   await expect(page.getByTestId('sheet-crates')).toBeVisible();
 });
@@ -66,7 +67,7 @@ test('Χωράφια / Καλλιέργειες / the two big numbers each open 
 test('real farm with nothing logged: the sheet says WHY the total is unknown (not zero); a cut card opens its crop', async ({ page }) => {
   await iphone(page);
   await setup(page, true);
-  await page.locator('nav.tabs [data-tab="orders"]').click();
+  await openOrders(page, 'store');
   await page.getByTestId('today-cut7-big').click();
   const sheet = page.getByTestId('sheet-crates');
   await expect(sheet.locator('.ds-bignum-value')).toHaveText('άγνωστο');

@@ -2,7 +2,7 @@ import { expect, type Locator, type Page } from '@playwright/test';
 import { fixClock, installClock } from './clock';
 import { loadDemoAndSettle } from './demo';
 import { iphone } from './iphone';
-import { goTab, openCustomers, openOrders, openSettings } from './tabs';
+import { goTab, openCustomers, openOrders, openSettings, showOrdersSection } from './tabs';
 import { tapSettled } from './settle';
 
 // op-6: the shared steps of the «farm day» spec (farm-day.spec.ts). Everything runs in the Demo farm of the app (fictional data, no server, fixed clock, a fresh browser profile per test).
@@ -65,11 +65,12 @@ export async function typeOrder(page: Page, customer: string, cropSlug: string, 
   await expect(page.getByTestId('order-saved')).toBeVisible();
 }
 
-/** Παραγγελίες with the board drawn: the loads board is drawn from the same import as the store and the tile, in stages (q-2y), so wait for the board's own cards and the tile's number. */
+/** Παραγγελίες with the board drawn: the loads board is drawn from the same import as the store and the tile, in stages (q-2y), so wait for the board's own cards and, while the tab shows every block at once, the tile's number.
+ * When the tab shows one block at a time the tile is in another block; `tile7` goes there and back. */
 export async function ordersTab(page: Page): Promise<void> {
   await openOrders(page);
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();
-  await expect(page.getByTestId('today-cut7-big')).toContainText(/\d/);
+  if ((await page.getByTestId('orders-nav').count()) === 0) await expect(page.getByTestId('today-cut7-big')).toContainText(/\d/);
 }
 
 /** The board card of a crop on Παραγγελίες. */
@@ -77,7 +78,10 @@ export const boardRow = (page: Page, crop: string): Locator => page.getByTestId(
 
 /** The crates tile «Κλούβες που κόπηκαν, 7 ημέρες» as a number. */
 export async function tile7(page: Page): Promise<number> {
+  await showOrdersSection(page, 'store');   // with one block at a time the tile sits in the store block: the read goes there and comes back to the loads, where the board is (no chip row: both calls do nothing)
+  await expect(page.getByTestId('today-cut7-big')).toContainText(/\d/);
   const text = await page.getByTestId('today-cut7-big').innerText();
+  await showOrdersSection(page, 'loads');
   return Number(text.match(/(\d+)\s*$/m)?.[1] ?? NaN);
 }
 

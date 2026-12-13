@@ -22,7 +22,7 @@ async function farmWithOrders(page: Page, instant: string, days: Record<string, 
   await page.locator('main input.input').nth(0).fill('Κάτω Κάμπος'); await page.locator('main input.input').nth(1).fill('0,5');
   await page.getByTestId('parcel-save').click();
   await expect(page.getByTestId('parcel-save')).toBeHidden();
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   const data: Record<string, unknown> = { 'klv.db.cfg': cfg };
   for (const [day, items] of Object.entries(days)) data[`klv.db.day.${day}`] = { orders: { c1: items } };
   await page.getByTestId('orders-file').setInputFiles(file(data));
@@ -100,7 +100,7 @@ test('mixed: the line stays 56–72 px and does not squeeze its text: sides keep
   expect(mixed.height, `mixed line is ${mixed.height} px`).toBeGreaterThanOrEqual(56);
   expect(mixed.height, `mixed line is ${mixed.height} px`).toBeLessThanOrEqual(72);
   // the same screen with ONE line of text (every order unmapped; the import replaces the day) is the reference for the side padding
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await page.getByTestId('orders-file').setInputFiles(file({ 'klv.db.cfg': cfg, 'klv.db.day.2026-11-21': { orders: { c1: { p2: 3 } } } }));
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('loads-line')).toHaveAttribute('data-state', 'unmapped');

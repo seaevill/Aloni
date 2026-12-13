@@ -175,7 +175,7 @@ export function buildWaitEntry(original: Row, phiText: string, reiText: string, 
   const pe = phiEnd(sprayedAt, phi);
   const re = reiEnd(sprayedAt, rei);
   const { phi_until: _a, rei_until: _b, ...rest } = copyColumns(original);
-  return { ok: true, row: { ...rest, id, amends_id: original.id, phi_days: phiText.trim(), rei_hours: reiText.trim(), phi_source: 'manual', amend_reason: reason.trim(), created_at: nowIso, ...(typeof original.bbch === 'string' && original.bbch.trim() !== '' ? { bbch: original.bbch } : {}), ...(typeof original.prescription_no === 'string' && original.prescription_no.trim() !== '' ? { prescription_no: original.prescription_no } : {}), ...(pe.known ? { phi_until: pe.value } : {}), ...(re.known ? { rei_until: re.value } : {}) } };
+  return { ok: true, row: { ...rest, id, amends_id: original.id, phi_days: phiText.trim(), rei_hours: reiText.trim(), phi_source: 'manual', amend_reason: reason.trim(), created_at: nowIso, ...(typeof original.mix_id === 'string' && original.mix_id !== '' ? { mix_id: original.mix_id } : {}), ...(typeof original.bbch === 'string' && original.bbch.trim() !== '' ? { bbch: original.bbch } : {}), ...(typeof original.prescription_no === 'string' && original.prescription_no.trim() !== '' ? { prescription_no: original.prescription_no } : {}), ...(pe.known ? { phi_until: pe.value } : {}), ...(re.known ? { rei_until: re.value } : {}) } };
 }
 
 // ---------------------------------------------------------------- correction of a record (migration 0023)
@@ -217,6 +217,7 @@ export function buildCorrection(original: Row, input: CorrectionInput, ctx: Corr
     sprayed_at: input.sprayedAt, applicator_id: input.applicatorId, dose_str: dose, dose_unit: input.doseUnit,
     ...(hasLot && qty ? { qty_str: qty } : {}),
     ...(water?.known ? { water_l: water.value } : {}), ...(input.note.trim() ? { note: input.note.trim() } : {}),
+    ...(typeof original.mix_id === 'string' && original.mix_id !== '' ? { mix_id: original.mix_id } : {}),   // the tank mix link of the record stays on its correction
     ...(input.startedAt !== undefined ? { started_at: input.startedAt } : typeof original.started_at === 'string' ? { started_at: original.started_at } : {}),
     ...((input.bbch ?? (typeof original.bbch === 'string' ? original.bbch : '')).trim() ? { bbch: (input.bbch ?? String(original.bbch)).trim() } : {}),
     ...((input.prescription ?? (typeof original.prescription_no === 'string' ? original.prescription_no : '')).trim() ? { prescription_no: (input.prescription ?? String(original.prescription_no)).trim() } : {}),

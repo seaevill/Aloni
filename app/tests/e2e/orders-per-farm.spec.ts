@@ -11,7 +11,7 @@ const real = { name: 'klouves-backup.json', mimeType: 'application/json', buffer
 test('an import in «Το κτήμα μου» is not visible in the demo farm, and the demo has its own fictional orders', async ({ page }) => {
   await fixClock(page);
   const errors = await iphone(page);
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await page.getByTestId('orders-file').setInputFiles(real);
   await page.getByTestId('orders-map').locator('summary').click();
   await expect(page.getByTestId('orders-map-p2')).toBeVisible();
@@ -23,7 +23,7 @@ test('an import in «Το κτήμα μου» is not visible in the demo farm, a
   await page.getByTestId('open-settings').click();
   await page.getByRole('button', { name: 'Κτήμα επίδειξης' }).click();
   await page.getByRole('button', { name: /Επιστροφή/ }).first().click();
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await page.getByTestId('orders-map').locator('summary').click();
   await expect(page.getByTestId('orders-map-d-sp')).toBeVisible();                 // the demo's own fictional sample
   await expect(page.getByTestId('orders-map-p2')).toHaveCount(0);                  // nothing of the real import
@@ -31,7 +31,7 @@ test('an import in «Το κτήμα μου» is not visible in the demo farm, a
   await page.getByTestId('open-settings').click();
   await page.getByRole('button', { name: 'Το κτήμα μου' }).click();
   await page.getByRole('button', { name: /Επιστροφή/ }).first().click();
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await page.getByTestId('orders-map').locator('summary').click();
   await expect(page.getByTestId('orders-map-p2')).toBeVisible();                   // back: the real one again
   await expect(page.getByTestId('orders-map-d-sp')).toHaveCount(0);

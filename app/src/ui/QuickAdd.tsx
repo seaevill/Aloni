@@ -12,6 +12,10 @@ const hits = (a: { left: number; right: number; top: number; bottom: number }, r
 /** What the page looked like when the «＋» was last placed (scroll position and page height), written on the button as data-fab-for. A test can tell «placed for the page as it is now» from «still waiting for the scroll event» (in CI WebKit the plus was seen not placed after the scroll and placed 300 ms later; the cause was not isolated, the page height changing during the walk may also play a part); at rest the two always agree. */
 const placedFor = () => `${scrollY}:${document.documentElement.scrollHeight}`;
 
+/** bakim-1213: the scroll offset the boxes were MEASURED at. getBoundingClientRect is relative to the viewport, so the page's own top edge sits at -offset. WebKit can report the new scrollY while the boxes still sit where they were (the lag described above): a placement read in that moment is for the page one step back, and stamped with the new scrollY it hid the fault from the test (the «＋» left on «Δείτε γιατί», hata-157-fab-touch, main red 2026-12-11 and 2026-12-12). `check` therefore writes nothing while the two disagree and measures again on the next frame, at most LAG_FRAMES times (about 1.5 s), then goes on with what it has. */
+const LAG_FRAMES = 90;
+const measuredAt = () => -document.documentElement.getBoundingClientRect().top;
+
 /** hata-157: the page's own links (a text link, or a link-style button: .btn.quiet, underlined brand text, e.g. «Δείτε γιατί» of the urgent line). They are not marked data-fab-yield one by one: the «＋» keeps clear of every one that is on Σήμερα itself (not inside an open sheet). The REI lines (rei-line) and the urgent line keep their own «＋» column free (REI: tokens.css, padding-inline-end; urgent: its text stays left of the link), so the hop off a link never lands on their text (hata-157, guard). The bigger rows and cards (cut rows, plantings, counts) are not links: a finger has the rest of the row beside the «＋». */
 const LINKS = 'section.today a[href], section.today .btn.quiet';
 const yielding = (): Element[] => [...document.querySelectorAll(`[data-fab-yield], ${LINKS}`)].filter((e) => e.closest('.ds-sheet-layer') === null);
@@ -74,10 +78,12 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
   const fab = useRef<HTMLButtonElement>(null);
   // While the page's own spray / harvest / job buttons (marked data-fab-yield) pass under the «＋», it hops just above or below them (the nearest spot that is free and above the tab bar), so it never covers their label. Nothing is removed.
   useEffect(() => {
-    let queued = false; let gone = false;
+    let queued = false; let gone = false; let lag = 0;
     const check = () => {
       queued = false;
       const f = fab.current; const nav = document.querySelector('nav.tabs'); if (gone || !f || !nav) return;
+      if (Math.abs(measuredAt() - scrollY) > 1 && lag++ < LAG_FRAMES) { soon(); return; }   // bakim-1213: the boxes lag behind scrollY: do not place (or stamp) from them, look again next frame
+      lag = 0;
       f.style.removeProperty('--fab-dy');   // measure where CSS puts it, then hop
       const own = f.getBoundingClientRect(); const rects = yielding().flatMap(yieldBoxes).map((r) => ({ left: r.left, right: r.right, top: r.top - PAD, bottom: r.bottom + PAD }));      // a little room: WebKit lets a wrapped line run past its button
       const tabTop = nav.getBoundingClientRect().top;
@@ -104,7 +110,7 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
     <>
       <button type="button" ref={fab} class="quick-fab" data-testid="quick-open" aria-label={t('ui.quick.open')} onClick={() => setOpen(true)}><Icon name="plus" /></button>
       {open && (
-        <DetailSheet heading={t('ui.quick.title')} onClose={() => setOpen(false)} testid="quick-menu" history={false}>
+        <DetailSheet heading={t('ui.quick.title')} onClose={() => setOpen(false)} testid="quick-menu">
           <ListRow testid="quick-spray" icon={<IconTile name="sprayer" />} heading={t('ui.quick.spray')} onClick={go(onSpray)} />
           <ListRow testid="quick-harvest" icon={<IconTile name="crate" />} heading={t('ui.quick.harvest')} onClick={go(onHarvest)} />
           <ListRow testid="quick-observe" icon={<IconTile name="camera" />} heading={t('ui.quick.observe')} onClick={go(onObserve)} />

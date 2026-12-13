@@ -1,5 +1,5 @@
-// Clock sanity, DETECTION ONLY (hata-13). The harvest gate reads the phone's own clock; this module only notes whether that clock can be believed.
-// Nothing here shows text or changes any gate: that is Bora's decision (tp-18).
+// Clock sanity (hata-13 detects; tp-18 acts, Bora 2026-11-30). The harvest gate reads the phone's own clock; this module notes whether that clock can be believed.
+// `clockWrong` is the one yes/no the harvest screen (red line) and the harvest gate (shut until the clock is right) both read.
 
 /** The phone may differ from the server by this much before it counts as «suspect». */
 export const SUSPECT_MS = 10 * 60_000;
@@ -57,4 +57,12 @@ export function noteSeen(at: number | string, store: ClockStore = browserClockSt
   const ms = typeof at === 'number' ? at : Date.parse(at);
   if (Number.isNaN(ms)) return;
   safely(() => { const m = store.read(); if (m.newestMs === undefined || ms > m.newestMs) store.write({ ...m, newestMs: ms }); });
+}
+
+/** tp-18: true when the phone's clock is doubtful (set back, or more than 10 minutes off the server, or unreadable). Unknown anchors raise nothing; a store that cannot be read is «nothing known yet». */
+export function clockWrong(nowMs: number, store: ClockStore = browserClockStore): boolean {
+  let marks: ClockMarks = {};
+  try { marks = store.read(); } catch { /* nothing known yet */ }
+  const c = checkClock(nowMs, marks);
+  return c.back || c.suspect;
 }

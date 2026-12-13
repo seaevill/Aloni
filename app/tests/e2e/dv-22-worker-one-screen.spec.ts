@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { goTab, openOrders, openSettings, openWorkerView } from './helpers/tabs';
+import { goTab, openOrders, openSettings, openWorkerView, showOrdersSection } from './helpers/tabs';
 import { pickWorkerLang } from './helpers/worker-lang';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -18,7 +18,7 @@ async function seasonWorker(page: Page, withOrders = false, open = true): Promis
   await fixClock(page); await iphone(page); await openSettings(page);
   await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
-  if (withOrders) { await openOrders(page); await page.getByTestId('orders-file').setInputFiles(FILE); await expect(page.getByTestId('tomorrow-row').first()).toBeVisible(); }
+  if (withOrders) { await openOrders(page, 'klouves'); await page.getByTestId('orders-file').setInputFiles(FILE); await showOrdersSection(page, 'loads'); await expect(page.getByTestId('tomorrow-row').first()).toBeVisible(); }
   if (open) await openWorker(page);
 }
 async function openWorker(page: Page): Promise<void> {

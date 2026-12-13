@@ -4,7 +4,7 @@
 
 - Hintçe metinler **kontrol edilmedi** (makine çevirisi sayılır); uygulamada «gözden geçirilmedi» uyarısı görünür. Güvenlik metinleri (kilit, bekleme süresi) Hintçe **ve** Yunanca birlikte gösterilir.
 - `{...}` içindeki parçalar uygulamanın doldurduğu değerlerdir (tarih, ad); olduğu gibi kalmalı.
-- Bu dosya `app/src/i18n/hi.json` ile birlikte güncellenir (üretildiği tarih: 2026-12-10, 154 anahtar).
+- Bu dosya `app/src/i18n/hi.json` ile birlikte güncellenir (üretildiği tarih: 2026-12-11, 155 anahtar).
 
 | Anahtar | हिन्दी (hi) | Ελληνικά (el) | Türkçe (tr) | Doğru mu? |
 |---|---|---|---|---|
@@ -22,6 +22,7 @@
 | harvest.blocked.rei | {d} तक खेत में न जाएँ। तब तक कटाई नहीं कर सकते। | Διάστημα επανεισόδου σε εξέλιξη μέχρι {d}: δεν μπορεί να ξεκινήσει συγκομιδή. | {d} tarihine kadar tarlaya giriş yasağı sürüyor: hasat başlatılamaz. | |
 | harvest.blocked.running | {d} तक कटाई न करें। इंतज़ार की अवधि अभी बाकी है। | Σε αναμονή μέχρι {d}: δεν μπορεί να γίνει συγκομιδή. | {d} tarihine kadar beklemede: hasat yapılamaz. | |
 | harvest.blocked.time | दर्ज किया गया समय सही नहीं है। | Μη έγκυρη ώρα. | Geçersiz saat. | |
+| harvest.clock.wrong | फ़ोन की घड़ी गलत है | η ώρα του κινητού είναι λάθος | telefonun saati yanlış | |
 | harvest.blocked.unknown | अभी कटाई न करें। कितना इंतज़ार करना है, यह मालूम नहीं है। मैनेजर लेबल देखकर अवधि दर्ज करें। | Η συγκομιδή είναι μπλοκαρισμένη: άγνωστη αναμονή. Καταχωρίστε την αναμονή από την ετικέτα στον ψεκασμό. | Hasat engelli: bekleme süresi bilinmiyor. İlaçlamada etiketteki bekleme süresini girin. | |
 | harvest.count.one | {n} क्रेट | {n} κλούβα | {n} kasa | |
 | harvest.count.other | {n} क्रेट | {n} κλούβες | {n} kasa | |

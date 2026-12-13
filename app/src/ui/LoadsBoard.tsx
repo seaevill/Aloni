@@ -88,7 +88,7 @@ const cropLabel = (slug: string): string => { const c = CATALOG.find((x) => x.sl
 /** The crops of the day in the order a farmer reads them (A–Z by the name on screen). */
 const byName = <T extends { slug: string }>(xs: readonly T[]): T[] => [...xs].sort((a, b) => cropLabel(a.slug).localeCompare(cropLabel(b.slug), lang.value));
 /** «Άνηθος 1½ · Αντίδια 2 · και 3 ακόμα»: the first two ordered crops, each with ITS OWN ordered count (never a sum across crops, hata-67). It is only ever shown inside the labelled sentence «Για αύριο παραγγέλθηκαν: …». */
-function orderedList(rows: readonly BoardRow[]): string {
+export function orderedList(rows: readonly Pick<BoardRow, 'slug' | 'ordered'>[]): string {
   const named = byName(rows.filter((r) => r.ordered > Number('0')));
   const more = named.length > LINE_CROPS ? [t('loads.line.more', { n: named.length - LINE_CROPS })] : [];
   return [...named.slice(0, LINE_CROPS).map((r) => [cropLabel(r.slug), formatCrates(r.ordered)].join(' ')), ...more].join(' · ');

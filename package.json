@@ -13,7 +13,8 @@
     "typecheck": "npm run typecheck -w app && npm run typecheck -w @aloni/rules-core",
     "test": "npm run test -w app && npm run test -w @aloni/rules-core",
     "e2e": "npm run e2e -w app",
-    "lint": "eslint . --max-warnings 0"
+    "lint": "eslint . --max-warnings 0 && npm run lint:clock",
+    "lint:clock": "eslint -c eslint.clock.config.js app/tests"
   },
   "devDependencies": {
     "wrangler": "4.171.0"
