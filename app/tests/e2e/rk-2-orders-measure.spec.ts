@@ -31,11 +31,7 @@ async function ownerAtOrders(page: Page): Promise<void> {
 /** Waits until the page stops growing (the tab is drawn short and grows in stages), then reads every number from the top of the page. */
 async function measure(page: Page): Promise<Record<string, number>> {
   let last = -1; let still = 0;
-  for (let i = 0; i < 40 && still < 4; i++) {
-    const h = await page.evaluate(() => document.documentElement.scrollHeight);
-    still = h === last ? still + 1 : 0; last = h;
-    await page.waitForTimeout(150);
-  }
+  await expect.poll(async () => { const h = await page.evaluate(() => document.documentElement.scrollHeight); still = h === last ? still + 1 : 0; last = h; return still; }, { intervals: [150] }).toBeGreaterThanOrEqual(4);   // the same height four reads in a row
   return page.evaluate(() => {
     window.scrollTo(0, 0);
     const top = (id: string): number | undefined => { const el = [...document.querySelectorAll(`[data-testid="${id}"]`)].find((e) => e.checkVisibility()); return el ? Math.round(el.getBoundingClientRect().top + window.scrollY) : undefined; };
