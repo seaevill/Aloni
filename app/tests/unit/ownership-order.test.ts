@@ -44,6 +44,16 @@ describe('an amending spray row copies only the columns the phone writes (F2, F9
     const c = buildCorrection({ ...pulled, bbch: '14', prescription_no: '123' }, input, { movements: [], lotBalance: undefined }, F, '2026-11-21T08:00:00Z', ids);
     expect(c.ok && c.spray).toMatchObject({ bbch: '14', prescription_no: '123' });
   });
+  it('the tank mix link (mix_id) of the original stays on the waiting entry and on the correction; an original without one gets none (hata-167)', () => {
+    const w = buildWaitEntry({ ...unknownWait, mix_id: 'mix-1' }, '7', '24', '2026-11-21T08:00:00Z', 'sp4', 'label');
+    expect(w.ok && w.row).toMatchObject({ mix_id: 'mix-1' });
+    const c = buildCorrection({ ...pulled, mix_id: 'mix-1' }, input, { movements: [], lotBalance: undefined }, F, '2026-11-21T08:00:00Z', ids);
+    expect(c.ok && c.spray).toMatchObject({ mix_id: 'mix-1' });
+    const w0 = buildWaitEntry(unknownWait, '7', '24', '2026-11-21T08:00:00Z', 'sp5', 'label');
+    const c0 = buildCorrection(pulled, input, { movements: [], lotBalance: undefined }, F, '2026-11-21T08:00:00Z', ids);
+    expect(w0.ok && w0.row).not.toHaveProperty('mix_id');
+    expect(c0.ok && c0.spray).not.toHaveProperty('mix_id');
+  });
   it('saved on the owner phone, the amending row names the owner and the owner phone, not the worker', async () => {
     const db = await newDb();
     const r = buildWaitEntry(unknownWait, '7', '24', '2026-11-21T08:00:00Z', 'sp2', 'label');
