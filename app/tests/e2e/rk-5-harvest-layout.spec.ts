@@ -117,7 +117,7 @@ test('«Κοπή»: the list is never drawn open before it folds (no layout shif
   await seasonDemo(page, 375);
   await page.getByTestId('cut-harvest').first().click();
   await expect(page.getByTestId('harvest-chosen')).toBeVisible();
-  await page.waitForTimeout(300);   // nothing may change after the first picture; the observer lists every change that did
+  await page.evaluate(() => new Promise<void>((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))));   // two frames after the chosen line: any later change has been drawn and recorded by the observer
   const seen = await page.evaluate(() => (window as unknown as { __open: number[] }).__open);
   expect(seen.length, 'the chips were drawn').toBeGreaterThan(0);
   expect(seen, `visible chips in every picture: ${seen.join(',')}`).toEqual(seen.map(() => 0));
