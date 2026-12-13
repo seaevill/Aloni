@@ -12,6 +12,22 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-13 11:08 Atina — yönetici koşusu 20261213-0905
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu günün tasarım incelemesini yaptı ve durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, c3473ac). Gece düzeltilen «+» düğmesinin ekranda nasıl durduğu resimle kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı (sabahın ilk 09:00 sonrası koşusu tasarım incelemesine ayrılır). Sağ kolun açtığı yeni hata-166 (hasat formunda «ΣπανάκιΚάτω Κάμπος» bitişik yazısı) onaylı ama «önce bana göster» işaretli; açık önizleme 7, sınır 3 olduğu için kural gereği alınamıyor. Diğer nedenler aynı (SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; izlenen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** hata-166 küçük bir yazı düzeltmesi; «önce bana göster» işaretini kaldırırsan (önce/sonra resmi yine PR'a konur) bir sonraki koşu hemen yapar. Önizlemeler için dondurmaya (15 Aralık) iki gün kaldı.
+5. **Senden gereken karar:** (a) yeni: hata-166 önizleme sırasını beklemeden yapılsın mı? (b) önceki sorular duruyor: #922 (hata-63, SQL) birleştirme ve yükleme; tp-19 renk/numara; hata-159 («+» «Κοπή» düğmelerinin üstüne biniyor — aşağıya bak); açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+**Tasarım tutanağı (13 Aralık):**
+- Dünkü incelemeden beri birleşen tek ekran işi: bakim-1213 ([#1311](https://github.com/seaevill/Aloni/pull/1311)), Σήμερα'daki «+» düğmesinin yeri. Görünüş değişmedi; PR'da resim yok. Bu koşuda 375 px resim alındı (yerelde Chromium ile; telefondaki Safari motoruyla değil), resim kayda konmadı.
+- Uyuyor: sayfa en üstteyken «+» kırmızı Επανείσοδος satırının yanında duruyor, «Δείτε γιατί» bağlantısını örtmüyor. Planın «+»ya alt boşluk kuralı tutuyor.
+- Kayıyor (eskiden beri, bakim-1213'ten değil): aşağı kaydırınca «+», «Για κοπή σήμερα» listesindeki «Κοπή» düğmelerinin üstüne 13–47 px biniyor (100–900 px kaydırmada her adımda). Bu zaten hata-159 olarak senin kararını bekliyor; yeni iş açılmadı.
+- Açık 7 önizlemede dünden beri yeni değişiklik yok; önceki tutanak geçerli. #1129'da hâlâ resim yok.
+- Sıra değişikliği yok; yeni iş eklenmedi. Bu kayıt resim içermez.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4 (tasarım incelemesi sayılmaz). Birleşti ≠ canlıda.
+
 ## 2026-12-13 08:06 Atina — yönetici koşusu 20261213-0606
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
 2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, b67d639). 05:07'deki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
