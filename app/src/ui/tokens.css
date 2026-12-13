@@ -54,15 +54,4 @@ html[data-sun] { --bg:#ffffff; --card:#ffffff; --fg:#000000; --muted:#000000; --
   html[data-sun] .ds-appbar[data-line="yes"] .ds-appbar-title { font-size:calc(var(--t-row) / 1.125); }
   html[data-sun] .ds-appbar-chip { padding-inline:var(--s-1); font-size:calc(var(--t-meta) / 1.125); }
   html[data-sun] .ds-appbar > .list-count { flex:0 1 auto; min-width:0; padding-inline:var(--s-1); }
-  html[data-sun] main .cut-empty { padding-inline-end:var(--tap); }
-}
-
-/* hata-157: the «＋» (bottom right, one tap wide) hops off the links of Σήμερα; its hop must not land on the Επανείσοδος (REI) text. The REI lines leave the «＋» column free (as .cut-empty does in hata-156), so no hop can sit on their text. */
-@media (max-width:480px) {
-  main .rei-today .cond-line { padding-inline-end:var(--tap); }
-}
-
-/* hata-158: in a held / waiting row (the Κοπή block, open) the wait chip and the source line leave the «＋» column free, so a gap between the rings is wide enough for the «＋» (measured: at 375 and 390 px no spot was free at one scroll step of the open list). Only the held rows (their chip is the wrapper's own child, not inside .field-head). */
-@media (max-width:480px) {
-  main .cutline .cut-body > [data-testid="cut-line"], main .cutline .cut-body > [data-testid="cut-source-manual"] { display:block; margin-inline-end:var(--tap); }   /* rk-1: a margin, not padding: the marked box then ends where the text may end, and does not reach into the «＋» column */
 }

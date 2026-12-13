@@ -19,7 +19,7 @@ import { HarvestForm } from './HarvestForm';
 import { History } from './History';
 import { JobForm } from './JobForm';
 import { ObservationForm } from './ObservationForm';
-import { QuickAdd } from './QuickAdd';
+import { QuickAdd, QuickAddButton } from './QuickAdd';
 import { SprayForm } from './SprayForm';
 import { EmptyState, ErrorState, SavedWhere } from './states';
 import { DemoLoadError, runDemo } from './demoAction';
@@ -217,6 +217,7 @@ export function Today() {
     <section class="today">
       <AppBar heading={t('today.title')}
         subtitle={<><span data-testid="brand">{APP_NAME_EL}</span>{' · '}<span data-testid="today-date">{today ? formatDate(today) : ''}</span>{' · '}<span data-testid="today-farm">{farmLabel(activeFarm.value)}</span></>}
+        aside={canRecord ? <QuickAddButton /> : undefined}
         actions={loaded && has ? <><Bell id="owner" /><button type="button" class="share-btn" data-testid="share-open" aria-label={t('ui.share.button')} onClick={openShare}><Icon name="share" /></button></> : undefined} />
       {showInstall && <ListRow icon={<Icon name="share" />} heading={t('ui.install.card')} meta={t('ui.install.card.meta')} onClick={() => openSheet('install', 'all')} testid="install-open" />}
       {readFailed && <ErrorState onRetry={retry} />}
@@ -256,6 +257,7 @@ export function Today() {
           <LoadsLine rows={loadRows} />
         </section>
       )}
+      {canRecord && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       <StorageLine />
       {canRecord && (
         <div class="pair">
@@ -297,7 +299,6 @@ export function Today() {
           {ready && doneJobs.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
         </section>
       )}
-      {canRecord && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       {/* «today-counts» is the marker ~100 specs wait for («Σήμερα is drawn with its data»); since dv-6 it wraps the last row, the planting count itself lives in the Φυτά header */}
       {canRecord && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.all')}</span><span aria-hidden="true" class="chev" /></button></div>}
     </section>
