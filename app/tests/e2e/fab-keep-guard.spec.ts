@@ -8,7 +8,8 @@ import { openSettings } from './helpers/tabs';
 //   'signed':   the Demo season as it ships (signed labels, so the wait rings run and the «από … / πηγή» lines draw), plus two spray rows changed in IndexedDB the way the app writes them:
 //               one with the late-entry flag (→ cut-late) and one with phi_source 'manual' (→ cut-source-manual). Demo farm only.
 //   Each fixture must RENDER every element it claims to cover (count > 0), so a mark that is removed from one of them turns a test red; the PR body lists the mutation runs.
-// Guard 2: see below (rewritten for rk-1 b).
+// Guard 2 (fallback): with a full-column box over the «+» column (as fab-away.spec.ts) the «+» never covers the urgent line, a REI line, the held count, a wait ring, a late or source text,
+//   and covers the cut chips as little as the page allows (bounded below). On ?today=b the floating «+» is not drawn (today-b.css), and «Καταγραφή» opens the same list.
 const AFTERNOON = '2026-11-20T10:30:00Z';
 type Fixture = 'unsigned' | 'signed';
 type Layout = 'today' | 'b';
@@ -81,7 +82,9 @@ for (const layout of ['today', 'b'] as const) for (const fixture of ['unsigned',
   });
 }
 
-// Guard 2 (rewritten for rk-1 b): the old «no free spot» fallback bounded how much of a cut chip the floating plus could cover (≤25 %). The plus is in the bar now: at every scroll step NOTHING sits on a safety text, chip, badge or ring, and the plus is reachable.
+// Guard 2 (rewritten for rk-1 b). The old guard forced the floating plus into a «no free spot» wall and bounded how much of a cut chip it could cover (≤4 steps, ≤25 % of the plus): «minimise, not avoid».
+// With the plus in the sticky title bar there is no fallback and nothing to minimise: the claim is the strict one. At every scroll step NOTHING sits on a safety text line, a chip, a badge or a wait ring of Σήμερα (each has itself on top at its centre),
+// and the plus is in the bar and reachable. Both fixtures, 320 and 375 px, the held group open so the chips are on screen.
 const NEVER = ['urgent', 'rei-line', 'today-held', 'wait-ring', 'cut-late', 'cut-source', 'cut-source-manual'];
 for (const fixture of ['unsigned', 'signed'] as const) for (const width of [320, 375]) {
   test(`nothing ever sits on a safety line or a cut chip, ${fixture} fixture (${width} px)`, async ({ page }) => {

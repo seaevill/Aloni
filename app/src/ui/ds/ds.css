@@ -231,8 +231,6 @@ button.row.tasks-counts { display:flex; width:100%; padding:0 var(--sp-14); back
 .loads-line:has(.loads-unmapped) { padding-block:var(--sp-4); }   /* two lines of text had no room above and below (62 px of text in a 62 px row); 4 px each side, as the held-cut pill keeps: 62 -> 70 px, inside 56-72 */
 .loads-ico { display:inline-flex; flex:none; color:var(--warn); }
 
-/* Quick add: the round «＋» in the thumb zone */
-.quick-fab { position:fixed; right:max(var(--sp-16), env(safe-area-inset-right)); bottom:calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); z-index:6; width:var(--tap); height:var(--tap); display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:var(--r-pill); background:var(--green); color:var(--white); box-shadow:var(--shadow-card); --fab-dy:0; transform:translateY(var(--fab-dy)); }   /* hata-2: QuickAdd sets --fab-dy to hop above/below the page's own buttons */
 /* Quick add: the «＋» in the sticky title bar of Σήμερα (rk-1 b); it sits right before the bell and the share button */
 .ds-appbar > .quick-btn { flex:none; width:var(--tap); height:var(--tap); margin-block:calc((var(--appbar-h) - var(--tap)) / 2); margin-inline-start:auto; display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:var(--r-pill); background:var(--green); color:var(--white); }
 .ds-appbar > .quick-btn + .ds-appbar-actions { margin-inline-start:0; }
