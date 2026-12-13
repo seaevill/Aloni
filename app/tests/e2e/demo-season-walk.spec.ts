@@ -1,6 +1,6 @@
 import AxeBuilder from '@axe-core/playwright';
 import { expect, test, type Page } from '@playwright/test';
-import { goTab, openWorkerView } from './helpers/tabs';
+import { goTab, openWorkerView, showOrdersSection } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -29,7 +29,7 @@ for (const [language, width] of RUNS) {
     await tab('more'); await page.getByTestId('open-settings').click(); await loadDemoAndSettle(page, language === 'classic' ? 'demo-load' : 'demo-season-load'); await expect(page.getByTestId('demo-banner')).toBeVisible();
     await tab('today'); await visit('today'); await lower('today-lower');
     for (const id of ['num-cut']) { await page.getByTestId(id).click(); await visit(`today-${id}`); await page.getByTestId('sheet-close').first().click(); }
-    await tab('orders'); await page.getByTestId('today-cut7-big').click(); await visit('orders-today-cut7-big'); await page.getByTestId('sheet-close').first().click(); await visit('orders'); await tab('today');
+    await tab('orders'); await showOrdersSection(page, 'store'); await page.getByTestId('today-cut7-big').click(); await visit('orders-today-cut7-big'); await page.getByTestId('sheet-close').first().click(); await visit('orders'); await tab('today');
     for (const [at, id] of [['parcels', 'kpi-parcels'], ['crops', 'kpi-crops']] as const) { await tab(at); await page.getByTestId(id).click(); await visit(`${at}-${id}`); await page.getByTestId('sheet-close').first().click(); }
     await tab('today');
     await page.getByTestId('history-open').click(); await visit('history'); await back(page);
@@ -39,7 +39,7 @@ for (const [language, width] of RUNS) {
     await tab('stock'); await visit('stock'); await lower('stock-lower'); await page.getByTestId('product-source-open').first().click(); await visit('product-sheet'); await page.getByTestId('sheet-close').first().click();
     await page.getByTestId('stock-open').first().click(); await visit('stock-lots'); await back(page);
     await tab('more'); await visit('more');
-    await tab('orders'); await visit('orders'); await lower('orders-lower'); await page.getByTestId('open-customers').click(); await visit('open-customers'); if ((await page.getByTestId('customer').count()) > 0) { await page.getByTestId('customer').first().click(); await visit('customer-page'); await back(page); } await back(page);      // dv-11: Παραγγελίες and Πελάτες left Άλλα
+    await tab('orders'); await visit('orders'); await lower('orders-lower'); await showOrdersSection(page, 'store'); await showOrdersSection(page, 'dispatch'); await page.getByTestId('open-customers').click(); await visit('open-customers'); if ((await page.getByTestId('customer').count()) > 0) { await page.getByTestId('customer').first().click(); await visit('customer-page'); await back(page); } await back(page);      // dv-11: Παραγγελίες and Πελάτες left Άλλα
     await tab('more'); await visit('more');
     for (const id of ['open-register', 'open-money', 'open-workers', 'open-weekly-report', 'open-photos', 'open-info', 'open-settings']) { await page.getByTestId(id).click(); await visit(id); if (id === 'open-money' && (await page.getByTestId('money-entry').count()) > 0) { await page.getByTestId('money-entry').first().click(); await visit('money-entry'); await page.getByTestId('sheet-close').first().click(); } await back(page); }
     await openWorkerView(page); await visit('worker-view');

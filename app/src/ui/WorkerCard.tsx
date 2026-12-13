@@ -27,7 +27,7 @@ function WorkerCardSheet({ id, close }: SheetProps) {
   const cards = useRows('worker_cards');
   const { busy, failed, submit } = useSubmit(true);   // hata-143i: before the early returns below (hooks keep their order)
   const read = useRead(async () => {   // hata-149 part 4: a refused read used to be an unseen rejection and a sheet that never drew; now it says so (no fields, no Save)
-    const on = await serverRecordsOn(db); setServer(on);
+    const on = await serverRecordsOn(db, farm); setServer(on);
     if (on) await moveLocalOwnerRecords(db, farm);                       // once: the card typed on this phone goes to the server table
     if (!on) setCard(((await db.settings.get(key(farm, id)))?.value as Card | undefined) ?? { surname: '', phone: '' });
   }, [farm, id]);

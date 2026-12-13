@@ -8,7 +8,7 @@ test('Demo: Παραγγελίες shows the harvest in store (moved from Απο
   await page.goto('/');
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('today-counts')).toBeVisible();
-  await openOrders(page);
+  await openOrders(page, 'store');
   const section = page.getByTestId('store-stock');
   await expect(section).toBeVisible();
   const row = section.getByTestId('store-row').first();

@@ -1,6 +1,6 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { goTab, openSettings } from './helpers/tabs';
+import { goTab, openOrders, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 
@@ -44,7 +44,7 @@ test('the field count opens the fields sheet from the Χωράφια list; the c
 
 test('the 28-day crates sheet opens from the 7-day sheet, which opens from the 7-day number', async ({ page }) => {
   await seasonDemo(page);
-  await page.locator('nav.tabs [data-tab="orders"]').click();
+  await openOrders(page, 'store');
   await page.getByTestId('today-cut7-big').click();
   await expect(page.getByTestId('sheet-crates')).toBeVisible();
   await page.getByTestId('crates-28-open').click();

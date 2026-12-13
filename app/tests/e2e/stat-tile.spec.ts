@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
-import { openSettings } from './helpers/tabs';
+import { openOrders, openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-16: the stat tile. Label on top, the big value, seven bars (never a line); a missing value says «άγνωστο», never 0 or a dash; the weather sheet shows its four values as tiles.
@@ -25,7 +25,7 @@ test('Παραγγελίες (season Demo): the 7-day tile is a stat tile with s
   await openSettings(page);
   await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
-  await page.locator('nav.tabs [data-tab="orders"]').click();
+  await openOrders(page, 'store');
   const tile = page.getByTestId('today-cut7-big');
   await expect(tile.locator('.ds-bignum-value')).toHaveText(/\d/);
   await expect(tile.locator('.ds-stat-slot')).toHaveCount(7);
@@ -37,7 +37,7 @@ test('Παραγγελίες (season Demo): the 7-day tile is a stat tile with s
 test('Παραγγελίες, no harvest logged: «άγνωστο», no bars, not 0 and not a dash', async ({ page }) => {
   await iphone(page);
   await setup(page, true);
-  await page.locator('nav.tabs [data-tab="orders"]').click();
+  await openOrders(page, 'store');
   const tile = page.getByTestId('today-cut7-big');
   await expect(tile.locator('.ds-bignum-value')).toHaveText('άγνωστο');
   await expect(tile.locator('rect.ds-stat-bar')).toHaveCount(0);

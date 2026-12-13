@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { athensDateTime, DAY_MS, TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { goTab, openOrders, openSettings } from './helpers/tabs';
+import { goTab, openOrders, openSettings, showOrdersSection } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
 // hata-129 (safety rule 1, QA P0-2): the supply numbers (crates that can be cut now) were drawn from `rows ?? []`. When the phone could not READ the spray rows, a planting sprayed yesterday looked
@@ -24,20 +24,23 @@ async function ordersTab(page: Page, table: string): Promise<void> {
   await page.addInitScript(BREAK(table));
   await fixClock(page); await iphone(page); await openSettings(page);
   await loadDemoAndSettle(page, 'demo-season-load');
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   await page.getByTestId('orders-file').setInputFiles(FILE);
+  await showOrdersSection(page, 'loads');
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();
 }
-const remount = async (page: Page): Promise<void> => { await goTab(page, 'today'); await openOrders(page); await expect(page.getByTestId('orders-spinach-free')).toBeVisible(); };
+const remount = async (page: Page): Promise<void> => { await goTab(page, 'today'); await openOrders(page, 'klouves'); await expect(page.getByTestId('orders-spinach-free')).toBeVisible(); };
 
 for (const table of ['job_spray', 'job_plantings', 'label_uses']) {
   test(`Παραγγελίες: an unreadable ${table} table makes the supply «άγνωστο», never a count or «ready»`, async ({ page }) => {
     await ordersTab(page, table);
+    await showOrdersSection(page, 'klouves');
     await expect(page.getByTestId('orders-spinach-free')).not.toContainText('άγνωστο');   // control: readable tables give a number
     await page.evaluate(() => { (window as unknown as { __breakRead: boolean }).__breakRead = true; });
     await remount(page);
     await expect(page.getByTestId('orders-spinach-free')).toContainText('άγνωστο');      // the per-crop card (main drew a number here)
     await expect(page.getByTestId('orders-spinach-free')).not.toContainText(/Έτοιμες για κοπή: [0-9]/);
+    await showOrdersSection(page, 'loads');
     const rows = page.getByTestId('tomorrow-row');
     await expect(rows.first()).toBeVisible();   // hata-132: count only once the board rows are drawn
     const n = await rows.count();

@@ -105,3 +105,5 @@ Hindi replaces Albanian (Bora, 2026-11-19). Safety texts (re-entry lock, waiting
 *Pending Bora's approval, 2026-12-02 night, «προς έλεγχο» (Greek built from existing glossary words; Hindi to be checked by a native speaker):*
 *hata-93 no-access screen (#988): «Δεν έχετε πλέον πρόσβαση» · «Ο λογαριασμός σας δεν είναι πια ενεργός σε αυτό το κτήμα. Ό,τι δεν είχε σταλεί μένει στο τηλέφωνο και δεν σβήνεται.» · «Επικοινωνήστε με τον ιδιοκτήτη του κτήματος.»*
 *hata-98 sync chip (#990): «Ο διακομιστής είναι απασχολημένος. Θα ξαναδοκιμάσουμε.» (new word: «απασχολημένος»).*
+
+*tp-18 (2026-12-11), red line on the harvest screen when the phone's clock is doubtful: «η ώρα του κινητού είναι λάθος» — Bora's exact words, approved by him on 30 Nov 2026 (BORA.md item 22), so a glossary term for rule 5. tr «telefonun saati yanlış», en «the phone's clock is wrong»; Hindi «फ़ोन की घड़ी गलत है» is «προς έλεγχο» (not yet checked by a native speaker).*

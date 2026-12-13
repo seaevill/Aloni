@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { athensInput } from './helpers/clock';
 import { archivePlanting, boardRow, chipIn, harvestOnce, listCrates7, openDemoDay, ordersTab, sprayOnce, tile7, typeOrder } from './helpers/farm-day';
-import { goTab, openWorkerView } from './helpers/tabs';
+import { goTab, openWorkerView, showOrdersSection } from './helpers/tabs';
 import { settleLayout, tapSettled } from './helpers/settle';
 import { openWho } from './helpers/who';
 
@@ -63,8 +63,10 @@ test('farm day 1/3, spray: the REI line and the PHI hold (signed = a date, unsig
   await ordersTab(page);
   await expect(boardRow(page, 'Σπανάκι').getByTestId('tomorrow-supply')).toHaveText('Έτοιμες φυτεύσεις: 0 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 1');
   await expect(page.getByTestId('loads-nocut')).toContainText('Σπανάκι');
+  await showOrdersSection(page, 'klouves');
   await expect(page.getByTestId('orders-spinach-free')).toContainText('Έτοιμες για κοπή: 0 φυτεύσεις');
   await expect(page.getByTestId('orders-spinach-held')).toContainText('2 (δεν μετρούν)');
+  await showOrdersSection(page, 'loads');
   await expect(boardRow(page, 'Μαϊντανός').getByTestId('tomorrow-supply')).toHaveText('Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 1 · άγνωστες (δεν μετρούν): 0');   // untouched crops keep their numbers
 
   // 1d. the crop page: the signed planting names its date (spray day + 7 days), the unsigned one says «άγνωστο» and no date at all
@@ -101,7 +103,9 @@ test('farm day 2/3, orders → cut → store / direct → «Φορτώθηκε»
   await goTab(page, 'today');
   await ordersTab(page);
   await expect(board('Άνηθος')).toHaveText('Παραγγέλθηκαν 4 · στην αποθήκη: άγνωστο · σήμερα κόπηκαν 0');
+  await showOrdersSection(page, 'store');
   await expect(storeRow('Άνηθος')).toHaveCount(0);
+  await showOrdersSection(page, 'dispatch');
   await expect(page.getByTestId('dispatch-tomorrow')).toBeVisible();
   await page.getByTestId('dispatch-tomorrow').click();
   const card = page.getByTestId('dispatch-client').filter({ hasText: 'Μαρία Παπά' });
@@ -125,10 +129,12 @@ test('farm day 2/3, orders → cut → store / direct → «Φορτώθηκε»
     await ordersTab(page);
     await expect(board('Άνηθος')).toHaveText(`Παραγγέλθηκαν 4 · στην αποθήκη: ${storeDill} · σήμερα κόπηκαν 6`);
     await expect(board('Κόλιανδρο')).toHaveText('Παραγγέλθηκαν 0 · στην αποθήκη: 8 · σήμερα κόπηκαν 3');   // direct crates are cut today, never in the store
+    await showOrdersSection(page, 'store');
     await expect(storeRow('Άνηθος')).toContainText(`${storeDill} κλούβες`);
     await expect(storeRow('Κόλιανδρο')).toContainText('8 κλούβες');
     await expect(storeRow('Σπανάκι')).toContainText('74 κλούβες');                                 // untouched crop, untouched store
     expect(await tile7(page)).toBe(tile0 + 9);                                                     // the 7-day tile: the Demo's crates + today's 9
+    await showOrdersSection(page, 'klouves');
     await expect(page.getByTestId('orders-dill-free')).toContainText('κόπηκαν σε 7 ημέρες: 15 κλούβες');   // the crop card: the Demo's 9 + today's 6
     await goTab(page, 'crops');
     await expect(listCrates7(page, 'Άνηθος')).toHaveText('15');                                      // the crop list says the same as the card
@@ -146,6 +152,7 @@ test('farm day 2/3, orders → cut → store / direct → «Φορτώθηκε»
   await expect(loaded).toContainText('Φορτώθηκε · αναίρεση');
   await expect(sheet.getByTestId('tomorrow-store')).toContainText('Στην αποθήκη: 2');
   await sheet.getByTestId('sheet-close').click();
+  await showOrdersSection(page, 'store');
   await expect(storeRow('Άνηθος')).toContainText('2 κλούβες · φορτώθηκαν 4');
   await sameNumbers(2);
   await page.reload();

@@ -229,7 +229,7 @@ test('orders import: a refused write is said, the new orders do not stay under t
   await fixClock(page);
   const errors = await iphone(page);
   await goTab(page, 'more');
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   const day = athensDateTime(Date.parse(TEST_NOW)).slice(0, 10);
   const file = backup({ 'klv.db.cfg': { products: [{ id: 'p1', name: 'Σπανάκι' }], clients: [] }, [`klv.db.day.${day}`]: { orders: { c1: { p1: 2.5 } } } });
   const keys = async () => (await rowsOf<{ key: string }>(page, 'settings')).map((r) => r.key).filter((k) => k.startsWith('klouves_'));

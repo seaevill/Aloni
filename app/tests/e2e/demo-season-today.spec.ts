@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
-import { openSettings } from './helpers/tabs';
+import { openOrders, openSettings } from './helpers/tabs';
 
 // QUEUE 34e: with the season Demo every number on Σήμερα opens its source sheet and the source agrees with the number.
 test('season Demo: each Σήμερα count opens its source, and the totals agree', async ({ page }) => {
@@ -17,7 +17,7 @@ test('season Demo: each Σήμερα count opens its source, and the totals agre
   for (const id of tiles) {
     if (id === 'kpi-parcels') await page.locator('nav.tabs [data-tab="parcels"]').click();
     if (id === 'kpi-crops') await page.locator('nav.tabs [data-tab="crops"]').click();
-    if (id === 'today-cut7-big') await page.locator('nav.tabs [data-tab="orders"]').click();      // dv-11: the 7-day number sits on Παραγγελίες
+    if (id === 'today-cut7-big') await openOrders(page, 'store');      // dv-11: the 7-day number sits on Παραγγελίες
     if (id === 'num-cut') { await page.locator('nav.tabs [data-tab="today"]').click(); await page.waitForTimeout(800); }      // the counts are read from the rows after the tab opens
     const tile = page.getByTestId(id); await expect(tile, id).toBeVisible();
     const number = (await tile.locator('strong, .ds-bignum-value').first().innerText()).replace(/\D+/g, ' ').trim().split(' ')[0]!;

@@ -21,7 +21,7 @@ async function newCustomerWithOrder(page: Page, crates: string): Promise<void> {
 async function dispatchCards(page: Page) {
   await page.getByTestId('customer-back').click();
   await page.getByTestId('customers-back').click();
-  await openOrders(page);
+  await openOrders(page, 'dispatch');
   await page.getByTestId('dispatch-tomorrow').click();
   return page.getByTestId('dispatch-client').filter({ hasText: NAME });
 }

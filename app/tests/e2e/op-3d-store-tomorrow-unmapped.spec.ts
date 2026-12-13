@@ -3,7 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { TEST_NOW } from '../helpers/clock';
 import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
-import { openOrders } from './helpers/tabs';
+import { openOrders, showOrdersSection } from './helpers/tabs';
 
 // op-3d (finding B4 of the op-3 analysis): Αποθήκη «Αύριο φεύγουν: n» was ONE number summed across crops that silently left out an order for a product with no crop link
 // (5 shown while 10 more crates also leave tomorrow). hata-67: never a total across crops. hata-147: a product without a crop link is said as «not counted», never left out.
@@ -20,11 +20,12 @@ async function farmWithOrders(page: Page, days: Record<string, Record<string, nu
   await page.locator('main input.input').nth(0).fill('Κάτω Κάμπος'); await page.locator('main input.input').nth(1).fill('0,5');
   await page.getByTestId('parcel-save').click();
   await expect(page.getByTestId('parcel-save')).toBeHidden();
-  await openOrders(page);
+  await openOrders(page, 'klouves');
   const data: Record<string, unknown> = { 'klv.db.cfg': cfg };
   for (const [day, items] of Object.entries(days)) data[`klv.db.day.${day}`] = { orders: { c1: items } };
   await page.getByTestId('orders-file').setInputFiles(file(data));
   await expect(page.getByTestId('orders-bad')).toHaveCount(0);
+  await showOrdersSection(page, 'store');
   await expect(page.getByTestId('store-tomorrow')).toBeVisible();
   return errors;
 }

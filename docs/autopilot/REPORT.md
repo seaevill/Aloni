@@ -12,6 +12,213 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-13 17:05 Atina — yönetici koşusu 20261213-1506
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 99b37e7). Öğlen koşusundan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (aynı nedenler: 7 önizleme seni bekliyor, sınır 3 — bu yüzden dv-27, hata-166, dt-2, dv-28 bekliyor; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; izlenen ara sıra düşen testlerde yeni düşüş yok). Bu kayıt PR'ının (yalnız rapor dosyaları değişti, uygulama kodu yok) ilk otomatik koşusunda bir test düştü: «Ψεκασμός, ürün tablosu okunamıyor» testi (unknown-texts-read-failed, 123. satır) — ekim düğmesinin adı «— άγνωστο · » diye tarla adı boş okundu (WebKit, 3. grup; diğer 425 test geçti). Aynı kod öğlen ana dalda bu testi geçmişti; bu yüzden ara sıra düşen bir test gibi görünüyor ama kesin değil. Yeniden koşturmadım (kural: düşen test tekrar denenerek geçirilmez); kayıt PR'ı bu satırla yeniden koşuyor. Yine düşerse PR açık kalır ve sana bildiririm.
+4. **Önerim:** Dondurma 15 Aralık'ta (yarından sonra, gece yarısı) başlıyor; ondan sonra yalnız ilaçlama kaydı, yedekleme ve hata düzeltmeleri birleşir. Önizlemelerden birkaçına «birleşsin» ya da «değiştir» dersen ya da hata-166'nın «önce bana göster» işaretini kaldırırsan, sıradaki koşular hemen iş alabilir.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hata-166 önizleme sırasını beklemeden yapılsın mı; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-159 («+» «Κοπή» düğmelerinin üstüne biniyor); (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129; (f) yeni: bu «Ψεκασμός» testi (unknown-texts-read-failed, 123. satır) izlenecek testler listesine (q-3d) eklensin mi?
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-13 14:06 Atina — yönetici koşusu 20261213-1205
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, de31d88). Sabahki tasarım incelemesinden beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (aynı nedenler: 7 önizleme seni bekliyor, sınır 3 — bu yüzden dv-27, hata-166, dt-2, dv-28 bekliyor; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; izlenen ara sıra düşen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** Dondurma yarından sonra (15 Aralık) başlıyor. Önizlemelerden birkaçına «birleşsin» ya da «değiştir» dersen ya da hata-166'nın «önce bana göster» işaretini kaldırırsan, sıradaki koşular hemen iş alabilir.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hata-166 önizleme sırasını beklemeden yapılsın mı; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-159 («+» «Κοπή» düğmelerinin üstüne biniyor); (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-13 11:08 Atina — yönetici koşusu 20261213-0905
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu günün tasarım incelemesini yaptı ve durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, c3473ac). Gece düzeltilen «+» düğmesinin ekranda nasıl durduğu resimle kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı (sabahın ilk 09:00 sonrası koşusu tasarım incelemesine ayrılır). Sağ kolun açtığı yeni hata-166 (hasat formunda «ΣπανάκιΚάτω Κάμπος» bitişik yazısı) onaylı ama «önce bana göster» işaretli; açık önizleme 7, sınır 3 olduğu için kural gereği alınamıyor. Diğer nedenler aynı (SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; izlenen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** hata-166 küçük bir yazı düzeltmesi; «önce bana göster» işaretini kaldırırsan (önce/sonra resmi yine PR'a konur) bir sonraki koşu hemen yapar. Önizlemeler için dondurmaya (15 Aralık) iki gün kaldı.
+5. **Senden gereken karar:** (a) yeni: hata-166 önizleme sırasını beklemeden yapılsın mı? (b) önceki sorular duruyor: #922 (hata-63, SQL) birleştirme ve yükleme; tp-19 renk/numara; hata-159 («+» «Κοπή» düğmelerinin üstüne biniyor — aşağıya bak); açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+**Tasarım tutanağı (13 Aralık):**
+- Dünkü incelemeden beri birleşen tek ekran işi: bakim-1213 ([#1311](https://github.com/seaevill/Aloni/pull/1311)), Σήμερα'daki «+» düğmesinin yeri. Görünüş değişmedi; PR'da resim yok. Bu koşuda 375 px resim alındı (yerelde Chromium ile; telefondaki Safari motoruyla değil), resim kayda konmadı.
+- Uyuyor: sayfa en üstteyken «+» kırmızı Επανείσοδος satırının yanında duruyor, «Δείτε γιατί» bağlantısını örtmüyor. Planın «+»ya alt boşluk kuralı tutuyor.
+- Kayıyor (eskiden beri, bakim-1213'ten değil): aşağı kaydırınca «+», «Για κοπή σήμερα» listesindeki «Κοπή» düğmelerinin üstüne 13–47 px biniyor (100–900 px kaydırmada her adımda). Bu zaten hata-159 olarak senin kararını bekliyor; yeni iş açılmadı.
+- Açık 7 önizlemede dünden beri yeni değişiklik yok; önceki tutanak geçerli. #1129'da hâlâ resim yok.
+- Sıra değişikliği yok; yeni iş eklenmedi. Bu kayıt resim içermez.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4 (tasarım incelemesi sayılmaz). Birleşti ≠ canlıda.
+
+## 2026-12-13 08:06 Atina — yönetici koşusu 20261213-0606
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, b67d639). 05:07'deki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (aynı nedenler: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; izlenen ara sıra düşen testlerde yeni düşüş yok). Bu kayıt PR'ının (yalnız rapor dosyaları değişti, uygulama kodu yok) ilk otomatik koşusunda bir test düştü: «hesabı silme, ikinci sekme açıkken» testi, «Λογαριασμός» sayfasında yazı kutusu 60 saniye içinde görünmedi (WebKit, 1. grup; diğer 431 test geçti). Kod değişmediği için bu ara sıra düşen bir test; yeniden koşturmadım (kural: düşen test tekrar denenerek geçirilmez). Kayıt PR'ı bu yüzden ilk denemede birleşemedi; bu satırla yeniden koşuyor. Günlük tasarım incelemesi 09:00'dan sonraki ilk koşuda.
+4. **Önerim:** Önizlemelerden birkaçına «birleşsin» ya da «değiştir» demen; böylece dv-27, dt-2, dv-28 başlayabilir. Dondurma 15 Aralık'ta (yarından sonra) başlıyor; o tarihe kadar birleşmeyen tasarım işleri 6 Ocak'a kadar bekler.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi; (e) yeni: «hesabı silme, ikinci sekme» testi (account-wipe-two-tabs-143m, 20. satır) izlenecek testler listesine (q-3d) eklensin mi? (f) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-13 05:07 Atina — yönetici koşusu 20261213-0306
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 373d336). Gece düzeltilen «+» işinden beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (aynı nedenler: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; izlenen ara sıra düşen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** Önizlemelerden birkaçına «birleşsin» ya da «değiştir» demen; böylece dv-27, dt-2, dv-28 başlayabilir. Dondurma 15 Aralık'ta (yarından sonra) başlıyor; o tarihe kadar birleşmeyen tasarım işleri 6 Ocak'a kadar bekler.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi; (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-13 02:05 Atina — yönetici koşusu 20261213-0005
+1. **Uygulamada ne değişti:** Σήμερα ekranında sağ alttaki «+» düğmesi, sayfayı kaydırınca bazen bir an eski yerinde kalıp kırmızı uyarı satırındaki «Δείτε γιατί» bağlantısının üstüne biniyordu (dar ekranda, 320 px). Artık «+» yerini ancak sayfanın gerçekten kaydığı konumu ölçtükten sonra kesinleştiriyor; ölçüm henüz yetişmediyse bir sonraki karede yeniden bakıyor. Görünüş aynı.
+2. **Senin için faydası:** Uyarıdaki «Δείτε γιατί»ye basmak isterken yanlışlıkla «+» menüsünü açma ihtimali kapandı. Ayrıca ana daldaki otomatik kontroller yeniden yeşil.
+3. **Ne denendi, ne başarısız oldu:** Gece ana dal kırmızıya döndü: bu «+» testi iPhone motorunda (WebKit) iki denemede de düştü. Takım nedeni buldu (konum bilgisi ile kutuların ölçümü bir an birbirini tutmuyordu), önce bu durumu zorla üreten yeni bir test yazdı (düzeltmeden önce kırmızı), sonra düzeltti. Bekçi düzeltmeyi geçici olarak kapatıp yeni testin kırmızıya döndüğünü kendisi doğruladı ve ONAY verdi. PR'da bütün kontroller yeşil, üç test grubunda hiç titreme yok. Sınır: bu ortamda iPhone motoru yok; kanıt GitHub'daki WebKit koşusu. Ana dalda yeniden düşerse iş yeniden açılır.
+4. **Önerim:** Telefonda Σήμερα'yı Demo ile açıp hızlıca aşağı yukarı kaydır; «+» yerine geç oturuyor mu bak (bekçinin notu: iPhone'daki yaylanmalı kaydırmada en fazla 1,5 saniye gecikebilir). Önizlemeler için 15 Aralık dondurmasına iki gün kaldı.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi (artık kök nedeni düzeltildi; yalnız izlemeyi öneriyorum); (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: https://github.com/seaevill/Aloni/pull/1311 (birleşti, 91373a0) ve bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-12 23:06 Atina — yönetici koşusu 20261212-2106
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, dddd53b). Akşamki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler önceki bölümlerle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; ara sıra düşen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** Önizlemelerden birkaçına «birleşsin» ya da «değiştir» demen; böylece dv-27, dt-2, dv-28 başlayabilir. 15 Aralık'ta (pazartesi) dondurma başlıyor; o tarihe kadar birleşmeyen tasarım işleri 6 Ocak'a kadar bekler.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi; (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129 (liste ve resim bağlantıları 20:07 bölümünde).
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-12 20:07 Atina — yönetici koşusu 20261212-1805
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu durumu kontrol etti ve akşam listesini yazdı.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 12d7f95). Öğleden sonraki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler önceki bölümlerle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; ara sıra düşen testlerde yeni düşüş yok — son düşüş 11 Aralık öğlen). Başarısız bir şey yok.
+4. **Önerim:** Önizlemelerden birkaçına «birleşsin» ya da «değiştir» demen; böylece dv-27, dt-2, dv-28 başlayabilir. 15 Aralık'ta (pazartesi) dondurma başlıyor; o tarihe kadar birleşmeyen tasarım işleri 6 Ocak'a kadar bekler. Önizlemeler için yalnız iki gün kaldı.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi; (e) aşağıdaki açık önizlemeler.
+
+**Günün arayüz değişiklikleri (12 Aralık):**
+Önce seni bekleyen önizlemeler (soru her biri için aynı: «birleşsin mi, değiştireyim mi?»):
+- https://github.com/seaevill/Aloni/pull/1295 op-2b (1. parça): Σήμερα güvenlik satırları tek parça; ekran görünüşü değişmiyor — resimler PR'da (op-2b-1-375-before/after, aynı).
+- https://github.com/seaevill/Aloni/pull/1293 hata-149c-b: işçinin tekrarlanan işlerinde hata bandı başlığın altında — resim yok.
+- https://github.com/seaevill/Aloni/pull/1291 op-3e: «χωρίς προορισμό», «άγνωστο είδος», «είδος/είδη» yazıları — resim yok (yalnız yazı).
+- https://github.com/seaevill/Aloni/pull/1289 dv-26: Αρχείο ψεκασμών yeni bileşenlerle — resim yok (PR gövdesinde). Bu ilaçlama kaydı işi; dondurmada da birleşebilir.
+- https://github.com/seaevill/Aloni/pull/1195 ar-6a: geçen haftanın siparişlerini telefonda taslak olarak kopyala — resim yok.
+- https://github.com/seaevill/Aloni/pull/1193 ar-1a: «Κοπή σήμερα» sayfası (yalnız sahip) — resim yok.
+- https://github.com/seaevill/Aloni/pull/1129 hata-146: Παραγγελίες düğmeleri veri gelirken yerinde kalır — resim yok. Hata düzeltmesi; dondurmada da birleşebilir.
+Sonra bugün birleşen arayüz değişiklikleri: yok (bugün yalnız kayıt PR'ları birleşti).
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-12 17:08 Atina — yönetici koşusu 20261212-1505
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 771dbcf). Öğleden sonraki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler önceki bölümlerle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; yüklenmemiş migration'a bağlı iki iş; dl-1 ana oturumun; ara sıra düşen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** Önizlemelerden birkaçına «birleşsin» ya da «değiştir» demen; böylece dv-27, dt-2, dv-28 başlayabilir. 15 Aralık'ta dondurma başlıyor; sonrasında bu tasarım işleri 6 Ocak'a kadar birleşmez.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi; (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-12 14:08 Atina — yönetici koşusu 20261212-1205
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 4097712). Sabahki koşudan beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler sabahki bölümle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; yüklenmemiş migration'a bağlı iki iş; dl-1 ana oturumun; ara sıra düşen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** Önizlemelerden birkaçına «birleşsin» ya da «değiştir» demen; böylece sıradaki tasarım işleri (dv-27, dt-2, dv-28) başlayabilir. 15 Aralık'ta dondurma başlıyor; o tarihten sonra bu tasarım işleri 6 Ocak'a kadar birleşmez.
+5. **Senden gereken karar:** Sabahki bölümdeki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi; (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-12 11:08 Atina — yönetici koşusu 20261212-0905
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu günün tasarım incelemesini yaptı ve durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 69d39d9). Dün akşam birleşen saat uyarısının ekranda nasıl göründüğü ilk kez resimle kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler önceki bölümlerdekiyle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; dl-1 ana oturumun; ara sıra düşen testlerde yeni düşüş yok). Son 24 saatte ana dalda yeni başarısız tur yok.
+4. **Önerim:** Hasat formundaki bitişik yazıyı (aşağıda) dv-15'e (düğmeler ve hasat formu) eklemek; ayrı bir iş açmaya gerek yok.
+5. **Senden gereken karar:** (a) Bitişik yazı dv-15'e mi eklensin, ayrı küçük bir hata işi mi olsun? (b) Önceki sorular duruyor: #922 (hata-63, SQL) birleştirme ve yükleme; tp-19 renk/numara; hata-157 testi q-3d'ye eklensin mi; açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129 için «birleşsin» ya da «değiştir». 15 Aralık'tan itibaren dondurma başlıyor.
+
+**Tasarım tutanağı (12 Aralık):**
+- Dünkü incelemeden beri birleşen tek ekran işi: tp-18 ([#1299](https://github.com/seaevill/Aloni/pull/1299)), hasat formu. PR'da resim yoktu; bu koşuda 375 px resim alındı (yerelde Chromium ile; telefondaki Safari motoruyla değil).
+- Uyuyor: telefon saati şüpheliyken «Συγκομιδή» formunda koyu kırmızı satır, kilit simgesi ve «η ώρα του κινητού είναι λάθος» yazısı; «Καταγραφή» düğmesi kapalı. Planda kırmızı + kilit yalnız «kesme / girme» demek; burada kesim kapalı, yani uyumlu.
+- Kayıyor (eskiden beri, tp-18'den değil): seçili ekim satırında ürün ve tarla adı bitişik yazılıyor: «ΣπανάκιΚάτω Κάμπος». Sıradaki işlerden hiçbiri bunu kapsamıyor → soru «bekleyen kararlar»a yazıldı (dv-15'e eklenmesi önerildi).
+- Açık 7 önizlemede dünden beri yeni değişiklik yok; dünkü tutanak geçerli. #1129'da hâlâ resim yok.
+- Sıra değişikliği yok; yeni iş eklenmedi. Bu kayıt resim içermez.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4 (tasarım incelemesi sayılmaz). Birleşti ≠ canlıda.
+
+## 2026-12-12 08:07 Atina — yönetici koşusu 20261212-0606
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnızca durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, db1f732); yarım kalmış bir iş yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (nedenler bir önceki bölümdekiyle aynı: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; dl-1 ana oturumun). Yeni bulgu: dün (11 Aralık) 13:16 Atina'da ana daldaki bir otomatik test turunda «+» düğmesinin Σήμερα'daki bağlantıları örtmediğini ölçen test (320 px genişlik, imzasız etiketler) iki denemede de başarısız oldu; ondan sonraki 9 tur yeşil. Yani ara sıra düşen bir test; uygulamada bir hata görülmedi. Onaylı bir işe girmediği için dokunulmadı.
+4. **Önerim:** Bu testi q-3d (ara sıra düşen testler) işine eklemek; böylece bir sonraki koşu nedenini inceleyebilir.
+5. **Senden gereken karar:** (a) Bu test q-3d'ye eklensin mi, yoksa yalnız izlensin mi? (b) Önceki sorular duruyor: #922 (hata-63, SQL) birleştirme ve yükleme; tp-19 renk/numara; açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129 için «birleşsin» ya da «değiştir». 15 Aralık'tan itibaren dondurma başlıyor.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-12 05:05 Atina — yönetici koşusu 20261212-0305
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnızca durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 77f4d8b); yarım kalmış bir iş yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı, çünkü sırada alınabilecek onaylı iş yok: tasarım işleri senin bakmanı bekliyor (7 önizleme açık, sınır 3); q-3d yalnız bir test düşerse ele alınır ve son 24 saatte ana dalda böyle bir düşüş olmadı; hata-90 ve ev-46 SQL işi, #922 açıkken ikinci SQL PR'ı açılmaz; hata-94 ve hata-126 henüz yüklenmemiş bir SQL'e bağlı; dl-1 sağ kolun (ana oturumun) işi. Bir önceki koşudan beri hiçbir şey değişmedi.
+4. **Önerim:** İş yeniden akması için en kısa yol: #922'yi birleştirip yüklemen ya da açık önizlemelerden birkaçına «birleşsin» demen.
+5. **Senden gereken karar:** Bir önceki bölümdeki gibi: (a) #922 (hata-63, SQL) birleştirme ve yükleme; (b) tp-19 renk/numara soruları; (c) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129 için «birleşsin» ya da «değiştir». 15 Aralık'tan itibaren dondurma başlıyor.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-12 02:15 Atina — yönetici koşusu 20261212-0005
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda kod yazılmadı.
+2. **Senin için faydası:** Sıradaki önizlemesiz iş tp-19 (tarlalara numara ve renk) incelendi. İşçi telefonu tarla bilgisini sunucudan alıyor ve sunucuda numara/renk alanı yok; bu yüzden iş önce bir SQL dosyası istiyor. Yarım bir «yalnız senin telefonunda» çözüm yapılmadı, çünkü işçilere hiç ulaşmazdı.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (tüm otomatik kontroller başarılı, 3ce1c64). Başarısız test yok; test koşulmadı çünkü kod yazılmadı. Başka uygun iş de yoktu: tasarım işleri bekliyor (7 önizleme açık, sınır 3), q-3d yalnız bir test düşerse ele alınır, hata-90 ve ev-46 SQL işi, hata-94 ve hata-126 henüz yüklenmemiş bir SQL'e bağlı.
+4. **Önerim:** SQL sırası şöyle: #922 → #973 → tp-19. #922'yi birleştirip yüklediğinde iş yeniden akar.
+5. **Senden gereken karar:** (a) #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor. (b) tp-19: renklerin adı ekranda yazsın mı (Yunanca/Hintçe adlar sözlükte yok, kaç renk?), yoksa yalnız renkli daire + numara mı? (c) Hangi tarlaya hangi numara ve renk — sen seçeceksin. (d) Açık önizlemeler için «birleşsin» ya da «değiştir»: #1295, #1293, #1291, #1289, #1195, #1193, #1129. 15 Aralık'tan itibaren dondurma başlıyor; o tarihe kadar birleşmeyenler (ilaçlama kaydı, yedek ve hata düzeltmeleri hariç) 6 Ocak'a kadar bekler.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-11 23:10 Atina — yönetici koşusu 20261211-2105
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnızca durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, c01519c); yarım kalmış bir iş yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı, çünkü bugünkü kod işi sınırı (4/4) doldu. Senin «birleşsin» dediğin bir önizleme de yok; tasarım incelemesi ve akşam listesi bugün zaten yazıldı (bir önceki bölüm).
+4. **Önerim:** Yarın (12 Aralık) ilk koşu sıradaki onaylı işe geçer: önizlemesiz ilk iş tp-19 (tarlalara numara ve renk).
+5. **Senden gereken karar:** Bir önceki bölümdeki gibi: açık önizlemeler için «birleşsin» ya da «değiştir»; #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor. Not: 15 Aralık'tan itibaren dondurma başlıyor; o tarihe kadar birleşmeyen önizlemeler (ilaçlama kaydı, yedek ve hata düzeltmeleri hariç) 6 Ocak'a kadar bekler.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 4 / 4.
+
+## 2026-12-11 20:55 Atina — yönetici koşusu 20261211-1805
+1. **Uygulamada ne değişti:** Hasat formunda (senin ekranında ve işçi ekranında) telefonun saati şüpheliyse artık kırmızı bir satır çıkıyor: «η ώρα του κινητού είναι λάθος» (senin 30 Kasım'daki tam cümlen). Saat düzelene kadar kaydet düğmesi kapalı; uygulama arka planda da böyle bir hasadı kaydetmiyor. Saat doğruyken hiçbir şey değişmedi.
+2. **Senin için faydası:** Saati ileri alınmış bir telefon, bekleme süresi (PHI) bitmemiş bir parseli «serbest» gösterip hasada açamaz. Şüpheli saatle kapı hiç açılmaz.
+3. **Ne denendi, ne başarısız oldu:** Bekçi ilk bakışta RED verdi: canlı işçi akışı testi düşüyordu, çünkü test sunucusu gerçek bugünün tarihini söylüyor, telefon ise 20 Kasım'a sabitti; yeni kapı bunu «saat yanlış» sayıp hasadı kapattı. Ekip test sunucusunu düzeltti ve iki yönlü yeni bir test ekledi (sunucu 8 gün ileri derse kırmızı satır, kayıt yok; doğru saatte kayıt oluyor). İkinci bakışta ONAY; tüm otomatik kontroller yeşil; birleşti. Birleşti ≠ canlıda.
+4. **Önerim:** Hintçe karşılık «फ़ोन की घड़ी गलत है» henüz Hintçe bilen biri tarafından okunmadı; işçilerinden birine gösterebilirsen iyi olur. Bugünkü kod işi sınırı (4/4) doldu; sıradaki önizlemesiz iş tp-19 (tarlalara numara ve renk; numarayı ve rengi sen seçeceksin).
+5. **Senden gereken karar:** (a) Hintçe cümle doğru mu? (b) Açık önizlemeler (aşağıda) için «birleşsin» ya da «değiştir». (c) #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor.
+
+**Günün arayüz değişiklikleri (11 Aralık):**
+Önce seni bekleyen önizlemeler (soru her biri için aynı: «birleşsin mi, değiştireyim mi?»):
+- https://github.com/seaevill/Aloni/pull/1295 op-2b (1. parça): Σήμερα güvenlik satırları tek parça; ekran görünüşü değişmiyor — resimler https://github.com/seaevill/Aloni/pull/1295 (op-2b-1-375-before/after, aynı).
+- https://github.com/seaevill/Aloni/pull/1293 hata-149c-b (tazelenmiş): işçinin tekrarlanan işlerinde hata bandı başlığın altında — resim yok.
+- https://github.com/seaevill/Aloni/pull/1291 op-3e: «χωρίς προορισμό», «άγνωστο είδος», «είδος/είδη» yazıları — resim yok (yalnız yazı).
+- https://github.com/seaevill/Aloni/pull/1289 dv-26 (tazelenmiş): Αρχείο ψεκασμών yeni bileşenlerle, taslak uyarısı bugünkü vurguda — resim yok (PR gövdesinde).
+- https://github.com/seaevill/Aloni/pull/1195 ar-6a: geçen haftanın siparişlerini telefonda taslak olarak kopyala — resim yok.
+- https://github.com/seaevill/Aloni/pull/1193 ar-1a: «Κοπή σήμερα» sayfası (yalnız sahip) — resim yok.
+- https://github.com/seaevill/Aloni/pull/1129 hata-146: Παραγγελίες düğmeleri veri gelirken yerinde kalır — resim yok.
+- Kapatılanlar (17:30Z, birleşmedi, yerlerine yukarıdaki tazelenmiş PR'lar): #1272, #1198, #1147.
+Sonra bugün birleşen arayüz değişiklikleri:
+- https://github.com/seaevill/Aloni/pull/1299 tp-18: hasat formunda şüpheli saat için kırmızı satır, kaydet kapalı — resim yok.
+- https://github.com/seaevill/Aloni/pull/1290 hata-143n: kaydedilen müşteri siparişi bir kez sayılır, «kaydedilmedi» denmez — resim yok.
+- https://github.com/seaevill/Aloni/pull/1292 hata-165: Demo çiftliğin siparişleri sunucuya gitmez (ekran aynı) — resim yok.
+- https://github.com/seaevill/Aloni/pull/1280 op-3d: Αποθήκη «Αύριο φεύγουν» eşleşmeyen siparişleri artık gizlemiyor — [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/op-3d-before-375.png), [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/op-3d-after-375.png).
+- https://github.com/seaevill/Aloni/pull/1275 hata-164: kilitli işin kilit çipi kartın ilk satırında (Hintçe) — [sonra el](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-164-after-el-375.png), [sonra hi](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-164-after-hi-375.png).
+- https://github.com/seaevill/Aloni/pull/1256 ev-64 (4): işçi ekranının çevrimdışı notu çentiğe girmiyor — [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-64-4-offline-note-portrait-375-before.png), [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-64-4-offline-note-portrait-375-after.png).
+- https://github.com/seaevill/Aloni/pull/1262 ev-64 (5): Πληροφορίες gizlilik kartının üstündeki boş şerit kalktı — [önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-64-5-info-before.png), [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/ev-64-5-info-after.png).
+
+Not: Bu koşudan 35 dakika önce başka bir Claude oturumu üç eski önizlemeyi kapattı; bunlar sıradaki işlerin dalları olduğu için kural (§1) koşuyu durdurmadı.
+
+PR'lar: https://github.com/seaevill/Aloni/pull/1299 (birleşti, ba9480c) ve bu koşunun kayıt PR'ı. Bugünkü kod işi: 4 / 4.
+
+## 2026-12-11 17:20 Atina — yönetici koşusu 20261211-1505
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir ekran değişmedi. Bugün 09:00'dan sonraki ilk koşu olduğu için kural gereği yeni iş yerine günlük tasarım incelemesi yapıldı.
+2. **Senin için faydası:** Bugün birleşen ekranlar ve seni bekleyen önizlemeler tasarım planıyla karşılaştırıldı; aşağıdaki tutanakta neyin uyduğu, neyin kaydığı ve hangi işin düzelteceği yazıyor. Ayrıca sağ kolun bugün bitirdiği işler kayıtta eksikti; düzeltildi: hata-143n (#1290), op-3d (#1280), hata-164 (#1275) bitti; op-3e (#1291) ve op-2b (#1295) senin bakmanı bekliyor; op-4b'nin 1. parçası (#1297) birleşti, 2. parçası yapılmadı.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (check, sql, static, e2e 1–3, Cloudflare derlemesi). Ekran görüntüleri Demo «πλήρης σεζόν» ile 375 px'te alındı; işçi ekranının çevrimdışı notu (#1256) ve Hintçe kilit (#1275) çekilemedi, doğrulanmadı. Başarısız bir şey yok. Birleşti ≠ canlıda.
+4. **Önerim:** Önizlemeler 10 tane açık, sınır 3; bunlara cevap verince tasarım işleri yeniden akar. Sıradaki önizlemesiz iş q-3d (test kararlılığı); sonraki koşu onu alabilir (bugünkü kod işi 3/4).
+5. **Senden gereken karar:** Açık önizlemeler: #1295, #1293, #1291, #1289, #1272, #1198, #1195, #1193, #1147, #1129 — her biri için «birleşsin» ya da «değiştir». #922 (hata-63, SQL) senin birleştirme ve yükleme adımını bekliyor. tp-15 sorusu (SQL yolu mu, kapat mı) duruyor.
+
+**Tasarım tutanağı (11 Aralık):**
+- Uyuyor: Πληροφορίες gizlilik kartında boş şerit artık yok (#1262). Αποθήκη yaklaşık 3.420 px, planın 3.500 px sınırının altında. Παραγγελίες sekmeleri 375 px'te kesilmeden sığıyor.
+- Kayıyor: Σήμερα yaklaşık 1.980 px, plan sınırı 1.800 px; hava hâlâ dört kutu ve beş günlük şerit olarak üstte. Düzeltecek işler sırada: dv-7, dv-9 (dv-6 → dv-10 sırasıyla).
+- Kayıyor: işçi ekranı yaklaşık 2.550 px (plan ≤ 2.000), ilk kendi işi yaklaşık 1.100 px'te (plan ≤ 450). Düzeltecek işler: ev-26 → dv-22.
+- Kayıyor: #1195'te koyu «Επιβεβαίωση» düğmeleri ile alttaki «Αποθήκευση» aynı ekranda birden çok ana düğme gibi duruyor; plan «ekranda tek ana düğme» diyor. dv-27'nin Πελάτες parçası bunu toparlayacak (kayıtta yazılı).
+- Önizlemeler: #1295 ekranı değiştirmiyor (önce/sonra aynı), #1291 yalnız yazı, #1293 ve #1147 aynı hata bandı (ikisi aynı iş), #1289 ve #1198 aynı ekran (Αρχείο ψεκασμών, ikisi aynı iş), #1272 Παραγγελίες'i bölümlere ayırıyor, #1193 «Κοπή σήμερα», #1195 geçen haftanın kopyası; #1129'da resim yok.
+- Sıra değişikliği yok; yeni iş eklenmedi.
+
+PR'lar: bu koşunun kayıt PR'ı. Bugünkü kod işi: 3 / 4 (tasarım incelemesi sayılmaz).
+
 ## 2026-12-11 08:45 Atina — yönetici koşusu 20261211-0606
 1. **Uygulamada ne değişti:** Hiçbir ekran değişmedi. Sıradaki iş tp-15'ti (işçi kartında «Ψεκαστήρας 16 L: …» depo satırı). Ekip kod yazmadı, çünkü depo hesabı (ψεκαστήρας hacmi ve στρέμμα başına su) bugün yalnızca senin telefonunda, o telefonun kendi ayarlarında duruyor. Sunucuya gitmiyor, iş kaydında da böyle bir alan yok. Yani işçinin telefonu bu sayıyı hiçbir yoldan göremez.
 2. **Senin için faydası:** İşçi kartında boş ya da uydurma bir depo satırı çıkmadı. Uygulama dozu kendisi hesaplamıyor (güvenlik kuralı 1 korunuyor).
