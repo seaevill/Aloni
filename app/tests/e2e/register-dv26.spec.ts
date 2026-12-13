@@ -82,8 +82,19 @@ test('each missing value is a «unknown» chip (word, icon, dashed edge), the re
   await expect(item.locator('.ds-chip[data-tone="unknown"]')).toHaveCount(1);
   expect(await item.getAttribute('data-code')).toMatch(/^(missing|dose)_/);
   expect(await page.getByTestId('register-fillin-item').count()).toBeGreaterThanOrEqual(7);
-  await page.waitForTimeout(600);
-  const height = await page.evaluate(() => document.documentElement.scrollHeight);
+  // Settle by state, not time: fonts loaded, then the height must read the same on 3 consecutive frame pairs.
+  await page.evaluate(() => document.fonts.ready);
+  const height = await page.evaluate(async () => {
+    const frames = () => new Promise<void>((r) => requestAnimationFrame(() => requestAnimationFrame(() => r())));
+    let last = -1; let same = 0;
+    for (let i = 0; i < 200 && same < 3; i++) {
+      await frames();
+      const h = document.documentElement.scrollHeight;
+      same = h === last ? same + 1 : 0; last = h;
+    }
+    if (same < 3) throw new Error('page height never settled');
+    return last;
+  });
   console.log('HEIGHT', height);
   expect(height, `register page height ${height} px`).toBeLessThanOrEqual(HEIGHT_BUDGET);
 });
