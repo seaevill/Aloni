@@ -21,7 +21,7 @@ test('the no-location weather card is a full-size tap target in every language a
       const h = await page.evaluate(({ sun: on, text }) => {
         if (on) document.documentElement.setAttribute('data-sun', ''); else document.documentElement.removeAttribute('data-sun');
         const strip = document.querySelector('[data-testid=weather-strip]') as HTMLElement;
-        strip.innerHTML = `<p class="wx-none" data-testid="wx-none">${text}</p>`;
+        strip.innerHTML = `<button type="button" class="wx-line" data-testid="weather-open"><span class="wx-none" data-testid="wx-none">${text}</span></button>`;   // the markup WeatherStrip draws when there is no stored weather (rk-1: the prompt sits inside the one-line button)
         return { card: strip.getBoundingClientRect().height, tap: parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tap')) || 56 };
       }, { sun, text: lang === 'EL' ? 'Βάλτε θέση στο χωράφι. Ο καιρός θα εμφανιστεί όταν συνδεθεί ο λογαριασμός.' : lang === 'TR' ? 'Tarlaya konum ekleyin. Hesap bağlanınca hava durumu burada görünecek.' : 'Put a location on the field. The weather will appear once the account is connected.' });
       expect(h.card, `${lang} sun=${sun}`).toBeGreaterThanOrEqual(h.tap);

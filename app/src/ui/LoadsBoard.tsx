@@ -88,12 +88,17 @@ const cropLabel = (slug: string): string => { const c = CATALOG.find((x) => x.sl
 /** The crops of the day in the order a farmer reads them (A–Z by the name on screen). */
 const byName = <T extends { slug: string }>(xs: readonly T[]): T[] => [...xs].sort((a, b) => cropLabel(a.slug).localeCompare(cropLabel(b.slug), lang.value));
 /** «Άνηθος 1½ · Αντίδια 2 · και 3 ακόμα»: the first two ordered crops, each with ITS OWN ordered count (never a sum across crops, hata-67). It is only ever shown inside the labelled sentence «Για αύριο παραγγέλθηκαν: …». */
-export function orderedList(rows: readonly Pick<BoardRow, 'slug' | 'ordered'>[]): string {
+export function orderedList(rows: readonly Pick<BoardRow, 'slug' | 'ordered'>[], all?: true): string {
+  const cap = all === true ? TODAY_CROPS : LINE_CROPS;
   const named = byName(rows.filter((r) => r.ordered > Number('0')));
-  const more = named.length > LINE_CROPS ? [t('loads.line.more', { n: named.length - LINE_CROPS })] : [];
-  return [...named.slice(0, LINE_CROPS).map((r) => [cropLabel(r.slug), formatCrates(r.ordered)].join(' ')), ...more].join(' · ');
+  const more = named.length > cap ? [t('loads.line.more', { n: named.length - cap })] : [];
+  return [...named.slice(0, cap).map((r) => [cropLabel(r.slug), formatCrates(r.ordered)].join(' ')), ...more].join(' · ');
 }
 const LINE_CROPS = 2;
+/** rk-1: Σήμερα names up to five ordered crops, each with its own ordered count (the board and the Παραγγελίες tab keep two). */
+const TODAY_CROPS = 5;
+/** Under this width (px) Σήμερα keeps two crops and «και N ακόμα»: five names run into the floating «＋» column of a 320 px phone. */
+const NARROW = 360;
 /** «Αντίδια, Ρόκα»: crop names, A–Z. */
 const namesOf = (slugs: readonly string[]): string => slugs.map((slug) => cropLabel(slug)).sort((a, b) => a.localeCompare(b, lang.value)).join(', ');
 
@@ -102,7 +107,7 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
   const loads = useLoads(rows);
   if (!loads) return null;
   if (loads.kind === 'noimport') return <p class="muted cut-empty" data-testid="tomorrow-noimport">{t('tomorrow.noimport')}</p>;
-  const list = orderedList(loads.rows);
+  const list = orderedList(loads.rows, innerWidth >= NARROW ? true : undefined);
   // hata-147: «no orders» is only said when the day has NO order at all. A product without a crop link is an order the line cannot name: it is said as «not counted», never as «none» (and in a mix, after the named crops).
   const unmappedOnly = list === '' && loads.unmapped > 0;
   const text = unmappedOnly ? t('orders.unmapped', { n: loads.unmapped }) : list === '' ? t(loads.isToday ? 'loads.none.today' : 'tomorrow.none') : t(loads.isToday ? 'loads.line.today' : 'loads.line.tomorrow', { list });

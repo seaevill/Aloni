@@ -3,10 +3,10 @@ import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 
-// hata-30: the five weather days on Σήμερα must never run into each other («1–16 °C0,5–15 °C» at 375 px).
-// Geometry: the text boxes of two neighbouring day cells never overlap and keep a visible gap, and no text leaves the card.
+// hata-30 (rk-1, 2026-12-13): the five weather days left Σήμερα (they are in the weather sheet); the three parts of the ONE weather line (range · wind and gusts · rain) must never run into each other («3–17 °C6 km/h»).
+// Geometry: the text boxes of two parts never overlap and keep a visible gap, and no text leaves the card.
 for (const width of [320, 375, 390]) {
-  test(`the 5-day weather strip keeps its columns apart (${width} px)`, async ({ page }) => {
+  test(`the weather line keeps its three parts apart (${width} px)`, async ({ page }) => {
     await fixClock(page);   // the season Demo's 5 days then hold «0,5–15 °C» (a decimal), the widest text the strip shows
     await page.setViewportSize({ width, height: 667 });
     await page.goto('/');
@@ -14,7 +14,7 @@ for (const width of [320, 375, 390]) {
     await loadDemoAndSettle(page, 'demo-season-load');
     await expect(page.getByTestId('demo-banner')).toBeVisible();
     await page.locator('nav.tabs [data-tab="today"]').click();
-    await expect(page.getByTestId('wx-day')).toHaveCount(5);
+    await expect(page.getByTestId('wx-now-line').locator('span')).toHaveCount(3);
     const boxes = await page.evaluate(() => {
       const textBoxes = (el: Element) => {
         const out: { l: number; t: number; r: number; b: number; s: string }[] = [];
@@ -28,7 +28,7 @@ for (const width of [320, 375, 390]) {
         return out;
       };
       const card = document.querySelector('[data-testid=weather-strip]')!.getBoundingClientRect();
-      return { card: { l: card.left, r: card.right }, cells: Array.from(document.querySelectorAll('[data-testid=wx-day]')).map((c) => textBoxes(c)) };
+      return { card: { l: card.left, r: card.right }, cells: Array.from(document.querySelectorAll('[data-testid=wx-now-line] > span')).map((c) => textBoxes(c)) };
     });
     const clash: string[] = [];
     for (let i = 0; i < boxes.cells.length; i++) {

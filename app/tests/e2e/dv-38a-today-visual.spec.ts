@@ -11,34 +11,29 @@ for (const width of [320, 375]) {
   test.describe(`${width} px`, () => {
     test.use({ viewport: { width, height: 812 } });
 
-    test('the weather card is four tiles with an icon and a value, and the five days sit on ONE row that never wraps', async ({ page }) => {
+    // rk-1 (Bora's product-recovery order, 2026-12-13): the dv-38a weather card (four tiles + five days) is now ONE line: today's range, wind with gusts, rain. The five days, the humidity and the hourly view are in the weather sheet (weather-sheet.spec.ts).
+    test('the weather is ONE line with an icon, today\'s range, wind with gusts and rain; the five days are one tap away in the sheet', async ({ page }) => {
       await seasonToday(page);
-      const tiles = page.getByTestId('wx-tile');
-      await expect(tiles).toHaveCount(4);
-      for (let i = 0; i < 4; i += 1) {
-        await expect(tiles.nth(i).locator('svg[data-icon]'), `tile ${i} has a drawn icon`).toHaveCount(1);
-        await expect(tiles.nth(i).getByTestId('wx-tile-value'), `tile ${i} has a value`).not.toHaveText('');
-      }
-      expect(await tiles.evaluateAll((els) => els.map((e) => e.querySelector('svg')!.getAttribute('data-icon')))).toEqual(['thermometer', 'wind', 'drop', 'rain']);
-      await expect(page.getByTestId('wx-day')).toHaveCount(5);
+      const line = page.getByTestId('weather-open');
+      await expect(line.locator('svg[data-icon="thermometer"]'), 'the line has a drawn icon').toHaveCount(1);
+      await expect(page.getByTestId('wx-now-temp')).toContainText('°C');
+      const parts = await page.getByTestId('wx-now-line').locator('span').allInnerTexts();
+      expect(parts.length, 'range · wind · rain').toBe(3);
+      expect(parts[1], 'the wind part names the gusts').toMatch(/km\/h/);
+      expect(parts[1]).toContain('Ριπές');
       const geo = await page.evaluate(() => {
-        const days = Array.from(document.querySelectorAll('[data-testid=wx-day]')) as HTMLElement[];
-        const card = document.querySelector('[data-testid=weather-strip]')!.getBoundingClientRect();
-        return {
-          tops: days.map((d) => Math.round(d.getBoundingClientRect().top)),
-          overflow: days.map((d) => d.scrollWidth - d.clientWidth),
-          lines: days.flatMap((d) => Array.from(d.querySelectorAll('span')).filter((s) => (s.textContent ?? '').trim() !== '').map((s) => Math.round(s.getBoundingClientRect().height / parseFloat(getComputedStyle(s).lineHeight)))),
-          outside: days.filter((d) => d.getBoundingClientRect().left < card.left - 1 || d.getBoundingClientRect().right > card.right + 1).length,
-          page: document.documentElement.scrollWidth,
-          tileOverflow: Array.from(document.querySelectorAll('[data-testid=wx-tile]')).map((t) => t.scrollWidth - t.clientWidth),
-        };
+        const l = document.querySelector('[data-testid=weather-open]') as HTMLElement;
+        const r = l.getBoundingClientRect();
+        return { h: r.height, line: parseFloat(getComputedStyle(l).lineHeight), page: document.documentElement.scrollWidth, over: l.scrollWidth - l.clientWidth };
       });
-      expect(new Set(geo.tops).size, `the five days share one top: ${geo.tops.join(',')}`).toBe(1);
-      expect(geo.overflow.every((o) => o <= 0), `no day cell overflows: ${geo.overflow.join(',')}`).toBe(true);
-      expect(geo.lines.every((n) => n === 1), `every day text is ONE line: ${geo.lines.join(',')}`).toBe(true);
-      expect(geo.outside).toBe(0);
-      expect(geo.tileOverflow.every((o) => o <= 0), `no tile overflows: ${geo.tileOverflow.join(',')}`).toBe(true);
+      expect(geo.h, 'one line of values (48 px) at 375 px; at 320 px the values may take a second line').toBeLessThanOrEqual(width >= 375 ? 56 : 80);
+      expect(geo.over, 'nothing runs out of the line').toBeLessThanOrEqual(0);
       expect(geo.page, 'no sideways scroll').toBeLessThanOrEqual(width);
+      await expect(page.getByTestId('wx-tile'), 'the four tiles are gone from Σήμερα').toHaveCount(0);
+      await expect(page.getByTestId('wx-day'), 'the five days are gone from Σήμερα').toHaveCount(0);
+      await line.click();
+      await expect(page.getByTestId('sheet-weather')).toBeVisible();
+      await expect(page.getByTestId('sheet-weather').locator('[data-testid="ds-weather"] tr'), 'the sheet carries the five days').toHaveCount(5);
     });
 
     test('every Κοπή row starts with the crop drawing (32 px) and carries its status chip with a drawn icon', async ({ page }) => {
@@ -69,7 +64,7 @@ for (const width of [320, 375]) {
   });
 }
 
-test('escape attempt: a missing weather value says «—», never 0, in its tile', async ({ page }) => {
+test('escape attempt: a missing weather value says «—», never 0, on the weather line', async ({ page }) => {
   await iphone(page);
   await setup(page, true);
   await page.evaluate(() => new Promise<void>((done) => {
@@ -86,12 +81,12 @@ test('escape attempt: a missing weather value says «—», never 0, in its tile
   }));
   await page.reload();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  const tiles = page.getByTestId('wx-tile');
-  await expect(tiles).toHaveCount(4);
-  await expect(tiles.nth(0).getByTestId('wx-tile-value')).toContainText('3–11');
-  for (const i of [1, 2, 3]) {
-    const v = ((await tiles.nth(i).getByTestId('wx-tile-value').innerText()) ?? '').trim();
-    expect(v, `tile ${i} shows the dash`).toBe('—');
+  const parts = page.getByTestId('wx-now-line').locator('span');
+  await expect(parts).toHaveCount(3);
+  await expect(parts.nth(0)).toContainText('3–11');
+  for (const i of [1, 2]) {
+    const v = ((await parts.nth(i).innerText()) ?? '').trim();
+    expect(v, `part ${i} shows the dash`).toBe('—');
   }
   await expect(page.getByTestId('weather-open'), 'the entry to the weather sheet stays').toBeVisible();
 });

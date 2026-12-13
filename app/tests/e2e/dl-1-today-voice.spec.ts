@@ -8,9 +8,9 @@ import { loadDemoAndSettle } from './helpers/demo';
 // the loads line is a sentence with a subject. el, tr and en together; the 7-day tile (on Παραγγελίες since dv-11) says «cut» and whose records it counts.
 type L = 'el' | 'tr' | 'en';
 const T = {
-  el: { head: 'Για κοπή σήμερα', note: 'Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.', held: /^\d+ φυτεύσεις σε αναμονή ή με άγνωστη αναμονή$/, loads: /^Για (σήμερα|αύριο) παραγγέλθηκαν: [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · και \d+ ακόμα)?$/, cut7: 'Κλούβες που κόπηκαν, 7 ημέρες', logged: 'Μετράμε μόνο όσα γράψατε' },
-  tr: { head: 'Bekleme süresi olmayanlar', note: 'Olgun olup olmadığını bilmiyoruz.', held: /^\d+ ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor$/, loads: /^(Bugün|Yarın) için sipariş: [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · \+\d+ ürün daha)?$/, cut7: 'Son 7 günde kesilen kasa', logged: 'Yalnız sizin yazdıklarınız sayılır' },
-  en: { head: 'To cut today', note: 'No waiting period. We don’t know if they are ripe.', held: /^\d+ plantings waiting or with an unknown waiting period$/, loads: /^Ordered for (today|tomorrow): [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · and \d+ more)?$/, cut7: 'Crates cut, 7 days', logged: 'We count only what you wrote down' },
+  el: { head: 'Για κοπή σήμερα', note: 'Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.', held: /^\d+ φυτεύσεις σε αναμονή ή με άγνωστη αναμονή$/, loads: /^Για (σήμερα|αύριο) παραγγέλθηκαν: [^·]+ [\d,½]+( · [^·]+ [\d,½]+){0,4}( · και \d+ ακόμα)?$/, cut7: 'Κλούβες που κόπηκαν, 7 ημέρες', logged: 'Μετράμε μόνο όσα γράψατε' },
+  tr: { head: 'Bekleme süresi olmayanlar', note: 'Olgun olup olmadığını bilmiyoruz.', held: /^\d+ ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor$/, loads: /^(Bugün|Yarın) için sipariş: [^·]+ [\d,½]+( · [^·]+ [\d,½]+){0,4}( · \+\d+ ürün daha)?$/, cut7: 'Son 7 günde kesilen kasa', logged: 'Yalnız sizin yazdıklarınız sayılır' },
+  en: { head: 'To cut today', note: 'No waiting period. We don’t know if they are ripe.', held: /^\d+ plantings waiting or with an unknown waiting period$/, loads: /^Ordered for (today|tomorrow): [^·]+ [\d,½]+( · [^·]+ [\d,½]+){0,4}( · and \d+ more)?$/, cut7: 'Crates cut, 7 days', logged: 'We count only what you wrote down' },
 } as const;
 
 async function seasonDemo(page: Page, lang: L, width = 375): Promise<void> {
@@ -49,14 +49,14 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     await expect(tile.locator('figcaption')).toHaveText(T[lang].logged);
   });
 
-  test(`escape attempt (${lang}): the Κοπή block never says «ready» or «must be cut»; at 320 px nothing overflows and the loads line stays one line-block of 56–72 px`, async ({ page }) => {
+  test(`escape attempt (${lang}): the Κοπή block never says «ready» or «must be cut»; at 320 px nothing overflows and the loads line stays a block of at most four lines (56–112 px; rk-1: it names up to five crops)`, async ({ page }) => {
     await seasonDemo(page, lang, 320);
     const text = (await page.getByTestId('cut-today').innerText()).toLowerCase();
     expect(text, 'the app does not know ripeness').not.toMatch(/hazır|ready|έτοιμ|να κοπούν|must|gerek|lazım/);
     const m = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth, line: document.querySelector('[data-testid="loads-line"]')!.getBoundingClientRect().height }));
     expect(m.sw, 'no horizontal scroll at 320 px').toBeLessThanOrEqual(m.cw);
     expect(m.line).toBeGreaterThanOrEqual(56);
-    expect(m.line).toBeLessThanOrEqual(72);
+    expect(m.line).toBeLessThanOrEqual(112);
     const badge = (await page.getByTestId('today-held').locator('.badge').boundingBox())!;
     expect(badge.x + badge.width, 'the held badge stays inside the screen').toBeLessThanOrEqual(320);
   });

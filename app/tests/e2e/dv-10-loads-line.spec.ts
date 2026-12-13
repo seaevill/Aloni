@@ -20,11 +20,11 @@ async function seasonDemo(page: Page, instant: string): Promise<void> {
 const AFTERNOON = '2026-11-20T10:30:00Z';   // 12:30 in Athens
 const MORNING = '2026-11-20T08:00:00Z';     // 10:00 in Athens
 
-test('one line in the Κοπή block (56–72 px) names the ordered crops; the board is no longer in the body of Σήμερα', async ({ page }) => {
+test('one block in the conditions block (56–72 px at 375 px, rk-1: it moved up from the Κοπή block and names up to five crops) names the ordered crops; the board is no longer in the body of Σήμερα', async ({ page }) => {
   await seasonDemo(page, AFTERNOON);
-  const line = page.locator('[data-testid="cut-today"] [data-testid="loads-line"]');
+  const line = page.locator('[data-testid="conditions"] [data-testid="loads-line"]');
   await expect(line).toHaveCount(1);
-  await expect(line).toHaveText(/^Για αύριο παραγγέλθηκαν: \S+ [\d,½¼¾]+( · \S+ [\d,½¼¾]+)?( · και \d+ ακόμα)?$/);
+  await expect(line).toHaveText(/^Για αύριο παραγγέλθηκαν: \S+ [\d,½¼¾]+( · \S+ [\d,½¼¾]+){0,4}( · και \d+ ακόμα)?$/);
   await expect(line.locator('.chev')).toHaveCount(1);
   const h = (await line.boundingBox())!.height;
   expect(h, `the line is ${h} px`).toBeGreaterThanOrEqual(56);

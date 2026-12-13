@@ -143,7 +143,6 @@ function CutTodaySection({ ct, rings, harvests, loadRows, onCut }: { ct: CutToda
         </details>
       )}
       {ct.noPlanting.length > 0 && <p class="muted cut-empty" data-testid="cut-empty">{emptyLine}</p>}
-      <LoadsLine rows={loadRows} />
     </section>
   );
 }
@@ -210,6 +209,8 @@ export function Today() {
   const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable || parcels.failed);
   const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei), unreadable);
   const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
+  const loadRows: LoadRows = { crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable };
+  const registerData = { sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] };
   const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const showInstall = onIos() && !isStandalone();      // iPhone Safari that is not on the Home Screen yet
   return (
@@ -234,22 +235,25 @@ export function Today() {
         <DemoLoadError where="today" />
       </>)}
       {loaded && holdsRead && has && (
-        <section class="cond" data-testid="conditions" aria-label={t('today.weather')}>
-          <button type="button" class="cond-title" data-testid="weather-open" onClick={() => openSheet('weather', 'farm')}><span class="sr-only">{t('today.weather')}</span><span aria-hidden="true" class="chev" /></button>
+        <section class="cond top" data-testid="conditions" aria-label={t('today.weather')}>
           <WeatherStrip perParcel={[...weatherOf.values()]} />
-          {rei.length > 0 && (
-            <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
+          {(rei.length > 0 || urgent) && (
+            <div class="safe-card">
+              {rei.length > 0 && (
+                <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
+                  {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
+                </div>
+              )}
+              {urgent && (
+                <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep aria-label={t('today.urgent')}>
+                  <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
+                  <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
+                  <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
+                </div>
+              )}
             </div>
           )}
-          {urgent && (
-            <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep aria-label={t('today.urgent')}>
-              <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
-              <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
-              <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
-            </div>
-          )}
-          <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
+          <LoadsLine rows={loadRows} />
         </section>
       )}
       <StorageLine />
@@ -259,7 +263,8 @@ export function Today() {
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => { setCutPlanting(undefined); setHarvesting(true); }}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
         </div>
       )}
-      {loaded && holdsRead && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} onCut={(id) => { setCutPlanting(id); setHarvesting(true); }} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />}
+      {loaded && holdsRead && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} onCut={(id) => { setCutPlanting(id); setHarvesting(true); }} loadRows={loadRows} />}
+      {loaded && holdsRead && has && <TodayRegister data={registerData} />}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">

@@ -61,7 +61,7 @@ test('Σήμερα and the board never show a shortfall number or a total; the l
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();
   const line = norm(await page.getByTestId('loads-line').innerText());
-  expect(line).toBe('Για αύριο παραγγέλθηκαν: Άνηθος 1½ · Αντίδια 2 · και 3 ακόμα');   // names the first crops (A–Z) with their ordered counts; never a total
+  expect(line).toBe('Για αύριο παραγγέλθηκαν: Άνηθος 1½ · Αντίδια 2 · Μαϊντανός 14 · Ρόκα 10½ · Σπανάκι 20');   // rk-1: names up to five crops (A–Z), each with ITS OWN ordered count (before: two and «και 3 ακόμα»); never a total
   expect(line).not.toMatch(SHORTFALL);
   expect(line).not.toMatch(/\d+(,\d)? κλούβες/);                              // no «48 κλούβες» total
   expect(await page.locator('main').innerText()).not.toMatch(SHORTFALL);

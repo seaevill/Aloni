@@ -57,7 +57,7 @@ test('the weather tile is reachable by keyboard (Enter opens the sheet)', async 
   await iphone(page);
   await setup(page, true);
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('weather-strip').focus();
+  await page.getByTestId('weather-open').focus();   // rk-1: the line is a real button, so Enter and Space work by themselves
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('sheet-weather')).toBeVisible();
 });

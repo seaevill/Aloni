@@ -1,19 +1,11 @@
-/* dv-38a, Σήμερα in the mockup's look (docs/design/v2/mockup/mockup-v2.css .wx / .days): the weather card is four tiles and ONE row of five days that fills the card edge to edge. No new size: tokens only. */
-.cond .wx-card.full { margin:calc(-1 * var(--sp-8)) calc(-1 * var(--sp-14)) 0; }
-.wx-tiles { display:grid; grid-template-columns:repeat(4, minmax(min-content, 1fr)); }   /* the widest text of a tile is its floor, so «3–17 °C» never runs into the next tile at 320 px */
-.wx-tile { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:var(--sp-6) var(--sp-2) var(--sp-2) var(--sp-10); border-inline-end:var(--bw-1) solid var(--line); }
-.wx-tile:last-child { border-inline-end:0; }
-.wx-tile > svg { color:var(--muted); }
-.wx-val { display:block; max-width:100%; font-size:var(--fs-h2); line-height:var(--t-row-lh); font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
-.wx-val small { font-size:var(--fs-meta); font-weight:600; color:var(--muted); }
-.wx-cap { max-width:100%; font-size:var(--fs-meta); line-height:var(--lh-tight); color:var(--muted); white-space:nowrap; }
-.cond .wx-card.full .wx-row { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:0; border-top:var(--bw-1) solid var(--line); }
-.cond .wx-card.full .wx-row .d { align-items:center; padding:var(--sp-4) 0; line-height:var(--lh-compact); text-align:center; }
-.cond .wx-card.full .wx-row .d > span { display:block; max-width:100%; white-space:nowrap; }
-.cond .wx-card.full .wx-row .d .dn { font-weight:700; }
-.cond .wx-card.full .wx-row .d .r { color:var(--muted); }
-.cond .wx-card.full .wx-row .d .r:empty::before { content:"\00a0"; }   /* a day without rain keeps its line, so the five cells stay level */
-.cond .wx-card.full .wx-source { margin:0; padding:var(--sp-6) var(--sp-14) 0; }
+/* rk-1: the weather is ONE line (range, wind and gusts, rain) that opens the weather sheet; the five days and the source live there. Tokens only. */
+.wx-line { display:flex; align-items:center; gap:var(--sp-8); width:100%; min-height:var(--tap); margin:0; padding:0 var(--sp-4); background:none; border:0; font:inherit; font-size:var(--fs-row); color:var(--fg); text-align:start; box-sizing:border-box; }
+.wx-line > svg { flex:none; color:var(--muted); }
+.wx-vals { flex:1; min-width:0; display:flex; flex-wrap:wrap; gap:0 var(--sp-8); font-weight:600; font-variant-numeric:tabular-nums; }
+.wx-vals > span + span::before { content:"\00b7"; margin-inline-end:var(--sp-8); font-weight:400; color:var(--muted); }
+.wx-vals > strong { color:var(--warn); }
+.wx-line .wx-none { flex:1; min-width:0; font-size:var(--fs-14); font-weight:400; }
+.wx-line .chev { flex:none; color:var(--muted); }
 
 /* Κοπή σήμερα: the crop's drawing (32 px) at the start of the row, the status chip beside the name; the «last cut» line runs under both so the row keeps its old height (grid in ds.css) */
 .cut-art { grid-column:1; grid-row:1; display:flex; }
@@ -36,7 +28,12 @@
 .cut-row .cutline .ds-chip > span { overflow-wrap:normal; }
 /* hata-155: below 360 px (Daylight mode makes the text 112.5 %) crop, field and chip together are wider than the row: the chip may take its own line again instead of pushing the page sideways (2.5 px at 320 px). 375 px keeps the one-line layout. */
 @media (max-width:359px) { .cut-row .cutline .field-head { flex-wrap:wrap; } .cut-row .cutline .field-head > [data-testid="cut-line"] { margin-inline-end:0; } }
-/* the Μητρώο line sits 4 px lower in its button: the «＋» hops above the button and a page that has scrolled 24 px since still leaves it clear of the text (fab-overlap, WebKit) */
-.cond .today-register { padding:var(--sp-12) 0 var(--sp-4); }
 /* hata-71: Daylight mode at 320 px: the four weather tiles' text floors added up to 3 px more than the card, the page scrolled sideways; a smaller left padding gives it back */
 @media (max-width:359px) { html[data-sun] .wx-tile { padding-inline-start:var(--sp-4); } }
+
+/* rk-1: the top of Σήμερα. The re-entry and unknown-wait lines sit in ONE card (nothing else is in it); the loads line and the weather line are plain rows under it. */
+.cond.top { background:none; border:0; border-radius:0; padding:0; margin:0 0 var(--sp-4); }
+.cond.top > .safe-card { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-4) var(--sp-14) var(--sp-8); margin:0 0 var(--sp-4); }
+.cond.top > .loads-line { margin:0; }
+.today > .today-register { margin:0 0 var(--sp-8); width:100%; text-align:start; min-height:var(--tap); }
+.wx-card .wx-source { margin:calc(-1 * var(--sp-12)) 0 var(--sp-8); padding:0 var(--sp-4); font-size:var(--fs-14); color:var(--muted); }
