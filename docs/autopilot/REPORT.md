@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-13 05:07 Atina — yönetici koşusu 20261213-0306
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız durumu kontrol etti.
+2. **Senin için faydası:** Ana dal yeşil (tüm otomatik kontroller başarılı, 373d336). Gece düzeltilen «+» işinden beri GitHub'da yeni değişiklik ya da senden yeni yorum yok.
+3. **Ne denendi, ne başarısız oldu:** Yeni iş başlatılmadı; alınabilecek onaylı iş yok (aynı nedenler: 7 önizleme seni bekliyor, sınır 3; SQL işleri #922'yi bekliyor; yüklenmemiş SQL'e bağlı iki iş; dl-1 ana oturumun; izlenen ara sıra düşen testlerde yeni düşüş yok). Başarısız bir şey yok.
+4. **Önerim:** Önizlemelerden birkaçına «birleşsin» ya da «değiştir» demen; böylece dv-27, dt-2, dv-28 başlayabilir. Dondurma 15 Aralık'ta (yarından sonra) başlıyor; o tarihe kadar birleşmeyen tasarım işleri 6 Ocak'a kadar bekler.
+5. **Senden gereken karar:** Önceki sorular aynen duruyor: (a) hasat formundaki bitişik yazı dv-15'e mi, ayrı işe mi; (b) #922 (hata-63, SQL) birleştirme ve yükleme; (c) tp-19 renk/numara; (d) hata-157 testi q-3d'ye eklensin mi; (e) açık önizlemeler #1295, #1293, #1291, #1289, #1195, #1193, #1129.
+
+PR'lar: yalnız bu koşunun kayıt PR'ı. Bugünkü kod işi: 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-13 02:05 Atina — yönetici koşusu 20261213-0005
 1. **Uygulamada ne değişti:** Σήμερα ekranında sağ alttaki «+» düğmesi, sayfayı kaydırınca bazen bir an eski yerinde kalıp kırmızı uyarı satırındaki «Δείτε γιατί» bağlantısının üstüne biniyordu (dar ekranda, 320 px). Artık «+» yerini ancak sayfanın gerçekten kaydığı konumu ölçtükten sonra kesinleştiriyor; ölçüm henüz yetişmediyse bir sonraki karede yeniden bakıyor. Görünüş aynı.
 2. **Senin için faydası:** Uyarıdaki «Δείτε γιατί»ye basmak isterken yanlışlıkla «+» menüsünü açma ihtimali kapandı. Ayrıca ana daldaki otomatik kontroller yeniden yeşil.
