@@ -110,7 +110,7 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
     <>
       <button type="button" ref={fab} class="quick-fab" data-testid="quick-open" aria-label={t('ui.quick.open')} onClick={() => setOpen(true)}><Icon name="plus" /></button>
       {open && (
-        <DetailSheet heading={t('ui.quick.title')} onClose={() => setOpen(false)} testid="quick-menu" history={false}>
+        <DetailSheet heading={t('ui.quick.title')} onClose={() => setOpen(false)} testid="quick-menu">
           <ListRow testid="quick-spray" icon={<IconTile name="sprayer" />} heading={t('ui.quick.spray')} onClick={go(onSpray)} />
           <ListRow testid="quick-harvest" icon={<IconTile name="crate" />} heading={t('ui.quick.harvest')} onClick={go(onHarvest)} />
           <ListRow testid="quick-observe" icon={<IconTile name="camera" />} heading={t('ui.quick.observe')} onClick={go(onObserve)} />
