@@ -189,9 +189,10 @@ export function Today() {
   const demo = activeFarm.value !== realFarmId.value;
   const loaded = rows.every((q) => q.rows);
   const holdsRead = [labelRows, links, sprays].every((q) => q.rows !== null || q.failed);   // q-2z: the re-entry lines, the urgent line and the cut count are computed from these three tables (they load after the first five): drawn before them, the screen said «11 plantings» and no REI line for a moment. A table the phone could not read counts as read: the screen then says «unknown» (hata-129)
-  const readFailed = rows.some((q) => q.failed);
+  const readFailed = rows.some((q) => q.failed) || jobs.failed;   // lp-9 (round 2): the jobs table too: «no jobs» is never said about a table nobody could read
   const has = live(parcels).length + live(plantings).length + live(products).length + live(lots).length + (demo ? live(crops).length : 0) > 0;
   const canRecord = rows.every((q) => q.rows || q.failed) && (has || readFailed);   // hata-135: a table the phone could not read hides the blocks built from it, NOT the buttons that record: the forms judge their own reads (unknown / blocked)
+  const condShown = canRecord && holdsRead;   // lp-10: the conditions card (and the re-entry line in it) is drawn when every read has ANSWERED, also when one failed: the re-entry line then says «άγνωστο» for every field (reiToday, hata-130); before, the error band alone stood in its place and the safety line vanished
   if (sharing && Share) return <Share onClose={() => setSharing(false)} />;
   if (observing) return <ObservationForm onDone={(saved) => { setObserving(false); setObserved(saved); }} />;
   if (planning) return <JobForm startDay={plannedDay} onDone={(saved) => { setPlanning(false); setPlannedDay(undefined); setPlanned(saved); }} />;
@@ -233,7 +234,7 @@ export function Today() {
         <EmptyState art="parcels" message={t('welcome.start')} actionLabel={t('parcel.add')} onAction={() => { openParcelForm.value = true; tab.value = 'parcels'; }} secondLabel={t('more.loadDemo')} onSecond={() => void runDemo('today', loadDemo)} />
         <DemoLoadError where="today" />
       </>)}
-      {loaded && holdsRead && has && (
+      {condShown && (
         <section class="cond" data-testid="conditions" aria-label={t('today.weather')}>
           <button type="button" class="cond-title" data-testid="weather-open" onClick={() => openSheet('weather', 'farm')}><span class="sr-only">{t('today.weather')}</span><span aria-hidden="true" class="chev" /></button>
           <WeatherStrip perParcel={[...weatherOf.values()]} />
@@ -249,7 +250,7 @@ export function Today() {
               <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
             </div>
           )}
-          <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />
+          {!readFailed && <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />}
         </section>
       )}
       <StorageLine />
@@ -268,7 +269,7 @@ export function Today() {
         </div>
       )}
       {/* dt-8 (32): all four counts are 0 → no line of zeros; the one empty-state sentence is itself the way into the «Εργασίες» sheet (recurring jobs live there) */}
-      {loaded && has && openJobs.length === 0 && (tasksLine(hub.counts) === ''
+      {loaded && has && !jobs.failed && openJobs.length === 0 && (tasksLine(hub.counts) === ''
         ? <button type="button" class="muted tasks-counts" data-testid="jobs-none" onClick={() => openSheet('jobs', 'all')}>{t('today.jobs.none')}</button>
         : <p class="muted" data-testid="jobs-none">{t('today.jobs.none')}</p>)}
       {CARD_GROUPS.map(([key, label]) => jobGroups[key].length > 0 && (
