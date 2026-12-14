@@ -46,6 +46,6 @@ All Greek wording here is a draft; new Greek wording is Bora's decision.
 
 ## Rebuilding the images
 
-`build.js` writes `mock/*.html` and screenshots them at 375 px, device scale 2,
-into `img/`. It needs Playwright and Chromium; the font is Manrope from Google
+`build.js` writes `mock/*.html` (generated, not committed; only `mock/d.css` is)
+and screenshots them at 375 px, device scale 2, into `img/`. It needs Playwright and Chromium; the font is Manrope from Google
 Fonts (`mock/d.css`). Run it with `node build.js` from this folder.
