@@ -28,7 +28,8 @@ test('the crop page and its planting sheet carry no weather grid: one «›» ro
   await expect(page.getByTestId('crop-weather'), 'no folded grid either').toHaveCount(0);
   const rows = sheet.getByTestId('crop-weather-open');
   await expect(rows).toHaveCount(1);
-  expect((await rows.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  // WebKit builds the box from two float32 page coordinates (this row sits at y≈1300-1500 with a fractional part), so an exact 56 px row can read 55.99994. Round to the engine's own layout unit (1/64 px): the row is still held to 56 px, only the float noise is gone.
+  expect(Math.round((await rows.boundingBox())!.height * 64) / 64).toBeGreaterThanOrEqual(56);
   await expect(rows.locator('.chev')).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(3300);
 });

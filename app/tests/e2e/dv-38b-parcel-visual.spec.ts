@@ -56,8 +56,8 @@ for (const width of [320, 375]) {
     test('every Φυτεύσεις row starts with the crop drawing (32 px) and carries the status as a chip with a drawn icon', async ({ page }) => {
       await seasonParcel(page);
       const rows = page.getByTestId('detail-planting');
+      await expect.poll(() => rows.count(), 'the sheet has drawn its planting rows').toBeGreaterThan(1);   // count() does not wait: read at once, the slow WebKit run still had no rows (CI 49176758789, attempt 1: «Received: 0»)
       const n = await rows.count();
-      expect(n).toBeGreaterThan(1);
       for (let i = 0; i < n; i += 1) {
         const row = rows.nth(i);
         const art = row.locator('svg.ds-crop');
