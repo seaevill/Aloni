@@ -33,3 +33,4 @@ Long-lived memory of how this repo is run. English. Started 2026-11-28.
 ## Programmes
 
 - [launch-program-2026-12-13.md](launch-program-2026-12-13.md): Bora's 2026-12-13 market-launch programme: seven research seats, synthesis, then UI and feature development as previews; freeze and production limits (as of 2026-12-13).
+- [marathon-2026-12-13.md](marathon-2026-12-13.md): Bora's 2026-12-13 marathon (freeze cancelled, quality-based release) and the product recovery mode the same evening (five screens redesigned, measured); Codex as PR reviewer (as of 2026-12-13).

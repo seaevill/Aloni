@@ -4,6 +4,8 @@ import { CLOCK, DEFAULTS, NO_INTL, NO_TYPED_ARRAYS, ROUND, UI, toRule, withSelec
 import noNumericDefault from './eslint/no-numeric-default.js';
 import noGlobal from './eslint/no-global.js';
 import noDirectDexieWrite from './eslint/no-direct-dexie-write.js';
+import dayAndWait from './eslint/day-and-wait.js';
+import { UTC_DAY_CUT, WAIT_FOR_TIMEOUT } from './eslint/day-and-wait-baseline.js';
 
 // ESLint does NOT merge `no-restricted-syntax` across blocks: the last matching block replaces earlier ones.
 // So each file group below gets ONE complete list, and later blocks are supersets or deliberate exceptions.
@@ -34,13 +36,13 @@ const typed = {
     parser: tseslint.parser,
     parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
   },
-  plugins: { '@typescript-eslint': tseslint.plugin, aloni: { rules: { 'no-numeric-default': noNumericDefault, 'no-global-clock': noGlobal, 'no-global-random': noGlobal, 'no-global-dialog': noGlobal, 'no-direct-dexie-write': noDirectDexieWrite } } },
+  plugins: { '@typescript-eslint': tseslint.plugin, aloni: { rules: { 'no-numeric-default': noNumericDefault, 'no-global-clock': noGlobal, 'no-global-random': noGlobal, 'no-global-dialog': noGlobal, 'no-direct-dexie-write': noDirectDexieWrite } }, 'aloni-day': dayAndWait },
 };
 
 export default [
   // `// eslint-disable...` comments are IGNORED (a banned line stays red); ts-ignore/ts-nocheck are errors too.
   { linterOptions: { noInlineConfig: true, reportUnusedDisableDirectives: 'off' } },
-  { ignores: ['**/dist/**', '**/dev-dist/**', '**/node_modules/**', '**/test-results/**', 'reference/**', 'app/tests/fixtures/**', 'eslint.config.js', 'eslint/**'] },
+  { ignores: ['**/dist/**', '**/dev-dist/**', '**/node_modules/**', '**/test-results/**', 'reference/**', 'app/tests/fixtures/**', 'eslint.config.js', 'eslint.clock.config.js', 'eslint/**'] },
   { files: ['app/**/*.{ts,tsx}', 'packages/**/*.ts'], ...typed, rules: { '@typescript-eslint/no-floating-promises': 'error', '@typescript-eslint/ban-ts-comment': 'error' } },
   { files: APP_TS, ...typed, ...syntax([...ROUND, ...DEFAULTS], dose) },
   { files: APP_TSX, ...typed, ...syntax([...ROUND, ...DEFAULTS, ...UI], { ...dose, ...ui }) },
@@ -50,4 +52,7 @@ export default [
   { files: ['app/src/auth/qr.ts', 'app/tests/unit/qr.test.ts'], ...typed, ...syntax([...ROUND.filter((b) => b.id !== 'R06' && b.id !== 'R09'), ...DEFAULTS], dose) }, // the QR code's bit arithmetic (shifts, XOR, byte parsing); no dose, money or quantity touches these files
   { files: FORMAT_FILE, ...typed, ...syntax([...ROUND.filter(NO_INTL), ...DEFAULTS], dose) },
   { files: ['app/src/repo/**/*.ts', 'app/src/db/**/*.ts'], rules: { 'aloni/no-direct-dexie-write': 'off' } }, // the write path itself and the database setup/import/migration
+  // lp-32: day cuts and fixed sleeps (counts of older uses: eslint/day-and-wait-baseline.js). Both are errors; the test-clock warning is `npm run lint:clock`.
+  { files: ['app/src/**/*.{ts,tsx}'], rules: { 'aloni-day/no-utc-day-cut': ['error', { baseline: UTC_DAY_CUT }] } },
+  { files: ['app/tests/e2e/**/*.ts'], rules: { 'aloni-day/no-wait-for-timeout': ['error', { baseline: WAIT_FOR_TIMEOUT }] } },
 ];
