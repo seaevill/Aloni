@@ -6,7 +6,7 @@ import { fixClock } from './helpers/clock';
 import { overBudget, type BudgetFile, type Measured } from '../helpers/screen-budget';
 import { loadDemoAndSettle } from './helpers/demo';
 
-// dv-1, the screen-height ratchet: with the full-season Demo at 375×812 the page height and the top of the named sections of six screens are measured and compared with the committed
+// dv-1, the screen-height ratchet: with the full-season Demo at 375×812 the page height and the top of the named sections of seven screens are measured and compared with the committed
 // budget (tests/fixtures/screen-heights.json). More than 2 % growth is red. A budget only goes down; raising one needs a «screen-heights: <key>» line in docs/DECISIONS.md (unit test).
 // The clock is fixed: the Demo season and the job counts follow the date, so a moving clock would move the numbers. Chromium (local) and WebKit (CI) lay text out differently: each has its own budget.
 const FILE = JSON.parse(readFileSync(new URL('../fixtures/screen-heights.json', import.meta.url), 'utf8')) as BudgetFile;
@@ -16,6 +16,7 @@ const SECTIONS: Record<string, string[]> = {
   today: ['rei-today', 'weather-strip', 'cut-today', 'loads-line', 'job-open', 'history-open'],
   crop: ['crop-plantings-list', 'detail-lastspray', 'crop-history', 'crop-tips-open', 'crop-guide-open'],
   parcel: ['detail-key', 'detail-planting', 'fieldwork', 'parcel-yield', 'timeline', 'analysis-open'],
+  spray: ['spray-plantings', 'spray-dose', 'spray-save'],   // rk-4: the NEW spraying form, as opened (nothing chosen yet)
   more: ['open-register', 'open-stock', 'open-settings', 'open-info'],
   stock: ['stock-filters', 'product', 'product-add'],
   worker: ['worker-data', 'worker-job', 'worker-board', 'worker-exit'],
@@ -71,6 +72,11 @@ async function allScreens(page: Page, extra = 0, missed: string[] = []): Promise
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();
   await shot('today');
+  await page.getByTestId('spray-open').click();
+  await expect(page.getByTestId('spray-plantings')).toBeVisible();
+  await shot('spray');
+  await page.getByTestId('spray-back').click();
+  await expect(page.getByTestId('cut-today')).toBeVisible();
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).first().click();
   await expect(page.getByTestId('crop-detail')).toBeVisible();
@@ -103,7 +109,7 @@ test('screen heights and section tops stay within 2 % of the committed budget', 
   expect(overBudget(measured, entry!.budget, FILE.tolerance), `measured ${JSON.stringify(measured)}`).toEqual([]);
 });
 
-test('escape attempt: 100 px added to each of the six screens turns every screen\'s height guard red', async ({ page, browserName }) => {
+test('escape attempt: 100 px added to each of the seven screens turns every screen\'s height guard red', async ({ page, browserName }) => {
   test.setTimeout(120_000);
   await seasonDemo(page);
   const missed: string[] = [];

@@ -19,7 +19,9 @@ test('56: no colour emoji anywhere: the lock on a harvest chip and on the worker
   await expect(chips.first()).toBeVisible();
   expect(await page.locator('main').innerText()).not.toContain('🔒');
   expect(await chips.locator('svg[data-icon="lock"]').count(), 'a locked chip shows the drawn lock').toBeGreaterThan(0);
+  await page.getByRole('heading', { level: 1 }).first().click();   // lp-13: an untouched form closes on Back without asking, so something is tapped first: the «leave?» dialog (and its buttons) are still there to be checked
   await page.goBack();
+  await expect(page.getByRole('alertdialog')).toBeVisible();
   await page.getByRole('alertdialog').getByRole('button').nth(1).click();   // dt-5 (71): the form hides the tabs, so it is left through its own «leave?» question
   await goTab(page, 'more');
   await openWorkerView(page);

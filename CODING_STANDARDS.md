@@ -77,3 +77,10 @@ Lint is a safety net, not a proof. The real guarantee comes from types (`Known<T
 ## Tests that fail again (2026-11-21, Bora)
 - A test that fails in different PRs, or again on the retry, is NOT flaky. Stop, find the root cause (trace/video), fix it; never re-run in a loop. Only after the cause is known and unfixable tonight may it get `@quarantine` plus a BACKLOG line.
 - A test that uses dates or the clock fixes the time (`page.clock` / injected `now`) and states the zone (Europe/Athens). Never depend on the real clock: the timeline test broke every night after Athens midnight (UTC and Athens day differ).
+
+## Day, sleep and clock rules (lp-32, 2026-12-14)
+
+- `aloni-day/no-utc-day-cut` (error, `app/src`): no `toISOString().slice(0, 10)` / `substring` / `substr`; the day is the Athens day (`athensDayOfInstant`, `athensToday`).
+- `aloni-day/no-wait-for-timeout` (error, `app/tests/e2e`): wait for a state, not for time.
+- `aloni-day/no-bare-now` (warning, `app/tests`, `npm run lint:clock`): no argument-less `Date.now()` / `new Date()` except in `helpers/clock.ts` and `helpers/farm-day.ts`.
+- `// eslint-disable` is ignored here, so older uses are a per-file count in `eslint/day-and-wait-baseline.js`. The count only goes down; escape tests: `app/tests/unit/lint-day-and-wait.test.ts`.

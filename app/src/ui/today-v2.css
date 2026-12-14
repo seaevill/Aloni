@@ -23,6 +23,7 @@
 .cut-row > .cut-go { flex:none; width:auto; min-width:var(--pill-min-w); margin:0; padding:0 var(--sp-4); font-size:var(--fs-14); }
 .cut-row .cutline .field-head { flex-wrap:nowrap; gap:var(--sp-4); }
 .cut-row .cutline .field-head > strong, .cut-row .cutline .field-head > .muted { flex:0 1 auto; overflow-wrap:normal; }
+.cut-row .cutline .field-head > .muted { overflow-wrap:anywhere; }   /* the row has ~15 px of slack at the Chromium font; a wider font (CI WebKit) pushed the nowrap chip under the floating plus (x >= 303) and the plus hopped 227 px away. The field name is the one item that may break inside a word (its full text stays); the chip and the crop name never move into the plus column */
 .cut-row .cutline .field-head > [data-testid="cut-line"] { flex:none; margin-inline:auto var(--sp-8); white-space:nowrap; }   /* 8 px clear of the card edge: the floating plus (right edge) covers the chip on fewer scroll steps */
 .cut-row .cutline .ds-chip { max-width:none; padding:0 var(--sp-6); }
 .cut-row .cutline .ds-chip > span { overflow-wrap:normal; }
