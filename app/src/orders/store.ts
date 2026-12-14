@@ -70,20 +70,23 @@ export async function migrateUnkeyedOrders(db: AppDB, realFarmId: string): Promi
 }
 
 const DAY_MS = 86_400_000;
-const iso = (ms: number): string => new Date(ms).toISOString().slice(0, 10);
-const monday = (ms: number): string => { const d = new Date(ms); return iso(ms - ((d.getUTCDay() + 6) % 7) * DAY_MS); };
+// The Athens day of an instant (the demo only passes noon-UTC anchors, which are the same calendar day in Athens); '' for an unusable one.
+const athensDay = (ms: number): string => (Number.isNaN(ms) ? '' : (athensDayOf(new Date(ms).toISOString()) ?? ''));
+const monday = (ms: number): string => { const d = new Date(ms); return athensDay(ms - ((d.getUTCDay() + 6) % 7) * DAY_MS); };
 /** A small FICTIONAL order list for the demo farm (made-up quantities, no client names): the days around today (summed per week). */
 export function demoOrders(todayMs: number): { orders: KlouvesOrders; map: Record<string, string> } {
   const products = [{ id: 'd-sp', name: 'Σπανάκι' }, { id: 'd-ro', name: 'Ρόκα' }, { id: 'd-pa', name: 'Μαϊντανός' }];
   const weeks: Record<string, Record<string, number>> = {};
-  for (let i = -3; i <= 3; i += 1) {
-    const ms = todayMs + i * DAY_MS; const d = { 'd-sp': 12, 'd-ro': 6.5, 'd-pa': 4 };
+  // The weeks are cut from the ATHENS day (anchored at noon), never from the UTC day of the instant: between 00:00 and 02:00/03:00 Athens time the UTC day is the day before.
+  const today = athensDay(todayMs);
+  const base = Date.parse(`${today}T12:00:00Z`); // NaN for an unusable instant: no weeks and no days are made up
+  for (let i = -3; i <= 3 && !Number.isNaN(base); i += 1) {
+    const ms = base + i * DAY_MS; const d = { 'd-sp': 12, 'd-ro': 6.5, 'd-pa': 4 };
     const w = (weeks[monday(ms)] ??= {});
     for (const [k, q] of Object.entries(d)) { const before = w[k]; if (before === undefined) w[k] = q; else w[k] = before + q; }
   }
   // fictional per-day orders for tomorrow (the Athens day after today), so «Αύριο φεύγουν» can be tried in the demo; made-up clients and quantities
-  const today = athensDayOf(new Date(todayMs).toISOString()) ?? iso(todayMs);
-  const days = { [nextDay(today)]: { 'd-c1': { 'd-sp': 8, 'd-ro': 2.5 }, 'd-c2': { 'd-sp': 4, 'd-pa': 4 } } };
+  const days = Number.isNaN(base) ? {} : { [nextDay(today)]: { 'd-c1': { 'd-sp': 8, 'd-ro': 2.5 }, 'd-c2': { 'd-sp': 4, 'd-pa': 4 } } };
   const clients = [{ id: 'd-c1', name: 'Πελάτης Α' }, { id: 'd-c2', name: 'Πελάτης Β' }];
   return { orders: { products, weeks, skipped: 0, days, clients }, map: { 'd-sp': 'spinach', 'd-ro': 'rocket', 'd-pa': 'parsley' } };
 }
