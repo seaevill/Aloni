@@ -24,6 +24,7 @@ Long-lived memory of how this repo is run. English. Started 2026-11-28.
 ## Design
 
 - [design-v2.md](design-v2.md): the 2026-11-28 design council, the agreed plan `docs/design/v2/PLAN.md`, height and tap targets, the `dv-*`/`dt-*` queue items, superseded items, and the runner's daily design review (as of 2026-11-29).
+- [bora-drafts-target-2026-12-14.md](bora-drafts-target-2026-12-14.md): 2026-12-14, the recovery redesigns were briefed without Bora's own drafts; the finished-app picture redrawn from them (`docs/design/hedef-2026-12-14/`), proposed as the single target, waiting for his answer.
 
 ## Meetings
 

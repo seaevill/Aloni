@@ -1,0 +1,19 @@
+# Bora's drafts as the visual target (2026-12-14)
+
+## What happened
+
+- 2026-12-14 (chat, Turkish): Bora said he could no longer see constructive changes when he opened the app, and asked for a concrete picture of the finished app.
+- 2026-12-14: the main session sent three drawn mock screens. Bora answered, verbatim: «Çok komedisiniz ya o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» The three mocks had ignored his pre-project drafts.
+- 2026-12-14: the main session checked the briefs. The product-recovery items rk-1 … rk-5 (`durum.json` at `seaevill/Aloni@425d5f49c`, and `docs/urun/2026-12-13-maraton/01-urun-kurtarma.md`) never point the team at `reference/images/` or `reference/prototype/`; the developers started from the existing code. Earlier design documents did use the prototype (`docs/design/design-sprint-2026-11-21.md`, `docs/design/prototype-map.md`, `docs/design/target-fieldwise-megara/README.md`).
+- 2026-12-14: the finished-app picture was redrawn from his drafts, side by side with them: [`docs/design/hedef-2026-12-14/`](../design/hedef-2026-12-14/README.md). Bora was asked whether these drawings become the single target for every screen, starting with «Σήμερα». No answer as of this page's PR.
+
+## Lesson (2026-12-14, main session; not yet a rule)
+
+- Bora's drafts (`reference/images/1-4`, `reference/prototype/`) are the visual target. A redesign brief that does not link them, and a review that does not compare the result side by side with them, can drift for weeks without anyone noticing.
+- Proposed working rules, waiting for Bora's yes: (1) one drawing per screen is that screen's only target; (2) before ONAY, the bekçi puts the preview next to the drawing; (3) one screen at a time, «Σήμερα» first, with a one-message rollback.
+- The rk-1 … rk-5 previews (PRs #1334–#1339, #1342–#1344) were built before this; they are held until Bora answers, then compared with the drawings.
+
+## Related
+
+- [owner-preferences.md](owner-preferences.md): 2026-12-01 «birleşsin kanka» approved the design-v2 mockup as the target look; whether the 2026-12-14 drawings replace it is Bora's answer.
+- [marathon-2026-12-13.md](marathon-2026-12-13.md): the product recovery mode that started rk-1 … rk-5.
