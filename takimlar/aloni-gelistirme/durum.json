@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-13",
+  "guncelleme": "2026-12-14",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -153,10 +153,12 @@
       "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "onceki_durum_2026_12_14": "sirada",
+      "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1338, #1342, #1343, #1344."
     },
     {
       "id": "rk-2",
@@ -165,10 +167,12 @@
       "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "onceki_durum_2026_12_14": "sirada",
+      "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1336, #1339."
     },
     {
       "id": "rk-3",
@@ -177,10 +181,12 @@
       "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "onceki_durum_2026_12_14": "sirada",
+      "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1337."
     },
     {
       "id": "rk-4",
@@ -189,10 +195,12 @@
       "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "onceki_durum_2026_12_14": "sirada",
+      "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1335 (rk-4a #1333 birleşti: ölçüm ve bütçe, ekran değişmedi)."
     },
     {
       "id": "rk-5",
@@ -201,10 +209,12 @@
       "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "onceki_durum_2026_12_14": "sirada",
+      "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1334."
     },
     {
       "id": "lp-9",
@@ -213,11 +223,11 @@
       "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "PR açık; bekçi + Codex incelemesi",
+        "sonuc": "Birleşti #1326 (b381cc54d).",
         "pr": 1326
       },
       "gosterim": false
@@ -229,11 +239,11 @@
       "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "PR açık; bekçi + Codex incelemesi",
+        "sonuc": "Birleşti #1326 (b381cc54d).",
         "pr": 1326
       },
       "gosterim": false
@@ -277,11 +287,11 @@
       "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "PR açık; bekçi + Codex incelemesi",
+        "sonuc": "Birleşti #1327 (ee5bb5337).",
         "pr": 1327
       },
       "gosterim": false
@@ -293,11 +303,11 @@
       "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "sag-kol",
       "tur": "hata",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-13",
-        "sonuc": "PR açık; bekçi + Codex incelemesi",
+        "sonuc": "Birleşti #1331 (d795a8ad2).",
         "pr": 1331
       },
       "gosterim": false
@@ -6572,7 +6582,8 @@
     "2026-12-13 · lp-8 (Bora): Dondurma (30 Kasım, karar 5 ★: 15 Aralık–5 Ocak yalnız ilaçlama kaydı, yedek ve hata düzeltmesi birleşir) pazara çıkış programının arayüz ve özellik işleri için sürsün mü (geliştirme ve önizlemeler devam eder, birleştirme 6 Ocak'ta), yoksa bu program için kaldırılsın mı? → CEVAPLANDI 2026-12-13: Bora dondurmayı iptal etti («15 Aralık–5 Ocak arasındaki takvime bağlı geliştirme ve yayın dondurmasını iptal ediyorum.»).",
     "2026-12-13 · önizlemeler (Bora): Maraton boyunca bekçi ONAY'lı, testleri yeşil, düşük riskli ve geri alınabilir önizlemeler («[Önizleme]» PR'ları, resimleri PR'da) senin bakmanı beklemeden birleşsin mi? Cevap gelene kadar eski kural: önizleme senin «evet»inle birleşir. Bekleyenler: #1289, #1291, #1293, #1295, #1325.",
     "2026-12-13 · lp-16 (Bora): Uygulama ana ekrana kurulu değilken Ρυθμίσεις'te «Σαφάρι» yerine yeni satır: el «Ανοιχτό από: πρόγραμμα περιήγησης.» / tr «Şuradan açıldı: tarayıcı.» / en «Opened from: browser.» Onay mı, yoksa iPhone dışında bu satır hiç gösterilmesin mi?",
-    "2026-12-13 · lp-18 (Bora, para): Sunucu yedeği: haftalık pg_dump → senin AB kovan mı, Supabase Pro (25 $/ay, günlük yedek) mı?"
+    "2026-12-13 · lp-18 (Bora, para): Sunucu yedeği: haftalık pg_dump → senin AB kovan mı, Supabase Pro (25 $/ay, günlük yedek) mı?",
+    "2026-12-14 · rk-1…rk-5: Bora'nın taslaklarından çizilen bitmiş uygulama resimleri (docs/design/hedef-2026-12-14/) her ekranın tek hedefi olsun mu, işe «Σήμερα» ile mi başlansın? Evet derse: kural kurallar.md'ye (Bora onayıyla) ve her ekran işinin tarifine girer; bekçi önizlemeyi çizimin yanına koyar; bir seferde bir ekran."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
