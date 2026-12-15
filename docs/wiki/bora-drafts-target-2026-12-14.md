@@ -13,6 +13,8 @@
 - Proposed working rules, waiting for Bora's yes: (1) one drawing per screen is that screen's only target; (2) before ONAY, the bekçi puts the preview next to the drawing; (3) one screen at a time, «Σήμερα» first, with a one-message rollback.
 - The rk-1 … rk-5 previews (PRs #1334–#1339, #1342–#1344) were built before this; they are held until Bora answers, then compared with the drawings.
 
+- 2026-12-15: Bora answered «Arayüz için tam yetkiye sahipsin zaten». The drawings became the target; rk-1 («Σήμερα») went back to `sirada` with a brief that links `img/simera.png` and his drafts; rk-2 … rk-5 wait for rk-1. The three working rules sit in the item briefs (`durum.json`) until the next `/denetim`, because `kurallar.md` changes need Bora's yes there. Supersedes the «waiting for Bora's yes» status above.
+
 ## Related
 
 - [owner-preferences.md](owner-preferences.md): 2026-12-01 «birleşsin kanka» approved the design-v2 mockup as the target look; whether the 2026-12-14 drawings replace it is Bora's answer.
