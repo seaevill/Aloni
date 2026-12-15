@@ -15,6 +15,8 @@
   "ui.onb.next": "Next",
   "ui.onb.start": "Let's start",
   "ui.onb.skip": "Skip",
+  "ui.today.tag.rei": "Re-entry",
+  "ui.today.tag.wait": "Waiting period",
   "ui.today.forCut": "To cut today",
   "ui.today.cutBtn": "Cut",
   "ui.today.forCut.note": "No waiting period. We don’t know if they are ripe.",

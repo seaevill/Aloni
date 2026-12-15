@@ -240,11 +240,11 @@ export function Today() {
           <WeatherStrip perParcel={[...weatherOf.values()]} />
           {rei.length > 0 && (
             <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
+              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state} data-tag={t('ui.today.tag.rei')}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
             </div>
           )}
           {urgent && (
-            <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep aria-label={t('today.urgent')}>
+            <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep data-tag={t('ui.today.tag.wait')} aria-label={t('today.urgent')}>
               <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
               <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
               <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
