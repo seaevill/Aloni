@@ -40,3 +40,17 @@
 .cond .today-register { padding:var(--sp-12) 0 var(--sp-4); }
 /* hata-71: Daylight mode at 320 px: the four weather tiles' text floors added up to 3 px more than the card, the page scrolled sideways; a smaller left padding gives it back */
 @media (max-width:359px) { html[data-sun] .wx-tile { padding-inline-start:var(--sp-4); } }
+
+/* rk-1 (a): the weather part of Σήμερα is the dark band of the target drawing (docs/design/hedef-2026-12-14/img/simera.png): four rounded tiles on dark, the five days and the source line under them, white card below. Same markup and test ids as before; only the look. */
+.cond .wx-card.full { margin:calc(-1 * var(--sp-8)) calc(-1 * var(--sp-14)) 0; padding:var(--sp-8) 0 var(--sp-4); background:var(--hero-bg); color:var(--hero-fg); border-radius:var(--r-card) var(--r-card) 0 0; }
+.cond .wx-card.full .wx-tiles { gap:var(--sp-6); padding-inline:var(--sp-14); }   /* the five days keep the full card width (as before); only the tiles and the source line are inset */
+.cond .wx-card.full .wx-tile { padding:var(--sp-6) var(--sp-4) var(--sp-4) var(--sp-8); border:0; border-radius:var(--r-md); background:var(--hero-tile); }
+.cond .wx-card.full .wx-tile > svg, .cond .wx-card.full .wx-val small, .cond .wx-card.full .wx-cap { color:var(--hero-cap); }
+.cond .wx-card.full .wx-row { border-top:var(--bw-1) solid var(--hero-tile); margin-top:var(--sp-6); }
+.cond .wx-card.full .wx-row .d .r, .cond .wx-card.full .wx-source { color:var(--hero-cap); }
+.cond .wx-card.full .wx-source { padding-inline:var(--sp-14); }
+html[data-sun] .cond .wx-card.full { border:var(--bw-2) solid var(--hero-fg); }
+html[data-sun] .cond .wx-card.full .wx-tile { border:var(--bw-1) solid var(--hero-fg); }
+.cond:has(> .wx-card.full) .cond-title, .cond:has(> .wx-card.full) .cond-title .chev { color:var(--hero-fg); }   /* the corner arrow is drawn on the dark band: light, not the page ink */
+.cond .wx-card.full ~ * { margin-top:var(--sp-12); }
+@media (max-width:359px) { .cond .wx-card.full .wx-tiles { gap:var(--sp-2); padding-inline:var(--sp-6); } .cond .wx-card.full .wx-tile { padding-inline-start:var(--sp-4); } .cond .wx-card.full .wx-val { font-size:var(--fs-18); } }   /* 320 px: the four tiles stay on one row; the value text is one step smaller so none is cut */
