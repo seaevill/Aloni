@@ -75,14 +75,14 @@ for (const width of [320, 375, 430]) {
     await expect(page.getByTestId('demo-banner')).toHaveCount(0);
     const m = await page.evaluate(() => {
       const bar = document.querySelector('[data-testid=appbar]')!.getBoundingClientRect();
-      const date = document.querySelector('[data-testid=today-date]')!.getBoundingClientRect();
+      const date = document.querySelector('.today > .ds-appbar-sub')!.getBoundingClientRect();   // the line's BOX: the date span's own top moves 1-2 px with the engine's text metrics (WebKit 10, Chromium 8), the box is set by the CSS alone
       const strip = document.querySelector('.today > .ds-appbar-strip')!.getBoundingClientRect();
       const mid = Math.round(bar.bottom + 4);
       const bg = (document.elementsFromPoint(Math.round(innerWidth / 2), mid).map((e) => getComputedStyle(e).backgroundColor).find((c) => c !== 'rgba(0, 0, 0, 0)')) ?? 'none';
       return { gap: Math.round(date.top - bar.bottom), stripH: Math.round(strip.height), bg };
     });
     expect(m.stripH, 'the empty strip is at most the old 8 px gap').toBeLessThanOrEqual(8);
-    expect(m.gap, 'bar to date line, as on main').toBeLessThanOrEqual(8 + 1);
+    expect(m.gap, 'bar to the date line box, as on main (8 px)').toBe(8);
     expect(lum(m.bg), 'the gap under the bar is dark, not a light stripe').toBeLessThan(0.1);
   });
 }
