@@ -85,3 +85,7 @@ html[data-sun] .cond .wx-card.full .wx-tile { border:var(--bw-1) solid var(--her
 .today > .cond .rei-today .badge.blocked::before { background:var(--danger); }   /* the lock stays red: the card says «blocked» with the icon and its words, no longer with a red block */
 @media (max-width:480px) { .today > .cond .rei-today .cond-line { padding-inline-end:calc(var(--tap) + var(--sp-8)); } }   /* hata-157: the «+» column stays free of the re-entry text */
 html[data-sun] .today > .cond > .wx-card:not(.full), html[data-sun] .today > .cond :is(.rei-today .cond-line, .urgent-line, .today-register) { border:var(--bw-2) solid var(--fg); box-shadow:none; }
+/* rk-1 (c) round 2 (bekçi finding 1): the re-entry ban stays the strongest mark on the page: a thick red edge and a red tag with white text; the wait card keeps the calm amber tag and the thin edge. Edge width only changes the sideways padding (the border sits inside the box), never the height. Daylight: the same, with a wider edge. */
+.today > .cond .rei-today .cond-line { border-inline-start:var(--sp-6) solid var(--blocked-bg); }
+.today > .cond .rei-today .cond-line::before { background:var(--blocked-bg); color:var(--blocked-fg); }
+html[data-sun] .today > .cond .rei-today .cond-line { border-inline-start:var(--sp-10) solid var(--blocked-bg); }

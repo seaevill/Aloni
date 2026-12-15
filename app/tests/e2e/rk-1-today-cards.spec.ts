@@ -52,7 +52,7 @@ const measure = (page: Page) => page.evaluate(() => {
     const sentence = c.querySelector('.badge.blocked, strong, .wx-none') as HTMLElement | null;
     const cs = getComputedStyle(c);
     return {
-      kind: c.getAttribute('data-testid') ?? c.className, box: box(c), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), border: cs.borderTopWidth,
+      kind: c.getAttribute('data-testid') ?? c.className, box: box(c), bg: cs.backgroundColor, bl: parseFloat(cs.borderLeftWidth), blColor: cs.borderLeftColor, btnH: Math.round(c.querySelector('.btn')?.getBoundingClientRect().height ?? 0), radius: parseFloat(cs.borderTopLeftRadius), border: cs.borderTopWidth,
       tag,
       sentence: sentence ? { text: (sentence.textContent ?? '').trim(), color: getComputedStyle(sentence).color, size: parseFloat(getComputedStyle(sentence).fontSize), box: box(sentence), shown: sentence.getBoundingClientRect().height > 0 } : null,
       full: (c.textContent ?? '').trim(),
@@ -68,7 +68,7 @@ const measure = (page: Page) => page.evaluate(() => {
 });
 type M = Awaited<ReturnType<typeof measure>>;
 
-function check(m: M, what: string, demo: boolean): void {
+function check(m: M, what: string, demo: boolean, sun = false): void {
   const rei = m.rows.filter((r) => r.kind === 'rei-line'); const urgent = m.rows.filter((r) => r.kind === 'urgent'); const reg = m.rows.filter((r) => r.kind === 'today-register');
   expect(rei.length, `${what}: a re-entry card`).toBeGreaterThan(0);
   expect(urgent.length, `${what}: the unknown-wait / wait card`).toBe(1);
@@ -96,6 +96,17 @@ function check(m: M, what: string, demo: boolean): void {
     expect(r.sentence!.text.toLowerCase(), `${what}: no new wording: the tag word is one the sentence already has`).toContain(r.tag!.text.toLowerCase());
     expect(r.sentence!.size, `${what}: the sentence is body size or larger`).toBeGreaterThanOrEqual(16);
   }
+  for (const r of rei) {   // the re-entry ban is the strongest mark on the page: a thick red edge and a red tag with white text, stronger than the calmer wait card (bekçi finding 1 on #1353)
+    expect(r.bl, `${what}: the re-entry card has a thick edge`).toBeGreaterThanOrEqual(4);
+    expect(lum(r.blColor), `${what}: the edge is the dark red`).toBeLessThan(0.1);
+    expect(r.blColor, `${what}: the edge is red, not ink`).toMatch(/^rgb\((1[0-9]{2}|[89][0-9]), \d{1,2}, \d{1,2}\)$/);
+    expect(ratio(r.tag!.color, r.tag!.bg), `${what}: re-entry tag white on red`).toBeGreaterThanOrEqual(4.5);
+    expect(lum(r.tag!.color), `${what}: re-entry tag text is light`).toBeGreaterThan(0.9);
+    expect(lum(r.tag!.bg), `${what}: re-entry tag ground is the dark red`).toBeLessThan(0.1);
+    expect(r.bl, `${what}: stronger edge than the wait card`).toBeGreaterThan(urgent[0]!.bl * 3);
+    expect(ratio(urgent[0]!.tag!.bg, r.bg) < ratio(r.tag!.bg, r.bg), `${what}: the wait tag is calmer than the re-entry tag`).toBe(true);
+  }
+  expect(urgent[0]!.btnH, `${what}: the «Δείτε γιατί» target`).toBeGreaterThanOrEqual(sun ? 64 : 56);
   for (const r of rei) expect(r.sentence!.text, `${what}: the REI sentence, whole`).toMatch(/^.+ · Επανείσοδος(:| έως) .+$/);
   expect(urgent[0]!.sentence!.text, `${what}: «Άγνωστη αναμονή» (or the wait date) stays`).toMatch(/Άγνωστη αναμονή|Αναμονή λήγει/);
   expect(reg[0]!.full, `${what}: the register line stays`).toContain('Αρχείο ψεκασμών');
@@ -111,7 +122,7 @@ for (const width of [320, 375, 430]) {
     const m = await measure(page);
     check(m, `Demo ${width}`, true);
     test.info().annotations.push({ type: 'rk-1 cards demo', description: JSON.stringify({ width, cards: m.rows.map((r) => [r.kind, Math.round(r.box.top), Math.round(r.box.h)]) }) });
-    if (process.env.RK1_SHOTS) { await page.setViewportSize({ width, height: 1500 }); await page.evaluate(() => new Promise<void>((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok())))); await page.screenshot({ path: `${process.env.RK1_SHOTS}/rk-1c-today-cards-demo-${width}-${process.env.RK1_SIDE ?? 'after'}.png` }); }
+    if (process.env.RK1_SHOTS) { await page.setViewportSize({ width, height: 1500 }); await page.evaluate(() => { scrollTo(0, 0); return new Promise<void>((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))); }); await page.screenshot({ path: `${process.env.RK1_SHOTS}/rk-1c-today-cards-demo-${width}-${process.env.RK1_SIDE ?? 'after'}.png` }); }
   });
 }
 
@@ -123,9 +134,16 @@ for (const width of [320, 375, 430]) {
     const hdr = await page.evaluate(() => ({ strip: Math.round(document.querySelector('.today > .ds-appbar-strip')!.getBoundingClientRect().height), sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
     expect(hdr.strip, 'the empty strip is still at most the old 8 px gap').toBeLessThanOrEqual(8);
     test.info().annotations.push({ type: 'rk-1 cards real', description: JSON.stringify({ width, cards: m.rows.map((r) => [r.kind, Math.round(r.box.top), Math.round(r.box.h)]) }) });
-    if (process.env.RK1_SHOTS) { await page.setViewportSize({ width, height: 1500 }); await page.evaluate(() => new Promise<void>((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok())))); await page.screenshot({ path: `${process.env.RK1_SHOTS}/rk-1c-today-cards-real-${width}-${process.env.RK1_SIDE ?? 'after'}.png` }); }
+    if (process.env.RK1_SHOTS) { await page.setViewportSize({ width, height: 1500 }); await page.evaluate(() => { scrollTo(0, 0); return new Promise<void>((ok) => requestAnimationFrame(() => requestAnimationFrame(() => ok()))); }); await page.screenshot({ path: `${process.env.RK1_SHOTS}/rk-1c-today-cards-real-${width}-${process.env.RK1_SIDE ?? 'after'}.png` }); }
   });
 }
+
+test('Σήμερα cards in Daylight (Sun) mode on the season Demo at 375 px: the re-entry card is still the strongest mark, the target is 64 px', async ({ page }) => {
+  await demoSeason(page, 375);
+  await page.evaluate(() => document.documentElement.setAttribute('data-sun', ''));
+  const m = await measure(page);
+  check(m, 'Demo Daylight 375', false, true);   // the dark-edge scan does not apply: Daylight's band is white
+});
 
 // The escape attempt for the rule «the REI sentence stays readable»: the same measurement turns red when the sentence is painted in the card's own colour.
 test('escape attempt: a REI sentence painted in the card colour fails the contrast check of this spec', async ({ page }) => {
