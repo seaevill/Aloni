@@ -64,3 +64,25 @@ test('Σήμερα header: after the page scrolls the bar is the light sticky ba
   const m = await read();
   expect(ratio(m.t, m.bg), 'title readable on the light bar').toBeGreaterThanOrEqual(4.5);
 });
+
+// The real farm (no Demo ribbon, so the strip wrapper is empty): the header must not reserve the ribbon's height. Main's spacing: bar, an 8 px gap, the date line. An empty dark band here would push every row down on Bora's real phone.
+for (const width of [320, 375, 430]) {
+  test(`Σήμερα header on the real farm at ${width} px: no empty strip, the date line sits 8 px under the bar, the gap is dark`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 812 });
+    await page.clock.setFixedTime(new Date(MORNING));
+    await page.goto('/');
+    await expect(page.getByTestId('today-date')).toBeVisible();
+    await expect(page.getByTestId('demo-banner')).toHaveCount(0);
+    const m = await page.evaluate(() => {
+      const bar = document.querySelector('[data-testid=appbar]')!.getBoundingClientRect();
+      const date = document.querySelector('[data-testid=today-date]')!.getBoundingClientRect();
+      const strip = document.querySelector('.today > .ds-appbar-strip')!.getBoundingClientRect();
+      const mid = Math.round(bar.bottom + 4);
+      const bg = (document.elementsFromPoint(Math.round(innerWidth / 2), mid).map((e) => getComputedStyle(e).backgroundColor).find((c) => c !== 'rgba(0, 0, 0, 0)')) ?? 'none';
+      return { gap: Math.round(date.top - bar.bottom), stripH: Math.round(strip.height), bg };
+    });
+    expect(m.stripH, 'the empty strip is at most the old 8 px gap').toBeLessThanOrEqual(8);
+    expect(m.gap, 'bar to date line, as on main').toBeLessThanOrEqual(8 + 1);
+    expect(lum(m.bg), 'the gap under the bar is dark, not a light stripe').toBeLessThan(0.1);
+  });
+}
