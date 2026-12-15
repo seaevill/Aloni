@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-15",
+  "guncelleme": "2026-12-16",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -155,12 +155,17 @@
       "tur": "ozellik",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null,
+      "son_deneme": {
+        "tarih": "2026-12-15",
+        "sonuc": "Üç parça birleşti, hepsi bekçi ONAY (hedef çizimle yan yana) + 9/9 CI + Codex bulgusuz: #1351 hava koyu bantta (ebf45ece8; 1 CI düzeltmesi: screen-heights), #1352 başlık+tarih+Demo hapı koyu blokta (f486d29d8; fab-keep-guard WebKit, Codex P2 gerçek çiftlikte boş şerit, WebKit'te satır içi ölçüm), #1353 koyu bloğun altı beyaz kartlar, REI kartı kalın kırmızı kenar + kırmızı etiket (89544a035; sağ kol REI daha az dikkat çekiyor diye birleştirmeyi durdurdu, düzeltildi). Eski rk-1 önizlemeleri #1338, #1342, #1343, #1344 çizime uymadığı için kapatıldı (dallar duruyor). Kalan: «Καλημέρα, Bora» selamı, «Τι κάνουμε σήμερα» kart listesi, «Λίστα κοπής», karo alt satırları, dipnot; Bora'nın 9 Yunanca metin onayını bekliyor (bekleyen_kararlar).",
+        "pr": 1353
+      },
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1338, #1342, #1343, #1344.",
       "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten» — sağ kol bunu 14 Aralık sorusunun («bu çizimler her ekranın tek hedefi olsun mu, işe «Σήμερα» ile mi başlansın?») cevabı olarak okudu (Bora'nın sözleri «tam yetkiye sahipsin zaten»de biter). Yeni tarif: hedef resim docs/design/hedef-2026-12-14/img/simera.png; kaynak taslaklar reference/images/1-Today.png, reference/prototype/screenshots/1-today.png ve 8-today-greek.png. Resimden ayrılan her yer docs/design/hedef-2026-12-14/README.md'deki güvenlik gerekçesiyle kalır (nem karosu yok, doz yer tutucu, «Άγνωστη · ρωτήστε τον γεωπόνο», REI ayrı kart, hava kartı yalnız onaylı kuraldan, Demo ΕΠΙΔΕΙΞΗ). Önce açık rk-1 önizlemeleri (#1338, #1342, #1343, #1344) çizimle karşılaştırılır: uyan parça yeni işin içinde kullanılır, uymayan kapatılır (sağ kol kapatır). Bekçi ONAY'dan önce 375 px önizlemeyi çizimin yanına koyar; uymuyorsa RED. Bir seferde tek ekran; birleşen ekranın geri alma PR'ı tek mesajla hazır. Yeni Yunanca/Hintçe metin, güvenlik metni ve SQL bu yetkinin dışında, Bora'ya sorulur.",
-      "gorsel_onay": "Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Sağ kolun okuması (14 Aralık sorusunun cevabı olarak; Bora'nın sözleri bu cümlede biter): rk-1 önizlemesi bekçi ONAY ve hedef çizimle yan yana karşılaştırmadan sonra birleşebilir; önce/sonra resmi Bora'ya gönderilir. Yeni Yunanca/Hintçe metin, güvenlik metni ve SQL bu okumanın dışında, Bora'ya sorulur. Yalnız rk-1 için."
+      "gorsel_onay": "Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Sağ kolun okuması (14 Aralık sorusunun cevabı olarak; Bora'nın sözleri bu cümlede biter): rk-1 önizlemesi bekçi ONAY ve hedef çizimle yan yana karşılaştırmadan sonra birleşebilir; önce/sonra resmi Bora'ya gönderilir. Yeni Yunanca/Hintçe metin, güvenlik metni ve SQL bu okumanın dışında, Bora'ya sorulur. Yalnız rk-1 için.",
+      "not_2026_12_16": "2026-12-16: rk-1 sirada kalır; sonraki parça Bora'nın Yunanca metin cevabına bağlı. Cevap gelmeden yalnız mevcut metinle yapılabilecek parça kalmadı (sağ kolun okuması)."
     },
     {
       "id": "rk-2",
@@ -6589,7 +6594,9 @@
     "2026-12-13 · önizlemeler (Bora): Maraton boyunca bekçi ONAY'lı, testleri yeşil, düşük riskli ve geri alınabilir önizlemeler («[Önizleme]» PR'ları, resimleri PR'da) senin bakmanı beklemeden birleşsin mi? Cevap gelene kadar eski kural: önizleme senin «evet»inle birleşir. Bekleyenler: #1289, #1291, #1293, #1295, #1325.",
     "2026-12-13 · lp-16 (Bora): Uygulama ana ekrana kurulu değilken Ρυθμίσεις'te «Σαφάρι» yerine yeni satır: el «Ανοιχτό από: πρόγραμμα περιήγησης.» / tr «Şuradan açıldı: tarayıcı.» / en «Opened from: browser.» Onay mı, yoksa iPhone dışında bu satır hiç gösterilmesin mi?",
     "2026-12-13 · lp-18 (Bora, para): Sunucu yedeği: haftalık pg_dump → senin AB kovan mı, Supabase Pro (25 $/ay, günlük yedek) mı?",
-    "2026-12-14 · rk-1…rk-5: Bora'nın taslaklarından çizilen bitmiş uygulama resimleri (docs/design/hedef-2026-12-14/) her ekranın tek hedefi olsun mu, işe «Σήμερα» ile mi başlansın? Evet derse: kural kurallar.md'ye (Bora onayıyla) ve her ekran işinin tarifine girer; bekçi önizlemeyi çizimin yanına koyar; bir seferde bir ekran. — 15 Aralık 2026: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten»; sağ kol bunu bu sorunun cevabı olarak okudu: çizimler hedef; rk-1 sirada, rk-2…rk-5 sırayla. Üç çalışma kuralı (tek hedef çizim, bekçinin yan yana karşılaştırması, bir seferde tek ekran) şimdilik iş tariflerinde; kurallar.md'ye bir sonraki /denetim'de Bora'nın onayıyla girer."
+    "2026-12-14 · rk-1…rk-5: Bora'nın taslaklarından çizilen bitmiş uygulama resimleri (docs/design/hedef-2026-12-14/) her ekranın tek hedefi olsun mu, işe «Σήμερα» ile mi başlansın? Evet derse: kural kurallar.md'ye (Bora onayıyla) ve her ekran işinin tarifine girer; bekçi önizlemeyi çizimin yanına koyar; bir seferde bir ekran. — 15 Aralık 2026: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten»; sağ kol bunu bu sorunun cevabı olarak okudu: çizimler hedef; rk-1 sirada, rk-2…rk-5 sırayla. Üç çalışma kuralı (tek hedef çizim, bekçinin yan yana karşılaştırması, bir seferde tek ekran) şimdilik iş tariflerinde; kurallar.md'ye bir sonraki /denetim'de Bora'nın onayıyla girer.",
+    "2026-12-15 · rk-1 (Σήμερα) sonraki parçalar için hedef çizimdeki 9 Yunanca metin uygulamaya girsin mi? (1) «Καλημέρα, Bora» (2) «Τι κάνουμε σήμερα» (3) «Κίνδυνος ασθένειας» (4) «Λίστα κοπής» (5) «απόψε 1,5°» (6) «φύλλο υγρό ~11 ώρ.» (7) «Πείτε το στον πελάτη πριν την κοπή» (8) «Γιατί;» (9) «Οι κάρτες καιρού βγαίνουν μόνο με κανόνες που έχει εγκρίνει ο γεωπόνος» (9. madde güvenlik metni). Bora'ya sohbette 15 Aralık akşamı soruldu.",
+    "2026-12-15 · rk-1 #1353: tarlaya giriş yasağı (REI) kırmızı dolgulu bloktan beyaz karta geçti; kalın kırmızı sol kenar ve kırmızı etiketle sayfadaki en güçlü kart (test ölçüyor). Bora önce/sonra resmine bakıp görünüşe son kararı verir."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
