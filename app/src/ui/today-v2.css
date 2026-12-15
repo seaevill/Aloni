@@ -56,3 +56,15 @@ html[data-sun] .cond .wx-card.full .wx-tile { border:var(--bw-1) solid var(--her
 .cond .wx-card.full .wx-row .d { padding-block:var(--sp-2); }
 .cond .wx-card.full ~ * { margin-top:var(--sp-6); }
 @media (max-width:359px) { .cond .wx-card.full .wx-tiles { gap:var(--sp-2); padding-inline:var(--sp-6); } .cond .wx-card.full .wx-tile { padding-inline-start:var(--sp-4); } .cond .wx-card.full .wx-val { font-size:var(--fs-18); } }   /* 320 px: the four tiles stay on one row; the value text is one step smaller so none is cut */
+
+/* rk-1 (b): the header of Σήμερα joins the dark band (docs/design/hedef-2026-12-14/img/simera.png): the bar at the top of the page, the Demo mark and the date line sit on the same dark ground as the weather tiles, so no light header block is left above them. Same markup, same words, same test ids; only the look.
+   The sticky bar is dark only at the very top (data-line="no"); once the page scrolls it is the light bar again, so the title and the two buttons never sit dark-on-dark over the cards. The Demo sentence stays whole (rule 4) and is an amber pill instead of a full-width strip. */
+.today > .ds-appbar[data-line="no"] { background:var(--hero-bg); color:var(--hero-fg); -webkit-backdrop-filter:none; backdrop-filter:none; }
+.today > .ds-appbar[data-line="no"] .ds-appbar-title, .today > .ds-appbar[data-line="no"] .ds-appbar-actions :is(.bell-btn, .share-btn) { color:var(--hero-fg); }
+.today > .ds-appbar { transition:background-color var(--dur-2) var(--ease); }
+.today > .ds-appbar-strip { margin:0 calc(-1 * var(--s-4)); padding:0 var(--s-4) var(--s-2); background:var(--hero-bg); }
+.today > .ds-appbar-strip .demo-ribbon { inline-size:fit-content; max-inline-size:100%; min-height:0; margin:0; padding:var(--s-1) var(--s-3); border-radius:var(--r-pill); text-align:start; }
+.today > .ds-appbar-sub:not(.ds-appbar-sync) { margin:0 calc(-1 * var(--s-4)); padding:0 var(--s-4) var(--s-5); background:var(--hero-bg); color:var(--hero-cap); }
+.today > .ds-appbar-sub:not(.ds-appbar-sync) + .cond { border-top-width:0; border-top-left-radius:0; border-top-right-radius:0; }   /* the date line and the tiles are one block: no 1 px light edge and no rounded top between them (a note or the sync line in between brings both back) */
+.today > .ds-appbar-sub:not(.ds-appbar-sync) + .cond .wx-card.full { border-radius:0; margin-inline:calc(-1 * (var(--s-4) + var(--bw-1) + var(--sp-14))); }   /* and the band runs to the screen edges like the header above it (page padding + the section's 1 px border + its own padding) */
+@media (prefers-reduced-motion:reduce) { .today > .ds-appbar { transition:none; } }
