@@ -34,6 +34,7 @@ async function openSignedLabel(page: Page, table: string, broken: boolean): Prom
   await expect(products.first()).toBeVisible();   // hata-132: count only once the choices are drawn
   const n = await products.count();
   for (let i = 0; i < n; i += 1) {
+    if (await page.getByTestId('spray-sum-product').count()) await page.getByTestId('spray-sum-product').click();   // rk-4: a chosen product folds into one line; a tap on it opens the list again
     await products.nth(i).click();
     if (await page.locator('[data-testid="spray-label"] .badge.signed').count() > 0) return;
   }

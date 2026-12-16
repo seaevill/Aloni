@@ -28,3 +28,8 @@
 .spray-v2 .spray-products h3 { margin: var(--rs-12) 0 var(--rs-4); }   /* ev-40: the fertiliser group's heading */
 .spray-v2 .field.check { display: flex; align-items: center; gap: var(--rs-8); min-height: var(--tap); }   /* ev-40: «Δεν ξέρω» is a real tap target: the whole line is a tap, and the box itself is 44 px */
 .spray-v2 .field.check input[type="checkbox"] { flex: none; width: var(--pill-min-w); height: var(--pill-min-w); margin: 0; }
+/* rk-4: a finished choice is one line; the chevron is drawn here (no text), a tap opens or folds it again */
+.spray-v2 .spray-sum { display: flex; align-items: center; justify-content: space-between; gap: var(--rs-8); width: 100%; min-height: var(--tile); padding: var(--rs-8); text-align: start; overflow-wrap: anywhere; }
+.spray-v2 .spray-sum::after { content: ""; flex: none; width: var(--rs-8); height: var(--rs-8); border-inline-end: var(--bw-2) solid currentColor; border-block-end: var(--bw-2) solid currentColor; transform: rotate(45deg); }
+.spray-v2 .spray-sum[aria-expanded="true"]::after { transform: rotate(-135deg); }
+.spray-v2 [hidden] { display: none; }   /* rk-4: the tiles of other crops step aside once a crop is chosen (they stay in the page, still disabled) */
