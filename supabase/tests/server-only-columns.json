@@ -1,0 +1,17 @@
+{
+  "crop_targets": ["note"],
+  "crops": ["base_temp_c","crate_kg_default","family"],
+  "day_notes": ["from_worker"],
+  "job_harvest": ["job_id","kg","waste_pct"],
+  "jobs": ["ended_at","notes","parcel_id","photos","recommendation_id","started_at","weather_snapshot"],
+  "label_uses": ["dose_max_not_on_label","dose_min_not_on_label","max_apps_not_on_label","min_interval_days","phi_days_not_on_label","rei_hours_not_on_label","water_l"],
+  "media": ["job_id","storage_path"],
+  "parcels": ["elevation_m","geom","irrigation_type","legacy_id","water_source_id","weather_cell_id"],
+  "plantings": ["area_m2","est_basis","est_crates","harvest_from","harvest_to"],
+  "products": ["active_ingredients","group_code","group_system"],
+  "settings": ["actor_id","created_at","device_id","farm_id","updated_at"],
+  "soil_tests": ["caco3_pct","extra","k_ppm","n_ppm","om_pct","p_ppm"],
+  "stock_lots": ["amends_id","prescription_ref"],
+  "stock_movements": ["qty"],
+  "workers": ["user_id"]
+}
