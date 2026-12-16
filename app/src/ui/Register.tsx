@@ -110,10 +110,10 @@ export function Register({ onBack }: { onBack: () => void }) {
       {ready && lines.map((l, i) => (
         <div class="card register-record" key={`${l.record}-${i}`} data-testid="register-line">
           {(l.product || l.when) && <div class="register-record-head">
-            {l.product && <h2 data-testid="register-record-product">{t('labeluse.line', { name: t('register.col.product'), value: l.product })}</h2>}
+            {l.product && <h2 data-testid="register-record-product">{l.product}</h2>}
             {l.when && <small data-testid="register-record-end">{t('labeluse.line', { name: t('register.col.when'), value: l.when })}</small>}
           </div>}
-          {COLUMNS.filter((c) => !CARD_HEAD.has(c) && !CARD_ID.has(c) && l[c]).map((c) => <small key={c}>{t('labeluse.line', { name: t(COL_KEYS[c]), value: l[c] })}</small>)}
+          {COLUMNS.filter((c) => !CARD_HEAD.has(c) && !CARD_ID.has(c) && !(c === 'unit' && l.dose && l.unit) && l[c]).map((c) => <small key={c}>{t('labeluse.line', { name: t(COL_KEYS[c]), value: c === 'dose' && l.unit ? `${l.dose}\u00A0${l.unit}` : l[c] })}</small>)}   {/* dv-26: dose and its unit on one line (the strings are the stored ones, never rounded) */}
           {COLUMNS.some((c) => CARD_ID.has(c) && l[c]) && <details class="register-id" data-testid="register-id">
             <summary>{t('register.col.record')}</summary>
             {COLUMNS.filter((c) => CARD_ID.has(c) && l[c]).map((c) => <small key={c}>{t('labeluse.line', { name: t(COL_KEYS[c]), value: l[c] })}</small>)}
