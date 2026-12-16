@@ -18,6 +18,8 @@ export function ordersOfCustomer(orders: KlouvesOrders, map: Record<string, stri
   return Object.entries(orders.days ?? {}).flatMap(([d, byClient]) => ids.flatMap((id) => Object.entries(byClient[id] ?? {}).map(([product, n]) => ({ d, slug: map[product] ?? '', n, client: id, product })))).filter((x) => x.slug !== '').sort((a, b) => b.d.localeCompare(a.d));
 }
 export const productIdOf = (slug: string): string => `own-crop:${slug}`;
+/** op-3e (B6): a server order whose crop row is not on this phone is kept under a product id with a `?` slug (see orders/store.ts). Such a line is called «άγνωστο είδος» on screen, never by its raw crop id. */
+export const isLostProductId = (productId: string): boolean => productId.startsWith(productIdOf('?'));
 
 function bump(rec: Record<string, number>, key: string, add: number): void {
   const before = rec[key];

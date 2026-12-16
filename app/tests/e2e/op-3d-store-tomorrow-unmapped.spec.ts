@@ -35,7 +35,7 @@ test('B4: 5 crates of a crop + 10 of a product without a crop link -> the store 
   const line = page.getByTestId('store-stock');
   await expect(line.getByTestId('store-tomorrow')).toContainText('Αύριο φεύγουν: Σπανάκι 5');
   await expect(line.getByTestId('store-tomorrow')).not.toHaveText(/^Αύριο φεύγουν: 5\s*$/);
-  await expect(line.getByTestId('store-tomorrow-unmapped')).toContainText('1 προϊόντα χωρίς αντιστοίχιση καλλιέργειας δεν εμφανίζονται παραπάνω.');
+  await expect(line.getByTestId('store-tomorrow-unmapped')).toContainText('1 είδος χωρίς αντιστοίχιση καλλιέργειας δεν εμφανίζεται παραπάνω.');
   await expect(line).not.toContainText('15');                                  // the unlinked 10 are never added to the 5 (and no total across crops)
   expect(errors).toEqual([]);
 });
@@ -43,7 +43,7 @@ test('B4: 5 crates of a crop + 10 of a product without a crop link -> the store 
 test('B4: every order for tomorrow is for a product without a crop link -> NOT «0»; it says those products are not counted', async ({ page }) => {
   const errors = await farmWithOrders(page, { '2026-11-21': { p2: 10 } });
   const line = page.getByTestId('store-stock');
-  await expect(line.getByTestId('store-tomorrow')).toContainText('Δεν μετριέται: 1 είδη χωρίς αντιστοίχιση.');
+  await expect(line.getByTestId('store-tomorrow')).toContainText('Δεν μετριέται: 1 είδος χωρίς αντιστοίχιση.');
   await expect(line.getByTestId('store-tomorrow')).not.toContainText(/: 0/);
   expect(errors).toEqual([]);
 });

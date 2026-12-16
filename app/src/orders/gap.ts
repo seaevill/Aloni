@@ -14,10 +14,14 @@ export interface CropFacts {
   cutToday: number;
   /** growing plantings exist but ALL of them are held or unknown: nothing of this crop can be cut now */
   noCut: boolean;
+  /** op-3e (B5): crates cut for this crop with no destination written (a worker saved without choosing). Said next to the store figure, never added to it, never 0; absent when there are none. */
+  unknownDestination?: number;
 }
 
 export function cropFacts(slug: string, ordered: number, cutToday: number, line: StoreLine | undefined, supply: CropSupply | undefined): CropFacts {
-  return { slug, ordered, inStore: line !== undefined && line.store > 0 ? line.left : undefined, cutToday, noCut: supply !== undefined && supply.free === 0 && (supply.unreadable === true || supply.held + supply.unknown > 0) };
+  const facts: CropFacts = { slug, ordered, inStore: line !== undefined && line.store > 0 ? line.left : undefined, cutToday, noCut: supply !== undefined && supply.free === 0 && (supply.unreadable === true || supply.held + supply.unknown > 0) };
+  if (line !== undefined && line.unknown > Number('0')) facts.unknownDestination = line.unknown;       // op-3e (B5): only said when there are such crates
+  return facts;
 }
 
 const sumOf = (xs: readonly number[]): number => xs.reduce((a, b) => a + b, Number('0'));
