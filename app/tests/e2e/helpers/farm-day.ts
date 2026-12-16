@@ -65,12 +65,10 @@ export async function typeOrder(page: Page, customer: string, cropSlug: string, 
   await expect(page.getByTestId('order-saved')).toBeVisible();
 }
 
-/** Παραγγελίες with the board drawn: the loads board is drawn from the same import as the store and the tile, in stages (q-2y), so wait for the board's own cards and, while the tab shows every block at once, the tile's number.
- * When the tab shows one block at a time the tile is in another block; `tile7` goes there and back. */
+/** Παραγγελίες with the board drawn: the loads board is drawn from the same import as the store and the tile, in stages (q-2y), so wait for the board's own cards. The crates tile is on the page «Συγκομιδή στην αποθήκη» (rk-2); `tile7` goes there and back. */
 export async function ordersTab(page: Page): Promise<void> {
   await openOrders(page);
   await expect(page.getByTestId('tomorrow-row').first()).toBeVisible();
-  if ((await page.getByTestId('orders-nav').count()) === 0) await expect(page.getByTestId('today-cut7-big')).toContainText(/\d/);
 }
 
 /** The board card of a crop on Παραγγελίες. */
@@ -78,7 +76,7 @@ export const boardRow = (page: Page, crop: string): Locator => page.getByTestId(
 
 /** The crates tile «Κλούβες που κόπηκαν, 7 ημέρες» as a number. */
 export async function tile7(page: Page): Promise<number> {
-  await showOrdersSection(page, 'store');   // with one block at a time the tile sits in the store block: the read goes there and comes back to the loads, where the board is (no chip row: both calls do nothing)
+  await showOrdersSection(page, 'store');   // rk-2: the tile sits on the page «Συγκομιδή στην αποθήκη»: the read goes there and comes back to the main view, where the board is
   await expect(page.getByTestId('today-cut7-big')).toContainText(/\d/);
   const text = await page.getByTestId('today-cut7-big').innerText();
   await showOrdersSection(page, 'loads');

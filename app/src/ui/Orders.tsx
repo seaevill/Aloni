@@ -23,8 +23,9 @@ const dayLabel = (iso: string): string => fmtDay(iso);
 const crates = (v: number | undefined): string => (v === undefined ? t('value.unknown') : formatCrates(v));
 const COPY_NOTE = { shared: '', copied: 'dispatch.copied', manual: 'dispatch.manual', cancelled: '' } as const;
 
-/** Παραγγελίες (dv-11) → the dispatch per client, then the import with the available crates. `top` and `afterDispatch` are the blocks the tab puts around the dispatch (the loads board; the store and the customers row): the Κλούβες backup (read by hand, one way), what is ordered per crop, and what can be cut now. Waiting-period-held plantings never count as supply. */
-export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterDispatch?: ComponentChildren }) {
+/** Παραγγελίες (dv-11, rk-2) in two parts. `dispatch` is the main view: the day per client, then `after` (the board of crops the tab puts under it). `klouves` is the page «Διαθέσιμες κλούβες»: the Κλούβες backup (read by hand, one way),
+ * what is ordered per crop, what can be cut now, the mapping. Waiting-period-held plantings never count as supply. Both parts read the same stored import, so the one that is not on screen needs no state of the other. */
+export function Orders({ part, after }: { part: 'dispatch' | 'klouves'; after?: ComponentChildren }) {
   const [orders, setOrders] = useState<KlouvesOrders | undefined>(undefined);
   const [map, setMap] = useState<Record<string, string>>({});
   const [bad, setBad] = useState(false); const [note, setNote] = useState(0); const [mapFailed, setMapFailed] = useState(false);
@@ -69,12 +70,10 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
   const perWeek = weeksAhead.map((w) => cratesByCrop(orders?.weeks[w], map));
   const fourSlugs = CATALOG.filter((c) => perWeek.some((w) => w.bySlug[c.slug] !== undefined));
   const unmapped = new Set([...now.unmapped, ...before.unmapped]).size;
-  return (
+  if (part === 'dispatch') return (
     <section data-testid="orders">
-      {top}
       {orders?.days && (
-        <section data-testid="dispatch">
-          <h2>{t('dispatch.title')}</h2>
+        <section data-testid="dispatch" aria-label={t('dispatch.title')}>
           <div class="seg dispatch-days" data-testid="dispatch-days">
             <button aria-label={t('dispatch.prev')} data-testid="dispatch-prev" onClick={() => { setOffset(offset - 1); setCopied(''); }}>{t('dispatch.prev.mark')}</button>
             <button aria-pressed={offset === 0} data-testid="dispatch-today" onClick={() => { setOffset(0); setCopied(''); }}>{t('dispatch.today')}</button>
@@ -84,12 +83,14 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
           <p class="muted" data-testid="dispatch-date">{dayLabel(date)}</p>
           {clients.length === 0 && <p class="muted" data-testid="dispatch-none">{t('dispatch.none')}</p>}
           {clients.map((c) => (
-            <div class="card" key={c.clientId} data-testid="dispatch-client">
-              <strong>{c.name}</strong>{c.twin && c.source === 'klouves' && <span class="badge unsigned" data-testid="dispatch-twin">{t('ui.cust.imported')}</span>}
-              {c.items.map((i) => (
-                <small key={i.productId} data-testid="dispatch-item">{t('dispatch.line', { name: i.name, qty: formatCrates(i.qty) })}{i.slug === undefined && <span class="badge unsigned">{t('dispatch.unmapped')}</span>}{heldSlug(i.slug) && <span class="badge blocked" data-testid="dispatch-held">{t('dispatch.held')}</span>}</small>
-              ))}
-              <small data-testid="dispatch-client-total">{tn('dispatch.total', oneOrMore(c.total), { q: formatCrates(c.total) })}</small>
+            <div class="card dispatch-card" key={c.clientId} data-testid="dispatch-client">
+              <strong>{c.name}{c.twin && c.source === 'klouves' && <span class="badge unsigned" data-testid="dispatch-twin">{t('ui.cust.imported')}</span>}</strong>
+              <small class="dispatch-total" data-testid="dispatch-client-total">{tn('dispatch.total', oneOrMore(c.total), { q: formatCrates(c.total) })}</small>
+              <div class="dispatch-items">
+                {c.items.map((i) => (
+                  <small key={i.productId} data-testid="dispatch-item">{t('dispatch.line', { name: i.name, qty: formatCrates(i.qty) })}{i.slug === undefined && <span class="badge unsigned">{t('dispatch.unmapped')}</span>}{heldSlug(i.slug) && <span class="badge blocked" data-testid="dispatch-held">{t('dispatch.held')}</span>}</small>
+                ))}
+              </div>
             </div>
           ))}
           {clients.length > 0 && <button class="btn" data-testid="dispatch-copy" onClick={() => void copy()}>{t('dispatch.copy')}</button>}
@@ -97,8 +98,13 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
           {copied === 'manual' && <textarea class="input" readOnly rows={6} value={dispatchTxt} data-testid="dispatch-text" onFocus={(e) => (e.target as HTMLTextAreaElement).select()} />}
         </section>
       )}
-      {afterDispatch}
-      <h2>{t('orders.title')}</h2>
+      {orders && !orders.days && <p class="muted" data-testid="dispatch-reimport">{t('dispatch.reimport')}</p>}
+      {after}
+    </section>
+  );
+  return (
+    <section data-testid="orders">
+      <h1 tabIndex={-1}>{t('orders.title')}</h1>
       <p class="muted">{t('orders.note')}</p>
       <label class="btn secondary">{t('orders.import')}<input type="file" accept=".json,application/json" hidden data-testid="orders-file" onChange={(e) => { const el = e.target as HTMLInputElement; const f = el.files?.[0]; el.value = ''; void submit(() => load(f)); }} /></label>
       <SaveFailed failed={importFailed} />

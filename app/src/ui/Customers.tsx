@@ -146,7 +146,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
         {customer.note !== '' && <p>{customer.note}</p>}
       </Card>
       <h2>{t('ui.cust.neworder')}</h2>
-      <div class="seg two" role="group" aria-label={t('ui.cust.crop')}>
+      <div class="seg" role="group" aria-label={t('ui.cust.crop')}>
         {CATALOG.filter((c) => !server || cropRows.some((r) => r.slug === c.slug && !r.deleted_at)).map((c) => <button key={c.slug} aria-pressed={slug === c.slug} data-testid={`order-crop-${c.slug}`} onClick={() => setSlug(c.slug)}>{c.el}</button>)}
       </div>
       <label class="field">{t('ui.cust.crates')}<input class="input" inputMode="numeric" value={crates} autoComplete="off" data-testid="order-crates" onInput={(e) => setCrates((e.target as HTMLInputElement).value)} /></label>

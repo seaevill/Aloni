@@ -31,7 +31,8 @@ function useHarvestData() {
 const cropName = (crops: readonly import('../db/schema').Row[], slug: string): string => nameOf(crops.find((c) => c.slug === slug) ?? {}) || slug;
 const ageChip = (l: StoreLine) => (l.ageDays === undefined ? null : <span data-testid="store-age"><Chip tone={l.ageDays >= 3 ? 'warn' : 'info'}>{l.ageDays === 0 ? t('ui.store.age.today') : tn('ui.store.age', l.ageDays)}</Chip></span>);
 
-export function StoreStock() {
+/** `page`: the screen «Συγκομιδή στην αποθήκη» (rk-2) has the title as its page heading (h1, the one a back bar focuses); inside another screen it is a block with an h2. */
+export function StoreStock({ page = false }: { page?: boolean } = {}) {
   const { lines, crops, today } = useHarvestData();
   const [tomorrow, setTomorrow] = useState<{ line: string; unmapped?: string } | undefined>(undefined);
   const harvests = useRows('job_harvest');
@@ -52,7 +53,7 @@ export function StoreStock() {
   const shown = (lines ?? []).filter((l) => l.store > 0);
   return (
     <section data-testid="store-stock">
-      <h2>{t('ui.store.title')}</h2>
+      {page ? <h1 tabIndex={-1}>{t('ui.store.title')}</h1> : <h2>{t('ui.store.title')}</h2>}
       {lines !== undefined && shown.length === 0 && <p class="muted" data-testid="store-none">{t('ui.store.none')}</p>}
       {shown.map((l) => <ListRow key={l.slug} testid="store-row" icon={<CropIcon slug={l.slug} size="calc(var(--tile) - var(--sp-8))" />} heading={cropName(crops, l.slug)} meta={l.out === 0 ? t('ui.store.crates', { n: formatQty(l.store) }) : l.left < 0 ? t('ui.out.over', { out: formatQty(l.out) }) : t('ui.out.left', { n: formatQty(l.left), out: formatQty(l.out) })} trailing={ageChip(l)} onClick={() => openSheet('store', l.slug)} />)}
       {tomorrow !== undefined && <p class="muted" data-testid="store-tomorrow">{tomorrow.line}</p>}
