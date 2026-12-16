@@ -34,3 +34,11 @@ export function reiToday(parcels: readonly Row[], now: string, today: string, pl
   }
   return out.sort((a, b) => (a.state === b.state ? a.until.localeCompare(b.until) : a.state === 'unknown' ? -1 : 1));
 }
+
+/** lp-11: the owner's job form shows the SAME lines, only for the fields of the plantings chosen in the form. Display only: nothing here blocks or changes the job. */
+export const reiForPlantings = (lines: readonly ReiLine[], chosen: readonly Row[]): ReiLine[] => {
+  const fields = new Set(chosen.map((p) => String(p.parcel_id)));
+  const mine = lines.filter((l) => fields.has(l.parcelId));
+  // hata-130 fallback: the parcels could not be read, so reiToday gave ONE unnamed «unknown» line (parcelId ''); with a planting chosen it must still reach the form, never «no line»
+  return mine.length === 0 && chosen.length > 0 ? lines.filter((l) => l.parcelId === '') : mine;
+};

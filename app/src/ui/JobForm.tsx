@@ -16,7 +16,10 @@ import { FLAG_KEYS } from './SprayForm';
 import { Lines, badgeText } from './LabelUses';
 import { UNIT_KEYS } from './LabelUseForm';
 import { nameOf } from './screens';
-import { useRows } from './useRows';
+import { anyFailed, useRows } from './useRows';
+import { ReiLines } from './ReiLines';
+import { reiForPlantings, reiToday } from '../summary/rei';
+import { instantOf } from '../spray/time';
 import { missingKeys, missingMessage } from './missing';
 import { useFormMode } from './useFormMode';
 import { BackBar } from './BackBar';
@@ -28,7 +31,7 @@ const DAY_KEYS = { today: 'job.day.today', tomorrow: 'job.day.tomorrow', after: 
 export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void; startDay?: string }) {
   useFormMode(true);
   const { busy, failed: refused, submit } = useSubmit(true);
-  const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const products = useRows('products'); const labels = useRows('label_uses'); const workers = useRows('workers');
+  const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const products = useRows('products'); const labels = useRows('label_uses'); const workers = useRows('workers'); const links = useRows('job_plantings'); const sprays = useRows('job_spray');
   const live = (q: { rows: Row[] | null }) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const [sel, setSel] = useState<string[]>([]); const [productId, setProductId] = useState(''); const [workerId, setWorkerId] = useState('');
   const [dose, setDose] = useState(''); const [unit, setUnit] = useState<(typeof DOSE_UNITS)[number] | undefined>(undefined);
@@ -37,6 +40,8 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
   const [other, setOther] = useState(chipOf(day, days) === 'other');
   const chip: DayChip = other ? 'other' : chipOf(day, days);
   const chosen = live(plantings).filter((p) => sel.includes(p.id));
+  // lp-11: the same re-entry lines as Σήμερα (one lock, one component), only for the fields of the chosen plantings. Display only: nothing below depends on it, the job is never blocked.
+  const reiLines = reiForPlantings(reiToday(live(parcels), instantOf(new Date()) ?? '', today ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], anyFailed(crops, plantings, links, sprays, labels) || parcels.failed), chosen);
   const label = productId && chosen.length ? live(labels).find((l) => l.product_id === productId && l.crop_id === chosen[0]?.crop_id) : undefined;
   const r = buildJob({ plantingIds: sel, productId, workerId, dose, doseUnit: unit, plannedFor: day }, { label, plantings: chosen }, activeFarm.value, new Date().toISOString(), { job: crypto.randomUUID(), plantingLinks: sel.map(() => crypto.randomUUID()) });
   const plantingName = (p: Row) => t('spray.planting', { crop: nameOf(crops.rows?.find((c) => c.id === p.crop_id) ?? {}), parcel: String(parcels.rows?.find((x) => x.id === p.parcel_id)?.name ?? '') });
@@ -58,6 +63,7 @@ export function JobForm({ onDone, startDay }: { onDone: (saved: boolean) => void
       {needs && <p class="msg error" role="alert" data-testid="job-needs">{t('spray.needs')}</p>}
       <h2>{t('job.plantings')}</h2>
       <div class="seg two">{live(plantings).map((p) => <button key={p.id} aria-pressed={sel.includes(p.id)} onClick={() => toggle(p.id)}>{plantingName(p)}</button>)}</div>
+      <ReiLines lines={reiLines} say={t} id="job-rei" lineId="job-rei-line" />
       <h2>{t('spray.product')}</h2>
       <div class="seg two">{live(products).map((p) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); offer(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0]?.crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>)}</div>
       {productId && chosen.length > 0 && (
