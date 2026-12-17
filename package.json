@@ -17,6 +17,6 @@
     "lint:clock": "eslint -c eslint.clock.config.js app/tests"
   },
   "devDependencies": {
-    "wrangler": "4.171.0"
+    "wrangler": "4.173.1"
   }
 }
