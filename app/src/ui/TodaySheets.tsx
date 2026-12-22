@@ -15,7 +15,8 @@ import { DetailSheet, SheetFact } from './ds/DetailSheet';
 import { ListRow } from './ds/Surfaces';
 import { nameOf, retry } from './screens';
 import { ErrorState } from './states';
-import { openSheet, openSheetFrom } from './nav';
+import { cutRequest, openSheet, openSheetFrom } from './nav';
+import { cutName } from './Today';
 import { openCropSheet } from './TodaySheetsLazy';
 import type { SheetProps } from './sheets';
 import { anyFailed, useRows, type Rows } from './useRows';
@@ -95,7 +96,12 @@ export function CutSheet({ close }: SheetProps) {
   const group = (head: string, why: string, rows: typeof ct.lines, trailing: (l: (typeof ct.lines)[number]) => string) => loaded && rows.length > 0 && (
     <section data-testid="sheet-group">
       <h3>{head}</h3>{why !== '' && <p class="ds-muted">{why}</p>}
-      {rows.map((l) => <ListRow key={l.id} heading={l.crop} meta={l.parcel} trailing={<strong>{trailing(l)}</strong>} onClick={() => openCropSheet(plantings.rows?.find((p) => p.id === l.id)?.crop_id)} />)}
+      {rows.map((l) => {
+        const row = <ListRow key={l.id} heading={l.crop} meta={l.parcel} trailing={<strong>{trailing(l)}</strong>} onClick={() => openCropSheet(plantings.rows?.find((p) => p.id === l.id)?.crop_id)} />;
+        // rk-1 (4a): only a FREE planting (no wait, not unknown, no re-entry line, every table read) records a cut from here; the same rule as the row on Σήμερα (dv-24)
+        if (bad || l.state !== 'free' || l.rei !== undefined) return row;
+        return <div class="sheet-cut-row" key={l.id}>{row}<button type="button" class="btn secondary" data-testid="sheet-cut-harvest" aria-label={cutName(l.crop, l.parcel)} onClick={() => { close(); cutRequest.value = l.id; }}>{t('ui.today.cutBtn')}</button></div>;
+      })}
     </section>
   );
   return (
