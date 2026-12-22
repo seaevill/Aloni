@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-22",
   "son_denetim": {
-    "pr": "1357",
-    "sha": "e342b207d79ac41b7436e70424997e8ddfb07553",
-    "takim": "aloni-gelistirme (rk-1 4a)",
-    "karar": "ONAY (2. tur). 1. turdaki RED'in tek gerekçesi (PR gövdesindeki «5 red before») düzeltildi: gövde artık «4 red, 1 already green; 5 passed after». Head SHA aynı, CI yeşil, main aba9a52b."
+    "pr": "1358",
+    "sha": "4ec6e7c056ed5973b20ee9069c72df60d437a248",
+    "takim": "aloni-gelistirme (kayıt PR'ı)",
+    "karar": "ONAY. Kısa mekanik denetim: yalnız 4 takım kayıt dosyası, sır yok, #1357 kayıtları GitHub ile uyuşuyor. Karar anında #1358 CI bitmemişti."
   },
   "denetim_sayaci": {
-    "onay": 459,
+    "onay": 460,
     "red": 68
   }
 }
