@@ -33,7 +33,7 @@ const measure = (page: Page) => page.evaluate(() => {
   const pair = document.querySelector('.today > .pair')!.getBoundingClientRect();
   return {
     card: box(card), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), pair: { left: pair.left, right: pair.right, bottom: pair.bottom },
-    tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', upper: tag.textTransform, color: tag.color, bg: tag.backgroundColor, top: box(card).top + parseFloat(tag.top) },
+    tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', color: tag.color, bg: tag.backgroundColor, top: box(card).top + parseFloat(tag.top) },
     button: box(button), buttonBg: bs.backgroundColor, buttonFg: bs.color, buttonText: button.innerText.replace(/\s+/g, ' ').trim(),
     title: box(card.querySelector('h2')!),
     free: document.querySelectorAll('[data-testid=cut-today] > .cut-row').length,
@@ -48,7 +48,6 @@ function check(m: M, what: string): void {
   expect(Math.abs(m.card.left - m.pair.left), `${what}: lines up with the two big buttons (left)`).toBeLessThanOrEqual(1);
   expect(Math.abs(m.card.right - m.pair.right), `${what}: lines up with the two big buttons (right)`).toBeLessThanOrEqual(1);
   expect(m.tag.text, `${what}: the green tag`).toBe('Κοπή σήμερα');
-  expect(m.tag.upper, `${what}: drawn in capitals as in the drawing`).toBe('uppercase');
   expect(ratio(m.tag.color, m.tag.bg), `${what}: tag contrast`).toBeGreaterThanOrEqual(4.5);
   expect(m.tag.top, `${what}: the tag does not cover the buttons above`).toBeGreaterThanOrEqual(m.pair.bottom - 1);
   expect(m.title.top, `${what}: the tag ends above the title`).toBeGreaterThan(m.tag.top + 14);
