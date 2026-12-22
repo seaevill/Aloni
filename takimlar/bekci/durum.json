@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-22",
   "son_denetim": {
-    "pr": "1359",
-    "sha": "66589084f5f012b212445928f114643d447cae52",
-    "takim": "aloni-gelistirme (rk-1 4b)",
-    "karar": "ONAY (2. tur). 1. turdaki RED giderildi: 375 px'te görünen dolgunun altında 9 px, metnin altında 11,2 px, etiket-metin 12,7 px; 320 px ve Gündüz modunda en az 8 px. Bekçi testi/bütçe değişmedi; CI yeşil; Codex «no major issues» (66589084f5)."
+    "pr": "1362",
+    "sha": "eaa18c6b7f7981a7550f4d93a263a83c6b672c1f",
+    "takim": "aloni-gelistirme (rk-1 4b-3)",
+    "karar": "ONAY (2. tur). 1. tur RED (ce5d5dd67: gövdede «12 failed, 4 passed», ölçüm 12/2) giderildi; Codex P2 (okunamayan job_harvest sessizce düşüyordu) hata bandıyla kapandı; CI 9/9, Codex temiz. Arada: #1360 ONAY (d9266dcf), #1361 ONAY (f5e5dd17)."
   },
   "denetim_sayaci": {
-    "onay": 461,
-    "red": 70
+    "onay": 464,
+    "red": 71
   }
 }
