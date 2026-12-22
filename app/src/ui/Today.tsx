@@ -34,7 +34,8 @@ import { TodayRegister } from './TodayRegister';
 import { LoadsLine, useLoadsData, type LoadRows } from './LoadsBoard';
 import { AppBar, BigNum, Chip, CropIcon, type Tone } from './ds';
 import { Icon } from './icons/Icon';
-import { reiByParcel, reiToday } from '../summary/rei';
+import { reiByParcel, reiToday, type ReiLine } from '../summary/rei';
+import { CutCard } from './CutCard';
 import { reiText as reiTextOf, reiWhen } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { nextDay } from '../orders/tomorrow';
@@ -123,17 +124,15 @@ function CutRow({ l, rings, harvests, slug, onCut }: { l: CutToday['lines'][numb
 
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */
 /** The Κοπή block (dv-8, hata-18): the header carries the big «Για κοπή σήμερα» number (it opens the cut sheet); the free plantings come first and open; the waiting and the unknown ones sit behind ONE count row (open by itself when nothing is free) and keep their lock and text; fields without a planting are one muted line. Same rows, same states: presentation only. */
-function CutTodaySection({ ct, rings, harvests, loadRows, onCut }: { ct: CutToday; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows; onCut: (plantingId: string) => void }) {
+function CutTodaySection({ ct, rei, rings, harvests, loadRows, onCut, onRecord }: { ct: CutToday; rei: ReadonlyMap<string, ReiLine>; onRecord: () => void; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows; onCut: (plantingId: string) => void }) {
   const attention = ct.lines.filter((l) => l.state !== 'free' || l.rei !== undefined);   // hata-50: a «free» planting on a field with a re-entry line sits in the fold with its re-entry wording (the big number counts the same rows as the sheet's «Χωρίς αναμονή»)
   const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
   const slugOf = (cropId: string): string => text(loadRows.crops.find((c) => c.id === cropId)?.slug);   // the crop's drawing (a slug without one gets the neutral leaf)
   const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
   return (
     <section data-testid="cut-today" aria-label={t('cut.today')}>
-      <div class="cut-head cut-card" data-testid="cut-head" data-fab-yield data-tag={t('cut.today')}>
-        <div class="cut-title"><h2 class="sr-only">{t('ui.today.forCut')}</h2><p class="muted cut-note" data-testid="cut-note">{t('ui.today.forCut.note')}</p></div>
-        <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><span class="cut-num"><strong>{loadRows.unreadable === true ? t('value.unknown') : formatQty(free.length)}</strong>{loadRows.unreadable !== true && <> <span>{tn('ui.today.plantings', free.length)}</span></>}</span><span class="cut-list">{t('ui.today.cutList')}</span></button>
-      </div>
+      <CutCard lines={ct.lines} rei={rei} slugOf={slugOf} free={free.length} unreadable={loadRows.unreadable === true} onRecord={onRecord} />
+      <p class="muted cut-note" data-testid="cut-note">{t('ui.today.forCut.note')}</p>
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} onCut={loadRows.unreadable === true ? undefined : onCut} />)}
       {attention.length > 0 && (
         <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
@@ -262,7 +261,7 @@ export function Today() {
           <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => { setCutPlanting(undefined); setHarvesting(true); }}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
         </div>
       )}
-      {loaded && holdsRead && has && <CutTodaySection ct={ct} rings={rings} harvests={harvestRows.rows ?? []} onCut={(id) => { setCutPlanting(id); setHarvesting(true); }} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />}
+      {loaded && holdsRead && has && <CutTodaySection ct={ct} rei={reiByParcel(rei)} onRecord={() => { setCutPlanting(undefined); setHarvesting(true); }} rings={rings} harvests={harvestRows.rows ?? []} onCut={(id) => { setCutPlanting(id); setHarvesting(true); }} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">

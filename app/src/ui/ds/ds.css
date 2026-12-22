@@ -203,20 +203,22 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cutline .field-head { align-items:center; flex-wrap:wrap; }
 /* dv-8: the Κοπή block header carries the big number; the held plantings sit behind one count row; empty fields are one muted line */
 .cut-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:var(--sp-12); }
-.cut-title { flex:1 1 0; min-width:0; }
 .cut-head h2 { margin:var(--sp-6) 0 0; min-width:0; }
 .cut-note { margin:0 0 var(--sp-2); font-size:var(--fs-meta); line-height:1.2; }   /* the «we do not know if they are ripe» line (dl-1): two tight lines beside the count, so the block grows by about one line, not two */
 .cut-count { display:flex; flex-direction:column; margin-inline-start:auto; align-items:center; justify-content:center; min-height:var(--tap); padding:var(--sp-4) var(--sp-12); border:0; border-radius:var(--r-md); background:var(--fg); font:inherit; color:var(--white); }
 .cut-num { display:flex; align-items:baseline; gap:var(--sp-4); }
-.cut-count .cut-list { font-size:var(--fs-16); font-weight:700; white-space:nowrap; }
+.cut-count span.cut-list:not(.chev) { font-size:var(--fs-16); font-weight:700; white-space:nowrap; }   /* one class more than «.cut-count span:not(.chev)» below, which used to win (14 px) */
 /* rk-1 (4b): the header of the cut block is the drawing's first card (docs/design/hedef-2026-12-14/img/simera.png): white, with a green tag. The tag is drawn, not a text node; the heading with the same words stays for a screen reader only. */
-.cut-card { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-4) var(--sp-12); margin:var(--sp-10) 0 var(--sp-2); }
-.cut-card .cut-title { padding-block:var(--sp-14) var(--sp-4); }   /* the text stays under the tag also when it is three lines */
-.cut-card .cut-count { padding-block:0; border-block:var(--sp-4) solid transparent; background-clip:padding-box; }   /* the 56 px target stays; the dark fill is 48 px, so it has air inside a card that may not grow (first screen, the «＋» walk) */
-.cut-card .cut-count strong { font-size:var(--fs-20); }   /* air inside the 48 px fill too */
-.cut-card::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--green); color:var(--white); }
-.cut-card h2 { top:0; }   /* screen-reader heading: it sits where its drawn twin (the tag) is, above the note */
-.cut-card .cut-note { margin-bottom:0; }
+.cut-card { display:flex; flex-wrap:wrap; align-items:center; gap:var(--sp-4) var(--sp-8); background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-8) var(--sp-12) var(--sp-4); margin:var(--sp-8) 0 var(--sp-4); }
+.cut-card::before { content:attr(data-tag); content:attr(data-tag) / ""; font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:var(--sp-2) var(--sp-8); border-radius:var(--r-pill); background:var(--green); color:var(--white); }
+.cut-clients { font-size:var(--fs-14); }
+.cut-card h3.cut-total { flex-basis:100%; margin:0; font-size:var(--fs-h2); line-height:var(--t-row-lh); }
+.cut-unsure { flex-basis:100%; margin:0; font-size:var(--fs-14); line-height:var(--lh-tight); overflow-wrap:anywhere; }
+.cut-actions { flex-basis:100%; display:flex; gap:var(--sp-8); }
+.cut-actions > * { flex:1 1 0; min-width:0; margin:0; }
+.cut-card .cut-count { padding-block:0; border-block:var(--sp-4) solid transparent; background-clip:padding-box; }   /* the 56 px target stays; the dark fill is 48 px */
+.cut-actions > .cut-record { min-height:var(--tap); padding:0 var(--sp-8); }
+.cut-card .cut-count strong { font-size:var(--fs-20); }
 html[data-sun] .cut-card { border:var(--bw-2) solid var(--fg); }
 .cut-count strong { font-size:var(--fs-title); font-weight:700; line-height:1; font-variant-numeric:tabular-nums; }
 .cut-count span:not(.chev) { font-size:var(--fs-14); font-weight:700; }

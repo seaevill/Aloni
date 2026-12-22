@@ -5,6 +5,7 @@ import { setup, spray } from './helpers/farm';
 
 // rk-1 (4b): the cut block's header is the drawing's first card (docs/design/hedef-2026-12-14/img/simera.png): white, green «Κοπή σήμερα» tag, a dark «Λίστα κοπής» button.
 // The button keeps the count WITH its unit (never a bare number, hata-67) and counts only free plantings; the rows under the card are unchanged.
+// rk-1 (4b-2): the card says who and how much (today's orders), which ordered crops are not sure and why (only from wait / unknown / re-entry data), and has the drawing's two buttons.
 const MORNING = '2026-11-16T05:30:00Z';
 const lum = (c: string): number => {
   const [r, g, b] = (c.match(/[\d.]+/g) ?? ['0', '0', '0']).slice(0, 3).map((x) => { const v = Number(x) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
@@ -33,10 +34,14 @@ const measure = (page: Page) => page.evaluate(() => {
   const pair = document.querySelector('.today > .pair')!.getBoundingClientRect();
   return {
     card: box(card), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), pair: { left: pair.left, right: pair.right, bottom: pair.bottom },
-    tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', color: tag.color, bg: tag.backgroundColor, top: box(card).top + parseFloat(tag.top) },
+    tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', color: tag.color, bg: tag.backgroundColor, },
+    tagBottom: box(card).top + parseFloat(cs.borderTopWidth) + parseFloat(cs.paddingTop) + parseFloat(tag.height) + parseFloat(tag.paddingTop) + parseFloat(tag.paddingBottom),   // the tag is the first flex item of the card
     button: box(button), fill: { top: box(button).top + parseFloat(bs.borderTopWidth), bottom: box(button).bottom - parseFloat(bs.borderBottomWidth) }, clip: bs.backgroundClip, buttonBg: bs.backgroundColor, buttonFg: bs.color, buttonText: button.innerText.replace(/\s+/g, ' ').trim(),
-    heading: card.querySelector('h2')!.textContent, headingBox: box(card.querySelector('h2')!), note: box(card.querySelector('[data-testid=cut-note]')!),
-    tagBottom: box(card).top + parseFloat(cs.borderTopWidth) + parseFloat(tag.top) + parseFloat(tag.height),
+    heading: card.querySelector('h2')!.textContent, headingBox: box(card.querySelector('h2')!),
+    // the note describes the rows under the card (dl-1): inside the card «no waiting period» would read as said about the ordered crates
+    note: box(document.querySelector('[data-testid=cut-today] > [data-testid=cut-note]')!), firstRow: box(document.querySelector('[data-testid=cut-today] > .cut-row, [data-testid=cut-today] > details')!),
+    title: box(card.querySelector('[data-testid=cut-total]') ?? card.querySelector('.cut-actions')!), record: box(card.querySelector('[data-testid=cut-record]')!), recordBorder: parseFloat(getComputedStyle(card.querySelector('[data-testid=cut-record]')!).borderTopWidth), recordBg: getComputedStyle(card.querySelector('[data-testid=cut-record]')!).backgroundColor,
+    listFont: parseFloat(getComputedStyle(card.querySelector('.cut-list')!).fontSize),
     free: document.querySelectorAll('[data-testid=cut-today] > .cut-row').length,
     sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
   };
@@ -50,13 +55,19 @@ function check(m: M, what: string): void {
   expect(Math.abs(m.card.right - m.pair.right), `${what}: lines up with the two big buttons (right)`).toBeLessThanOrEqual(1);
   expect(m.tag.text, `${what}: the green tag`).toBe('Κοπή σήμερα');
   expect(ratio(m.tag.color, m.tag.bg), `${what}: tag contrast`).toBeGreaterThanOrEqual(4.5);
-  expect(m.tag.top, `${what}: the tag does not cover the buttons above`).toBeGreaterThanOrEqual(m.pair.bottom - 1);
+  expect(m.card.top, `${what}: the card does not cover the buttons above`).toBeGreaterThanOrEqual(m.pair.bottom - 1);
   // bekçi RED on #1359: the card had no bottom padding (text and button sat on the edge) and the tag almost touched the text
-  expect(m.card.bottom - m.note.bottom, `${what}: space under the text`).toBeGreaterThanOrEqual(8);
   expect(m.clip, `${what}: the dark fill stops inside the 56 px target`).toBe('padding-box');
   expect(m.card.bottom - m.fill.bottom, `${what}: space under the button`).toBeGreaterThanOrEqual(8);
   expect(m.fill.top - m.card.top, `${what}: space over the button`).toBeGreaterThanOrEqual(8);
-  expect(m.note.top - m.tagBottom, `${what}: space between the tag and the text`).toBeGreaterThanOrEqual(4);
+  expect(m.title.top - m.tagBottom, `${what}: space between the tag and the headline`).toBeGreaterThanOrEqual(4);
+  expect(m.note.top, `${what}: the note is under the card`).toBeGreaterThanOrEqual(m.card.bottom - 1);
+  expect(m.note.bottom, `${what}: and over the rows it speaks about`).toBeLessThanOrEqual(m.firstRow.top + 1);
+  expect(m.listFont, `${what}: «Λίστα κοπής» is 16 px (bekçi #1359: it was overridden to 14 px)`).toBe(16);
+  expect(m.record.h, `${what}: «Καταγραφή» target`).toBeGreaterThanOrEqual(48 - 0.1);
+  expect(m.record.left, `${what}: «Καταγραφή» sits beside «Λίστα κοπής»`).toBeGreaterThanOrEqual(m.button.right);
+  expect(m.recordBorder, `${what}: «Καταγραφή» is outlined`).toBeGreaterThanOrEqual(1);
+  expect(lum(m.recordBg), `${what}: «Καταγραφή» is not filled dark`).toBeGreaterThan(0.5);
   expect(m.heading, `${what}: the heading is still there for a screen reader`).toBe('Για κοπή σήμερα');
   expect(m.headingBox.h, `${what}: and is not drawn a second time under the tag`).toBeLessThanOrEqual(2);
   expect(lum(m.buttonBg), `${what}: dark button`).toBeLessThan(0.1);
@@ -98,8 +109,7 @@ test('Σήμερα cut card in Daylight (Sun) mode at 375 px keeps the same spac
   await page.evaluate(() => document.documentElement.setAttribute('data-sun', ''));
   const m = await measure(page);
   expect(m.card.bottom - m.fill.bottom).toBeGreaterThanOrEqual(8);
-  expect(m.card.bottom - m.note.bottom).toBeGreaterThanOrEqual(8);
-  expect(m.note.top - m.tagBottom).toBeGreaterThanOrEqual(4);
+    expect(m.title.top - m.tagBottom).toBeGreaterThanOrEqual(4);
 });
 
 test('escape attempt: a card without bottom padding fails the check of this spec', async ({ page }) => {
@@ -114,4 +124,35 @@ test('escape attempt: a button painted in the card colour fails the check of thi
   await page.addStyleTag({ content: '.today .cut-card .cut-count { background-color:#fff !important; }' });
   const m = await measure(page);
   expect(() => check(m, 'mutated')).toThrow(/dark button/);
+});
+
+const card = (page: Page) => page.getByTestId('cut-head');
+
+test('season Demo: the card says today\'s customers and crates, and which ordered crop is not sure and why', async ({ page }) => {
+  await demoSeason(page, 375);
+  await expect(card(page).getByTestId('cut-clients')).toHaveText('6 πελάτες');
+  await expect(card(page).getByTestId('cut-total')).toHaveText(/^\d+[¼½¾]? κλούβες$/);
+  const unsure = card(page).getByTestId('cut-unsure');
+  await expect(unsure).toContainText(/Ρόκα \d+[¼½¾]? όχι σίγουρα: /);
+  await expect(unsure).toContainText(/Λείπει αναμονή|Επανείσοδος|αναμονή έως/);
+  await expect(unsure).toContainText('Ενημερώστε τον πελάτη πριν την κοπή.');
+  await expect(unsure).toHaveAttribute('data-fab-keep', /.*/);
+  await expect(card(page), 'the number from free fields is not defined yet (Bora)').not.toContainText('ελεύθερα χωράφια');
+});
+
+test('«Καταγραφή» on the card opens the harvest form', async ({ page }) => {
+  await demoSeason(page, 320);
+  await card(page).getByRole('button', { name: 'Καταγραφή συγκομιδής' }).click();
+  await expect(page.getByTestId('harvest-save')).toBeVisible();
+});
+
+test('escape attempt: with no order list the card invents no customers, no crates and no «not sure» sentence', async ({ page }) => {
+  await open(page, 375);
+  await setup(page, true);
+  await spray(page);
+  await page.getByTestId('spray-save').click();
+  await expect(page.getByTestId('spray-saved')).toBeVisible();
+  await expect(card(page)).toBeVisible();
+  await expect(page.getByTestId('tomorrow-noimport')).toBeVisible();   // control: the order list was read and there is none
+  for (const id of ['cut-clients', 'cut-total', 'cut-unsure']) await expect(card(page).getByTestId(id)).toHaveCount(0);
 });
