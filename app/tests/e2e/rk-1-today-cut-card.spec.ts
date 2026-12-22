@@ -35,6 +35,7 @@ const measure = (page: Page) => page.evaluate(() => {
     card: box(card), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), pair: { left: pair.left, right: pair.right, bottom: pair.bottom },
     tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', color: tag.color, bg: tag.backgroundColor, top: box(card).top + parseFloat(tag.top) },
     button: box(button), fill: { top: box(button).top + parseFloat(bs.borderTopWidth), bottom: box(button).bottom - parseFloat(bs.borderBottomWidth) }, clip: bs.backgroundClip, buttonBg: bs.backgroundColor, buttonFg: bs.color, buttonText: button.innerText.replace(/\s+/g, ' ').trim(),
+    listFont: parseFloat(getComputedStyle(card.querySelector('.cut-list')!).fontSize),
     heading: card.querySelector('h2')!.textContent, headingBox: box(card.querySelector('h2')!), note: box(card.querySelector('[data-testid=cut-note]')!),
     tagBottom: box(card).top + parseFloat(cs.borderTopWidth) + parseFloat(tag.top) + parseFloat(tag.height),
     free: document.querySelectorAll('[data-testid=cut-today] > .cut-row').length,
@@ -61,6 +62,7 @@ function check(m: M, what: string): void {
   expect(m.headingBox.h, `${what}: and is not drawn a second time under the tag`).toBeLessThanOrEqual(2);
   expect(lum(m.buttonBg), `${what}: dark button`).toBeLessThan(0.1);
   expect(ratio(m.buttonFg, m.buttonBg), `${what}: button contrast`).toBeGreaterThanOrEqual(4.5);
+  expect(m.listFont, `${what}: «Λίστα κοπής» is 16 px (bekçi on #1359: a later rule made it 14 px)`).toBe(16);
   expect(m.button.h, `${what}: button target`).toBeGreaterThanOrEqual(56 - 0.1);
   expect(m.button.right, `${what}: the button is inside the card`).toBeLessThanOrEqual(m.card.right);
   expect(m.buttonText, `${what}: the number always has its unit, then the approved label`).toBe(`${m.free} ${m.free === 1 ? 'φύτευση' : 'φυτεύσεις'} Λίστα κοπής`);

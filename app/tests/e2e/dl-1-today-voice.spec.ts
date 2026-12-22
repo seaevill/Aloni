@@ -34,8 +34,18 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     await expect(head).toHaveText(t.head);
     const note = page.getByTestId('cut-note');
     await expect(note).toHaveText(t.note);
-    const [h, n] = [(await head.boundingBox())!, (await note.boundingBox())!];
-    expect(n.y, 'the line sits UNDER the heading, not beside the count').toBeGreaterThanOrEqual(h.y + h.height - 1);
+    // the h2 is for a screen reader only (2 px, at the card's top), so measuring under IT proves nothing: the DRAWN heading is the green tag
+    const place = () => page.evaluate(() => {
+      const card = document.querySelector('[data-testid=cut-head]')!; const tag = getComputedStyle(card, '::before');
+      const tagBottom = card.getBoundingClientRect().top + parseFloat(getComputedStyle(card).borderTopWidth) + parseFloat(tag.top) + parseFloat(tag.height);
+      return { under: card.querySelector('[data-testid=cut-note]')!.getBoundingClientRect().top - tagBottom, tag: parseFloat(tag.height) };
+    });
+    const p = await place();
+    expect(p.tag, 'the drawn heading has a size').toBeGreaterThanOrEqual(14);
+    expect(p.under, 'the line sits UNDER the drawn heading').toBeGreaterThanOrEqual(4);
+    const moved = await page.addStyleTag({ content: '.today .cut-card .cut-note { position:relative; top:-30px !important; }' });
+    expect((await place()).under, 'escape attempt: a line pushed up into the tag is measured as such').toBeLessThan(4);
+    await moved.evaluate((e) => (e as Element).remove());
     expect(await page.locator('[data-testid="cut-today"]').getByTestId('cut-note').count(), 'one line, inside the Κοπή block').toBe(1);
     await expect(page.getByTestId('today-held').locator('.badge')).toHaveText(t.held);
     await expect(page.getByTestId('loads-line')).toHaveText(t.loads);
