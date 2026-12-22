@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { goTab, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
+import { closeCutList, openCutList } from './helpers/cut-list';
 
 // dt-1: things that look broken (design council 2026-11-28, findings 30, 36, 39, 41, 42, 55, 60, 61, 72, 86). One test per finding, all at 375 px on the Demo farm.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -28,10 +29,12 @@ test('30: the hourly weather rows keep the hour and the temperature apart', asyn
 
 test('36: no automatic hyphenation of names, headings, cards, segmented buttons or the tab bar', async ({ page }) => {
   await demo(page);
+  await openCutList(page);   // Σήμερα's cards are read with the planting rows of the list on the page
   for (const sel of ['h1', '.card', 'nav.tabs button']) {
     const v = await page.locator(sel).first().evaluate((e) => getComputedStyle(e).hyphens);
     expect(v, sel).not.toBe('auto');
   }
+  await closeCutList(page);
   await goTab(page, 'more');
   await page.getByTestId('open-register').click();
   await expect(page.getByTestId('register')).toBeVisible();

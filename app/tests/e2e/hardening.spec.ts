@@ -4,6 +4,7 @@ import { goTab, openWorkerView } from './helpers/tabs';
 import { setup, openHistory, closeHistory } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 import { workerView } from './helpers/worker-view';
+import { closeCutList, openCutList } from './helpers/cut-list';
 
 const tab = (page: Page, id: string) => goTab(page, id);
 
@@ -30,7 +31,8 @@ test('demo, OFFLINE: Σήμερα with «Κοπή ανά χωράφι», the reg
     await language(page, lang);
     await tab(page, 'today');
     await closeHistory(page);
-    await expect(page.getByTestId('cut').first()).toBeVisible();
+    await expect((await openCutList(page)).getByTestId('cut').first()).toBeVisible();
+    await closeCutList(page);
     await bar(page, `today ${lang}`);
     await tab(page, 'more');
     await page.getByTestId('open-register').click();

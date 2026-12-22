@@ -4,6 +4,7 @@ import { athensInput, fixClock } from './helpers/clock';
 import { setup, spray, openHistory, closeHistory, fillStart, pickLot } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 import { openWho } from './helpers/who';
+import { closeCutList, openCutList } from './helpers/cut-list';
 
 const tab = (page: Page, id: string) => goTab(page, id);
 const inputs = (page: Page) => page.locator('main input.input');
@@ -41,11 +42,11 @@ test('a spray with a SIGNED label: recorded with «Ψέκασε», the exact wai
   await expect(card.getByTestId('spray-rei')).toContainText('Επανείσοδος από');
   await expect(card.getByTestId('spray-phi-unknown')).toHaveCount(0);
   await closeHistory(page);
-  await expect(page.getByTestId('cut').first()).toHaveAttribute('data-state', 'from'); // «Κοπή από …» from the signed label
-  await closeHistory(page);
-  await expect(page.getByTestId('cut-line').first()).toContainText('αναμονή έως');
-  await closeHistory(page);
-  await expect(page.getByTestId('cut-source').first()).toHaveText('Πηγή: υπογεγραμμένη ετικέτα');
+  const list = await openCutList(page);
+  await expect(list.getByTestId('cut').first()).toHaveAttribute('data-state', 'from'); // «Κοπή από …» from the signed label
+  await expect(list.getByTestId('cut-line').first()).toContainText('αναμονή έως');
+  await expect(list.getByTestId('cut-source').first()).toHaveText('Πηγή: υπογεγραμμένη ετικέτα');
+  await closeCutList(page);
   await tab(page, 'stock');
   await page.getByTestId('stock-open').click();
   await expect(page.getByTestId('lot-balance')).toHaveText('Υπόλοιπο: 4,25 kg'); // 4,5 − 0,25, exact
@@ -70,9 +71,10 @@ test('a spray with an UNSIGNED label is still recorded, marked, and its waiting 
   await expect(card.getByTestId('spray-phi-unknown')).toContainText('Άγνωστη αναμονή');
   await expect(card.getByTestId('spray-phi')).toHaveCount(0);
   await closeHistory(page);
-  await expect(page.getByTestId('cut').first()).toHaveAttribute('data-state', 'unknown'); // unknown waiting period: «άγνωστο», blocked
-  await closeHistory(page);
-  await expect(page.getByTestId('cut-line').first()).toContainText('Λείπει αναμονή');
+  let list = await openCutList(page);
+  await expect(list.getByTestId('cut').first()).toHaveAttribute('data-state', 'unknown'); // unknown waiting period: «άγνωστο», blocked
+  await expect(list.getByTestId('cut-line').first()).toContainText('Λείπει αναμονή');
+  await closeCutList(page);
 
   await openHistory(page);
   await card.getByTestId('wait-open').click(); // Bora types the label's values: a NEW row, the original stays
@@ -88,7 +90,9 @@ test('a spray with an UNSIGNED label is still recorded, marked, and its waiting 
   await expect(page.getByTestId('spray')).toHaveCount(1); // still one spray on the screen
   await expect(card.getByTestId('spray-phi')).toContainText('Αναμονή λήγει');
   await closeHistory(page);
-  await expect(page.getByTestId('cut').first()).toHaveAttribute('data-state', 'unknown'); // m9 S-NEW-1: his typed value is kept, but the label is an unsigned draft: the planting stays closed
+  list = await openCutList(page);
+  await expect(list.getByTestId('cut').first()).toHaveAttribute('data-state', 'unknown'); // m9 S-NEW-1: his typed value is kept, but the label is an unsigned draft: the planting stays closed
+  await closeCutList(page);
   await openHistory(page);
   await expect(card.getByTestId('spray-manual')).toHaveText('Τιμή που καταχωρίσατε εσείς από την ετικέτα');
   await expect(card.getByTestId('wait-open')).toHaveCount(0); // once known it cannot be entered again (it could only shorten it)

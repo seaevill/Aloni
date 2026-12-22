@@ -4,6 +4,7 @@ import { openOrders, openSettings } from './helpers/tabs';
 import { setup } from './helpers/farm';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { tapFirstCutRow } from './helpers/cut-list';
 
 // dl-1 (2/10), docs/i18n/VOICE.md §2 rows 7–12: the Σήμερα sheets and the empty «who» line speak in sentences. They say what was looked for and what the app does NOT know
 // («Αν είναι ώριμες, δεν το ξέρουμε»); a missing harvest is «not written», never 0. el, tr and en together.
@@ -68,7 +69,7 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     await emptyFarm(page, lang);
     const t = T[lang];
     await expect(page.getByTestId('today-who-none')).toHaveText(t.who);
-    await page.getByTestId('cut').first().click();
+    await tapFirstCutRow(page);
     const crop = page.getByTestId('sheet-crop');
     await expect(crop.locator('.ds-fact-name').first()).toHaveText(t.cropName);
     await expect(crop.locator('.ds-fact-value').first()).toHaveText(t.cropNone);
@@ -108,7 +109,7 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     await emptyFarm(page, lang, 320);
     expect(await page.getByTestId('today-who').innerText()).not.toMatch(CLAIM);
     await noOverflow(page, 'today-who');
-    await page.getByTestId('cut').first().click();
+    await tapFirstCutRow(page);
     const crop = page.getByTestId('sheet-crop');
     const ctext = await crop.innerText();
     expect(ctext).not.toMatch(CLAIM);

@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings, goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { openCutList } from './helpers/cut-list';
 
 // hata-77 (bekçi NIT on #916): since hata-50 a planting on a field with a running re-entry period (REI) is drawn in the held fold of Σήμερα with the REI sentence. Tapping that row opened the crop sheet,
 // which does not say why the planting is not «free». It now opens the wait sheet («Αναμονή»), which also shows the field's re-entry line with its end. Display only: no gate changes.
@@ -14,10 +15,9 @@ test('season Demo: tapping a cut row held only by the field\'s re-entry opens th
   await loadDemoAndSettle(page, 'demo-season-load');
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'today');
-  await expect(page.getByTestId('cut-line').filter({ hasText: 'Επανείσοδος' }).first()).toBeAttached();
-  const fold = page.getByTestId('cut-held-group');
-  if (!(await fold.evaluate((e) => (e as HTMLDetailsElement).open))) await fold.locator('summary').click();
-  const row = page.getByTestId('cut-held-group').getByTestId('cut').filter({ hasText: 'Κόλιανδρο' }).filter({ hasText: 'Πευκάκια' });
+  const list = await openCutList(page);
+  await expect(list.getByTestId('cut-line').filter({ hasText: 'Επανείσοδος' }).first()).toBeAttached();
+  const row = list.getByTestId('cut').filter({ hasText: 'Κόλιανδρο' }).filter({ hasText: 'Πευκάκια' });
   await expect(row).toHaveCount(1);
   await expect(row).toContainText('Επανείσοδος');
   await row.evaluate((e) => e.scrollIntoView({ block: 'center' }));

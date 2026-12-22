@@ -4,6 +4,7 @@ import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { setup, spray } from './helpers/farm';
 import { loadDemoAndSettle } from './helpers/demo';
+import { openCutList } from './helpers/cut-list';
 
 // dv-8 (+ hata-18): the Κοπή block of Σήμερα. The big «Για κοπή σήμερα» number is the block's header; the plantings that are free to cut come first and OPEN
 // (crop · field · last harvest · crates); the waiting and the unknown ones sit behind ONE count row and keep their drawn lock + text when it is opened; fields without a planting are ONE muted line.
@@ -69,13 +70,13 @@ test('escape attempt: a waiting or unknown planting is never drawn among the fre
 
 test('a free row says the last harvest and its crates; the empty fields are ONE muted line; the big number opens the cut sheet', async ({ page }) => {
   await seasonDemo(page);
-  const last = page.getByTestId('cut-last');
+  const list = await openCutList(page);
+  const last = list.getByTestId('cut-last');
   await expect(last.first(), 'some free planting has been cut before').toBeVisible();   // waits for the rows (WebKit draws them later)
   await expect(last.first()).toContainText(/κλούβ/);
-  await expect(page.getByTestId('cut-empty')).toHaveCount(1);
-  await expect(page.getByTestId('cut-empty')).toContainText('Χωρίς φύτευση');
-  await page.getByTestId('num-cut').click();
-  await expect(page.getByTestId('sheet-cut')).toBeVisible();
+  await expect(list.getByTestId('cut-empty')).toHaveCount(1);
+  await expect(list.getByTestId('cut-empty')).toContainText('Χωρίς φύτευση');
+  await expect(list).toBeVisible();
 });
 
 test('real farm, one sprayed planting: nothing is free, so the held row is open and the planting shows its waiting text', async ({ page }) => {
@@ -85,7 +86,7 @@ test('real farm, one sprayed planting: nothing is free, so the held row is open 
   await spray(page);
   await page.getByTestId('spray-save').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  const card = page.getByTestId('cut').first();
+  const card = (await openCutList(page)).getByTestId('cut').first();
   await expect(card).toBeVisible();
   await expect(card).toHaveAttribute('data-state', 'from');
   await expect(card.getByTestId('cut-line')).toContainText('αναμονή έως');

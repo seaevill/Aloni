@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { setup, spray } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 import { goTab } from './helpers/tabs';
+import { openCutList } from './helpers/cut-list';
 
 // dv-30b: (1) the SELECTED tab is a dark ink pill with a bold label, the others stay light with the 600 label, and choosing a tab wraps no label and keeps the bar height (a column moves by a few px at most);
 // (2) every waiting ring carries NUMBER + UNIT at every size, the arc is at least 4 px thick, and the number is exactly what the rule computed (data-days), never rounded again.
@@ -61,7 +62,7 @@ test('rings: number + unit at every size, the arc is >= 4 px, the number is the 
   await spray(page);
   await page.getByTestId('spray-save').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  const card = page.getByTestId('cut').first();
+  const card = (await openCutList(page)).getByTestId('cut').first();
   const small = card.getByTestId('wait-ring');
   await expect(small).toBeVisible();
   const days = Number(await small.getAttribute('data-days'));

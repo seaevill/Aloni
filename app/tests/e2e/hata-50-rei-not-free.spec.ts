@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings, goTab, openWorkerView } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { openCutList } from './helpers/cut-list';
 
 // hata-50 (display only): a planting on a field with a visible re-entry line (rei-line) is never labelled «ελεύθερη» / free; the field's own re-entry wording shows instead.
 // The per-planting harvest gate is NOT changed (spray.test.ts pins it): chips stay selectable, nothing is blocked.
@@ -22,8 +23,9 @@ test('Σήμερα cut rows: no row on a field with a re-entry line says «ελ�
   await season(page);
   const parcels = await reiParcels(page);
   expect(parcels).toContain('Πευκάκια');
-  await expect(page.getByTestId('cut-line').filter({ hasText: 'Επανείσοδος' }).first()).toBeAttached();   // the rows load table by table: wait for the re-entry wording before reading
-  const rows = await page.getByTestId('cut').evaluateAll((els) => els.map((e) => ({ text: e.textContent ?? '', line: e.querySelector('[data-testid="cut-line"]')?.textContent ?? '' })));
+  const list = await openCutList(page);
+  await expect(list.getByTestId('cut-line').filter({ hasText: 'Επανείσοδος' }).first()).toBeAttached();   // the rows load table by table: wait for the re-entry wording before reading
+  const rows = await list.getByTestId('cut').evaluateAll((els) => els.map((e) => ({ text: e.textContent ?? '', line: e.querySelector('[data-testid="cut-line"]')?.textContent ?? '' })));
   const mine = rows.filter((r) => parcels.some((p) => r.text.includes(p)));
   expect(mine.length, 'the season Demo has cut rows on the sprayed field').toBeGreaterThan(0);
   for (const r of mine) expect(r.line).not.toContain('ελεύθερη');

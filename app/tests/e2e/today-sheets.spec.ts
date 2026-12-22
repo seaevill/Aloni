@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { fixClock } from './helpers/clock';
 import { openOrders } from './helpers/tabs';
+import { tapFirstCutRow } from './helpers/cut-list';
 
 // Σήμερα: every number and card opens a sheet that says where it comes from. Unknown is written with its reason (never blank, never 0); the sheets add up to the numbers.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -74,7 +75,7 @@ test('real farm with nothing logged: the sheet says WHY the total is unknown (no
   await expect(sheet.getByTestId('sheet-why')).toContainText('Δεν είναι μηδέν');
   await page.getByTestId('sheet-close').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('cut').first().click();
+  await tapFirstCutRow(page);
   await expect(page.getByTestId('sheet-crop')).toBeVisible();
   await expect(page.getByTestId('sheet-crop')).toContainText('δεν έχει καταγραφεί');
   await page.getByTestId('sheet-close').click();

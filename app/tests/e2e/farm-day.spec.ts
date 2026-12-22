@@ -4,6 +4,7 @@ import { archivePlanting, boardRow, chipIn, harvestOnce, listCrates7, openDemoDa
 import { goTab, openWorkerView, showOrdersSection } from './helpers/tabs';
 import { settleLayout, tapSettled } from './helpers/settle';
 import { openWho } from './helpers/who';
+import { closeCutList, openCutList } from './helpers/cut-list';
 
 /*
  * op-6: ONE farm day, walked end to end through the real screens, in the app's DEMO farm (fictional data; no server, no sign-in, a fresh browser profile and the fixed clock 2026-11-20 12:30 Athens in every test).
@@ -30,11 +31,14 @@ const DATE = /(Δευ|Τρί|Τετ|Πέμ|Παρ|Σάβ|Κυρ)\s\d{1,2}\s(Ια
 
 test('farm day 1/3, spray: the REI line and the PHI hold (signed = a date, unsigned = «άγνωστο», never a date); a held planting is cuttable on no screen', async ({ page }) => {
   const errors = await openDemoDay(page);
-  const spinach = page.locator(FREE_ROWS).filter({ hasText: 'Σπανάκι' });
+  const list = page.getByTestId('sheet-cut');   // the planting rows are read in «Λίστα κοπής»
+  const spinach = list.locator(FREE_ROWS).filter({ hasText: 'Σπανάκι' });
   const cutCount = page.getByTestId('num-cut').locator('strong');
   await expect(cutCount).toHaveText('12');                                                       // the Demo at this clock: 12 plantings to cut, two of them spinach
-  await expect(page.locator(FREE_ROWS)).toHaveCount(12);
+  await openCutList(page);
+  await expect(list.locator(FREE_ROWS)).toHaveCount(12);
   await expect(spinach).toHaveCount(2);
+  await closeCutList(page);
   await expect(page.getByTestId('rei-line')).toHaveCount(0);
 
   // 1a. SIGNED label (copper hydroxide on spinach, waiting period 7 days, re-entry 24 h): a re-entry line with a date, and the planting leaves the cut list
@@ -43,10 +47,12 @@ test('farm day 1/3, spray: the REI line and the PHI hold (signed = a date, unsig
   await expect(reiSigned).toContainText('Επανείσοδος έως');
   await expect(reiSigned).toContainText(DATE);
   await expect(reiSigned).toHaveAttribute('data-state', 'running');
+  await openCutList(page);
   await expect(spinach).toHaveCount(1);                                                           // the other spinach planting (Πάχη Παραλιακό) is still free
   await expect(spinach).toContainText('Πάχη Παραλιακό');
-  await expect(page.locator('[data-testid="cut"]').filter({ hasText: 'Σπανάκι' }).filter({ hasText: 'Κάτω Κάμπος' })).not.toHaveAttribute('data-state', 'free');
-  await expect(page.locator(FREE_ROWS)).toHaveCount(Number(await cutCount.innerText()));        // the number on the button is the number of free rows, nothing else
+  await expect(list.locator('[data-testid="cut"]').filter({ hasText: 'Σπανάκι' }).filter({ hasText: 'Κάτω Κάμπος' })).not.toHaveAttribute('data-state', 'free');
+  await expect(list.locator(FREE_ROWS)).toHaveCount(Number(await cutCount.innerText()));        // the number on the button is the number of free rows, nothing else
+  await closeCutList(page);
 
   // 1b. UNSIGNED label (mandipropamid on spinach: values typed in the Demo but no agronomist's signature): «άγνωστο», never a date, never cuttable
   await sprayOnce(page, 'Σπανάκι · Πάχη Παραλιακό', 'Μανδιπροπαμίδη 25% SC', { signed: false, dose: '0,06', unit: 'L/στρ.' });
@@ -54,10 +60,12 @@ test('farm day 1/3, spray: the REI line and the PHI hold (signed = a date, unsig
   await expect(reiUnsigned).toHaveText('Πάχη Παραλιακό · Επανείσοδος: άγνωστο');
   await expect(reiUnsigned).toHaveAttribute('data-state', 'unknown');
   await expect(reiUnsigned).not.toContainText(DATE);
+  await openCutList(page);
   await expect(spinach).toHaveCount(0);
-  await expect(page.locator(FREE_ROWS)).toHaveCount(Number(await cutCount.innerText()));
-  await expect(page.locator('[data-testid="cut"]').filter({ hasText: 'Σπανάκι' })).toHaveCount(2);   // both are still listed, as held, not dropped
-  await expect(page.getByTestId('cut-held-group')).toContainText('σε αναμονή');
+  await expect(list.locator(FREE_ROWS)).toHaveCount(Number(await cutCount.innerText()));
+  await expect(list.locator('[data-testid="cut"]').filter({ hasText: 'Σπανάκι' })).toHaveCount(2);   // both are still listed, as held, not dropped
+  await expect(list.getByTestId('today-held')).toContainText('σε αναμονή');
+  await closeCutList(page);
 
   // 1c. Παραγγελίες: spinach is ordered for tomorrow (12), but of its two plantings none is counted ready; one is held, one unknown; the same sentence on the board and on the crop card
   await ordersTab(page);
@@ -164,7 +172,8 @@ test('farm day 2/3, orders → cut → store / direct → «Φορτώθηκε»
   await page.reload();
   await expect(page.getByTestId('demo-banner')).toBeVisible();
   await goTab(page, 'today');
-  await expect(page.locator(FREE_ROWS).filter({ hasText: 'Άνηθος' })).toHaveCount(1);              // the archived planting is no longer a planting to cut
+  await expect((await openCutList(page)).locator(FREE_ROWS).filter({ hasText: 'Άνηθος' })).toHaveCount(1);              // the archived planting is no longer a planting to cut
+  await closeCutList(page);
   await sameNumbers(2);
   await ordersTab(page);
   await expect(boardRow(page, 'Άνηθος').getByTestId('tomorrow-supply')).toHaveText('Έτοιμες φυτεύσεις: 1 · σε αναμονή (δεν μετρούν): 0 · άγνωστες (δεν μετρούν): 0');
@@ -214,7 +223,8 @@ test('farm day 3/3, the worker: the owner assigns a spray, the worker does it on
   await expect(rei).toContainText('Επανείσοδος έως');
   await expect(rei).toHaveAttribute('data-state', 'running');
   await settleLayout(page, 'num-cut');
-  await expect(page.locator(FREE_ROWS)).toHaveCount(Number(await page.getByTestId('num-cut').locator('strong').innerText()));   // the number on the button is still the number of free rows
-  await expect(page.locator(FREE_ROWS).filter({ hasText: 'Κάτω Κάμπος' })).toHaveCount(0);       // nothing on the sprayed field is offered for cutting while its re-entry runs
+  const listed = await openCutList(page);
+  await expect(listed.locator(FREE_ROWS)).toHaveCount(Number(await page.getByTestId('num-cut').locator('strong').innerText()));   // the number on the button is still the number of free rows
+  await expect(listed.locator(FREE_ROWS).filter({ hasText: 'Κάτω Κάμπος' })).toHaveCount(0);       // nothing on the sprayed field is offered for cutting while its re-entry runs
   expect(errors).toEqual([]);
 });

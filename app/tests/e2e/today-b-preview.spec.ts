@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
+import { closeCutList, openCutList } from './helpers/cut-list';
 
 // Preview «B» of Σήμερα (?today=b, 2 Dec 2026 council): the first screen at 320/375/390/430 px. Safety items stay inside the first 755 px, the order and job rows too (375 and wider), nothing overlaps,
 // no «λείπουν» total, and a field under re-entry never reads «ελεύθερη». The old layout (no query) is untouched: the rest of the suite covers it.
@@ -56,9 +57,10 @@ for (const l of ['el', 'tr', 'en'] as const) for (const width of [320, 375, 390,
 test('B: a planting on Πευκάκια (re-entry line) is never «ελεύθερη»; the numbers come with their rows', async ({ page }) => {
   await seasonDemoB(page, 375);
   await expect(page.locator('[data-testid="b-rei"]', { hasText: 'Πευκάκια' })).toHaveCount(1);
-  const rows = page.getByTestId('cut').filter({ hasText: 'Πευκάκια' });
+  const rows = (await openCutList(page)).getByTestId('cut').filter({ hasText: 'Πευκάκια' });
   expect(await rows.count()).toBeGreaterThan(0);
   expect(await rows.allInnerTexts()).not.toEqual(expect.arrayContaining([expect.stringMatching(/ελεύθερ/i)]));
+  await closeCutList(page);
   // hata-67 / council Q2: the number is the count of ordered crop types; the line under it is names only
   const orders = await page.getByTestId('b-orders').innerText();
   expect(orders).toMatch(/^\d+\s*είδη με παραγγελία για αύριο/);
