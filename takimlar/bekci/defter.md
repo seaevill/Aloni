@@ -331,3 +331,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-11 (#1292) Bir güvenlik kapısını çağıran her yer için ayrı mutasyon dene; hiçbir testin yakalamadığı çağıran SHOULD'dur.
 - 2026-12-11 (#1297) «Yoksa hiçbir şey yapma» yardımcıları sahte yeşil üretebilir; sonraki PR'da sıkılaştırma iddiasını iste ve not düş.
 - 2026-12-11 (#1288) Saat ya da olay kaynağı sağ kolun defteriyse satırda «kaynak: sağ kol defteri» yazılmasını iste (ANAYASA 2).
+- 2026-12-22 (#1357) «Değişiklikten önce N test kırmızıydı» iddiasını kaynak dosyaları main'e döndürülmüş geçici bir kopyada koşarak say; «bir şey görünmez» diyen kaçış testi main'de zaten yeşildir, onun değerini mutasyonla ölç.
+- 2026-12-22 (#1357, 2. tur) Yalnız PR gövdesi düzeltildiyse gövdeyi, head SHA'yı, main ucunu ve CI'ı GitHub'dan yeniden oku; hepsi aynıysa testleri tekrarlamak yerine aynı SHA'daki kendi ölçümüne dayan ve bunu raporda söyle.
