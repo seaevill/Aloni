@@ -131,7 +131,7 @@ function CutTodaySection({ ct, rings, harvests, loadRows, onCut }: { ct: CutToda
   return (
     <section data-testid="cut-today" aria-label={t('cut.today')}>
       <div class="cut-head cut-card" data-testid="cut-head" data-fab-yield data-tag={t('cut.today')}>
-        <div class="cut-title"><h2>{t('ui.today.forCut')}</h2><p class="muted cut-note" data-testid="cut-note">{t('ui.today.forCut.note')}</p></div>
+        <div class="cut-title"><h2 class="sr-only">{t('ui.today.forCut')}</h2><p class="muted cut-note" data-testid="cut-note">{t('ui.today.forCut.note')}</p></div>
         <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><span class="cut-num"><strong>{loadRows.unreadable === true ? t('value.unknown') : formatQty(free.length)}</strong>{loadRows.unreadable !== true && <> <span>{tn('ui.today.plantings', free.length)}</span></>}</span><span class="cut-list">{t('ui.today.cutList')}</span></button>
       </div>
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} onCut={loadRows.unreadable === true ? undefined : onCut} />)}

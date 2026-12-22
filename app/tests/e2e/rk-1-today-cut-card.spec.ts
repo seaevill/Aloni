@@ -35,7 +35,8 @@ const measure = (page: Page) => page.evaluate(() => {
     card: box(card), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), pair: { left: pair.left, right: pair.right, bottom: pair.bottom },
     tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', color: tag.color, bg: tag.backgroundColor, top: box(card).top + parseFloat(tag.top) },
     button: box(button), buttonBg: bs.backgroundColor, buttonFg: bs.color, buttonText: button.innerText.replace(/\s+/g, ' ').trim(),
-    title: box(card.querySelector('h2')!),
+    heading: card.querySelector('h2')!.textContent, headingBox: box(card.querySelector('h2')!), note: box(card.querySelector('[data-testid=cut-note]')!),
+    tagBottom: box(card).top + parseFloat(cs.borderTopWidth) + parseFloat(tag.top) + parseFloat(tag.height),
     free: document.querySelectorAll('[data-testid=cut-today] > .cut-row').length,
     sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
   };
@@ -50,7 +51,13 @@ function check(m: M, what: string): void {
   expect(m.tag.text, `${what}: the green tag`).toBe('Κοπή σήμερα');
   expect(ratio(m.tag.color, m.tag.bg), `${what}: tag contrast`).toBeGreaterThanOrEqual(4.5);
   expect(m.tag.top, `${what}: the tag does not cover the buttons above`).toBeGreaterThanOrEqual(m.pair.bottom - 1);
-  expect(m.title.top, `${what}: the tag ends above the title`).toBeGreaterThan(m.tag.top + 14);
+  // bekçi RED on #1359: the card had no bottom padding (text and button sat on the edge) and the tag almost touched the text
+  expect(m.card.bottom - m.note.bottom, `${what}: space under the text`).toBeGreaterThanOrEqual(8);
+  expect(m.card.bottom - m.button.bottom, `${what}: space under the button`).toBeGreaterThanOrEqual(8);
+  expect(m.note.top - m.tagBottom, `${what}: space between the tag and the text`).toBeGreaterThanOrEqual(4);
+  expect(m.button.top - m.tagBottom, `${what}: space between the tag row and the button`).toBeGreaterThanOrEqual(4);
+  expect(m.heading, `${what}: the heading is still there for a screen reader`).toBe('Για κοπή σήμερα');
+  expect(m.headingBox.h, `${what}: and is not drawn a second time under the tag`).toBeLessThanOrEqual(2);
   expect(lum(m.buttonBg), `${what}: dark button`).toBeLessThan(0.1);
   expect(ratio(m.buttonFg, m.buttonBg), `${what}: button contrast`).toBeGreaterThanOrEqual(4.5);
   expect(m.button.h, `${what}: button target`).toBeGreaterThanOrEqual(56 - 0.1);
@@ -83,6 +90,22 @@ test('Σήμερα cut card on a REAL farm (no Demo): the held planting is not c
   check(m, 'real farm');
   const lines = await page.getByTestId('cut-line').count();
   expect(lines, 'the sprayed planting has a row').toBeGreaterThan(m.free);   // escape attempt: a button that counted every row would show this bigger number
+});
+
+test('Σήμερα cut card in Daylight (Sun) mode at 375 px keeps the same space around its content', async ({ page }) => {
+  await demoSeason(page, 375);
+  await page.evaluate(() => document.documentElement.setAttribute('data-sun', ''));
+  const m = await measure(page);
+  expect(m.card.bottom - m.button.bottom).toBeGreaterThanOrEqual(8);
+  expect(m.card.bottom - m.note.bottom).toBeGreaterThanOrEqual(8);
+  expect(m.note.top - m.tagBottom).toBeGreaterThanOrEqual(4);
+});
+
+test('escape attempt: a card without bottom padding fails the check of this spec', async ({ page }) => {
+  await demoSeason(page, 375);
+  await page.addStyleTag({ content: '.today .cut-card { padding-bottom:0 !important; }' });
+  const m = await measure(page);
+  expect(() => check(m, 'mutated')).toThrow(/space under/);
 });
 
 test('escape attempt: a button painted in the card colour fails the check of this spec', async ({ page }) => {

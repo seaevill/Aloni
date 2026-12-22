@@ -19,7 +19,7 @@
   "ui.today.tag.wait": "Bekleme süresi",
   "ui.today.forCut": "Bekleme süresi olmayanlar",
   "ui.today.cutBtn": "Kes",
-  "ui.today.forCut.note": "Olgun olup olmadığını bilmiyoruz.",
+  "ui.today.forCut.note": "Bekleme süresi yok. Olgun olup olmadığını bilmiyoruz.",
   "ui.today.cutList": "Kesim listesi",
   "ui.today.plantings.one": "ekim",
   "ui.today.plantings.other": "ekim",
