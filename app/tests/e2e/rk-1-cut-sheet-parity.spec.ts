@@ -99,6 +99,34 @@ test('parity: the label source line, the held/unknown count and the fields witho
   expect(sheet).toEqual(today);
 });
 
+test('the label source line sits under the «Σε αναμονή» heading, with the rows it speaks of', async ({ page }) => {
+  await load(page, 'signed');
+  const sheet = await openList(page);
+  await expect(sheet.getByTestId('sheet-group').filter({ has: page.locator('h3', { hasText: 'Σε αναμονή' }) }).getByTestId('cut-source')).toHaveCount(1);
+});
+
+test('when the harvest log cannot be read the sheet says so (never a silent missing «last cut»); «Κοπή» stays', async ({ page }) => {
+  // the browser refuses every read of job_harvest, from the test side only (as rk-1-cut-sheet-harvest.spec.ts does for job_spray)
+  await page.addInitScript(() => {
+    for (const [proto, names] of [[IDBIndex.prototype, ['getAll', 'openCursor', 'openKeyCursor', 'get', 'count']], [IDBObjectStore.prototype, ['getAll', 'openCursor', 'get', 'count']]] as const) {
+      const p = proto as unknown as Record<string, (...a: unknown[]) => unknown>;
+      for (const m of names) { const orig = p[m]!; p[m] = function (this: { objectStore?: { name: string }; name: string }, ...a: unknown[]) { if (sessionStorage.getItem('__breakRead') === '1' && (this.objectStore ?? this).name === 'job_harvest') throw new DOMException('read refused by the test', 'UnknownError'); return orig.apply(this, a); }; }
+    }
+  });
+  await load(page, 'signed');
+  let sheet = await openList(page);
+  await expect(sheet.getByTestId('cut-last').first(), 'control: readable, the sheet says the last cut').toBeVisible();
+  await expect(sheet.getByTestId('sheet-unreadable-read')).toHaveCount(0);
+  await page.getByTestId('sheet-close').click();
+  await page.evaluate(() => sessionStorage.setItem('__breakRead', '1'));
+  await page.reload();
+  await expect(page.getByTestId('cut-today')).toBeVisible();
+  sheet = await openList(page);
+  await expect(sheet.getByTestId('sheet-unreadable-read')).toBeVisible();
+  await expect(sheet.getByTestId('cut-last')).toHaveCount(0);
+  expect(await sheet.getByTestId('sheet-cut-harvest').count(), 'the free rows still record a cut: the harvest log is not part of the gate').toBeGreaterThan(0);
+});
+
 test('a waiting planting in the sheet opens its wait explanation; a free one opens its crop', async ({ page }) => {
   await load(page, 'signed');
   let sheet = await openList(page);

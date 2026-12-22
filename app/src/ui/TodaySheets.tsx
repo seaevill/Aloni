@@ -99,22 +99,21 @@ export function CutSheet({ close }: SheetProps) {
   const empty = `${ct.noPlanting.map((p) => nameOf(p)).join(' · ')}: ${t('cut.none')}`;
   // rk-1 (4a): only a FREE planting records a cut from here (CutRow gives no button to a waiting, unknown or re-entry row), and none when a table could not be read
   const onCut = bad ? undefined : (id: string) => { close(); cutRequest.value = id; };
-  const group = (head: string, why: string, rows: typeof ct.lines) => loaded && rows.length > 0 && (
+  const group = (head: string, why: string, rows: typeof ct.lines, note?: preact.ComponentChildren) => loaded && rows.length > 0 && (
     <section data-testid="sheet-group">
-      <h3>{head}</h3>{why !== '' && <p class="ds-muted">{why}</p>}
+      <h3>{head}</h3>{why !== '' && <p class="ds-muted">{why}</p>}{note}
       {rows.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests.rows ?? []} slug={String((crops.rows ?? []).find((c) => c.id === l.cropId)?.slug ?? '')} onCut={onCut} cutTestId="sheet-cut-harvest" />)}
     </section>
   );
   return (
     <DetailSheet heading={t('ui.sheet.cut')} icon={<Icon name="sickle" />} onClose={close} testid="sheet-cut">
       {!loaded && <Loading />}
-      {bad && <Bad />}
+      {(bad || harvests.failed) && <Bad />}   {/* lp-9: an unread harvest log takes the «last cut» lines away; say so. It is no part of the gate, so «Κοπή» stays */}
       {loaded && !bad && ct.lines.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.cut.none')}</p>}
       {group(t('ui.sheet.cut.free'), cutFreeWhy(free) ? t('ui.sheet.cut.free.why') : '', free)}
       {loaded && held.length > 0 && <p data-testid="today-held"><span class={wait.length + reiHeld.length > 0 ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', held.length)}</span></p>}
-      {loaded && wait.some((l) => l.source !== 'manual') && <small class="ds-muted" data-testid="cut-source">{t('cut.source.label')}</small>}
       {group(t('rei.today.aria'), '', reiHeld)}
-      {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait)}
+      {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait, wait.some((l) => l.source !== 'manual') && <small class="ds-muted" data-testid="cut-source">{t('cut.source.label')}</small>)}
       {group(t('ui.sheet.cut.unknown'), t('ui.sheet.cut.unknown.why'), unknown)}
       {loaded && !parcels.failed && !plantings.failed && ct.noPlanting.length > 0 && <p class="ds-muted" data-testid="cut-empty">{empty}</p>}
     </DetailSheet>
