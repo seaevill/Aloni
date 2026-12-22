@@ -82,6 +82,6 @@ describe('screens print the Athens day of a stored moment', () => {
     const { readFileSync } = await import('node:fs');
     const src = readFileSync(new URL(`../../src/ui/${file}`, import.meta.url), 'utf8');
     expect(src).not.toMatch(/formatDate\([^)]*\.slice\(0, 10\)\)/);
-    expect(src).toContain('athensDayOfInstant');
+    expect(src).toMatch(/athensDayOfInstant|formatDate\(dayOf\(/);   // dayOf (summary/today) is the Athens day too; since rk-1 (4b-3) the sheets' wait date is drawn by CutRow in Today.tsx
   });
 });

@@ -96,9 +96,13 @@ const lineText = (l: CutLine): string => (l.state === 'from' ? t(LINE.from.key, 
 
 /** «Κοπή σήμερα»: one line per growing planting (green free, red waiting until a date, amber waiting period missing); a parcel with nothing growing says so. */
 type Rings = ReadonlyMap<string, { daysLeft: number; percent: number } | undefined>;
+/** The wait ring of every waiting planting (Σήμερα and the «Κοπή» sheet draw the same one). */
+export const ringsOf = (ct: CutToday, now: string, links: readonly Row[], sprays: readonly Row[], plantings: readonly Row[], labels: readonly Row[]): Rings =>
+  new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links, sprays, plantings, labels); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
 /** The button's name for a screen reader: «Κοπή · crop · field» (existing texts only; the visible text stays «Κοπή»). */
 export const cutName = (crop: string, parcel: string): string => [t('ui.today.cutBtn'), t('spray.planting', { crop, parcel })].join(' · ');
-function CutRow({ l, rings, harvests, slug, onCut }: { l: CutToday['lines'][number]; rings: Rings; harvests: readonly Row[]; slug: string; onCut?: (plantingId: string) => void }) {
+// rk-1 (4b-3): ONE row for Σήμερα and for the «Κοπή» sheet, so nothing a row says can be missing from the sheet when the rows leave Σήμερα.
+export function CutRow({ l, rings, harvests, slug, onCut, cutTestId = 'cut-harvest' }: { l: CutToday['lines'][number]; rings: Rings; harvests: readonly Row[]; slug: string; onCut?: (plantingId: string) => void; cutTestId?: string }) {
   const ring = rings.get(l.id);
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
   const last = l.state === 'free' ? lastHarvestOf(l.id, harvests) : undefined;   // dv-8: the free row says when this planting was last cut and how many crates (only from the logged harvests)
@@ -118,16 +122,27 @@ function CutRow({ l, rings, harvests, slug, onCut }: { l: CutToday['lines'][numb
     </button>
   );
   // dv-24: a FREE row (no wait, no re-entry line; the caller passes `onCut` only for those) has a «Κοπή» button that opens the harvest form with this planting chosen. The form re-checks it when it opens.
-  return onCut && l.state === 'free' && l.rei === undefined ? <div class="cut-row">{row}<button type="button" class="btn secondary cut-go" data-testid="cut-harvest" aria-label={cutName(l.crop, l.parcel)} onClick={() => onCut(l.id)}>{t('ui.today.cutBtn')}</button></div> : row;
+  return onCut && l.state === 'free' && l.rei === undefined ? <div class="cut-row">{row}<button type="button" class="btn secondary cut-go" data-testid={cutTestId} aria-label={cutName(l.crop, l.parcel)} onClick={() => onCut(l.id)}>{t('ui.today.cutBtn')}</button></div> : row;
+}
+
+/** The waiting, unknown and re-entry rows: hata-50, a «free» planting on a field with a re-entry line is one of them. */
+const attentionOf = (ct: CutToday): CutToday['lines'] => ct.lines.filter((l) => l.state !== 'free' || l.rei !== undefined);
+export function HeldCount({ ct }: { ct: CutToday }) {
+  const attention = attentionOf(ct);
+  return <span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span>;
+}
+export const LabelSource = ({ ct }: { ct: CutToday }) => (attentionOf(ct).some((l) => l.state === 'from' && l.source !== 'manual') ? <small class="muted" data-testid="cut-source" data-fab-keep>{sourceText('label')}</small> : null);
+export function NoPlanting({ ct }: { ct: CutToday }) {
+  const line = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
+  return ct.noPlanting.length > 0 ? <p class="muted cut-empty" data-testid="cut-empty">{line}</p> : null;
 }
 
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */
 /** The Κοπή block (dv-8, hata-18): the header carries the big «Για κοπή σήμερα» number (it opens the cut sheet); the free plantings come first and open; the waiting and the unknown ones sit behind ONE count row (open by itself when nothing is free) and keep their lock and text; fields without a planting are one muted line. Same rows, same states: presentation only. */
 function CutTodaySection({ ct, rings, harvests, loadRows, onCut }: { ct: CutToday; rings: Rings; harvests: readonly Row[]; loadRows: LoadRows; onCut: (plantingId: string) => void }) {
-  const attention = ct.lines.filter((l) => l.state !== 'free' || l.rei !== undefined);   // hata-50: a «free» planting on a field with a re-entry line sits in the fold with its re-entry wording (the big number counts the same rows as the sheet's «Χωρίς αναμονή»)
+  const attention = attentionOf(ct);   // the big number counts the same rows as the sheet's «Χωρίς αναμονή»
   const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
   const slugOf = (cropId: string): string => text(loadRows.crops.find((c) => c.id === cropId)?.slug);   // the crop's drawing (a slug without one gets the neutral leaf)
-  const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
   return (
     <section data-testid="cut-today" aria-label={t('cut.today')}>
       <div class="cut-head cut-card" data-testid="cut-head" data-fab-yield data-tag={t('cut.today')}>
@@ -137,12 +152,12 @@ function CutTodaySection({ ct, rings, harvests, loadRows, onCut }: { ct: CutToda
       {free.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} onCut={loadRows.unreadable === true ? undefined : onCut} />)}
       {attention.length > 0 && (
         <details class="fold cut-held" data-testid="cut-held-group" open={free.length === 0}>
-          <summary data-testid="today-held" data-fab-keep><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></summary>
-          {attention.some((l) => l.state === 'from' && l.source !== 'manual') && <small class="muted" data-testid="cut-source" data-fab-keep>{sourceText('label')}</small>}
+          <summary data-testid="today-held" data-fab-keep><HeldCount ct={ct} /><span aria-hidden="true" class="chev" /></summary>
+          <LabelSource ct={ct} />
           {attention.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests} slug={slugOf(l.cropId)} />)}
         </details>
       )}
-      {ct.noPlanting.length > 0 && <p class="muted cut-empty" data-testid="cut-empty">{emptyLine}</p>}
+      <NoPlanting ct={ct} />
       <LoadsLine rows={loadRows} />
     </section>
   );
@@ -212,7 +227,7 @@ export function Today() {
   const today = athensToday(new Date()) ?? '';
   const rei = reiToday(live(parcels), now, today, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labelRows.rows ?? [], unreadable || parcels.failed);
   const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei), unreadable);
-  const rings: Rings = new Map(ct.lines.filter((l) => l.state === 'from').map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
+  const rings = ringsOf(ct, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labelRows.rows ?? []);
   const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const showInstall = onIos() && !isStandalone();      // iPhone Safari that is not on the Home Screen yet
   return (
