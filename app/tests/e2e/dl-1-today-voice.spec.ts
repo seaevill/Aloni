@@ -9,7 +9,7 @@ import { loadDemoAndSettle } from './helpers/demo';
 type L = 'el' | 'tr' | 'en';
 const T = {
   el: { head: 'Για κοπή σήμερα', note: 'Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.', held: /^\d+ φυτεύσεις σε αναμονή ή με άγνωστη αναμονή$/, loads: /^Για (σήμερα|αύριο) παραγγέλθηκαν: [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · και \d+ ακόμα)?$/, cut7: 'Κλούβες που κόπηκαν, 7 ημέρες', logged: 'Μετράμε μόνο όσα γράψατε' },
-  tr: { head: 'Bekleme süresi olmayanlar', note: 'Olgun olup olmadığını bilmiyoruz.', held: /^\d+ ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor$/, loads: /^(Bugün|Yarın) için sipariş: [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · \+\d+ ürün daha)?$/, cut7: 'Son 7 günde kesilen kasa', logged: 'Yalnız sizin yazdıklarınız sayılır' },
+  tr: { head: 'Bekleme süresi olmayanlar', note: 'Bekleme süresi yok. Olgun olup olmadığını bilmiyoruz.', held: /^\d+ ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor$/, loads: /^(Bugün|Yarın) için sipariş: [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · \+\d+ ürün daha)?$/, cut7: 'Son 7 günde kesilen kasa', logged: 'Yalnız sizin yazdıklarınız sayılır' },
   en: { head: 'To cut today', note: 'No waiting period. We don’t know if they are ripe.', held: /^\d+ plantings waiting or with an unknown waiting period$/, loads: /^Ordered for (today|tomorrow): [^·]+ [\d,½]+( · [^·]+ [\d,½]+)?( · and \d+ more)?$/, cut7: 'Crates cut, 7 days', logged: 'We count only what you wrote down' },
 } as const;
 

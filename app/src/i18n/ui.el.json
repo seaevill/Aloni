@@ -20,6 +20,7 @@
   "ui.today.forCut": "Για κοπή σήμερα",
   "ui.today.cutBtn": "Κοπή",
   "ui.today.forCut.note": "Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.",
+  "ui.today.cutList": "Λίστα κοπής",
   "ui.today.plantings.one": "φύτευση",
   "ui.today.plantings.other": "φυτεύσεις",
   "ui.today.holdUnknown.one": "{n} φύτευση σε αναμονή ή με άγνωστη αναμονή",
