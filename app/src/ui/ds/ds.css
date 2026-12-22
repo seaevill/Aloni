@@ -208,7 +208,7 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cut-note { margin:0 0 var(--sp-2); font-size:var(--fs-meta); line-height:1.2; }   /* the «we do not know if they are ripe» line (dl-1): two tight lines beside the count, so the block grows by about one line, not two */
 .cut-count { display:flex; flex-direction:column; margin-inline-start:auto; align-items:center; justify-content:center; min-height:var(--tap); padding:var(--sp-4) var(--sp-12); border:0; border-radius:var(--r-md); background:var(--fg); font:inherit; color:var(--white); }
 .cut-num { display:flex; align-items:baseline; gap:var(--sp-4); }
-.cut-count .cut-list { font-size:var(--fs-16); font-weight:700; white-space:nowrap; }
+.cut-count span.cut-list:not(.chev) { font-size:var(--fs-16); font-weight:700; white-space:nowrap; }   /* one class more than «.cut-count span:not(.chev)» below, which used to win (14 px) */
 /* rk-1 (4b): the header of the cut block is the drawing's first card (docs/design/hedef-2026-12-14/img/simera.png): white, with a green tag. The tag is drawn, not a text node; the heading with the same words stays for a screen reader only. */
 .cut-card { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-4) var(--sp-12); margin:var(--sp-10) 0 var(--sp-2); }
 .cut-card .cut-title { padding-block:var(--sp-14) var(--sp-4); }   /* the text stays under the tag also when it is three lines */
