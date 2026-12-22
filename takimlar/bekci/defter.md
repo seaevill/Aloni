@@ -337,3 +337,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-22 (#1359) Kart biçimi veren PR'da önizlemeyi 4 kat büyüterek kırp ve içeriğin kart kenarına mesafesini ölç (alt iç boşluk 0 kalmıştı); yalnız renk, hizalama ve hedef boyu ölçen test bunu görmez.
 - 2026-12-22 (#1359, 2. tur) Yeni CSS kuralını yazıldığı gibi değil hesaplanan değeriyle doğrula (getComputedStyle); daha güçlü bir eski seçici yeni font boyutunu sessizce ezebilir ve testler yeşil kalır.
 - 2026-12-22 (#1360) Kayıttaki her «açık soru Bora'da» cümlesini `bekleyen_kararlar` içinde ara; yoksa soru bir sonraki oturumda kaybolur, cevaplananın da CEVAPLANDI diye işaretlendiğine bak.
+- 2026-12-22 (#1360, 2. tur) Düzeltme commit'i sayaç ya da ders satırı ekliyorsa PR açıklamasındaki sayıları da yeniden oku; dosya ilerler, açıklama eski kalır.
+- 2026-12-22 (#1361) Zayıf bir ölçümün yerine geleni denetlerken eski spec'i de aynı mutasyonlarla yan yana koş; yeni ölçümün değeri ancak eskisinin yeşil, yenisinin kırmızı kaldığı bir mutasyonla (burada etiketi notun üstüne indirmek) kanıtlanır.
+- 2026-12-22 (#1362) PR gövdesindeki «önce N kırmızı, M yeşil» toplamını spec'in --list sayısıyla karşılaştır; toplam dosyadaki test sayısını aşıyorsa sayı koşudan alınmamıştır.
+- 2026-12-22 (#1362, 2. tur) Gövdedeki test alt kümesi sayısı tutmuyorsa RED demeden önce süzgeç adlarını dene ('rei' ile 'rei-' 3 test fark eder); takımdan sayının yanına komutun aynısını yazmasını iste.

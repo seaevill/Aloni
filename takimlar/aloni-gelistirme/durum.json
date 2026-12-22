@@ -157,8 +157,8 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-22",
-        "sonuc": "4b birleşti: #1359 (37935212c) head 66589084, Σήμερα'daki kesim başlığı beyaz kart + yeşil «Κοπή σήμερα» etiketi + koyu «Λίστα κοπής» düğmesi. Bekçi 1 RED (kartta alt boşluk yok) sonra ONAY 66589084, 9/9 CI, Codex «no major issues». Türkçe nota «Bekleme süresi yok.» eklendi (gizlenen başlığın bilgisi). Kalan: tam kart ({n} πελάτες, kasa başlığı, όχι σίγουρα cümlesi, «Καταγραφή»); satırların Σήμερα'dan taşınmasını, first-cut sözleşmesinin değişmesini ve fab-keep-guard'ın kaymaya duyarlılığının ayrıca çözülmesini gerektirir.",
-        "pr": 1359
+        "sonuc": "4b-2 ve 4b-3 birleşti. #1361 (3f263c2e): «Λίστα κοπής» yeniden 16 px, dl-1 ölçümü çizilen etikete göre; bekçi ONAY 1. tur. #1362 (f3adda94, head eaa18c6b): «Λίστα κοπής» penceresi Σήμερα satırlarıyla eşit (aynı CutRow, hata bandı, «Πηγή» satırı); bekçi 1 RED (gövdedeki test sayısı) sonra ONAY; Σήμερα'dan satır kalkmadı. Kart içeriği (6 πελάτες, 48 κλούβες, όχι σίγουρα, Καταγραφή) 1222-rk-1-cut-card-content dalında (9d12ccb8) hazır ama satırlar Σήμερα'dayken first-screen, screen-heights, fab-keep-guard, fab-overlap kırmızı; sıra: testleri pencereden okuyan yardımcı → satırları kaldır + dv-29 sözleşmesi → kartı yukarı al → içerik. Hiçbir koruma gevşetilmedi. İlk yük payı ~76 B.",
+        "pr": 1362
       },
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
@@ -6600,7 +6600,9 @@
     "2026-12-14 · rk-1…rk-5: Bora'nın taslaklarından çizilen bitmiş uygulama resimleri (docs/design/hedef-2026-12-14/) her ekranın tek hedefi olsun mu, işe «Σήμερα» ile mi başlansın? Evet derse: kural kurallar.md'ye (Bora onayıyla) ve her ekran işinin tarifine girer; bekçi önizlemeyi çizimin yanına koyar; bir seferde bir ekran. — 15 Aralık 2026: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten»; sağ kol bunu bu sorunun cevabı olarak okudu: çizimler hedef; rk-1 sirada, rk-2…rk-5 sırayla. Üç çalışma kuralı (tek hedef çizim, bekçinin yan yana karşılaştırması, bir seferde tek ekran) şimdilik iş tariflerinde; kurallar.md'ye bir sonraki /denetim'de Bora'nın onayıyla girer.",
     "2026-12-15 · rk-1 #1353: tarlaya giriş yasağı (REI) kırmızı dolgulu bloktan beyaz karta geçti; kalın kırmızı sol kenar ve kırmızı etiketle sayfadaki en güçlü kart (test ölçüyor). Bora önce/sonra resmine bakıp görünüşe son kararı verir.",
     "2026-12-22 · rk-1 (Bora): «ΚΟΠΗ ΣΗΜΕΡΑ» kartının başlık ve açıklama cümlesi («48 κλούβες · 37½ από ελεύθερα χωράφια», «Ρόκα 10½ όχι σίγουρα: … Ενημερώστε τον πελάτη πριν την κοπή») onaylı 9 metinde yok. Çizimdeki gibi kullanılsın mı? Cevaba kadar mevcut yazılar kalır. (Kart listesine geçiş Bora'nın 22 Aralık hedefi; ayrıca sorulmuyor.) → CEVAPLANDI 2026-12-22: Bora (sohbet, aynen): «Çizimdeki gibi olsun» (yunanca_metin_onay'a yazıldı; son cümle Bora'nın önceki seçimi «Ενημερώστε τον πελάτη πριν την κοπή»).",
-    "2026-12-22 · rk-1 (Bora): ΚΟΠΗ ΣΗΜΕΡΑ kartı başlığındaki «{free} από ελεύθερα χωράφια» sayısı nasıl sayılsın? Sağ kolun önerisi: siparişi olan ürünlerden, en az bir ekimi beklemesiz (bekleme süresi bitmiş/yok, bilinmeyen değil, REI yok) olanların kasaları. Bu «tarlada o kadar ürün var» demek değil, «bu siparişler beklemesiz tarladan karşılanabilir» demek. Bora'ya sohbette soruldu; cevaba kadar kart bu sayıyı göstermez."
+    "2026-12-22 · rk-1 (Bora): ΚΟΠΗ ΣΗΜΕΡΑ kartı başlığındaki «{free} από ελεύθερα χωράφια» sayısı nasıl sayılsın? Sağ kolun önerisi: siparişi olan ürünlerden, en az bir ekimi beklemesiz (bekleme süresi bitmiş/yok, bilinmeyen değil, REI yok) olanların kasaları. Bu «tarlada o kadar ürün var» demek değil, «bu siparişler beklemesiz tarladan karşılanabilir» demek. Bora'ya sohbette soruldu; cevaba kadar kart bu sayıyı göstermez.",
+    "2026-12-22 · rk-1 (Bora): «ΚΟΠΗ ΣΗΜΕΡΑ» çipi büyük harf mi? greek-register testi CSS'te uppercase kabul etmiyor; çip şimdilik küçük harf «Κοπή σήμερα». Küçük harf kalsın mı, yoksa bu tek çip için kural değişsin mi? Bora'ya sohbette soruldu.",
+    "2026-12-22 · rk-1 (Bora): «όχι σίγουρα» cümlesi çizimdeki gibi çekimli («η Ράχη…, στα Πευκάκια…») tarla adlarından otomatik kurulamıyor; takımın biçimi «{ürün} {adet} όχι σίγουρα: {tarla}: {neden}.» Ayrıca «{n} πελάτες», «{n} κλούβες» (sipariş edilen kasa; aynı müşteri telefonda ve Κλούβες'ta varsa iki kez sayılabilir, uygulamanın diğer toplamlarıyla aynı). Uygun mu? Bora'ya sohbette soruldu."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
@@ -6609,8 +6611,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-22",
-    "is": "rk-1 (4b)",
-    "sonuc": "PR #1359 birleşti (37935212c): bekçi 1 RED, sonra ONAY 66589084; CI yeşil; Codex temiz. Sonraki parça: tam ΚΟΠΗ ΣΗΜΕΡΑ kartı; açık soru Bora'da: «ελεύθερα χωράφια» tanımı. Bekçi notu: .cut-count .cut-list font-size ezilmiş (14 px), sonraki dilimde düzelt."
+    "is": "rk-1 (4b-2, 4b-3)",
+    "sonuc": "#1361 ve #1362 birleşti; sırada: e2e 4 shard bakım PR'ı (shard'lar 20 dk sınırına takılıyor), sonra satırları Σήμερα'dan kaldırma hazırlığı."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
