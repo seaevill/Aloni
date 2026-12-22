@@ -210,7 +210,10 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cut-num { display:flex; align-items:baseline; gap:var(--sp-4); }
 .cut-count .cut-list { font-size:var(--fs-16); font-weight:700; white-space:nowrap; }
 /* rk-1 (4b): the header of the cut block is the drawing's first card (docs/design/hedef-2026-12-14/img/simera.png): white, with a green tag. The tag is drawn, not a text node; the heading with the same words stays for a screen reader only. */
-.cut-card { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-12) var(--sp-12) var(--sp-8); margin:var(--sp-10) 0 var(--sp-16); }
+.cut-card { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-4) var(--sp-12); margin:var(--sp-10) 0 var(--sp-2); }
+.cut-card .cut-title { padding-block:var(--sp-14) var(--sp-4); }   /* the text stays under the tag also when it is three lines */
+.cut-card .cut-count { padding-block:0; border-block:var(--sp-4) solid transparent; background-clip:padding-box; }   /* the 56 px target stays; the dark fill is 48 px, so it has air inside a card that may not grow (first screen, the «＋» walk) */
+.cut-card .cut-count strong { font-size:var(--fs-20); }   /* air inside the 48 px fill too */
 .cut-card::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--green); color:var(--white); }
 .cut-card h2 { top:0; }   /* screen-reader heading: it sits where its drawn twin (the tag) is, above the note */
 .cut-card .cut-note { margin-bottom:0; }

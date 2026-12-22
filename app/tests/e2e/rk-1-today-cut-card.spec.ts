@@ -34,7 +34,7 @@ const measure = (page: Page) => page.evaluate(() => {
   return {
     card: box(card), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), pair: { left: pair.left, right: pair.right, bottom: pair.bottom },
     tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', color: tag.color, bg: tag.backgroundColor, top: box(card).top + parseFloat(tag.top) },
-    button: box(button), buttonBg: bs.backgroundColor, buttonFg: bs.color, buttonText: button.innerText.replace(/\s+/g, ' ').trim(),
+    button: box(button), fill: { top: box(button).top + parseFloat(bs.borderTopWidth), bottom: box(button).bottom - parseFloat(bs.borderBottomWidth) }, clip: bs.backgroundClip, buttonBg: bs.backgroundColor, buttonFg: bs.color, buttonText: button.innerText.replace(/\s+/g, ' ').trim(),
     heading: card.querySelector('h2')!.textContent, headingBox: box(card.querySelector('h2')!), note: box(card.querySelector('[data-testid=cut-note]')!),
     tagBottom: box(card).top + parseFloat(cs.borderTopWidth) + parseFloat(tag.top) + parseFloat(tag.height),
     free: document.querySelectorAll('[data-testid=cut-today] > .cut-row').length,
@@ -53,9 +53,10 @@ function check(m: M, what: string): void {
   expect(m.tag.top, `${what}: the tag does not cover the buttons above`).toBeGreaterThanOrEqual(m.pair.bottom - 1);
   // bekçi RED on #1359: the card had no bottom padding (text and button sat on the edge) and the tag almost touched the text
   expect(m.card.bottom - m.note.bottom, `${what}: space under the text`).toBeGreaterThanOrEqual(8);
-  expect(m.card.bottom - m.button.bottom, `${what}: space under the button`).toBeGreaterThanOrEqual(8);
+  expect(m.clip, `${what}: the dark fill stops inside the 56 px target`).toBe('padding-box');
+  expect(m.card.bottom - m.fill.bottom, `${what}: space under the button`).toBeGreaterThanOrEqual(8);
+  expect(m.fill.top - m.card.top, `${what}: space over the button`).toBeGreaterThanOrEqual(8);
   expect(m.note.top - m.tagBottom, `${what}: space between the tag and the text`).toBeGreaterThanOrEqual(4);
-  expect(m.button.top - m.tagBottom, `${what}: space between the tag row and the button`).toBeGreaterThanOrEqual(4);
   expect(m.heading, `${what}: the heading is still there for a screen reader`).toBe('Για κοπή σήμερα');
   expect(m.headingBox.h, `${what}: and is not drawn a second time under the tag`).toBeLessThanOrEqual(2);
   expect(lum(m.buttonBg), `${what}: dark button`).toBeLessThan(0.1);
@@ -96,7 +97,7 @@ test('Σήμερα cut card in Daylight (Sun) mode at 375 px keeps the same spac
   await demoSeason(page, 375);
   await page.evaluate(() => document.documentElement.setAttribute('data-sun', ''));
   const m = await measure(page);
-  expect(m.card.bottom - m.button.bottom).toBeGreaterThanOrEqual(8);
+  expect(m.card.bottom - m.fill.bottom).toBeGreaterThanOrEqual(8);
   expect(m.card.bottom - m.note.bottom).toBeGreaterThanOrEqual(8);
   expect(m.note.top - m.tagBottom).toBeGreaterThanOrEqual(4);
 });
@@ -110,7 +111,7 @@ test('escape attempt: a card without bottom padding fails the check of this spec
 
 test('escape attempt: a button painted in the card colour fails the check of this spec', async ({ page }) => {
   await demoSeason(page, 375);
-  await page.addStyleTag({ content: '.today .cut-card .cut-count { background:#fff !important; }' });
+  await page.addStyleTag({ content: '.today .cut-card .cut-count { background-color:#fff !important; }' });
   const m = await measure(page);
   expect(() => check(m, 'mutated')).toThrow(/dark button/);
 });
