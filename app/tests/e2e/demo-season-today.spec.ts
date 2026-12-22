@@ -33,7 +33,7 @@ test('season Demo: each Σήμερα count opens its source, and the totals agre
       const others = groups.filter((g) => g.head !== 'Χωρίς αναμονή').reduce((a, g) => a + g.rows, 0);
       expect(groups.length, `${id}: the sheet has its groups`).toBeGreaterThan(0);
       expect(String(free), `${id}: free plantings in the source`).toBe(number);
-      if (others > 0) expect(await page.getByTestId('cut-today').getByTestId('today-held').innerText(), `${id}: held plantings in the source`).toContain(String(others));
+      if (others > 0) expect(await sheet.getByTestId('today-held').innerText(), `${id}: held plantings in the source`).toContain(String(others));
     } else expect(await sheet.innerText(), `${id}: the source shows ${number}`).toContain(number);
     await close();
   }

@@ -5,6 +5,7 @@ import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 import { rowsOf } from './helpers/refuse-write';
 import { Count } from './helpers/tap-count';
+import { closeCutList, openCutList } from './helpers/cut-list';
 
 // dv-24 (PLAN §6 S15): every FREE row of the Κοπή block on Σήμερα has a «Κοπή» button that opens the harvest form with that planting already chosen. Waiting (PHI), re-entry (REI), unknown («άγνωστο») and planned
 // plantings have no such button, and the form never preselects a planting that is not free at the moment it opens (a stale button, an unreadable table). The worker and the destination are still picked by hand.
@@ -26,10 +27,12 @@ async function seasonDemo(page: Page, table?: string): Promise<void> {
   await loadDemoAndSettle(page, 'demo-season-load');
   await goTab(page, 'today');
   await expect(page.getByTestId('cut-today')).toBeVisible();
-  await expect(page.getByTestId('cut').first()).toBeVisible();
+  await expect((await openCutList(page)).getByTestId('cut').first()).toBeVisible();
 }
-const freeRows = (page: Page) => page.locator('[data-testid="cut"][data-state="free"]');
-const goBtn = (page: Page) => page.getByTestId('cut-harvest');
+// rows and buttons are the «Λίστα κοπής» sheet's (seasonDemo leaves it open)
+const inList = (page: Page) => page.getByTestId('sheet-cut');
+const freeRows = (page: Page) => inList(page).locator('[data-testid="cut"][data-state="free"]');
+const goBtn = (page: Page) => inList(page).getByTestId('sheet-cut-harvest');
 const pressedChips = (page: Page) => page.locator('[data-testid="harvest-chip"][aria-pressed="true"]');
 /** The form for the first free row; returns the row's text so the test can compare it with what the form says it chose. */
 const openFromFirstFreeRow = async (page: Page): Promise<{ crop: string; parcel: string }> => {
@@ -56,12 +59,11 @@ test('only a free row has «Κοπή»; held, re-entry and unknown rows have non
   expect(free, 'the Demo has free rows').toBeGreaterThan(0);
   await expect(goBtn(page)).toHaveCount(free);
   await expect(goBtn(page).first()).toHaveText('Κοπή');
-  expect((await goBtn(page).first().boundingBox())!.height).toBeGreaterThanOrEqual(56);
-  await page.getByTestId('today-held').click();   // open the held group: the rows that are waiting, unknown or under re-entry
-  const held = page.locator('[data-testid="cut-held-group"] [data-testid="cut"]');
+  expect((await goBtn(page).first().boundingBox())!.height).toBeGreaterThanOrEqual(56 - 0.1);   // WebKit/Chromium report 55.99997 for the sheet's button (same tolerance as rk-1-cut-sheet-harvest)
+  const held = inList(page).locator('[data-testid="cut"]:not([data-state="free"])');   // waiting, unknown or under re-entry
   expect(await held.count(), 'the Demo has held rows').toBeGreaterThan(0);
-  await expect(page.locator('[data-testid="cut-held-group"] [data-testid="cut-harvest"]')).toHaveCount(0);
-  for (let i = 0; i < await held.count(); i += 1) await expect(held.nth(i).locator('xpath=..').getByTestId('cut-harvest'), 'held row ' + i).toHaveCount(0);
+  await expect(inList(page).locator('.cut-row > [data-testid="cut"]:not([data-state="free"])')).toHaveCount(0);
+  for (let i = 0; i < await held.count(); i += 1) await expect(held.nth(i).locator('xpath=..').getByTestId('sheet-cut-harvest'), 'held row ' + i).toHaveCount(0);
   for (let i = 0; i < await goBtn(page).count(); i += 1) await expect(goBtn(page).nth(i).locator('xpath=..').getByTestId('cut'), 'button ' + i).toHaveAttribute('data-state', 'free');
 });
 
@@ -89,8 +91,9 @@ test('«Κοπή» opens the harvest form with exactly that planting chosen; the
 
 test('the owner records a harvest in at most 6 taps from the cut row (the old way is one more than that)', async ({ page }) => {
   await seasonDemo(page);
+  await closeCutList(page);
   const c = new Count(page);
-  await c.tap(goBtn(page).first());
+  await c.tap(page.getByTestId('cut-harvest').first());   // a task cost counted FROM Σήμερα: it stays on Σήμερα's row until the first-screen contract moves
   await c.type(page.getByTestId('harvest-crates'), '12');
   await c.tap(page.getByTestId('harvest-cutby-option').first(), true);
   await c.tap(page.getByTestId('harvest-dest-store'), true);

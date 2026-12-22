@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { openCutList } from './helpers/cut-list';
 
 // hata-46: the plantings listed in a crop's sheet on Σήμερα used to look like rows and do nothing. A row is a real button (44 px) that opens the SAME planting sheet the crop page opens
 // (field, area, status); Back or close returns to the crop sheet, and one more close to Σήμερα. The plain Demo's plantings have a typed area (no «unknown»).
@@ -23,7 +24,7 @@ async function toToday(page: Page, lang: L, season: boolean): Promise<void> {
     await page.locator('nav.tabs [data-tab="today"]').click();
   } else await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
-  await page.getByTestId('cut').filter({ hasText: SPINACH[lang] }).first().click();
+  await (await openCutList(page)).getByTestId('cut').filter({ hasText: SPINACH[lang] }).first().click();
   await expect(page.getByTestId('sheet-crop')).toBeVisible();
 }
 
@@ -59,7 +60,7 @@ for (const season of [false, true]) {
       await expect(page.getByTestId('sheet-crop')).toBeVisible();
       await page.getByTestId('sheet-close').click();                                              // and one more close leaves for Σήμερα
       await expect(page.getByTestId('sheet-crop')).toHaveCount(0);
-      await expect(page.getByTestId('cut').first()).toBeVisible();
+      await expect((await openCutList(page)).getByTestId('cut').first()).toBeVisible();
     });
   }
 }

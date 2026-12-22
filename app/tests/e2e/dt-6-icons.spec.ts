@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { goTab, openSettings, openWorkerView } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { fixClock } from './helpers/clock';
+import { openCutList } from './helpers/cut-list';
 
 // dt-6: one icon, one meaning (design council findings 56, 57, 58, 65, 67), Demo farm, 375 px.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -53,8 +54,9 @@ test('58: every row of Άλλα has its own icon (no two rows share a drawing)',
 
 test('65: «Πηγή: υπογεγραμμένη ετικέτα» is said once on Σήμερα, not under every card', async ({ page }) => {
   await demo(page);
-  expect(await page.getByTestId('cut-source').count()).toBeLessThanOrEqual(1);
-  expect(await page.locator('[data-testid="cut"] [data-testid="cut-source"]').count()).toBe(0);
+  const list = await openCutList(page);
+  expect(await list.getByTestId('cut-source').count()).toBeLessThanOrEqual(1);
+  expect(await list.locator('[data-testid="cut"] [data-testid="cut-source"]').count()).toBe(0);
 });
 
 test('67: the Ταμείο note is a quiet note (not the amber error box) and «+ Έσοδο» / «+ Έξοδο» are not two identical primaries', async ({ page }) => {

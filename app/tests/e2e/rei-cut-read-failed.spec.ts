@@ -3,6 +3,7 @@ import { fixClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings, openWorkerView } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
+import { openCutList } from './helpers/cut-list';
 
 // hata-130 (safety rule 1): Σήμερα and the worker's page drew the cut lines and the re-entry (REI) lines from `rows ?? []`. When the phone could not READ the spray rows, their planting links or the
 // label values, every field looked «free to cut» and no re-entry line was drawn at all. Like hata-128/129 this makes the browser refuse every read of ONE table, from the test side only
@@ -37,8 +38,8 @@ for (const table of TABLES) {
     await brk(page);
     await goTab(page, 'more'); await goTab(page, 'today');
     await expect(page.getByTestId('cut-today')).toBeVisible();
-    await expect(page.getByTestId('cut').first()).toBeVisible();
-    const rows = page.getByTestId('cut');
+    await expect((await openCutList(page)).getByTestId('cut').first()).toBeVisible();
+    const rows = page.getByTestId('cut');   // the whole page: the list's rows and any row still on Σήμερα
     for (let i = 0; i < await rows.count(); i += 1) await expect(rows.nth(i), 'cut row ' + i).not.toHaveAttribute('data-state', 'free');
     await expect(page.getByTestId('cut-line').filter({ hasText: 'ελεύθερη' })).toHaveCount(0);
     await expect(page.getByTestId('num-cut').locator('strong')).toHaveText('— άγνωστο');   // hata-131: «0» would read as «nothing to cut»

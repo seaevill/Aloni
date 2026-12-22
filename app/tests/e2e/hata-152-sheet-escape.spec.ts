@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { openCutList } from './helpers/cut-list';
 
 // hata-152: two DetailSheets open one inside the other (a planting sheet and the weather sheet its «Καιρός ›» row opens) both listened to Escape on the window, so one key press closed both. Only the topmost sheet answers;
 // the second Escape closes the one below. A single open sheet still closes on Escape (two different screens), and with no sheet open Escape does nothing.
@@ -19,7 +20,7 @@ async function loadSeason(page: Page): Promise<void> {
 
 test('planting sheet → «Καιρός ›»: Escape closes only the weather sheet, the second Escape the planting sheet, the focus goes back to the opener', async ({ page }) => {
   await loadSeason(page);
-  const cut = page.getByTestId('cut').first();
+  const cut = (await openCutList(page)).getByTestId('cut').first();
   await cut.focus();
   await page.keyboard.press('Enter');
   const rows = page.getByTestId('sheet-crop').locator('button.ds-row');
@@ -48,7 +49,7 @@ test('one sheet open: Escape closes it (a job sheet and a crop sheet)', async ({
   await expect(page.getByTestId('sheet-job').locator('h2')).toBeFocused();
   await page.keyboard.press('Escape');
   await expect(page.getByTestId('sheet-job')).toHaveCount(0);
-  const cut = page.getByTestId('cut').first();
+  const cut = (await openCutList(page)).getByTestId('cut').first();
   await cut.focus();
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('sheet-crop').locator('h2')).toBeFocused();

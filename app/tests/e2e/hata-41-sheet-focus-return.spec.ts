@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { tapFirstCutRow } from './helpers/cut-list';
 
 // hata-41: the shared DetailSheet did not give the focus back to the element that opened it when it closed (keyboard and screen-reader users were dropped on the page). Every way of closing
 // (the ✕, the scrim, Escape, the browser's Back) now returns the focus to the opener; a sheet opened from a sheet returns step by step; an opener that is gone sends the focus to the page's heading
@@ -98,7 +99,7 @@ test('the opener is gone: the focus goes to the page heading or main, never to <
 // the planting sheet is closed (the crop sheet comes back, its row is not drawn yet), the user taps the box, and the held frames are released.
 test('a late focus-return frame does not take the focus from a box the user moved to', async ({ page }) => {
   await loadSeason(page, true);
-  await page.getByTestId('cut').first().click();
+  await tapFirstCutRow(page);
   await page.getByTestId('sheet-crop').locator('button.ds-row').first().click();
   await expect(page.getByTestId('planting')).toBeVisible();
   await hold(page);

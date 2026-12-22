@@ -4,6 +4,7 @@ import { setup } from './helpers/farm';
 import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { openCutList } from './helpers/cut-list';
 
 // dv-38a (Bora, 2026-12-01: «Aslında bu. tasarım çok güzel modern ve şık duruyor»): Σήμερα takes the mockup's richness. The weather card is four tiles (icon, value, caption) and ONE row of five days;
 // every Κοπή row starts with the crop's drawing and its status chip with a drawn icon. Visual only: the same values, the same states.
@@ -43,8 +44,7 @@ for (const width of [320, 375]) {
 
     test('every Κοπή row starts with the crop drawing (32 px) and carries its status chip with a drawn icon', async ({ page }) => {
       await seasonToday(page);
-      await page.getByTestId('today-held').click();   // the held rows sit behind one count row
-      const rows = page.getByTestId('cut');
+      const rows = (await openCutList(page)).getByTestId('cut');
       const n = await rows.count();
       expect(n).toBeGreaterThan(2);
       const tones = new Set<string>();

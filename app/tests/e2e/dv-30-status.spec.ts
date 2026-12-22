@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { closeCutList, openCutList } from './helpers/cut-list';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -51,14 +52,14 @@ test('Demo: every status on Σήμερα, Φυτά and Αποθήκη has an ico
   await loadDemoAndSettle(page, 'demo-season-load');
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('cut-today')).toBeVisible();
-  await page.getByTestId('today-held').click();
-  const rows = await page.getByTestId('cut').evaluateAll((els) => els.map((e) => ({ state: e.getAttribute('data-state') ?? '', status: e.querySelector('[data-testid=cut-line] [data-status]')?.getAttribute('data-status') ?? '', word: (e.querySelector('[data-testid=cut-line]')?.textContent ?? '').trim() })));
+  const rows = await (await openCutList(page)).getByTestId('cut').evaluateAll((els) => els.map((e) => ({ state: e.getAttribute('data-state') ?? '', status: e.querySelector('[data-testid=cut-line] [data-status]')?.getAttribute('data-status') ?? '', word: (e.querySelector('[data-testid=cut-line]')?.textContent ?? '').trim() })));
   expect(rows.length).toBeGreaterThan(0);
   for (const r of rows) {
     expect(r.status, `state ${r.state}`).toBe({ free: 'ready', from: 'hold', unknown: 'unknown' }[r.state]);
     if (r.state === 'unknown') expect(r.word, 'an unknown wait never wears the word of a free one').not.toBe(rows.find((x) => x.state === 'free')?.word ?? '');   // the word itself («Λείπει αναμονή») is the app's existing wording: not changed here, see «Wording for Bora» in the PR
   }
-  expectThreeCues(await shapes(page, 'main'), 'Σήμερα');
+  expectThreeCues(await shapes(page, 'body'), 'Σήμερα + Λίστα κοπής');   // the whole page: the list's chips and any chip still on Σήμερα
+  await closeCutList(page);
   await goTab(page, 'crops');
   await expect(page.getByTestId('crop-open').first()).toBeVisible();
   expectThreeCues(await shapes(page, 'main'), 'Φυτά');

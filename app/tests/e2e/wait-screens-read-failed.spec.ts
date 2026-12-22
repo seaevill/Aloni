@@ -4,6 +4,7 @@ import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 import { closeSheetAndSettle } from './helpers/sheet';
+import { openCutList } from './helpers/cut-list';
 
 // hata-132 (safety rule 1): the waiting-period sheet and the field and crop pages drew «free» / «no waiting period» from `rows ?? []` when the phone could not READ the spray rows, their planting links or the label values.
 // Like hata-128..131 the browser refuses every read of ONE table, from the test side only (the app has no hook); the screens must say «άγνωστο» (the existing wording), never «free». Every test first checks that a SUCCESSFUL read says no «άγνωστο».
@@ -72,8 +73,8 @@ for (const table of TABLES) {
 
     test('«Αναμονή» sheet (from the cut card): says «unknown», no «over» chip, no «not sprayed»', async ({ page }) => {
       await seasonDemo(page, table);
-      await page.getByTestId('cut-held-group').locator('summary').click();   // the waiting and unknown rows sit behind one fold while free ones exist
-      const waiting = page.locator('[data-testid="cut"][data-state="from"]:visible');   // a card with a running wait (the free ones have no sheet)
+      let list = await openCutList(page);
+      const waiting = list.locator('[data-testid="cut"][data-state="from"]:visible');   // a card with a running wait (the free ones have no sheet)
       await expect(waiting.first()).toBeVisible();
       await waiting.first().click();
       await expect(page.getByTestId('sheet-wait')).toBeVisible();
@@ -81,9 +82,10 @@ for (const table of TABLES) {
       await page.getByTestId('sheet-wait').getByRole('button').first().click();
       await brk(page);
       await goTab(page, 'more'); await goTab(page, 'today');
-      await expect(page.getByTestId('cut').first()).toBeVisible();
-      await expect(page.getByTestId('cut').first()).toHaveAttribute('data-state', 'unknown');
-      await page.getByTestId('cut').first().click();
+      list = await openCutList(page);
+      await expect(list.getByTestId('cut').first()).toBeVisible();
+      await expect(list.getByTestId('cut').first()).toHaveAttribute('data-state', 'unknown');
+      await list.getByTestId('cut').first().click();
       const sheet = page.getByTestId('sheet-wait');
       await expect(sheet).toBeVisible();
       await expect(sheet.locator('.ds-chip')).toContainText('Αναμονή: άγνωστη');

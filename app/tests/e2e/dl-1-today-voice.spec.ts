@@ -3,6 +3,7 @@ import { iphone } from './helpers/iphone';
 import { openOrders, openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { openCutList } from './helpers/cut-list';
 
 // dl-1 (1/10), docs/i18n/VOICE.md §2 rows 1–6: Σήμερα speaks in sentences. The Κοπή block says what the app does NOT know («Αν είναι ώριμες, δεν το ξέρουμε»), the held count says what it counts,
 // the loads line is a sentence with a subject. el, tr and en together; the 7-day tile (on Παραγγελίες since dv-11) says «cut» and whose records it counts.
@@ -47,8 +48,8 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     expect((await place()).under, 'escape attempt: a line pushed up into the tag is measured as such').toBeLessThan(4);
     await moved.evaluate((e) => (e as Element).remove());
     expect(await page.locator('[data-testid="cut-today"]').getByTestId('cut-note').count(), 'one line, inside the Κοπή block').toBe(1);
-    await expect(page.getByTestId('today-held').locator('.badge')).toHaveText(t.held);
     await expect(page.getByTestId('loads-line')).toHaveText(t.loads);
+    await expect((await openCutList(page)).getByTestId('today-held').locator('.badge')).toHaveText(t.held);
   });
 
   test(`Παραγγελίες (${lang}): the 7-day tile says what was cut and whose records are counted`, async ({ page }) => {
@@ -67,7 +68,7 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     expect(m.sw, 'no horizontal scroll at 320 px').toBeLessThanOrEqual(m.cw);
     expect(m.line).toBeGreaterThanOrEqual(56);
     expect(m.line).toBeLessThanOrEqual(72);
-    const badge = (await page.getByTestId('today-held').locator('.badge').boundingBox())!;
+    const badge = (await (await openCutList(page)).getByTestId('today-held').locator('.badge').boundingBox())!;
     expect(badge.x + badge.width, 'the held badge stays inside the screen').toBeLessThanOrEqual(320);
   });
 }

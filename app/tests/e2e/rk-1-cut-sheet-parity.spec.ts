@@ -157,6 +157,26 @@ test('escape attempt: no held or unknown row of the sheet reads «ελεύθερ
   }
 });
 
+// rk-1 (4c-1): the other tests now read the rows in the sheet, so until the rows leave Σήμερα this pins what only Σήμερα's rows have: their own «Κοπή» buttons and row taps. Goes with those rows.
+test('while the rows are still on Σήμερα: only its free rows have «Κοπή» (same names as in the sheet), a waiting one opens its wait, a free one its crop', async ({ page }) => {
+  await load(page, 'signed');
+  const block = page.getByTestId('cut-today');
+  const free = block.locator('[data-testid="cut"][data-state="free"]');
+  const names = (root: Locator, id: string) => root.getByTestId(id).evaluateAll((els) => els.map((e) => e.getAttribute('aria-label') ?? '').sort());
+  await expect(block.getByTestId('cut-harvest')).toHaveCount(await free.count());
+  await expect(block.locator('.cut-row > [data-testid="cut"]:not([data-state="free"])')).toHaveCount(0);
+  const onToday = await names(block, 'cut-harvest');
+  expect(onToday.length).toBeGreaterThan(0);
+  expect(await names(await openList(page), 'sheet-cut-harvest')).toEqual(onToday);
+  await page.getByTestId('sheet-close').click();
+  await free.first().click();
+  await expect(page.getByTestId('sheet-crop')).toBeVisible();
+  await page.getByTestId('sheet-close').click();
+  await page.getByTestId('today-held').click();
+  await block.locator('[data-testid="cut"][data-state="from"]').first().click();
+  await expect(page.getByTestId('sheet-wait')).toBeVisible();
+});
+
 for (const width of [320, 375]) {
   test(`the sheet with all its rows does not scroll sideways at ${width} px`, async ({ page }) => {
     await load(page, 'signed', width);

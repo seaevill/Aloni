@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { setup, spray } from './helpers/farm';
 import { iphone } from './helpers/iphone';
+import { openCutList, tapFirstCutRow } from './helpers/cut-list';
 
 // The waiting ring: a RUNNING wait (signed label) shows days left and percent elapsed; an UNKNOWN wait (unsigned label) shows no ring and says why; both open the «Αναμονή» sheet from the cut card.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -12,7 +13,7 @@ test('signed label: the cut card has a small ring; its sheet shows the big ring,
   await spray(page);
   await page.getByTestId('spray-save').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  const card = page.getByTestId('cut').first();
+  const card = (await openCutList(page)).getByTestId('cut').first();
   await expect(card).toHaveAttribute('data-state', 'from');
   if (process.env.SHOTS) await page.screenshot({ path: '../docs/design/compare/sprint/cc-wait-card.png' });
   const small = card.getByTestId('wait-ring');
@@ -49,7 +50,7 @@ test('unsigned label: no ring anywhere; the sheet says why the wait is unknown a
   await spray(page);
   await page.getByTestId('spray-save').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  const card = page.getByTestId('cut').first();
+  const card = (await openCutList(page)).getByTestId('cut').first();
   await expect(card).toHaveAttribute('data-state', 'unknown');
   await expect(card.getByTestId('wait-ring')).toHaveCount(0);
   await card.click();
@@ -63,13 +64,13 @@ test('a card that is free to cut opens its crop, not the wait sheet; the wait sh
   await iphone(page);
   await setup(page, true);
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('cut').first().click();
+  await tapFirstCutRow(page);
   await expect(page.getByTestId('sheet-crop')).toBeVisible();
   await page.getByTestId('sheet-close').click();
   await spray(page);
   await page.getByTestId('spray-save').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('cut').first().click();
+  await tapFirstCutRow(page);
   await expect(page.getByTestId('sheet-wait')).toBeVisible();
   await expect.poll(() => page.evaluate(() => location.hash)).toContain('/sheet/wait/');
   await page.reload();
@@ -83,7 +84,7 @@ test('unknown wait names the product and its cause, and the button opens the pro
   await spray(page);
   await page.getByTestId('spray-save').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('cut').first().click();
+  await tapFirstCutRow(page);
   const sheet = page.getByTestId('sheet-wait');
   await expect(sheet).toBeVisible();
   if (process.env.SHOTS) {                                                              // SHOTS=before / after: the toast gone, the sheet scrolled to its last row
@@ -124,7 +125,7 @@ async function openWaitSheet(page: Page, signed: boolean, shot: string) {
     await page.reload();
   }
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('cut').first().click();
+  await tapFirstCutRow(page);
   const sheet = page.getByTestId('sheet-wait');
   await expect(sheet).toBeVisible();
   if (process.env.SHOTS) {
