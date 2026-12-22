@@ -97,8 +97,9 @@ const lineText = (l: CutLine): string => (l.state === 'from' ? t(LINE.from.key, 
 /** «Κοπή σήμερα»: one line per growing planting (green free, red waiting until a date, amber waiting period missing); a parcel with nothing growing says so. */
 type Rings = ReadonlyMap<string, { daysLeft: number; percent: number } | undefined>;
 /** The button's name for a screen reader: «Κοπή · crop · field» (existing texts only; the visible text stays «Κοπή»). */
-export const cutName = (crop: string, parcel: string): string => [t('ui.today.cutBtn'), t('spray.planting', { crop, parcel })].join(' · ');
-function CutRow({ l, rings, harvests, slug, onCut }: { l: CutToday['lines'][number]; rings: Rings; harvests: readonly Row[]; slug: string; onCut?: (plantingId: string) => void }) {
+const cutName = (crop: string, parcel: string): string => [t('ui.today.cutBtn'), t('spray.planting', { crop, parcel })].join(' · ');
+// rk-1 (4b-3): ONE row for Σήμερα and for the «Κοπή» sheet, so nothing a row says can be missing from the sheet when the rows leave Σήμερα.
+export function CutRow({ l, rings, harvests, slug, onCut, cutTestId = 'cut-harvest' }: { l: CutToday['lines'][number]; rings: Rings; harvests: readonly Row[]; slug: string; onCut?: (plantingId: string) => void; cutTestId?: string }) {
   const ring = rings.get(l.id);
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
   const last = l.state === 'free' ? lastHarvestOf(l.id, harvests) : undefined;   // dv-8: the free row says when this planting was last cut and how many crates (only from the logged harvests)
@@ -118,7 +119,7 @@ function CutRow({ l, rings, harvests, slug, onCut }: { l: CutToday['lines'][numb
     </button>
   );
   // dv-24: a FREE row (no wait, no re-entry line; the caller passes `onCut` only for those) has a «Κοπή» button that opens the harvest form with this planting chosen. The form re-checks it when it opens.
-  return onCut && l.state === 'free' && l.rei === undefined ? <div class="cut-row">{row}<button type="button" class="btn secondary cut-go" data-testid="cut-harvest" aria-label={cutName(l.crop, l.parcel)} onClick={() => onCut(l.id)}>{t('ui.today.cutBtn')}</button></div> : row;
+  return onCut && l.state === 'free' && l.rei === undefined ? <div class="cut-row">{row}<button type="button" class="btn secondary cut-go" data-testid={cutTestId} aria-label={cutName(l.crop, l.parcel)} onClick={() => onCut(l.id)}>{t('ui.today.cutBtn')}</button></div> : row;
 }
 
 /** Σήμερα → «Κοπή»: the rows that need attention (waiting period running, unknown) come FIRST and are never folded; many «free to cut» rows fold into one line that opens on a tap. Presentation only: same rows, same states. */

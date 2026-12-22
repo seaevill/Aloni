@@ -1,12 +1,11 @@
 import { TargetBlock } from './TargetBlock';
-import { formatDate, t } from '../i18n';
+import { formatDate, t, tn } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
 import { cropSummary, harvestTable, type HarvestLine } from '../summary/drill';
 import { cutToday, cutFreeWhy } from '../summary/cutlist';
 import { reiByParcel, reiToday } from '../summary/rei';
-import { reiWhen } from './ReiLines';
 import { dayOf } from '../summary/today';
-import { athensDayOfInstant, instantOf } from '../spray/time';
+import { instantOf } from '../spray/time';
 import { athensToday } from '../plantings/planting';
 import { StatTile } from './ds/DataViz';
 import { CropIcon } from './illustrations/crops/CropIcon';
@@ -16,7 +15,8 @@ import { ListRow } from './ds/Surfaces';
 import { nameOf, retry } from './screens';
 import { ErrorState } from './states';
 import { cutRequest, openSheet, openSheetFrom } from './nav';
-import { cutName } from './Today';
+import { CutRow } from './Today';
+import { runningSince, waitRing } from '../summary/wait';
 import { openCropSheet } from './TodaySheetsLazy';
 import type { SheetProps } from './sheets';
 import { anyFailed, useRows, type Rows } from './useRows';
@@ -92,27 +92,30 @@ export function CutSheet({ close }: SheetProps) {
   const ct = cutToday(live(parcels.rows), live(plantings.rows), links.rows ?? [], sprays.rows ?? [], (id) => nameOf((crops.rows ?? []).find((c) => c.id === id) ?? {}), now, labels.rows ?? [], reiByParcel(reiLines), unreadable);
   const free = ct.lines.filter((l) => l.state === 'free' && !l.rei); const reiHeld = ct.lines.filter((l) => l.state === 'free' && l.rei);
   const wait = ct.lines.filter((l) => l.state === 'from'); const unknown = ct.lines.filter((l) => l.state === 'unknown');   // hata-50: a free planting on a field with a re-entry line is listed under the re-entry heading, not «Χωρίς αναμονή»
-  const loaded = answered(parcels, plantings, crops, links, sprays, labels); const bad = unreadable || parcels.failed;
-  const group = (head: string, why: string, rows: typeof ct.lines, trailing: (l: (typeof ct.lines)[number]) => string) => loaded && rows.length > 0 && (
+  const harvests = useRows('job_harvest');
+  const loaded = answered(parcels, plantings, crops, links, sprays, labels, harvests); const bad = unreadable || parcels.failed;
+  const rings = new Map(wait.map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
+  const held = [...reiHeld, ...wait, ...unknown];   // the same rows as Σήμερα's fold; its count, source line and «no planting» line are said here too
+  const empty = `${ct.noPlanting.map((p) => nameOf(p)).join(' · ')}: ${t('cut.none')}`;
+  // rk-1 (4a): only a FREE planting records a cut from here (CutRow gives no button to a waiting, unknown or re-entry row), and none when a table could not be read
+  const onCut = bad ? undefined : (id: string) => { close(); cutRequest.value = id; };
+  const group = (head: string, why: string, rows: typeof ct.lines, note?: preact.ComponentChildren) => loaded && rows.length > 0 && (
     <section data-testid="sheet-group">
-      <h3>{head}</h3>{why !== '' && <p class="ds-muted">{why}</p>}
-      {rows.map((l) => {
-        const row = <ListRow key={l.id} heading={l.crop} meta={l.parcel} trailing={<strong>{trailing(l)}</strong>} onClick={() => openCropSheet(plantings.rows?.find((p) => p.id === l.id)?.crop_id)} />;
-        // rk-1 (4a): only a FREE planting (no wait, not unknown, no re-entry line, every table read) records a cut from here; the same rule as the row on Σήμερα (dv-24)
-        if (bad || l.state !== 'free' || l.rei !== undefined) return row;
-        return <div class="sheet-cut-row" key={l.id}>{row}<button type="button" class="btn secondary" data-testid="sheet-cut-harvest" aria-label={cutName(l.crop, l.parcel)} onClick={() => { close(); cutRequest.value = l.id; }}>{t('ui.today.cutBtn')}</button></div>;
-      })}
+      <h3>{head}</h3>{why !== '' && <p class="ds-muted">{why}</p>}{note}
+      {rows.map((l) => <CutRow key={l.id} l={l} rings={rings} harvests={harvests.rows ?? []} slug={String((crops.rows ?? []).find((c) => c.id === l.cropId)?.slug ?? '')} onCut={onCut} cutTestId="sheet-cut-harvest" />)}
     </section>
   );
   return (
     <DetailSheet heading={t('ui.sheet.cut')} icon={<Icon name="sickle" />} onClose={close} testid="sheet-cut">
       {!loaded && <Loading />}
-      {bad && <Bad />}
+      {(bad || harvests.failed) && <Bad />}   {/* lp-9: an unread harvest log takes the «last cut» lines away; say so. It is no part of the gate, so «Κοπή» stays */}
       {loaded && !bad && ct.lines.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.cut.none')}</p>}
-      {group(t('ui.sheet.cut.free'), cutFreeWhy(free) ? t('ui.sheet.cut.free.why') : '', free, () => '')}
-      {group(t('rei.today.aria'), '', reiHeld, (l) => (l.rei ? reiWhen(l.rei, t) : ''))}
-      {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait, (l) => formatDate(athensDayOfInstant(l.at)))}
-      {group(t('ui.sheet.cut.unknown'), t('ui.sheet.cut.unknown.why'), unknown, () => t('ui.unknown'))}
+      {group(t('ui.sheet.cut.free'), cutFreeWhy(free) ? t('ui.sheet.cut.free.why') : '', free)}
+      {loaded && held.length > 0 && <p data-testid="today-held"><span class={wait.length + reiHeld.length > 0 ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', held.length)}</span></p>}
+      {group(t('rei.today.aria'), '', reiHeld)}
+      {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait, wait.some((l) => l.source !== 'manual') && <small class="ds-muted" data-testid="cut-source">{t('cut.source.label')}</small>)}
+      {group(t('ui.sheet.cut.unknown'), t('ui.sheet.cut.unknown.why'), unknown)}
+      {loaded && !parcels.failed && !plantings.failed && ct.noPlanting.length > 0 && <p class="ds-muted" data-testid="cut-empty">{empty}</p>}
     </DetailSheet>
   );
 }

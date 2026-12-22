@@ -37,8 +37,9 @@ test('«Κοπή σήμερα» sheet: a planting on a field with a re-entry lin
   const sheet = page.getByTestId('sheet-cut');
   await expect(sheet).toBeVisible();
   await expect(sheet.locator('h3', { hasText: 'Επανείσοδος στα χωράφια' })).toBeVisible();   // the sheet draws its groups as the tables load
-  const groups = await sheet.locator('[data-testid="sheet-group"]').evaluateAll((els) => els.map((el) => ({ head: el.querySelector('h3')?.textContent ?? '', rows: [...el.querySelectorAll('.ds-row')].map((r) => r.textContent ?? '') })));
+  const groups = await sheet.locator('[data-testid="sheet-group"]').evaluateAll((els) => els.map((el) => ({ head: el.querySelector('h3')?.textContent ?? '', rows: [...el.querySelectorAll('[data-testid="cut"]')].map((r) => r.textContent ?? '') })));
   const free = groups.filter((g) => g.head === 'Χωρίς αναμονή').flatMap((g) => g.rows);
+  expect(free.length, 'the free group has rows to check (never vacuous)').toBeGreaterThan(0);
   for (const r of free) for (const p of parcels) expect(r, 'free group row').not.toContain(p);
   const rei = groups.filter((g) => g.head === 'Επανείσοδος στα χωράφια').flatMap((g) => g.rows);   // a row that WAS free moves under the re-entry heading and says the re-entry wording
   expect(rei.length).toBeGreaterThan(0);

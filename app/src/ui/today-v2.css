@@ -90,7 +90,3 @@ html[data-sun] .today > .cond > .wx-card:not(.full), html[data-sun] .today > .co
 .today > .cond .rei-today .cond-line::before { background:var(--blocked-bg); color:var(--blocked-fg); }
 html[data-sun] .today > .cond .rei-today .cond-line { border-inline-start:var(--sp-10) solid var(--blocked-bg); }
 
-/* rk-1 (4a): a free planting's row in the cut list sheet has its «Κοπή» button beside it (a button cannot sit inside the row's button) */
-.sheet-cut-row { display:flex; align-items:center; gap:var(--sp-8); }
-.sheet-cut-row > .ds-row { flex:1 1 0; width:auto; min-width:0; }
-.sheet-cut-row > .btn { flex:none; width:auto; min-width:var(--tap); min-height:var(--tap); margin:0; padding:0 var(--sp-8); }

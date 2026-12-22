@@ -33,7 +33,7 @@ for (const width of [320, 375]) {
     for (const b of await buttons.all()) {
       await expect(b).toHaveText('Κοπή');
       const box = (await b.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(56);
+      expect(box.height).toBeGreaterThanOrEqual(56 - 0.1);   // the box is a float difference inside the sheet (55.99997); same tolerance as rk-1-today-cut-card
       expect(box.x + box.width).toBeLessThanOrEqual(width);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
