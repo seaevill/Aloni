@@ -20,6 +20,7 @@
   "ui.today.forCut": "Bekleme süresi olmayanlar",
   "ui.today.cutBtn": "Kes",
   "ui.today.forCut.note": "Olgun olup olmadığını bilmiyoruz.",
+  "ui.today.cutList": "Kesim listesi",
   "ui.today.plantings.one": "ekim",
   "ui.today.plantings.other": "ekim",
   "ui.today.holdUnknown.one": "{n} ekimde bekleme sürüyor ya da bekleme süresi bilinmiyor",
