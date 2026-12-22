@@ -161,7 +161,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-22",
-        "sonuc": "4b PR açık: #1359 (15d159b3, dal 1222-rk-1-cut-card): Kopi bloğunun başlığı beyaz kart + «ΚΟΠΗ ΣΗΜΕΡΑ» çipi + «Λίστα κοπής» düğmesi (sayı ve birimiyle). Bekçi ve CI bekliyor. Kalan: 4c {n} πελάτες, kasa başlığı, όχι σίγουρα cümlesi (saf hesap + test), «Καταγραφή»; tam kart yaklaşık 230 px (bugünkü başlık 65 px), ilk ekran sözleşmesindeki first-cut satırı sığmaz: satırlar Σήμερα'dan kesim listesine taşınmalı ve sözleşme konusu değişmeli (yaklaşık 60 spec, birkaç PR).",
+        "sonuc": "4b PR açık: #1359 (fdf8b3cd, dal 1222-rk-1-cut-card): Kopi bloğunun başlığı beyaz kart + «Κοπή σήμερα» çipi (büyük harf yok: greek-register testi) + «Λίστα κοπής» düğmesi (sayı ve birimiyle). Bekçi ve CI bekliyor. Kalan: 4c {n} πελάτες, kasa başlığı, όχι σίγουρα cümlesi (saf hesap + test), «Καταγραφή»; tam kart yaklaşık 230 px (bugünkü başlık 65 px), ilk ekran sözleşmesindeki first-cut satırı sığmaz: satırlar Σήμερα'dan kesim listesine taşınmalı ve sözleşme konusu değişmeli (yaklaşık 60 spec, birkaç PR).",
         "pr": 1359
       },
       "gosterim": true,
