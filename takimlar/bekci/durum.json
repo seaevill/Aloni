@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-22",
   "son_denetim": {
-    "pr": "1358",
-    "sha": "4ec6e7c056ed5973b20ee9069c72df60d437a248",
-    "takim": "aloni-gelistirme (kayıt PR'ı)",
-    "karar": "ONAY. Kısa mekanik denetim: yalnız 4 takım kayıt dosyası, sır yok, #1357 kayıtları GitHub ile uyuşuyor. Karar anında #1358 CI bitmemişti."
+    "pr": "1359",
+    "sha": "fdf8b3cd49c2403963913cb54707a277b8116c34",
+    "takim": "aloni-gelistirme (rk-1 4b)",
+    "karar": "RED (1. tur). Kartın alt iç boşluğu 0 (ds.css .cut-card): 375 px'te açıklama ve koyu düğme alt kenara 1 px; hedef çizimle uyuşmuyor. CI yeşil; yerel e2e 1335 geçti, 5 düşen main'de de düşüyor."
   },
   "denetim_sayaci": {
-    "onay": 460,
-    "red": 68
+    "onay": 459,
+    "red": 69
   }
 }
