@@ -22,7 +22,7 @@ import { Lines, badgeText } from './LabelUses';
 import { UNIT_KEYS } from './LabelUseForm';
 import { BackBar } from './BackBar';
 import { nameOf } from './screens';
-import { anyFailed, useRows } from './useRows';
+import { anyFailed, dataSettled, useRows } from './useRows';
 import { missingKeys, missingMessage } from './missing';
 import './spray-v2.css';
 
@@ -90,6 +90,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
     if (!rec.ok) { setFailed(true); focusFirstError(); return; }
     if (!(await writeSpray(db, rec, openedFor, activeFarm.value))) { onDone(false); return; }      // the farm changed under the open form: nothing is written, the form closes
     dataVersion.value++;
+    await dataSettled();   // hata-167 (as hata-110 for a harvest): Σήμερα comes back only after it has re-read the sprays and their plantings, never drawn from the old rows («free» for the planting just sprayed)
     if (!more) { onDone(true); return; }
     // tank mix: the plantings, the times and the applicator stay; the next product starts empty (its own label, dose, lot and waiting periods)
     setInMix(inMix + 1); setProductId(''); setDose(''); setUnit(undefined); setLotKey(undefined); setQty(''); setQtyUnknown(false); setWater(''); setNote(''); setPrescription(''); setFailed(false);
