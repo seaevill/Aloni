@@ -9,7 +9,7 @@ import { useBack } from './backstack';
 import { APP_NAME_EL } from '../config';
 import { activeFarm, dataVersion, db, loadDemo, realFarmId, farmLabel } from '../db';
 import { daysLate, jobHub } from '../summary/jobs';
-import { openParcelForm, openSheet, tab } from './nav';
+import { cutRequest, openParcelForm, openSheet, tab } from './nav';
 import { formatDate, formatDateTime, lang, t, tn } from '../i18n';
 import { formatArea, formatCrates, formatQty, tempNumber } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
@@ -97,7 +97,7 @@ const lineText = (l: CutLine): string => (l.state === 'from' ? t(LINE.from.key, 
 /** «Κοπή σήμερα»: one line per growing planting (green free, red waiting until a date, amber waiting period missing); a parcel with nothing growing says so. */
 type Rings = ReadonlyMap<string, { daysLeft: number; percent: number } | undefined>;
 /** The button's name for a screen reader: «Κοπή · crop · field» (existing texts only; the visible text stays «Κοπή»). */
-const cutName = (crop: string, parcel: string): string => [t('ui.today.cutBtn'), t('spray.planting', { crop, parcel })].join(' · ');
+export const cutName = (crop: string, parcel: string): string => [t('ui.today.cutBtn'), t('spray.planting', { crop, parcel })].join(' · ');
 function CutRow({ l, rings, harvests, slug, onCut }: { l: CutToday['lines'][number]; rings: Rings; harvests: readonly Row[]; slug: string; onCut?: (plantingId: string) => void }) {
   const ring = rings.get(l.id);
   const explain = l.state !== 'free';     // a waiting or unknown planting opens the sheet that explains the wait; a free one opens its crop
@@ -161,6 +161,8 @@ export function Today() {
   const [planned, setPlanned] = useState(false);
   const [history, setHistory] = useState(false);
   useBack(spraying || harvesting || planning || observing || history || sharing, () => { setSpraying(false); setHarvesting(false); setPlanning(false); setHistory(false); setSharing(false); setObserving(false); }, spraying || harvesting || planning);
+  const asked = cutRequest.value;
+  useEffect(() => { if (asked === undefined) return; cutRequest.value = undefined; setCutPlanting(asked); setHarvesting(true); }, [asked]);
   const rows = [useRows('parcels'), useRows('plantings'), useRows('products'), useRows('stock_lots'), useRows('crops')];
   const [parcels, plantings, products, lots, crops] = rows;
   const labelRows = useRows('label_uses'); const jobs = useRows('jobs'); const workers = useRows('workers'); const links = useRows('job_plantings'); const sprays = useRows('job_spray');

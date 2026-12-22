@@ -12,6 +12,9 @@ export const workerSelf = signal<string | undefined>(undefined);
 /** «Προσθήκη χωραφιού» on an empty Σήμερα opens the parcel form directly (one tap). */
 export const openParcelForm = signal(false);
 
+/** rk-1 (4a): «Κοπή» in the cut list sheet asks Σήμερα to open the harvest form with this planting; read once by Σήμερα (the form re-checks the planting when it opens). */
+export const cutRequest = signal<string | undefined>(undefined);
+
 /** A planting row on a field's page opens the page of its crop: the id of the crop row, read once by the Φυτά screen (dv-20). */
 export const openCropId = signal<string | undefined>(undefined);
 /** The field a crop page was opened from (set together with `openCropId`, read once by Φυτά): Back from that crop page returns to this field's page (hata-37). */
