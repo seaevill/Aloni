@@ -89,6 +89,7 @@ test('Σήμερα cut card on a REAL farm (no Demo): the held planting is not c
   await expect(page.getByTestId('spray-saved')).toBeVisible();
   await expect(page.getByTestId('demo-banner')).toHaveCount(0);
   await expect(page.getByTestId('cut-today')).toBeVisible();
+  await expect(page.locator('[data-testid=cut-today] > .cut-row'), 'the sprayed planting has left the free rows').toHaveCount(0);   // Σήμερα re-reads after the save; measuring before that saw it still free (CI)
   const m = await measure(page);
   check(m, 'real farm');
   const lines = await page.getByTestId('cut-line').count();
