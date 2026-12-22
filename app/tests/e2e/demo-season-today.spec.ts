@@ -28,12 +28,12 @@ test('season Demo: each Σήμερα count opens its source, and the totals agre
     else if (id === 'kpi-crops') await expect.poll(async () => ((await sheet.innerText()).match(/φυτεύσεις/g) ?? []).length, { message: 'one source row per counted crop' }).toBe(Number(number));
     else if (id === 'num-cut') {
       // The big number counts PLANTINGS that are free to cut; the held and unknown ones are named beside it. Read both from the rows of the sheet (a substring check passed only while a digit happened to sit in some date).
-      const groups = await sheet.locator('[data-testid="sheet-group"]').evaluateAll((els) => els.map((el) => ({ head: el.querySelector('h3')?.textContent ?? '', rows: el.querySelectorAll('.ds-row').length })));
+      const groups = await sheet.locator('[data-testid="sheet-group"]').evaluateAll((els) => els.map((el) => ({ head: el.querySelector('h3')?.textContent ?? '', rows: el.querySelectorAll('[data-testid="cut"]').length })));
       const free = groups.filter((g) => g.head === 'Χωρίς αναμονή').reduce((a, g) => a + g.rows, 0);
       const others = groups.filter((g) => g.head !== 'Χωρίς αναμονή').reduce((a, g) => a + g.rows, 0);
       expect(groups.length, `${id}: the sheet has its groups`).toBeGreaterThan(0);
       expect(String(free), `${id}: free plantings in the source`).toBe(number);
-      if (others > 0) expect(await page.getByTestId('today-held').innerText(), `${id}: held plantings in the source`).toContain(String(others));
+      if (others > 0) expect(await page.getByTestId('cut-today').getByTestId('today-held').innerText(), `${id}: held plantings in the source`).toContain(String(others));
     } else expect(await sheet.innerText(), `${id}: the source shows ${number}`).toContain(number);
     await close();
   }
