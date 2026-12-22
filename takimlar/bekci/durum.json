@@ -8,7 +8,7 @@
     "karar": "RED (1. tur). Kartın alt iç boşluğu 0 (ds.css .cut-card): 375 px'te açıklama ve koyu düğme alt kenara 1 px; hedef çizimle uyuşmuyor. CI yeşil; yerel e2e 1335 geçti, 5 düşen main'de de düşüyor."
   },
   "denetim_sayaci": {
-    "onay": 459,
+    "onay": 460,
     "red": 69
   }
 }
