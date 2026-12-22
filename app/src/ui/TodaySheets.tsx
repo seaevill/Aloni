@@ -1,5 +1,5 @@
 import { TargetBlock } from './TargetBlock';
-import { formatDate, t } from '../i18n';
+import { formatDate, t, tn } from '../i18n';
 import { formatArea, formatQty } from '../i18n/format';
 import { cropSummary, harvestTable, type HarvestLine } from '../summary/drill';
 import { cutToday, cutFreeWhy } from '../summary/cutlist';
@@ -15,7 +15,8 @@ import { ListRow } from './ds/Surfaces';
 import { nameOf, retry } from './screens';
 import { ErrorState } from './states';
 import { cutRequest, openSheet, openSheetFrom } from './nav';
-import { CutRow, HeldCount, LabelSource, NoPlanting, ringsOf } from './Today';
+import { CutRow } from './Today';
+import { runningSince, waitRing } from '../summary/wait';
 import { openCropSheet } from './TodaySheetsLazy';
 import type { SheetProps } from './sheets';
 import { anyFailed, useRows, type Rows } from './useRows';
@@ -93,7 +94,9 @@ export function CutSheet({ close }: SheetProps) {
   const wait = ct.lines.filter((l) => l.state === 'from'); const unknown = ct.lines.filter((l) => l.state === 'unknown');   // hata-50: a free planting on a field with a re-entry line is listed under the re-entry heading, not «Χωρίς αναμονή»
   const harvests = useRows('job_harvest');
   const loaded = answered(parcels, plantings, crops, links, sprays, labels, harvests); const bad = unreadable || parcels.failed;
-  const rings = ringsOf(ct, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? []);
+  const rings = new Map(wait.map((l) => { const since = runningSince(l.id, now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? []); return [l.id, since === undefined ? undefined : waitRing(since, l.at, now)] as const; }));
+  const held = [...reiHeld, ...wait, ...unknown];   // the same rows as Σήμερα's fold; its count, source line and «no planting» line are said here too
+  const empty = `${ct.noPlanting.map((p) => nameOf(p)).join(' · ')}: ${t('cut.none')}`;
   // rk-1 (4a): only a FREE planting records a cut from here (CutRow gives no button to a waiting, unknown or re-entry row), and none when a table could not be read
   const onCut = bad ? undefined : (id: string) => { close(); cutRequest.value = id; };
   const group = (head: string, why: string, rows: typeof ct.lines) => loaded && rows.length > 0 && (
@@ -108,11 +111,12 @@ export function CutSheet({ close }: SheetProps) {
       {bad && <Bad />}
       {loaded && !bad && ct.lines.length === 0 && <p class="ds-muted" data-testid="sheet-why">{t('ui.sheet.cut.none')}</p>}
       {group(t('ui.sheet.cut.free'), cutFreeWhy(free) ? t('ui.sheet.cut.free.why') : '', free)}
-      {loaded && reiHeld.length + wait.length + unknown.length > 0 && <div class="sheet-held"><p data-testid="today-held"><HeldCount ct={ct} /></p><LabelSource ct={ct} /></div>}
+      {loaded && held.length > 0 && <p data-testid="today-held"><span class={wait.length + reiHeld.length > 0 ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', held.length)}</span></p>}
+      {loaded && wait.some((l) => l.source !== 'manual') && <small class="ds-muted" data-testid="cut-source">{t('cut.source.label')}</small>}
       {group(t('rei.today.aria'), '', reiHeld)}
       {group(t('ui.sheet.cut.wait'), t('ui.sheet.cut.wait.why'), wait)}
       {group(t('ui.sheet.cut.unknown'), t('ui.sheet.cut.unknown.why'), unknown)}
-      {loaded && !parcels.failed && !plantings.failed && <NoPlanting ct={ct} />}
+      {loaded && !parcels.failed && !plantings.failed && ct.noPlanting.length > 0 && <p class="ds-muted" data-testid="cut-empty">{empty}</p>}
     </DetailSheet>
   );
 }
