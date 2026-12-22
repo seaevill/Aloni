@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-22",
   "son_denetim": {
-    "pr": "1357",
-    "sha": "e342b207d79ac41b7436e70424997e8ddfb07553",
-    "takim": "aloni-gelistirme (rk-1 4a)",
-    "karar": "ONAY (2. tur). 1. turdaki RED'in tek gerekçesi (PR gövdesindeki «5 red before») düzeltildi: gövde artık «4 red, 1 already green; 5 passed after». Head SHA aynı, CI yeşil, main aba9a52b."
+    "pr": "1359",
+    "sha": "66589084f5f012b212445928f114643d447cae52",
+    "takim": "aloni-gelistirme (rk-1 4b)",
+    "karar": "ONAY (2. tur). 1. turdaki RED giderildi: 375 px'te görünen dolgunun altında 9 px, metnin altında 11,2 px, etiket-metin 12,7 px; 320 px ve Gündüz modunda en az 8 px. Bekçi testi/bütçe değişmedi; CI yeşil; Codex «no major issues» (66589084f5)."
   },
   "denetim_sayaci": {
-    "onay": 459,
-    "red": 68
+    "onay": 461,
+    "red": 70
   }
 }

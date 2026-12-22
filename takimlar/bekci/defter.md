@@ -333,3 +333,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-11 (#1288) Saat ya da olay kaynağı sağ kolun defteriyse satırda «kaynak: sağ kol defteri» yazılmasını iste (ANAYASA 2).
 - 2026-12-22 (#1357) «Değişiklikten önce N test kırmızıydı» iddiasını kaynak dosyaları main'e döndürülmüş geçici bir kopyada koşarak say; «bir şey görünmez» diyen kaçış testi main'de zaten yeşildir, onun değerini mutasyonla ölç.
 - 2026-12-22 (#1357, 2. tur) Yalnız PR gövdesi düzeltildiyse gövdeyi, head SHA'yı, main ucunu ve CI'ı GitHub'dan yeniden oku; hepsi aynıysa testleri tekrarlamak yerine aynı SHA'daki kendi ölçümüne dayan ve bunu raporda söyle.
+- 2026-12-22 (#1358) Kayıt PR'ında «bekçi/CI/Codex» cümlelerini GitHub REST uçlarından (check-runs, yorumlar) tek tek doğrula; `gh pr view` bu ortamda 403 verir.
+- 2026-12-22 (#1359) Kart biçimi veren PR'da önizlemeyi 4 kat büyüterek kırp ve içeriğin kart kenarına mesafesini ölç (alt iç boşluk 0 kalmıştı); yalnız renk, hizalama ve hedef boyu ölçen test bunu görmez.
+- 2026-12-22 (#1359, 2. tur) Yeni CSS kuralını yazıldığı gibi değil hesaplanan değeriyle doğrula (getComputedStyle); daha güçlü bir eski seçici yeni font boyutunu sessizce ezebilir ve testler yeşil kalır.
+- 2026-12-22 (#1360) Kayıttaki her «açık soru Bora'da» cümlesini `bekleyen_kararlar` içinde ara; yoksa soru bir sonraki oturumda kaybolur, cevaplananın da CEVAPLANDI diye işaretlendiğine bak.
