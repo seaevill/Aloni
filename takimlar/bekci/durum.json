@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-22",
   "son_denetim": {
-    "pr": "1362",
-    "sha": "eaa18c6b7f7981a7550f4d93a263a83c6b672c1f",
-    "takim": "aloni-gelistirme (rk-1 4b-3)",
-    "karar": "ONAY (2. tur). 1. tur RED (ce5d5dd67: gövdede «12 failed, 4 passed», ölçüm 12/2) giderildi; Codex P2 (okunamayan job_harvest sessizce düşüyordu) hata bandıyla kapandı; CI 9/9, Codex temiz. Arada: #1360 ONAY (d9266dcf), #1361 ONAY (f5e5dd17)."
+    "pr": "1365",
+    "sha": "09639ca3734fdabf229973a3fcf2cf2bb9649aea",
+    "takim": "aloni-gelistirme (rk-1 4c-1)",
+    "karar": "ONAY (1. tur). Yalnız test; CI 9/9, e2e 1359 passed; yerel Chromium 203 passed, birim 1972 + 231/6 skipped. Not: Σήμερα'nın «Κοπή» düğmesinde 56 px artık ölçülmüyor (40 px mutasyonu yeşil); satırlar kalkana kadar. Arada: #1363 ONAY (58d538e7), #1364 ONAY (c90465c2)."
   },
   "denetim_sayaci": {
-    "onay": 464,
+    "onay": 467,
     "red": 71
   }
 }

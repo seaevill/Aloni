@@ -147,6 +147,32 @@
       "gosterim": false
     },
     {
+      "id": "ci-1",
+      "baslik": "Bakım: e2e işi 3 yerine 4 WebKit shard (shard'lar 20 dk sınırına takılıyordu: #1359, #1361, #1362)",
+      "kaynak": "sağ kol 2026-12-22",
+      "onay": "Bora onayı dosyada yok; sağ kol aldı (handoff hedefi: dilimleri durmadan koştur; shard iptalleri her dilimi engelliyordu). Sınır, tarayıcı, görünüm ve test sayısı değişmedi.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-22",
+        "sonuc": "#1364 birleşti (c60c6b3c, head c90465c2): shard'lar 14.7/14.3/11.6/15.9 dk, 1358 test. Bir spec'e bekleme satırı eklendi (rk-1-today-cut-card.spec.ts:84); DECISIONS'taki «tests unchanged» bu yüzden düzeltildi. Bekçi ONAY, Codex temiz.",
+        "pr": 1364
+      }
+    },
+    {
+      "id": "hata-167",
+      "baslik": "[Güvenlik gösterimi, yüksek öncelik] İlaçlama kaydından hemen sonra Σήμερα ilaçlanan ekimi kısa süre «ελεύθερη» çiziyor: sayı 1, «Κοπή» düğmesi var, REI satırı yok (Chromium 21–31 ms; 4× yavaş CPU 106–157 ms; 6× 201–388 ms; WebKit/iPhone ölçülmedi). Olası neden: SprayForm.tsx:92-93 dataVersion++ sonra onDone(true), dataSettled() beklemiyor (HarvestForm.tsx:123 bekliyor, hata-110); Today takılı kalıyor, useRows eski satırları tutuyor. Önce kırmızı test (MutationObserver: kayıttan sonra hiçbir an «ελεύθερη»/«Κοπή» çizilmemeli), sonra düzeltme. O anda «Κοπή»ye basılırsa hasat formu yeniden kontrol eder mi, ayrıca dene.",
+      "kaynak": "bekçi #1364 notu + takım ölçümü 4c-1 raporu (2026-12-22)",
+      "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi (rk-1 dilimleri, bekleme/REI uyarıları erişilebilir kalsın)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "rk-1",
       "baslik": "[Yeniden tasarım] Σήμερα (sahip ana ekranı): rk-0 ölçümüne göre kapsamlı yeniden tasarım (CSS yaması değil). Ölçüt: görev süresi, dokunuş, kaydırma, ilk ekranda doğru bilgi, görsel hiyerarşi. Güvenlik uyarıları, REI/PHI, «άγνωστο»/okunamayan durumlar ve kritik işlevler kalır. Aynı veri setiyle önce/sonra 320/375/390/430 px resim, ölçüm tablosu PR gövdesinde; Codex incelemesi. Parça parça (her PR ≤450 satır), ilk yük sınırı yükselmez, bütçeler gevşemez. Yeni Yunanca metin Bora'da. Önizleme: Bora'nın görsel onayıyla birleşir.",
       "kaynak": "Bora 2026-12-13 PRODUCT RECOVERY",
@@ -157,8 +183,8 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-22",
-        "sonuc": "4b-2 ve 4b-3 birleşti. #1361 (3f263c2e): «Λίστα κοπής» yeniden 16 px, dl-1 ölçümü çizilen etikete göre; bekçi ONAY 1. tur. #1362 (f3adda94, head eaa18c6b): «Λίστα κοπής» penceresi Σήμερα satırlarıyla eşit (aynı CutRow, hata bandı, «Πηγή» satırı); bekçi 1 RED (gövdedeki test sayısı) sonra ONAY; Σήμερα'dan satır kalkmadı. Kart içeriği (6 πελάτες, 48 κλούβες, όχι σίγουρα, Καταγραφή) 1222-rk-1-cut-card-content dalında (9d12ccb8) hazır ama satırlar Σήμερα'dayken first-screen, screen-heights, fab-keep-guard, fab-overlap kırmızı; sıra: testleri pencereden okuyan yardımcı → satırları kaldır + dv-29 sözleşmesi → kartı yukarı al → içerik. Hiçbir koruma gevşetilmedi. İlk yük payı ~76 B.",
-        "pr": 1362
+        "sonuc": "4c-1 birleşti: #1365 (720555fa, head 09639ca3), yalnız test. E2e testleri kesim satırlarını «Λίστα κοπής» penceresinden okuyor; satırlar Σήμερα'da duruyor. CI 9/9, 4 shard 1359 passed; bekçi ONAY 1. tur, Codex temiz. Kalan: satır kaldırma + dv-29 sözleşmesi. O PR'da kapanacaklar (bekçi notu): Σήμερα «Κοπή» düğmesinin 56 px ölçümü artık yalnız pencerede; dv-38a ekin resmi boyu, dl-1 rozet genişliği, hata-77 yalnız pencerede; %200 yazıda satırsız Σήμερα el 159 px, tr 147 px taşıyor; today-core-unreadable ve lp-10 satırsız daha az şey kontrol ediyor.",
+        "pr": 1365
       },
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
@@ -6611,8 +6637,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-22",
-    "is": "rk-1 (4b-2, 4b-3)",
-    "sonuc": "#1361 ve #1362 birleşti; sırada: e2e 4 shard bakım PR'ı (shard'lar 20 dk sınırına takılıyor), sonra satırları Σήμερα'dan kaldırma hazırlığı."
+    "is": "ci-1, rk-1 (4c-1)",
+    "sonuc": "#1364 (4 shard) ve #1365 (testler pencereden okuyor) birleşti; sırada: hata-167 (ilaçlama sonrası bayat «ελεύθερη» çizimi), sonra rk-1 satır kaldırma + dv-29."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
