@@ -341,3 +341,6 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-22 (#1361) Zayıf bir ölçümün yerine geleni denetlerken eski spec'i de aynı mutasyonlarla yan yana koş; yeni ölçümün değeri ancak eskisinin yeşil, yenisinin kırmızı kaldığı bir mutasyonla (burada etiketi notun üstüne indirmek) kanıtlanır.
 - 2026-12-22 (#1362) PR gövdesindeki «önce N kırmızı, M yeşil» toplamını spec'in --list sayısıyla karşılaştır; toplam dosyadaki test sayısını aşıyorsa sayı koşudan alınmamıştır.
 - 2026-12-22 (#1362, 2. tur) Gövdedeki test alt kümesi sayısı tutmuyorsa RED demeden önce süzgeç adlarını dene ('rei' ile 'rei-' 3 test fark eder); takımdan sayının yanına komutun aynısını yazmasını iste.
+- 2026-12-22 (#1363) Kayıttaki «shard süre sınırı» gibi CI iddialarını yalnız son koşuya bakarak değil, actions jobs?filter=all ile iptal edilen eski denemelerden doğrula.
+- 2026-12-22 (#1364) CI'da düşen testi «bekleme ekleyerek» düzelten PR'da ara görüntüyü MutationObserver ile kaydet: test meşru olsa da uygulamadaki bayat ilk çizim ayrı hata olarak kayda girmeli; shard bölmesinde «her test bir kez»i yalnız --list ile değil CI günlüğündeki satırlarla say.
+- 2026-12-22 (#1365) Testleri başka yüzeye taşıyan PR'da expect sayısı yetmez: eski yüzeyi mutasyonla boz (satır durumu, düğme bağlantısı, düğme boyu) ve hangisinin artık yakalanmadığını adıyla yaz.
