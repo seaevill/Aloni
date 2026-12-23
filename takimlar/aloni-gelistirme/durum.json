@@ -4,7 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {"id": "hata-168", "pr": 1378, "dal": "1223-hata-168-stale-after-save"},
   "sirada": [
     {
       "id": "lp-1",
@@ -204,6 +204,17 @@
       "id": "hata-168",
       "baslik": "[Güvenlik gösterimi, hata-167 artığı] Bekçi #1367'de geçici testlerle buldu (hiçbiri gerileme değil, 3. madde bekleme ile yeni): (1) okuma 1,5 sn dataSettled() sınırını aşarsa ilaçlanan ekim yine «ελεύθερη»/«Κοπή» çiziliyor (1,7/2,5/4 sn'de görüldü, 1,3 sn'de yok); (2) bekleme sırasında Geri'ye basılırsa Σήμερα eski hâli gösteriyor (kayıt zaten yapılmış); (3) Geri'den sonra ilaçlama formu bekleme içinde yeniden açılırsa önceki kaydın onDone(true)'su yeni formu kapatıyor, yazılan kaybolur (HarvestForm'da da aynı kalıp olabilir); (4) SprayCorrection ve WaitEntry (Sprays.tsx) dataSettled() beklemeden kapanıyor (geçmiş ekranına döndükleri için risk düşük). Önce her biri için kırmızı test; çözüm önerisi: form bırakıldıysa onDone'u yok say, Σήμερα eski veriyle çizmek yerine yükleniyor durumunu göstersin. Yeni Yunanca metin gerekirse Bora'ya sor.",
       "kaynak": "bekçi #1367 denetimi (2026-12-22)",
+      "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {"tarih": "2026-12-23", "sonuc": "(1) ve (2) #1378 açık: «Σήμερα» son ilaçlamadan önce okunmuş satırları çizmez, mevcut «Φόρτωση…» yazısını gösterir. Bekçi ve CI bekliyor. İlk yük 199867 / 199902 B (pay 35 B). (3) ve (4) ilk yük sınırına sığmadığı için hata-168b.", "pr": 1378}
+    },
+    {
+      "id": "hata-168b",
+      "baslik": "[Küçük hata, hata-168'in kalanı] (3) Kayıt beklerken Geri'ye basılıp form yeniden açılırsa önceki kaydın onDone(true)'su yeni formu kapatıyor, yazılan kaybolur (SprayForm ve HarvestForm); form bırakıldıysa onDone yalnız «kaydedildi» desin. (4) SprayCorrection ve WaitEntry (Sprays.tsx) dataSettled() beklemeden kapanıyor ve «Σήμερα»yı eski diye işaretlemiyor (bumpAfterSpray()); beklerken «Ακύρωση» kapalı olsun. Önce kırmızı test (hata-168 dalında ölçülen dört test biçimi: yavaş dizin okuması). Kısıt: dördü birden ilk yük sınırını aşıyor (#1378 sonrası pay ~35 B; tam sürüm ~40 B fazlaydı): önce yer aç ya da ölçülmüş artışı gerekçesiyle sağ kola/Bora'ya sor; sınır dosyası sessizce yükseltilmez.",
+      "kaynak": "hata-168 bölünmesi (2026-12-23)",
       "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -6676,8 +6687,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-23",
-    "is": "rk-1 (4b-7)",
-    "sonuc": "birleştirilemez: yükseklik bütçesi; Bora kararı bekliyor. Sırada hata-168/169/170."
+    "is": "hata-168 (1,2)",
+    "sonuc": "#1378 açık, bekçi ve CI bekliyor; kalan hata-168b."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
