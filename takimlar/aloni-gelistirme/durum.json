@@ -286,9 +286,9 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı (hata-166 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": "2026-12-23: #1388 açık (dal 1223-hata-170-fab-order-line); bekçi ve CI bekliyor."
     },
     {
       "id": "hata-171",
