@@ -4,7 +4,11 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-168d",
+    "pr": 1384,
+    "dal": "1223-hata-168d-keep-saved-line"
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -252,9 +256,13 @@
       "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-23",
+        "sonuc": "#1384 açıldı: bir formun «kaydedildi» satırı o form açılırken temizlenir, kaydetmeden kapatırken dokunulmaz; geç gelen «kaydedildi» artık silinmez. typecheck, lint (0 hata), vitest 1974/1974; Chromium e2e tam koşu ilk biçimde 1374 geçti, 1 düştü (ilk yük 1 B fazla), kod küçültüldü (pay 11 B). WebKit yerelde koşulmadı. Bekçi ve CI bekliyor.",
+        "pr": 1384
+      }
     },
     {
       "id": "hata-169",
@@ -6722,8 +6730,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-23",
-    "is": "hata-168c (4)",
-    "sonuc": "#1382 birleşti (15ef5be7, head 10a6eb87) bekçi 2. turda ONAY; kalan hata-168d."
+    "is": "hata-168d",
+    "sonuc": "#1384 açık, bekçi ve CI bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
