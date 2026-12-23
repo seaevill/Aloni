@@ -158,6 +158,7 @@ export function Today() {
   const [planned, setPlanned] = useState(false);
   const [history, setHistory] = useState(false);
   useBack(spraying || harvesting || planning || observing || history || sharing, () => { setSpraying(false); setHarvesting(false); setPlanning(false); setHistory(false); setSharing(false); setObserving(false); }, spraying || harvesting || planning);
+  useEffect(() => { if (spraying) setRecorded(false); if (harvesting) setHarvested(false); }, [spraying, harvesting]);   // hata-168d: a «saved» line is cleared when its form is OPENED, never when closed unsaved (the late «saved» of an abandoned save stays)
   const asked = cutRequest.value;
   useEffect(() => { if (asked === undefined) return; cutRequest.value = undefined; setCutPlanting(asked); setHarvesting(true); }, [asked]);
   const rows = [useRows('parcels'), useRows('plantings'), useRows('products'), useRows('stock_lots'), useRows('crops')];
@@ -196,8 +197,8 @@ export function Today() {
   if (sharing && Share) return <Share onClose={() => setSharing(false)} />;
   if (observing) return <ObservationForm onDone={(saved) => { setObserving(false); setObserved(saved); }} />;
   if (planning) return <JobForm startDay={plannedDay} onDone={(saved) => { setPlanning(false); setPlannedDay(undefined); setPlanned(saved); }} />;
-  if (harvesting) return <HarvestForm preselect={cutPlanting} onDone={(saved, left) => { if (!left) { setHarvesting(false); setCutPlanting(undefined); } setHarvested(saved); }} />;
-  if (spraying) return <SprayForm onDone={(saved, left) => { if (!left) setSpraying(false); setRecorded(saved); }} />;
+  if (harvesting) return <HarvestForm preselect={cutPlanting} onDone={(saved, left) => { if (!left) { setHarvesting(false); setCutPlanting(undefined); } if (saved) setHarvested(true); }} />;
+  if (spraying) return <SprayForm onDone={(saved, left) => { if (!left) setSpraying(false); if (saved) setRecorded(true); }} />;
   if (history) return <History readOnly={demo} onBack={() => setHistory(false)} />;
 
   const now = instantOf(new Date()) ?? '';
