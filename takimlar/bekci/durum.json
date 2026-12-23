@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-23",
   "son_denetim": {
-    "pr": "1373",
-    "sha": "afde446f8efee551373273f2d84526a9be1dc4a5",
-    "takim": "aloni-gelistirme (rk-1 4b-5)",
-    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; gece yarısı testi zamanlayıcı silinince kırmızı. Yeni metin yok. Notlar: hapta «sipariş» sözü yok; telefon+Κλούβες çift sayım uyarısı yok; geç parça yer tutucu/yeniden dene testsiz; defterdeki ~14 px pay yalnız yerel Chromium, CI WebKit'te ~4 px. Arada: #1372 ONAY (2d580848; static bir kez zaman aşımı, yeniden koşuda yeşil)."
+    "pr": "1375",
+    "sha": "bff4221e75cc55d6f7e9e6616b6e6f44b7e3c2e6",
+    "takim": "aloni-gelistirme (rk-1 4b-6)",
+    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; çift sayım birim testi .replace silinince kırmızı. Tekil «πελάτης» birleşmeyi engellemez (onaylı çoğulun dilbilgisi tekili, sözlükte var), Bora'ya soruldu. Notlar: «bir kez sayılır» yalnız aynı kimlikte; tekil/360 px/tr-en testsiz; %200 yazıda kart ~35 px uzun. Arada: #1374 ONAY (60417a53)."
   },
   "denetim_sayaci": {
-    "onay": 475,
+    "onay": 477,
     "red": 71
   }
 }
