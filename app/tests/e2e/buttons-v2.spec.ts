@@ -98,7 +98,7 @@ test('escape attempt: the probe catches a second primary button, a 40 px button 
   expect(p.nameless).toBeGreaterThanOrEqual(1);
 });
 
-// dv-15b: richer buttons. Secondary = soft brand-tinted fill (never plain white), a 1 px line, a very faint shadow, dark-green label and a leading icon where the action has one; Σήμερα's two buttons stay equal in rank.
+// dv-15b: richer buttons. Secondary = soft brand-tinted fill (never plain white), a 1 px line, a very faint shadow, dark-green label and a leading icon where the action has one.
 // Primary = deep green with a gentle top-to-bottom gradient and a soft shadow. Sun mode keeps the flat black-on-white version.
 test('richer buttons: tinted secondary with icon, deep-green gradient primary, flat in Sun mode', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
@@ -110,14 +110,14 @@ test('richer buttons: tinted secondary with icon, deep-green gradient primary, f
   await goTab(page, 'today');
   const look = (id: string) => page.getByTestId(id).first().evaluate((b) => { const cs = getComputedStyle(b); const ico = b.querySelector('.btn-ico svg'); return { cls: b.className, bg: cs.backgroundColor, image: cs.backgroundImage, shadow: cs.boxShadow, border: cs.borderTopWidth, color: cs.color, icon: !!ico, rank: b.classList.contains('secondary') }; });
   const spray = await look('spray-open'); const harvest = await look('harvest-open');
-  for (const b of [spray, harvest]) {
+  expect(harvest.cls).toBe('cut-record');                        // rk-1 (4b-7): the harvest button is the cut card's outlined «Καταγραφή», as drawn (no icon, no tint)
+  for (const b of [spray]) {
     expect(b.icon, 'a leading icon').toBe(true);
     expect(b.bg).not.toBe('rgb(255, 255, 255)');                 // tinted, not plain white
     expect(b.bg).toBe('rgb(227, 239, 222)');                      // --c-brand-tint
     expect(b.shadow).not.toBe('none');                            // a very faint shadow
     expect(parseFloat(b.border)).toBeGreaterThanOrEqual(1);
   }
-  expect(spray.cls).toBe(harvest.cls);                            // equal in rank (PLAN)
   await page.getByTestId('harvest-open').click();
   const save = await look('harvest-save');
   expect(save.rank).toBe(false);

@@ -127,7 +127,7 @@ export function CutRow({ l, rings, harvests, slug, onCut, cutTestId = 'cut-harve
 
 /** The Κοπή block (rk-1 4c-2, Bora 2026-12-22): Σήμερα shows the card (the free-plantings number opens «Λίστα κοπής»), the waiting/unknown count (opens the same sheet) and the fields without a planting.
  *  The planting rows are drawn only in that sheet (CutRow above). Presentation only: same numbers, same states. */
-function CutTodaySection({ ct, loadRows, actions }: { ct: CutToday; loadRows: LoadRows; actions: ComponentChildren }) {
+function CutTodaySection({ ct, loadRows, actions, onRecord }: { ct: CutToday; loadRows: LoadRows; actions: ComponentChildren; onRecord: () => void }) {
   const attention = ct.lines.filter((l) => l.state !== 'free' || l.rei !== undefined);   // hata-50: a «free» planting on a field with a re-entry line counts as held (the big number counts the same rows as the sheet's «Χωρίς αναμονή»)
   const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
   const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
@@ -135,7 +135,11 @@ function CutTodaySection({ ct, loadRows, actions }: { ct: CutToday; loadRows: Lo
     <section data-testid="cut-today" aria-label={t('cut.today')}>
       <div class="cut-head cut-card" data-testid="cut-head" data-fab-yield data-tag={t('cut.today')}>
         <div class="cut-title"><h2 class="sr-only">{t('ui.today.forCut')}</h2><p class="muted cut-note" data-testid="cut-note">{t('ui.today.forCut.note')}</p></div>
-        <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><span class="cut-num"><strong>{loadRows.unreadable === true ? t('value.unknown') : formatQty(free.length)}</strong>{loadRows.unreadable !== true && <> <span>{tn('ui.today.plantings', free.length)}</span></>}</span><span class="cut-list">{t('ui.today.cutList')}</span></button>
+        <div class="cut-buttons">
+          <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><span class="cut-num"><strong>{loadRows.unreadable === true ? t('value.unknown') : formatQty(free.length)}</strong>{loadRows.unreadable !== true && <> <span>{tn('ui.today.plantings', free.length)}</span></>}</span><span class="cut-list">{t('ui.today.cutList')}</span></button>
+          {/* rk-1 (4b-7): the harvest button of Σήμερα, on the card as drawn; it never chooses a planting */}
+          <button type="button" class="cut-record" data-testid="harvest-open" data-fab-yield aria-label={t('harvest.add')} onClick={onRecord}>{t('harvest.save')}</button>
+        </div>
         <CutCardOrders />
       </div>
       {attention.length > 0 && <button type="button" class="row cut-held" data-testid="today-held" data-fab-keep onClick={() => openSheet('cut', 'today')}><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></button>}
@@ -212,14 +216,16 @@ export function Today() {
   const ct = cutToday(live(parcels), live(plantings), links.rows ?? [], sprays.rows ?? [], (id) => nameOf(crops.rows?.find((c2) => c2.id === id) ?? {}), now, labelRows.rows ?? [], reiByParcel(rei), unreadable);
   const urgent = cards.find((c) => c.state === 'unknown') ?? cards.filter((c) => c.state === 'from').sort((a, b) => a.at.localeCompare(b.at))[0];
   const showInstall = onIos() && !isStandalone();      // iPhone Safari that is not on the Home Screen yet
-  // rk-1 (4b-4): the two record buttons come right after the cut card and its held count, above the order line; they are drawn alone when there is no cut block (a table that could not be read keeps them, hata-135)
-  const actions = (
+  // rk-1 (4b-4): the record buttons come right after the cut card and its held count, above the order line; they are drawn alone when there is no cut block (a table that could not be read keeps them, hata-135)
+  // rk-1 (4b-7): with a cut block, the harvest button is the card's «Καταγραφή»; only the spraying one stays below, so Σήμερα never has two harvest buttons
+  const recordHarvest = () => { setCutPlanting(undefined); setHarvesting(true); };
+  const actions = (onCard: boolean) => (
     <>
       <StorageLine />
       {canRecord && (
         <div class="pair">
           <button class="btn secondary big" data-testid="spray-open" data-fab-yield onClick={() => setSpraying(true)}><span class="btn-ico" aria-hidden="true"><Icon name="sprayer" size="var(--icon-md)" /></span>{t('spray.add')}</button>
-          <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={() => { setCutPlanting(undefined); setHarvesting(true); }}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>
+          {!onCard && <button class="btn secondary big" data-testid="harvest-open" data-fab-yield onClick={recordHarvest}><span class="btn-ico" aria-hidden="true"><Icon name="crate" size="var(--icon-md)" /></span>{t('harvest.add')}</button>}
         </div>
       )}
     </>
@@ -265,8 +271,8 @@ export function Today() {
         </section>
       )}
       {loaded && holdsRead && has
-        ? <CutTodaySection ct={ct} actions={actions} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />
-        : actions}
+        ? <CutTodaySection ct={ct} actions={actions(true)} onRecord={recordHarvest} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />
+        : actions(false)}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">

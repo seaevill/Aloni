@@ -203,7 +203,7 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cutline .field-head { align-items:center; flex-wrap:wrap; }
 /* dv-8: the Κοπή block header carries the big number; the held plantings sit behind one count row; empty fields are one muted line */
 .cut-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; column-gap:var(--sp-12); }
-.cut-title { flex:1 1 0; min-width:0; }
+.cut-title { flex:1 1 100%; min-width:0; }
 .cut-head h2 { margin:var(--sp-6) 0 0; min-width:0; }
 .cut-note { margin:0 0 var(--sp-2); font-size:var(--fs-meta); line-height:1.2; }   /* the «we do not know if they are ripe» line (dl-1): two tight lines beside the count, so the block grows by about one line, not two */
 .cut-count { display:flex; flex-direction:column; margin-inline-start:auto; align-items:center; justify-content:center; min-height:var(--tap); padding:var(--sp-4) var(--sp-12); border:0; border-radius:var(--r-md); background:var(--fg); font:inherit; color:var(--white); }
@@ -211,9 +211,14 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cut-count span.cut-list:not(.chev) { font-size:var(--fs-16); font-weight:700; white-space:nowrap; }   /* one class more than «.cut-count span:not(.chev)» below, which used to win (14 px) */
 /* rk-1 (4b): the header of the cut block is the drawing's first card (docs/design/hedef-2026-12-14/img/simera.png): white, with a green tag. The tag is drawn, not a text node; the heading with the same words stays for a screen reader only. */
 .cut-card { position:relative; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); padding:var(--sp-4) var(--sp-12); margin:var(--sp-10) 0 var(--sp-2); }
-.cut-card .cut-title { padding-block:var(--sp-14) var(--sp-4); }   /* the text stays under the tag also when it is three lines */
+.cut-card .cut-title { order:1; padding-block:0 var(--sp-6); }   /* rk-1 (4b-7): the note is about the planting count in «Λίστα κοπής», so it stands under the buttons, never next to the ordered crates on the top edge */
 .cut-card .cut-count { padding-block:0; border-block:var(--sp-4) solid transparent; background-clip:padding-box; }   /* the 56 px target stays; the dark fill is 48 px, so it has air inside a card that may not grow (first screen, the «＋» walk) */
 .cut-card .cut-count strong { font-size:var(--fs-20); }   /* air inside the 48 px fill too */
+/* rk-1 (4b-7): «Λίστα κοπής» and «Καταγραφή» side by side under the text, as drawn. The outlined one has the same 56 px target and 48 px drawn height as the dark one. */
+.cut-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-8); flex-basis:100%; padding-top:var(--sp-10); }   /* the top padding keeps the buttons under the tag */
+.cut-card .cut-buttons .cut-count { margin:0; min-width:0; }
+.cut-record { min-width:0; min-height:var(--tap); padding:0 var(--sp-8); border:0; border-block:var(--sp-4) solid transparent; border-radius:var(--r-md); background:var(--card); background-clip:padding-box; box-shadow:inset 0 0 0 var(--bw-1) var(--line); font:inherit; font-size:var(--fs-16); font-weight:700; color:var(--fg); overflow-wrap:anywhere; }
+html[data-sun] .cut-record { box-shadow:inset 0 0 0 var(--bw-2) var(--fg); }
 .cut-card::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--green); color:var(--white); }
 /* rk-1 (4b-5): today's ordered crates, a pill on the card's TOP edge, over the button column. It stays in the flow (large text pushes the button down, never covers it) and adds about 1 px (screen-heights: WebKit's «today.job-open» had 4 px of room). */
 .cut-orders { order:-1; flex-basis:100%; display:flex; flex-wrap:wrap; justify-content:flex-end; margin:calc(-1 * var(--sp-14)) calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)) 0; pointer-events:none; }
