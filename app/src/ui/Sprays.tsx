@@ -1,7 +1,7 @@
 import { useState } from 'preact/hooks';
 import { SheetActions } from './ds';
 import { parsePhiDays, parseReiHours, phiEnd, reiEnd } from '@aloni/rules-core';
-import { dataVersion, db, realFarmId } from '../db';
+import { db, realFarmId } from '../db';
 import { put } from '../repo';
 import { formatDateTime, t, type I18nKey } from '../i18n';
 import { NOT_ON_LABEL } from '../labels/label-use';
@@ -14,7 +14,7 @@ import './SpraySheet';
 import { openSheet } from './nav';
 import { UnsyncedMark } from './states';
 import { SprayCorrection } from './SprayCorrection';
-import { useRows } from './useRows';
+import { sprayWritten, useRows } from './useRows';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 
@@ -40,7 +40,7 @@ function WaitEntry({ spray, onDone }: { spray: Row; onDone: () => void }) {
     const e = buildWaitEntry(spray, phi, rei, new Date().toISOString(), crypto.randomUUID(), why);
     if (!e.ok) { setBad(e.phi || e.rei); setNoReason(e.reason); return; }
     await put(db, 'job_spray', { ...e.row, farm_id: realFarmId.value }, 'insert');
-    dataVersion.value++;
+    await sprayWritten();   // hata-168c: «Σήμερα» is stale from here, and the form stays until the screen has re-read
     onDone();
   });
   return (
@@ -59,7 +59,7 @@ function WaitEntry({ spray, onDone }: { spray: Row; onDone: () => void }) {
       {noReason && <p class="msg error" role="alert" data-testid="wait-reason-error">{t('spray.wait.reason.error')}</p>}
       <SaveFailed failed={saveFailed} />
       <SheetActions><button class="btn" data-testid="wait-save" disabled={busy} onClick={() => void save()}>{t('product.save')}</button></SheetActions>
-      <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
+      <button class="btn secondary" disabled={busy} onClick={onDone}>{t('product.cancel')}</button>
     </div>
   );
 }
@@ -111,13 +111,13 @@ export function Sprays({ readOnly = false }: { readOnly?: boolean }) {
           {c.phi ? <small data-testid="spray-phi">{c.phi}</small> : <span class="badge blocked" data-testid="spray-phi-unknown">{t('spray.phi.unknown')}</span>}
           {c.phi && c.r.phi_source === 'manual' && <small data-testid="spray-manual">{t('spray.phi.manual')}</small>}
           {!readOnly && !c.phi && entering !== c.r.id && <button class="btn secondary" data-testid="wait-open" onClick={() => setEntering(c.r.id)}>{t('spray.phi.enter')}</button>}
-          {entering === c.r.id && <WaitEntry spray={c.r} onDone={() => setEntering('')} />}
+          {entering === c.r.id && <WaitEntry spray={c.r} onDone={() => setEntering((x) => (x === c.r.id ? '' : x))} />}
           {c.rei && <small data-testid="spray-rei">{c.rei}</small>}
           {c.mixWith && <small data-testid="spray-mix">{c.mixWith}</small>}
           {c.trail.map((o) => <small key={String(o.id)} data-testid="spray-trail">{t('spray.correct.was', { dose: comma(o.dose_str), when: formatDateTime(text(o.sprayed_at)) })}</small>)}
           {typeof c.r.amends_id === 'string' && <small data-testid="spray-why">{t('spray.correct.why', { reason: text(c.r.amend_reason) })}</small>}
           {!readOnly && correcting !== c.r.id && <button class="row" data-testid="spray-correct-open" onClick={() => setCorrecting(c.r.id)}><span>{t('spray.correct.open')}</span><span aria-hidden="true" class="chev" /></button>}
-          {correcting === c.r.id && <SprayCorrection spray={c.r} onDone={() => setCorrecting('')} />}
+          {correcting === c.r.id && <SprayCorrection spray={c.r} onDone={() => setCorrecting((x) => (x === c.r.id ? '' : x))} />}
           <UnsyncedMark id={c.r.id} />
         </div>
       ))}

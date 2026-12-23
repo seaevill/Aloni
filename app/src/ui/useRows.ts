@@ -6,7 +6,7 @@ export interface Rows { rows: Row[] | null; failed: boolean; ver: number }
 
 /** hata-168: the data version at which this phone last wrote a spraying. Σήμερα shows nothing computed from sprays that were read before it («free» for a planting just sprayed). Not a signal: the version bump redraws the screen. */
 export let sprayWrittenAt = 0;
-export function bumpAfterSpray(): void { sprayWrittenAt = ++dataVersion.value; }
+export async function sprayWritten(): Promise<void> { sprayWrittenAt = ++dataVersion.value; await dataSettled(); }
 
 /** hata-110: every screen part that reads the phone's database and re-reads when `dataVersion` moves says here which version it has finished reading, so a save can wait until the screen it returns to is up to date (see `dataSettled`). */
 interface Reader { ver: number }

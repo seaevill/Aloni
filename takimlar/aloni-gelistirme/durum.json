@@ -4,7 +4,11 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-168c",
+    "pr": null,
+    "dal": "1223-hata-168c-correction-settled"
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -234,6 +238,21 @@
       "id": "hata-168c",
       "baslik": "[Küçük hata, hata-168'in kalanı] (4) SprayCorrection ve WaitEntry (Sprays.tsx) dataSettled() beklemeden kapanıyor ve «Σήμερα»yı eski diye işaretlemiyor (bumpAfterSpray()); beklerken «Ακύρωση» kapalı olsun. Önce kırmızı test (yavaş dizin okuması). Ek (168b'den): yeniden açılan form kendi Geri/Ακύρωση'siyle kapatılırsa gecikmiş «kaydedildi» satırı siliniyor. Kısıt: ilk yük payı #1380 sonrası ~12 B; önce yer aç ya da ölçülmüş artışı gerekçesiyle sağ kola/Bora'ya sor; sınır dosyası sessizce yükseltilmez. Ayrıca (bekçi #1380 notu, denenmedi): SprayForm'da geç gelen onDone(false) yolu (kayıt reddi, form açıkken çiftlik değişmiş) `left` bilgisini taşımıyor, yeni formu yine kapatabilir.",
       "kaynak": "hata-168b bölünmesi (2026-12-23)",
+      "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-23",
+        "sonuc": "(4) PR açık: düzeltme ve bekleme-süresi girişi «Σήμερα»yı eski diye işaretler, ekran yeniden okunana dek form açık, «Ακύρωση» kapalı. typecheck, lint (0 hata), vitest 1974/1974; Chromium e2e 1367 geçti, 2 derleme-tarihi testi sığ klonda değişiklik olmadan da düşüyor; WebKit yerelde koşulmadı. İlk yük payı 13 B. Ek (Geri'nin «kaydedildi» satırını silmesi) hata-168d.",
+        "pr": null
+      }
+    },
+    {
+      "id": "hata-168d",
+      "baslik": "[Küçük hata, hata-168c'nin ayrılan eki] Kayıt beklerken Geri ile bırakılıp yeniden açılan ilaçlama/hasat formu kendi Geri/Ακύρωση'siyle kapatılınca gecikmiş «kaydedildi» satırı siliniyor (Today.tsx onDone(false)). Satır silinmemeli; ama önceki kaydın satırı yeni ve iptal edilen formun kaydı gibi de görünmemeli (satır ne zaman temizlenir, önce buna karar ver; telefonun Geri'si bugün satırı koruyor). Önce kırmızı test. İlk yük payı ~13 B; sınır dosyası sessizce yükseltilmez.",
+      "kaynak": "hata-168c bölünmesi (2026-12-23)",
       "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -6707,8 +6726,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-23",
-    "is": "hata-168b (3)",
-    "sonuc": "#1380 açık, bekçi ve CI bekliyor; kalan hata-168c."
+    "is": "hata-168c (4)",
+    "sonuc": "PR açık, bekçi ve CI bekliyor; kalan hata-168d."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
