@@ -45,7 +45,7 @@ const measure = (page: Page) => page.evaluate(() => {
   const cond = document.querySelector('.today > .cond') as HTMLElement;
   const cards = [...cond.querySelectorAll(':scope > .wx-card:not(.full), .rei-today .cond-line, .urgent-line, .today-register')] as HTMLElement[];
   const page_ = getComputedStyle(document.body).backgroundColor;
-  const pair = document.querySelector('.today > .pair')!.getBoundingClientRect();
+  const pair = document.querySelector('.today .pair')!.getBoundingClientRect();
   const rows = cards.map((c) => {
     const ps = getComputedStyle(c, '::before'); const word = ps.content.match(/^"(.*?)"/)?.[1] ?? '';   // the tag is the card's ::before (its word comes from data-tag), so it is read from the computed style, not from a text node
     const tag = word === '' ? null : { text: word, color: ps.color, bg: ps.backgroundColor, bottom: box(c).top + parseFloat(ps.top) + parseFloat(ps.height), top: box(c).top + parseFloat(ps.top) };

@@ -25,4 +25,4 @@
 
 
 /* the old blocks this layout replaces stay in the page (their code is untouched) and are only hidden */
-html[data-b] .today > .cond, html[data-b] .today > .pair, html[data-b] .today .loads-line, html[data-b] .today .quick-fab { display:none; }
+html[data-b] .today > .cond, html[data-b] .today .pair, html[data-b] .today .loads-line, html[data-b] .today .quick-fab { display:none; }

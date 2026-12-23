@@ -6,6 +6,7 @@ import { closeCutList, openCutList } from './helpers/cut-list';
 
 // rk-1 (4b): the cut block's header is the drawing's first card (docs/design/hedef-2026-12-14/img/simera.png): white, green «Κοπή σήμερα» tag, a dark «Λίστα κοπής» button.
 // The button keeps the count WITH its unit (never a bare number, hata-67) and counts only free plantings. The planting rows live in that sheet (4c-2).
+// rk-1 (4b-4): as in the drawing, the card comes right after the top block (weather, re-entry and wait lines), ABOVE the two big record buttons.
 const MORNING = '2026-11-16T05:30:00Z';
 const lum = (c: string): number => {
   const [r, g, b] = (c.match(/[\d.]+/g) ?? ['0', '0', '0']).slice(0, 3).map((x) => { const v = Number(x) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
@@ -31,9 +32,11 @@ const measure = (page: Page) => page.evaluate(() => {
   const button = card.querySelector('[data-testid=num-cut]') as HTMLElement;
   const box = (e: Element) => { const r = e.getBoundingClientRect(); return { top: r.top, bottom: r.bottom, left: r.left, right: r.right, h: r.height }; };
   const cs = getComputedStyle(card); const bs = getComputedStyle(button); const tag = getComputedStyle(card, '::before');
-  const pair = document.querySelector('.today > .pair')!.getBoundingClientRect();
+  const pair = document.querySelector('.today .pair')!.getBoundingClientRect();
+  const cond = document.querySelector('[data-testid=conditions]')!.getBoundingClientRect();
   return {
-    card: box(card), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), pair: { left: pair.left, right: pair.right, bottom: pair.bottom },
+    condBottom: cond.bottom,
+    card: box(card), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), pair: { left: pair.left, right: pair.right, top: pair.top },
     tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', color: tag.color, bg: tag.backgroundColor, top: box(card).top + parseFloat(tag.top) },
     button: box(button), fill: { top: box(button).top + parseFloat(bs.borderTopWidth), bottom: box(button).bottom - parseFloat(bs.borderBottomWidth) }, clip: bs.backgroundClip, buttonBg: bs.backgroundColor, buttonFg: bs.color, buttonText: button.innerText.replace(/\s+/g, ' ').trim(),
     listFont: parseFloat(getComputedStyle(card.querySelector('.cut-list')!).fontSize),
@@ -58,7 +61,8 @@ function check(m: M, what: string, free: number): void {
   expect(Math.abs(m.card.right - m.pair.right), `${what}: lines up with the two big buttons (right)`).toBeLessThanOrEqual(1);
   expect(m.tag.text, `${what}: the green tag`).toBe('Κοπή σήμερα');
   expect(ratio(m.tag.color, m.tag.bg), `${what}: tag contrast`).toBeGreaterThanOrEqual(4.5);
-  expect(m.tag.top, `${what}: the tag does not cover the buttons above`).toBeGreaterThanOrEqual(m.pair.bottom - 1);
+  expect(m.tag.top, `${what}: the tag does not cover the top block above`).toBeGreaterThanOrEqual(m.condBottom - 1);
+  expect(m.card.bottom, `${what}: the card is above the two big buttons`).toBeLessThanOrEqual(m.pair.top + 1);
   // bekçi RED on #1359: the card had no bottom padding (text and button sat on the edge) and the tag almost touched the text
   expect(m.card.bottom - m.note.bottom, `${what}: space under the text`).toBeGreaterThanOrEqual(8);
   expect(m.clip, `${what}: the dark fill stops inside the 56 px target`).toBe('padding-box');
@@ -124,4 +128,11 @@ test('escape attempt: a button painted in the card colour fails the check of thi
   await page.addStyleTag({ content: '.today .cut-card .cut-count { background-color:#fff !important; }' });
   const m = await measure(page);
   expect(() => check(m, 'mutated', 0)).toThrow(/dark button/);
+});
+
+test('escape attempt: the card put back under the two big buttons fails the check of this spec', async ({ page }) => {
+  await demoSeason(page, 375);
+  await page.evaluate(() => document.querySelector('[data-testid=cut-head]')!.before(document.querySelector('.today .pair')!));
+  const m = await measure(page);
+  expect(() => check(m, 'mutated', 0)).toThrow(/top block above|above the two big buttons/);
 });

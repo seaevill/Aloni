@@ -54,7 +54,7 @@ test('Σήμερα (season Demo): the conditions card comes first, small, with e
   for (const id of ['weather-strip', 'rei-today', 'urgent', 'today-register']) await expect(card.getByTestId(id), id + ' sits inside the card').toBeVisible();
   await expect(page.getByTestId('wx-day')).toHaveCount(5);
   await expect(card.getByTestId('weather-open')).toBeVisible();
-  const order = await page.evaluate(() => ['conditions', 'spray-open', 'cut-today'].map((id) => document.querySelector('[data-testid="' + id + '"]')!.getBoundingClientRect().top));
+  const order = await page.evaluate(() => ['conditions', 'cut-head', 'spray-open'].map((id) => document.querySelector('[data-testid="' + id + '"]')!.getBoundingClientRect().top));
   expect([...order].sort((a, b) => a - b)).toEqual(order);
   await expect(card.getByTestId('urgent-action')).toBeVisible();
   await page.getByTestId('weather-open').click();
