@@ -4,12 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "rk-1",
-    "dilim": "4b-5",
-    "dal": "1223-rk-1-card-content",
-    "pr": 1373
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -192,7 +187,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-23",
-        "sonuc": "4b-5 PR açık: #1373 (dal 1223-rk-1-card-content). ΚΟΠΗ kartının üst kenarında bugünün sipariş kasası (sipariş yoksa hiçbir şey); müşteri sayısı yer olmadığı için sonraya. Yerelde Chromium: ilk push'ta tam e2e 1358 geçti, 2 bilinen (yapım tarihi) düştü; vitest 1974 geçti. CI (WebKit), bekçi ve Codex bekliyor. Kalan: «όχι σίγουρα» cümlesi (yazısı Bora'ya sorulu), «Καταγραφή» düğmesi, «ελεύθερα χωράφια» sayısı (Bora'da), 4c kartlar, 4d dipnot.",
+        "sonuc": "4b-5 birleşti: #1373 (d5cb3f97, head afde446f). Kartta bugün sipariş edilen kasa sayısı «Λίστα κοπής» düğmesinin üstünde küçük bir hap («N κλούβες», mevcut harvest.count metni); liste yoksa ya da bugün sipariş yoksa hiçbir şey yazmaz (0 değil); gece yarısı yenilenir (Codex P2 düzeltildi). Çizimden sapma (sayı başlıkta değil) DECISIONS'ta: «Χωρίς αναμονή» notunun yanında beklemesiz kasa gibi okunurdu. CI 10/10, bekçi ONAY 1. tur, Codex temiz; yan yana resim Bora'ya gönderildi (Demo'da bugün sipariş yok, hap görünmüyor). Bekçi notları: hapta «sipariş» sözü yok, ekim düğmesinin üstünde hazır ürün gibi okunabilir; aynı müşteri telefonda ve Κλούβες'ta varsa iki kez sayılabilir; geç yüklenen parçanın yer tutucusu ve «yeniden dene» durumu testsiz. Kalan: «πελάτες» sayısı, «όχι σίγουρα» cümlesi (Bora'ya sorulu), karttaki «Καταγραφή», «ελεύθερα χωράφια» (Bora'da), sonra 4c kartlar ve 4d dipnot.",
         "pr": 1373
       },
       "gosterim": true,
@@ -6679,8 +6674,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-23",
-    "is": "rk-1 (4b-4)",
-    "sonuc": "#1371 birleşti (kart kayıt düğmelerinin üstünde); sırada rk-1 kart içeriği (geç yüklenen parça), hata-168/169/170."
+    "is": "rk-1 (4b-5)",
+    "sonuc": "#1373 birleşti (kartta bugünkü sipariş kasa sayısı); sırada rk-1 sonraki parça, hata-168/169/170."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
