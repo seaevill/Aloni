@@ -37,3 +37,15 @@ export async function tapSettled(page: Page, testId: string): Promise<void> {
   await settleLayout(page, testId);
   await page.getByTestId(testId).first().click();
 }
+
+/** hata-169: waits until nothing in the page has been added, removed or rewritten for `quiet` ms, so a screen that reads its rows from the phone's database is measured after they are drawn, not before. Resolves anyway after 5 s of constant change. */
+export async function settleDrawn(page: Page, quiet = 300): Promise<void> {
+  await page.evaluate((ms) => new Promise<void>((done) => {
+    let timer = 0;
+    const end = (): void => { seen.disconnect(); clearTimeout(timer); clearTimeout(cap); done(); };
+    const seen = new MutationObserver(() => { clearTimeout(timer); timer = window.setTimeout(end, ms); });
+    const cap = window.setTimeout(end, 5000);
+    seen.observe(document.body, { subtree: true, childList: true, characterData: true });
+    timer = window.setTimeout(end, ms);
+  }), quiet);
+}
