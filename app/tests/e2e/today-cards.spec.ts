@@ -12,6 +12,7 @@ test('the count row opens the list, where every row that needs attention is draw
   const said = Number((await row.innerText()).match(/\d+/)![0]);
   await row.click();
   const list = page.getByTestId('sheet-cut');
+  await expect(list.getByTestId('cut').first()).toBeVisible();                              // WebKit draws the rows a moment after the sheet
   expect(await list.locator('[data-testid="cut"][data-state="free"]').count()).toBeGreaterThan(3);
   const attention = list.locator('[data-testid="cut"]:not([data-state="free"])');
   await expect(attention).toHaveCount(said);

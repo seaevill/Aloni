@@ -123,13 +123,13 @@
     "worker.worker-exit": 2375
    },
    "budget": {
-    "today.height": 1651,
+    "today.height": 1669,
     "today.rei-today": 260,
     "today.weather-strip": 129,
-    "today.cut-today": 562,
-    "today.job-open": 785,
-    "today.history-open": 1417,
-    "today.loads-line": 698,
+    "today.cut-today": 564,
+    "today.job-open": 802,
+    "today.history-open": 1435,
+    "today.loads-line": 726,
     "spray.height": 2852,
     "spray.spray-plantings": 199,
     "spray.spray-dose": 2305,
