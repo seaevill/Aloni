@@ -136,3 +136,49 @@ test('escape attempt: the card put back under the two big buttons fails the chec
   const m = await measure(page);
   expect(() => check(m, 'mutated', 0)).toThrow(/top block above|above the two big buttons/);
 });
+
+// rk-1 (4b-5): the card says how many crates are ordered for TODAY. The pill sits over the button column, so the «no waiting period» note (about the plantings) is never read as said about the ordered crates.
+const card = (page: Page) => page.getByTestId('cut-head');
+
+for (const width of [320, 375, 390]) {
+  test(`season Demo at ${width} px: the card says today's ordered crates, apart from the waiting-period note`, async ({ page }) => {
+    await demoSeason(page, width);
+    await expect(card(page).getByTestId('cut-total')).toHaveText(/^\d+[¼½¾]? κλούβες$/);
+    const gap = await page.evaluate(() => {
+      const box = (id: string) => document.querySelector(`[data-testid=${id}]`)!.getBoundingClientRect();
+      const pill = box('cut-total'); const card = box('cut-head'); const button = document.querySelector('[data-testid=num-cut]')!;
+      return { rightOfNote: pill.left - box('cut-note').right, overFill: button.getBoundingClientRect().top + parseFloat(getComputedStyle(button).borderTopWidth) - pill.bottom, onEdge: pill.top < card.top && pill.bottom > card.top, underTop: pill.top - box('conditions').bottom, inside: card.right - pill.right, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    expect(gap.rightOfNote, 'never over the note').toBeGreaterThanOrEqual(0);
+    expect(gap.overFill, 'does not cover the dark button').toBeGreaterThanOrEqual(-0.5);
+    expect(gap.onEdge, 'on the top edge of the card').toBe(true);
+    expect(gap.underTop, 'does not cover the block above').toBeGreaterThanOrEqual(-0.5);
+    expect(gap.inside, 'inside the card sideways').toBeGreaterThanOrEqual(8);
+    expect(gap.sw, 'no sideways scroll').toBeLessThanOrEqual(0);
+    await expect(card(page), 'the share from free fields is not defined yet (Bora)').not.toContainText('ελεύθερα χωράφια');
+  });
+}
+
+test('escape attempt: with no order list the card invents no crates', async ({ page }) => {
+  await open(page, 375);
+  await setup(page, true);
+  await spray(page);
+  await page.getByTestId('spray-save').click();
+  await expect(page.getByTestId('spray-saved')).toBeVisible();
+  await expect(card(page)).toBeVisible();
+  await expect(page.getByTestId('tomorrow-noimport')).toBeVisible();   // control: the order list was read and there is none
+  for (const id of ['cut-orders', 'cut-total']) await expect(card(page).getByTestId(id)).toHaveCount(0);
+});
+
+test('escape attempt: the day changes while Σήμερα stays open: yesterday\'s crates are not left on the card', async ({ page }) => {
+  await page.setViewportSize({ width: 375, height: 812 });
+  await page.clock.install({ time: new Date(MORNING) });
+  await page.goto('/');
+  await openSettings(page);
+  await loadDemoAndSettle(page, 'demo-season-load');
+  await page.locator('nav.tabs [data-tab="today"]').click();
+  await expect(card(page).getByTestId('cut-total')).toBeVisible();
+  await page.clock.setSystemTime(new Date('2027-03-01T05:30:00Z'));   // a day with no order in the Demo
+  await page.clock.runFor(61_000);
+  await expect(card(page).getByTestId('cut-orders')).toHaveCount(0);
+});

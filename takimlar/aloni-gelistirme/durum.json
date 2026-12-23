@@ -4,7 +4,12 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "rk-1",
+    "dilim": "4b-5",
+    "dal": "1223-rk-1-card-content",
+    "pr": 1373
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -187,8 +192,8 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-23",
-        "sonuc": "4b-4 birleşti: #1371 (cd4d08ce, head c27f2ff1). ΚΟΠΗ kartı + bekleyen sayısı iki kayıt düğmesinin üstünde; yeni metin yok. CI 10/10, bekçi ONAY 1. tur, Codex temiz; yan yana resim Bora'ya gönderildi. Bedel: kısa ekranda (667 px) iki kayıt düğmesi ilk görünümün altına iniyor (375x667'de 78 px, 320x667'de 226 px), Bora'ya söylendi. 320 px'te sipariş satırı üstünde 48 px boşluk. Bekçi notları: today-b.css:28 yeni seçici testsiz (yalnız önizleme); 320 px'te «＋» bekleyen satırının okunu yarı örtüyor; eşlenmemiş ürün notu varken 390 px'te «＋» sipariş satırını örtüyor (hata-170). deneme 0'a alındı: deneme başarısız denemeleri sayar, başarılı dilimler saymaz (bekçi #1370). Kalan: kart içeriği (dal 1222-rk-1-cut-card-content; main'e taşınınca ilk yük 364 B fazla, bekleyen sayısı ilk ekrandan çıkıyor, %200 yazıda 100 px taşma → içerik geç yüklenen parçaya alınıp kısaltılacak), sonra 4c kartlar ve 4d dipnot.",
-        "pr": 1371
+        "sonuc": "4b-5 PR açık: #1373 (dal 1223-rk-1-card-content). ΚΟΠΗ kartının üst kenarında bugünün sipariş kasası (sipariş yoksa hiçbir şey); müşteri sayısı yer olmadığı için sonraya. Yerelde Chromium: ilk push'ta tam e2e 1358 geçti, 2 bilinen (yapım tarihi) düştü; vitest 1974 geçti. CI (WebKit), bekçi ve Codex bekliyor. Kalan: «όχι σίγουρα» cümlesi (yazısı Bora'ya sorulu), «Καταγραφή» düğmesi, «ελεύθερα χωράφια» sayısı (Bora'da), 4c kartlar, 4d dipnot.",
+        "pr": 1373
       },
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",

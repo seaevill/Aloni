@@ -43,10 +43,13 @@ import { openCropSheet } from './TodaySheetsLazy';
 import './WaitSheet';
 import './WeatherSheet';
 import './JobsSheet';
+import { lazyScreen } from './lazyScreen';
 import { WaitRing } from './ds/WaitRing';
 import { plantingWait } from '../summary/wait';
 import { kindTitle } from './jobkind';
 import type { Row } from '../db/schema';
+
+const CutCardOrders = lazyScreen(() => import('./CutCardOrders').then((m) => m.CutCardOrders));   // rk-1 (4b-5): late-loaded, the first load has no room for it
 
 // Σήμερα (Design 2): the date and the farm, ONE big card for the most urgent thing, the weather strip (empty until the data exists), a card per field with its cut counter,
 // today's jobs and «+ Ανάθεση εργασίας». The records of the past live on their own screen («Ιστορικό»). Nothing here decides anything: the numbers come from the same functions as before.
@@ -133,6 +136,7 @@ function CutTodaySection({ ct, loadRows, actions }: { ct: CutToday; loadRows: Lo
       <div class="cut-head cut-card" data-testid="cut-head" data-fab-yield data-tag={t('cut.today')}>
         <div class="cut-title"><h2 class="sr-only">{t('ui.today.forCut')}</h2><p class="muted cut-note" data-testid="cut-note">{t('ui.today.forCut.note')}</p></div>
         <button type="button" class="cut-count" data-testid="num-cut" onClick={() => openSheet('cut', 'today')}><span class="cut-num"><strong>{loadRows.unreadable === true ? t('value.unknown') : formatQty(free.length)}</strong>{loadRows.unreadable !== true && <> <span>{tn('ui.today.plantings', free.length)}</span></>}</span><span class="cut-list">{t('ui.today.cutList')}</span></button>
+        <CutCardOrders />
       </div>
       {attention.length > 0 && <button type="button" class="row cut-held" data-testid="today-held" data-fab-keep onClick={() => openSheet('cut', 'today')}><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></button>}
       {actions}
