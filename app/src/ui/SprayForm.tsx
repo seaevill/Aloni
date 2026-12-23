@@ -90,7 +90,8 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean, left?: boolean)
     if (!rec.ok) { setFailed(true); focusFirstError(); return; }
     if (!(await writeSpray(db, rec, openedFor, activeFarm.value))) { onDone(false); return; }      // the farm changed under the open form: nothing is written, the form closes
     await sprayWritten();   // hata-167 (as hata-110 for a harvest): Σήμερα comes back only after it has re-read the sprays and their plantings, never drawn from the old rows («free» for the planting just sprayed)
-    if (!more) { onDone(true, !here.current); return; }
+    onDone(true, more || !here.current);   // hata-171: a tank-mix record is saved too, Today hears of it while the form stays open
+    if (!more) return;
     // tank mix: the plantings, the times and the applicator stay; the next product starts empty (its own label, dose, lot and waiting periods)
     setInMix(inMix + 1); setProductId(''); setDose(''); setUnit(undefined); setLotKey(undefined); setQty(''); setQtyUnknown(false); setWater(''); setNote(''); setPrescription(''); setFailed(false);
   };

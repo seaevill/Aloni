@@ -293,9 +293,9 @@
       "onay": "Güvenlik kuralı 1-2 (ilaçlama kaydı); sağ kolun kararı (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "calisiyor",
+      "deneme": 1,
+      "son_deneme": "2026-12-23: dal 1223-hata-171-mix-saved-line; PR, bekçi ve CI bekliyor."
     },
     {
       "id": "hata-172",
