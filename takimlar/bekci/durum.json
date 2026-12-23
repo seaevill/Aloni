@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-23",
   "son_denetim": {
-    "pr": "1386",
-    "sha": "f067a7a1cd518f564a14a2666d6ba8df6b804040",
-    "takim": "aloni-gelistirme (hata-169)",
-    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; eski kodla iki test kırmızı, iki parça tek tek geri alınınca da; formatQty değişmedi, normal boyda ekran görüntüsü main ile bayt bayt aynı. Tam klonda ilk yük 199893 B (pay 9 B). Notlar: ekran adı «Αποθήκη»; başlık %200'de bölünüyor (hata-172); plantings.spec.ts:19 bir kez kararsız. Ayrıca #1385 (c12de228) ONAY."
+    "pr": "1388",
+    "sha": "0692b0c290dbcf089e61fac4d87e17b4bb45ab58",
+    "takim": "aloni-gelistirme (hata-170)",
+    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; main ds.css ile yeni test 9 kırmızı, düzeltmeyle 15/15. Not görünmezken ekran görüntüleri main ile aynı; kaydırma taramasında «＋» altında yeni örtme yok. Ayrıca #1387 (c194d21b) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 488,
+    "onay": 490,
     "red": 72
   }
 }
