@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-22",
+  "guncelleme": "2026-12-23",
   "son_denetim": {
-    "pr": "1369",
-    "sha": "6736ae6ddb8bcc80de02134b9da82d548ca8d04f",
-    "takim": "aloni-gelistirme (rk-1 4c-2)",
-    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; güvenlik sayıları mutasyonla doğrulandı (kart tüm ekimleri sayarsa 9 kırmızı, REI bekleyen sayılmazsa 3, okunamayan tabloda sayı 3, hata-167 3). Notlar: num-cut 0 kontrolleri zayıf, parity «en az bir satır», text-200 yükleme öncesi ölçüyor. Arada: #1368 ONAY (b98d8a09)."
+    "pr": "1371",
+    "sha": "c27f2ff1f40b5e8ccedbf4b6ea9f48bfbd3267f3",
+    "takim": "aloni-gelistirme (rk-1 4b-4)",
+    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; önce-kırmızı doğrulandı (eski kodda 6 kırmızı 2 yeşil), yeni CSS kuralları silinince fab-overlap 375/390'da kırmızı. Notlar: eşlenmemiş ürün notunda 390 px «＋» sipariş satırını örtüyor (hata-170), 667 px kısa ekranda kayıt düğmeleri ilk görünümün altında, today-b.css:28 testsiz. Arada: #1370 ONAY (b5201198)."
   },
   "denetim_sayaci": {
-    "onay": 471,
+    "onay": 473,
     "red": 71
   }
 }
