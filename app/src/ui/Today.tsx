@@ -24,7 +24,7 @@ import { SprayForm } from './SprayForm';
 import { EmptyState, ErrorState, SavedWhere } from './states';
 import { DemoLoadError, runDemo } from './demoAction';
 import { nameOf, retry } from './screens';
-import { anyFailed, sprayWrittenAt, useRows, type Rows } from './useRows';
+import { anyFailed, sprayWrittenAt, useRows, type Rows, text } from './useRows';
 import { dayOf, parseDays, type Day } from '../weather/strip';
 import { WeatherStrip } from './WeatherCard';
 import { doneRecords, jobsWithoutRecord, lastHarvestOf } from '../summary/today';
@@ -57,7 +57,6 @@ const CutCardOrders = lazyScreen(() => import('./CutCardOrders').then((m) => m.C
 /** Symbols that mean the same in every language (a word always sits next to them: colour is never the only signal). */
 const MARK = { blocked: 'lock', wait: 'clock', info: 'info' } as const;      // drawn icons by tone (a text glyph such as × looked like a close button)
 const CARD_GROUPS = [['overdue', 'jobs.group.overdue'], ['today', 'jobs.group.today']] as const;   // dv-9: tomorrow and later are no cards on Σήμερα, they are one row (upcomingLine) to the jobs sheet
-const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const SP = ' ';
 const BADGE = { unknown: { cls: 'badge blocked', mark: MARK.blocked }, from: { cls: 'badge unsigned', mark: MARK.wait }, free: { cls: 'badge neutral', mark: MARK.info } } as const;
 /** dt-8 (32): a part of the task counts that says 0 is left out (same wording, same order as «tasks.counts»). */

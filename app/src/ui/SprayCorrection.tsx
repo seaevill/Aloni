@@ -12,10 +12,9 @@ import { SaveFailed } from './SaveFailed';
 import type { Row } from '../db/schema';
 import { UNIT_KEYS } from './LabelUseForm';
 import { nameOf } from './screens';
-import { sprayWritten, useRows } from './useRows';
+import { sprayWritten, useRows, text } from './useRows';
 
-const text = (v: unknown): string => (typeof v === 'string' ? v : '');
-const comma = (v: unknown): string => text(v).split('.').join(',');
+export const comma = (v: unknown): string => text(v).split('.').join(',');
 
 /** «Διόρθωση»: every field of a recorded spraying can be corrected. The original stays; the correction is a NEW row with a required reason; a changed quantity moves the stock. */
 export function SprayCorrection({ spray, onDone }: { spray: Row; onDone: () => void }) {

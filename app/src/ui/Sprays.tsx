@@ -13,12 +13,11 @@ import './ProductSheet';
 import './SpraySheet';
 import { openSheet } from './nav';
 import { UnsyncedMark } from './states';
-import { SprayCorrection } from './SprayCorrection';
-import { sprayWritten, useRows } from './useRows';
+import { comma, SprayCorrection } from './SprayCorrection';
+import { sprayWritten, useRows, text } from './useRows';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
 
-const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const RED: readonly string[] = ['label_none', 'label_blocked'];
 /** The waiting period as a sentence, or undefined when it is unknown (the card then says so, in red). Recomputed from the stored days and time. */
 export const waitLine = (r: Row, days: 'phi_days' | 'rei_hours'): string | undefined => {
@@ -64,7 +63,6 @@ function WaitEntry({ spray, onDone }: { spray: Row; onDone: () => void }) {
   );
 }
 
-const comma = (v: unknown): string => text(v).split('.').join(',');
 /** The earlier rows a correction replaced, newest first: the original stays visible next to its correction. */
 function chainOf(r: Row, all: readonly Row[]): Row[] {
   const out: Row[] = [];

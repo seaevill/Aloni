@@ -4,6 +4,9 @@ import type { FarmTable, Row } from '../db/schema';
 
 export interface Rows { rows: Row[] | null; failed: boolean; ver: number }
 
+/** A stored value as text: anything that is not a string reads as empty. */
+export const text = (v: unknown): string => (typeof v === 'string' ? v : '');
+
 /** hata-168: the data version at which this phone last wrote a spraying. Σήμερα shows nothing computed from sprays that were read before it («free» for a planting just sprayed). Not a signal: the version bump redraws the screen. */
 export let sprayWrittenAt = 0;
 export async function sprayWritten(): Promise<void> { sprayWrittenAt = ++dataVersion.value; await dataSettled(); }

@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openHistory, setup, spray } from './helpers/farm';
 import { iphone } from './helpers/iphone';
+import { goTab } from './helpers/tabs';
 
 // hata-168c (part 4 of hata-168): a correction and a typed waiting period closed without waiting for the screen to re-read the sprays, and «Σήμερα» behind them was not marked stale
 // (a Back during a slow read drew it from the rows before the change). Slow index reads stand for a slow phone (as in hata-168-spray-wait.spec.ts).
@@ -65,7 +66,40 @@ test('(4) escape try: a correction still waiting never closes the correction ope
   await expect(page.getByTestId('spray-why')).toHaveCount(1);
   await page.getByTestId('spray').filter({ hasNot: page.getByTestId('spray-why') }).getByTestId('spray-correct-open').click();
   await page.getByTestId('corr-reason').fill('δεύτερη');
-  const t0 = await page.evaluate(() => performance.now());
-  await page.waitForFunction((t) => performance.now() - t > 2500, t0);   // a save waits at most 1.5 s: the first one has ended
+  await saveEnds(page);
+  await expect(page.getByTestId('corr-reason')).toHaveValue('δεύτερη');
+});
+
+/** A save waits at most 1.5 s (dataSettled): 2.5 s on the page's clock later it has ended. Nothing on screen says so: the point is that nothing happens. */
+const saveEnds = async (page: Page) => page.waitForFunction((t) => performance.now() - t > 2500, await page.evaluate(() => performance.now()));
+
+test('(4) escape try: a waiting-period entry still waiting never closes the one opened on another spraying meanwhile', async ({ page }) => {
+  await recorded(page, false, 2);
+  await page.getByTestId('wait-open').first().click();
+  await page.getByTestId('wait-phi').fill('7'); await page.getByTestId('wait-rei').fill('24'); await page.getByTestId('wait-reason').fill('από την ετικέτα');
+  await slow(page, ['job_harvest'], 1000);
+  await page.getByTestId('wait-save').click();
+  await expect(page.getByTestId('spray-manual')).toHaveCount(1);
+  await page.getByTestId('wait-open').click();
+  await page.getByTestId('wait-reason').fill('δεύτερη');
+  await saveEnds(page);
+  await expect(page.getByTestId('wait-reason')).toHaveValue('δεύτερη');
+});
+
+test('(4) escape try: in the register, a correction still waiting never closes the one opened on another record meanwhile', async ({ page }) => {
+  await recorded(page, true, 2);
+  await page.getByTestId('history-back').click();
+  await goTab(page, 'more');
+  await page.getByTestId('open-register').click();
+  const records = page.getByTestId('register-fillin-rec');
+  await expect(records).toHaveCount(2);
+  await records.first().locator('[data-code="missing_bbch_stage"]').getByTestId('register-fill-go').click();
+  await page.getByTestId('corr-reason').fill('πρώτη');
+  await slow(page, ['workers'], 1000);                   // the app shell reads it too: the first save keeps waiting after the register has redrawn the sprayings
+  await page.getByTestId('corr-save').click();
+  await expect(page.getByTestId('spray-correction')).toHaveCount(0);
+  await records.last().locator('[data-code="missing_bbch_stage"]').getByTestId('register-fill-go').click();
+  await page.getByTestId('corr-reason').fill('δεύτερη');
+  await saveEnds(page);
   await expect(page.getByTestId('corr-reason')).toHaveValue('δεύτερη');
 });

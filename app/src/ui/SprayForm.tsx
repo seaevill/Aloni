@@ -22,7 +22,7 @@ import { Lines, badgeText } from './LabelUses';
 import { UNIT_KEYS } from './LabelUseForm';
 import { BackBar } from './BackBar';
 import { nameOf } from './screens';
-import { anyFailed, sprayWritten, useRows } from './useRows';
+import { anyFailed, sprayWritten, useRows, text } from './useRows';
 import { missingKeys, missingMessage } from './missing';
 import './spray-v2.css';
 
@@ -31,7 +31,6 @@ export const FLAG_KEYS: Record<Flag, I18nKey> = {
   dose_outside_label: 'spray.flag.dose_outside_label', dose_unit_differs: 'spray.flag.dose_unit_differs', lot_expired: 'spray.flag.lot_expired', stock_negative: 'spray.flag.stock_negative', max_apps_exceeded: 'spray.flag.max_apps_exceeded', quantity_unknown: 'spray.flag.quantity_unknown', late_entry: 'spray.flag.late_entry',
 };
 const RED: readonly Flag[] = ['label_none', 'label_blocked'];
-const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 /** «YYYY-MM-DDTHH:mm» in the phone's own clock, for the date-time box. */
 
 /**
