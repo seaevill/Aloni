@@ -282,9 +282,13 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı (hata-166 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
-      "son_deneme": "2026-12-23: #1388 açık (dal 1223-hata-170-fab-order-line); bekçi ve CI bekliyor."
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-23",
+        "sonuc": "#1388 birleşti (fe314772, head 0692b0c2): eşlenmemiş ürün notu görünürken 360 px'ten geniş ekranlarda sipariş satırının üstüne 48 px bant; «＋» artık yazıyı örtmüyor. Not görünmezken ekran main ile bayt bayt aynı. JS ilk yük değişmedi (199893 B), CSS +5 B. Bekçi ONAY 1. tur, CI 10/10, Codex temiz.",
+        "pr": 1388
+      }
     },
     {
       "id": "hata-171",
@@ -299,7 +303,7 @@
     },
     {
       "id": "hata-172",
-      "baslik": "[Küçük hata, bekçi #1386 notu 3] %200 yazıda «Αποθήκη» ekran başlığı kelime ortasından bölünüyor («Αποθήκ / η»; Yunanca, Demo, Chromium). Önce bu durumu gösteren kırmızı test, sonra düzeltme (başlık kelime ortasından bölünmesin). Yeni metin yok. İlk yük payı #1386 sonrası ~9 B (tam klonda, derleme tarihli ölç); sınır dosyası sessizce yükseltilmez, sığmazsa sağ kola bildir.",
+      "baslik": "[Küçük hata, bekçi #1386 notu 3] %200 yazıda «Αποθήκη» ekran başlığı kelime ortasından bölünüyor («Αποθήκ / η»; Yunanca, Demo, Chromium). Önce bu durumu gösteren kırmızı test, sonra düzeltme (başlık kelime ortasından bölünmesin). Yeni metin yok. İlk yük payı #1386 sonrası ~9 B (tam klonda, derleme tarihli ölç); sınır dosyası sessizce yükseltilmez, sığmazsa sağ kola bildir. Not (bekçi #1387): main a49da637'de Chromium, Yunanca, %200, 320/375/390 px'te başlık tek satırda kaldı, yeniden üretilemedi; «Αποθήκ / η» kırılma noktası #1386 bekçi raporundan, PR yorumunda yok. WebKit'te dene; kırmızı test kurulamazsa işi gerekçesiyle kapat.",
       "kaynak": "bekçi #1386 notu 3 (2026-12-23)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
@@ -6752,8 +6756,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-23",
-    "is": "hata-169",
-    "sonuc": "#1386 birleşti (a49da637, head f067a7a1) bekçi 1. turda ONAY."
+    "is": "hata-170",
+    "sonuc": "#1388 birleşti (fe314772, head 0692b0c2) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
