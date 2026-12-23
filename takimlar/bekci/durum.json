@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-23",
   "son_denetim": {
-    "pr": "1371",
-    "sha": "c27f2ff1f40b5e8ccedbf4b6ea9f48bfbd3267f3",
-    "takim": "aloni-gelistirme (rk-1 4b-4)",
-    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; önce-kırmızı doğrulandı (eski kodda 6 kırmızı 2 yeşil), yeni CSS kuralları silinince fab-overlap 375/390'da kırmızı. Notlar: eşlenmemiş ürün notunda 390 px «＋» sipariş satırını örtüyor (hata-170), 667 px kısa ekranda kayıt düğmeleri ilk görünümün altında, today-b.css:28 testsiz. Arada: #1370 ONAY (b5201198)."
+    "pr": "1373",
+    "sha": "afde446f8efee551373273f2d84526a9be1dc4a5",
+    "takim": "aloni-gelistirme (rk-1 4b-5)",
+    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; gece yarısı testi zamanlayıcı silinince kırmızı. Yeni metin yok. Notlar: hapta «sipariş» sözü yok; telefon+Κλούβες çift sayım uyarısı yok; geç parça yer tutucu/yeniden dene testsiz; defterdeki ~14 px pay yalnız yerel Chromium, CI WebKit'te ~4 px. Arada: #1372 ONAY (2d580848; static bir kez zaman aşımı, yeniden koşuda yeşil)."
   },
   "denetim_sayaci": {
-    "onay": 473,
+    "onay": 475,
     "red": 71
   }
 }
