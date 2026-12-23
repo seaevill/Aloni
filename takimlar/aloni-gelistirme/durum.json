@@ -4,7 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {"id": "hata-168", "pr": 1378, "dal": "1223-hata-168-stale-after-save"},
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -207,9 +207,13 @@
       "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
-      "son_deneme": {"tarih": "2026-12-23", "sonuc": "(1) ve (2) #1378 açık: «Σήμερα» son ilaçlamadan önce okunmuş satırları çizmez, mevcut «Φόρτωση…» yazısını gösterir. Bekçi ve CI bekliyor. İlk yük 199867 / 199902 B (pay 35 B). (3) ve (4) ilk yük sınırına sığmadığı için hata-168b.", "pr": 1378}
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-23",
+        "sonuc": "#1378 birleşti (3835b010, head 11a2088e): «Σήμερα» son ilaçlamadan önce okunmuş satırları çizmez, mevcut «Φόρτωση…» yazısını gösterir. Bekçi ONAY 1. tur, CI 10/10, Codex temiz. (3) ve (4) hata-168b'de. İlk yük payı ~28–35 B.",
+        "pr": 1378
+      }
     },
     {
       "id": "hata-168b",
@@ -6678,7 +6682,8 @@
     "2026-12-22 · rk-1 (Bora): «ΚΟΠΗ ΣΗΜΕΡΑ» çipi büyük harf mi? greek-register testi CSS'te uppercase kabul etmiyor; çip şimdilik küçük harf «Κοπή σήμερα». Küçük harf kalsın mı, yoksa bu tek çip için kural değişsin mi? Bora'ya sohbette soruldu.",
     "2026-12-22 · rk-1 (Bora): «όχι σίγουρα» cümlesi çizimdeki gibi çekimli («η Ράχη…, στα Πευκάκια…») tarla adlarından otomatik kurulamıyor; takımın biçimi «{ürün} {adet} όχι σίγουρα: {tarla}: {neden}.» Ayrıca «{n} πελάτες», «{n} κλούβες» (sipariş edilen kasa; aynı müşteri telefonda ve Κλούβες'ta varsa iki kez sayılabilir, uygulamanın diğer toplamlarıyla aynı). Uygun mu? Bora'ya sohbette soruldu.",
     "2026-12-23 · rk-1 4b-6: tek müşteri için «1 πελάτης» (tekil) yazılıyor; bu biçim çizimde yok, geliştirici ekledi (tr/en karşılıkları da). Uygun mu? Bora'ya sohbette soruldu.",
-    "2026-12-23 · rk-1 4b-7 (Bora): «Κοπή σήμερα» kartına çizimdeki «Καταγραφή» düğmesi eklenince «Σήμερα» yaklaşık 50 px uzuyor ve ekran yüksekliği sınırı aşılıyor. Üç yol: (a) alttaki büyük «Νέος ψεκασμός» düğmesi «Σήμερα»dan kalkar, ilaçlama «＋» düğmesinden kaydedilir (sığar; çizimde de o düğme yok); (b) ekranın bu kadar uzamasına bir kez izin verilir, «Νέος ψεκασμός» kalır (ekibin önerisi: güvenlik kaydı görünür kalır); (c) «Καταγραφή» karta konmaz, düğmeler şimdiki yerinde kalır."
+    "2026-12-23 · rk-1 4b-7 (Bora): «Κοπή σήμερα» kartına çizimdeki «Καταγραφή» düğmesi eklenince «Σήμερα» yaklaşık 50 px uzuyor ve ekran yüksekliği sınırı aşılıyor. Üç yol: (a) alttaki büyük «Νέος ψεκασμός» düğmesi «Σήμερα»dan kalkar, ilaçlama «＋» düğmesinden kaydedilir (sığar; çizimde de o düğme yok); (b) ekranın bu kadar uzamasına bir kez izin verilir, «Νέος ψεκασμός» kalır (ekibin önerisi: güvenlik kaydı görünür kalır); (c) «Καταγραφή» karta konmaz, düğmeler şimdiki yerinde kalır.",
+    "2026-12-23 · ilk yük (Bora): #1378'den sonra ilk açılış sınırına yalnız ~28–35 B kaldı (bekçi 199874 B, takım 199867 B; sınır 199902 B). Sonraki ilk yük eklemesi sınırı aşar: ya yer açılır ya da sınır gerekçesiyle yükseltilir. Bora'ya sohbette soruldu."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
