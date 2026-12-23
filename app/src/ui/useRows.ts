@@ -2,7 +2,11 @@ import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import type { FarmTable, Row } from '../db/schema';
 
-export interface Rows { rows: Row[] | null; failed: boolean }
+export interface Rows { rows: Row[] | null; failed: boolean; ver: number }
+
+/** hata-168: the data version at which this phone last wrote a spraying. Σήμερα shows nothing computed from sprays that were read before it («free» for a planting just sprayed). Not a signal: the version bump redraws the screen. */
+export let sprayWrittenAt = 0;
+export function bumpAfterSpray(): void { sprayWrittenAt = ++dataVersion.value; }
 
 /** hata-110: every screen part that reads the phone's database and re-reads when `dataVersion` moves says here which version it has finished reading, so a save can wait until the screen it returns to is up to date (see `dataSettled`). */
 interface Reader { ver: number }
@@ -25,15 +29,15 @@ export async function dataSettled(): Promise<void> {
 }
 
 export function useRows(table: FarmTable): Rows {
-  const [state, setState] = useState<Rows>({ rows: null, failed: false });
+  const [state, setState] = useState<Rows>({ rows: null, failed: false, ver: 0 });
   const reader = useReader();
   const farm = activeFarm.value;
   const ver = dataVersion.value;
   useEffect(() => {
     let live = true;
     void db[table].where('farm_id').equals(farm).toArray()
-      .then((rows) => { reader.ver = Math.max(reader.ver, ver); return live && setState({ rows, failed: false }); })
-      .catch(() => { reader.ver = Math.max(reader.ver, ver); return live && setState({ rows: null, failed: true }); });
+      .then((rows) => { reader.ver = Math.max(reader.ver, ver); return live && setState({ rows, failed: false, ver }); })
+      .catch(() => { reader.ver = Math.max(reader.ver, ver); return live && setState({ rows: null, failed: true, ver }); });
     return () => { live = false; };
   }, [table, farm, ver]);
   return state;

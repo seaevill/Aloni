@@ -24,7 +24,7 @@ import { SprayForm } from './SprayForm';
 import { EmptyState, ErrorState, SavedWhere } from './states';
 import { DemoLoadError, runDemo } from './demoAction';
 import { nameOf, retry } from './screens';
-import { anyFailed, useRows, type Rows } from './useRows';
+import { anyFailed, sprayWrittenAt, useRows, type Rows } from './useRows';
 import { dayOf, parseDays, type Day } from '../weather/strip';
 import { WeatherStrip } from './WeatherCard';
 import { doneRecords, jobsWithoutRecord, lastHarvestOf } from '../summary/today';
@@ -181,14 +181,15 @@ export function Today() {
   const lateLine = (j: Row): string => { const n = daysLate(text(j.planned_for), athensToday(new Date()) ?? ''); return n === undefined ? '' : tn('ui.job.late', n); };
   const named = (id: string): string => nameOf(crops.rows?.find((c) => c.id === id) ?? parcels.rows?.find((x) => x.id === id) ?? {});
   const lateDays = jobGroups.overdue.map((j) => daysLate(text(j.planned_for), athensToday(new Date()) ?? '')).filter((n): n is number => n !== undefined);
-  const ready = phone.loaded && [harvestRows, sprays, jobs, links, workers].every((q) => q.rows !== null);   // dl-1: every table the sentences read has loaded (they load one by one: a half-loaded day would say «no cut» or leave the last-cut line out)
+  const sprayRead = Math.min(links.ver, sprays.ver) >= sprayWrittenAt;   // hata-168: rows read BEFORE the last spraying are not this day's state: a slow read or a Back during the save shows «loading», never «free»
+  const ready = phone.loaded && sprayRead && [harvestRows, sprays, jobs, links, workers].every((q) => q.rows !== null);   // dl-1: every table the sentences read has loaded (they load one by one: a half-loaded day would say «no cut» or leave the last-cut line out)
   const happened = whatHappened({ records: doneToday, name: named, skipped: skippedToday(hub.skippedToday, links.rows ?? [], plantings.rows ?? []), lateDays, lastCutDay: lastCutDay(harvestRows.rows ?? [], athensToday(new Date()) ?? '') });
   const doneJobs = jobsWithoutRecord(hub.doneToday, sprays.rows ?? [], harvestRows.rows ?? [], athensToday(new Date()) ?? '');   // hata-56: a closed job and its record are one row
   const openJobs = [...jobGroups.overdue, ...jobGroups.today, ...jobGroups.tomorrow, ...jobGroups.later];
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
   const demo = activeFarm.value !== realFarmId.value;
   const loaded = rows.every((q) => q.rows);
-  const holdsRead = [labelRows, links, sprays].every((q) => q.rows !== null || q.failed);   // q-2z: the re-entry lines, the urgent line and the cut count are computed from these three tables (they load after the first five): drawn before them, the screen said «11 plantings» and no REI line for a moment. A table the phone could not read counts as read: the screen then says «unknown» (hata-129)
+  const holdsRead = sprayRead && [labelRows, links, sprays].every((q) => q.rows !== null || q.failed);   // q-2z: the re-entry lines, the urgent line and the cut count are computed from these three tables (they load after the first five): drawn before them, the screen said «11 plantings» and no REI line for a moment. A table the phone could not read counts as read: the screen then says «unknown» (hata-129)
   const readFailed = rows.some((q) => q.failed) || jobs.failed;   // lp-9 (round 2): the jobs table too: «no jobs» is never said about a table nobody could read
   const has = live(parcels).length + live(plantings).length + live(products).length + live(lots).length + (demo ? live(crops).length : 0) > 0;
   const canRecord = rows.every((q) => q.rows || q.failed) && (has || readFailed);   // hata-135: a table the phone could not read hides the blocks built from it, NOT the buttons that record: the forms judge their own reads (unknown / blocked)
@@ -264,6 +265,7 @@ export function Today() {
           {!readFailed && <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />}
         </section>
       )}
+      {!sprayRead && <p class="muted" role="status" data-testid="today-loading">{t('ui.loading')}</p>}
       {loaded && holdsRead && has
         ? <CutTodaySection ct={ct} actions={actions} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />
         : actions}
