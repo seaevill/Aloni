@@ -43,7 +43,7 @@
 .stock-v2 .product-card { padding-block: var(--sp-6); margin-bottom: var(--sp-6); row-gap: var(--sp-4); }
 .stock-v2 .product-card .row { padding-inline: 0; }
 .stock-v2 .product-facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-4) var(--sp-8); }
-.stock-v2 .product-facts [data-testid="product-stock"] { font-size: var(--fs-h2); line-height: 1.2; margin: 0; white-space: nowrap; }
+.stock-v2 .product-facts [data-testid="product-stock"] { font-size: var(--fs-h2); line-height: 1.2; margin: 0; }
 .stock-v2 .product-facts .tag { font-size: var(--fs-meta); padding-block: 0; }
 .stock-v2 .product-noreg { display: inline-flex; align-items: center; padding: var(--sp-4); }
 .stock-v2 .product-noreg::before { display: none; }   /* the badge's own clock glyph would double the question-mark icon */

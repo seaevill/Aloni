@@ -28,7 +28,7 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const dot = (...xs: string[]): string => xs.filter(Boolean).join(' · ');
 const typeText = (v: unknown): string => { const k = (TYPE_KEYS as Record<string, (typeof TYPE_KEYS)[keyof typeof TYPE_KEYS]>)[text(v)]; return k ? t(k) : ''; };
 
-const stockText = (product: Row, moves: Row[]): string => { const b = balanceOf(moves.filter((m) => m.product_id === product.id)); return b === undefined ? t('value.unknown') : `${formatQty(b)} ${text(product.unit)}`; };
+const stockText = (product: Row, moves: Row[]): string => { const b = balanceOf(moves.filter((m) => m.product_id === product.id)); return b === undefined ? t('value.unknown') : `${formatQty(b)}\u00a0${text(product.unit)}`; };
 
 /** Αποθήκη: the farm's products (sprays and fertilisers). Quantities and lots come with the stock PR. */
 export function Stock() {
