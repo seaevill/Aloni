@@ -197,8 +197,8 @@ export function Today() {
   if (sharing && Share) return <Share onClose={() => setSharing(false)} />;
   if (observing) return <ObservationForm onDone={(saved) => { setObserving(false); setObserved(saved); }} />;
   if (planning) return <JobForm startDay={plannedDay} onDone={(saved) => { setPlanning(false); setPlannedDay(undefined); setPlanned(saved); }} />;
-  if (harvesting) return <HarvestForm preselect={cutPlanting} onDone={(saved) => { setHarvesting(false); setCutPlanting(undefined); setHarvested(saved); }} />;
-  if (spraying) return <SprayForm onDone={(saved) => { setSpraying(false); setRecorded(saved); }} />;
+  if (harvesting) return <HarvestForm preselect={cutPlanting} onDone={(saved, left) => { if (!left) { setHarvesting(false); setCutPlanting(undefined); } setHarvested(saved); }} />;
+  if (spraying) return <SprayForm onDone={(saved, left) => { if (!left) setSpraying(false); setRecorded(saved); }} />;
   if (history) return <History readOnly={demo} onBack={() => setHistory(false)} />;
 
   const now = instantOf(new Date()) ?? '';
