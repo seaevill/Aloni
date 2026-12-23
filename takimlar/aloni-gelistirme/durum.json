@@ -192,7 +192,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-23",
-        "sonuc": "4b-5 PR açık: #1373 (dal 1223-rk-1-card-content). ΚΟΠΗ kartının alt kenarında bugünün sipariş kasası ve müşteri sayısı (sipariş yoksa hiçbir şey). Yerelde Chromium: e2e 1358 geçti, 2 bilinen (yapım tarihi) düştü; vitest 1974 geçti. CI (WebKit), bekçi ve Codex bekliyor. Kalan: «όχι σίγουρα» cümlesi (yazısı Bora'ya sorulu), «Καταγραφή» düğmesi, «ελεύθερα χωράφια» sayısı (Bora'da), 4c kartlar, 4d dipnot.",
+        "sonuc": "4b-5 PR açık: #1373 (dal 1223-rk-1-card-content). ΚΟΠΗ kartının üst kenarında bugünün sipariş kasası (sipariş yoksa hiçbir şey); müşteri sayısı yer olmadığı için sonraya. Yerelde Chromium: ilk push'ta tam e2e 1358 geçti, 2 bilinen (yapım tarihi) düştü; vitest 1974 geçti. CI (WebKit), bekçi ve Codex bekliyor. Kalan: «όχι σίγουρα» cümlesi (yazısı Bora'ya sorulu), «Καταγραφή» düğmesi, «ελεύθερα χωράφια» sayısı (Bora'da), 4c kartlar, 4d dipnot.",
         "pr": 1373
       },
       "gosterim": true,

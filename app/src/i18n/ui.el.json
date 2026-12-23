@@ -20,8 +20,6 @@
   "ui.today.forCut": "Για κοπή σήμερα",
   "ui.today.cutBtn": "Κοπή",
   "ui.today.forCut.note": "Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.",
-  "ui.today.customers.one": "{n} πελάτης",
-  "ui.today.customers.other": "{n} πελάτες",
   "ui.today.cutList": "Λίστα κοπής",
   "ui.today.plantings.one": "φύτευση",
   "ui.today.plantings.other": "φυτεύσεις",
