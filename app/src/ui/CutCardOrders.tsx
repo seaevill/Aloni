@@ -12,7 +12,7 @@ export function CutCardOrders() {
   if (!orders) return null;
   return (
     <p class="cut-orders" data-testid="cut-orders">
-      <span data-testid="cut-pill"><strong data-testid="cut-total">{tn('harvest.count', orders.total, { n: formatCrates(orders.total) })}</strong>{' · '}<span class="muted" data-testid="cut-clients">{tn('ui.today.customers', orders.clients)}</span></span>
+      <span data-testid="cut-pill"><strong data-testid="cut-total">{tn('harvest.count', orders.total, { n: formatCrates(orders.total) })}</strong><span class="muted" data-testid="cut-clients">{tn('ui.today.customers', orders.clients)}</span></span>
     </p>
   );
 }
