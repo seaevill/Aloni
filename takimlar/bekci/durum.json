@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-23",
   "son_denetim": {
-    "pr": "1378",
-    "sha": "11a2088ecb5c876e3eeba508edb9ca5cc334bbd3",
-    "takim": "aloni-gelistirme (hata-168 1,2)",
-    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; iki yeni test iki ayrı bozmayla kırmızı. first-load-budget.json değişmedi; ölçülen ilk yük 199874 B, pay 28 B (takım 35 B diyor). Ayrıca #1376 (840bbb17) ve #1377 (e444903f) ONAY."
+    "pr": "1380",
+    "sha": "ca7c189d228bc92fcb3b20099c22cfed6b636594",
+    "takim": "aloni-gelistirme (hata-168b 3)",
+    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; iki yeni e2e testi app/src main'e döndürülünce kırmızı. Silinen pickLabelDefaults `(_l) => undefined` idi, etiket alanları değişmedi. İlk yük 199886 / 199902 B. Ayrıca #1379 (8bbd0d9d) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 480,
+    "onay": 482,
     "red": 71
   }
 }

@@ -4,11 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "hata-168b",
-    "pr": 1380,
-    "dal": "1223-hata-168b-abandoned-form"
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -226,17 +222,17 @@
       "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-23",
-        "sonuc": "(3) #1380 açık: bırakılan ilaçlama/hasat formu yeni açılan formu kapatmaz; bekçi ve CI bekliyor. Yerel: typecheck, lint (0 hata), vitest, Chromium e2e 1366/1366; WebKit yerelde koşulmadı. İlk yük payı ~12 B. (4) hata-168c.",
+        "sonuc": "#1380 birleşti (f7a95381, head ca7c189d): kayıt sürerken bırakılan ilaçlama/hasat formu yeni açılan formu kapatmaz. Bekçi ONAY 1. tur, CI 10/10, Codex temiz. İşlevsiz pickLabelDefaults çağrısı silindi (etiket alanları değişmedi). İlk yük payı 16 B (bekçi) / 12 B (takım).",
         "pr": 1380
       }
     },
     {
       "id": "hata-168c",
-      "baslik": "[Küçük hata, hata-168'in kalanı] (4) SprayCorrection ve WaitEntry (Sprays.tsx) dataSettled() beklemeden kapanıyor ve «Σήμερα»yı eski diye işaretlemiyor (bumpAfterSpray()); beklerken «Ακύρωση» kapalı olsun. Önce kırmızı test (yavaş dizin okuması). Ek (168b'den): yeniden açılan form kendi Geri/Ακύρωση'siyle kapatılırsa gecikmiş «kaydedildi» satırı siliniyor. Kısıt: ilk yük payı #1380 sonrası ~12 B; önce yer aç ya da ölçülmüş artışı gerekçesiyle sağ kola/Bora'ya sor; sınır dosyası sessizce yükseltilmez.",
+      "baslik": "[Küçük hata, hata-168'in kalanı] (4) SprayCorrection ve WaitEntry (Sprays.tsx) dataSettled() beklemeden kapanıyor ve «Σήμερα»yı eski diye işaretlemiyor (bumpAfterSpray()); beklerken «Ακύρωση» kapalı olsun. Önce kırmızı test (yavaş dizin okuması). Ek (168b'den): yeniden açılan form kendi Geri/Ακύρωση'siyle kapatılırsa gecikmiş «kaydedildi» satırı siliniyor. Kısıt: ilk yük payı #1380 sonrası ~12 B; önce yer aç ya da ölçülmüş artışı gerekçesiyle sağ kola/Bora'ya sor; sınır dosyası sessizce yükseltilmez. Ayrıca (bekçi #1380 notu, denenmedi): SprayForm'da geç gelen onDone(false) yolu (kayıt reddi, form açıkken çiftlik değişmiş) `left` bilgisini taşımıyor, yeni formu yine kapatabilir.",
       "kaynak": "hata-168b bölünmesi (2026-12-23)",
       "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
       "sahip": "aloni-gelistirme",
