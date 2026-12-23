@@ -1,6 +1,6 @@
 import { useState } from 'preact/hooks';
 import { SheetActions } from './ds';
-import { dataVersion, db, realFarmId } from '../db';
+import { db, realFarmId } from '../db';
 import { t } from '../i18n';
 import { DOSE_UNITS } from '../labels/label-use';
 import { putMany } from '../repo';
@@ -12,10 +12,9 @@ import { SaveFailed } from './SaveFailed';
 import type { Row } from '../db/schema';
 import { UNIT_KEYS } from './LabelUseForm';
 import { nameOf } from './screens';
-import { useRows } from './useRows';
+import { sprayWritten, useRows, text } from './useRows';
 
-const text = (v: unknown): string => (typeof v === 'string' ? v : '');
-const comma = (v: unknown): string => text(v).split('.').join(',');
+export const comma = (v: unknown): string => text(v).split('.').join(',');
 
 /** «Διόρθωση»: every field of a recorded spraying can be corrected. The original stays; the correction is a NEW row with a required reason; a changed quantity moves the stock. */
 export function SprayCorrection({ spray, onDone }: { spray: Row; onDone: () => void }) {
@@ -35,7 +34,7 @@ export function SprayCorrection({ spray, onDone }: { spray: Row; onDone: () => v
   const save = async () => {
     if (!r.ok) { setFailed(true); return; }
     await putMany(db, [{ table: 'job_spray', row: r.spray, op: 'insert' }, ...r.movements.map((row) => ({ table: 'stock_movements', row, op: 'insert' as const }))]); // the correction and its stock movement, ONE transaction
-    dataVersion.value++;
+    await sprayWritten();
     onDone();
   };
   const e = !r.ok && failed ? r.errors : undefined;
@@ -64,7 +63,7 @@ export function SprayCorrection({ spray, onDone }: { spray: Row; onDone: () => v
       {e?.reason && <p class="msg error" role="alert" data-testid="corr-reason-error">{t('spray.correct.reason.error')}</p>}
       <SaveFailed failed={saveFailed} />
       <SheetActions><button class="btn" data-testid="corr-save" onClick={() => void submit(save)} disabled={busy}>{t('product.save')}</button></SheetActions>
-      <button class="btn secondary" onClick={onDone}>{t('product.cancel')}</button>
+      <button class="btn secondary" disabled={busy} onClick={onDone}>{t('product.cancel')}</button>
     </div>
   );
 }

@@ -12,11 +12,10 @@ import { WaitRing } from './ds/WaitRing';
 import { openSheet } from './nav';
 import { nameOf } from './screens';
 import { registerSheet, type SheetProps } from './sheets';
-import { useRows } from './useRows';
+import { useRows, text } from './useRows';
 import { useWeather } from './useWeather';
 import './ProductSheet';
 
-const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 const unitName = (u: string): string => (Object.hasOwn(UNIT_KEYS, u) ? t(UNIT_KEYS[u as keyof typeof UNIT_KEYS]) : u);
 
 // The process of ONE recorded spraying: product, when, the dose exactly as recorded (never rounded, never advised), the wait ring while the waiting period runs, «Κοπή από», the re-entry end and who sprayed.

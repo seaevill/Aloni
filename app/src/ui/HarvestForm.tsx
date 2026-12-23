@@ -19,12 +19,11 @@ import { CropIcon, SheetActions } from './ds';
 import { Icon } from './icons/Icon';
 import type { Row } from '../db/schema';
 import { nameOf } from './screens';
-import { dataSettled, useRows } from './useRows';
+import { dataSettled, useRows, text } from './useRows';
 import { useFormMode, leaveAtTop } from './useFormMode';
 import { BackBar } from './BackBar';
 import { CrateCounter, MAX_CRATES } from './CrateCounter';
 
-const text = (v: unknown): string => (typeof v === 'string' ? v : '');
 
 /**
  * The harvest counter. The planting must have NO running or unknown waiting period at the time chosen: otherwise the screen says why and saving is
