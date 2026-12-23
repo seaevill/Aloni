@@ -346,3 +346,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-22 (#1365) Testleri başka yüzeye taşıyan PR'da expect sayısı yetmez: eski yüzeyi mutasyonla boz (satır durumu, düğme bağlantısı, düğme boyu) ve hangisinin artık yakalanmadığını adıyla yaz.
 - 2026-12-22 (#1366) Kayda ölçülen değer yazılırken kaynağı aynı satırda göster; takım ve bekçi ölçümü farklıysa ikisini de yaz, «assertion değişmedi» yerine «mevcut assertion değişmedi, N tane eklendi» de.
 - 2026-12-22 (#1367) «Kapanmadan önce bekle» düzeltmelerinde yalnız mutlu yolu değil, bekleme sırasında Geri (ve formu yeniden açma) ile süre sınırını aşan okumayı da geçici bir testle dene; gecikme parametresinin gerçekten uygulandığını süreyi ölçerek doğrula.
+- 2026-12-23 (#1368) Kayıt PR'ında sıraya alınan artık işi kaynak yorumla madde madde karşılaştır; yorumda olmayan çözüm önerisi ya da çıkarım varsa kaynağından ayrı olduğunu not et.
+- 2026-12-23 (#1369) «Bu test güçlendirildi» denen yeni «toHaveCount(0)» satırını koruduğunu söylediği kapıyı silerek dene; kapı silinince yeşil kalıyorsa güçlendirme sayılmaz, asıl koruyan testi mutasyonla bul ve adıyla yaz.

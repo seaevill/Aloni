@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-22",
   "son_denetim": {
-    "pr": "1367",
-    "sha": "57eee6cb80da95a1029a3b9c8baf15cf01f65b69",
-    "takim": "aloni-gelistirme (hata-167)",
-    "karar": "ONAY (1. tur). await dataSettled() silinince hata-167 3 kırmızı / 1 yeşil, düzeltmeyle 4/4 (mutasyonla doğrulandı); CI 10/10, Codex temiz. Kalan pencereler (1,5 sn üstü okuma, bekleme sırasında Geri, formu yeniden açma, SprayCorrection/WaitEntry) hata-168'e. Arada: #1366 ONAY (fbbd2b12)."
+    "pr": "1369",
+    "sha": "6736ae6ddb8bcc80de02134b9da82d548ca8d04f",
+    "takim": "aloni-gelistirme (rk-1 4c-2)",
+    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; güvenlik sayıları mutasyonla doğrulandı (kart tüm ekimleri sayarsa 9 kırmızı, REI bekleyen sayılmazsa 3, okunamayan tabloda sayı 3, hata-167 3). Notlar: num-cut 0 kontrolleri zayıf, parity «en az bir satır», text-200 yükleme öncesi ölçüyor. Arada: #1368 ONAY (b98d8a09)."
   },
   "denetim_sayaci": {
-    "onay": 469,
+    "onay": 471,
     "red": 71
   }
 }

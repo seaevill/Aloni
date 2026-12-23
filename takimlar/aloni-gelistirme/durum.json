@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-22",
+  "guncelleme": "2026-12-23",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -184,11 +184,11 @@
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
-      "deneme": 0,
+      "deneme": 1,
       "son_deneme": {
-        "tarih": "2026-12-22",
-        "sonuc": "4c-1 birleşti: #1365 (720555fa, head 09639ca3), yalnız test. E2e testleri kesim satırlarını «Λίστα κοπής» penceresinden okuyor; satırlar Σήμερα'da duruyor. CI 9/9, 4 shard 1359 passed; bekçi ONAY 1. tur, Codex temiz. Kalan: satır kaldırma + dv-29 sözleşmesi. O PR'da kapanacaklar (bekçi notu): Σήμερα «Κοπή» düğmesinin 56 px ölçümü artık yalnız pencerede; dv-38a ekin resmi boyu, dl-1 rozet genişliği, hata-77 yalnız pencerede; %200 yazıda satırsız Σήμερα el 159 px, tr 147 px taşıyor; today-core-unreadable ve lp-10 satırsız daha az şey kontrol ediyor.",
-        "pr": 1365
+        "tarih": "2026-12-23",
+        "sonuc": "4c-2 birleşti: #1369 (59d4bd53, head 6736ae6d). Ekim satırları Σήμερα'dan kalktı, yalnız «Λίστα κοπής»ta; Σήμερα'da kesim kartı, bekleyen/bilinmeyen sayısı satırı, ekimsiz tarlalar, sipariş satırı. Bedel: Σήμερα→Κοπή→hasat 6 dokunuş (önce 5), Bora'ya söylendi. %200 yazıda Σήμερα taşması 134-165 px → 0 (el 320'de 6 px kaldı). CI 10/10, bekçi ONAY 1. tur, Codex temiz; yan yana resim Bora'ya gönderildi. Bekçi notları: today-core-unreadable/lp-10'daki yeni num-cut 0 kontrolleri zayıf (asıl koruma rei-cut-read-failed); rk-1-cut-sheet-parity pencere kontrolleri artık «en az bir satır»; text-200.spec.ts hâlâ veri yüklenmeden ölçüyor; ?today=b'de bekleyen sayısı iki kez. Kalan: kart içeriği (dal 1222-rk-1-cut-card-content, yeniden temellendirilecek) + kartı yukarı alma, sonra 4c kartlar ve 4d dipnot.",
+        "pr": 1369
       },
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
@@ -205,6 +205,17 @@
       "baslik": "[Güvenlik gösterimi, hata-167 artığı] Bekçi #1367'de geçici testlerle buldu (hiçbiri gerileme değil, 3. madde bekleme ile yeni): (1) okuma 1,5 sn dataSettled() sınırını aşarsa ilaçlanan ekim yine «ελεύθερη»/«Κοπή» çiziliyor (1,7/2,5/4 sn'de görüldü, 1,3 sn'de yok); (2) bekleme sırasında Geri'ye basılırsa Σήμερα eski hâli gösteriyor (kayıt zaten yapılmış); (3) Geri'den sonra ilaçlama formu bekleme içinde yeniden açılırsa önceki kaydın onDone(true)'su yeni formu kapatıyor, yazılan kaybolur (HarvestForm'da da aynı kalıp olabilir); (4) SprayCorrection ve WaitEntry (Sprays.tsx) dataSettled() beklemeden kapanıyor (geçmiş ekranına döndükleri için risk düşük). Önce her biri için kırmızı test; çözüm önerisi: form bırakıldıysa onDone'u yok say, Σήμερα eski veriyle çizmek yerine yükleniyor durumunu göstersin. Yeni Yunanca metin gerekirse Bora'ya sor.",
       "kaynak": "bekçi #1367 denetimi (2026-12-22)",
       "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-169",
+      "baslik": "[Erişilebilirlik, küçük hata] «Απόθεμα» (stock) ekranı %200 yazıda yaklaşık 16 px yana taşıyor (main'de de var; rk-1 4c-2 sırasında takım gördü). Ayrıca text-200.spec.ts ölçümü veriler yüklenmeden yapıyor (bekçi #1369); ölçümü yüklemeden sonra yapacak şekilde güçlendir. Önce kırmızı test, yeni metin yok.",
+      "kaynak": "takım 4c-2 raporu + bekçi #1369 notu (2026-12-23)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı (hata-166 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "sirada",
@@ -6651,9 +6662,9 @@
     "not": "Yönetici 20261213-0005: bakim-1213 (main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
-    "tarih": "2026-12-22",
-    "is": "hata-167",
-    "sonuc": "#1367 birleşti (ilaçlama sonrası bayat «ελεύθερη» çizimi düzeldi); kalan pencereler hata-168. Sırada: rk-1 satır kaldırma + dv-29."
+    "tarih": "2026-12-23",
+    "is": "rk-1 (4c-2)",
+    "sonuc": "#1369 birleşti (satırlar Σήμερα'dan kalktı); sırada rk-1 kart içeriği + kartı yukarı alma."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
