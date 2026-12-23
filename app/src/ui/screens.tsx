@@ -26,7 +26,7 @@ export const nameOf = (r: Record<string, unknown>): string => {
 export const retry = () => { dataVersion.value++; };
 
 /** The two states every list has: an error that says what to do next, and an empty state with ONE action. */
-export function Status({ q, message, action }: { q: Rows; message: string; action?: { label: string; run: () => void } }) {
+export function Status({ q, message, action }: { q: Pick<Rows, 'rows' | 'failed'>; message: string; action?: { label: string; run: () => void } }) {
   return (
     <>
       {q.failed && <ErrorState onRetry={retry} />}
