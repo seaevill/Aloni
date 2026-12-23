@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useRef, useState } from 'preact/hooks';
 import { SheetActions } from './ds';
 import { activeFarm, db } from '../db';
 import { addDecimal, known, mulDecimal, type Decimal } from '@aloni/rules-core';
@@ -38,7 +38,8 @@ const text = (v: unknown): string => (typeof v === 'string' ? v : '');
  * Record a spray that happened. It is never refused because of the label: weak labels, a dose outside the range, an expired lot or negative stock are
  * shown as marks and saved on the record. The waiting period comes only from a signed label; otherwise it is unknown and the harvest stays blocked.
  */
-export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
+export function SprayForm({ onDone }: { onDone: (saved: boolean, left?: boolean) => void }) {
+  const here = useRef<HTMLElement>(null);   // hata-168b: null once the form has been left (Back during the save): its late «saved» must not close a newer form
   const { busy, failed: saveFailed, submit } = useSubmit(true);
   const [openedFor] = useState(() => activeFarm.value);   // hata-115: the farm this form was opened for; a record is never written to another one
   const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const products = useRows('products');
@@ -76,7 +77,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const sprayCtx = { priorApps: prior, label, plantings: chosen, lot, lotBalance: balance, today: athensToday(new Date()) ?? '' };
   const r = buildSpray(input, sprayCtx, openedFor, new Date().toISOString(), ids);
   const rMix = buildSpray({ ...input, mixId: mixDraft }, sprayCtx, openedFor, new Date().toISOString(), ids);   // the same record as the FIRST product of a tank mix
-  const pickLabelDefaults = (_l: Row | undefined) => undefined;   // NOTHING is filled in for the owner: the label's dose is shown beside the field and a tap on «Ίδια με την ετικέτα» copies it (T6)
+  // NOTHING is filled in for the owner: the label's dose is shown beside the field and a tap on «Ίδια με την ετικέτα» copies it (T6)
   const lu = label ? readUse(label) : undefined;
   const labelDose = lu && lu.dose.known ? { min: formatDose(known(lu.dose.value.min)), max: formatDose(known(lu.dose.value.max)), single: lu.dose.value.kind === 'single', unit: lu.dose.value.unit } : undefined;
   const perStr = unit !== undefined && /^(ml|g|l|kg)\/str$/.test(unit) ? unit.split('/')[0] : undefined;
@@ -91,7 +92,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
     if (!(await writeSpray(db, rec, openedFor, activeFarm.value))) { onDone(false); return; }      // the farm changed under the open form: nothing is written, the form closes
     bumpAfterSpray();
     await dataSettled();   // hata-167 (as hata-110 for a harvest): Σήμερα comes back only after it has re-read the sprays and their plantings, never drawn from the old rows («free» for the planting just sprayed)
-    if (!more) { onDone(true); return; }
+    if (!more) { onDone(true, !here.current); return; }
     // tank mix: the plantings, the times and the applicator stay; the next product starts empty (its own label, dose, lot and waiting periods)
     setInMix(inMix + 1); setProductId(''); setDose(''); setUnit(undefined); setLotKey(undefined); setQty(''); setQtyUnknown(false); setWater(''); setNote(''); setPrescription(''); setFailed(false);
   };
@@ -111,11 +112,11 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean) => void }) {
   const needs = live(plantings).length === 0 || live(products).length === 0 || live(workers).length === 0;
 
   const ordered = orderProducts(live(products), live(labels), chosen[0]?.crop_id);   // ev-40: signed label for the chosen crop first, fertilisers apart; an order only, nothing leaves the list
-  const productTile = (p: Row) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); pickLabelDefaults(chosen.length ? live(labels).find((l) => l.product_id === p.id && l.crop_id === chosen[0].crop_id) : undefined); }}>{bindFormulation(nameOf(p))}</button>;
+  const productTile = (p: Row) => <button key={p.id} aria-pressed={productId === p.id} onClick={() => { setProductId(p.id); setLotKey(undefined); setQty(''); setQtyUnknown(false); }}>{bindFormulation(nameOf(p))}</button>;
 
   const missing = r.ok ? [] : missingKeys({ ...r.errors, dose: r.errors.dose && dose.trim() === '' }, ['plantings', 'product', 'applicator', 'time', 'dose', 'doseUnit'] as const);
   return (
-    <section class="detail spray-v2">
+    <section class="detail spray-v2" ref={here}>
       <BackBar onBack={() => onDone(false)} testId="spray-back" form />
       <h1 tabIndex={-1}>{t('spray.add')}</h1>
       {inMix > 0 && <p class="msg" role="status" data-testid="spray-mix-note">{t('spray.mix.note', { n: inMix })}</p>}

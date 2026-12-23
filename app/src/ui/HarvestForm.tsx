@@ -35,7 +35,7 @@ const MARK = { ok: '✓' } as const;
 const MAIN = new Set(['growing', 'harvesting']);
 
 /** `preselect` (dv-24): the planting a «Κοπή» button on Σήμερα was drawn for. It is chosen ONLY if, when the form has read its tables, that planting is free by the same rules as the chips below (not planned, no running or unknown wait, no re-entry line; an unreadable table makes `gateOf` unknown, so it needs no flag of its own); otherwise nothing is chosen. Never the worker, never the destination. */
-export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false, preselect }: { onDone: (saved: boolean) => void; farmId?: string; actorId?: string; big?: boolean; preselect?: string }) {
+export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = false, preselect }: { onDone: (saved: boolean, left?: boolean) => void; farmId?: string; actorId?: string; big?: boolean; preselect?: string }) {
   useFormMode(true);
   const { busy, failed: saveFailed, submit } = useSubmit(true);
   const labelRows = useRows('label_uses'); const plantings = useRows('plantings'); const crops = useRows('crops'); const parcels = useRows('parcels'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const workers = useRows('workers');
@@ -94,6 +94,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
   const others = live.filter((p) => !MAIN.has(text(p.status)));
   const chosen = live.find((p) => p.id === planting);
   const preselected = useRef(false);
+  const here = useRef<HTMLElement>(null);   // hata-168b, as in SprayForm
   useEffect(() => {   // dv-24: once, after every read has answered; the decision is the chip's own (markOf is '' only for a free planting without a re-entry line)
     if (preselect === undefined || preselected.current || !settled) return;
     preselected.current = true;
@@ -123,14 +124,14 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
     if (!big) await dataSettled();   // hata-110: Σήμερα comes back with every table already re-read (the form's busy guard holds the button meanwhile), not drawn from the old rows and grown in stages
     if (big) { setSavedN((n) => n + 1); setSavedLine(cratesN.known ? tn('harvest.saved.line', cratesN.value, { crop: chosen ? cropOf(chosen) : '' }) : ''); setPlanting(''); setCrates(''); setNote(''); setDest(undefined); setRecvName(''); setRecvPhone(''); setWhen(athensLocalNow(new Date()) ?? ''); setFailed(0); }
     if (!big) leaveAtTop();      // Σήμερα shows «saved» at its top: open it there (hata-51)
-    onDone(true);
+    onDone(true, !here.current);
   };
   const reason = blocked ? (blocked.reason === 'unknown' ? ts('harvest.blocked.unknown') : blocked.reason === 'running' ? ts(blocked.by === 'rei' ? 'harvest.blocked.rei' : 'harvest.blocked.running', { d: formatDateTime(blocked.until ?? '') }) : ts('harvest.blocked.time')) : '';
   const chosenRei = chosen ? reiOf.get(text(chosen.parcel_id)) : undefined;
   const reiNote = chosenRei === undefined ? '' : chosenRei.state === 'running' ? ts('worker.lock.running', { d: formatDateTime(chosenRei.until) }) : ts('worker.lock.unknown');
   const title = t(big ? 'worker.tab.harvest' : 'harvest.add');   // dt-10 (49): on the worker screen the form's title IS the label of the button that opened it
   return (
-    <section>
+    <section ref={here}>
       {!big && <BackBar onBack={() => onDone(false)} />}
       <h1 data-testid={big ? 'worker-form-title' : undefined}>{title}</h1>
       <h2>{t('harvest.planting')}</h2>
