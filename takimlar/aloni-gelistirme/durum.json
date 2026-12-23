@@ -4,11 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "hata-168c",
-    "pr": 1382,
-    "dal": "1223-hata-168c-correction-settled"
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -241,11 +237,11 @@
       "onay": "Güvenlik kuralı 1-2 (bekleme gösterimi); sağ kol, handoff hedefi",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-23",
-        "sonuc": "(4) #1382: bekçi RED 1 (CI'da ilk yük 23 B fazlaydı; sığ klon derleme tarihini boş bırakıyor) düzeltildi. Tam klonda derleme tarihli ölçüm: main payı 16 B, bu dal 33 B; sınır dosyasına dokunulmadı. Üç kapatma korumasının üçünün de kaçış testi var. typecheck, lint (0 hata), vitest 1974/1974, Chromium e2e 1371/1371 (tam klon); WebKit yerelde koşulmadı. Yeni bekçi kararı ve CI bekliyor. Ek (Geri'nin «kaydedildi» satırını silmesi) hata-168d.",
+        "sonuc": "#1382 birleşti (15ef5be7, head 10a6eb87): düzeltme ve elle bekleme süresi girişi yeniden okumayı bekler, «Σήμερα» okuma sürerken «Φόρτωση…» gösterir, «Ακύρωση» en çok 1,5 s kapalı, geciken kayıt başka kartın formunu kapatmaz. Bekçi 1. tur RED (ilk yük CI'de 199925 > 199902 B; sığ klonda ölçülen «13 B pay» yanlıştı), 2. tur ONAY: text()/comma() kopyaları tek export'a toplandı, tam klonda 199869 B (pay 33 B). CI 10/10, Codex temiz.",
         "pr": 1382
       }
     },
@@ -6727,7 +6723,7 @@
   "son_kosu": {
     "tarih": "2026-12-23",
     "is": "hata-168c (4)",
-    "sonuc": "#1382: bekçi RED 1 düzeltildi, yeni bekçi kararı ve CI bekliyor; kalan hata-168d."
+    "sonuc": "#1382 birleşti (15ef5be7, head 10a6eb87) bekçi 2. turda ONAY; kalan hata-168d."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

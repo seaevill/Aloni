@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-23",
   "son_denetim": {
-    "pr": "1380",
-    "sha": "ca7c189d228bc92fcb3b20099c22cfed6b636594",
-    "takim": "aloni-gelistirme (hata-168b 3)",
-    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; iki yeni e2e testi app/src main'e döndürülünce kırmızı. Silinen pickLabelDefaults `(_l) => undefined` idi, etiket alanları değişmedi. İlk yük 199886 / 199902 B. Ayrıca #1379 (8bbd0d9d) ONAY."
+    "pr": "1382",
+    "sha": "10a6eb8712cc06f0193b82066380550485ced3a6",
+    "takim": "aloni-gelistirme (hata-168c)",
+    "karar": "ONAY (2. tur; 1. tur RED 3d783eca: ilk yük CI'de 23 B fazla, kayıtta yanlış pay). CI 10/10, Codex temiz; text()/comma() kopyaları birebir aynı, doz dizeleri değişmedi; her koruma kaldırılınca yalnız kendi testi kırmızı. Ayrıca #1381 (964563e1) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 482,
-    "red": 71
+    "onay": 484,
+    "red": 72
   }
 }
