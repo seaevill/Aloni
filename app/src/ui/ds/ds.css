@@ -216,8 +216,11 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cut-card .cut-count strong { font-size:var(--fs-20); }   /* air inside the 48 px fill too */
 .cut-card::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--green); color:var(--white); }
 /* rk-1 (4b-5): today's ordered crates, a pill on the card's TOP edge, over the button column. It stays in the flow (large text pushes the button down, never covers it) and adds about 1 px (screen-heights: WebKit's «today.job-open» had 4 px of room). */
-.cut-orders { order:-1; flex-basis:100%; display:flex; justify-content:flex-end; margin:calc(-1 * var(--sp-14)) 0 calc(-1 * var(--sp-4)); pointer-events:none; }
-.cut-orders strong { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-pill); padding:0 var(--sp-8); font-size:var(--fs-14); line-height:var(--lh-compact); }
+.cut-orders { order:-1; flex-basis:100%; display:flex; flex-wrap:wrap; justify-content:flex-end; margin:calc(-1 * var(--sp-14)) calc(-1 * var(--sp-4)) calc(-1 * var(--sp-4)) 0; pointer-events:none; }
+.cut-orders::before { content:attr(data-tag); content:attr(data-tag) / ""; flex:none; visibility:hidden; font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); margin-inline-start:var(--sp-2); }   /* rk-1 (4b-6): holds the place of the card's tag */
+.cut-orders span { margin-inline:var(--sp-2) auto; background:var(--card); font-size:var(--fs-14); line-height:var(--lh-compact); color:var(--muted); white-space:nowrap; }
+.cut-orders strong { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-pill); padding:0 var(--sp-6); font-size:var(--fs-14); line-height:var(--lh-compact); }
+@media (max-width:359px) { .cut-orders span { display:none; } }   /* rk-1 (4b-6): at 320 px tag, customers and crates do not fit on the card's edge (11 px short); the crates stay, the card does not grow */
 .cut-card h2 { top:0; }   /* screen-reader heading: it sits where its drawn twin (the tag) is, above the note */
 .cut-card .cut-note { margin-bottom:0; }
 html[data-sun] .cut-card { border:var(--bw-2) solid var(--fg); }

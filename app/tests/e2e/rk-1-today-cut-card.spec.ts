@@ -155,6 +155,19 @@ for (const width of [320, 375, 390]) {
     expect(gap.underTop, 'does not cover the block above').toBeGreaterThanOrEqual(-0.5);
     expect(gap.inside, 'inside the card sideways').toBeGreaterThanOrEqual(8);
     expect(gap.sw, 'no sideways scroll').toBeLessThanOrEqual(0);
+    if (width < 360) await expect(card(page).getByTestId('cut-clients'), 'no room at 320 px: left out, never drawn over the tag').toBeHidden();
+    else {
+      await expect(card(page).getByTestId('cut-clients')).toHaveText(/^\d+ πελάτ(ης|ες)$/);
+      const chip = await page.evaluate(() => {
+        const head = document.querySelector('[data-testid=cut-head]')!; const cs = getComputedStyle(head); const tag = getComputedStyle(head, '::before');
+        const tagRight = head.getBoundingClientRect().left + parseFloat(cs.borderLeftWidth) + parseFloat(tag.left) + parseFloat(tag.width) + parseFloat(tag.paddingLeft) + parseFloat(tag.paddingRight);
+        const c = document.querySelector('[data-testid=cut-clients]')!.getBoundingClientRect(); const pill = document.querySelector('[data-testid=cut-total]')!.getBoundingClientRect();
+        return { afterTag: c.left - tagRight, beforePill: pill.left - c.right, sameRow: Math.abs(c.top + c.height / 2 - (pill.top + pill.height / 2)) };
+      });
+      expect(chip.afterTag, 'beside the green tag, not under it').toBeGreaterThanOrEqual(1.5);
+      expect(chip.beforePill, 'does not touch the crate pill').toBeGreaterThanOrEqual(2);
+      expect(chip.sameRow, 'one line, the card does not grow').toBeLessThanOrEqual(2);
+    }
     await expect(card(page), 'the share from free fields is not defined yet (Bora)').not.toContainText('ελεύθερα χωράφια');
   });
 }
@@ -167,7 +180,7 @@ test('escape attempt: with no order list the card invents no crates', async ({ p
   await expect(page.getByTestId('spray-saved')).toBeVisible();
   await expect(card(page)).toBeVisible();
   await expect(page.getByTestId('tomorrow-noimport')).toBeVisible();   // control: the order list was read and there is none
-  for (const id of ['cut-orders', 'cut-total']) await expect(card(page).getByTestId(id)).toHaveCount(0);
+  for (const id of ['cut-orders', 'cut-total', 'cut-clients']) await expect(card(page).getByTestId(id)).toHaveCount(0);
 });
 
 test('escape attempt: the day changes while Σήμερα stays open: yesterday\'s crates are not left on the card', async ({ page }) => {
