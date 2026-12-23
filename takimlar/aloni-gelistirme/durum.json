@@ -184,11 +184,11 @@
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
-      "deneme": 1,
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-23",
-        "sonuc": "4c-2 birleşti: #1369 (59d4bd53, head 6736ae6d). Ekim satırları Σήμερα'dan kalktı, yalnız «Λίστα κοπής»ta; Σήμερα'da kesim kartı, bekleyen/bilinmeyen sayısı satırı, ekimsiz tarlalar, sipariş satırı. Bedel: Σήμερα→Κοπή→hasat 6 dokunuş (önce 5), Bora'ya söylendi. %200 yazıda Σήμερα taşması 134-165 px → 0 (el 320'de 6 px kaldı). CI 10/10, bekçi ONAY 1. tur, Codex temiz; yan yana resim Bora'ya gönderildi. Bekçi notları: today-core-unreadable/lp-10'daki yeni num-cut 0 kontrolleri zayıf (asıl koruma rei-cut-read-failed); rk-1-cut-sheet-parity pencere kontrolleri artık «en az bir satır»; text-200.spec.ts hâlâ veri yüklenmeden ölçüyor; ?today=b'de bekleyen sayısı iki kez. Kalan: kart içeriği (dal 1222-rk-1-cut-card-content, yeniden temellendirilecek) + kartı yukarı alma, sonra 4c kartlar ve 4d dipnot.",
-        "pr": 1369
+        "sonuc": "4b-4 birleşti: #1371 (cd4d08ce, head c27f2ff1). ΚΟΠΗ kartı + bekleyen sayısı iki kayıt düğmesinin üstünde; yeni metin yok. CI 10/10, bekçi ONAY 1. tur, Codex temiz; yan yana resim Bora'ya gönderildi. Bedel: kısa ekranda (667 px) iki kayıt düğmesi ilk görünümün altına iniyor (375x667'de 78 px, 320x667'de 226 px), Bora'ya söylendi. 320 px'te sipariş satırı üstünde 48 px boşluk. Bekçi notları: today-b.css:28 yeni seçici testsiz (yalnız önizleme); 320 px'te «＋» bekleyen satırının okunu yarı örtüyor; eşlenmemiş ürün notu varken 390 px'te «＋» sipariş satırını örtüyor (hata-170). deneme 0'a alındı: deneme başarısız denemeleri sayar, başarılı dilimler saymaz (bekçi #1370). Kalan: kart içeriği (dal 1222-rk-1-cut-card-content; main'e taşınınca ilk yük 364 B fazla, bekleyen sayısı ilk ekrandan çıkıyor, %200 yazıda 100 px taşma → içerik geç yüklenen parçaya alınıp kısaltılacak), sonra 4c kartlar ve 4d dipnot.",
+        "pr": 1371
       },
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
@@ -215,6 +215,17 @@
       "id": "hata-169",
       "baslik": "[Erişilebilirlik, küçük hata] «Απόθεμα» (stock) ekranı %200 yazıda yaklaşık 16 px yana taşıyor (main'de de var; rk-1 4c-2 sırasında takım gördü). Ayrıca text-200.spec.ts ölçümü veriler yüklenmeden yapıyor (bekçi #1369); ölçümü yüklemeden sonra yapacak şekilde güçlendir. Önce kırmızı test, yeni metin yok.",
       "kaynak": "takım 4c-2 raporu + bekçi #1369 notu (2026-12-23)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı (hata-166 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-170",
+      "baslik": "[Küçük hata, #1371 ile geldi] «Σήμερα»da eşlenmemiş ürün notu varken 390 px genişlikte «＋» düğmesi sipariş satırının yazısını örtüyor («Για αύριο παραγγέλθηκαν: Άνηθο», kaydırma 288-336, 390x667; main #1370'te temiz). Kaynak app/src/ui/ds/ds.css:225 civarı (sağda yer ayırmayan istisna dalı). Bu durumu çizen test yok: önce o durumu sayfaya koyan kırmızı test, sonra düzeltme. Yeni metin yok.",
+      "kaynak": "bekçi #1371 notu 1 (2026-12-23)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı (hata-166 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -6663,8 +6674,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-23",
-    "is": "rk-1 (4c-2)",
-    "sonuc": "#1369 birleşti (satırlar Σήμερα'dan kalktı); sırada rk-1 kart içeriği + kartı yukarı alma."
+    "is": "rk-1 (4b-4)",
+    "sonuc": "#1371 birleşti (kart kayıt düğmelerinin üstünde); sırada rk-1 kart içeriği (geç yüklenen parça), hata-168/169/170."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
