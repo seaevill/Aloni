@@ -89,19 +89,19 @@ test('«Κοπή» opens the harvest form with exactly that planting chosen; the
   expect(rows.filter((r) => r.crates_str === '7').length).toBe(1);
 });
 
-test('the owner records a harvest in at most 6 taps from the cut row (the old way is one more than that)', async ({ page }) => {
+test('the owner records a harvest in at most 6 taps from Σήμερα through «Λίστα κοπής»', async ({ page }) => {
   await seasonDemo(page);
   await closeCutList(page);
   const c = new Count(page);
-  await c.tap(page.getByTestId('cut-harvest').first());   // a task cost counted FROM Σήμερα: it stays on Σήμερα's row until the first-screen contract moves
+  await c.tap(page.getByTestId('num-cut'));   // rk-1 (4c-2): the row's «Κοπή» is one tap further (the rows left Σήμερα): 6 taps, as many as the route over «Καταγραφή συγκομιδής», no longer one fewer
+  await c.tap(goBtn(page).first(), true);
   await c.type(page.getByTestId('harvest-crates'), '12');
   await c.tap(page.getByTestId('harvest-cutby-option').first(), true);
   await c.tap(page.getByTestId('harvest-dest-store'), true);
   await c.tap(page.locator('main button', { hasText: /^Καταγραφή$/ }));
   await expect(page.getByTestId('harvest-saved')).toBeVisible();
   const cost = await c.cost();
-  expect(cost.taps, `taps from the cut row: ${JSON.stringify(cost)}`).toBeLessThanOrEqual(6);
-  expect(cost.taps, 'the old route (task O4) needs 6 taps with the planting chip: this one is shorter').toBeLessThan(6);
+  expect(cost.taps, `taps from Σήμερα: ${JSON.stringify(cost)}`).toBeLessThanOrEqual(6);
 });
 
 for (const table of ['job_spray', 'job_plantings', 'label_uses']) {

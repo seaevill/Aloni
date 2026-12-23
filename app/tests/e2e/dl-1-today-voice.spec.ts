@@ -68,6 +68,8 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     expect(m.sw, 'no horizontal scroll at 320 px').toBeLessThanOrEqual(m.cw);
     expect(m.line).toBeGreaterThanOrEqual(56);
     expect(m.line).toBeLessThanOrEqual(72);
+    const onToday = (await page.getByTestId('cut-today').getByTestId('today-held').locator('.badge').boundingBox())!;
+    expect(onToday.x + onToday.width, 'the held badge on Σήμερα stays inside the screen').toBeLessThanOrEqual(320);
     const badge = (await (await openCutList(page)).getByTestId('today-held').locator('.badge').boundingBox())!;
     expect(badge.x + badge.width, 'the held badge stays inside the screen').toBeLessThanOrEqual(320);
   });

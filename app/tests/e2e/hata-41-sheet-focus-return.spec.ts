@@ -55,8 +55,10 @@ for (const [how, close] of Object.entries(closers)) {
 
 test('a crop sheet → planting sheet: each close returns the focus one step (row, then Σήμερα card)', async ({ page }) => {
   await loadSeason(page);
-  const cut = page.getByTestId('cut').first();
+  const cut = page.getByTestId('num-cut');   // rk-1 (4c-2): the planting rows are in «Λίστα κοπής»; the card's button is what Σήμερα opened
   await cut.focus();
+  await page.keyboard.press('Enter');
+  await page.getByTestId('sheet-cut').getByTestId('cut').first().focus();
   await page.keyboard.press('Enter');
   await expect(page.getByTestId('sheet-crop')).toBeVisible();
   const rows = page.getByTestId('sheet-crop').locator('button.ds-row');
@@ -73,8 +75,8 @@ test('a crop sheet → planting sheet: each close returns the focus one step (ro
 
 test('a crop sheet planting row: ✕ then Back each return one step', async ({ page }) => {
   await loadSeason(page);
-  const cut = page.getByTestId('cut').first();
-  await cut.click();
+  const cut = page.getByTestId('num-cut');
+  await tapFirstCutRow(page);
   const rows = page.getByTestId('sheet-crop').locator('button.ds-row');
   await rows.first().click();
   await expect(page.getByTestId('planting')).toBeVisible();

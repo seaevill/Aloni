@@ -49,6 +49,7 @@ for (const table of TABLES) {
       await expect(page.getByTestId('history-open')).toBeVisible();
       await expect(page.getByTestId('cut-empty'), 'no «Χωρίς φύτευση» claim from a table that did not read').toHaveCount(0);
       await expect(page.getByTestId('cut-line'), 'no planting is drawn «free» from rows that did not read').toHaveCount(0);
+      await expect(page.getByTestId('num-cut'), 'and no «N free» number either (rk-1 4c-2: the number is what Σήμερα says now)').toHaveCount(0);
     });
 
     test('every bottom-bar tab opens (nothing waits for ever) and the spray and harvest forms open', async ({ page }) => {

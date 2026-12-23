@@ -81,6 +81,7 @@ test('lp-10: an unreadable planting table keeps the conditions card and a re-ent
   await expect(rei.first()).toBeVisible();
   for (let i = 0; i < await rei.count(); i += 1) { await expect(rei.nth(i), 'rei line ' + i).toContainText('Επανείσοδος: άγνωστο'); await expect(rei.nth(i)).toHaveAttribute('data-state', 'unknown'); }
   await expect(page.getByTestId('cut-line').filter({ hasText: 'ελεύθερη' })).toHaveCount(0);   // escape: no planting is drawn free from a table nobody read
+  await expect(page.getByTestId('num-cut'), 'nor counted as free on the card (rk-1 4c-2)').toHaveCount(0);
 });
 
 // the failure path of lp-9: a table that could not be READ is not «nothing here». The sheet says so with the existing error band and never draws its «none» line (a refused read, same injection as lp-10).
