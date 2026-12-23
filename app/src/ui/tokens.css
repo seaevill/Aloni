@@ -67,3 +67,6 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 @media (max-width:480px) {
   main .cutline .cut-body > [data-testid="cut-line"], main .cutline .cut-body > [data-testid="cut-source-manual"] { display:block; padding-inline-end:var(--tap); }
 }
+/* rk-1 (4c-2): at 200 % text four tiles are wider than the card (159 px sideways, hidden behind the planting rows until they left Σήμερα): under 14 rem of card width they go two by two, the five days three by two */
+.cond .wx-card.full { container-type:inline-size; }
+@container (max-width:14rem) { .cond .wx-card.full .wx-tiles { grid-template-columns:repeat(2, minmax(min-content, 1fr)); } .cond .wx-card.full .wx-tile:nth-child(2) { border-inline-end:0; } .today .cond .wx-card.full .wx-row { grid-template-columns:repeat(3, minmax(0, 1fr)); } }

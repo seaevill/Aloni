@@ -2,9 +2,10 @@ import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 import { setup, spray } from './helpers/farm';
+import { closeCutList, openCutList } from './helpers/cut-list';
 
 // rk-1 (4b): the cut block's header is the drawing's first card (docs/design/hedef-2026-12-14/img/simera.png): white, green «Κοπή σήμερα» tag, a dark «Λίστα κοπής» button.
-// The button keeps the count WITH its unit (never a bare number, hata-67) and counts only free plantings; the rows under the card are unchanged.
+// The button keeps the count WITH its unit (never a bare number, hata-67) and counts only free plantings. The planting rows live in that sheet (4c-2).
 const MORNING = '2026-11-16T05:30:00Z';
 const lum = (c: string): number => {
   const [r, g, b] = (c.match(/[\d.]+/g) ?? ['0', '0', '0']).slice(0, 3).map((x) => { const v = Number(x) / 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
@@ -38,13 +39,19 @@ const measure = (page: Page) => page.evaluate(() => {
     listFont: parseFloat(getComputedStyle(card.querySelector('.cut-list')!).fontSize),
     heading: card.querySelector('h2')!.textContent, headingBox: box(card.querySelector('h2')!), note: box(card.querySelector('[data-testid=cut-note]')!),
     tagBottom: box(card).top + parseFloat(cs.borderTopWidth) + parseFloat(tag.top) + parseFloat(tag.height),
-    free: document.querySelectorAll('[data-testid=cut-today] > .cut-row').length,
     sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
   };
 });
 type M = Awaited<ReturnType<typeof measure>>;
 
-function check(m: M, what: string): void {
+/** The free plantings the sheet lists: what the card's number must say. */
+async function freeInList(page: Page): Promise<number> {
+  const n = await (await openCutList(page)).locator('[data-testid="cut"][data-state="free"]').count();
+  await closeCutList(page);
+  return n;
+}
+
+function check(m: M, what: string, free: number): void {
   expect(lum(m.bg), `${what}: white card`).toBeGreaterThan(0.9);
   expect(m.radius, `${what}: rounded like the drawing's cards`).toBeGreaterThanOrEqual(16);
   expect(Math.abs(m.card.left - m.pair.left), `${what}: lines up with the two big buttons (left)`).toBeLessThanOrEqual(1);
@@ -65,16 +72,16 @@ function check(m: M, what: string): void {
   expect(m.listFont, `${what}: «Λίστα κοπής» is 16 px (bekçi on #1359: a later rule made it 14 px)`).toBe(16);
   expect(m.button.h, `${what}: button target`).toBeGreaterThanOrEqual(56 - 0.1);
   expect(m.button.right, `${what}: the button is inside the card`).toBeLessThanOrEqual(m.card.right);
-  expect(m.buttonText, `${what}: the number always has its unit, then the approved label`).toBe(`${m.free} ${m.free === 1 ? 'φύτευση' : 'φυτεύσεις'} Λίστα κοπής`);
+  expect(m.buttonText, `${what}: the number always has its unit, then the approved label`).toBe(`${free} ${free === 1 ? 'φύτευση' : 'φυτεύσεις'} Λίστα κοπής`);
   expect(m.sw, `${what}: no sideways scroll`).toBeLessThanOrEqual(m.cw);
 }
 
 for (const width of [320, 375, 430]) {
   test(`Σήμερα cut card on the season Demo at ${width} px`, async ({ page }) => {
     await demoSeason(page, width);
-    const m = await measure(page);
-    expect(m.free, 'the Demo has free plantings').toBeGreaterThan(0);
-    check(m, `Demo ${width}`);
+    const free = await freeInList(page);
+    expect(free, 'the Demo has free plantings').toBeGreaterThan(0);
+    check(await measure(page), `Demo ${width}`, free);
     if (process.env.RK1_SHOTS) await page.screenshot({ path: `${process.env.RK1_SHOTS}/rk-1e-cut-card-${width}.png` });
     await page.getByTestId('num-cut').click();
     await expect(page.getByTestId('sheet-close').first()).toBeVisible();
@@ -89,11 +96,11 @@ test('Σήμερα cut card on a REAL farm (no Demo): the held planting is not c
   await expect(page.getByTestId('spray-saved')).toBeVisible();
   await expect(page.getByTestId('demo-banner')).toHaveCount(0);
   await expect(page.getByTestId('cut-today')).toBeVisible();
-  await expect(page.locator('[data-testid=cut-today] > .cut-row'), 'the sprayed planting has left the free rows').toHaveCount(0);   // Σήμερα re-reads after the save; measuring before that saw it still free (CI)
-  const m = await measure(page);
-  check(m, 'real farm');
-  const lines = await page.getByTestId('cut-line').count();
-  expect(lines, 'the sprayed planting has a row').toBeGreaterThan(m.free);   // escape attempt: a button that counted every row would show this bigger number
+  await expect(page.getByTestId('today-held'), 'the sprayed planting is held').toBeVisible();   // Σήμερα re-reads after the save; measuring before that saw it still free (CI)
+  const list = await openCutList(page);
+  expect(await list.getByTestId('cut-line').count(), 'the sprayed planting has a row in the sheet').toBeGreaterThan(await list.locator('[data-testid="cut"][data-state="free"]').count());   // escape attempt: a button that counted every row would show this bigger number
+  await closeCutList(page);
+  check(await measure(page), 'real farm', 0);
 });
 
 test('Σήμερα cut card in Daylight (Sun) mode at 375 px keeps the same space around its content', async ({ page }) => {
@@ -109,12 +116,12 @@ test('escape attempt: a card without bottom padding fails the check of this spec
   await demoSeason(page, 375);
   await page.addStyleTag({ content: '.today .cut-card { padding-bottom:0 !important; }' });
   const m = await measure(page);
-  expect(() => check(m, 'mutated')).toThrow(/space under/);
+  expect(() => check(m, 'mutated', 0)).toThrow(/space under/);
 });
 
 test('escape attempt: a button painted in the card colour fails the check of this spec', async ({ page }) => {
   await demoSeason(page, 375);
   await page.addStyleTag({ content: '.today .cut-card .cut-count { background-color:#fff !important; }' });
   const m = await measure(page);
-  expect(() => check(m, 'mutated')).toThrow(/dark button/);
+  expect(() => check(m, 'mutated', 0)).toThrow(/dark button/);
 });

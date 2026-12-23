@@ -7,13 +7,13 @@ import { loadDemoAndSettle } from './helpers/demo';
 // On the normal hop the «+» could land on the held-planting row (today-held) and its «blocked» badge, the cut chips (cut-line), the wait rings and the cut-source text (on main too).
 // The claim, on the real hop (nothing injected): wherever the «+» rests on Σήμερα it covers no DRAWN LINE OF TEXT (Range.getClientRects) and no MARK BOX (badge, chip, wait ring) inside any element marked data-fab-keep.
 // Covered: every data-fab-keep element of Σήμερα, namely rei-line, urgent, today-held (+ its badge), cut-line (chip), cut-late, cut-source, cut-source-manual, wait-ring. Each walk also asserts the fixture RENDERS the elements (met > 0), so a removed mark is not a silent pass.
-// The walk: Demo, fixed clock, every 40 px of the page, 320 / 375 / 390 px, normal and Daylight, labels as shipped (two spray rows edited for cut-late / cut-source-manual as fab-keep-guard does) and every label unsigned; held group closed (as shipped) and open.
+// The walk: Demo, fixed clock, every 40 px of the page, 320 / 375 / 390 px, normal and Daylight, labels as shipped (two spray rows edited for cut-late / cut-source-manual as fab-keep-guard does) and every label unsigned; since rk-1 (4c-2) the planting rows (cut-line, ring, late / source) are not on Σήμερα.
 type Fixture = 'shipped' | 'unsigned';
 const SPRAY_LATE = '55a212bd-f5e8-5cd1-86b2-ed140a7b91e2';
 const SPRAY_MANUAL = '68d20f88-3363-58cb-b5b8-7031fe66303e';
 const MARKS = '.badge, .chip, .ds-chip, .ds-ring';   // the sign / badge / chip / ring boxes
 
-async function load(page: Page, width: number, sun: boolean, fixture: Fixture, groupOpen: boolean): Promise<void> {
+async function load(page: Page, width: number, sun: boolean, fixture: Fixture): Promise<void> {
   await fixClock(page);
   await page.setViewportSize({ width, height: 667 });
   await page.goto('/');
@@ -38,7 +38,6 @@ async function load(page: Page, width: number, sun: boolean, fixture: Fixture, g
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('harvest-open')).toBeAttached();
   await expect(page.getByTestId('urgent')).toBeAttached();
-  if (groupOpen) await page.getByTestId('cut-held-group').evaluate((d) => { (d as HTMLDetailsElement).open = true; });
 }
 
 /** What of the marked elements the «+» covers right now: a drawn text line, or a badge / chip / ring box. */
@@ -63,9 +62,9 @@ const covered = (page: Page) => page.evaluate((marks) => {
   return { out: [...new Set(out)], names: [...names] };
 }, MARKS);
 
-for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const fixture of ['shipped', 'unsigned'] as const) for (const groupOpen of [false, true]) {
-  test(`the «+» at rest covers no safety text line or mark (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels${groupOpen ? ', held group open' : ''})`, async ({ page }) => {
-    await load(page, width, sun, fixture, groupOpen);
+for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const fixture of ['shipped', 'unsigned'] as const) {
+  test(`the «+» at rest covers no safety text line or mark (${width} px${sun ? ', Daylight' : ''}, ${fixture} labels)`, async ({ page }) => {
+    await load(page, width, sun, fixture);
     const max = await page.evaluate(() => document.documentElement.scrollHeight - innerHeight);
     const met = new Set<string>(); let steps = 0;
     for (let y = 0; ; y += 40) {
@@ -79,6 +78,6 @@ for (const width of [320, 375, 390]) for (const sun of [false, true]) for (const
       if (y >= max) break;
     }
     expect(steps, 'the whole page was walked').toBeGreaterThan(5);
-    for (const must of fixture === 'shipped' && groupOpen ? ['rei-line', 'urgent', 'today-held', 'cut-line', 'wait-ring', 'cut-source'] : ['rei-line', 'urgent', 'today-held', 'cut-line']) expect([...met], `the walk met «${must}»`).toContain(must);
+    for (const must of ['rei-line', 'urgent', 'today-held']) expect([...met], `the walk met «${must}»`).toContain(must);
   });
 }

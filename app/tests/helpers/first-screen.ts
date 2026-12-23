@@ -8,7 +8,7 @@ export const SUBJECTS: Record<string, string> = {
   'rei': 'rei-line',                 // every «re-entry until» line
   'unknown-wait': 'urgent',          // the unknown-wait (or next-wait) line
   'held-count': 'today-held',        // the «N φυτεύσεις σε αναμονή ή με άγνωστη αναμονή» row
-  'first-cut': 'cut',                // the first free cut row (cut-today > cut)
+  'cut-card': 'cut-head',             // the «Κοπή σήμερα» card with the free number (rk-1 4c-2: the rows are behind «Λίστα κοπής»)
   'order-gap': 'loads-line',         // the line that says what the orders miss
   'first-job': 'job-planned',        // the first overdue or today job card
 };

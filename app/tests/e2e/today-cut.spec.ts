@@ -13,7 +13,7 @@ test('demo: «Κοπή σήμερα» and the first job are in the first screen'
   await expect(cut).toBeVisible();
   const box = await cut.boundingBox();
   expect(box!.y + 60).toBeLessThan(812);
-  await expect(page.getByTestId('cut').first()).toBeVisible();
+  await expect(page.getByTestId('num-cut')).toBeInViewport();
   expect(errors).toEqual([]);
 });
 
