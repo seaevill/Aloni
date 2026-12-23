@@ -39,7 +39,7 @@ const measure = (page: Page) => page.evaluate(() => {
     card: box(card), bg: cs.backgroundColor, radius: parseFloat(cs.borderTopLeftRadius), pair: { left: pair.left, right: pair.right, top: pair.top },
     tag: { text: tag.content.match(/^"(.*?)"/)?.[1] ?? '', color: tag.color, bg: tag.backgroundColor, top: box(card).top + parseFloat(tag.top) },
     button: box(button), fill: { top: box(button).top + parseFloat(bs.borderTopWidth), bottom: box(button).bottom - parseFloat(bs.borderBottomWidth) }, clip: bs.backgroundClip, buttonBg: bs.backgroundColor, buttonFg: bs.color, buttonText: button.innerText.replace(/\s+/g, ' ').trim(),
-    listFont: parseFloat(getComputedStyle(card.querySelector('.cut-list')!).fontSize),
+    listFont: parseFloat(getComputedStyle(card.querySelector('.cut-list')!).fontSize), padBottom: parseFloat(cs.paddingBottom),
     heading: card.querySelector('h2')!.textContent, headingBox: box(card.querySelector('h2')!), note: box(card.querySelector('[data-testid=cut-note]')!),
     tagBottom: box(card).top + parseFloat(cs.borderTopWidth) + parseFloat(tag.top) + parseFloat(tag.height),
     sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth,
@@ -65,6 +65,7 @@ function check(m: M, what: string, free: number): void {
   expect(m.card.bottom, `${what}: the card is above the two big buttons`).toBeLessThanOrEqual(m.pair.top + 1);
   // bekçi RED on #1359: the card had no bottom padding (text and button sat on the edge) and the tag almost touched the text
   expect(m.card.bottom - m.note.bottom, `${what}: space under the text`).toBeGreaterThanOrEqual(8);
+  expect(m.padBottom, `${what}: space under the content`).toBeGreaterThanOrEqual(4);
   expect(m.clip, `${what}: the dark fill stops inside the 56 px target`).toBe('padding-box');
   expect(m.card.bottom - m.fill.bottom, `${what}: space under the button`).toBeGreaterThanOrEqual(8);
   expect(m.fill.top - m.card.top, `${what}: space over the button`).toBeGreaterThanOrEqual(8);
@@ -135,4 +136,41 @@ test('escape attempt: the card put back under the two big buttons fails the chec
   await page.evaluate(() => document.querySelector('[data-testid=cut-head]')!.before(document.querySelector('.today .pair')!));
   const m = await measure(page);
   expect(() => check(m, 'mutated', 0)).toThrow(/top block above|above the two big buttons/);
+});
+
+// rk-1 (4b-5): the card says how much is ordered for TODAY and by how many customers. It sits on the card's bottom edge, away from the note, so the «no waiting period» note (about the plantings) is never read as said about the ordered crates.
+const card = (page: Page) => page.getByTestId('cut-head');
+
+for (const width of [320, 390]) {
+  test(`season Demo at ${width} px: the card says today's crates and customers, apart from the waiting-period note`, async ({ page }) => {
+    await demoSeason(page, width);
+    await expect(card(page).getByTestId('cut-total')).toHaveText(/^\d+[¼½¾]? κλούβες$/);
+    await expect(card(page).getByTestId('cut-clients')).toHaveText(/^\d+ πελάτες$/);
+    await expect(card(page).getByTestId('cut-pill')).toBeVisible();
+    const gap = await page.evaluate(() => {
+      const box = (id: string) => document.querySelector(`[data-testid=${id}]`)!.getBoundingClientRect();
+      const pill = box('cut-pill'); const card = box('cut-head'); const button = document.querySelector('[data-testid=num-cut]')!;
+      const next = document.querySelector('[data-testid=cut-head]')!.nextElementSibling!.getBoundingClientRect();
+      return { underNote: pill.top - box('cut-note').bottom, underFill: pill.top - (button.getBoundingClientRect().bottom - parseFloat(getComputedStyle(button).borderBottomWidth)), onEdge: pill.top < card.bottom && pill.bottom > card.bottom - 1, overNext: pill.bottom - next.top, right: card.right - pill.right, left: pill.left - card.left, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    expect(gap.underNote, 'below the note').toBeGreaterThanOrEqual(4);
+    expect(gap.underFill, 'does not cover the dark button').toBeGreaterThanOrEqual(0);
+    expect(gap.onEdge, 'on the bottom edge of the card').toBe(true);
+    expect(gap.overNext, 'does not cover what follows the card').toBeLessThanOrEqual(0.5);
+    expect(Math.min(gap.left, gap.right), 'inside the card sideways').toBeGreaterThanOrEqual(8);
+    expect(gap.sw, 'no sideways scroll').toBeLessThanOrEqual(0);
+    await expect(card(page), 'the share from free fields is not defined yet (Bora)').not.toContainText('ελεύθερα χωράφια');
+    if (process.env.RK1_SHOTS) await page.screenshot({ path: `${process.env.RK1_SHOTS}/rk-1f-card-orders-${width}.png` });
+  });
+}
+
+test('escape attempt: with no order list the card invents no crates and no customers', async ({ page }) => {
+  await open(page, 375);
+  await setup(page, true);
+  await spray(page);
+  await page.getByTestId('spray-save').click();
+  await expect(page.getByTestId('spray-saved')).toBeVisible();
+  await expect(card(page)).toBeVisible();
+  await expect(page.getByTestId('tomorrow-noimport')).toBeVisible();   // control: the order list was read and there is none
+  for (const id of ['cut-orders', 'cut-total', 'cut-clients']) await expect(card(page).getByTestId(id)).toHaveCount(0);
 });

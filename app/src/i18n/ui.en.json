@@ -20,6 +20,8 @@
   "ui.today.forCut": "To cut today",
   "ui.today.cutBtn": "Cut",
   "ui.today.forCut.note": "No waiting period. We don’t know if they are ripe.",
+  "ui.today.customers.one": "{n} customer",
+  "ui.today.customers.other": "{n} customers",
   "ui.today.cutList": "Cut list",
   "ui.today.plantings.one": "planting",
   "ui.today.plantings.other": "plantings",

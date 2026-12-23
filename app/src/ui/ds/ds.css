@@ -215,6 +215,10 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cut-card .cut-count { padding-block:0; border-block:var(--sp-4) solid transparent; background-clip:padding-box; }   /* the 56 px target stays; the dark fill is 48 px, so it has air inside a card that may not grow (first screen, the «＋» walk) */
 .cut-card .cut-count strong { font-size:var(--fs-20); }   /* air inside the 48 px fill too */
 .cut-card::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--green); color:var(--white); }
+/* rk-1 (4b-5): today's orders as a pill on the card's BOTTOM edge (the card grows 12 px: the screen-heights budget has no room for a line of its own) */
+.cut-orders { flex-basis:100%; display:flex; justify-content:flex-end; margin:0 0 calc(-1 * var(--sp-12)); pointer-events:none; }
+.cut-orders > span { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-pill); padding:0 var(--sp-8); font-size:var(--fs-14); line-height:var(--lh-compact); }
+.cut-card:has(.cut-orders) { margin-bottom:var(--sp-8); }
 .cut-card h2 { top:0; }   /* screen-reader heading: it sits where its drawn twin (the tag) is, above the note */
 .cut-card .cut-note { margin-bottom:0; }
 html[data-sun] .cut-card { border:var(--bw-2) solid var(--fg); }
