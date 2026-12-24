@@ -6524,12 +6524,12 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
-       "tarih": "2026-12-24",
-       "sonuc": "Dal 1224-hata-179-title-flicker: PR #1411 açık, bekçi ve CI bekliyor. %200 yazıda sekme ekranlarının büyük başlığı artık titremiyor ve sayfa geri çekilmiyor (320 ve 375 px, normal ve Güneş, Chromium). Yerel: e2e 1432 geçti, birim testleri geçti. WebKit ve gerçek telefon denenmedi (WebKit indirmesi ağda kapalı). Yeni metin yok.",
-       "pr": 1411
+        "tarih": "2026-12-24",
+        "sonuc": "#1411 birleşti (ef684e61, head afe961c0): başlık çubuklu altı ekranda (sekmeler + Αποθήκη) body'de overflow-anchor:none; titreme %100–%200, normal ve Güneş, 320/375/390 px taramada kapandı (main %100'de de titriyordu). Yan etki: kaydırma bağlaması kapalı; kaydırılmışken üstte satır belirince düğmeler 54 px (%100) / 154 px (%200) kayabiliyor, yalnız form açılır, kayıt yazılmaz; Safari'de bağlama yok, iPhone etkilenmez. Takip: hata-183. Bekçi ONAY 1. tur, CI 10/10, Codex temiz.",
+        "pr": 1411
       }
     },
     {
@@ -6560,6 +6560,17 @@
       "baslik": "[Küçük görünüm/izlenebilirlik hatası, bekçi #1409 notu; main'den geliyor] Parti kodu başlıkta ve kartlarda bölünüyor: tireden («Παρτίδα PR04-» / «A»; Yunanca %200 + Güneş; main'de «Batch PR01-|A» 430 px en, «A-|12», «AB-|1234-56») ve tiresiz uzun kodlarda kodun ortasından («LOT20261|234567»). Hiçbir karakter kaybolmuyor ama kod yanlış okunabilir. Parti kodu parti başlığında ve parti kartlarında tek satırda bütün kalsın (gerekirse küçülsün). Önce kırmızı test: uzun kodlar, el/tr/en, normal ve Güneş, %100 ve %200. Yeni metin yok; kod değeri değişmez.",
       "kaynak": "bekçi #1409 notu (2026-12-24)",
       "onay": "Güvenlik kuralı 1 (kayıt verisi doğru okunur); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-183",
+      "baslik": "[Küçük hata, bekçi #1411 notu; #1411'in yan etkisi] Başlık çubuklu ekranlarda kaydırma bağlaması kapatıldığı için (Android, masaüstü Chrome) kaydırılmışken üstte bir satır belirince («kaydedildi», hata satırı, yeniden giriş satırı) düğmeler 54 px (%100) / 154 px (%200) aşağı kayıyor; parmak komşu düğmeye (ör. hasat yerine ilaçlama formu) gelebiliyor. Daha dar çözüm: yapışık çubuğun yüksekliği kaydırınca değişmesin (büyük/küçük başlık aynı yükseklikte ya da yer tutucu), sonra overflow-anchor tekrar açılsın; hata-179 titreme testi yeşil kalmalı. Önce kırmızı test: kaydırılmış «Σήμερα»ya üstten satır ekleyip parmağın altındaki düğmeyi ölç (Chromium; WebKit'te bağlama yoksa testin orada da anlamlı olduğunu yaz). Yeni metin yok.",
+      "kaynak": "bekçi #1411 notu (2026-12-24)",
+      "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "sirada",
@@ -6925,8 +6936,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "hata-178",
-    "sonuc": "#1409 birleşti (ff35ce7c, head 57721835) bekçi 2. turda ONAY (1. tur RED: kayıt yalnız haftalık rapor diyordu)."
+    "is": "hata-179",
+    "sonuc": "#1411 birleşti (ef684e61, head afe961c0) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

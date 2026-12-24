@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1409",
-    "sha": "57721835d11cfbc5e31d04955c780d6c55cab114",
-    "takim": "aloni-gelistirme (hata-178)",
-    "karar": "ONAY (2. tur; 1. tur RED 64c5fb6a: kayıt yalnız haftalık rapor değişti diyordu, Güneş + %200'de bütün geri düğmeli başlıklar küçülüyor). Kod değişmedi, metin düzeltildi; ölçümler metinle tutarlı. CI 10/10, Codex temiz. Not: parti kodu bölünmesi (hata-182). Ayrıca #1408 (98d821c8) ONAY."
+    "pr": "1411",
+    "sha": "afe961c0e8ecf30fe2a536954b7f2908c642f6eb",
+    "takim": "aloni-gelistirme (hata-179)",
+    "karar": "ONAY (1. tur). Titreme taramada kapandı; kural kaldırılınca e2e kırmızı. Yan etki (kaydırma bağlaması kapalı, düğme kayması) açıklanmış, kayıt yazmaz; takip hata-183. CI 10/10, Codex temiz. Ayrıca #1410 (6cb3c348) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 511,
+    "onay": 513,
     "red": 73
   }
 }

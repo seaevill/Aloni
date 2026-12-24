@@ -390,3 +390,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-24 (#1408) Kayıt PR'ında yeni iş maddesi bekçi yorumunda olmayan ölçüm içeriyorsa metne güvenme: main'i scratchpad'e çıkarıp aynı ekranları kendin ölç.
 - 2026-12-24 (#1409) «Diğer ekranlar aynı» iddiasını ortak seçici değiştiren PR'da kendin tara: `min(.., vw)` sınırı %100'de etkisizken %200'de taşmayan başlıkları da küçültür; her ekranda font-size'ı main ile karşılaştır.
 - 2026-12-24 (#1409 2. tur) Yazıyı küçülten ya da kaydıran düzeltmede başlıktaki kod ve numaraları satır satır oku: yeni bir bölünme gördüğünde RED demeden önce aynı türden kodları (tireli, uzun tiresiz) main'de de dene.
+- 2026-12-24 (#1410) Kayıt PR'ındaki yeni iş maddesinde «main'de» diye verilen ölçümün hangi main olduğunu (birleşmeden önce mi sonra mı, Güneş açık mı) sına: aynı örnek yalnız eski sürümde çıkabilir.
+- 2026-12-24 (#1411) Kaydırma bağlamayı kapatan düzeltmede kaydırılmış ekrana üstten satır ekleyip parmağın altında kalan düğmeyi main ile head'de ölç; titremeyi yalnız hatanın bildirildiği yazı boyunda değil %100–%200 arasında tara (main %100'de de titriyordu).
