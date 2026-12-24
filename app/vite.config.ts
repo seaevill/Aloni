@@ -20,7 +20,12 @@ const buildId = inputsHash(repoRoot);
 // A new name is fetched fresh. Never remove or revert it (the old names would meet those stored answers again); change it only to rename everything once more.
 const ASSET_SUFFIX = 'r1';
 
+// bakim-ilkyuk (2026-12-24): `import Dexie from 'dexie'` resolves to the same package version's «modern» (ES2020+) build, about 1.6 kB gzip smaller in the first load than the
+// default UMD build. Exact match only, so `dexie/...` subpaths are untouched; the unit tests run on the same file. If a Dexie upgrade moves it, the build fails.
+const DEXIE_MODERN = fileURLToPath(new URL('../node_modules/dexie/dist/modern/dexie.min.mjs', import.meta.url));
+
 export default defineConfig({
+  resolve: { alias: [{ find: /^dexie$/, replacement: DEXIE_MODERN }] },
   build: { rollupOptions: { output: { entryFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}.js`, chunkFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}.js`, assetFileNames: `assets/[name]-[hash]-${ASSET_SUFFIX}[extname]` } } },
   define: { __APP_VERSION__: JSON.stringify(`${pkg.version} · ${buildId}`), __BUILD_DATE__: JSON.stringify(lastInputDate(repoRoot)) },
   plugins: [
