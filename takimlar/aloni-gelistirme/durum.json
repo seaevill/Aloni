@@ -6494,9 +6494,13 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "Dal 1224-hata-177-page-width-200: PR #1407 açık, bekçi ve CI bekliyor. %200 yazıda tarla sayfası, ilaçlama arşivi, Ayarlar ve Πληροφορίες artık telefondan geniş değil; normal boyda kutu ölçüsü farkı 0; yeni metin yok. Yerel e2e 1426 geçti, 2 sürüm tarihi testi sığ kopya yüzünden düştü, tam geçmişle 2/2 geçti (Chromium). iPhone'da denenmedi.",
+        "pr": 1407
+      }
     },
     {
       "id": "hata-178",

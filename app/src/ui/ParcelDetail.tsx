@@ -116,6 +116,7 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
       {weatherOpen && <ParcelWeatherSheet parcel={parcel} onClose={() => setWeatherOpen(false)} />}
       <h2>{t('detail.plantings')}</h2>
       {mine.length === 0 && <p class="muted">{t('list.empty')}</p>}
+      <div class="planting-list">
       {mine.map((p) => {
         const crop = cropOf(p);
         const label = nameOf(crop ?? {}) || t('value.unknown');
@@ -127,6 +128,7 @@ export function ParcelDetail({ parcel, onBack, onEdit, onAnalyses, readOnly }: {
           <span class="chev" aria-hidden="true" />
         </button>;
       })}
+      </div>
       <h2>{t('timeline.title')}</h2>
       <div class="parcel-timeline" data-testid="timeline">
         {stream.length === 0 && <p class="muted">{t('timeline.empty')}</p>}
