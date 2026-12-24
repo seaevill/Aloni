@@ -6539,17 +6539,17 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
-       "tarih": "2026-12-24",
-       "sonuc": "Dal 1224-hata-180-word-split: PR #1413 açık, bekçi ve CI bekliyor. %200 yazıda bitki geçmişindeki üç toplam alt alta (kelime bölünmüyor), ΚΑΕΚ'siz tarla sayfası (TR, Güneş) ve ilaçlama kaydında açık neden listesi (EL, Güneş, 320 px) yana kaymıyor. Normal boyda kutular değişmedi (Chromium). WebKit ve gerçek telefon denenmedi. Yeni metin yok.",
-       "pr": 1413
+        "tarih": "2026-12-24",
+        "sonuc": "#1413 birleşti (29005bf4, head f854b86a): 14rem container kuralları; %200'de «κλούβες», «άγνωστο», «bilinmiyor» bölünmüyor, TR+Güneş ΚΑΕΚ 2 px ve arşiv 1 px kaymaları gitti; normal boyda 2196 karşılaştırmada 0 fark; etken madde adı değişmiyor/kesilmiyor, yalnız Güneş <343 px'te 33,6 px'e küçülüyor. Bekçi ONAY 1. tur, CI 10/10, Codex temiz.",
+        "pr": 1413
       }
     },
     {
       "id": "hata-181",
-      "baslik": "[Küçük görünüm hatası, bekçi #1407 notu; main'den geliyor] %200 yazıda şu ekranlar hâlâ yana kayıyor: Σήμερα, Παραγγελίες, haftalık rapor, işçi ekranı, Bitki ayrıntısı (320 px). Ayrıca 320 px'te etken madde adı «Διφενοκοναζόλη» tarla sayfasında ve Ρυθμίσεις'teki uzun kelimeler ortadan bölünüyor. Ekran başına böl (her PR tek ekran); her biri için önce sayfa genişliğini ölçen kırmızı test (el/tr/en, normal ve Güneş). Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok.",
+      "baslik": "[Küçük görünüm hatası, bekçi #1407 notu; main'den geliyor] %200 yazıda şu ekranlar hâlâ yana kayıyor: Σήμερα, Παραγγελίες, haftalık rapor, işçi ekranı, Bitki ayrıntısı (320 px). Ayrıca 320 px'te etken madde adı «Διφενοκοναζόλη» tarla sayfasında ve Ρυθμίσεις'teki uzun kelimeler ortadan bölünüyor. Ekran başına böl (her PR tek ekran); her biri için önce sayfa genişliğini ölçen kırmızı test (el/tr/en, normal ve Güneş). Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok. Ek (bekçi #1413): mevsim Demo'su + Güneş + %200'de arşiv kaydında «amyloliquefaciens» kart kenarını 320/340 px'te 13,5/11,5 px aşıyor (ekranda kalıyor; kayıt yok); Bitki sayfasında başlık, durum çipi, bekleme satırı hâlâ bölünüyor; Παραγγελίες ve Σήμερα %200'de bölünüyor/kayıyor. Testler mevsim Demo'sunu da yüklesin ve yazının sağ kenarını kart kenarıyla karşılaştırsın.",
       "kaynak": "bekçi #1407 notu (2026-12-24)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
@@ -6940,8 +6940,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "hata-179",
-    "sonuc": "#1411 birleşti (ef684e61, head afe961c0) bekçi 1. turda ONAY."
+    "is": "hata-180",
+    "sonuc": "#1413 birleşti (29005bf4, head f854b86a) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
