@@ -6543,8 +6543,8 @@
       "deneme": 1,
       "son_deneme": {
        "tarih": "2026-12-24",
-       "sonuc": "Dal 1224-hata-180-word-split: PR açık, bekçi ve CI bekliyor. %200 yazıda bitki geçmişindeki üç toplam alt alta (kelime bölünmüyor), ΚΑΕΚ'siz tarla sayfası (TR, Güneş) ve ilaçlama kaydında açık neden listesi (EL, Güneş, 320 px) yana kaymıyor. Normal boyda kutular değişmedi (Chromium). WebKit ve gerçek telefon denenmedi. Yeni metin yok.",
-       "pr": null
+       "sonuc": "Dal 1224-hata-180-word-split: PR #1413 açık, bekçi ve CI bekliyor. %200 yazıda bitki geçmişindeki üç toplam alt alta (kelime bölünmüyor), ΚΑΕΚ'siz tarla sayfası (TR, Güneş) ve ilaçlama kaydında açık neden listesi (EL, Güneş, 320 px) yana kaymıyor. Normal boyda kutular değişmedi (Chromium). WebKit ve gerçek telefon denenmedi. Yeni metin yok.",
+       "pr": 1413
       }
     },
     {
