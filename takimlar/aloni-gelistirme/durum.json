@@ -595,7 +595,7 @@
       "son_deneme": {
         "tarih": "2026-12-24",
         "sonuc": "RUNBOOK §23 (SMTP) yazıldı, STATUS düzeltildi; PR açıldı, bekçi bekliyor. Sağlayıcı rakamları arama özetinden (sayfalar ağdan açılamadı).",
-        "pr": null
+        "pr": "#1405"
       },
       "gosterim": false
     },
