@@ -160,6 +160,8 @@ main:has(> section > .ds-appbar:first-child) { padding-top:0; }   /* the bar tou
 .ds-appbar-sync[data-tone="neutral"], .ds-appbar-sync[data-tone="warn"] { padding:var(--s-1) var(--s-2); border-radius:var(--r-pill); font-weight:600; }
 .ds-appbar-sync[data-tone="neutral"] { background:var(--c-neutral-bg); color:var(--c-neutral-fg); border:var(--bw-1) solid var(--line); }
 .ds-appbar-sync[data-tone="warn"] { background:var(--amber-bg); color:var(--amber-fg); border:var(--bw-1) solid var(--amber-fg); }
+/* hata-179: a tab's bar changes its height when the page leaves the top. With scroll anchoring on, the browser scrolled back to hold the content still, the bar grew again, and the title flickered. Off only while such a bar is on screen. */
+body:has(.ds-appbar[data-mode="title"]) { overflow-anchor:none; }   /* on body, not html: Chromium ignores it on the root for the page scroller */
 @media (prefers-reduced-motion:reduce) { .ds-appbar-small, .ds-appbar-title { transition:none; } }
 /* DetailSheet (the shared bottom sheet) */
 body.ds-sheet-open { overflow:hidden; }
