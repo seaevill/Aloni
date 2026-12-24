@@ -1,4 +1,5 @@
 import { Bell } from './Bell';
+import { useTrayHeights } from './useTrayHeights';
 import { SaveFailed } from './SaveFailed';
 import { useEffect, useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
@@ -63,6 +64,7 @@ const KIND_KEYS: Record<ObservationKind, I18nKey> = { dew: 'worker.kind.dew', fr
  * the harvest counter and an observation. The worker cannot change the product or the dose: there is no input for them.
  */
 export function WorkerApp() {
+  useTrayHeights();
   const obs = useSubmit(true);      // hata-143c: a refused hold of the observation is said out loud and the form keeps what was entered
   const { busy, failed: saveFailed, submit } = useSubmit(true);   // hata-143b: a refused hold of «Έγινε» is said out loud (the typed note stays)
   const skip = useSubmit(true);     // hata-143e: the same for «not done» (a refused hold is said out loud, the reason form stays open)
