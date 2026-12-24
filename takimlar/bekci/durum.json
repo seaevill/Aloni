@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1417",
-    "sha": "fc0a6d3e621bcae0ac6e8e39a6bb5dc8cf0724f1",
-    "takim": "aloni-gelistirme (hata-181b 1. parça)",
-    "karar": "ONAY (1. tur). Tablo verisi ve ekran metni main ile aynı; normal boy Güneş kapalı bayt bayt aynı; %150–200'de kayma/bölünme yok; main kodunda 8 kırmızı. CI 10/10, Codex temiz. Ayrıca #1416 (5372ee3a) ONAY."
+    "pr": "1419",
+    "sha": "a920cb6d73f2677fae9e3e294f49a318862887a1",
+    "takim": "aloni-gelistirme (hata-181c 1. parça)",
+    "karar": "ONAY (1. tur). %100–137,5 main ile aynı; %200'de yalnız sipariş satırı ve gün adı küçülüyor; main CSS ile 8 kırmızı. CI 10/10, Codex temiz. Notlar: ara boylarda hava kutuları kayıyor, kesim kartı bekleme cümlesi harf harf diziliyor (hata-184). Ayrıca #1418 (16ba4f81) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 519,
+    "onay": 521,
     "red": 74
   }
 }
