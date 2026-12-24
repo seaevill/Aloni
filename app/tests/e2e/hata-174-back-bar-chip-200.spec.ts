@@ -23,9 +23,6 @@ const SCREENS: [string, (page: Page) => Promise<void>][] = [
   ['history', async (p) => { await goTab(p, 'today'); await p.getByTestId('history-open').click(); }],
 ];
 const WIDTHS = [320, 340, 359, 360, 375, 390, 430];
-// The parcel fact tiles (320–360 px) and the register's long cause button (320 px) are wider than the phone at this text size (queued as hata-177): their bar is checked here, not the page below it.
-const BAR_ONLY = new Set(['parcel', 'register']);
-
 for (const [name, open] of SCREENS) {
   test(`200 % text: the Demo chip is whole on the «${name}» screen at 320–430 px and the page does not slide`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 });
@@ -47,7 +44,7 @@ for (const [name, open] of SCREENS) {
         const r = c.getBoundingClientRect();
         return { shown: c.dataset.shown, right: r.right, bar: bar.scrollWidth - bar.clientWidth, page: document.documentElement.scrollWidth - innerWidth, font: parseFloat(getComputedStyle(c).fontSize), clipped: c.scrollWidth - c.clientWidth };
       });
-      if (!BAR_ONLY.has(name)) expect.soft(m.page, `${name} ${width}: sideways`).toBeLessThanOrEqual(0);
+      expect.soft(m.page, `${name} ${width}: sideways`).toBeLessThanOrEqual(0);
       expect.soft(m.bar, `${name} ${width}: bar overflow`).toBeLessThanOrEqual(0);
       if (m.shown === 'yes') {
         expect.soft(m.right, `${name} ${width}: chip edge`).toBeLessThanOrEqual(width);

@@ -10,3 +10,5 @@
 .work-item > .btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
 .work-item + .work-item { border-top: var(--bw-1) solid var(--line); padding-top: var(--sp-6); }
 .fieldwork-buttons { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-8); }
+/* hata-177: the box is the container of the large-text rule in tokens.css */
+.fieldwork-buttons-box { container-type: inline-size; }

@@ -195,6 +195,9 @@ input[type="date"], input[type="datetime-local"], input[type="time"] { min-heigh
 .facts { display:grid; gap:var(--sp-8); }
 .fact { display:flex; justify-content:space-between; gap:var(--sp-12); }
 .fact span { color:var(--muted); }
+/* hata-177: at 200 % text on a narrow phone these were wider than the screen and the page slid sideways. A value drops under its name, a long word breaks; nothing is hidden. */
+.facts { grid-template-columns:minmax(0, 1fr); container-type:inline-size; }
+.fact > *, .checklist > li, label.field, details strong, details summary, details .btn { min-width:0; overflow-wrap:anywhere; }
 /* parcel detail: a long value (product · date) goes under its label instead of squeezing into the right column */
 .fact.stack { flex-direction:column; gap:var(--sp-2); }
 

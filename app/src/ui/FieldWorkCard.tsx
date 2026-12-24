@@ -53,10 +53,10 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
         </div>
       ))}
       <SaveFailed failed={failed} />
-      {kind === undefined && <div class="fieldwork-buttons">
+      {kind === undefined && <div class="fieldwork-buttons-box"><div class="fieldwork-buttons">
         <button type="button" class="btn secondary" data-testid="work-add-fertilise" onClick={() => open('fertilise')}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-md)" /></span>{t('ui.work.add.fertilise')}</button>
         <button type="button" class="btn secondary" data-testid="work-add-irrigate" onClick={() => open('irrigate')}><span class="btn-ico" aria-hidden="true"><Icon name="plus" size="var(--icon-md)" /></span>{t('ui.work.add.irrigate')}</button>
-      </div>}
+      </div></div>}
       {kind !== undefined && <div class="fieldwork-form" data-testid="work-form">
         <label class="field"><span class="ds-muted">{t('ui.work.day')}</span><input class="input" type="date" max={today} value={day} data-testid="work-day" onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>
         {kind === 'fertilise' && <>
