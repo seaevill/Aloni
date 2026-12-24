@@ -147,7 +147,7 @@ function CutTodaySection({ ct, loadRows, actions }: { ct: CutToday; loadRows: Lo
 
 export function Today() {
   const [spraying, setSpraying] = useState(false);
-  const [recorded, setRecorded] = useState(false);
+  const [recorded, setRecorded] = useState(false); const [mixOnFile, setMixOnFile] = useState('');
   const [harvesting, setHarvesting] = useState(false);
   const [cutPlanting, setCutPlanting] = useState<string | undefined>(undefined);   // dv-24: the planting of the «Κοπή» button that opened the form
   const [harvested, setHarvested] = useState(false);
@@ -198,7 +198,7 @@ export function Today() {
   if (observing) return <ObservationForm onDone={(saved) => { setObserving(false); setObserved(saved); }} />;
   if (planning) return <JobForm startDay={plannedDay} onDone={(saved) => { setPlanning(false); setPlannedDay(undefined); setPlanned(saved); }} />;
   if (harvesting) return <HarvestForm preselect={cutPlanting} onDone={(saved, left) => { if (!left) { setHarvesting(false); setCutPlanting(undefined); } if (saved) setHarvested(true); }} />;
-  if (spraying) return <SprayForm onDone={(saved, left) => { if (!left) setSpraying(false); if (saved) setRecorded(true); }} />;
+  if (spraying) return <SprayForm onDone={(saved, left, onFile) => { if (!left) setSpraying(false); if (saved) { setRecorded(true); setMixOnFile((onFile ?? []).join(' · ')); } }} />;
   if (history) return <History readOnly={demo} onBack={() => setHistory(false)} />;
 
   const now = instantOf(new Date()) ?? '';
@@ -240,6 +240,7 @@ export function Today() {
       {harvested && <p class="msg" role="status" data-testid="harvest-saved">{t('harvest.saved')}</p>}
       {harvested && <SavedWhere testid="harvest-saved-where" />}
       {recorded && <p class="msg" role="status" data-testid="spray-saved">{t('spray.saved')}</p>}
+      {recorded && mixOnFile !== '' && <p class="muted" data-testid="spray-saved-products">{mixOnFile}</p>}   {/* hata-173: a tank mix left before its next product was saved names what IS on file */}
       {recorded && <SavedWhere testid="spray-saved-where" />}
       {loaded && !has && <Welcome />}
       {loaded && !has && (<>

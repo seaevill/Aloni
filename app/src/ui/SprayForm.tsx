@@ -37,7 +37,7 @@ const RED: readonly Flag[] = ['label_none', 'label_blocked'];
  * Record a spray that happened. It is never refused because of the label: weak labels, a dose outside the range, an expired lot or negative stock are
  * shown as marks and saved on the record. The waiting period comes only from a signed label; otherwise it is unknown and the harvest stays blocked.
  */
-export function SprayForm({ onDone }: { onDone: (saved: boolean, left?: boolean) => void }) {
+export function SprayForm({ onDone }: { onDone: (saved: boolean, left?: boolean, onFile?: string[]) => void }) {
   const here = useRef<HTMLElement>(null);   // hata-168b: null once the form has been left (Back during the save): its late «saved» must not close a newer form
   const { busy, failed: saveFailed, submit } = useSubmit(true);
   const [openedFor] = useState(() => activeFarm.value);   // hata-115: the farm this form was opened for; a record is never written to another one
@@ -48,7 +48,7 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean, left?: boolean)
   const [productId, setProductId] = useState('');
   const [workerId, setWorkerId] = useState('');
   const [when, setWhen] = useState(athensLocalNow(new Date()) ?? '');
-  const [mixDraft] = useState(() => crypto.randomUUID()); const [inMix, setInMix] = useState(0);   // tank mix: the records saved so far with «+ another product»
+  const [mixDraft] = useState(() => crypto.randomUUID()); const [mixed, setMixed] = useState<string[]>([]); const inMix = mixed.length;   // tank mix: the products saved so far with «+ another product»
   const [startWhen, setStartWhen] = useState(''); const [bbch, setBbch] = useState(''); const [prescription, setPrescription] = useState('');   // the start is REQUIRED and never pre-filled (a guess is not a record)
   const [dose, setDose] = useState('');
   const [unit, setUnit] = useState<(typeof DOSE_UNITS)[number] | undefined>(undefined);
@@ -90,10 +90,11 @@ export function SprayForm({ onDone }: { onDone: (saved: boolean, left?: boolean)
     if (!rec.ok) { setFailed(true); focusFirstError(); return; }
     if (!(await writeSpray(db, rec, openedFor, activeFarm.value))) { onDone(false); return; }      // the farm changed under the open form: nothing is written, the form closes
     await sprayWritten();   // hata-167 (as hata-110 for a harvest): Σήμερα comes back only after it has re-read the sprays and their plantings, never drawn from the old rows («free» for the planting just sprayed)
-    onDone(true, more || !here.current);   // hata-171: a tank-mix record is saved too, Today hears of it while the form stays open
+    const onFile = [...mixed, bindFormulation(nameOf(product ?? {})) || t('value.unknown')];
+    onDone(true, more || !here.current, more ? onFile : undefined);   // hata-171: a tank-mix record is saved too, Today hears of it while the form stays open (hata-173: with the names on file)
     if (!more) return;
     // tank mix: the plantings, the times and the applicator stay; the next product starts empty (its own label, dose, lot and waiting periods)
-    setInMix(inMix + 1); setProductId(''); setDose(''); setUnit(undefined); setLotKey(undefined); setQty(''); setQtyUnknown(false); setWater(''); setNote(''); setPrescription(''); setFailed(false);
+    setMixed(onFile); setProductId(''); setDose(''); setUnit(undefined); setLotKey(undefined); setQty(''); setQtyUnknown(false); setWater(''); setNote(''); setPrescription(''); setFailed(false);
   };
   const [moreOpen, setMoreOpen] = useState(false);
   const hasOptional = [water, note, bbch, prescription].some((v) => v.trim() !== '') || (failed && !r.ok && Boolean(r.errors.bbch || r.errors.water));    // never hidden while it holds something or has an error
