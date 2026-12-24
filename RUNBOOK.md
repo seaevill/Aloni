@@ -29,7 +29,7 @@
 4. Claude'a ekran görüntüsü + ne yaptığını yaz.
 
 ## 5. Hesaplar (sahibi: Bora)
-GitHub ✔ · Cloudflare Workers (§8) ✔ · Supabase (Frankfurt, §9) ☐ · E-posta gönderici ☐ · Alan adı ☐ · Yedek kovası ☐
+GitHub ✔ · Cloudflare Workers (§8) ✔ · Supabase (Frankfurt, §9) ✔ · E-posta gönderici (§23) ☐ · Alan adı ☐ · Yedek kovası ☐
 
 ## 6. Hesap güvenliği ve kurtarma
 
@@ -395,3 +395,23 @@ select (select max(version) from supabase_migrations.schema_migrations) as last_
 - `last_recorded` ne `0041` ne de `0042` ise (örneğin `0040` ya da `0043` ve üstü, ya da boş) → **DUR**: hiçbir adıma başlama, satırı bana gönder; hangi sürümde olduğunu ben bakıp söylerim.
 - Herhangi bir md5 farklıysa ya da `m0043_column`/`m0044_column` zaten true ise → **DUR**, satırı gönder.
 - Diğer iki kontrol: **§17** (bağı kopmuş işçi) ve **§18** (kimin erişimi kapanacak); onları da çalıştırıp sayıları gönder.
+
+## 23. E-posta gönderimi (SMTP): giriş kodu işçiye ve komşuya da gitsin
+**Neden:** giriş yalnız e-postadaki 6 haneli kodla. Supabase'in kendi e-postası **yalnızca Supabase organizasyonunun ekip adreslerine** gönderir (diğerlerine «Email address not authorized»), saatlik sınırı düşüktür ve gerçek kullanım için değildir. Kaynak: https://supabase.com/docs/guides/auth/auth-smtp (24 Aralık 2026'da okundu). Ekip hiçbir hesap açmaz; hepsini sen yaparsın. **Para isteyen ekran çıkarsa dur ve Claude'a yaz.**
+
+**1. Sağlayıcı seç.** Rakamlar 24 Aralık 2026'da **web arama özetinden**; sayfaların kendisi bu ortamdan açılamadı, hesap açmadan önce sen doğrula.
+
+| Seçenek | Ücretsiz kısım | Sonrası | AB | Bak |
+|---|---|---|---|---|
+| **Brevo** (önerim) | günde 300 e-posta | ücretli planlar e-posta sayısına göre | kendi anlatımına göre AB sunucuları | https://www.brevo.com/free-smtp-server · https://www.brevo.com/pricing/ |
+| **Scaleway TEM** | ayda 300 e-posta | 1.000 e-posta başına 0,25 € | Fransız şirketi; sunucu bölgesini doğrula | https://www.scaleway.com/en/pricing/managed-services |
+| **Mailjet** | ayda 6.000, günde en çok 200 | ücretli plan | verinin nerede durduğu **bulunamadı**, sor | https://www.mailjet.com/pricing?currency=eur |
+
+**2. Alan adı.** Gönderen adresi için kendi alan adın gerekir (`no-reply@alanadın`). Ad hâlâ **geçici**: önce ad/marka kontrolünü bitir. Ücret (.gr): ilk yıl ≈3,8 €, yenileme ≈15 €/yıl (`docs/plan/COSTS-COMPLIANCE.md`). Satın alma ve DNS değişikliği geri alınamayabilir; yapmadan önce Claude'a sor.
+**3. Sağlayıcı hesabı** → iki adımlı doğrulama (§6) → **alan adını ekle** → verdiği **SPF, DKIM** (ve varsa DMARC) kayıtlarını alan adının DNS ekranına aynen yapıştır → panelde «doğrulandı» olana kadar bekle. **Açılma/tıklama takibi** ayarı varsa **kapat** (takip yok). Veri işleme sözleşmesini (DPA) onayla; işçilerin e-posta adresi bu firmaya gideceği için gizlilik metnine de yazılmalı (Claude'a söyle).
+**4. Supabase → Authentication → Emails → SMTP Settings** → **Enable custom SMTP** → sunucu (host), port, kullanıcı ve parolayı sağlayıcının «SMTP» ekranından kopyala; gönderen: `no-reply@alanadın`, ad: `Aloni` → **Save**. SMTP parolası yalnız Bitwarden'da ve bu ekranda durur; **Claude'a, sohbete, e-postaya yazma.**
+**5. Sınır.** Özel SMTP panelden açılınca Supabase sınırı **saatte 30 e-posta** yapar (Authentication → Rate Limits). Bırak; yetmezse Claude'a yaz. Sınıra gelince uygulama «Πολλά μηνύματα email…» der. Şablonlar ve 6 haneli kod: §12, adım 1.
+**6. CAPTCHA: AÇMA.** Uygulama henüz CAPTCHA cevabı göndermiyor; açarsan **kimse giriş yapamaz**. İleride istenirse ayrı bir kod işidir (https://supabase.com/docs/guides/auth/auth-captcha).
+**7. Kayıt politikası** (senin kararın): «Allow new users to sign up» **açık** kalsın (önerim; §9 adım 7). Kapatırsan yeni davet ettiğin işçi ilk kodunu alamaz. Üyeliği olmayan hesap veri göremez; ama yabancılar kod isteyip saatlik sınırı doldurabilir. Bu olursa Claude'a yaz.
+**8. Dene.** Ekipte **olmayan** ikinci bir e-postayla uygulamadan «Αποστολή κωδικού» → doğru: kod birkaç dakikada gelir (spam klasörüne de bak) ve giriş olur.
+**Geri alma:** aynı ekranda custom SMTP'yi kapat. Supabase'in kendi e-postasına döner; o zaman yine yalnız ekip adresleri kod alır.

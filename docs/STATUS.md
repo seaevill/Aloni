@@ -116,7 +116,7 @@ Codex ekran PR'ları: #294 Καλλιέργειες kartları · #296 Χωράφ
 5. **Hintçe metinler (işçi ekranı):** Hasat varış yeri, iş panosu ve yarın notu metinlerini Hintçe ekledim; bir Hintçe bilen işçi okusun (yanlış çeviri riskini ben ölçemem).
 6. **Açılış boyutu:** sınırı 170 KB'ye çektim (DECISIONS); sonraki adım metinleri ve bileşenleri küçültmek (bundle analizi).
 0. **Demo etiket işi (import-demo.ts bende):** görevin ayrıntısı repoda yok. Etiket verisi (doz, PHI, REI) uydurmam; Demo'da yalnızca prototipin `registered[]` değerleri kullanılır. Ne istediğini bir cümleyle yazarsan yaparım (örn. «Demo'daki her ilaca resmi etiket bağlantısı»).
-1. **E-posta gönderimi (para):** Supabase'in kendi e-postası saatte az kod gönderir; sürekli kullanım için kendi SMTP/EU sağlayıcı gerekir → sen karar ver, ben ücret/hesap açmam.
+1. **E-posta gönderimi (para):** Supabase'in kendi e-postası yalnız Supabase ekip adreslerine gönderir; işçi ve komşu giriş yapamaz. Sağlayıcı seçimi ve adımlar RUNBOOK §23; sen karar ver, ben ücret/hesap açmam.
 2. **Alıcı telefonu (B1) gizlilik metni:** B1 yapılmadan uygulama metnine yazılmadı; avukat soruları `docs/compliance/privacy-notice-draft.md`.
 3. **QR üreticisi:** yeni paket kurma izni verilmedi (reddedildi, dolanılmadı); kendi küçük üreticimi yazdım ve şartname değerleriyle sınadım; gerçek kabul = senin telefon kameran.
 
@@ -140,7 +140,7 @@ Codex ekran PR'ları: #294 Καλλιέργειες kartları · #296 Χωράφ
 7. **Hesap silme/işçi takma-adlaştırma tasarımı:** `docs/plan/PRIVACY-STORE-PREP.md` (avukata 3 soru, madde 5).
 
 ## Sabah soruları
-1. **E-posta gönderimi (para = sana soru):** Supabase'in kendi e-postası saatte çok az kod gönderir (sınır düşük; sınıra gelince uygulama «Πολλά μηνύματα email» der). Sürekli kullanım için kendi SMTP'imizi bağlamak gerekir. Önerim: AB'de sunucusu olan ücretsiz/ucuz bir servis (ör. Brevo, AB merkezli, ücretsiz katman günde 300 e-posta; ya da Scaleway TEM, AB, çok ucuz). Hesabı sen açarsın, ben yalnızca ayar adımlarını yazarım. Hangisini istersin, ya da şimdilik Supabase'in kendi e-postası yeter mi? (Fiyat/katman bilgisini açmadan önce kendin doğrula.)
+1. **E-posta gönderimi (para = sana soru):** Supabase'in kendi e-postası yalnız Supabase ekip adreslerine gönderir (kaynak: supabase.com/docs/guides/auth/auth-smtp). İşçi ve komşu için kendi SMTP'imiz gerekir. Seçenekler, ücret ve adımlar RUNBOOK §23. Hangisini istersin?
 2. «Dış UX araştırması»nın metni repoda yok: planı 4 başlıktan çıkardım. Metni `docs/` altına koyar mısın, planı ona göre düzelteyim.
 1. #252'yi (dil tablosu) onaylıyor musun?
 2. «Dış UX araştırması»nın metni repoda yok; `docs/` altına koyar mısın?
