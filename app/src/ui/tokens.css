@@ -96,5 +96,14 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 }
 /* hata-177: the long cause name in the spraying register stops growing at 7vw (22 px at 320 px; 17 px at normal size, unchanged) */
 .btn.register-cause-head { font-size:min(var(--fs-row), 7vw); min-width:0; overflow-wrap:anywhere; }
+/* hata-180: at large text the three year sums go one under the other (three columns broke words apart), and the ΚΑΕΚ number / «not entered» takes its own row (a long title left it no room). */
+.yearcmp, .kaek { container-type:inline-size; }
+@container (max-width:14rem) {
+  .yearcmp > .yearcmp-sums { grid-template-columns:minmax(0, 1fr); }
+  .kaek.card > .kaek-num, .kaek.card > [data-testid="kaek-none"] { grid-column:1 / -1; text-align:start; }
+}
+/* hata-180: the register causes stay inside their card */
+.card.register-cause { grid-template-columns:minmax(0, 1fr); }
+.register-cause .register-fill-item > span { font-size:min(1em, 10.5vw); }   /* a long ingredient name shrinks a little rather than being split */
 /* hata-178: hata-156 keeps the BAR title on one line; the title under a back button may wrap between words. In Daylight mode it also stops growing at 12vw, so a long word («Εβδομαδιαία») stays whole on a phone; at normal text size 12vw is above the title size and nothing changes. */
 html[data-sun] .ds-appbar-titlerow > .ds-appbar-title { font-size:min(var(--t-title), 12vw); }
