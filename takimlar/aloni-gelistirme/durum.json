@@ -356,9 +356,13 @@
       "onay": "Güvenlik kuralı 4 (Demo çiftliği gerçek veriden ayırt edilir); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "PR açık, bekçi bekleniyor: ≤430 px'te geri düğmeli üst çubukta «Επιστροφή» ve «ΕΠΙΔΕΙΞΗ» yazısı 6,5vw ile sınırlandı (normal yazıda değişiklik yok, etiket gizlenmiyor). Yeni test düzeltmesiz 15 kırmızı, düzeltmeyle yeşil. Kalan iki içerik taşması hata-177.",
+        "pr": null
+      }
     },
     {
       "id": "hata-175",
@@ -6458,6 +6462,17 @@
         "pr": 1027
       },
       "gosterim": false
+    },
+    {
+      "id": "hata-177",
+      "baslik": "[Küçük görünüm hatası, hata-174 sırasında ölçüldü; main'den geliyor] %200 yazıda iki ekranda içerik telefondan geniş ve sayfa yana kayıyor: tarla sayfasının bilgi kutuları (Τοπογραφία, Υψόμετρο, Κωδικός ΟΣΔΕ; 320 px'te 54, 340'ta 34, 359'da 15 px) ve ilaçlama arşivinde «αριθμός έγκρισης προϊόντος · 7» düğmesi (320 px'te 4 px). Ölçüm Chromium. Önce kırmızı test (tests/e2e/hata-174-back-bar-chip-200.spec.ts içindeki BAR_ONLY listesi boşalmalı), sonra düzeltme. Yeni metin yok.",
+      "kaynak": "hata-174 testi (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     }
   ],
   "biten": [
