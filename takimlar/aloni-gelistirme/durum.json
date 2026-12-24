@@ -387,9 +387,13 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "Dal 1224-hata-176-spray-names-announced: PR #1403 açık, bekçi ve CI bekliyor. Ürün adları «kaydedildi» ile aynı duyuru bölgesinde; ekranda değişiklik ve yeni metin yok. Yerel e2e 1420 geçti (Chromium). iPhone VoiceOver denenmedi.",
+        "pr": 1403
+      }
     },
     {
       "id": "rk-2",
