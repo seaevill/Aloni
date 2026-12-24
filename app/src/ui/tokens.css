@@ -51,7 +51,7 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 /* hata-156: Daylight mode at 320 px. (1) The bar title keeps its word whole (no wrap) and, once the page has scrolled, takes the normal size back out of the 112.5 % (as the tab labels do, hata-71). The Demo chip «ΕΠΙΔΕΙΞΗ» stays (it tells the Demo from the real data) but is a little smaller; the bar gap and the count button side padding tighten, and the count button may shrink, so title + chip + buttons fit the 320 px row and nothing is pushed off the screen (no sideways scroll). (2) The «Χωρίς φύτευση» line leaves the «＋» column free. */
 @media (max-width:359px) {
   html[data-sun] .ds-appbar { gap:var(--s-1); }
-  html[data-sun] .ds-appbar-title { flex:none; overflow-wrap:normal; white-space:nowrap; }
+  html[data-sun] .ds-appbar > .ds-appbar-title { flex:none; overflow-wrap:normal; white-space:nowrap; }
   html[data-sun] .ds-appbar[data-line="yes"] .ds-appbar-title { font-size:calc(var(--t-row) / 1.125); }
   html[data-sun] .ds-appbar-chip { padding-inline:var(--s-1); font-size:calc(var(--t-meta) / 1.125); }
   html[data-sun] .ds-appbar > .list-count { flex:0 1 auto; min-width:0; padding-inline:var(--s-1); }
@@ -96,3 +96,5 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 }
 /* hata-177: the long cause name in the spraying register stops growing at 7vw (22 px at 320 px; 17 px at normal size, unchanged) */
 .btn.register-cause-head { font-size:min(var(--fs-row), 7vw); min-width:0; overflow-wrap:anywhere; }
+/* hata-178: hata-156 keeps the BAR title on one line; the title under a back button may wrap between words. In Daylight mode it also stops growing at 12vw, so a long word («Εβδομαδιαία») stays whole on a phone; at normal text size 12vw is above the title size and nothing changes. */
+html[data-sun] .ds-appbar-titlerow > .ds-appbar-title { font-size:min(var(--t-title), 12vw); }
