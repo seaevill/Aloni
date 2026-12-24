@@ -387,11 +387,11 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "Dal 1224-hata-176-spray-names-announced: PR #1403 açık, bekçi ve CI bekliyor. Ürün adları «kaydedildi» ile aynı duyuru bölgesinde; ekranda değişiklik ve yeni metin yok. Yerel e2e 1420 geçti (Chromium). iPhone VoiceOver denenmedi.",
+        "sonuc": "#1403 birleşti (5942f9bc, head c6af4b8a): role=\"status\" «Ο ψεκασμός καταγράφηκε.» ve kaydedilen ürün adlarını saran kaba taşındı; ikisi tek duyuru bölgesinde. Görünüm main ile aynı (kutu ölçüleri), iç içe bölge yok. iPhone VoiceOver denenmedi. Bekçi ONAY 1. tur, CI 10/10, Codex temiz; ilk yük +1 B.",
         "pr": 1403
       }
     },
@@ -6507,7 +6507,7 @@
     },
     {
       "id": "hata-179",
-      "baslik": "[Küçük görünüm hatası, bekçi #1401 notu; benzeri main'de de var] %200 yazıda kaydırma bağlama (scroll anchoring) açıkken yapışık üst çubuk büyük ve küçük başlık arasında titriyor: «Φυτά» ve «Χωράφια»'da kaydırma 24 px'te (320 ve 375 px, Chromium); main'de aynı tür döngü başka noktalarda («Σήμερα», «Φυτά», «Παραγγελίες»). Önce 0–100 px arasını küçük adımlarla tarayıp data-line değişimlerini sayan kırmızı test (overflow-anchor açık), sonra düzeltme. WebKit'te de dene. Yeni metin yok.",
+      "baslik": "[Küçük görünüm hatası, bekçi #1401 notu; benzeri main'de de var] %200 yazıda kaydırma bağlama (scroll anchoring) açıkken yapışık üst çubuk büyük ve küçük başlık arasında titriyor: «Φυτά» ve «Χωράφια»'da kaydırma 16–32 px arasında (16, 20, 24, 28, 32; bekçi #1402) (320 ve 375 px, Chromium); main'de aynı tür döngü başka noktalarda («Σήμερα», «Φυτά», «Παραγγελίες»). Önce 0–100 px arasını küçük adımlarla tarayıp data-line değişimlerini sayan kırmızı test (overflow-anchor açık), sonra düzeltme. WebKit'te de dene. Yeni metin yok.",
       "kaynak": "bekçi #1401 notu (2026-12-24)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
@@ -6874,8 +6874,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "hata-175",
-    "sonuc": "#1401 birleşti (0ef3e19f, head b1487f2b) bekçi 1. turda ONAY."
+    "is": "hata-176",
+    "sonuc": "#1403 birleşti (5942f9bc, head c6af4b8a) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
