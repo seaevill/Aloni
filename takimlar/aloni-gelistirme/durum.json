@@ -130,7 +130,7 @@
       "son_deneme": {
         "tarih": "2026-12-13",
         "sonuc": "Geliştirme lp-9… olarak sıraya girdi; 13 Aralık akşamı Bora kurtarma modunu verdi: önce rk-0…rk-5. Sentezin öbür önerileri (lp-15, lp-19…lp-29, lp-31, lp-33…lp-43) yol haritasında bekler, durum.json'a alınmadı.",
-        "pr": 1419
+        "pr": null
       },
       "gosterim": true
     },
@@ -188,7 +188,7 @@
       "son_deneme": {
         "tarih": "2026-12-23",
         "sonuc": "4b-7 (karttaki «Καταγραφή») yazıldı, birleştirilemez: dal 1223-rk-1-card-record (PR açılmadı). Kart çizimdeki gibi oldu ama Σήμερα ~50 px uzuyor; screen-heights 4 ölçüde bütçeyi aşıyor (yerel Chromium: today.height 1731 > 1680, job-open 864 > 813, loads-line 777 > 726, history-open 1497 > 1446) ve bütçeler gevşemez. Soru bekleyen_kararlar'da. Cevap gelince dal main'e alınıp sürdürülür.",
-        "pr": 1419
+        "pr": null
       },
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
@@ -579,7 +579,7 @@
       "son_deneme": {
         "tarih": "2026-12-13",
         "sonuc": "Codex'e GitHub konusu #1329 ile verildi (bağımsız iş denemesi)",
-        "pr": 1419
+        "pr": null
       },
       "gosterim": false
     },
@@ -623,7 +623,7 @@
       "son_deneme": {
         "tarih": "2026-12-13",
         "sonuc": "Durdu: yeni Yunanca anahtar gerekiyor (more.openedFrom.browser); soru bekleyen_kararlar'da",
-        "pr": 1419
+        "pr": null
       },
       "gosterim": false
     },
@@ -1363,7 +1363,7 @@
       "son_deneme": {
         "tarih": "2026-12-02",
         "sonuc": "Gece programı bitti: 11 uzmanlı kurul, ChatGPT denetimi 6 kategoride, 15 senaryo ölçümü, A/B/C tasarımları (öneri B, önizleme #934), 42 kod/test PR birleşti (#912–#960; #922 SQL ve #934 bilerek açık), sabah önce/sonra ölçümü. Rapor: docs/urun/2026-12-02-gece-raporu.md. Bora kararları bekleyen_kararlar içinde (2 Aralık).",
-        "pr": 1419
+        "pr": null
       },
       "gosterim": false
     },
@@ -2137,7 +2137,7 @@
       "son_deneme": {
         "tarih": "2026-11-30",
         "sonuc": "Main d980e15 (yalnız belge; kod 2fa5e95'te yeşil) kırmızı: e2e 1/3 job 141587619505, harvest.spec.ts:26 setup() satır 40–41 iki denemede: imza kaydından sonra «Επιστροφή» tıklandı, sayfa ürün detayında kaldı, stock-open 60 sn bulunamadı (harvest.spec.ts:10'daki 6f0585a düşüşüyle aynı desen, ikisi de setup(true)). Takım Chromium'da 28/28 + 5 yeniden üretme denemesiyle kırmızıyı üretemedi (WebKit bu ortamda kurulamıyor). Kök neden kanıtlanamadı, kod değişmedi, PR yok. İkinci başarısız deneme → engelli.",
-        "pr": 1419
+        "pr": null
       },
       "not": "2026-11-29 yeni kanıt (PR'da, main'de değil): ar-2a'nın yeni testi register-v2.spec.ts:78 kayıt PR'ı #734'te (yalnız belge, kod aynı main 2555a70) WebKit'te iki denemede de düştü: «Test product» kaydının eksik kod listesi boş geldi (beklenen 4 kod). Aynı kod main 2555a70'te geçti. Olası neden (kanıtlanmadı): evaluateAll yeniden denemez; IndexedDB'ye doğrudan yazılan satır liste çizilmeden okunuyor. Düzeltme: filtreli kaydı toHaveCount/expect.poll ile beklemek (test gevşetilmez). CI run 46244914882, job 141289805690. 2026-11-29 ikinci kanıt (yine PR'da, main'de değil): PR #735 SHA 84156cd, CI run 46249061477, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (eksik kod listesi boş); main e344c12'de geçti. Tek yeniden koşuda yeşil. 2026-11-29 üçüncü kanıt, bu kez MAIN'de: main b20770d (#739, yalnız belge), CI run 46257286833, job 141328747211, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste; ekranda «8 εγγραφές χρειάζονται συμπλήρωση» çizilmişti). Önceki main 24c4f05'te geçti. Main kırmızı; günlük sınır (12) dolu olduğu için 20261129-1218 koşusu düzeltme almadı. Yarın §4 adım 1 (main kırmızı) ya da adım 4 (main'de yeni kanıt) ile alınmalı. 2026-11-29 dördüncü kanıt, yine MAIN'de: main 2c84b77 (#740, yalnız belge), CI run 46262435507, job 141344950452, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (beklenen 4 eksik kod, gelen boş liste). Main hâlâ kırmızı; günlük sınır (12) dolu olduğu için 20261129-1318 koşusu da düzeltme almadı. 2026-11-29 beşinci kanıt (PR'da, main'de değil): kayıt PR'ı #743 SHA 3ea2975 (yalnız belge, kod main 78abb3d ile aynı), CI run 46277788608, job 141392953351, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde; aynı kod main 78abb3d'de geçti. 2026-11-29 altıncı kanıt (PR'da, main'de değil): kayıt PR'ı #745 SHA c8fa7b4 (yalnız belge, kod main a9ccfb9 ile aynı), CI run 46289154432, job 141428789322, e2e 2/3 register-v2.spec.ts:78 iki denemede aynı şekilde (Expected -6 / Received +1); aynı kod main a9ccfb9'da geçti. 2026-12-03 yeni kanıt (PR'da): hata-99-worker-pill-page-end.spec.ts:26 CI koşusu 47046740038'de (#1017, aa8edfc) ilk denemede düştü, yeniden denemede geçti; aynı kod main'de yeşil. Kök neden aranmadı (yalnız izleme)."
     },
@@ -3769,7 +3769,7 @@
       "son_deneme": {
         "tarih": "2026-12-07",
         "sonuc": "Bekletildi (sağ kol): büyük sürüm atlamaları, CI kırmızı, güvenlik kazancı yok; açık PR'lar Dependabot'un kendi güncellemesine bırakıldı. npm için açık sürüm PR'ı sınırı 5; #1185 birleştikten sonra 4'ü dolu (#1186-#1189), bir yer boş (#1190 bekçi MUST 1 ile düzeltildi).",
-        "pr": 1419
+        "pr": null
       },
       "gosterim": false
     },
@@ -5912,7 +5912,7 @@
       "son_deneme": {
         "tarih": "2026-12-12",
         "sonuc": "Kod yazılmadı: numara ve renk işçi telefonuna sunucudan gelmeli; tarla sütunlarında (supabase/tests/phone-columns.json, parcels) böyle bir alan yok, yeni migration gerekir. #922 ve #973 açık olduğu için ikinci SQL PR'ı açılamaz (Bora: «birer birer»). Renk adları sözlükte yok (kural 5). Sorular bekleyen_kararlar alanında.",
-        "pr": 1419
+        "pr": null
       },
       "not": "★ (madde 12a): her tarlaya numara + renk; numarayı ve rengi Bora seçer (uygulama atamaz, uydurmaz), tarladaki direği Bora boyar. Sunucu değişikliği (supabase/**) gerekirse o kısım SQL kuralına girer: ekip yazar ve kırmızı testini ekler, uygulamaz ve birleştirmez; Bora birleştirir ve yükler. 2026-12-12 (yönetici 20261212-0005): SQL sırası #922 → #973 → tp-19. Telefon planı sunucu hazır olunca: ParcelForm'a iki isteğe bağlı alan (boş = bilinmiyor, varsayılan yok), tarla düğmelerinde ve işçi iş kartında numara + renkli daire (renk tek başına değil), phone-columns.json + phone-contract testi; kaçış testi: boşken hiçbir değer uydurulmaz."
     },
