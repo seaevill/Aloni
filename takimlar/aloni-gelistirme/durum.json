@@ -6585,13 +6585,24 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "Yalnız Σήμερα, dal 1224-hata-181c-today-200: dar kartta saat simgesi kendi satırına geçiyor, sipariş cümlesi karta sığacak kadar küçülüyor (kelime bölünmüyor); hava kartında gün adı+tarih sütununa sığacak kadar küçülüyor. el/tr/en, normal ve Güneş, 320–440 px, %200: yana kayma 0. %100–150'de görünüm aynı (tek fark: Güneş + 320 px + %150). Bekçi ve CI bekliyor.",
+        "sonuc": "#1419 birleşti (e7ae3d16, head a920cb6d): %200'de küçük telefonda Σήμερα yana kaymıyor (sipariş satırında saat simgesi kendi satırına, cümle en az 28,6 px; Güneş'te hava kartı gün adı/tarih küçülüyor; sıcaklık/rüzgâr/yağış küçülmüyor). %100–137,5 main ile aynı. Bekçi ONAY 1. tur, CI 10/10, Codex temiz. Ara boylar ve kesim kartı cümlesi: hata-184; kalanlar hata-181d.",
         "pr": 1419
       }
+    },
+    {
+      "id": "hata-184",
+      "baslik": "[Küçük hata, öncelikli; bekçi #1419 notları 1–3; main'den geliyor] «Σήμερα» ara yazı boylarında: (1) %125–175'te hava kartının dört kutusu (.wx-tile) sayfayı yana itiyor: %150/360 px 60 px, %150 Güneş/390 px 83 px, %175/430–440 px ~37–47 px (%200'den daha sık kullanılan boylar). (2) Kesim kartındaki bekleme cümlesi «Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.» %200 + 320 px'te harf harf alt alta diziliyor (27 px genişlik, 1109 px yükseklik); kelime bölünmesi 320 px'te %125'ten başlıyor — bekleme bilgisi okunur kalmalı. (3) Etken madde adı «Αζοξυστροβίνη» 320 px'te %137,5'ten itibaren bölünüyor; «Επανείσοδος» etiketi %200 + Güneş + 320 px'te kart kenarını aşıyor. Önce kırmızı test (%112,5–200 arası adımlar, el/tr/en, normal ve Güneş, 320–440 px, kelime dikdörtgeni ve kart kenarı ölçümü). Yeni metin yok; değerler küçülmesin, kesilmesin.",
+      "kaynak": "bekçi #1419 notları (2026-12-24)",
+      "onay": "Güvenlik kuralı 2 (bekleme bilgisi okunur kalır); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     },
     {
       "id": "hata-181d",
@@ -6985,8 +6996,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "hata-181b (1. parça)",
-    "sonuc": "#1417 birleşti (6c38b154, head fc0a6d3e) bekçi 1. turda ONAY."
+    "is": "hata-181c (1. parça)",
+    "sonuc": "#1419 birleşti (e7ae3d16, head a920cb6d) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
