@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1395",
-    "sha": "78526ee2c7f9f6d43bbadb596c394b1723e17923",
-    "takim": "aloni-gelistirme (hata-172)",
-    "karar": "ONAY (1. tur). Eski CSS ile 320 px testi kırmızı; 9 ekran × 3 dil × 5 genişlik × 2 boy × güneş karşılaştırmasında kötüleşme yok; etiket gizlenmiyor. CI 10/10, Codex temiz. Not: geri düğmeli çubuklarda etiket %200'de kesiliyor (main'den, hata-174); %200 başlık bölünmeleri (hata-175). Ayrıca #1394 (aa6220f1) ONAY."
+    "pr": "1397",
+    "sha": "dcc9314e9b0c354fe55ea6f179406c048d1873c4",
+    "takim": "aloni-gelistirme (hata-173)",
+    "karar": "ONAY (1. tur). Yeni anahtar/cümle yok, yalnız kaydedilen ürün adları; adlar yazma başarılı olunca birikiyor; çiftlik değişince ekran yeniden kuruluyor. Eski kodla 4 kırmızı. CI 10/10, Codex temiz; ilk yük +67 B. Ayrıca #1396 (40b031eb) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 497,
+    "onay": 499,
     "red": 72
   }
 }
