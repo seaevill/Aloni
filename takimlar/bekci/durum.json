@@ -5,10 +5,10 @@
     "pr": "1415",
     "sha": "a10d5221261f0367cbbebf790cc42c1f30b6f2c4",
     "takim": "aloni-gelistirme (hata-181 1. parça)",
-    "karar": "ONAY (2. tur; 1. tur RED 23ff0bd1: job-confirm iki satırlı tepsinin arkasında, not sayfa sonu düğmelerini örtüyor, dal adı yanlış). 144 kombinasyonda 0 hata; normal boy 504 görüntü aynı; ilk yük +196 B. CI 10/10, Codex temiz. Ayrıca #1413 (f854b86a) ve #1414 (482d8701) ONAY."
+    "karar": "ONAY (2. tur; 1. tur RED 23ff0bd1: job-confirm iki satırlı tepsinin arkasında, not sayfa sonu düğmelerini örtüyor, dal adı yanlış). 144 kombinasyonda 0 hata; normal boy 504 görüntü aynı; ilk yük +196 B. CI 10/10, Codex temiz. Ayrıca #1414 (482d8701) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 518,
+    "onay": 517,
     "red": 74
   }
 }
