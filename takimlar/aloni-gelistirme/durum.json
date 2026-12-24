@@ -590,9 +590,13 @@
       "onay": "Bora 2026-12-13 (sohbet, «ALONI — AUTONOMOUS ENGINEERING MARATHON»), madde 2: «Düşük riskli ve geri alınabilir geliştirmeler, mevcut yayın kurallarıyla uyumlu olduğu ve bütün kabul kriterlerini karşıladığı sürece ayrıca benden mikro onay beklemeden ilerleyebilir.» (docs/DECISIONS.md 2026-12-13)",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "RUNBOOK §23 (SMTP) yazıldı, STATUS düzeltildi; PR açıldı, bekçi bekliyor. Sağlayıcı rakamları arama özetinden (sayfalar ağdan açılamadı).",
+        "pr": null
+      },
       "gosterim": false
     },
     {
