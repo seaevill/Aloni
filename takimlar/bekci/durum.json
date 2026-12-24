@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1397",
-    "sha": "dcc9314e9b0c354fe55ea6f179406c048d1873c4",
-    "takim": "aloni-gelistirme (hata-173)",
-    "karar": "ONAY (1. tur). Yeni anahtar/cümle yok, yalnız kaydedilen ürün adları; adlar yazma başarılı olunca birikiyor; çiftlik değişince ekran yeniden kuruluyor. Eski kodla 4 kırmızı. CI 10/10, Codex temiz; ilk yük +67 B. Ayrıca #1396 (40b031eb) ONAY."
+    "pr": "1399",
+    "sha": "7d3cd609d1958b37d42c98c0d0028e6edf1cfcaa",
+    "takim": "aloni-gelistirme (hata-174)",
+    "karar": "ONAY (1. tur). Demo etiketi bütün geri düğmeli çubuklarda bütün; %100 geometri aynı; eski CSS ile 15 kırmızı. CI 10/10, Codex temiz. Not: hata-177 eksik (360–390 px, Güneş modu) — tamamlandı; Güneş modunda haftalık rapor başlığı taşması hata-178. Ayrıca #1398 (1e88a827) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 499,
+    "onay": 501,
     "red": 72
   }
 }

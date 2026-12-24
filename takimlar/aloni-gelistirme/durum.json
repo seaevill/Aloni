@@ -357,11 +357,11 @@
       "onay": "Güvenlik kuralı 4 (Demo çiftliği gerçek veriden ayırt edilir); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "PR #1399 açık, bekçi bekleniyor: ≤430 px'te geri düğmeli üst çubukta «Επιστροφή» ve «ΕΠΙΔΕΙΞΗ» yazısı 6,5vw ile sınırlandı (normal yazıda değişiklik yok, etiket gizlenmiyor). Yeni test düzeltmesiz 15 kırmızı, düzeltmeyle yeşil. Kalan iki içerik taşması hata-177.",
+        "sonuc": "#1399 birleşti (4cb69ad9, head 7d3cd609): ≤430 px'te büyük yazıda «Επιστροφή» ve «ΕΠΙΔΕΙΞΗ» büyümesi ekran genişliğiyle sınırlı; Demo etiketi bütün geri düğmeli çubuklarda bütün (bekçi: 15 ekran × 9 genişlik × 2 boy × güneş, kesik yok; eski CSS 159 kesik). %100'de geometri aynı. Bedel: 320 px/%200'de geri yazısı 34 yerine ~21 px (düğme ≥123×56 px). Bekçi ONAY 1. tur, CI 10/10, Codex temiz.",
         "pr": 1399
       }
     },
@@ -6477,8 +6477,19 @@
     },
     {
       "id": "hata-177",
-      "baslik": "[Küçük görünüm hatası, hata-174 sırasında ölçüldü; main'den geliyor] %200 yazıda iki ekranda içerik telefondan geniş ve sayfa yana kayıyor: tarla sayfasının bilgi kutuları (Τοπογραφία, Υψόμετρο, Κωδικός ΟΣΔΕ; 320 px'te 54, 340'ta 34, 359'da 15 px) ve ilaçlama arşivinde «αριθμός έγκρισης προϊόντος · 7» düğmesi (320 px'te 4 px). Ölçüm Chromium. Önce kırmızı test (tests/e2e/hata-174-back-bar-chip-200.spec.ts içindeki BAR_ONLY listesi boşalmalı), sonra düzeltme. Yeni metin yok.",
+      "baslik": "[Küçük görünüm hatası, hata-174 sırasında ölçüldü; main'den geliyor] %200 yazıda iki ekranda içerik telefondan geniş ve sayfa yana kayıyor: tarla sayfasının bilgi kutuları (Τοπογραφία, Υψόμετρο, Κωδικός ΟΣΔΕ; 320 px'te 54, 340'ta 34, 359'da 15 px) ve ilaçlama arşivinde «αριθμός έγκρισης προϊόντος · 7» düğmesi (320 px'te 4 px). Ölçüm Chromium. Bekçi #1399 ek ölçümleri (Chromium, eski CSS'te de var): tarla sayfası 360/375/390 px'te de 14/8/4 px kayıyor — 375/390'da sebep «Καταγραφή άρδευσης» düğmesi (.fieldwork-buttons), 360'ta o düğme + bilgi kutuları; Güneş + %200'de tarla 440 px'e kadar (320'de 95 px), ilaçlama arşivi 37/17 px (320/340), Ρυθμίσεις teknik bölüm listesi 17 px (320), Πληροφορίες «Ονοματεπώνυμο» 8 px (320). Test yalnız çubuğa değil sayfaya da baksın, Güneş modu dahil. Gerekirse ekran başına böl. Önce kırmızı test (tests/e2e/hata-174-back-bar-chip-200.spec.ts içindeki BAR_ONLY listesi boşalmalı), sonra düzeltme. Yeni metin yok.",
       "kaynak": "hata-174 testi (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-178",
+      "baslik": "[Küçük görünüm hatası, bekçi #1399 notu; main'den geliyor] Güneş (Daylight) modunda, NORMAL yazı boyunda haftalık rapor başlığı «Εβδομαδιαία αναφορά» sayfayı yana itiyor: 320 px'te 38, 340 px'te 19 px (Chromium). Önce kırmızı test (Güneş modu, 320/340/360 px, %100 ve %200), sonra düzeltme; başlık kelime ortasından bölünmesin. Yeni metin yok.",
+      "kaynak": "bekçi #1399 notu (2026-12-24)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -6844,8 +6855,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "hata-173",
-    "sonuc": "#1397 birleşti (072f04c7, head dcc9314e) bekçi 1. turda ONAY."
+    "is": "hata-174",
+    "sonuc": "#1399 birleşti (4cb69ad9, head 7d3cd609) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
