@@ -78,3 +78,14 @@ test('escape try: the names of an abandoned mix never stay for the next spraying
   await expect(page.getByTestId('spray-open')).toBeVisible();
   await expect(page.getByTestId('spray-saved-products')).toHaveCount(0);
 });
+
+// hata-176: the names are part of the announcement, not a silent line under it: they sit in the same status region as «spraying recorded».
+test('the names on file are announced with «recorded», in the one status region', async ({ page }) => {
+  await ready(page);
+  await mixSaved(page);
+  await page.getByTestId('spray-back').click();
+  const said = page.getByRole('status').filter({ hasText: 'Ο ψεκασμός καταγράφηκε.' });
+  await expect(said).toHaveCount(1);
+  await expect(said).toContainText('Ο ψεκασμός καταγράφηκε.');
+  await expect(said).toContainText(FIRST);
+});

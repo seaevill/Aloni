@@ -239,8 +239,10 @@ export function Today() {
       {planned && <SavedWhere testid="job-saved-where" />}
       {harvested && <p class="msg" role="status" data-testid="harvest-saved">{t('harvest.saved')}</p>}
       {harvested && <SavedWhere testid="harvest-saved-where" />}
-      {recorded && <p class="msg" role="status" data-testid="spray-saved">{t('spray.saved')}</p>}
-      {recorded && mixOnFile !== '' && <p class="muted" data-testid="spray-saved-products">{mixOnFile}</p>}   {/* hata-173: a tank mix left before its next product was saved names what IS on file */}
+      {recorded && <div role="status">   {/* hata-173: a tank mix left before its next product was saved names what IS on file; hata-176: the names are read out with «recorded» */}
+        <p class="msg" data-testid="spray-saved">{t('spray.saved')}</p>
+        {mixOnFile !== '' && <p class="muted" data-testid="spray-saved-products">{mixOnFile}</p>}
+      </div>}
       {recorded && <SavedWhere testid="spray-saved-where" />}
       {loaded && !has && <Welcome />}
       {loaded && !has && (<>
