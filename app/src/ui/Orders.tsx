@@ -108,15 +108,15 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
       {orders && weeksAhead.length > 0 && fourSlugs.length > 0 && (
         <section data-testid="fourweeks">
           <h2>{t('ui.fw.title')}</h2>
-          <div class="fw-grid" role="table">
+          <div class="fw-box"><div class="fw-grid" role="table">
             <div class="fw-row" role="row"><span /> {weeksAhead.map((w) => <strong key={w} role="columnheader" data-testid="fourweeks-head" aria-label={dayLabel(w)}><span>{dayLabel(w).split('\u00A0')[0]}</span> <span>{dayLabel(w).split('\u00A0').slice(1).join('\u00A0')}</span></strong>)}</div>
             {fourSlugs.map((c) => (
               <div class="fw-row" role="row" key={c.slug} data-testid="fourweeks-row">
                 <span role="rowheader">{cropName(c, lang.value)}</span>
-                {perWeek.map((w, i) => <span key={weeksAhead[i]} role="cell" data-testid="fourweeks-cell">{w.bySlug[c.slug] === undefined ? t('ui.fw.none') : crates(w.bySlug[c.slug])}</span>)}
+                {perWeek.map((w, i) => <span key={weeksAhead[i]} role="cell" data-testid="fourweeks-cell" data-week={dayLabel(weeksAhead[i]!)}>{w.bySlug[c.slug] === undefined ? t('ui.fw.none') : crates(w.bySlug[c.slug])}</span>)}
               </div>
             ))}
-          </div>
+          </div></div>
           <p class="muted">{t('ui.fw.note')}</p>
         </section>
       )}

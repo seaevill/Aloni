@@ -6565,14 +6565,29 @@
     },
     {
       "id": "hata-181b",
-      "baslik": "[Küçük görünüm hatası, hata-181 kalanı; main'den geliyor] %200 yazıda (ekran başına ayrı PR): (1) Παραγγελίες tüm genişliklerde yana kayıyor (320–430 px, 61 px'e kadar; el/tr/en/hi, normal ve Güneş); (2) Σήμερα 320 px'te «Για αύριο παραγγέλθηκαν: …» satırı yüzünden kayıyor (mevsim Demo'su, 40 px'e kadar); (3) kelime bölünmeleri: «Διφενοκοναζόλη» (tarla sayfası), Ρυθμίσεις'teki uzun kelimeler, Bitki sayfasında başlık/durum çipi/bekleme satırı, arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor. 24 Aralık ölçümünde (Chromium, Demo) haftalık rapor ve Ispanak bitki sayfası yana KAYMADI. Her parça: yazının sağ kenarını kart kenarıyla karşılaştıran ve önce kırmızı olan test, mevsim Demo'su, el/tr/en, normal ve Güneş. Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok.",
+      "baslik": "[Küçük görünüm hatası, hata-181 kalanı; main'den geliyor] (1. parça) %200 yazıda Παραγγελίες tüm genişliklerde yana kayıyor ve dört haftalık tabloda kasa sayıları ürün adının üstüne biniyordu.",
+      "kaynak": "hata-181 bölünmesi (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "Yalnız Παραγγελίες, dal 1224-hata-181b-orders-200: kart 17rem ve altındaysa her ürün alt alta dört satır («tarih — kasa»), sütun başlıkları ekran okuyucuya kalıyor. 150/200 % (el/tr/en/hi, normal ve Güneş, 320–440 px) yana kayma ve taşan yazı 0; normal boyda yalnız Güneş + 320 px değişiyor. Bekçi ve CI bekliyor.",
+        "pr": 1417
+      }
+    },
+    {
+      "id": "hata-181c",
+      "baslik": "[Küçük görünüm hatası, hata-181b kalanı; main'den geliyor] %200 yazıda (ekran başına ayrı PR): (1) Σήμερα 320 px'te «Για αύριο παραγγέλθηκαν: …» satırı yüzünden yana kayıyor (mevsim Demo'su, 40 px'e kadar); (2) kelime bölünmeleri: «Διφενοκοναζόλη» (tarla sayfası), Ρυθμίσεις'teki uzun kelimeler, Bitki sayfasında başlık/durum çipi/bekleme satırı, arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor. Her parça: yazının sağ kenarını kart kenarıyla karşılaştıran ve önce kırmızı olan test, mevsim Demo'su, el/tr/en, normal ve Güneş. Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok.",
       "kaynak": "hata-181 bölünmesi (2026-12-24)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor."
     },
     {
       "id": "hata-182",
