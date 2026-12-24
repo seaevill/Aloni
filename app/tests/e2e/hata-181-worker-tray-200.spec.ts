@@ -83,3 +83,65 @@ for (const lang of ['el', 'hi']) for (const sun of [false, true]) for (const zoo
     }
   });
 }
+
+// bekçi RED 1: the sticky save/confirm buttons and the room left at the page end have to follow the REAL heights of the tray and the note, not the one-row numbers.
+type Box = { l: number; t: number; r: number; b: number };
+// the button's foot against the top of the tray, and whether a finger on the button's middle reaches it
+const stuck = (page: Page, id: string) => page.getByTestId(id).evaluate((btn) => {
+  const r = btn.getBoundingClientRect();
+  const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return { over: r.bottom - document.querySelector('[data-testid="worker-actions"]')!.getBoundingClientRect().top, position: getComputedStyle(btn).position, reached: hit !== null && btn.contains(hit) };
+});
+const clearOfTray = async (page: Page, id: string, at: string) => {
+  await expect.soft.poll(async () => (await stuck(page, id)).over, { message: `${at}: ${id} under the tray`, timeout: 2000 }).toBeLessThanOrEqual(0.5);
+  const m = await stuck(page, id);
+  expect.soft(m.position, `${at}: ${id}`).toBe('sticky');
+  expect.soft(m.reached, `${at}: a finger reaches ${id}`).toBe(true);
+};
+
+for (const lang of ['el', 'hi', 'en']) for (const sun of [false, true]) for (const zoom of [150, 200]) {
+  const name = `${lang}${sun ? ', Daylight mode' : ''}, ${zoom} % text`;
+
+  test(`${name}: the sticky save and confirm buttons stand above the tray`, async ({ page }) => {
+    await worker(page, lang, zoom);
+    if (sun) await setSun(page);
+    for (const [width, height] of [[320, 667], [375, 667], [430, 812]] as const) {
+      const at = `${width}x${height}`;
+      await page.setViewportSize({ width, height });
+      await page.getByTestId('job-done').first().click();
+      await clearOfTray(page, 'job-confirm', at);
+      await page.getByTestId('job-back').click();
+      await page.getByTestId('worker-tab-observe').click();
+      await clearOfTray(page, 'observe-save', at);
+      await page.getByTestId('worker-form-back').click();
+      await page.getByTestId('worker-tab-harvest').click();
+      await page.getByTestId('harvest-chip').first().click();
+      await clearOfTray(page, 'harvest-save', at);
+      await page.getByTestId('worker-form-back').click();
+    }
+  });
+
+  test(`${name}: at the page end the «ready offline» note covers no button`, async ({ page }) => {
+    await worker(page, lang, zoom);
+    if (sun) await setSun(page);
+    for (const width of [320, 375]) {
+      await page.setViewportSize({ width, height: 667 });
+      // a focused field must not be scrolled to under the tray
+      await expect.soft.poll(() => page.evaluate(() => parseFloat(getComputedStyle(document.documentElement).scrollPaddingBottom) - document.querySelector('[data-testid="worker-actions"]')!.getBoundingClientRect().height), { message: `${width}: scroll padding`, timeout: 2000 }).toBeGreaterThanOrEqual(0);
+      await page.evaluate(() => (window as unknown as { __aloniTest?: { offlineReady(): void } }).__aloniTest?.offlineReady());
+      await expect(page.getByTestId('offline-ready')).toBeVisible();
+      const covered = () => page.evaluate(() => {
+        scrollTo(0, document.documentElement.scrollHeight);
+        const box = (e: Element): Box => { const r = e.getBoundingClientRect(); return { l: r.left, t: r.top, r: r.right, b: r.bottom }; };
+        const n = box(document.querySelector('[data-testid="offline-ready"]')!);
+        return [...document.querySelectorAll('[data-testid="worker-app"] button')].filter((e) => {
+          const b = box(e);
+          return b.b > b.t && n.l < b.r - 0.5 && b.l < n.r - 0.5 && n.t < b.b - 0.5 && b.t < n.b - 0.5;
+        }).map((e) => `${e.getAttribute('data-testid') ?? e.textContent} ${Math.round(box(e).b - n.t)}px`);
+      });
+      await expect.soft.poll(covered, { message: `${width}: under the note`, timeout: 2000 }).toEqual([]);
+      await page.evaluate(() => document.dispatchEvent(new MouseEvent('click')));
+      await expect(page.getByTestId('offline-ready')).toHaveCount(0);
+    }
+  });
+}
