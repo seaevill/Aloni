@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1399",
-    "sha": "7d3cd609d1958b37d42c98c0d0028e6edf1cfcaa",
-    "takim": "aloni-gelistirme (hata-174)",
-    "karar": "ONAY (1. tur). Demo etiketi bütün geri düğmeli çubuklarda bütün; %100 geometri aynı; eski CSS ile 15 kırmızı. CI 10/10, Codex temiz. Not: hata-177 eksik (360–390 px, Güneş modu) — tamamlandı; Güneş modunda haftalık rapor başlığı taşması hata-178. Ayrıca #1398 (1e88a827) ONAY."
+    "pr": "1401",
+    "sha": "b1487f2bd606b285431659d2e6511a6f61125042",
+    "takim": "aloni-gelistirme (hata-175)",
+    "karar": "ONAY (1. tur). main CSS ile 8/8 kırmızı; normal boyda tek fark «Χωράφια» 320 px 52→88 px, güvenlik satırı örtülmüyor; %200'de büyük kazanç; Demo etiketi bütün. CI 10/10, Codex temiz. Not: %200'de çubuk titremesi (hata-179). Ayrıca #1400 (42eef94a) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 501,
+    "onay": 503,
     "red": 72
   }
 }
