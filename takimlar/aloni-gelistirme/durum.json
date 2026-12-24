@@ -6554,10 +6554,25 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "1. parça (yalnız işçi ekranı), dal 1224-hata-181-worker-tray-200: PR açık, bekçi ve CI bekliyor. %200 yazıda alttaki iki büyük düğme sığmayınca alt alta geçiyor (önce sayfa 84 px'e kadar yana kayıyordu); normal boyda yan yana. Kalan ekranlar hata-181b.",
+        "pr": null
+      },
+      "not": "hata-178 (#1409), yalnız Güneş modunda: sezon takvimi ve hasat dökümünün %200 yazıdaki yana kaymasını kapatır (320 px EL: main 250 ve 31 px, PR 0); haftalık rapor başlığı, parti ayrıntısı ve GPS sınır yürüyüşü de artık kaymıyor. Güneş kapalıyken bu ekranlar değişmedi. Yan etki (küçük, açık): Yunanca %200'de parti başlığında parti kodu tireden bölünüyor («PR04-» / «A»)."
+    },
+    {
+      "id": "hata-181b",
+      "baslik": "[Küçük görünüm hatası, hata-181 kalanı; main'den geliyor] %200 yazıda (ekran başına ayrı PR): (1) Παραγγελίες tüm genişliklerde yana kayıyor (320–430 px, 61 px'e kadar; el/tr/en/hi, normal ve Güneş); (2) Σήμερα 320 px'te «Για αύριο παραγγέλθηκαν: …» satırı yüzünden kayıyor (mevsim Demo'su, 40 px'e kadar); (3) kelime bölünmeleri: «Διφενοκοναζόλη» (tarla sayfası), Ρυθμίσεις'teki uzun kelimeler, Bitki sayfasında başlık/durum çipi/bekleme satırı, arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor. 24 Aralık ölçümünde (Chromium, Demo) haftalık rapor ve Ispanak bitki sayfası yana KAYMADI. Her parça: önce kırmızı test, mevsim Demo'su, el/tr/en, normal ve Güneş. Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok.",
+      "kaynak": "hata-181 bölünmesi (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null,
-      "not": "hata-178 (#1409), yalnız Güneş modunda: sezon takvimi ve hasat dökümünün %200 yazıdaki yana kaymasını kapatır (320 px EL: main 250 ve 31 px, PR 0); haftalık rapor başlığı, parti ayrıntısı ve GPS sınır yürüyüşü de artık kaymıyor. Güneş kapalıyken bu ekranlar değişmedi. Yan etki (küçük, açık): Yunanca %200'de parti başlığında parti kodu tireden bölünüyor («PR04-» / «A»)."
+      "son_deneme": null
     },
     {
       "id": "hata-182",
