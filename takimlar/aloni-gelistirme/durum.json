@@ -360,8 +360,8 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "PR açık, bekçi bekleniyor: ≤430 px'te geri düğmeli üst çubukta «Επιστροφή» ve «ΕΠΙΔΕΙΞΗ» yazısı 6,5vw ile sınırlandı (normal yazıda değişiklik yok, etiket gizlenmiyor). Yeni test düzeltmesiz 15 kırmızı, düzeltmeyle yeşil. Kalan iki içerik taşması hata-177.",
-        "pr": null
+        "sonuc": "PR #1399 açık, bekçi bekleniyor: ≤430 px'te geri düğmeli üst çubukta «Επιστροφή» ve «ΕΠΙΔΕΙΞΗ» yazısı 6,5vw ile sınırlandı (normal yazıda değişiklik yok, etiket gizlenmiyor). Yeni test düzeltmesiz 15 kırmızı, düzeltmeyle yeşil. Kalan iki içerik taşması hata-177.",
+        "pr": 1399
       }
     },
     {
