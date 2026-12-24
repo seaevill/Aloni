@@ -312,9 +312,9 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; davranış değişmeyen bakım, sınır yükseltilmiyor (sağ kolun kararı). Sınırı yükseltme sorusu Bora'da açık.",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": "2026-12-24: #1393 açık (dal 1224-bakim-ilkyuk-room); ilk yük payı 3 B → 1593 B; CI yeşil ve Codex «major issue yok» (ee843225), bekçi bekliyor."
     },
     {
       "id": "hata-172",
