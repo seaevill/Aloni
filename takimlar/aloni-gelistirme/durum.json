@@ -6580,8 +6580,23 @@
     },
     {
       "id": "hata-181c",
-      "baslik": "[Küçük görünüm hatası, hata-181b kalanı; main'den geliyor] %200 yazıda (ekran başına ayrı PR): (1) Σήμερα 320 px'te «Για αύριο παραγγέλθηκαν: …» satırı yüzünden yana kayıyor (mevsim Demo'su, 40 px'e kadar); (2) kelime bölünmeleri: «Διφενοκοναζόλη» (tarla sayfası), Ρυθμίσεις'teki uzun kelimeler, Bitki sayfasında başlık/durum çipi/bekleme satırı, arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor. Her parça: yazının sağ kenarını kart kenarıyla karşılaştıran ve önce kırmızı olan test, mevsim Demo'su, el/tr/en, normal ve Güneş. Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok. Ek (bekçi #1417): Παραγγελίες tarih başlıklarının sıkışması %112,5–137,5 yazıda 440 px'e kadar da görülüyor (main ile aynı); bu aralık da ölçülsün.",
+      "baslik": "[Küçük görünüm hatası, hata-181b kalanı; main'den geliyor] (1. parça) %200 yazıda Σήμερα 320 px'te «Για αύριο παραγγέλθηκαν: …» satırı ve hava günleri yüzünden yana kayıyordu.",
       "kaynak": "hata-181 bölünmesi (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "Yalnız Σήμερα, dal 1224-hata-181c-today-200: dar kartta saat simgesi kendi satırına geçiyor, sipariş cümlesi karta sığacak kadar küçülüyor (kelime bölünmüyor); hava kartında gün adı+tarih sütununa sığacak kadar küçülüyor. el/tr/en, normal ve Güneş, 320–440 px, %200: yana kayma 0. %100–150'de görünüm aynı (tek fark: Güneş + 320 px + %150). Bekçi ve CI bekliyor.",
+        "pr": null
+      }
+    },
+    {
+      "id": "hata-181d",
+      "baslik": "[Küçük görünüm hatası, hata-181c kalanı; main'den geliyor] %200 yazıda (ekran başına ayrı PR): kelime bölünmeleri: «Διφενοκοναζόλη» (tarla sayfası), Ρυθμίσεις'teki uzun kelimeler, Bitki sayfasında başlık/durum çipi/bekleme satırı, arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor. Her parça: yazının sağ kenarını kart kenarıyla karşılaştıran ve önce kırmızı olan test, mevsim Demo'su, el/tr/en, normal ve Güneş. Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok. Ek (bekçi #1417): Παραγγελίες tarih başlıklarının sıkışması %112,5–137,5 yazıda 440 px'e kadar da görülüyor (main ile aynı); bu aralık da ölçülsün.",
+      "kaynak": "hata-181c bölünmesi (2026-12-24)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
