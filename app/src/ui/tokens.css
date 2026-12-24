@@ -58,6 +58,9 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
   html[data-sun] main .cut-empty { padding-inline-end:var(--tap); }
 }
 
+/* hata-172: at 200 % text on a narrow phone the Demo chip (28 px text) left the scrolled bar title too little room («Αποθήκ / η»). Only when the chip's text would pass 6.5vw is it capped; at normal text size nothing changes (6.5vw is 20 px or more, the chip is 14 px). */
+@media (max-width:359px) { .ds-appbar > .ds-appbar-chip { font-size:min(var(--t-meta), 6.5vw); } }   /* two classes: ds.css loads after this file */
+
 /* hata-157: the «＋» (bottom right, one tap wide) hops off the links of Σήμερα; its hop must not land on the Επανείσοδος (REI) text. The REI lines leave the «＋» column free (as .cut-empty does in hata-156), so no hop can sit on their text. */
 @media (max-width:480px) {
   main .rei-today .cond-line { padding-inline-end:var(--tap); }
