@@ -338,9 +338,12 @@
       "onay": "Güvenlik kuralı 2 (ilaçlama kaydı doğru görünmeli); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak); yeni metin Bora'nın kararı",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "Dal 1224-hata-173-mix-saved-products: PR açık, bekçi ve CI bekliyor. Yeni Yunanca cümle yok; yalnız kaydedilmiş ürün adları gösteriliyor."
+      }
     },
     {
       "id": "rk-2",
