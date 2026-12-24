@@ -297,15 +297,41 @@
       "onay": "Güvenlik kuralı 1-2 (ilaçlama kaydı); sağ kolun kararı (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
-      "son_deneme": "2026-12-23: #1390 açık (dal 1223-hata-171-mix-saved-line); bekçi ve CI bekliyor."
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-23",
+        "sonuc": "#1390 birleşti (0ee47010, head 88593c16): tank karışımı kaydı onDone(true, true) ile «Σήμερα»ya haber veriyor, form sıradaki ürün için açık kalıyor. Etiket/doz alanları değişmedi. Bekçi ONAY 1. tur, CI 10/10, Codex temiz. İlk yük tam klonda main 199893 / dal 199894 B (sınır 199902 B); derleme kimliği gzip boyutunu ~10 B oynatıyor, pay bu gürültünün içinde.",
+        "pr": 1390
+      }
+    },
+    {
+      "id": "bakim-ilkyuk",
+      "baslik": "[Bakım, öncelikli] İlk yükte yer aç: sınır dosyası (first-load-budget.json) DEĞİŞMEDEN tam klonda, derleme tarihli ölçümle en az 1500 B pay kazan. Davranış, metin ve görünüm aynı kalır: ilk yükte gerekmeyen kodu tembel yüklemeye al ya da birebir aynı yardımcı kopyalarını tek export'a topla. Kırmızı test gerekmez ama ekran görüntüsü/ e2e karşılaştırmasıyla «değişmedi» kanıtı ve ölçüm tablosu (main, dal) PR'da olsun. Doz/etiket/bekleme gösteren kodun çıktısı bayt bayt aynı kalmalı. Sınırı yükseltmek Bora'nın kararıdır, bu iş onu yapmaz. Sebep: #1390 sonrası pay ~8 B ve derleme kimliği gürültüsü (~10 B) bundan büyük; kod ekleyen her iş takılıyor.",
+      "kaynak": "bekçi #1386, #1390 notları; sağ kol (2026-12-23)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; davranış değişmeyen bakım, sınır yükseltilmiyor (sağ kolun kararı). Sınırı yükseltme sorusu Bora'da açık.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     },
     {
       "id": "hata-172",
       "baslik": "[Küçük hata, bekçi #1386 notu 3] %200 yazıda «Αποθήκη» ekran başlığı kelime ortasından bölünüyor («Αποθήκ / η»; Yunanca, Demo, Chromium). Önce bu durumu gösteren kırmızı test, sonra düzeltme (başlık kelime ortasından bölünmesin). Yeni metin yok. İlk yük payı #1386 sonrası ~9 B (tam klonda, derleme tarihli ölç); sınır dosyası sessizce yükseltilmez, sığmazsa sağ kola bildir. Not (bekçi #1387): main a49da637'de Chromium, Yunanca, %200, 320/375/390 px'te başlık tek satırda kaldı, yeniden üretilemedi; «Αποθήκ / η» kırılma noktası #1386 bekçi raporundan, PR yorumunda yok. WebKit'te dene; kırmızı test kurulamazsa işi gerekçesiyle kapat.",
       "kaynak": "bekçi #1386 notu 3 (2026-12-23)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-173",
+      "baslik": "[Küçük hata, bekçi #1390 notu 1] Tank karışımında ilk ürün kaydedilip ikinci ürün doldurulduktan sonra kaydetmeden çıkılırsa (ya da ikinci kayıt hata verirse) «Σήμερα» yine «Ο ψεκασμός καταγράφηκε.» diyor; ürün adı yok, ikinci ürün de kaydedilmiş sanılabilir. Bekçi koddan okudu, testle denenmedi: önce durumu gösteren kırmızı test. Yeni Yunanca metin gerekirse (ör. kaydedilen ürün sayısı/adı) DUR ve metni Bora'ya sor; mevcut metinle çözülemiyorsa bora-bekliyor yap. İlk yük: bakim-ilkyuk'tan sonra.",
+      "kaynak": "bekçi #1390 notu 1 (2026-12-23)",
+      "onay": "Güvenlik kuralı 2 (ilaçlama kaydı doğru görünmeli); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak); yeni metin Bora'nın kararı",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "sirada",
@@ -6747,7 +6773,8 @@
     "2026-12-22 · rk-1 (Bora): «όχι σίγουρα» cümlesi çizimdeki gibi çekimli («η Ράχη…, στα Πευκάκια…») tarla adlarından otomatik kurulamıyor; takımın biçimi «{ürün} {adet} όχι σίγουρα: {tarla}: {neden}.» Ayrıca «{n} πελάτες», «{n} κλούβες» (sipariş edilen kasa; aynı müşteri telefonda ve Κλούβες'ta varsa iki kez sayılabilir, uygulamanın diğer toplamlarıyla aynı). Uygun mu? Bora'ya sohbette soruldu.",
     "2026-12-23 · rk-1 4b-6: tek müşteri için «1 πελάτης» (tekil) yazılıyor; bu biçim çizimde yok, geliştirici ekledi (tr/en karşılıkları da). Uygun mu? Bora'ya sohbette soruldu.",
     "2026-12-23 · rk-1 4b-7 (Bora): «Κοπή σήμερα» kartına çizimdeki «Καταγραφή» düğmesi eklenince «Σήμερα» yaklaşık 50 px uzuyor ve ekran yüksekliği sınırı aşılıyor. Üç yol: (a) alttaki büyük «Νέος ψεκασμός» düğmesi «Σήμερα»dan kalkar, ilaçlama «＋» düğmesinden kaydedilir (sığar; çizimde de o düğme yok); (b) ekranın bu kadar uzamasına bir kez izin verilir, «Νέος ψεκασμός» kalır (ekibin önerisi: güvenlik kaydı görünür kalır); (c) «Καταγραφή» karta konmaz, düğmeler şimdiki yerinde kalır.",
-    "2026-12-23 · ilk yük (Bora): #1378'den sonra ilk açılış sınırına yalnız ~28–35 B kaldı (bekçi 199874 B, takım 199867 B; sınır 199902 B). Sonraki ilk yük eklemesi sınırı aşar: ya yer açılır ya da sınır gerekçesiyle yükseltilir. Bora'ya sohbette soruldu."
+    "2026-12-23 · ilk yük (Bora): #1378'den sonra ilk açılış sınırına yalnız ~28–35 B kaldı (bekçi 199874 B, takım 199867 B; sınır 199902 B). Sonraki ilk yük eklemesi sınırı aşar: ya yer açılır ya da sınır gerekçesiyle yükseltilir. Bora'ya sohbette soruldu.",
+    "2026-12-23 · ilk yük (Bora): #1390 sonrası pay ~8 B ve derleme kimliği gürültüsünün (~10 B) içinde. Sağ kol sınırı yükseltmeden yer açan bakim-ilkyuk işini sıraya koydu (davranış değişmez). Sınırın gerekçesiyle yükseltilmesi ayrıca Bora'nın kararıdır; Bora'ya sohbette soruldu, öneri önce yer açmak."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
@@ -6756,8 +6783,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-23",
-    "is": "hata-170",
-    "sonuc": "#1388 birleşti (fe314772, head 0692b0c2) bekçi 1. turda ONAY."
+    "is": "hata-171",
+    "sonuc": "#1390 birleşti (0ee47010, head 88593c16) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

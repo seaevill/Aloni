@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-23",
   "son_denetim": {
-    "pr": "1388",
-    "sha": "0692b0c290dbcf089e61fac4d87e17b4bb45ab58",
-    "takim": "aloni-gelistirme (hata-170)",
-    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; main ds.css ile yeni test 9 kırmızı, düzeltmeyle 15/15. Not görünmezken ekran görüntüleri main ile aynı; kaydırma taramasında «＋» altında yeni örtme yok. Ayrıca #1387 (c194d21b) ONAY."
+    "pr": "1390",
+    "sha": "88593c1643fde96fab6da43352355962517cb78d",
+    "takim": "aloni-gelistirme (hata-171)",
+    "karar": "ONAY (1. tur). CI 10/10, Codex temiz; main SprayForm ile 4 kırmızı, düzeltmeyle 6/6. Etiket/doz alanları değişmedi. İlk yük main 199893 / dal 199894 B; derleme kimliği ~10 B oynatıyor. Not: karışımda ikinci ürün kaydedilmeden çıkılırsa satır yanıltabilir (hata-173). Ayrıca #1389 (f9bbe39b) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 490,
+    "onay": 492,
     "red": 72
   }
 }
