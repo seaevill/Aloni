@@ -7,6 +7,8 @@ import { goTab, openSettings } from './helpers/tabs';
 // the active ingredient «Αζοξυστροβίνη» broke in the middle and the re-entry line reached past its card. Every size of the range is walked, in one page per language and mode.
 const WIDTHS = [320, 340, 360, 375, 390, 430, 440];
 const SIZES = [112.5, 125, 137.5, 150, 175, 200];
+const GUARD_SIZES = [100, 106.25, 108, 110, 112.5];
+const GUARD_WIDTHS = [320, 326, 339, 340, 360, 375, 380, 390, 393, 396, 430, 440];
 
 async function open(page: Page, lang: string, sun: boolean): Promise<void> {
   await page.setViewportSize({ width: 375, height: 800 });
@@ -56,8 +58,9 @@ for (const lang of ['el', 'tr', 'en']) for (const sun of [false, true]) {
   test(`${lang}${sun ? ', Daylight mode' : ''}: at 112.5–200 % text Σήμερα does not slide sideways and keeps the waiting information whole`, async ({ page }) => {
     test.setTimeout(120_000);
     await open(page, lang, sun);
-    // the guard of the other side: at normal text (and one step up outside Daylight mode) the four tiles stay ONE row and the five days ONE row
-    for (const size of sun ? [100] : [100, 112.5]) for (const width of WIDTHS) {
+    // the guard of the other side: from 100 to 112.5 % of the mode's own text size, where the four tiles and the five days stood in ONE row each before, they still do
+    for (const size of GUARD_SIZES) for (const width of GUARD_WIDTHS) {
+      if (sun && size === 112.5 && width === 320) continue;   // there one row was 12 px wider than the phone
       await resize(page, width, size);
       expect.soft(await rows(page), `${size} % ${width}: rows`).toEqual([1, 1]);
     }

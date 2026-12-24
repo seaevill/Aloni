@@ -56,8 +56,6 @@ html[data-sun] .cond .wx-card.full .wx-tile { border:var(--bw-1) solid var(--her
 .cond .wx-card.full .wx-row .d { padding-block:var(--sp-2); }
 .cond .wx-card.full ~ * { margin-top:var(--sp-6); }
 @media (max-width:359px) { .cond .wx-card.full .wx-tiles { gap:var(--sp-2); padding-inline:var(--sp-6); } .cond .wx-card.full .wx-tile { padding-inline-start:var(--sp-4); } .cond .wx-card.full .wx-val { font-size:var(--fs-18); } }   /* 320 px: the four tiles stay on one row; the value text is one step smaller so none is cut */
-/* hata-184: in Daylight mode at 360 px the four tiles were 1.4 px wider than their row, which a wrapping row answers with a second line: less air around them up to 374 px */
-@media (max-width:374px) { html[data-sun] .cond .wx-card.full .wx-tiles { gap:var(--sp-2); padding-inline:var(--sp-6); } html[data-sun] .cond .wx-card.full .wx-tile { padding-inline-start:var(--sp-4); } }
 
 /* rk-1 (b): the header of Σήμερα joins the dark band (docs/design/hedef-2026-12-14/img/simera.png): the bar at the top of the page, the Demo mark and the date line sit on the same dark ground as the weather tiles, so no light header block is left above them. Same markup, same words, same test ids; only the look.
    The sticky bar is dark only at the very top (data-line="no"); once the page scrolls it is the light bar again, so the title and the two buttons never sit dark-on-dark over the cards. The Demo sentence stays whole (rule 4) and is an amber pill instead of a full-width strip. */
