@@ -6558,8 +6558,8 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "1. parça (yalnız işçi ekranı), dal 1224-hata-181-worker-tray-200: PR açık, bekçi ve CI bekliyor. %200 yazıda alttaki iki büyük düğme sığmayınca alt alta geçiyor (önce sayfa 84 px'e kadar yana kayıyordu); normal boyda yan yana. Kalan ekranlar hata-181b.",
-        "pr": null
+        "sonuc": "1. parça (yalnız işçi ekranı), dal 1224-hata-181-worker-tray-200: PR #1415 açık, bekçi ve CI bekliyor. %200 yazıda alttaki iki büyük düğme sığmayınca alt alta geçiyor (önce sayfa 84 px'e kadar yana kayıyordu); normal boyda yan yana. Kalan ekranlar hata-181b.",
+        "pr": 1415
       },
       "not": "hata-178 (#1409), yalnız Güneş modunda: sezon takvimi ve hasat dökümünün %200 yazıdaki yana kaymasını kapatır (320 px EL: main 250 ve 31 px, PR 0); haftalık rapor başlığı, parti ayrıntısı ve GPS sınır yürüyüşü de artık kaymıyor. Güneş kapalıyken bu ekranlar değişmedi. Yan etki (küçük, açık): Yunanca %200'de parti başlığında parti kodu tireden bölünüyor («PR04-» / «A»)."
     },
