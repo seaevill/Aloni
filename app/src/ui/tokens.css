@@ -68,6 +68,13 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 }
 @media (max-width:359px) { html[data-sun] .ds-appbar[data-mode="back"] > .ds-appbar-chip { font-size:min(calc(var(--t-meta) / 1.125), 6.5vw); } }   /* keeps the smaller Daylight chip of hata-156 */
 
+/* hata-175: at 200 % text a tab's bar (title + Demo chip + count button or bell and share) is far wider than a phone: the title was squeezed to 2–9 lines and the button left the screen. The bar now wraps instead: the title keeps its words whole, the rest goes to the next row. The big title stops growing at 15vw, 14vw below 375 px (44.8 px at 320 px; 56 px or more from 375 px up, as text-200 asks). At normal text size the row changes only where it did not fit before («Χωράφια» scrolled, 320–375 px: it broke in two, now the count button goes to a second row). */
+.ds-appbar[data-mode="title"] { flex-wrap:wrap; }
+.ds-appbar[data-mode="title"] > .ds-appbar-title { min-width:min-content; overflow-wrap:break-word; }   /* `anywhere` (ds.css) would let min-content be one letter */
+.ds-appbar[data-mode="title"][data-line="no"] > .ds-appbar-title { font-size:min(var(--t-title), 15vw); }
+@media (max-width:374px) { .ds-appbar[data-mode="title"][data-line="no"] > .ds-appbar-title { font-size:min(var(--t-title), 14vw); } }   /* «Παραγγελίες» whole on a 320–360 px phone */
+.ds-appbar[data-mode="title"] > .list-count { flex-shrink:1; min-width:0; }
+
 /* hata-157: the «＋» (bottom right, one tap wide) hops off the links of Σήμερα; its hop must not land on the Επανείσοδος (REI) text. The REI lines leave the «＋» column free (as .cut-empty does in hata-156), so no hop can sit on their text. */
 @media (max-width:480px) {
   main .rei-today .cond-line { padding-inline-end:var(--tap); }
