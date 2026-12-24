@@ -327,15 +327,41 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
-      "son_deneme": "2026-12-24: #1395 açık (dal 1224-hata-172-stock-title); Chromium'da 320 px'te yeniden üretildi ve düzeltildi; bekçi ve CI bekliyor."
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-24",
+        "sonuc": "#1395 birleşti (43ed7c90, head 78526ee2): hata yeniden üretildi (320 px, %200, kaydırınca Demo etiketi «Αποθήκη»yı bölüyordu, yalnız Demo); ≤359 px'te etiket yazısı 6.5vw ile sınırlı (~21 px), normal boyda değişiklik yok. Bekçi ONAY 1. tur, CI 10/10, Codex temiz; JS değişmedi, CSS +16 B gzip. Kayıttaki «etiket her ekranda bütün» sözü yanlış çıktı: hata-174.",
+        "pr": 1395
+      }
     },
     {
       "id": "hata-173",
       "baslik": "[Küçük hata, bekçi #1390 notu 1] Tank karışımında ilk ürün kaydedilip ikinci ürün doldurulduktan sonra kaydetmeden çıkılırsa (ya da ikinci kayıt hata verirse) «Σήμερα» yine «Ο ψεκασμός καταγράφηκε.» diyor; ürün adı yok, ikinci ürün de kaydedilmiş sanılabilir. Bekçi koddan okudu, testle denenmedi: önce durumu gösteren kırmızı test. Yeni Yunanca metin gerekirse (ör. kaydedilen ürün sayısı/adı) DUR ve metni Bora'ya sor; mevcut metinle çözülemiyorsa bora-bekliyor yap. İlk yük: bakim-ilkyuk'tan sonra.",
       "kaynak": "bekçi #1390 notu 1 (2026-12-23)",
       "onay": "Güvenlik kuralı 2 (ilaçlama kaydı doğru görünmeli); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak); yeni metin Bora'nın kararı",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-174",
+      "baslik": "[Küçük hata, güvenlik kuralı 4; bekçi #1395 notu 1; main'den geliyor] %200 yazıda geri düğmeli üst çubuklarda («Ταμείο», «Πληροφορίες») «ΕΠΙΔΕΙΞΗ» etiketi sağdan kesiliyor («ΕΠΙΔΕΙ…») ve sayfa yana kayıyor: taşma 320 px'te 36, 340'ta 22, 359'da 9, 360'ta 30, 375'te 15 px (bekçi ölçümü, Chromium; #1395 öncesi main'de 320 px'te 70 px). Demo etiketi hiçbir ekranda kesilmemeli, sayfa yana kaymamalı. Önce bütün geri düğmeli ekranları 320–375 px, %200'de kaydırıp etiketin sağ kenarını ölçen kırmızı test, sonra düzeltme. Yeni metin yok; etiket gizlenmez.",
+      "kaynak": "bekçi #1395 notu 1 (2026-12-24)",
+      "onay": "Güvenlik kuralı 4 (Demo çiftliği gerçek veriden ayırt edilir); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-175",
+      "baslik": "[Küçük hata, bekçi #1395 notu 2; main'den geliyor] %200 yazıda kaydırınca «Χωράφια», «Φυτά» ve «Σήμερα» başlıkları 3–9 satıra bölünüyor; «Χωράφια» ve «Φυτά»'da sayaç düğmesi ekran dışına taşıyor (bekçi ölçümü, Chromium, 320–375 px). Önce kırmızı test (kaydırılmış hâl dahil), sonra düzeltme; başlık kelime ortasından bölünmesin, düğme ekranda kalsın. Yeni metin yok. Gerekirse ekran başına böl.",
+      "kaynak": "bekçi #1395 notu 2 (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "sirada",
@@ -6787,8 +6813,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "bakim-ilkyuk",
-    "sonuc": "#1393 birleşti (8c55ac36, head 91dcb186) bekçi 1. turda ONAY; ilk yük payı ~1594 B."
+    "is": "hata-172",
+    "sonuc": "#1395 birleşti (43ed7c90, head 78526ee2) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

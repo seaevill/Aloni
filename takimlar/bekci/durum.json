@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-23",
+  "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1393",
-    "sha": "91dcb1865c82249747dc16683e239803e061d7d8",
-    "takim": "aloni-gelistirme (bakim-ilkyuk)",
-    "karar": "ONAY (1. tur). Dexie modern derlemesi aynı sürüm; şema, parça kümesi, bütçe dosyası aynı; main verisi dal derlemesinde aynı okunuyor; çevrimdışı yenileme çalışıyor (Chromium). Pay 1594 B. CI 10/10, Codex temiz. Ayrıca #1392 (e9c421df) ONAY."
+    "pr": "1395",
+    "sha": "78526ee2c7f9f6d43bbadb596c394b1723e17923",
+    "takim": "aloni-gelistirme (hata-172)",
+    "karar": "ONAY (1. tur). Eski CSS ile 320 px testi kırmızı; 9 ekran × 3 dil × 5 genişlik × 2 boy × güneş karşılaştırmasında kötüleşme yok; etiket gizlenmiyor. CI 10/10, Codex temiz. Not: geri düğmeli çubuklarda etiket %200'de kesiliyor (main'den, hata-174); %200 başlık bölünmeleri (hata-175). Ayrıca #1394 (aa6220f1) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 495,
+    "onay": 497,
     "red": 72
   }
 }
