@@ -6524,9 +6524,13 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+       "tarih": "2026-12-24",
+       "sonuc": "Dal 1224-hata-179-title-flicker: PR #1411 açık, bekçi ve CI bekliyor. %200 yazıda sekme ekranlarının büyük başlığı artık titremiyor ve sayfa geri çekilmiyor (320 ve 375 px, normal ve Güneş, Chromium). Yerel: e2e 1432 geçti, birim testleri geçti. WebKit ve gerçek telefon denenmedi (WebKit indirmesi ağda kapalı). Yeni metin yok.",
+       "pr": 1411
+      }
     },
     {
       "id": "hata-180",
