@@ -372,11 +372,12 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "Dal 1224-hata-175-titles-200: PR açık, bekçi ve CI bekliyor. Yalnız CSS; yeni metin yok."
+        "sonuc": "#1401 birleşti (0ef3e19f, head b1487f2b): üst çubuk sarıyor, başlık min-content; %200'de «Σήμερα», «Φυτά», «Χωράφια» başlıkları bölünmüyor, sayaç ekranda. Normal boyda tek fark: Yunanca «Χωράφια» kaydırılmış 320 px'te çubuk 52 → 88 px (sayaç ikinci satırda; main'de başlık «Χωρά/φια» bölünüyordu), güvenlik satırı/kayıt düğmesi örtülmüyor. Bekçi ONAY 1. tur, CI 10/10, Codex temiz.",
+        "pr": 1401
       }
     },
     {
@@ -6491,8 +6492,19 @@
     },
     {
       "id": "hata-178",
-      "baslik": "[Küçük görünüm hatası, bekçi #1399 notu; main'den geliyor] Güneş (Daylight) modunda, NORMAL yazı boyunda haftalık rapor başlığı «Εβδομαδιαία αναφορά» sayfayı yana itiyor: 320 px'te 38, 340 px'te 19 px (Chromium). Önce kırmızı test (Güneş modu, 320/340/360 px, %100 ve %200), sonra düzeltme; başlık kelime ortasından bölünmesin. Yeni metin yok.",
+      "baslik": "[Küçük görünüm hatası, bekçi #1399 notu; main'den geliyor] Güneş (Daylight) modunda, NORMAL yazı boyunda haftalık rapor başlığı «Εβδομαδιαία αναφορά» sayfayı yana itiyor: 320 px'te 37–38, 340 px'te 19 px (Chromium); Güneş + %200'de çok daha fazla: 320/340/359 px'te 375/361/343 px (bekçi #1400). Önce kırmızı test (Güneş modu, 320/340/360 px, %100 ve %200), sonra düzeltme; başlık kelime ortasından bölünmesin. Yeni metin yok.",
       "kaynak": "bekçi #1399 notu (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-179",
+      "baslik": "[Küçük görünüm hatası, bekçi #1401 notu; benzeri main'de de var] %200 yazıda kaydırma bağlama (scroll anchoring) açıkken yapışık üst çubuk büyük ve küçük başlık arasında titriyor: «Φυτά» ve «Χωράφια»'da kaydırma 24 px'te (320 ve 375 px, Chromium); main'de aynı tür döngü başka noktalarda («Σήμερα», «Φυτά», «Παραγγελίες»). Önce 0–100 px arasını küçük adımlarla tarayıp data-line değişimlerini sayan kırmızı test (overflow-anchor açık), sonra düzeltme. WebKit'te de dene. Yeni metin yok.",
+      "kaynak": "bekçi #1401 notu (2026-12-24)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -6858,8 +6870,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "hata-174",
-    "sonuc": "#1399 birleşti (4cb69ad9, head 7d3cd609) bekçi 1. turda ONAY."
+    "is": "hata-175",
+    "sonuc": "#1401 birleşti (0ef3e19f, head b1487f2b) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
