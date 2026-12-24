@@ -6511,7 +6511,7 @@
       "tur": "hata",
       "durum": "pr-acik",
       "deneme": 1,
-      "son_deneme": {"tarih": "2026-12-24", "sonuc": "Dal 1224-hata-178-report-title-sun: PR #1409 açık, bekçi ve CI bekliyor. Güneş modunda haftalık rapor başlığı artık sayfayı yana itmiyor ve kelime ortasından bölünmüyor (320–430 px, %100 ve %200); yeni metin yok. Yerel: e2e 1430 geçti (Chromium), birim testleri geçti. iPhone ve WebKit yerelde denenmedi.", "pr": 1409}
+      "son_deneme": {"tarih": "2026-12-24", "sonuc": "Dal 1224-hata-178-report-title-sun: PR #1409 açık, bekçi ve CI bekliyor. Güneş modunda haftalık rapor başlığı artık sayfayı yana itmiyor ve kelime ortasından bölünmüyor (320–430 px, %100 ve %200); yeni metin yok. Güneş + %200'de geri düğmeli bütün ekran başlıkları 12vw'ye küçülür (bekçi 1. tur RED: metin bunu söylemiyordu, düzeltildi). Yerel: e2e 1430 geçti (Chromium), birim testleri geçti. iPhone ve WebKit yerelde denenmedi.", "pr": 1409}
     },
     {
       "id": "hata-179",
@@ -6544,7 +6544,8 @@
       "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "hata-178 (#1409), yalnız Güneş modunda: sezon takvimi ve hasat dökümünün %200 yazıdaki yana kaymasını kapatır (320 px EL: main 250 ve 31 px, PR 0); haftalık rapor başlığı, parti ayrıntısı ve GPS sınır yürüyüşü de artık kaymıyor. Güneş kapalıyken bu ekranlar değişmedi. Yan etki (küçük, açık): Yunanca %200'de parti başlığında parti kodu tireden bölünüyor («PR04-» / «A»)."
     }
   ],
   "biten": [
