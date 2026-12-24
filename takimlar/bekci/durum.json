@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1401",
-    "sha": "b1487f2bd606b285431659d2e6511a6f61125042",
-    "takim": "aloni-gelistirme (hata-175)",
-    "karar": "ONAY (1. tur). main CSS ile 8/8 kırmızı; normal boyda tek fark «Χωράφια» 320 px 52→88 px, güvenlik satırı örtülmüyor; %200'de büyük kazanç; Demo etiketi bütün. CI 10/10, Codex temiz. Not: %200'de çubuk titremesi (hata-179). Ayrıca #1400 (42eef94a) ONAY."
+    "pr": "1403",
+    "sha": "c6af4b8af2652145f6af632b94100bcef46ebd2f",
+    "takim": "aloni-gelistirme (hata-176)",
+    "karar": "ONAY (1. tur). Tek duyuru bölgesi, iç içe yok; görünüm kutu ölçüleri main ile aynı; eski kodla yeni test kırmızı; test dosyasında yalnız ekleme. CI 10/10, Codex temiz; ilk yük +1 B. Ayrıca #1402 (1a71fb45) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 503,
+    "onay": 505,
     "red": 72
   }
 }
