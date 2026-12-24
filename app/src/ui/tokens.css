@@ -90,7 +90,19 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 .loads-line { container-type:inline-size; }
 @container (max-width:9.75rem) { .loads-text { flex-wrap:wrap; row-gap:var(--sp-4); padding-block:var(--sp-8); font-size:min(1em, 11cqi); } }
 /* hata-181c: in Daylight mode «Κυρ 22» (one unbreakable piece) was 4 px wider than its third of a 320 px phone, so Σήμερα slid sideways: the day shrinks to its column */
-@container (max-width:14rem) { .cond .wx-card.full .wx-tiles { grid-template-columns:repeat(2, minmax(min-content, 1fr)); } .cond .wx-card.full .wx-tile:nth-child(2) { border-inline-end:0; } .today .cond .wx-card.full .wx-row { grid-template-columns:repeat(3, minmax(0, 1fr)); } .today .cond .wx-card.full .wx-row .d > .dn { font-size:min(1em, 8cqi); } }
+@container (max-width:14rem) { .cond .wx-card.full .wx-tiles { display:grid; grid-template-columns:repeat(2, minmax(min-content, 1fr)); } .cond .wx-card.full .wx-tile:nth-child(2) { border-inline-end:0; } .today .cond .wx-card.full .wx-row { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); } .today .cond .wx-card.full .wx-row .d > .dn { font-size:min(1em, 8cqi); } }
+/* hata-184: at large text the wait sentence of the cut card was squeezed beside the count to one letter a line: no word of it is split, so the count moves under it when the two do not fit */
+.cut-card .cut-title { min-width:min-content; }
+.cut-card .cut-note { overflow-wrap:break-word; }
+/* hata-184: and on a narrow box the icon takes its own line, so that the ingredient name of a record of today and the word «Επανείσοδος» stay whole */
+.done-card, .rei-today .cond-line { container-type:inline-size; }
+@container (max-width:14rem) {
+  .done-card > .ds-row { flex-wrap:wrap; }
+  .done-card .ds-row-text { flex-basis:100%; order:1; }
+  .done-card .ds-row-chevron { margin-inline-start:auto; }
+  .done-card .ds-row-title { font-size:min(var(--fs-row), 10.5cqi); }
+}
+@container (max-width:8rem) { .rei-today .badge.blocked { flex-wrap:wrap; } }   /* narrower: the box of this line is 11 rem at normal size on a 320 px phone */
 /* hata-177: at 200 % text on a narrow phone these rows were wider than the screen. A box 14rem wide or less means large text (at normal size the boxes are 16rem or more, so nothing moves): a value drops under its name, the two work buttons stand one under the other, the chip and the chevron of a planting take a second line. */
 @container (max-width:14rem) {
   .fact { flex-wrap:wrap; }

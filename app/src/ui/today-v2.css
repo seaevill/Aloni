@@ -1,14 +1,14 @@
 /* dv-38a, Σήμερα in the mockup's look (docs/design/v2/mockup/mockup-v2.css .wx / .days): the weather card is four tiles and ONE row of five days that fills the card edge to edge. No new size: tokens only. */
 .cond .wx-card.full { margin:calc(-1 * var(--sp-8)) calc(-1 * var(--sp-14)) 0; }
-.wx-tiles { display:grid; grid-template-columns:repeat(4, minmax(min-content, 1fr)); }   /* the widest text of a tile is its floor, so «3–17 °C» never runs into the next tile at 320 px */
-.wx-tile { display:flex; flex-direction:column; align-items:flex-start; min-width:0; padding:var(--sp-6) var(--sp-2) var(--sp-2) var(--sp-10); border-inline-end:var(--bw-1) solid var(--line); }
+.wx-tiles { display:flex; flex-wrap:wrap; }   /* four equal columns; the widest text of a tile is its floor, so «3–17 °C» never runs into the next tile at 320 px, and (hata-184) at large text the tiles that no longer fit take a second line instead of pushing the page sideways */
+.wx-tile { flex:1 1 0; display:flex; flex-direction:column; align-items:flex-start; min-width:min-content; padding:var(--sp-6) var(--sp-2) var(--sp-2) var(--sp-10); border-inline-end:var(--bw-1) solid var(--line); }
 .wx-tile:last-child { border-inline-end:0; }
 .wx-tile > svg { color:var(--muted); }
 .wx-val { display:block; max-width:100%; font-size:var(--fs-h2); line-height:var(--t-row-lh); font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
 .wx-val small { font-size:var(--fs-meta); font-weight:600; color:var(--muted); }
 .wx-cap { max-width:100%; font-size:var(--fs-meta); line-height:var(--lh-tight); color:var(--muted); white-space:nowrap; }
-.cond .wx-card.full .wx-row { display:grid; grid-template-columns:repeat(5, minmax(0, 1fr)); gap:0; border-top:var(--bw-1) solid var(--line); }
-.cond .wx-card.full .wx-row .d { align-items:center; padding:var(--sp-4) 0; line-height:var(--lh-compact); text-align:center; }
+.cond .wx-card.full .wx-row { display:flex; flex-wrap:wrap; gap:0; border-top:var(--bw-1) solid var(--line); }   /* five equal days; hata-184: «6,5 mm» is never cut or shrunk, a day that no longer fits takes a second line */
+.cond .wx-card.full .wx-row .d { flex:1 1 0; min-width:min-content; align-items:center; padding:var(--sp-4) 0; line-height:var(--lh-compact); text-align:center; }
 .cond .wx-card.full .wx-row .d > span { display:block; max-width:100%; white-space:nowrap; }
 .cond .wx-card.full .wx-row .d .dn { font-weight:700; }
 .cond .wx-card.full .wx-row .d .r { color:var(--muted); }
@@ -56,6 +56,8 @@ html[data-sun] .cond .wx-card.full .wx-tile { border:var(--bw-1) solid var(--her
 .cond .wx-card.full .wx-row .d { padding-block:var(--sp-2); }
 .cond .wx-card.full ~ * { margin-top:var(--sp-6); }
 @media (max-width:359px) { .cond .wx-card.full .wx-tiles { gap:var(--sp-2); padding-inline:var(--sp-6); } .cond .wx-card.full .wx-tile { padding-inline-start:var(--sp-4); } .cond .wx-card.full .wx-val { font-size:var(--fs-18); } }   /* 320 px: the four tiles stay on one row; the value text is one step smaller so none is cut */
+/* hata-184: in Daylight mode at 360 px the four tiles were 1.4 px wider than their row, which a wrapping row answers with a second line: less air around them up to 374 px */
+@media (max-width:374px) { html[data-sun] .cond .wx-card.full .wx-tiles { gap:var(--sp-2); padding-inline:var(--sp-6); } html[data-sun] .cond .wx-card.full .wx-tile { padding-inline-start:var(--sp-4); } }
 
 /* rk-1 (b): the header of Σήμερα joins the dark band (docs/design/hedef-2026-12-14/img/simera.png): the bar at the top of the page, the Demo mark and the date line sit on the same dark ground as the weather tiles, so no light header block is left above them. Same markup, same words, same test ids; only the look.
    The sticky bar is dark only at the very top (data-line="no"); once the page scrolls it is the light bar again, so the title and the two buttons never sit dark-on-dark over the cards. The Demo sentence stays whole (rule 4) and is an amber pill instead of a full-width strip. */
