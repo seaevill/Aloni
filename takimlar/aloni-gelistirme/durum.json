@@ -6570,17 +6570,17 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "Yalnız Παραγγελίες, dal 1224-hata-181b-orders-200: kart 17rem ve altındaysa her ürün alt alta dört satır («tarih — kasa»), sütun başlıkları ekran okuyucuya kalıyor. 150/200 % (el/tr/en/hi, normal ve Güneş, 320–440 px) yana kayma ve taşan yazı 0; normal boyda yalnız Güneş + 320 px değişiyor. Bekçi ve CI bekliyor.",
+        "sonuc": "#1417 birleşti (6c38b154, head fc0a6d3e): %200'de Παραγγελίες yana kaymıyor; dört haftalık tablo büyük yazıda ürün başına alt alta (solda tarih, sağda kasa; ekranda ayırıcı yok). Tablo verisi ve ekran metni main ile aynı (el/tr/en/hi, iki Demo). Normal boyda Güneş kapalı bayt bayt aynı; Güneş + 320 px'te alt alta. Bekçi ONAY 1. tur, CI 10/10, Codex temiz. Kalanlar hata-181c.",
         "pr": 1417
       }
     },
     {
       "id": "hata-181c",
-      "baslik": "[Küçük görünüm hatası, hata-181b kalanı; main'den geliyor] %200 yazıda (ekran başına ayrı PR): (1) Σήμερα 320 px'te «Για αύριο παραγγέλθηκαν: …» satırı yüzünden yana kayıyor (mevsim Demo'su, 40 px'e kadar); (2) kelime bölünmeleri: «Διφενοκοναζόλη» (tarla sayfası), Ρυθμίσεις'teki uzun kelimeler, Bitki sayfasında başlık/durum çipi/bekleme satırı, arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor. Her parça: yazının sağ kenarını kart kenarıyla karşılaştıran ve önce kırmızı olan test, mevsim Demo'su, el/tr/en, normal ve Güneş. Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok.",
+      "baslik": "[Küçük görünüm hatası, hata-181b kalanı; main'den geliyor] %200 yazıda (ekran başına ayrı PR): (1) Σήμερα 320 px'te «Για αύριο παραγγέλθηκαν: …» satırı yüzünden yana kayıyor (mevsim Demo'su, 40 px'e kadar); (2) kelime bölünmeleri: «Διφενοκοναζόλη» (tarla sayfası), Ρυθμίσεις'teki uzun kelimeler, Bitki sayfasında başlık/durum çipi/bekleme satırı, arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor. Her parça: yazının sağ kenarını kart kenarıyla karşılaştıran ve önce kırmızı olan test, mevsim Demo'su, el/tr/en, normal ve Güneş. Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok. Ek (bekçi #1417): Παραγγελίες tarih başlıklarının sıkışması %112,5–137,5 yazıda 440 px'e kadar da görülüyor (main ile aynı); bu aralık da ölçülsün.",
       "kaynak": "hata-181 bölünmesi (2026-12-24)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
@@ -6970,8 +6970,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "hata-181 (1. parça)",
-    "sonuc": "#1415 birleşti (da14b4a8, head a10d5221) bekçi 2. turda ONAY (1. tur RED: onay düğmesi tepsi altında, not düğmeleri örtüyordu)."
+    "is": "hata-181b (1. parça)",
+    "sonuc": "#1417 birleşti (6c38b154, head fc0a6d3e) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

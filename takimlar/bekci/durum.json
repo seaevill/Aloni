@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1415",
-    "sha": "a10d5221261f0367cbbebf790cc42c1f30b6f2c4",
-    "takim": "aloni-gelistirme (hata-181 1. parça)",
-    "karar": "ONAY (2. tur; 1. tur RED 23ff0bd1: job-confirm iki satırlı tepsinin arkasında, not sayfa sonu düğmelerini örtüyor, dal adı yanlış). 144 kombinasyonda 0 hata; normal boy 504 görüntü aynı; ilk yük +196 B. CI 10/10, Codex temiz. Ayrıca #1414 (482d8701) ONAY."
+    "pr": "1417",
+    "sha": "fc0a6d3e621bcae0ac6e8e39a6bb5dc8cf0724f1",
+    "takim": "aloni-gelistirme (hata-181b 1. parça)",
+    "karar": "ONAY (1. tur). Tablo verisi ve ekran metni main ile aynı; normal boy Güneş kapalı bayt bayt aynı; %150–200'de kayma/bölünme yok; main kodunda 8 kırmızı. CI 10/10, Codex temiz. Ayrıca #1416 (5372ee3a) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 517,
+    "onay": 519,
     "red": 74
   }
 }
