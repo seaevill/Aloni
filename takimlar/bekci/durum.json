@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1413",
-    "sha": "f854b86ac31bc14f3ecb5691c59176c3bdee1ea3",
-    "takim": "aloni-gelistirme (hata-180)",
-    "karar": "ONAY (1. tur). Normal boyda 0 fark (2196 karşılaştırma); %200'de yeni bölünme/kayma yok; etken madde adı değişmiyor/kesilmiyor; eski CSS ile 8 kırmızı. CI 10/10, Codex temiz. Not: «kartın içinde kalıyor» kısmen doğru (hata-181'e eklendi). Ayrıca #1412 (c1b539d1) ONAY."
+    "pr": "1415",
+    "sha": "a10d5221261f0367cbbebf790cc42c1f30b6f2c4",
+    "takim": "aloni-gelistirme (hata-181 1. parça)",
+    "karar": "ONAY (2. tur; 1. tur RED 23ff0bd1: job-confirm iki satırlı tepsinin arkasında, not sayfa sonu düğmelerini örtüyor, dal adı yanlış). 144 kombinasyonda 0 hata; normal boy 504 görüntü aynı; ilk yük +196 B. CI 10/10, Codex temiz. Ayrıca #1414 (482d8701) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 515,
-    "red": 73
+    "onay": 517,
+    "red": 74
   }
 }

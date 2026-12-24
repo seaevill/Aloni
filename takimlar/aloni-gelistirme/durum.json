@@ -6554,11 +6554,11 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "1. parça (yalnız işçi ekranı), dal 1224-hata-181-worker-200: PR #1415 açık, bekçi ve CI bekliyor. %200 yazıda alttaki iki büyük düğme sığmayınca alt alta geçiyor (önce sayfa 84 px'e kadar yana kayıyordu); normal boyda yan yana. Bekçi RED 1 sonrası: yapışık onay/kaydet düğmesi, not ve not için ayrılan yer ölçülen tepsi yüksekliğine bağlandı. Kalan ekranlar hata-181b.",
+        "sonuc": "#1415 birleşti (da14b4a8, head a10d5221): işçi ekranı %200'de tepsi sarıyor; onay/kaydet düğmesi, çevrimdışı notu, sayfa sonu yeri ve scroll-padding ölçülen tepsi/not yüksekliğine bağlı (useTrayHeights). 144 kombinasyonda tepsi altında düğme 0, notun örttüğü düğme 0, yana kayma 0; normal boyda 504 ekran görüntüsü main ile aynı (Hintçe dahil). İlk yük +196 B. Bekçi 1. tur RED 23ff0bd1, 2. tur ONAY; CI 10/10, Codex temiz. Kalan ekranlar hata-181b.",
         "pr": 1415
       },
       "not": "hata-178 (#1409), yalnız Güneş modunda: sezon takvimi ve hasat dökümünün %200 yazıdaki yana kaymasını kapatır (320 px EL: main 250 ve 31 px, PR 0); haftalık rapor başlığı, parti ayrıntısı ve GPS sınır yürüyüşü de artık kaymıyor. Güneş kapalıyken bu ekranlar değişmedi. Yan etki (küçük, açık): Yunanca %200'de parti başlığında parti kodu tireden bölünüyor («PR04-» / «A»)."
@@ -6955,8 +6955,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "hata-180",
-    "sonuc": "#1413 birleşti (29005bf4, head f854b86a) bekçi 1. turda ONAY."
+    "is": "hata-181 (1. parça)",
+    "sonuc": "#1415 birleşti (da14b4a8, head a10d5221) bekçi 2. turda ONAY (1. tur RED: onay düğmesi tepsi altında, not düğmeleri örtüyordu)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
