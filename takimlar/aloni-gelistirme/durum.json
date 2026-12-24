@@ -6494,11 +6494,11 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-24",
-        "sonuc": "Dal 1224-hata-177-page-width-200: PR #1407 açık, bekçi ve CI bekliyor. %200 yazıda tarla sayfası, ilaçlama arşivi, Ayarlar ve Πληροφορίες artık telefondan geniş değil; normal boyda kutu ölçüsü farkı 0; yeni metin yok. Yerel e2e 1426 geçti, 2 sürüm tarihi testi sığ kopya yüzünden düştü, tam geçmişle 2/2 geçti (Chromium). iPhone'da denenmedi.",
+        "sonuc": "#1407 birleşti (a2bd2047, head 9d575d99): %200'de tarla, ilaçlama arşivi, Ρυθμίσεις, Πληροφορίες 320–430 px'te yana kaymıyor (Yunanca, normal ve Güneş); normal boyda 360 px+ geometri main ile aynı; arşiv kartlarında sayı/doz/birim/tarih yeni bölünmüyor. Bekçi ONAY 1. tur, CI 10/10, Codex temiz. Kalanlar hata-180, hata-181.",
         "pr": 1407
       }
     },
@@ -6517,6 +6517,28 @@
       "id": "hata-179",
       "baslik": "[Küçük görünüm hatası, bekçi #1401 notu; benzeri main'de de var] %200 yazıda kaydırma bağlama (scroll anchoring) açıkken yapışık üst çubuk büyük ve küçük başlık arasında titriyor: «Φυτά» ve «Χωράφια»'da kaydırma 16–32 px arasında (16, 20, 24, 28, 32; bekçi #1402) (320 ve 375 px, Chromium); main'de aynı tür döngü başka noktalarda («Σήμερα», «Φυτά», «Παραγγελίες»). Önce 0–100 px arasını küçük adımlarla tarayıp data-line değişimlerini sayan kırmızı test (overflow-anchor açık), sonra düzeltme. WebKit'te de dene. Yeni metin yok.",
       "kaynak": "bekçi #1401 notu (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-180",
+      "baslik": "[Küçük görünüm hatası, bekçi #1407 notları; #1407 ile geldi/kaldı] (1) styles.css'teki genel `details strong, details summary, details .btn` kelime kırma kuralı dört ekranla sınırlı değil: Bitki ayrıntısında %200'de 360–430 px'te «κλούβ/ες», «άγνω/στο», «bilinmiyor» kelime ortasından bölünüyor (main'de bölünmüyor, taşıyordu). Kuralı yalnız gereken ekranlara daralt ya da kelime bölmeden sar. (2) Türkçe + Güneş + %200'de tarla sayfası 320–440 px'te 2 px kayıyor («ΚΑΕΚ girilmemiş.», ΚΑΕΚ kartı). (3) Güneş + %200, 320 px, arşivde neden listesi açıkken 1 px kayma. Testler TR/EN ve açılmış listeleri de ölçsün. Önce kırmızı test. Yeni metin yok.",
+      "kaynak": "bekçi #1407 notları (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-181",
+      "baslik": "[Küçük görünüm hatası, bekçi #1407 notu; main'den geliyor] %200 yazıda şu ekranlar hâlâ yana kayıyor: Σήμερα, Παραγγελίες, haftalık rapor, işçi ekranı, Bitki ayrıntısı (320 px). Ayrıca 320 px'te etken madde adı «Διφενοκοναζόλη» tarla sayfasında ve Ρυθμίσεις'teki uzun kelimeler ortadan bölünüyor. Ekran başına böl (her PR tek ekran); her biri için önce sayfa genişliğini ölçen kırmızı test (el/tr/en, normal ve Güneş). Etken madde/ürün adları, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok.",
+      "kaynak": "bekçi #1407 notu (2026-12-24)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -6883,8 +6905,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-24",
-    "is": "lp-17",
-    "sonuc": "#1405 birleşti (36211bb9, head c40fd965) bekçi 1. turda ONAY; yalnız belge."
+    "is": "hata-177",
+    "sonuc": "#1407 birleşti (a2bd2047, head 9d575d99) bekçi 1. turda ONAY."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

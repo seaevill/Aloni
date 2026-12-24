@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-24",
   "son_denetim": {
-    "pr": "1405",
-    "sha": "c40fd96571ba93324f7434366d3cbd2f387f9bdb",
-    "takim": "aloni-gelistirme (lp-17)",
-    "karar": "ONAY (1. tur). Yalnız belge; RUNBOOK §23 Türkçe, her hesap/panel/DNS adımı Bora'nın; üretime Claude yazmıyor; fiyatlar «doğrula» notlu; CAPTCHA uyarısı koddan doğru. CI 10/10. Not: Mailjet AB konumu bilinmiyor. Ayrıca #1404 (43897aad) ONAY."
+    "pr": "1407",
+    "sha": "9d575d99a8e4794d444aa06b2eaf0c2099b7f65d",
+    "takim": "aloni-gelistirme (hata-177)",
+    "karar": "ONAY (1. tur). Ölçülen durumlar Yunancada kapandı; normal boyda 360 px+ aynı; güvenlik değerleri yeni bölünmüyor; eski kodla 8 kırmızı; tam e2e 1428/1428. CI 10/10, Codex temiz. Notlar: genel details kelime kırma kuralı Bitki ayrıntısında yeni bölünme (hata-180); diğer %200 kaymaları (hata-181). Ayrıca #1406 (948ad2c8) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 507,
+    "onay": 509,
     "red": 72
   }
 }
