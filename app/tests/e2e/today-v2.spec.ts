@@ -16,8 +16,8 @@ test('demo: hero, weather, the cut number and both big buttons are in the first 
     const b = await page.getByTestId(id).boundingBox();
     expect(b!.y + b!.height, `${id} is under the tab bar or off the first screen`).toBeLessThanOrEqual(tabBar);
   }
-  const order = await page.evaluate(() => ['urgent', 'cut-head', 'spray-open'].map((id) => document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect().top));
-  expect([...order].sort((a, b) => a - b)).toEqual(order);                              // hero, the cut card, then the two buttons (rk-1: the drawing's order)
+  const order = await page.evaluate(() => ['cut-head', 'urgent', 'spray-open'].map((id) => document.querySelector(`[data-testid="${id}"]`)!.getBoundingClientRect().top));
+  expect([...order].sort((a, b) => a - b)).toEqual(order);                              // rk-1 (4c): the cut card, then the wait card, then the record button (the drawing's order)
   await expect(page.getByTestId('today-numbers')).toHaveCount(0);                      // dv-11: the 7-day number moved to Παραγγελίες
   await expect(page.locator('[data-testid="cut-today"] h2')).toHaveText('Για κοπή σήμερα');
   await expect(page.getByTestId('num-cut').locator('strong')).toContainText(/^\d+/);

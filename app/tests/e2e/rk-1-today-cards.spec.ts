@@ -3,7 +3,7 @@ import { openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 import { setup, spray } from './helpers/farm';
 
-// rk-1 (c): under the dark block of Σήμερα the conditions are separate white cards on the light page (docs/design/hedef-2026-12-14/img/simera.png): one per re-entry line, one for the unknown wait, one for the register line.
+// rk-1 (c): the conditions of Σήμερα are separate white cards on the light page (4c: the re-entry, wait and register cards follow the cut card) (docs/design/hedef-2026-12-14/img/simera.png): one per re-entry line, one for the unknown wait, one for the register line.
 // Measured twice: on the season Demo and on a REAL farm (no Demo, a signed spray written by the test), at 320 / 375 / 430 px. Gaps are measured from the card BOXES (div / button), never from the inline text inside them.
 // No new wording: a card's tag repeats a word its own sentence already has (asserted below), every safety sentence is still on screen in full.
 const MORNING = '2026-11-16T05:30:00Z';
@@ -42,8 +42,8 @@ async function realFarm(page: Page, width: number): Promise<void> {
 const measure = (page: Page) => page.evaluate(() => {
   const box = (e: Element) => { const r = e.getBoundingClientRect(); return { top: r.top + scrollY, bottom: r.bottom + scrollY, left: r.left, right: r.right, h: r.height }; };
   const bgOf = (e: Element): string => { for (let n: Element | null = e; n; n = n.parentElement) { const b = getComputedStyle(n).backgroundColor; if (b !== 'rgba(0, 0, 0, 0)' && b !== 'transparent') return b; } return 'rgb(255, 255, 255)'; };
-  const cond = document.querySelector('.today > .cond') as HTMLElement;
-  const cards = [...cond.querySelectorAll(':scope > .wx-card:not(.full), .rei-today .cond-line, .urgent-line, .today-register')] as HTMLElement[];
+  // rk-1 (4c): the weather prompt stays under the dark block; the other cards are their own list under the cut card
+  const cards = [...document.querySelectorAll('[data-testid=conditions] > .wx-card:not(.full), [data-testid=today-cards] :is(.rei-today .cond-line, .urgent-line, .today-register)')] as HTMLElement[];
   const page_ = getComputedStyle(document.body).backgroundColor;
   const pair = document.querySelector('.today .pair')!.getBoundingClientRect();
   const rows = cards.map((c) => {
@@ -80,7 +80,7 @@ function check(m: M, what: string, demo: boolean, sun = false): void {
     expect(Math.abs(r.box.left - m.pair.left), `${what}: «${r.kind}» lines up with the two big buttons (left)`).toBeLessThanOrEqual(1);
     expect(Math.abs(r.box.right - m.pair.right), `${what}: «${r.kind}» lines up with the two big buttons (right)`).toBeLessThanOrEqual(1);
   }
-  const sorted = [...m.rows].sort((a, b) => a.box.top - b.box.top);
+  const sorted = m.rows.filter((r) => ['rei-line', 'urgent', 'today-register'].includes(r.kind)).sort((a, b) => a.box.top - b.box.top);   // the gaps of the card list; the weather prompt has the cut card between it and the list
   for (let i = 1; i < sorted.length; i++) {
     const gap = sorted[i]!.box.top - sorted[i - 1]!.box.bottom;
     if (sorted[i]!.kind === 'today-register' || sorted[i]!.kind === 'urgent' || sorted[i]!.kind === 'rei-line') expect(gap, `${what}: box to box gap between cards`).toBeGreaterThanOrEqual(6);
@@ -148,7 +148,7 @@ test('Σήμερα cards in Daylight (Sun) mode on the season Demo at 375 px: th
 // The escape attempt for the rule «the REI sentence stays readable»: the same measurement turns red when the sentence is painted in the card's own colour.
 test('escape attempt: a REI sentence painted in the card colour fails the contrast check of this spec', async ({ page }) => {
   await demoSeason(page, 375);
-  await page.addStyleTag({ content: '.today > .cond .rei-today .badge.blocked { color:#fff !important; }' });
+  await page.addStyleTag({ content: '.today .cond .rei-today .badge.blocked { color:#fff !important; }' });
   const m = await measure(page);
   const r = m.rows.find((x) => x.kind === 'rei-line')!;
   expect(ratio(r.sentence!.color, r.bg), 'white on white is far below 4.5:1, so check() would be red').toBeLessThan(4.5);
