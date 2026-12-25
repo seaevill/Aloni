@@ -6615,8 +6615,25 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "pr-acik",
+      "deneme": 1,
+      "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor.",
+      "son_deneme": {
+        "tarih": "2026-12-25",
+        "sonuc": "1. parça (tarla sayfası, ilaç/etken madde adları): PR açık, bekçi bekliyor. Yerelde Chromium e2e 1552/1552, birim 1976+231.",
+        "pr": null
+      }
+    },
+    {
+      "id": "hata-181e",
+      "baslik": "[Küçük görünüm hatası, hata-181d kalanı; main'den geliyor] %200 yazıda, ekran başına ayrı PR: (1) tarla sayfası: tarla adı başlığı 320–390 px'te kartı aşıp kesiliyor («Παραλιακός Κάμπος» 68 px; ÖNCE BU), saha işleri kartı (gün/ay adları, sayılar), «Καταγεγραμμένη» verim kartı, ΚΑΕΚ numarası ortadan bölünüyor; (2) Ρυθμίσεις'teki uzun kelimeler; (3) Bitki sayfasında başlık/durum çipi/bekleme satırı; (4) arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor; (5) Παραγγελίες tarih başlıkları %112,5–137,5 yazıda 440 px'e kadar sıkışıyor (bekçi #1417). Her parça: önce kırmızı test, mevsim Demo'su, el/tr/en, normal ve Güneş. Ad, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok.",
+      "kaynak": "hata-181c bölünmesi (2026-12-24)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
+      "son_deneme": null,
       "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor."
     },
     {
@@ -7011,8 +7028,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "rk-1 (4c)",
-    "sonuc": "#1426 birleşti (f3d720bc): bekçi ONAY c1e630c9, CI 10/10, Codex temiz."
+    "is": "hata-181d (1)",
+    "sonuc": "PR #TBD açık, bekçi bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
