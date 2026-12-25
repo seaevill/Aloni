@@ -201,6 +201,18 @@
       "not_2026_12_22b": "2026-12-22 sağ kol (Bora'nın 22 Aralık hedefine göre, bkz. not_2026_12_22): Sıradaki parçalar Σήμερα'nın kendisini değiştirir, arada durmadan. 4b: koyu bloğun altında «Σημερινές δουλειές» başlığı ve ilk kart «ΚΟΠΗ ΣΗΜΕΡΑ» + «Λίστα κοπής» (mevcut «Κοπή σήμερα» penceresini açar) / «Καταγραφή» (hasat formu) düğmeleri; uzun ekim satırları Σήμερα'dan kalkar ve yalnız «Λίστα κοπής» arkasında kalır. Bu Bora'nın kararıdır (çizim hedef); ayrıca sorulmaz. dv-29 ilk ekran sözleşmesi «ilk ekranda bir kesim satırı» yerine «ilk ekranda ΚΟΠΗ ΣΗΜΕΡΑ kartı, sayısıyla» olarak güncellenir (aynı bilgi, yeni yer; sağ kolun okuması). Satırları okuyan testler gerekirse birden çok PR'a bölünür (her PR ≤450 satır); geç kayıt rozeti, elle etiket kaynağı satırı ve bekleme açıklaması pencerede de olmalı. 4c: bekleme/REI ve hava kartları kart listesine; 4d: dipnot (onaylı metin 9) ve «Καλημέρα». Kartın başlık/açıklama cümleleri: Bora 2026-12-22 «Çizimdeki gibi olsun» dedi (yunanca_metin_onay); yalnız «{free} από ελεύθερα χωράφια» sayısının tanımı bekleyen_kararlar'da açık, cevaba kadar bu sayı gösterilmez."
     },
     {
+      "id": "hata-186",
+      "baslik": "[Küçük hata, bekçi #1433 notu; main'de de var] Tarla sayfasındaki saha işi kaydında «Διαγραφή» düğmesi onay sormadan ve geri alma sunmadan siliyor; dar görünümde «+ Λίπανση» düğmesinin 12 px üstünde, yanlış dokunma riski. Önce incele: bu kayıt türü ekleme-yalnız (append-only) kayıtlara giriyor mu (TECH-SPEC, CLAUDE.md «Spray, harvest and stock records are append-only»), silme gerçekten satırı mı siliyor yoksa düzeltme satırı mı yazıyor. Daha dar çözüm önerisi: mevcut onay/geri al bileşeni varsa onu kullan (yeni metin gerekiyorsa mevcut çevirilerden; yoksa Bora'ya sor). Önce kırmızı test: «Διαγραφή»ya bir dokunuşun kaydı onaysız kaldırdığını gösteren test. Bekleyen soruysa durumu bora-bekliyor yap. [Bekçi #1434 notu: sunucu eşitlemesi açıkken silme satırı yok etmiyor, deleted_at ile işaretliyor (app/src/fieldwork/fieldwork.ts:67-75); kapalıyken yerel kayıt listeden çıkıyor.]",
+      "kaynak": "bekçi #1433 notu (2026-12-25)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak); kayıt bütünlüğü. Yeni metin gerekirse Bora'ya sorulur.",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "oncelik": "2026-12-25 sağ kol: rk-1'in hemen arkasına alındı (onaysız silme, kayıt bütünlüğü; takım #1435 raporunda «daha acil olabilir» dedi)."
+    },
+    {
       "id": "hata-168",
       "baslik": "[Güvenlik gösterimi, hata-167 artığı] Bekçi #1367'de geçici testlerle buldu (hiçbiri gerileme değil, 3. madde bekleme ile yeni): (1) okuma 1,5 sn dataSettled() sınırını aşarsa ilaçlanan ekim yine «ελεύθερη»/«Κοπή» çiziliyor (1,7/2,5/4 sn'de görüldü, 1,3 sn'de yok); (2) bekleme sırasında Geri'ye basılırsa Σήμερα eski hâli gösteriyor (kayıt zaten yapılmış); (3) Geri'den sonra ilaçlama formu bekleme içinde yeniden açılırsa önceki kaydın onDone(true)'su yeni formu kapatıyor, yazılan kaybolur (HarvestForm'da da aynı kalıp olabilir); (4) SprayCorrection ve WaitEntry (Sprays.tsx) dataSettled() beklemeden kapanıyor (geçmiş ekranına döndükleri için risk düşük). Önce her biri için kırmızı test; çözüm önerisi: form bırakıldıysa onDone'u yok say, Σήμερα eski veriyle çizmek yerine yükleniyor durumunu göstersin. Yeni Yunanca metin gerekirse Bora'ya sor.",
       "kaynak": "bekçi #1367 denetimi (2026-12-22)",
@@ -6658,17 +6670,6 @@
         "pr": 1433
       },
       "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor."
-    },
-    {
-      "id": "hata-186",
-      "baslik": "[Küçük hata, bekçi #1433 notu; main'de de var] Tarla sayfasındaki saha işi kaydında «Διαγραφή» düğmesi onay sormadan ve geri alma sunmadan siliyor; dar görünümde «+ Λίπανση» düğmesinin 12 px üstünde, yanlış dokunma riski. Önce incele: bu kayıt türü ekleme-yalnız (append-only) kayıtlara giriyor mu (TECH-SPEC, CLAUDE.md «Spray, harvest and stock records are append-only»), silme gerçekten satırı mı siliyor yoksa düzeltme satırı mı yazıyor. Daha dar çözüm önerisi: mevcut onay/geri al bileşeni varsa onu kullan (yeni metin gerekiyorsa mevcut çevirilerden; yoksa Bora'ya sor). Önce kırmızı test: «Διαγραφή»ya bir dokunuşun kaydı onaysız kaldırdığını gösteren test. Bekleyen soruysa durumu bora-bekliyor yap. [Bekçi #1434 notu: sunucu eşitlemesi açıkken silme satırı yok etmiyor, deleted_at ile işaretliyor (app/src/fieldwork/fieldwork.ts:67-75); kapalıyken yerel kayıt listeden çıkıyor.]",
-      "kaynak": "bekçi #1433 notu (2026-12-25)",
-      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak); kayıt bütünlüğü. Yeni metin gerekirse Bora'ya sorulur.",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
     },
     {
       "id": "hata-182",
