@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-25",
   "son_denetim": {
-    "pr": "1426",
-    "sha": "c1e630c9370a9adef1cab2c3a6f09a92582d1b20",
-    "takim": "aloni-gelistirme (rk-1 4c)",
-    "karar": "ONAY (1. tur). Yalnız sıra değişti, çizimle uyuşuyor; CI 10/10, Codex temiz; 376 e2e ve birim testleri yerelde geçti. today.rei-today 260 → 449 kurala aykırı değil ama Bora'ya açıkça söylenmeli (rk-1 kaydındaki «bütçeler gevşemez» ile gerilimli). Not: 375/320×667'de %125 yazıda ve 320×568'de yeniden giriş kartı artık ilk ekranda tam görünmüyor (→ hata-185). Ayrıca #1425 (8fc7a573) ONAY."
+    "pr": "1429",
+    "sha": "9db1764c61d198169e270823195477f327bdcb50",
+    "takim": "aloni-gelistirme (hata-181d 1)",
+    "karar": "ONAY (1. tur). Küçültme yalnız tarla sayfasında iki yerde, sınır tokens.css 8vw; normal boy main ile aynı; yeni test main CSS'inde 9 kırmızı, dalda 13/13; CI 10/10, Codex temiz. Not: kartın altındaki tarih küçülmüyor (→ hata-181e). Ayrıca #1427 (81f9072f) ONAY; #1428 RED 1. tur (823b6c82: Καλημέρα çubuğu iki satıra sardı) ve RED 2. tur (9398df34: DECISIONS «79 of 144», doğrusu 288)."
   },
   "denetim_sayaci": {
-    "onay": 528,
-    "red": 76
+    "onay": 530,
+    "red": 78
   }
 }
