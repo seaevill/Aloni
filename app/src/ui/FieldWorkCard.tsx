@@ -48,7 +48,7 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
         <div key={w.id} class="work-item" data-testid="work-item" data-kind={w.kind}>
           <strong>{formatDate(w.day)}</strong>
           <span>{lineOf(w)}</span>
-          <small data-testid="work-wx">{weatherLine(w.weather)}</small>
+          <small data-testid="work-wx">{weatherLine(w.weather).split(/(\d+–\d+)/).map((part, i) => (i % 2 ? <span class="work-range">{part}</span> : part))}</small>
           <button type="button" class="btn quiet" data-testid="work-remove" disabled={busy} onClick={() => void submit(async () => { await removeWork(db, farm, w.id); await reloadAfter((cur) => cur.filter((x) => x.id !== w.id)); })}>{t('ui.work.remove')}</button>
         </div>
       ))}
