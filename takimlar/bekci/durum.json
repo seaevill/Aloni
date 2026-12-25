@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-25",
   "son_denetim": {
-    "pr": "1429",
-    "sha": "9db1764c61d198169e270823195477f327bdcb50",
-    "takim": "aloni-gelistirme (hata-181d 1)",
-    "karar": "ONAY (1. tur). Küçültme yalnız tarla sayfasında iki yerde, sınır tokens.css 8vw; normal boy main ile aynı; yeni test main CSS'inde 9 kırmızı, dalda 13/13; CI 10/10, Codex temiz. Not: kartın altındaki tarih küçülmüyor (→ hata-181e). Ayrıca #1427 (81f9072f) ONAY; #1428 RED 1. tur (823b6c82: Καλημέρα çubuğu iki satıra sardı) ve RED 2. tur (9398df34: DECISIONS «79 of 144», doğrusu 288)."
+    "pr": "1431",
+    "sha": "3dfdd7e65f4012037b6127b1d6f3c742119fd9e8",
+    "takim": "aloni-gelistirme (hata-181e 1a)",
+    "karar": "ONAY (1. tur). Tarla adı başlığı 11vw ile sınırlı; main 48 durumda kesik, head 0; %100 main ile aynı; yeni test main CSS'inde 13 kırmızı/1 yeşil, dalda 14/14; CI 10/10, Codex temiz. Not: 320 px Güneş %112,5'te 35,4→35,2 px; %200 Güneş'te ad satır metninden 0,8 px küçük. Ayrıca #1430 (9fa7bb3d) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 530,
+    "onay": 532,
     "red": 78
   }
 }
