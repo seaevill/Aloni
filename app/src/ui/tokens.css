@@ -121,6 +121,17 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 .parcel-head [data-testid="detail-key-spray"], .parcel-timeline .card[data-kind="spray"] { font-size:min(1em, 8vw); }
 /* hata-181e: at large text the field name was wider than the card of a phone and was cut off. It stops growing at 11vw (35.2 px at 320 px; 28 px at normal size, unchanged). */
 .parcel-head-name h1 { font-size:min(var(--fs-30), 11vw); }
+/* hata-181f: at 200 % text the delete button took most of a work record, so the date and the words beside it broke in the middle: in a narrow card (14rem or less, as in hata-177) the button goes under the record. The yield title and the ΚΑΕΚ number stop growing before they are wider than the card; at normal text size neither limit is reached. */
+.fieldwork { container-type:inline-size; }
+@container (max-width:14rem) {
+  .fieldwork .work-item { grid-template-columns:minmax(0, 1fr); }
+  .fieldwork .work-item > .btn { grid-column:1; grid-row:auto; justify-self:start; }
+}
+.card.yield > summary h2 { font-size:min(var(--fs-18), 7vw); }
+.card.yield .fold > summary { font-size:min(1em, 7vw); }
+.card.yield [data-testid="water-recorded"], .card.yield [data-testid="yield-unknown"] { font-size:min(1em, 7.5vw); }
+.work-range { white-space:nowrap; }   /* «3–17» in the weather line of a record: no line break after the dash */
+.kaek-num { font-size:min(1em, 7vw); }
 /* hata-180: at large text the three year sums go one under the other (three columns broke words apart), and the ΚΑΕΚ number / «not entered» takes its own row (a long title left it no room). */
 .yearcmp, .kaek { container-type:inline-size; }
 @container (max-width:14rem) {
