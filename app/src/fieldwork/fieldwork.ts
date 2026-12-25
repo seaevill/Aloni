@@ -35,13 +35,14 @@ async function loadWorkOnce(db: AppDB, farm: string): Promise<Work[]> {
   const old = await localWork(db, farm); const kept: Work[] = [];
   for (const w of old) { try { await put(db, 'field_work', ownRow(w, farm, new Date().toISOString()), 'insert'); } catch { kept.push(w); } }
   if (old.length > 0) { if (kept.length === 0) await delLocal(db, key(farm)); else await putLocal(db, key(farm), kept); }
-  const rows = (await db.field_work.where('farm_id').equals(farm).toArray()).filter((r) => !r.deleted_at).map((r): Work => ({
+  const at = (r: Record<string, unknown>): number => Date.parse(String(r.created_at));
+  const rows = (await db.field_work.where('farm_id').equals(farm).toArray()).filter((r) => !r.deleted_at).sort((a, b) => at(a) - at(b)).map((r): Work => ({
     id: String(r.id), parcel_id: String(r.parcel_id), kind: r.kind as Work['kind'], day: String(r.day),
     ...(typeof r.n_form === 'string' ? { n_form: r.n_form } : {}), ...(typeof r.n_kg_per_str === 'string' ? { n_kg_per_str: r.n_kg_per_str } : {}),
     ...(typeof r.minutes_str === 'string' ? { minutes: r.minutes_str } : {}), ...(typeof r.m3_str === 'string' ? { m3: r.m3_str } : {}),
     ...(typeof r.weather === 'object' && r.weather !== null ? { weather: r.weather as Snapshot } : {}),
   }));
-  return [...rows, ...kept];
+  return [...kept, ...rows];                  // entry order: a kept phone record is older than the server rows
 }
 export async function addWork(db: AppDB, farm: string, input: WorkInput, id: string, today: string, weather?: Snapshot): Promise<Work> {
   if (input.parcel_id === '') throw new InvalidInput('no parcel');
