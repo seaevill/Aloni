@@ -187,7 +187,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-25",
-        "sonuc": "4d-1: #1428 açık (bekçi ve CI bekliyor): başlık «Καλημέρα», sayfa sonunda onaylı dipnot; «Σήμερα» başlığının yazı boyu artık yumuşak geçiş yapmıyor (uzun başlık Demo etiketiyle birkaç kare iki satır olup satırları 42 px kaydırıyordu). İngilizce başlık «Morning» (\"Good morning\" %200 yazıda iki satır). Kalan: «Σημερινές δουλειές» başlığı (bekleyen_kararlar). 4c: #1426 birleşti (f3d720bc).",
+        "sonuc": "4d-1: #1428 açık. İlk hali bekçiden RED aldı: «Καλημέρα» çubuk başlığı olunca zil ve paylaş düğmesi kalıcı olarak ikinci satıra iniyordu (320 px'te kaydırınca 52 → 88 px). Selam çıkarıldı, başlık «Σήμερα» kaldı; PR'da yalnız sayfa sonundaki onaylı dipnot var (bekçi ve CI bekliyor). Kalan: «Καλημέρα»nın yeri ve «Σημερινές δουλειές» (bekleyen_kararlar). 4c: #1426 birleşti (f3d720bc).",
         "pr": 1428
       },
       "gosterim": true,
@@ -7003,7 +7003,7 @@
     "2026-12-23 · ilk yük (Bora): #1390 sonrası pay ~8 B ve derleme kimliği gürültüsünün (~10 B) içinde. Sağ kol sınırı yükseltmeden yer açan bakim-ilkyuk işini sıraya koydu (davranış değişmez). Sınırın gerekçesiyle yükseltilmesi ayrıca Bora'nın kararıdır; Bora'ya sohbette soruldu, öneri önce yer açmak. Güncelleme 2026-12-24: #1393 ile ~1594 B yer açıldı; sınırı yükseltme sorusu açık ama acil değil.",
     "2026-12-24 · hata-173 (Bora): yarım kalan tank karışımında «Ο ψεκασμός καταγράφηκε.» altında yalnız kaydedilen ürünlerin adları görünüyor (yeni cümle yok). «Yalnız bu ürünler kaydedildi» gibi bir cümle istenirse metin Bora'nın kararı. Bora'ya sohbette soruldu.",
     "2026-12-24 · lp-17 (Bora): giriş e-postası için (1) sağlayıcı — öneri Brevo, fiyatı sitesinde doğrula; Mailjet AB veri konumu doğrulanmadan seçilmesin; (2) gönderen alan adı — ad hâlâ geçici; (3) yeni kayıt açık kalsın mı — öneri açık. Supabase'de CAPTCHA açılmasın. Bora'ya sohbette soruldu.",
-    "2026-12-25 · rk-1 (4d): çizimdeki «Σημερινές δουλειές» başlığı eklenmedi. Eklenirse yeniden giriş (REI) kartı yaklaşık 34 px daha aşağı iner (hata-185 zaten bu kartın ekrandan çıkmasıyla ilgili) ve iki yükseklik bütçesi aşılır. Bora'ya: başlık yine de eklensin mi (hata-185'teki sıra kararıyla birlikte)?"
+    "2026-12-25 · rk-1 (4d): (1) «Καλημέρα» üst çubuk başlığına sığmıyor (Demo etiketi, zil ve paylaşla birlikte iki satır oluyor; el/tr, büyük yazıda en de). Nereye konsun? Seçenek: koyu üst bloğun içinde, hava kutularının üstünde ayrı bir satır; çubuk başlığı «Σήμερα» kalır. Bu satır sayfayı uzatır (yükseklik bütçesi artışı gerekebilir) ve alttaki yeniden giriş kartını aşağı iter. (2) «Σημερινές δουλειές» başlığı eklensin mi? Yeniden giriş kartını yaklaşık 34 px aşağı iter ve iki bütçeyi aşar. İkisi de hata-185'teki sıra kararıyla birlikte sorulmalı."
   ],
   "gunluk": {
     "tarih": "2026-12-13",

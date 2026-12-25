@@ -5,7 +5,7 @@ import { setup } from './helpers/farm';
 
 // dv-13: ONE app bar on the five tab screens (docs/design/v2/PLAN.md §3). A sticky 52 px bar with at most two icon buttons and the page title in it (big, shrinking once the page scrolls), the Demo strip under the bar that leaves with the page
 // and then shows as a chip IN the bar (the Demo mark is always on screen). No forest band. At 768 px the bar and the cards share one edge.
-const TABS: Array<[string, string]> = [['today', 'Καλημέρα'], ['crops', 'Φυτά'], ['parcels', 'Χωράφια'], ['stock', 'Αποθήκη'], ['more', 'Άλλα']];
+const TABS: Array<[string, string]> = [['today', 'Σήμερα'], ['crops', 'Φυτά'], ['parcels', 'Χωράφια'], ['stock', 'Αποθήκη'], ['more', 'Άλλα']];
 
 async function demo(page: Page): Promise<void> {
   await iphone(page);

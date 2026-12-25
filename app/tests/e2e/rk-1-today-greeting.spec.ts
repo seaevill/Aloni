@@ -2,8 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 
-// rk-1 (4d-1): «Καλημέρα» as the title of Σήμερα and the drawing's footnote under it (docs/design/hedef-2026-12-14/img/simera.png). Wording approved by Bora on 2026-12-22 (docs/DECISIONS.md).
-// The footnote is information only: it switches no rule on. The section heading of the drawing is NOT here: it would push the re-entry card down and break two height budgets (asked in durum.json).
+// rk-1 (4d-1): the drawing's footnote at the end of Σήμερα (docs/design/hedef-2026-12-14/img/simera.png). Wording approved by Bora on 2026-12-22 (docs/DECISIONS.md).
+// The footnote is information only: it switches no rule on. The drawing's greeting and section heading are NOT here (no room without moving rows; asked in durum.json).
 const FOOT = 'Οι κάρτες καιρού εμφανίζονται μόνο με κανόνες εγκεκριμένους από τον γεωπόνο';
 
 async function demoSeason(page: Page): Promise<void> {
@@ -15,13 +15,6 @@ async function demoSeason(page: Page): Promise<void> {
   await page.locator('nav.tabs [data-tab="today"]').click();
   await expect(page.getByTestId('rei-line').first()).toBeVisible();
 }
-
-test('the title of Σήμερα is the greeting without a name; the tab and the document title still say Σήμερα', async ({ page }) => {
-  await demoSeason(page);
-  await expect(page.locator('main h1')).toHaveText('Καλημέρα');
-  await expect(page.locator('nav.tabs [data-tab="today"]')).toContainText('Σήμερα');
-  await expect(page).toHaveTitle(/^Σήμερα · /);
-});
 
 test('the footnote is the last thing on Σήμερα, in the approved words, and only there', async ({ page }) => {
   await demoSeason(page);
@@ -38,9 +31,9 @@ test('escape attempt: a fresh phone with no data shows no footnote about weather
   await expect(page.getByTestId('today-foot')).toHaveCount(0);
 });
 
-// Large text and Daylight: the longer title and the footnote stay inside the phone, no word cut in two.
+// Large text and Daylight: the title and the footnote stay inside the phone, no word cut in two.
 for (const zoom of [100, 125, 150, 200]) {
-  test(`at ${zoom} % text, 320–430 px, normal and Daylight: greeting and footnote keep their words whole and inside the screen`, async ({ page }) => {
+  test(`at ${zoom} % text, 320–430 px, normal and Daylight: title and footnote keep their words whole and inside the screen`, async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await demoSeason(page);
     await page.addStyleTag({ content: `html { font-size:${zoom}% !important } html[data-sun] { font-size:${zoom * 1.125}% !important }` });

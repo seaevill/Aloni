@@ -20,7 +20,7 @@ test('shell: five tabs in Greek (Αποθήκη opens from Άλλα), 375 px, no
 
 test('tabs switch screens', async ({ page }) => {
   await page.goto('/');
-  for (const [id, title] of [['crops', 'Φυτά'], ['parcels', 'Χωράφια'], ['stock', 'Αποθήκη'], ['more', 'Άλλα'], ['today', 'Καλημέρα']]) {
+  for (const [id, title] of [['crops', 'Φυτά'], ['parcels', 'Χωράφια'], ['stock', 'Αποθήκη'], ['more', 'Άλλα'], ['today', 'Σήμερα']]) {
     await goTab(page, id);
     await expect(page.locator('h1')).toContainText(title);
   }
