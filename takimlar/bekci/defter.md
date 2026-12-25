@@ -421,3 +421,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-25 (#1436) Kayıt PR'ı açık bir iş PR'ının dokunduğu dosyaları değiştiriyorsa çakışmayı `git merge-tree` ile dene ve çözümde hangi değerin kalacağını yaz.
 - 2026-12-25 (#1438) Bir madde 'bora-bekliyor' yapıldıysa notta sayılan her sorunun bekleyen_kararlar'da karşılığı var mı tek tek ara.
 - 2026-12-25 (#1439) Ortak bir bileşenin CSS'ini değiştiren PR'da (bildirim) yalnız bildirilen metni ölçme: aynı bileşeni kullanan uzun metinleri de main ile %100, %112,5 ve %200'de yan yana ölç; taşma olmayan boyutta eklenen iç boşluk düğmeyi alt satıra itip kutuyu büyütebilir.
+- 2026-12-25 (#1440) Kayıtta 'bekçi notları' diye aktarılan maddeyi denetleyebilmek için karar metni PR yorumunda durmalı; yorum yoksa eşleşmeyi doğrulanmış sayma, 'doğrulanamadı' diye yaz.
+- 2026-12-25 (#1441) Geçici klonda e2e boş sayfa ya da 'nav.tabs' zaman aşımı veriyorsa bunu 'önce kırmızı' kanıtı sayma: node_modules'u kopyalamak yerine 'npm ci' yap ve kırmızının beklenen/gelen farkıyla düştüğünü gör.
