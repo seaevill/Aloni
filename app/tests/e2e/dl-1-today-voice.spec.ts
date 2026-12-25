@@ -44,7 +44,7 @@ for (const lang of ['el', 'tr', 'en'] as const) {
     const p = await place();
     expect(p.tag, 'the drawn heading has a size').toBeGreaterThanOrEqual(14);
     expect(p.under, 'the line sits UNDER the drawn heading').toBeGreaterThanOrEqual(4);
-    const moved = await page.addStyleTag({ content: '.today .cut-card .cut-note { position:relative; top:-30px !important; }' });
+    const moved = await page.addStyleTag({ content: `.today .cut-card .cut-note { position:relative; top:-${p.under}px !important; }` });   // rk-1 (4b-7): the note stands under the buttons now, so the push is the measured distance
     expect((await place()).under, 'escape attempt: a line pushed up into the tag is measured as such').toBeLessThan(4);
     await moved.evaluate((e) => (e as Element).remove());
     expect(await page.locator('[data-testid="cut-today"]').getByTestId('cut-note').count(), 'one line, inside the Κοπή block').toBe(1);

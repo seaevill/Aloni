@@ -137,7 +137,7 @@ test('escape attempt: the card put back under the two big buttons fails the chec
   expect(() => check(m, 'mutated', 0)).toThrow(/top block above|above the two big buttons/);
 });
 
-// rk-1 (4b-5): the card says how many crates are ordered for TODAY. The pill sits over the button column, so the «no waiting period» note (about the plantings) is never read as said about the ordered crates.
+// rk-1 (4b-5): the card says how many crates are ordered for TODAY. The «no waiting period» note (about the plantings) is never read as said about the ordered crates: since 4b-7 the button row is between them.
 const card = (page: Page) => page.getByTestId('cut-head');
 
 for (const width of [320, 375, 390]) {
@@ -147,9 +147,9 @@ for (const width of [320, 375, 390]) {
     const gap = await page.evaluate(() => {
       const box = (id: string) => document.querySelector(`[data-testid=${id}]`)!.getBoundingClientRect();
       const pill = box('cut-total'); const card = box('cut-head'); const button = document.querySelector('[data-testid=num-cut]')!;
-      return { rightOfNote: pill.left - box('cut-note').right, overFill: button.getBoundingClientRect().top + parseFloat(getComputedStyle(button).borderTopWidth) - pill.bottom, onEdge: pill.top < card.top && pill.bottom > card.top, underTop: pill.top - box('conditions').bottom, inside: card.right - pill.right, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+      return { aboveNote: box('cut-note').top - pill.bottom, overFill: button.getBoundingClientRect().top + parseFloat(getComputedStyle(button).borderTopWidth) - pill.bottom, onEdge: pill.top < card.top && pill.bottom > card.top, underTop: pill.top - box('conditions').bottom, inside: card.right - pill.right, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth };
     });
-    expect(gap.rightOfNote, 'never over the note').toBeGreaterThanOrEqual(0);
+    expect(gap.aboveNote, 'the buttons stand between the crate pill and the note about the plantings (rk-1 4b-7)').toBeGreaterThanOrEqual(48);
     expect(gap.overFill, 'does not cover the dark button').toBeGreaterThanOrEqual(-0.5);
     expect(gap.onEdge, 'on the top edge of the card').toBe(true);
     expect(gap.underTop, 'does not cover the block above').toBeGreaterThanOrEqual(-0.5);
@@ -195,3 +195,61 @@ test('escape attempt: the day changes while Σήμερα stays open: yesterday\'
   await page.clock.runFor(61_000);
   await expect(card(page).getByTestId('cut-orders')).toHaveCount(0);
 });
+
+// rk-1 (4b-7): the card's second button, «Καταγραφή», as drawn: outlined, beside «Λίστα κοπής». It is the SAME harvest button that stood under the card (never two ways on one screen).
+for (const width of [320, 375, 430]) {
+  test(`season Demo at ${width} px: «Καταγραφή» sits on the card beside «Λίστα κοπής» and opens the harvest form with nothing chosen`, async ({ page }) => {
+    await demoSeason(page, width);
+    await expect(page.getByTestId('harvest-open'), 'one harvest button on Σήμερα, not two').toHaveCount(1);
+    const record = card(page).getByTestId('harvest-open');
+    await expect(record).toHaveText('Καταγραφή');
+    await expect(record).toHaveAccessibleName('Καταγραφή συγκομιδής');
+    await expect(page.locator('.today .pair').getByTestId('spray-open'), 'the spraying button stays under the card').toBeVisible();
+    const m = await page.evaluate(() => {
+      const list = document.querySelector('[data-testid=num-cut]')!; const rec = document.querySelector('[data-testid=cut-head] [data-testid=harvest-open]')!;
+      const a = list.getBoundingClientRect(); const b = rec.getBoundingClientRect(); const c = document.querySelector('[data-testid=cut-head]')!.getBoundingClientRect();
+      return { apart: b.left - a.right, level: Math.abs(a.top - b.top) + Math.abs(a.bottom - b.bottom), h: b.height, inside: c.right - b.right, under: c.bottom - (b.bottom - parseFloat(getComputedStyle(rec).borderBottomWidth)), bg: getComputedStyle(rec).backgroundColor, sw: document.documentElement.scrollWidth - document.documentElement.clientWidth };
+    });
+    expect(m.apart, 'to the right of the dark button, not over it').toBeGreaterThanOrEqual(4);
+    expect(m.level, 'the same row').toBeLessThanOrEqual(2);
+    expect(m.h, 'target size').toBeGreaterThanOrEqual(56 - 0.1);
+    expect(m.inside).toBeGreaterThanOrEqual(8);
+    expect(m.under).toBeGreaterThanOrEqual(8);
+    expect(lum(m.bg), 'outlined, not a second dark button').toBeGreaterThan(0.6);
+    expect(m.sw, 'no sideways scroll').toBeLessThanOrEqual(0);
+    await record.click();
+    await expect(page.getByTestId('harvest-save')).toBeVisible();
+    await expect(page.getByTestId('harvest-chosen'), 'the card button never picks a planting for the grower').toHaveCount(0);
+  });
+}
+
+// rk-1 (4b-7): two buttons side by side only while both labels fit. At large text they stand one under the other; a label is never cut inside a word.
+for (const lang of ['el', 'tr', 'en']) for (const sun of [false, true]) {
+  test(`${lang}${sun ? ', Daylight mode' : ''}: at 112.5–200 % text the card's two buttons keep their words whole`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await demoSeason(page, 375);
+    if (sun) await page.evaluate(() => { document.documentElement.dataset.sun = ''; });
+    for (const size of [100, 112.5, 125, 150, 175, 200]) for (const width of [320, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.evaluate((p) => { document.documentElement.style.fontSize = `${document.documentElement.dataset.sun === undefined ? p : p * 1.125}%`; }, size);
+      const broken = () => page.evaluate(() => {
+        const out: string[] = [];
+        for (const el of document.querySelectorAll('[data-testid=cut-head] button')) {
+          const edge = el.getBoundingClientRect().right + 0.5;
+          const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode() as Text | null; node; node = walk.nextNode() as Text | null) for (const m of node.data.matchAll(/[^\s\-–]+/g)) {
+            const range = document.createRange(); range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+            const rects = [...range.getClientRects()].filter((r) => r.width > 0.5);
+            if (new Set(rects.map((r) => Math.round(r.top / 8))).size > 1) out.push(`split «${m[0]}»`);
+            if (rects.some((r) => r.right > edge)) out.push(`past «${m[0]}»`);
+          }
+        }
+        if (document.documentElement.scrollWidth > innerWidth) out.push('sideways');
+        return out;
+      });
+      await expect.soft.poll(broken, { message: `${size} % ${width}`, timeout: 2000 }).toEqual([]);
+    }
+  });
+}
