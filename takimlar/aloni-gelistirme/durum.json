@@ -239,9 +239,13 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-187 ile aynı dayanak). Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-25",
+        "sonuc": "#1441 birleşti (e6e90b46; bekçi ONAY 74a7cda7, CI 10/10, Codex temiz): tarla sayfasındaki saha işi listesinde aynı günün son girilen kaydı en üstte; geri alınan kayıt gününün başına dönüyor. Yeni metin ve veritabanı değişikliği yok. iPhone'da denenmedi.",
+        "pr": 1441
+      }
     },
     {
       "id": "hata-168",
@@ -6737,12 +6741,14 @@
     },
     {
       "id": "hata-187c",
-      "baslik": "[Küçük hata, bekçi #1439 notları] #1439'un bildirim CSS'i bütün geri-al bildirimlerine uygulanıyor: (1) Güneş modu yazısında (%112,5), 320 px, el: planting.archived, product.archived ve workers.archived bildirimleri 88'den 125 px'e, «saved+where» örneği 158'den 194 px'e çıkıyor (main'de bu boyutta taşma yoktu; eklenen yan iç boşluk düğmeyi 96'dan 109 px'e genişletip alt satıra itiyor). (2) %200'de bildirim 145–352 px yüksek; sayfanın büyük kısmı 5 sn örtülüyor. (3) İşçi görünümü bildirimi büyük yazıda ölçülmedi. Önce kırmızı test: %112,5'te 320 px'te bu üç bildirimin yüksekliği main ile aynı; %125–200'de düğme taşması 0 kalır. Yeni metin yok.",
+      "baslik": "[Küçük hata, bekçi #1439 notları] #1439'un bildirim CSS'i bütün geri-al bildirimlerine uygulanıyor: (1) Güneş modu yazısında (%112,5), 320 px, el: planting.archived, product.archived ve workers.archived bildirimleri 88'den 125 px'e, «saved+where» örneği 158'den 194 px'e çıkıyor (main'de bu boyutta taşma yoktu; eklenen yan iç boşluk düğmeyi 96'dan 109 px'e genişletip alt satıra itiyor). (2) %200'de bildirim 145–352 px yüksek; sayfanın büyük kısmı 5 sn örtülüyor. (3) İşçi görünümü bildirimi büyük yazıda ölçülmedi. Önce kırmızı test: %112,5'te 320 px'te bu üç bildirimin yüksekliği main ile aynı; %125–200'de düğme taşması 0 kalır. Yeni metin yok. Kabul ölçütü (bekçi #1440): ayrıca %200'de 320 ve 375 px'te bildirim yüksekliği ölçülüp bir sınıra bağlanır (sınırı takım önerir, ekran bütçesi gibi yazılır) ve işçi görünümü bildirimi %125–200'de aynı taşma testine girer; bu iki madde sessizce düşmez.",
       "kaynak": "bekçi #1439 notları (2026-12-25)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada"
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     },
     {
       "id": "q-3f",
@@ -6751,7 +6757,20 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "test",
-      "durum": "sirada"
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-187d",
+      "baslik": "[Küçük hata, bekçi #1441 notları] Tarla sayfasındaki saha işi listesi 5 kayıt gösteriyor: (1) daha yeni günlerde 5 kayıt varken geçmiş tarihli yeni kayıt kaydedilir ama listede görünmez, kullanıcı kaydın gittiğini sanabilir; (2) sunucu modunda geri alınan kaydın en üste çıktığını doğrudan sınayan e2e yok (yalnız yükleme sırası birim testi); (3) from-server.ts created_at'i tam saniyeye yuvarlıyor, aynı saniyedeki satırlar id sırasına düşüyor (gerileme değil). Önce kırmızı test (1) için: 5 yeni günlük kayıt varken dünden eski tarihli kayıt kaydet, görünür mü ya da «tüm kayıtlar» yolu var mı. Yeni metin gerekiyorsa Bora'ya sor.",
+      "kaynak": "bekçi #1441 notları (2026-12-25)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     }
   ],
   "biten": [
@@ -7117,8 +7136,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "hata-187",
-    "sonuc": "#1439 birleşti (74f3d16e); bekçi ONAY, CI 10/10, Codex temiz."
+    "is": "hata-187b",
+    "sonuc": "#1441 birleşti (e6e90b46); bekçi ONAY, CI 10/10, Codex temiz."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
