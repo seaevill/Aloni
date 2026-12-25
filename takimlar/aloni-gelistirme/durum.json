@@ -4,10 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "hata-181f",
-    "pr": 1445
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -6695,16 +6692,16 @@
     },
     {
       "id": "hata-181f",
-      "baslik": "[Küçük görünüm hatası, hata-181e kalanı; main'den geliyor] %200 yazıda, ekran başına ayrı PR: (1) tarla sayfası: saha işleri kartı (gün/ay adları, sayılar), «Καταγεγραμμένη» verim kartı, ΚΑΕΚ numarası ortadan bölünüyor; (2) Ρυθμίσεις'teki uzun kelimeler; (3) Bitki sayfasında başlık/durum çipi/bekleme satırı; (4) arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor; (5) Παραγγελίες tarih başlıkları %112,5–137,5 yazıda 440 px'e kadar sıkışıyor (bekçi #1417). Her parça: önce kırmızı test, mevsim Demo'su, el/tr/en, normal ve Güneş. Ad, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok. [Bekçi #1429 notları: (1) kartın altındaki tarih (rem boyutlu small) 8vw sınırına uymuyor, büyük yazıda ilaç satırından büyük görünüyor (320 px %200: 28 > 25,6 px; Güneş 31,5); (2) hata-181d testi timeline-all ve seen sayısını okumadan önce ilk timeline-event'i beklemeli.] [Bekçi #1443 notları: (2b) girişli ve kod bekleyen Ρυθμίσεις 320 px %125–200'de kesiliyor (çiftlik kodu satırı SignIn.tsx:47, e-posta; «bora@example.org.» %175–200'de ortadan bölünüyor), main'de de aynı; (A) Άλλα ana menüsünde %150–200'de «Φωτογραφίες», «Πληροφορίες», «Εβδομαδιαία», «Fotoğraflar», «Çalışanlar», «Information» bölünüyor; (B) `.more-v2 .ds-card .btn` font-size min(var(--fs-row), 9cqi) düğme yazısını 320 px %200 Güneş'te 38,3'ten 22,9 px'e indiriyor, sığan düğmeler de küçülüyor: alt sınırı yükselt ya da yalnız sığmayanda küçült, yazı boyunu main ile yan yana test et; (C) testin 'sınırlar kapalı' kopyası main'i değil kuralın varsayımını ölçüyor ve 360 px altını (Güneş 390) atlıyor.]",
+      "baslik": "[Küçük görünüm hatası, hata-181e kalanı; main'den geliyor] %200 yazıda, ekran başına ayrı PR: (1) tarla sayfası: saha işleri kartı (gün/ay adları, sayılar), «Καταγεγραμμένη» verim kartı, ΚΑΕΚ numarası ortadan bölünüyor; (2) Ρυθμίσεις'teki uzun kelimeler; (3) Bitki sayfasında başlık/durum çipi/bekleme satırı; (4) arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor; (5) Παραγγελίες tarih başlıkları %112,5–137,5 yazıda 440 px'e kadar sıkışıyor (bekçi #1417). Her parça: önce kırmızı test, mevsim Demo'su, el/tr/en, normal ve Güneş. Ad, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok. [Bekçi #1429 notları: (1) kartın altındaki tarih (rem boyutlu small) 8vw sınırına uymuyor, büyük yazıda ilaç satırından büyük görünüyor (320 px %200: 28 > 25,6 px; Güneş 31,5); (2) hata-181d testi timeline-all ve seen sayısını okumadan önce ilk timeline-event'i beklemeli.] [Bekçi #1443 notları: (2b) girişli ve kod bekleyen Ρυθμίσεις 320 px %125–200'de kesiliyor (çiftlik kodu satırı SignIn.tsx:47, e-posta; «bora@example.org.» %175–200'de ortadan bölünüyor), main'de de aynı; (A) Άλλα ana menüsünde %150–200'de «Φωτογραφίες», «Πληροφορίες», «Εβδομαδιαία», «Fotoğraflar», «Çalışanlar», «Information» bölünüyor; (B) `.more-v2 .ds-card .btn` font-size min(var(--fs-row), 9cqi) düğme yazısını 320 px %200 Güneş'te 38,3'ten 22,9 px'e indiriyor, sığan düğmeler de küçülüyor: alt sınırı yükselt ya da yalnız sığmayanda küçült, yazı boyunu main ile yan yana test et; (C) testin 'sınırlar kapalı' kopyası main'i değil kuralın varsayımını ölçüyor ve 360 px altını (Güneş 390) atlıyor. İşlem gerekmeyen notlar: 1 (PR gövdesi düzeltildi), 5 (iyileşme), 7 (resimler isteğe bağlı).] [Bekçi #1445 notları: (D) el 375 px normal yazıda çiftlik kodu main'de bütündü, şimdi tireden iki satıra bölünüyor; kodu adres gibi inline-block yapıp bütün olarak alta indirmeyi dene; (E) canlıya geçiş (go-live) bloğu büyük yazıda ölçülmedi; (F) SignIn işçi «çıkış yapıldı» ekranında da kullanılıyor (App.tsx:116), orada .more-v2 CSS'i yok; o ekran (Hintçe dahil) %125–200'de ölçülmedi; (G) %200 Güneş 320/340 px'te «Συνδεδεμένος:» ve adres satırı 36'dan 32/34 px'e küçülüyor, tr/en'de gereksiz yere de; spec yazı boyunu main ile karşılaştırmıyor. İşlem gerekmeyen notlar: 1, 3, 5 (iyileşme/eşit), 6 (PR gövdesi sayısı: son spec main'de 15'te 12 kırmızı), 9 (iPhone).]",
       "kaynak": "hata-181e bölünmesi (2026-12-25)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
+      "durum": "sirada",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-25",
-        "sonuc": "2b parçası PR #1445 (girişli ve kod bekleyen Ρυθμίσεις: büyük yazıda kesilme yok); bekçi ve CI bekliyor. Kalan: (3) Bitki sayfası, (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429 ve #1443 (B, C) notları. iPhone'da denenmedi.",
+        "sonuc": "2b #1445 birleşti (1ac141e5; bekçi ONAY d13c99ac, CI 10/10, Codex temiz): girişli ve kod bekleyen Ρυθμίσεις büyük yazıda kesilmiyor; e-posta «@» sonrası, çiftlik kodu tirelerden kırılıyor. Normal boyda da fark var: adres «Συνδεδεμένος:» yanında, çiftlik kodu kendi satırında; el 375 px'te kod tireden ikiye bölünüyor. Kalan: (3) Bitki sayfası, (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429 ve #1443 (B, C) notları, #1445 notları. iPhone'da ve canlı hesapla denenmedi.",
         "pr": 1445
       },
       "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor."
@@ -6766,7 +6763,7 @@
     },
     {
       "id": "hata-187d",
-      "baslik": "[Küçük hata, bekçi #1441 notları] Tarla sayfasındaki saha işi listesi 5 kayıt gösteriyor: (1) daha yeni günlerde 5 kayıt varken geçmiş tarihli yeni kayıt kaydedilir ama listede görünmez, kullanıcı kaydın gittiğini sanabilir; (2) sunucu modunda geri alınan kaydın en üste çıktığını doğrudan sınayan e2e yok (yalnız yükleme sırası birim testi); (3) from-server.ts created_at'i tam saniyeye yuvarlıyor, aynı saniyedeki satırlar id sırasına düşüyor (gerileme değil). Önce kırmızı test (1) için: 5 yeni günlük kayıt varken dünden eski tarihli kayıt kaydet, görünür mü ya da «tüm kayıtlar» yolu var mı. Yeni metin gerekiyorsa Bora'ya sor. (4) Sunucunun reddettiği, yalnız telefonda kalan kayıt o günün sunucu satırlarının arkasında kalır, 5'ten fazlaysa görünmez (#1441 öncesi de böyleydi). (5) app/src/ui/FieldWorkCard.tsx:34 yorumu ve DECISIONS hata-187b satırı 'never behind the 5' diyor; yalnız aynı gün için doğru, yorumu düzelt. (bekçi #1442)",
+      "baslik": "[Küçük hata, bekçi #1441 notları] Tarla sayfasındaki saha işi listesi 5 kayıt gösteriyor: (1) daha yeni günlerde 5 kayıt varken geçmiş tarihli yeni kayıt kaydedilir ama listede görünmez, kullanıcı kaydın gittiğini sanabilir; (2) sunucu modunda geri alınan kaydın en üste çıktığını doğrudan sınayan e2e yok (yalnız yükleme sırası birim testi); (3) from-server.ts created_at'i tam saniyeye yuvarlıyor, aynı saniyedeki satırlar id sırasına düşüyor (gerileme değil). Önce kırmızı test (1) için: 5 yeni günlük kayıt varken dünden eski tarihli kayıt kaydet, görünür mü ya da «tüm kayıtlar» yolu var mı. Yeni metin gerekiyorsa Bora'ya sor. (4) Sunucunun reddettiği, yalnız telefonda kalan kayıt o günün sunucu satırlarının arkasında kalır, 5 veya daha fazlaysa görünmez (#1441 öncesi de böyleydi). (5) app/src/ui/FieldWorkCard.tsx:34 yorumu 'never behind the 5' diyor; yalnız aynı gün için doğru, yorumu düzelt (DECISIONS'ta düzeltme satırı zaten var). (bekçi #1442)",
       "kaynak": "bekçi #1441 notları (2026-12-25)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
@@ -7140,7 +7137,7 @@
   "son_kosu": {
     "tarih": "2026-12-25",
     "is": "hata-181f (2b)",
-    "sonuc": "PR #1445 açık, bekçi bekliyor."
+    "sonuc": "#1445 birleşti (1ac141e5); bekçi ONAY, CI 10/10, Codex temiz; madde sırada kalan parçalarla."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
