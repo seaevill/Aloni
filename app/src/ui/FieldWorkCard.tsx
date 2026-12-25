@@ -31,7 +31,8 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
   useEffect(() => { void load(); }, [farm, dataVersion.value]);
   // hata-143l: once the write has landed a refused RE-READ is not «failed» (a retry would add a second record with a new id): show what was stored, the records we had plus / minus this one
   const reloadAfter = async (shown: (cur: Work[]) => Work[]) => { try { await load(); } catch { const next = shown(all); setAll(next); onChange?.(next); } };
-  const mine = all.filter((w) => w.parcel_id === parcelId).sort((a, b) => b.day.localeCompare(a.day)).slice(0, MAX_SHOWN);
+  // hata-187b: `all` is in entry order; within one day the last entry is shown first (just saved, or brought back by «Αναίρεση», is never behind the 5)
+  const mine = all.filter((w) => w.parcel_id === parcelId).reverse().sort((a, b) => b.day.localeCompare(a.day)).slice(0, MAX_SHOWN);
   const open = (k: 'fertilise' | 'irrigate') => { setKind(k); setBad(false); setDay(today); setNForm(''); setNKg(''); setMinutes(''); setM3(''); };
   const save = async () => {
     if (kind === undefined) return;

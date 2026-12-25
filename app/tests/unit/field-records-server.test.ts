@@ -99,6 +99,16 @@ describe('hata-186: undo of a removed work record', () => {
   });
 });
 
+describe('hata-187b: the server records come back in the order they were entered, not in id order', () => {
+  it('server mode: a refused (phone) record first, then the rows by entry time', async () => {
+    const db = await newDb();
+    await putLocal(db, READINESS_KEY, { migration: '0042' });
+    const base = { parcel_id: 'p', kind: 'irrigate' as const, day: '2026-11-20', minutes: '60' };
+    for (const [id, at] of [['c', '2026-11-20T08:00:00.000Z'], ['a', '2026-11-20T10:00:00.000Z'], ['b', '2026-11-20T09:00:00+00:00']] as const) await db.field_work.put(workRow(base, F, id, at));
+    expect((await loadWork(db, F)).map((w) => w.id)).toEqual(['c', 'b', 'a']);
+  });
+});
+
 describe('two screens loading the work records at the same moment', () => {
   it('the one-time move up runs once: no record exists both on the phone and on the server', async () => {
     const db = await newDb();
