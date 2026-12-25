@@ -29,7 +29,7 @@ test('a mistaken «Διαγραφή» can be taken back: the same record returns
   await card.getByTestId('work-remove').click();
   await expect(card.getByTestId('work-item')).toHaveCount(0);
   const toast = page.getByTestId('toast');
-  await expect(toast).toContainText('Διαγραφή: Λίπανση');       // says WHICH record: only existing words
+  await expect(toast).toContainText('Διαγράφηκε.');             // hata-187: says it WAS removed (not a command)
   await toast.getByRole('button', { name: 'Αναίρεση' }).dblclick();
   await expect(card.getByTestId('work-item')).toHaveCount(1);
   await expect(card.getByTestId('work-item')).toContainText('ουρία');
@@ -41,7 +41,7 @@ test('without the undo the record stays removed after the toast has gone', async
   await oneRecord(page);
   const card = page.getByTestId('fieldwork');
   await card.getByTestId('work-remove').click();
-  await expect(page.getByTestId('toast')).toContainText('Διαγραφή:');
+  await expect(page.getByTestId('toast')).toContainText('Διαγράφηκε.');
   await expect(page.getByTestId('toast')).toHaveCount(0, { timeout: 10_000 });
   await expect(card.getByTestId('work-item')).toHaveCount(0);
   expect(await stored(page)).toEqual([]);

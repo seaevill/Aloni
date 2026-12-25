@@ -44,7 +44,7 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
   const remove = async (w: Work) => {
     await removeWork(db, farm, w.id);
     const restoreId = crypto.randomUUID();
-    showUndo(`${t('ui.work.remove')}: ${lineOf(w)} · ${formatDate(w.day)}`, async () => { await restoreWork(db, farm, w, restoreId); dataVersion.value++; });
+    showUndo(t('ui.removed'), async () => { await restoreWork(db, farm, w, restoreId); dataVersion.value++; });
     await reloadAfter((cur) => cur.filter((x) => x.id !== w.id));
   };
   const errorText = t(kind === 'fertilise' ? 'ui.work.err.fertilise' : 'ui.work.err.irrigate');

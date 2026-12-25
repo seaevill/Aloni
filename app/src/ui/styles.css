@@ -64,6 +64,8 @@ html[data-sun] .btn.secondary { background-color:var(--white); border:var(--bw-2
 .toast .btn { width:auto; min-width:var(--btn-min-w); margin:0; background-color:var(--fg); background-image:none; box-shadow:none; border:var(--bw-2) solid var(--lime); color:var(--lime); }   /* dv-23: «Αναίρεση» is the accent on the ink, not a second green button on a dark bar */
 .toast { box-shadow:var(--shadow-toast); font-weight:500; }
 html[data-sun] .toast { box-shadow:none; }
+.toast { flex-wrap:wrap; } .toast > span { flex:1 1 40%; }   /* hata-187: at large text «Αναίρεση» is never narrower than its word; when both do not fit on one line it goes under the sentence */
+.toast .btn { min-width:min-content; margin-left:auto; padding:0 var(--sp-8); flex-direction:column; gap:var(--none); } .toast .btn::before { content:""; width:calc(var(--btn-min-w) - var(--sp-16) - 2 * var(--bw-2)); }
 /* dv-23: on a screen that carries the «＋» the toast sits ABOVE the place CSS gives it (the plus can still hop up or down to clear the page's own buttons, but it starts clear of the toast), so the toast covers neither the plus at its place nor the tab bar */
 main:has(.quick-fab) ~ .toast { bottom:calc(var(--nav-h) + var(--sp-16) + var(--tap) + var(--sp-16) + env(safe-area-inset-bottom)); }
 .toast .toast-where { display:block; font-size:var(--fs-14); }
