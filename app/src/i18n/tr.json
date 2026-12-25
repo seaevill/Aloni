@@ -6,6 +6,7 @@
   "farm.real": "Çiftliğim",
   "farm.demo": "Demo çiftlik",
   "today.title": "Bugün",
+  "today.foot": "Hava kartları yalnızca ziraat mühendisinin onayladığı kurallarla görünür",
   "today.counts": "Ekim: {plantings}",
   "today.register": "{screen}: {count}",
   "crops.title": "Ürünler",

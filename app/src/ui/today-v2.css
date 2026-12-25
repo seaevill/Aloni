@@ -93,3 +93,5 @@ html[data-sun] .today .cond .rei-today .cond-line { border-inline-start:var(--sp
 .today .cond-cards { padding:0; border:0; margin:0 0 var(--sp-2); }
 .today .cond-cards:empty { display:none; }
 
+.today > .today-foot { display:flex; gap:var(--s-2); align-items:flex-start; margin:calc(-1 * var(--sp-4)) 0 0; font-size:var(--fs-meta); line-height:1.25; }
+.today-foot .icon, .today-foot svg { flex:none; width:var(--fs-body); height:var(--fs-body); margin-top:var(--sp-2); }

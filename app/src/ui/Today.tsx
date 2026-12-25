@@ -319,6 +319,8 @@ export function Today() {
       {canRecord && <QuickAdd onSpray={() => setSpraying(true)} onHarvest={() => setHarvesting(true)} onObserve={() => setObserving(true)} onJob={() => { setPlannedDay(nextDay(athensToday(new Date()) ?? '')); setPlanning(true); }} />}
       {/* «today-counts» is the marker ~100 specs wait for («Σήμερα is drawn with its data»); since dv-6 it wraps the last row, the planting count itself lives in the Φυτά header */}
       {canRecord && <div data-testid="today-counts"><button class="row" data-testid="history-open" onClick={() => setHistory(true)}><span>{t('history.all')}</span><span aria-hidden="true" class="chev" /></button></div>}
+      {/* rk-1 (4d-1): the drawing's page footnote (approved wording, 2026-12-22); information only, it switches no weather rule on */}
+      {condShown && <p class="muted today-foot" data-testid="today-foot"><Icon name="info" /><span>{t('today.foot')}</span></p>}
     </section>
   );
 }
