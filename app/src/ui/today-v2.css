@@ -72,21 +72,24 @@ html[data-sun] .cond .wx-card.full .wx-tile { border:var(--bw-1) solid var(--her
 
 /* rk-1 (c): under the dark block the conditions are separate white cards on the light page, as in the drawing (simera.png): the weather prompt, one card per re-entry line, the unknown-wait line, the register line. Same markup and words (plus a tag that repeats a word the card's own sentence already has), same test ids.
    The section itself is no card any more: its side border and padding are gone (the cards line up with the buttons below), its top and bottom keep their height, only transparent. The dark band covers the 1 px top edge instead of recolouring it, so no dark tick shows at the page edges (the #1352 NIT). */
-.today > .cond { background:none; border-color:transparent; border-inline-width:0; border-radius:0; padding-inline:0; padding-bottom:0; }
-.today > .cond .wx-card.full { margin:calc(-1 * (var(--sp-8) + var(--bw-1))) calc(-1 * var(--s-4)) 0; padding-top:calc(var(--sp-6) + var(--bw-1)); }
-.today > .cond > .wx-card:not(.full), .today > .cond :is(.rei-today .cond-line, .urgent-line, .today-register) { box-sizing:border-box; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); box-shadow:var(--shadow-card); }
-.today > .cond > .wx-card:not(.full) { padding:var(--sp-4) var(--sp-14); }
-.today > .cond :is(.rei-today .cond-line, .urgent-line) { position:relative; display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:var(--sp-6) var(--sp-8); padding:var(--sp-10) var(--sp-14) var(--sp-8); margin:var(--sp-12) 0 0; }   /* the tag sits ON the card's top edge (out of the flow), so a card costs 12 px for it, not a whole line: the height budget of Σήμερα (screen-heights) does not move */
-.today > .cond .rei-today .cond-line { grid-template-columns:minmax(0, 1fr); }
-.today > .cond .urgent-line .btn { margin-block:calc(-1 * var(--sp-6)); }   /* the 56 px target stays; it reaches into the card's padding, so the card is as tall as its sentence needs */
-.today > .cond .today-register { padding:var(--sp-4) var(--sp-14); margin:var(--sp-8) 0 0; }
-.today > .cond :is(.rei-today .cond-line, .urgent-line)::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--amber-bg); color:var(--amber-fg); }   /* the tag is drawn, not a text node: the sentence in the card (and every test and screen reader that reads it) is unchanged; its word is the one the sentence already has */
-.today > .cond .rei-today .badge.blocked { background:none; color:var(--fg); padding:0; margin:0; border-radius:0; font-size:var(--fs-18); }
-.today > .cond .rei-today .badge.blocked::before { background:var(--danger); }   /* the lock stays red: the card says «blocked» with the icon and its words, no longer with a red block */
-@media (max-width:480px) { .today > .cond .rei-today .cond-line { padding-inline-end:calc(var(--tap) + var(--sp-8)); } }   /* hata-157: the «+» column stays free of the re-entry text */
-html[data-sun] .today > .cond > .wx-card:not(.full), html[data-sun] .today > .cond :is(.rei-today .cond-line, .urgent-line, .today-register) { border:var(--bw-2) solid var(--fg); box-shadow:none; }
+.today .cond { background:none; border-color:transparent; border-inline-width:0; border-radius:0; padding-inline:0; padding-bottom:0; }
+.today .cond .wx-card.full { margin:calc(-1 * (var(--sp-8) + var(--bw-1))) calc(-1 * var(--s-4)) 0; padding-top:calc(var(--sp-6) + var(--bw-1)); }
+.today .cond > .wx-card:not(.full), .today .cond :is(.rei-today .cond-line, .urgent-line, .today-register) { box-sizing:border-box; background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-card); box-shadow:var(--shadow-card); }
+.today .cond > .wx-card:not(.full) { padding:var(--sp-4) var(--sp-14); }
+.today .cond :is(.rei-today .cond-line, .urgent-line) { position:relative; display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:var(--sp-6) var(--sp-8); padding:var(--sp-10) var(--sp-14) var(--sp-8); margin:var(--sp-12) 0 0; }   /* the tag sits ON the card's top edge (out of the flow), so a card costs 12 px for it, not a whole line: the height budget of Σήμερα (screen-heights) does not move */
+.today .cond .rei-today .cond-line { grid-template-columns:minmax(0, 1fr); }
+.today .cond .urgent-line .btn { margin-block:calc(-1 * var(--sp-6)); }   /* the 56 px target stays; it reaches into the card's padding, so the card is as tall as its sentence needs */
+.today .cond .today-register { padding:var(--sp-4) var(--sp-14); margin:var(--sp-8) 0 0; }
+.today .cond :is(.rei-today .cond-line, .urgent-line)::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--amber-bg); color:var(--amber-fg); }   /* the tag is drawn, not a text node: the sentence in the card (and every test and screen reader that reads it) is unchanged; its word is the one the sentence already has */
+.today .cond .rei-today .badge.blocked { background:none; color:var(--fg); padding:0; margin:0; border-radius:0; font-size:var(--fs-18); }
+.today .cond .rei-today .badge.blocked::before { background:var(--danger); }   /* the lock stays red: the card says «blocked» with the icon and its words, no longer with a red block */
+@media (max-width:480px) { .today .cond .rei-today .cond-line { padding-inline-end:calc(var(--tap) + var(--sp-8)); } }   /* hata-157: the «+» column stays free of the re-entry text */
+html[data-sun] .today .cond > .wx-card:not(.full), html[data-sun] .today .cond :is(.rei-today .cond-line, .urgent-line, .today-register) { border:var(--bw-2) solid var(--fg); box-shadow:none; }
 /* rk-1 (c) round 2 (bekçi finding 1): the re-entry ban stays the strongest mark on the page: a thick red edge and a red tag with white text; the wait card keeps the calm amber tag and the thin edge. Edge width only changes the sideways padding (the border sits inside the box), never the height. Daylight: the same, with a wider edge. */
-.today > .cond .rei-today .cond-line { border-inline-start:var(--sp-6) solid var(--blocked-bg); }
-.today > .cond .rei-today .cond-line::before { background:var(--blocked-bg); color:var(--blocked-fg); }
-html[data-sun] .today > .cond .rei-today .cond-line { border-inline-start:var(--sp-10) solid var(--blocked-bg); }
+.today .cond .rei-today .cond-line { border-inline-start:var(--sp-6) solid var(--blocked-bg); }
+.today .cond .rei-today .cond-line::before { background:var(--blocked-bg); color:var(--blocked-fg); }
+html[data-sun] .today .cond .rei-today .cond-line { border-inline-start:var(--sp-10) solid var(--blocked-bg); }
+/* rk-1 (4c): the cards are a list of their own under the cut card: no box of its own around them, so Σήμερα is not taller than when they sat under the weather */
+.today .cond-cards { padding:0; border:0; margin:0 0 var(--sp-2); }
+.today .cond-cards:empty { display:none; }
 

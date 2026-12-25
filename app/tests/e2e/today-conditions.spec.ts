@@ -36,7 +36,7 @@ test('the weather sheet shows Υγρασία (the humidity that used to live onl
   await expect(sheet.getByTestId('weather-humidity')).toContainText('61%');
 });
 
-test('Σήμερα (season Demo): the conditions card comes first, small, with every safety line inside it; the weather tiles live inside it', async ({ page }) => {
+test('Σήμερα (season Demo): the weather card comes first, small, with the tiles inside it; every safety line is in the card list after the cut card', async ({ page }) => {
   await fixClock(page);
   await iphone(page);
   await openSettings(page);
@@ -48,15 +48,17 @@ test('Σήμερα (season Demo): the conditions card comes first, small, with e
   const top = (id: string) => page.evaluate((i) => document.querySelector('[data-testid="' + i + '"]')!.getBoundingClientRect().top + window.scrollY, id);
   expect(await top('weather-strip'), 'the weather line starts in the first 200 px').toBeLessThanOrEqual(200);
   const box = (await card.boundingBox())!;
-  expect(box.y + box.height, 'the card ends within 520 px').toBeLessThanOrEqual(520);
+  expect(box.y + box.height, 'the weather card ends within 520 px').toBeLessThanOrEqual(520);
   await expect(card.getByTestId('wx-tile'), 'dv-38a (Bora, 2026-12-01): the four tiles are back, inside the card (the sheet keeps its own copy of every value)').toHaveCount(4);
   await expect(card.getByTestId('wx-now-temp')).toHaveCount(1);                               // the temperature lives in the card (dt-3 reads it there)
-  for (const id of ['weather-strip', 'rei-today', 'urgent', 'today-register']) await expect(card.getByTestId(id), id + ' sits inside the card').toBeVisible();
+  await expect(card.getByTestId('weather-strip'), 'weather-strip sits inside the card').toBeVisible();
+  const cards = page.getByTestId('today-cards');
+  for (const id of ['rei-today', 'urgent', 'today-register']) await expect(cards.getByTestId(id), id + ' sits in the card list').toBeVisible();
   await expect(page.getByTestId('wx-day')).toHaveCount(5);
   await expect(card.getByTestId('weather-open')).toBeVisible();
-  const order = await page.evaluate(() => ['conditions', 'cut-head', 'spray-open'].map((id) => document.querySelector('[data-testid="' + id + '"]')!.getBoundingClientRect().top));
+  const order = await page.evaluate(() => ['conditions', 'cut-head', 'today-cards', 'spray-open'].map((id) => document.querySelector('[data-testid="' + id + '"]')!.getBoundingClientRect().top));
   expect([...order].sort((a, b) => a - b)).toEqual(order);
-  await expect(card.getByTestId('urgent-action')).toBeVisible();
+  await expect(cards.getByTestId('urgent-action')).toBeVisible();
   await page.getByTestId('weather-open').click();
   await expect(page.getByTestId('sheet-weather')).toBeVisible();
 });

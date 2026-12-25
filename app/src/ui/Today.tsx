@@ -126,7 +126,7 @@ export function CutRow({ l, rings, harvests, slug, onCut, cutTestId = 'cut-harve
 
 /** The Κοπή block (rk-1 4c-2, Bora 2026-12-22): Σήμερα shows the card (the free-plantings number opens «Λίστα κοπής»), the waiting/unknown count (opens the same sheet) and the fields without a planting.
  *  The planting rows are drawn only in that sheet (CutRow above). Presentation only: same numbers, same states. */
-function CutTodaySection({ ct, loadRows, actions, onRecord }: { ct: CutToday; loadRows: LoadRows; actions: ComponentChildren; onRecord: () => void }) {
+function CutTodaySection({ ct, loadRows, cards, actions, onRecord }: { ct: CutToday; loadRows: LoadRows; cards: ComponentChildren; actions: ComponentChildren; onRecord: () => void }) {
   const attention = ct.lines.filter((l) => l.state !== 'free' || l.rei !== undefined);   // hata-50: a «free» planting on a field with a re-entry line counts as held (the big number counts the same rows as the sheet's «Χωρίς αναμονή»)
   const free = ct.lines.filter((l) => l.state === 'free' && l.rei === undefined);
   const emptyLine = `${ct.noPlanting.map((p) => text(p.name)).join(' · ')}: ${t('cut.none')}`;
@@ -142,6 +142,7 @@ function CutTodaySection({ ct, loadRows, actions, onRecord }: { ct: CutToday; lo
         <CutCardOrders />
       </div>
       {attention.length > 0 && <button type="button" class="row cut-held" data-testid="today-held" data-fab-keep onClick={() => openSheet('cut', 'today')}><span class={attention.some((l) => l.state === 'from' || l.rei !== undefined) ? 'badge blocked' : 'badge unsigned'}>{tn('ui.today.holdUnknown', attention.length)}</span><span aria-hidden="true" class="chev" /></button>}
+      {cards}
       {actions}
       {ct.noPlanting.length > 0 && <p class="muted cut-empty" data-testid="cut-empty">{emptyLine}</p>}
       <LoadsLine rows={loadRows} />
@@ -231,6 +232,24 @@ export function Today() {
       )}
     </>
   );
+  // rk-1 (4c): as in the drawing, the re-entry, wait and register cards follow the cut card (before the record button); without a cut block they stay right under the weather
+  const safetyCards = condShown && (
+    <section class="cond cond-cards" data-testid="today-cards">
+      {rei.length > 0 && (
+        <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
+          {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state} data-tag={t('ui.today.tag.rei')}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
+        </div>
+      )}
+      {urgent && (
+        <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep data-tag={t('ui.today.tag.wait')} aria-label={t('today.urgent')}>
+          <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
+          <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
+          <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
+        </div>
+      )}
+      {!readFailed && <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />}
+    </section>
+  );
   return (
     <section class="today">
       <AppBar heading={t('today.title')}
@@ -259,25 +278,12 @@ export function Today() {
         <section class="cond" data-testid="conditions" aria-label={t('today.weather')}>
           <button type="button" class="cond-title" data-testid="weather-open" onClick={() => openSheet('weather', 'farm')}><span class="sr-only">{t('today.weather')}</span><span aria-hidden="true" class="chev" /></button>
           <WeatherStrip perParcel={[...weatherOf.values()]} />
-          {rei.length > 0 && (
-            <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-              {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state} data-tag={t('ui.today.tag.rei')}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
-            </div>
-          )}
-          {urgent && (
-            <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep data-tag={t('ui.today.tag.wait')} aria-label={t('today.urgent')}>
-              <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
-              <strong>{urgent.state === 'unknown' ? t('today.urgent.unknown', { parcel: text(urgent.p.name) }) : t('today.urgent.wait', { d: formatDate(athensDayOfInstant(urgent.at)), crop: urgent.crops.split(', ')[0] ?? '', parcel: text(urgent.p.name) })}</strong>
-              <button type="button" class="btn quiet" data-testid="urgent-action" onClick={() => { const id = urgentPlanting(urgent.p); if (id) openSheet('wait', id); else setHistory(true); }}>{t('today.urgent.action')}</button>
-            </div>
-          )}
-          {!readFailed && <TodayRegister data={{ sprays: sprays.rows ?? [], links: links.rows ?? [], plantings: plantings.rows ?? [], parcels: parcels.rows ?? [], crops: crops.rows ?? [], products: products.rows ?? [], workers: workers.rows ?? [], lots: lots.rows ?? [] }} />}
         </section>
       )}
       {!sprayRead && <p class="muted" role="status" data-testid="today-loading">{t('ui.loading')}</p>}
       {loaded && holdsRead && has
-        ? <CutTodaySection ct={ct} actions={actions(true)} onRecord={recordHarvest} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />
-        : actions(false)}
+        ? <CutTodaySection ct={ct} cards={safetyCards} actions={actions(true)} onRecord={recordHarvest} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />
+        : <>{safetyCards}{actions(false)}</>}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
       {loaded && has && (
         <div class="cut-head jobs-head" data-testid="jobs-head">
