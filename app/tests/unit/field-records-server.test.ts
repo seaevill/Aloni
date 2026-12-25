@@ -3,7 +3,7 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { DEMO_FARM_ID } from '../../src/config';
 import { addCut, loadCuts, removeCut } from '../../src/cuts/cuts';
-import { addWork, loadWork, removeWork } from '../../src/fieldwork/fieldwork';
+import { addWork, loadWork, removeWork, restoreWork } from '../../src/fieldwork/fieldwork';
 import { cutRow, workRow } from '../../src/fieldwork/server-rows';
 import { serverFieldOf } from '../../src/owner-records/mode';
 import { putLocal } from '../../src/repo';
@@ -67,6 +67,35 @@ describe('SQL 0042 field records (owner only), dormant until the readiness card 
     const out = { parcels_extra: ['kaek'], field_cuts: [...cut, 'actor_id', 'device_id'].sort(), field_work: [...work, 'actor_id', 'device_id'].sort() };
     if (process.env.UPDATE_CONTRACT) writeFileSync(PENDING, `${JSON.stringify(out, null, 1)}\n`);
     expect(JSON.parse(readFileSync(PENDING, 'utf8'))).toEqual(out);
+  });
+});
+
+describe('hata-186: undo of a removed work record', () => {
+  it('server mode: the tombstone is never lifted; the same facts come back as ONE new row, however often undo runs', async () => {
+    const db = await newDb();
+    await putLocal(db, READINESS_KEY, { migration: '0042' });
+    const rec = await addWork(db, F, { parcel_id: 'p', kind: 'fertilise', day: '2026-11-20', n_form: 'urea', n_kg_per_str: '4,5' }, 'w1', '2026-11-25', { rain: 2 });
+    await removeWork(db, F, 'w1');
+    await restoreWork(db, F, rec, 'w2');
+    await restoreWork(db, F, rec, 'w2');
+    expect(await db.field_work.get('w1')).toMatchObject({ deleted_at: expect.any(String) });
+    expect(await loadWork(db, F)).toEqual([{ ...rec, id: 'w2' }]);
+    expect(await db.field_work.count()).toBe(2);
+  });
+  it('server mode: a record that was not removed is never copied', async () => {
+    const db = await newDb();
+    await putLocal(db, READINESS_KEY, { migration: '0042' });
+    const rec = await addWork(db, F, { parcel_id: 'p', kind: 'irrigate', day: '2026-11-20', minutes: '60' }, 'w1', '2026-11-25');
+    await restoreWork(db, F, rec, 'w2');
+    expect(await db.field_work.count()).toBe(1);
+  });
+  it('phone only: the same record returns once', async () => {
+    const db = await newDb();
+    const rec = await addWork(db, F, { parcel_id: 'p', kind: 'irrigate', day: '2026-11-20', minutes: '60' }, 'w1', '2026-11-25');
+    await removeWork(db, F, 'w1');
+    await restoreWork(db, F, rec, 'w2');
+    await restoreWork(db, F, rec, 'w2');
+    expect(await loadWork(db, F)).toEqual([rec]);
   });
 });
 

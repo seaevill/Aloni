@@ -73,6 +73,18 @@ export async function removeWork(db: AppDB, farm: string, id: string): Promise<v
   }
   await putLocal(db, key(farm), (await localWork(db, farm)).filter((w) => w.id !== id));
 }
+/** Undo of `removeWork` (hata-186). A server tombstone is never lifted: the same facts go up as ONE new row with the given id, so a repeated undo adds nothing. A phone record simply returns. */
+export async function restoreWork(db: AppDB, farm: string, w: Work, newId: string): Promise<void> {
+  if (await serverFieldOn(db, farm)) {
+    const row = await db.field_work.get(w.id);
+    if (row) {
+      if (row.deleted_at && !(await db.field_work.get(newId))) await put(db, 'field_work', ownRow({ ...w, id: newId }, farm, new Date().toISOString()), 'insert');
+      return;
+    }
+  }
+  const list = await localWork(db, farm);
+  if (!list.some((x) => x.id === w.id)) await putLocal(db, key(farm), [...list, w]);
+}
 /** The known values of the stored weather of that day; nothing when the day has none (nothing is invented). */
 export function snapshotOf(days: readonly Day[], day: string): Snapshot | undefined {
   const d = days.find((x) => x.date === day);

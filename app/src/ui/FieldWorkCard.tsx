@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'preact/hooks';
 import { SheetActions } from './ds';
-import { activeFarm, db } from '../db';
+import { activeFarm, dataVersion, db } from '../db';
 import { formatDate, t } from '../i18n';
 import { formatQty } from '../i18n/format';
 import { athensToday } from '../plantings/planting';
 import { SaveFailed } from './SaveFailed';
 import { InvalidInput } from '../records/invalid';
 import { useSubmit } from './useSubmit';
-import { addWork, loadWork, removeWork, snapshotOf, type Snapshot, type Work } from '../fieldwork/fieldwork';
+import { showUndo } from './Toast';
+import { addWork, loadWork, removeWork, restoreWork, snapshotOf, type Snapshot, type Work } from '../fieldwork/fieldwork';
 import type { Day } from '../weather/strip';
 import { weatherLine } from '../weather/line';
 import './fieldwork.css';
@@ -27,7 +28,7 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
   const [all, setAll] = useState<Work[]>([]); const [kind, setKind] = useState<'fertilise' | 'irrigate'>(); const [bad, setBad] = useState(false);
   const [day, setDay] = useState(today); const [nForm, setNForm] = useState(''); const [nKg, setNKg] = useState(''); const [minutes, setMinutes] = useState(''); const [m3, setM3] = useState('');
   const load = async () => { const stored = await loadWork(db, farm); setAll(stored); onChange?.(stored); };
-  useEffect(() => { void load(); }, [farm]);
+  useEffect(() => { void load(); }, [farm, dataVersion.value]);
   // hata-143l: once the write has landed a refused RE-READ is not «failed» (a retry would add a second record with a new id): show what was stored, the records we had plus / minus this one
   const reloadAfter = async (shown: (cur: Work[]) => Work[]) => { try { await load(); } catch { const next = shown(all); setAll(next); onChange?.(next); } };
   const mine = all.filter((w) => w.parcel_id === parcelId).sort((a, b) => b.day.localeCompare(a.day)).slice(0, MAX_SHOWN);
@@ -39,6 +40,13 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
     setBad(false); setKind(undefined);
     await reloadAfter((cur) => [...cur, rec]);
   };
+  // hata-186: undo instead of a confirm dialog; dataVersion also reaches a card opened again within the 5 s
+  const remove = async (w: Work) => {
+    await removeWork(db, farm, w.id);
+    const restoreId = crypto.randomUUID();
+    showUndo(`${t('ui.work.remove')}: ${lineOf(w)} · ${formatDate(w.day)}`, async () => { await restoreWork(db, farm, w, restoreId); dataVersion.value++; });
+    await reloadAfter((cur) => cur.filter((x) => x.id !== w.id));
+  };
   const errorText = t(kind === 'fertilise' ? 'ui.work.err.fertilise' : 'ui.work.err.irrigate');
   return (
     <section class="card fieldwork" data-testid="fieldwork">
@@ -49,7 +57,7 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
           <strong>{formatDate(w.day)}</strong>
           <span>{lineOf(w)}</span>
           <small data-testid="work-wx">{weatherLine(w.weather).split(/(\d+–\d+)/).map((part, i) => (i % 2 ? <span class="work-range">{part}</span> : part))}</small>
-          <button type="button" class="btn quiet" data-testid="work-remove" disabled={busy} onClick={() => void submit(async () => { await removeWork(db, farm, w.id); await reloadAfter((cur) => cur.filter((x) => x.id !== w.id)); })}>{t('ui.work.remove')}</button>
+          <button type="button" class="btn quiet" data-testid="work-remove" disabled={busy} onClick={() => void submit(() => remove(w))}>{t('ui.work.remove')}</button>
         </div>
       ))}
       <SaveFailed failed={failed} />
