@@ -119,6 +119,8 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 .btn.register-cause-head { font-size:min(var(--fs-row), 7vw); min-width:0; overflow-wrap:anywhere; }
 /* hata-181d: at 200 % text an active ingredient name on the field page is wider than the card of a narrow phone and was cut inside the word. Only there do these two lines stop growing; at normal text size 8vw (25.6 px at 320 px) is above their size. */
 .parcel-head [data-testid="detail-key-spray"], .parcel-timeline .card[data-kind="spray"] { font-size:min(1em, 8vw); }
+/* hata-181e: at large text the field name was wider than the card of a phone and was cut off. It stops growing at 11vw (35.2 px at 320 px; 28 px at normal size, unchanged). */
+.parcel-head-name h1 { font-size:min(var(--fs-30), 11vw); }
 /* hata-180: at large text the three year sums go one under the other (three columns broke words apart), and the ΚΑΕΚ number / «not entered» takes its own row (a long title left it no room). */
 .yearcmp, .kaek { container-type:inline-size; }
 @container (max-width:14rem) {
