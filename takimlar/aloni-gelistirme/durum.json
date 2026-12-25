@@ -224,6 +224,21 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak). Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-25",
+        "sonuc": "#1439 birleşti (74f3d16e; bekçi ONAY 48316fe9, CI 10/10, Codex temiz): saha işi silinince bildirim «Διαγράφηκε.» diyor (hazır ui.removed); büyük yazıda «Αναίρεση» düğmesinden taşmıyor, sığmazsa alt satıra iniyor; normal yazıda bildirim yüksekliği aynı. 3. madde hata-187b'de. iPhone'da denenmedi.",
+        "pr": 1439
+      }
+    },
+    {
+      "id": "hata-187b",
+      "baslik": "[Küçük hata, hata-187'nin 3. maddesi; koddan okundu, testle gösterilmedi] Tarla sayfasındaki saha işi listesi yalnız güne göre sıralı ve 5 kayıt gösteriyor (app/src/ui/FieldWorkCard.tsx): aynı gün birden çok kayıt varsa «Αναίρεση» ile dönen kayıt yer değiştirebilir, 5'ten fazlaysa listede görünmeyebilir. Önce kırmızı test (aynı gün 6 kayıt, ilkini sil, geri al, görünür mü). Yeni metin yok.",
+      "kaynak": "hata-187 (2026-12-25), bekçi #1437 notu",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-187 ile aynı dayanak). Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
@@ -6719,6 +6734,24 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
+    },
+    {
+      "id": "hata-187c",
+      "baslik": "[Küçük hata, bekçi #1439 notları] #1439'un bildirim CSS'i bütün geri-al bildirimlerine uygulanıyor: (1) Güneş modu yazısında (%112,5), 320 px, el: planting.archived, product.archived ve workers.archived bildirimleri 88'den 125 px'e, «saved+where» örneği 158'den 194 px'e çıkıyor (main'de bu boyutta taşma yoktu; eklenen yan iç boşluk düğmeyi 96'dan 109 px'e genişletip alt satıra itiyor). (2) %200'de bildirim 145–352 px yüksek; sayfanın büyük kısmı 5 sn örtülüyor. (3) İşçi görünümü bildirimi büyük yazıda ölçülmedi. Önce kırmızı test: %112,5'te 320 px'te bu üç bildirimin yüksekliği main ile aynı; %125–200'de düğme taşması 0 kalır. Yeni metin yok.",
+      "kaynak": "bekçi #1439 notları (2026-12-25)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada"
+    },
+    {
+      "id": "q-3f",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-175-bar-title-200.spec.ts:40 ara sıra düşüyor: #1413 (WebKit), #1428 (yerel), #1438 (CI, yeniden denemeyle birlikte iki kez; yeniden çalıştırınca geçti). Nedenini bul (bekleme koşulu mu, yazı tipi yüklenmesi mi) ve testi hiçbir beklentiyi gevşetmeden kararlı yap; atlama/karantina yok.",
+      "kaynak": "sağ kol, CI gözlemi (2026-12-25)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "test",
+      "durum": "sirada"
     }
   ],
   "biten": [
@@ -7072,7 +7105,10 @@
     "2026-12-24 · hata-173 (Bora): yarım kalan tank karışımında «Ο ψεκασμός καταγράφηκε.» altında yalnız kaydedilen ürünlerin adları görünüyor (yeni cümle yok). «Yalnız bu ürünler kaydedildi» gibi bir cümle istenirse metin Bora'nın kararı. Bora'ya sohbette soruldu.",
     "2026-12-24 · lp-17 (Bora): giriş e-postası için (1) sağlayıcı — öneri Brevo, fiyatı sitesinde doğrula; Mailjet AB veri konumu doğrulanmadan seçilmesin; (2) gönderen alan adı — ad hâlâ geçici; (3) yeni kayıt açık kalsın mı — öneri açık. Supabase'de CAPTCHA açılmasın. Bora'ya sohbette soruldu.",
     "2026-12-25 · rk-1 / hata-185 (Bora): #1426 ile kart sırası çizime göre değişti; büyük yazıda (%125) ve 320×568'de yeniden giriş kartı ilk ekrandan çıkıyor. Soru: büyük yazı açıkken yeniden giriş kartı «Κοπή σήμερα»nın üstüne çıksın mı, yoksa çizimdeki sıra mı kalsın? Ayrıca bilgi: «today.rei-today» yükseklik bütçesi 260 → 449 yükseltildi, Bora'ya sohbette söylendi (geri alınabilir). Bora'ya sohbette soruldu.",
-    "2026-12-25 · rk-1 4d-1 #1428 (Bora): bekçi iki kez RED verdi (1. tur 823b6c82: «Καλημέρα» çubuğu iki satıra sardı; 2. tur 9398df34: yalnız DECISIONS'taki «79 of 144», doğrusu «79 of 288»; kod temiz). bekçi kurallar.md:27 üçüncü çağrıda karar vermeyi yasaklıyor, bu yüzden birleşemez. Soru: (a) sayı düzeltilip bekçi bu bir kez daha baksın mı (öneri), (b) PR kapansın mı? Bora'ya sohbette soruldu."
+    "2026-12-25 · rk-1 4d-1 #1428 (Bora): bekçi iki kez RED verdi (1. tur 823b6c82: «Καλημέρα» çubuğu iki satıra sardı; 2. tur 9398df34: yalnız DECISIONS'taki «79 of 144», doğrusu «79 of 288»; kod temiz). bekçi kurallar.md:27 üçüncü çağrıda karar vermeyi yasaklıyor, bu yüzden birleşemez. Soru: (a) sayı düzeltilip bekçi bu bir kez daha baksın mı (öneri), (b) PR kapansın mı? Bora'ya sohbette soruldu.",
+    "2026-12-25 · rk-1 «Καλημέρα» yeri (Bora): bar iki satıra sarınca selam çıkarıldı. Seçenek: koyu başlıkta hava kutularının üstünde ayrı bir satır, bar «Σήμερα» kalır; sayfa biraz uzar. Bora'ya sohbette soruldu.",
+    "2026-12-25 · rk-1 «Σημερινές δουλειές» başlığı (Bora): çizimdeki başlık ~34 px ekliyor ve iki ekran yüksekliği bütçesini aşıyor. Eklensin mi (bütçeler büyür) yoksa çizimden ayrılınsın mı? Bora'ya sohbette soruldu.",
+    "2026-12-25 · rk-1 Türkçe «Kaydet» (Bora): Σήμερα kartındaki kayıt düğmesinin Türkçesi yeterince açık mı? Bora'ya sohbette soruldu."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
@@ -7081,8 +7117,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "hata-186",
-    "sonuc": "#1437 birleşti (bda39ff0): bekçi ONAY 20d0c580, CI 10/10, Codex temiz."
+    "is": "hata-187",
+    "sonuc": "#1439 birleşti (74f3d16e); bekçi ONAY, CI 10/10, Codex temiz."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

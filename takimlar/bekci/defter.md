@@ -419,3 +419,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-25 (#1435) 'Bu madde önizleme değil' diyen okumada tek paragrafa güvenme: birleştirme adımının kendi koşulunu, daha yeni karar satırlarını ve aynı türdeki eski PR'ların nasıl açıldığını karşılaştır.
 - 2026-12-25 (#1437) 'Yeni metin yok' diyen geri-al mesajında öteki showUndo çağrılarının hazır sözünü ara (ui.removed); toast metni uzayınca %125-200 yazıda «Αναίρεση» düğmesinin scrollWidth taşmasını kısa metinle karşılaştırarak ölç.
 - 2026-12-25 (#1436) Kayıt PR'ı açık bir iş PR'ının dokunduğu dosyaları değiştiriyorsa çakışmayı `git merge-tree` ile dene ve çözümde hangi değerin kalacağını yaz.
+- 2026-12-25 (#1438) Bir madde 'bora-bekliyor' yapıldıysa notta sayılan her sorunun bekleyen_kararlar'da karşılığı var mı tek tek ara.
+- 2026-12-25 (#1439) Ortak bir bileşenin CSS'ini değiştiren PR'da (bildirim) yalnız bildirilen metni ölçme: aynı bileşeni kullanan uzun metinleri de main ile %100, %112,5 ve %200'de yan yana ölç; taşma olmayan boyutta eklenen iç boşluk düğmeyi alt satıra itip kutuyu büyütebilir.
