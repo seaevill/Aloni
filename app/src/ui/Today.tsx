@@ -298,7 +298,7 @@ export function Today() {
             <details class="fold who-more" data-testid="today-who-more">
               <summary><span>{t('ui.wh.more', { n: doneJobs.length + doneToday.length })}</span><span aria-hidden="true" class="chev" /></summary>
               {doneJobs.length > 0 && <div data-testid="jobs-done">{doneJobs.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
-              {doneToday.length > 0 && <div class="card"><TodayDone records={doneToday} /></div>}
+              {doneToday.length > 0 && <div class="card done-card"><TodayDone records={doneToday} /></div>}
             </details>
           )}
           {ready && doneJobs.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}
