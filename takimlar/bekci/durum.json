@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-25",
   "son_denetim": {
-    "pr": "1441",
-    "sha": "74a7cda750b5405eab1819019b619fcd575c05a2",
-    "takim": "aloni-gelistirme (hata-187b)",
-    "karar": "ONAY; CI 10/10, Codex temiz; önce-kırmızı doğrulandı. Notlar hata-187d'de; karar PR yorumunda."
+    "pr": "1443",
+    "sha": "1b432c7a70b2c86e43c4fd501a6aa64a4e626dac",
+    "takim": "aloni-gelistirme (hata-181f 2. parça)",
+    "karar": "ONAY; CI 10/10, Codex temiz; spec main'de 13/13 kırmızı. Sekiz not PR yorumunda; hata-181f sırada (2b, A, B, C)."
   },
   "denetim_sayaci": {
-    "onay": 542,
+    "onay": 544,
     "red": 78
   }
 }
