@@ -183,7 +183,7 @@
       "onay": "Bora 2026-12-13 (sohbet, «KRİTİK KURUCU MÜDAHALESİ — PRODUCT RECOVERY MODE», tam metin docs/urun/2026-12-13-maraton/01-urun-kurtarma.md): «Ana ekran, siparişler, işçi ekranı, ilaçlama formu ve hasat formu ilk beş öncelikli ekran olacaktır.» «Mevcut tasarımı küçük CSS değişiklikleriyle sürekli yamamak yerine gerekli ekranlarda kapsamlı yeniden tasarım yapın.»",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-25",
@@ -198,7 +198,8 @@
       "not_2026_12_16": "2026-12-16: rk-1 sirada kalır; sonraki parça Bora'nın Yunanca metin cevabına bağlı. Cevap gelmeden yalnız mevcut metinle yapılabilecek parça kalmadı (sağ kolun okuması).",
       "yunanca_metin_onay": "Bora 2026-12-22 (sohbet, düğme cevabı, aynen): önce «Yazıları değiştir», sağ kolun önerilerinden sonra «Önerilerin hepsi». Onaylı metinler (el): (1) «Καλημέρα» (isimsiz selam; «Καλημέρα, Bora» yerine) (2) «Σημερινές δουλειές» («Τι κάνουμε σήμερα» yerine) (3) «Κίνδυνος ασθένειας» (aynı) (4) «Λίστα κοπής» (aynı) (5) «ελάχ. απόψε 1,5°» («απόψε 1,5°» yerine; sayı veriden gelir) (6) «φύλλα υγρά ~11 ώρες» («φύλλο υγρό ~11 ώρ.» yerine; sayı veriden gelir) (7) «Ενημερώστε τον πελάτη πριν την κοπή» («Πείτε το στον πελάτη πριν την κοπή» yerine) (8) «Γιατί;» (aynı) (9) dipnot «Οι κάρτες καιρού εμφανίζονται μόνο με κανόνες εγκεκριμένους από τον γεωπόνο» («…βγαίνουν μόνο με κανόνες που έχει εγκρίνει ο γεωπόνος» yerine). Bu onay yalnız metindir: hiçbir hava kuralını açmaz; 3, 5, 6 ve 9 imzasız [SET] kurallarla karar vermez, bildirim göndermez (CLAUDE.md güvenlik kuralı 3). tr/en karşılıkları geliştirici yazar, anlamı aynı tutar; Hintçe yok. || Bora 2026-12-22 (sağ kol iletti), aynen: «Çizimdeki gibi olsun» — ΚΟΠΗ ΣΗΜΕΡΑ kartı (hedef-2026-12-14/img/simera.png): çip «ΚΟΠΗ ΣΗΜΕΡΑ» + «{n} πελάτες»; başlık «{total} κλούβες · {free} από ελεύθερα χωράφια» (sayılar veriden, yarımlar ½); açıklama «{Crop} {qty} όχι σίγουρα: η {parcel} δεν έχει γνωστή αναμονή, στα {parcel} κανείς δεν μπαίνει έως {Day HH:MM}.» yalnız gerçek bekleme/bilinmeyen/REI verisinden, belirsiz yoksa cümle yazılmaz; düğmeler «Λίστα κοπής» (dolu) / «Καταγραφή» (çerçeveli). Son cümle çizimdeki değil, Bora'nın önceki seçimi: «Ενημερώστε τον πελάτη πριν την κοπή». Güvenlik kuralları değişmedi.",
       "not_2026_12_22": "2026-12-22: Bora (sohbet, aynen): «birde cloudflare üzerinden taslağı yüklemedin galiba yolladığın fotoğraf ve benim açtığım link ile hiç bir bağlantı yok». Sağ kol canlı siteyi (aloni.ormanbora.workers.dev, main ce8af75ab) 375 px'te Demo yükleyerek çekti ve çizimle yan yana koydu: yalnız üstteki koyu blok (başlık, tarih, Demo hapı, hava kutuları) çizime benziyor; altı hâlâ eski düzen («Άγνωστη αναμονή» kartı, ψεκασμός kayıt notu, iki büyük düğme, «Για κοπή σήμερα» 12 satırlık ekim listesi). Yeni telefonda ilk açılışta boş başlangıç ekranı çıkar; çizime benzeyen ekran ancak «Φόρτωση επίδειξης» ile görünür. Bora haklı. Sıradaki parça (öncelik): koyu bloğun altındaki eski düzen çizimdeki «Σημερινές δουλειές» kart listesine döner (ilk kart «ΚΟΠΗ ΣΗΜΕΡΑ» + «Λίστα κοπής» / «Καταγραφή»; sonra bekleme/REI ve hava kartları; dipnot). Kritik işlevler erişilebilir kalır (ψεκασμός ve συγκομιδή kaydı, αναμονή/REI uyarıları, «άγνωστο» durumları). Her parça birleşince sağ kol canlı siteden yeni yan yana resmi Bora'ya gönderir.",
-      "not_2026_12_22b": "2026-12-22 sağ kol (Bora'nın 22 Aralık hedefine göre, bkz. not_2026_12_22): Sıradaki parçalar Σήμερα'nın kendisini değiştirir, arada durmadan. 4b: koyu bloğun altında «Σημερινές δουλειές» başlığı ve ilk kart «ΚΟΠΗ ΣΗΜΕΡΑ» + «Λίστα κοπής» (mevcut «Κοπή σήμερα» penceresini açar) / «Καταγραφή» (hasat formu) düğmeleri; uzun ekim satırları Σήμερα'dan kalkar ve yalnız «Λίστα κοπής» arkasında kalır. Bu Bora'nın kararıdır (çizim hedef); ayrıca sorulmaz. dv-29 ilk ekran sözleşmesi «ilk ekranda bir kesim satırı» yerine «ilk ekranda ΚΟΠΗ ΣΗΜΕΡΑ kartı, sayısıyla» olarak güncellenir (aynı bilgi, yeni yer; sağ kolun okuması). Satırları okuyan testler gerekirse birden çok PR'a bölünür (her PR ≤450 satır); geç kayıt rozeti, elle etiket kaynağı satırı ve bekleme açıklaması pencerede de olmalı. 4c: bekleme/REI ve hava kartları kart listesine; 4d: dipnot (onaylı metin 9) ve «Καλημέρα». Kartın başlık/açıklama cümleleri: Bora 2026-12-22 «Çizimdeki gibi olsun» dedi (yunanca_metin_onay); yalnız «{free} από ελεύθερα χωράφια» sayısının tanımı bekleyen_kararlar'da açık, cevaba kadar bu sayı gösterilmez."
+      "not_2026_12_22b": "2026-12-22 sağ kol (Bora'nın 22 Aralık hedefine göre, bkz. not_2026_12_22): Sıradaki parçalar Σήμερα'nın kendisini değiştirir, arada durmadan. 4b: koyu bloğun altında «Σημερινές δουλειές» başlığı ve ilk kart «ΚΟΠΗ ΣΗΜΕΡΑ» + «Λίστα κοπής» (mevcut «Κοπή σήμερα» penceresini açar) / «Καταγραφή» (hasat formu) düğmeleri; uzun ekim satırları Σήμερα'dan kalkar ve yalnız «Λίστα κοπής» arkasında kalır. Bu Bora'nın kararıdır (çizim hedef); ayrıca sorulmaz. dv-29 ilk ekran sözleşmesi «ilk ekranda bir kesim satırı» yerine «ilk ekranda ΚΟΠΗ ΣΗΜΕΡΑ kartı, sayısıyla» olarak güncellenir (aynı bilgi, yeni yer; sağ kolun okuması). Satırları okuyan testler gerekirse birden çok PR'a bölünür (her PR ≤450 satır); geç kayıt rozeti, elle etiket kaynağı satırı ve bekleme açıklaması pencerede de olmalı. 4c: bekleme/REI ve hava kartları kart listesine; 4d: dipnot (onaylı metin 9) ve «Καλημέρα». Kartın başlık/açıklama cümleleri: Bora 2026-12-22 «Çizimdeki gibi olsun» dedi (yunanca_metin_onay); yalnız «{free} από ελεύθερα χωράφια» sayısının tanımı bekleyen_kararlar'da açık, cevaba kadar bu sayı gösterilmez.",
+      "not_2026_12_25": "2026-12-25 takım: kalan 4d parçaları Bora cevabı bekliyor (dipnot #1428: bekçi iki kez RED, bekleyen_kararlar; «Καλημέρα»nın yeri; «Σημερινές δουλειές» başlığı iki yükseklik bütçesini aşıyor, #1428 gövdesi). Bu yüzden sıradaki iş hata-186 alındı."
     },
     {
       "id": "hata-186",
@@ -207,10 +208,25 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak); kayıt bütünlüğü. Yeni metin gerekirse Bora'ya sorulur.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "tamam",
+      "deneme": 0,
+      "son_deneme": {
+        "tarih": "2026-12-25",
+        "sonuc": "#1437 birleşti (bda39ff0; bekçi ONAY 20d0c580, CI 10/10, Codex temiz): tarla sayfasındaki saha işi kaydında «Διαγραφή» artık 5 saniyelik «Αναίρεση» bildirimi gösteriyor; yeni metin ve veritabanı değişikliği yok. Sunucudaki silme izi kalıyor; geri alma aynı bilgilerle tek yeni satır ekliyor (çift dokunuş ikinci satır eklemiyor). 5 saniyeden sonra ekrandan geri getirme yok; diğer ekranlardaki «Διαγραφή» düğmeleri incelenmedi. Bekçi notları → hata-187.",
+        "pr": 1437
+      },
+      "oncelik": "2026-12-25 sağ kol: rk-1'in hemen arkasına alındı (onaysız silme, kayıt bütünlüğü; takım #1435 raporunda «daha acil olabilir» dedi)."
+    },
+    {
+      "id": "hata-187",
+      "baslik": "[Küçük hata, bekçi #1437 notları] Saha işi geri-al bildirimi: (1) metin «Διαγραφή: <kayıt>» buyruk gibi okunuyor (TR «Sil: Gübreleme …»), kullanıcı kaydın silinmediğini sanabilir; diğer showUndo çağrılarının kullandığı hazır `ui.removed` sözünü («Διαγράφηκε.» / «Silindi.») kullan, yeni metin yok. (2) Büyük yazıda «Αναίρεση» düğmesinin yazısı taşıyor (%125'te 4 px, %200'de 33 px; %200'de bildirim ~330 px yükseliyor; kısa metinle de %175–200'de taşma var). (3) Aynı günde birden çok kayıt varsa geri gelen kaydın sırası değişebilir; 5'ten fazla kayıtta listede görünmeyebilir — incele, gerekiyorsa ayrı parça. Önce kırmızı test: %125–200'de düğmenin scrollWidth ≤ clientWidth; metin ui.removed ile aynı.",
+      "kaynak": "bekçi #1437 notları (2026-12-25)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak). Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null,
-      "oncelik": "2026-12-25 sağ kol: rk-1'in hemen arkasına alındı (onaysız silme, kayıt bütünlüğü; takım #1435 raporunda «daha acil olabilir» dedi)."
+      "son_deneme": null
     },
     {
       "id": "hata-168",
@@ -7065,8 +7081,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "hata-166",
-    "sonuc": "#1435 açık, «[Önizleme]» yapıldı: bekçi ONAY yalnız kod (db4c52d8), Codex temiz; gosterim: true olduğu için Bora'nın görsel onayı bekleniyor (önce/sonra resmi Bora'ya gönderildi)."
+    "is": "hata-186",
+    "sonuc": "#1437 birleşti (bda39ff0): bekçi ONAY 20d0c580, CI 10/10, Codex temiz."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
