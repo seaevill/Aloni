@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-25",
   "son_denetim": {
-    "pr": "1433",
-    "sha": "4e7cf01cd1526cf357bea25cf5bfa652bcf4b6e0",
-    "takim": "aloni-gelistirme (hata-181f 1)",
-    "karar": "ONAY (1. tur). Metinler main ile aynı (490 durum), %100'de yerleşim aynı; yeni test main'de 12 kırmızı/1 yeşil; «Διαγραφή» 56–64 px, kendi kaydına 2 px, sonrakine 19 px + ayırıcı; sezon Demo'su gerçek ΚΑΕΚ bileşenini çiziyor; CI 10/10, Codex temiz. Notlar: Güneş'te 320/340 px'te «Διαγραφή» alta iniyor; Διαγραφή onaysız siliyor (→ hata-186); DECISIONS satırında eksik `|`. Ayrıca #1432 (181c8f4c) ONAY."
+    "pr": "1435",
+    "sha": "db4c52d83c802db67b3fdda60d647f0aa81720b8",
+    "takim": "aloni-gelistirme (hata-166)",
+    "karar": "ONAY yalnız kod; gorsel_onay olmadan birleşmez (gosterim: true, takımın «önizleme değil» okuması kabul edilmedi). Kırmızı kanıtı doğrulandı; app 1976, rules-core 231, hedefli e2e 117 geçti (Chromium); karar anında CI e2e sürüyordu; Codex temiz. Ayrıca #1434 (1489c5c7) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 534,
+    "onay": 536,
     "red": 78
   }
 }
