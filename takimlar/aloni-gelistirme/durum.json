@@ -4,12 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "rk-1",
-    "parca": "4c",
-    "pr": 1426,
-    "dal": "1225-rk-1-wait-cards"
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -192,7 +187,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-25",
-        "sonuc": "4c: #1426 açık: çizimdeki gibi «Κοπή σήμερα» kartı koyu bloğun hemen altında; yeniden giriş, bekleme ve arşiv kartları onun altında (yalnız sıra değişti). «today.rei-today» yükseklik bütçesi 260 → 449 (sayfa 1731 → 1723; Bora'ya ayrıca sorulmadı, geri alabilir). Bekçi, CI ve Codex bekliyor; birleşmedi. Kalan: 4d (başlık, dipnot, «Καλημέρα»).",
+        "sonuc": "4c: #1426 birleşti (f3d720bc; bekçi ONAY c1e630c9, CI 10/10, Codex temiz): çizimdeki gibi «Κοπή σήμερα» kartı koyu bloğun hemen altında; yeniden giriş, bekleme ve arşiv kartları onun altında (yalnız sıra değişti). «today.rei-today» yükseklik bütçesi 260 → 449 (sayfa 1731 → 1723); kural ihlali değil ama Bora'ya söylendi. Bekçi ölçümü: yeniden giriş kartı %100 yazıda 375×667 ve 320×667'de ilk ekranda tam; 320×568'de ve %125 yazıda (320/375×667) artık tam görünmüyor → hata-185. Kalan: 4d (başlık, dipnot, «Καλημέρα»).",
         "pr": 1426
       },
       "gosterim": true,
@@ -6645,6 +6640,17 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
+    },
+    {
+      "id": "hata-185",
+      "baslik": "[Küçük hata, bekçi #1426 notu; #1426'nın yan etkisi] «Σήμερα»da kart sırası çizime göre değişince yeniden giriş (REI) kartı büyük yazıda ve küçük ekranda ilk ekrandan çıktı (bekçi ölçümü, Demo sezon, Chromium): 320×568 %100'de kesik; 375×667 %125'te yalnız birkaç piksel; 320×667 %125'te hiç görünmüyor. Ayrıca 320×667 %100'de (ve Türkçe 375×667'de) bilinmeyen bekleme kartı sekme çubuğunun altında kalıyor. Daha dar çözüm önerisi: büyük yazı açıkken ya da ekran kısayken yeniden giriş kartını «Κοπή σήμερα»nın üstünde göster (normal boyda çizimdeki sıra kalsın); karar Bora'ya soruldu, cevap gelene kadar önce kırmızı testi yaz (main'de geçen, #1426 sonrasında kırmızı: 320×568, 375×667 ve 320×667'de %125'te kartın üst-alt kenarı sekme çubuğunun üstünde). Yeni metin yok.",
+      "kaynak": "bekçi #1426 notu (2026-12-25)",
+      "onay": "Güvenlik kuralı 2 (bekleme/yeniden giriş uyarısının görünürlüğü); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak). Sıra seçimi Bora'ya soruldu (2026-12-25).",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     }
   ],
   "biten": [
@@ -7006,7 +7012,7 @@
   "son_kosu": {
     "tarih": "2026-12-25",
     "is": "rk-1 (4c)",
-    "sonuc": "#1426 açık, bekçi, CI ve Codex bekliyor."
+    "sonuc": "#1426 birleşti (f3d720bc): bekçi ONAY c1e630c9, CI 10/10, Codex temiz."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

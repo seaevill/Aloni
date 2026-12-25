@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-25",
   "son_denetim": {
-    "pr": "1424",
-    "sha": "86048e50a7b7c2bc09916836ad3bbaa101437cd5",
-    "takim": "aloni-gelistirme (rk-1 4b-7)",
-    "karar": "ONAY (1. tur). «Seçenek b» uygulandı; yalnız dört screen-heights anahtarı ölçülen değere; Chromium büyümesi +49/+50; WebKit +62 bütçe farkı büyüme değil (eski bütçe ~12 px geride). Ekim seçilmiyor, hasat formu değişmedi; büyük yazı testleri eski düzende 6 kırmızı. CI 10/10, Codex temiz. Ayrıca #1423 RED 5f323e03 ve ONAY 585f8d60."
+    "pr": "1426",
+    "sha": "c1e630c9370a9adef1cab2c3a6f09a92582d1b20",
+    "takim": "aloni-gelistirme (rk-1 4c)",
+    "karar": "ONAY (1. tur). Yalnız sıra değişti, çizimle uyuşuyor; CI 10/10, Codex temiz; 376 e2e ve birim testleri yerelde geçti. today.rei-today 260 → 449 kurala aykırı değil ama Bora'ya açıkça söylenmeli (rk-1 kaydındaki «bütçeler gevşemez» ile gerilimli). Not: 375/320×667'de %125 yazıda ve 320×568'de yeniden giriş kartı artık ilk ekranda tam görünmüyor (→ hata-185). Ayrıca #1425 (8fc7a573) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 526,
+    "onay": 528,
     "red": 76
   }
 }
