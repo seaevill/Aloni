@@ -217,9 +217,10 @@ button.card.cutline { display:grid; grid-template-columns:var(--tile-sm) minmax(
 .cut-card .cut-count { padding-block:0; border-block:var(--sp-4) solid transparent; background-clip:padding-box; }   /* the 56 px target stays; the dark fill is 48 px, so it has air inside a card that may not grow (first screen, the «＋» walk) */
 .cut-card .cut-count strong { font-size:var(--fs-20); }   /* air inside the 48 px fill too */
 /* rk-1 (4b-7): «Λίστα κοπής» and «Καταγραφή» side by side under the text, as drawn. The outlined one has the same 56 px target and 48 px drawn height as the dark one. */
-.cut-buttons { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--sp-8); flex-basis:100%; padding-top:var(--sp-10); }   /* the top padding keeps the buttons under the tag */
-.cut-card .cut-buttons .cut-count { margin:0; min-width:0; }
-.cut-record { min-width:0; min-height:var(--tap); padding:0 var(--sp-8); border:0; border-block:var(--sp-4) solid transparent; border-radius:var(--r-md); background:var(--card); background-clip:padding-box; box-shadow:inset 0 0 0 var(--bw-1) var(--line); font:inherit; font-size:var(--fs-16); font-weight:700; color:var(--fg); overflow-wrap:anywhere; }
+.cut-buttons { display:flex; flex-wrap:wrap; gap:var(--sp-8); flex-basis:100%; padding-top:var(--sp-10); }   /* the top padding keeps the buttons under the tag */
+.cut-buttons > button { flex:1 1 0; overflow-wrap:normal; }   /* equal halves while both labels fit; at large text one button per row (min-content below), a label is never cut inside a word */
+.cut-card .cut-buttons .cut-count { margin:0; min-width:min-content; }
+.cut-record { min-width:min-content; min-height:var(--tap); padding:0 var(--sp-8); border:0; border-block:var(--sp-4) solid transparent; border-radius:var(--r-md); background:var(--card); background-clip:padding-box; box-shadow:inset 0 0 0 var(--bw-1) var(--line); font:inherit; font-size:var(--fs-16); font-weight:700; color:var(--fg); }
 html[data-sun] .cut-record { box-shadow:inset 0 0 0 var(--bw-2) var(--fg); }
 .cut-card::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--green); color:var(--white); }
 /* rk-1 (4b-5): today's ordered crates, a pill on the card's TOP edge, over the button column. It stays in the flow (large text pushes the button down, never covers it) and adds about 1 px (screen-heights: WebKit's «today.job-open» had 4 px of room). */

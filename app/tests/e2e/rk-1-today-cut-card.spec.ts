@@ -222,3 +222,34 @@ for (const width of [320, 375, 430]) {
     await expect(page.getByTestId('harvest-chosen'), 'the card button never picks a planting for the grower').toHaveCount(0);
   });
 }
+
+// rk-1 (4b-7): two buttons side by side only while both labels fit. At large text they stand one under the other; a label is never cut inside a word.
+for (const lang of ['el', 'tr', 'en']) for (const sun of [false, true]) {
+  test(`${lang}${sun ? ', Daylight mode' : ''}: at 112.5–200 % text the card's two buttons keep their words whole`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
+    await page.emulateMedia({ reducedMotion: 'reduce' });
+    await demoSeason(page, 375);
+    if (sun) await page.evaluate(() => { document.documentElement.dataset.sun = ''; });
+    for (const size of [100, 112.5, 125, 150, 175, 200]) for (const width of [320, 375, 390, 430]) {
+      await page.setViewportSize({ width, height: 812 });
+      await page.evaluate((p) => { document.documentElement.style.fontSize = `${document.documentElement.dataset.sun === undefined ? p : p * 1.125}%`; }, size);
+      const broken = () => page.evaluate(() => {
+        const out: string[] = [];
+        for (const el of document.querySelectorAll('[data-testid=cut-head] button')) {
+          const edge = el.getBoundingClientRect().right + 0.5;
+          const walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+          for (let node = walk.nextNode() as Text | null; node; node = walk.nextNode() as Text | null) for (const m of node.data.matchAll(/[^\s\-–]+/g)) {
+            const range = document.createRange(); range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
+            const rects = [...range.getClientRects()].filter((r) => r.width > 0.5);
+            if (new Set(rects.map((r) => Math.round(r.top / 8))).size > 1) out.push(`split «${m[0]}»`);
+            if (rects.some((r) => r.right > edge)) out.push(`past «${m[0]}»`);
+          }
+        }
+        if (document.documentElement.scrollWidth > innerWidth) out.push('sideways');
+        return out;
+      });
+      await expect.soft.poll(broken, { message: `${size} % ${width}`, timeout: 2000 }).toEqual([]);
+    }
+  });
+}
