@@ -132,6 +132,18 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 .card.yield [data-testid="water-recorded"], .card.yield [data-testid="yield-unknown"] { font-size:min(1em, 7.5vw); }
 .work-range { white-space:nowrap; }   /* «3–17» in the weather line of a record: no line break after the dash */
 .kaek-num { font-size:min(1em, 7vw); }
+/* hata-181f (3): at large text a crop's page broke words apart. The name goes under the drawing when its longest word does not fit beside it; the name, the status chip, the wait line and the last spraying stop growing before a word is wider than its box; in a narrow card (15rem or less: 125 % text on a 320 px phone already needs it) the chip line takes the full width under the drawing. At normal text size no limit is reached and nothing moves. */
+.detail .crop-detail-hero { container-type:inline-size; flex-wrap:wrap; }
+.detail .crop-detail-name { flex:1 1 0; min-width:min-content; max-width:max-content; }
+.detail .crop-detail-hero .ds-title { font-size:min(var(--fs-title), 15cqi); overflow-wrap:break-word; }
+.detail .crop-planting-row { container-type:inline-size; }
+.detail .crop-planting-wait { font-size:min(var(--fs-14), 8cqi); overflow-wrap:break-word; }
+.detail .crop-planting-head .ds-chip { font-size:min(var(--fs-meta), 6.5cqi); }
+.detail [data-testid="detail-lastspray"] { font-size:min(1em, 8vw); }
+@container (max-width:15rem) {
+  .detail .crop-planting-text .planting-art { grid-row:1; }
+  .detail .crop-planting-head, .detail .crop-planting-line { grid-column:1 / -1; }
+}
 /* hata-181f (2): at large text «Ρυθμίσεις και σύνδεση» cut long words. The two choice buttons go one under the other in a narrow card, a rule's state goes under its name when both do not fit, and words stop growing before they are wider than their card. At normal text size no size limit is reached; a rule name that was split there (320–375 px) now keeps its word and the state goes under it. */
 .more-v2 .ds-appbar-strip + h1 { font-size:min(var(--t-title), 16vw); }
 .more-v2 .ds-card { container-type:inline-size; }
