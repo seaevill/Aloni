@@ -4,10 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "hata-181e",
-    "pr": 1431
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -6634,11 +6631,11 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-25",
-        "sonuc": "PR #1431 açık, bekçi ve CI bekliyor. Yerel Chromium: birim 1976+231; e2e 1565 geçti, 1 düştü (dv-38c-crop-visual.spec.ts:15, satır beklemeden sayıyor; tek başına 3 tekrarda geçti).",
+        "sonuc": "1. parça birleşti (#1431, 4e45c5e4; bekçi ONAY 3dfdd7e6, CI 10/10, Codex temiz): büyük yazıda tarla sayfası başlığındaki tarla adı artık kart kenarında kesilmiyor (11vw sınırı tokens.css; main'de 48 durumda kesik, dalda 0); %100 main ile aynı. Bekçi notları: kesilen Demo tarlası «Πάχη Παραλιακό» (kuyruktaki «Παραλιακός Κάμπος» adı yanlıştı); Güneş %112,5 320 px'te 35,4→35,2 px; Güneş %200'de ad satır metninden 0,8 px küçük. Kalanlar hata-181f'de.",
         "pr": 1431
       }
     },
@@ -6678,7 +6675,7 @@
     },
     {
       "id": "hata-185",
-      "baslik": "[Küçük hata, bekçi #1426 notu; #1426'nın yan etkisi] «Σήμερα»da kart sırası çizime göre değişince yeniden giriş (REI) kartı büyük yazıda ve küçük ekranda ilk ekrandan çıktı (bekçi ölçümü, Demo sezon, Chromium): 320×568 %100'de kesik; 375×667 %125'te yalnız birkaç piksel; 320×667 %125'te hiç görünmüyor. Ayrıca 320×667 %100'de (ve Türkçe 375×667'de) bilinmeyen bekleme kartı sekme çubuğunun altında kalıyor. Daha dar çözüm önerisi: büyük yazı açıkken ya da ekran kısayken yeniden giriş kartını «Κοπή σήμερα»nın üstünde göster (normal boyda çizimdeki sıra kalsın); karar Bora'ya soruldu, cevap gelene kadar önce kırmızı testi yaz (91c4363d'de (#1426 öncesi) geçen, #1426 sonrasında kırmızı; 320×568 yalnız %100'de ölçüldü, %125'teki eski hali ölçülmedi: 320×568, 375×667 ve 320×667'de %125'te kartın üst-alt kenarı sekme çubuğunun üstünde). Yeni metin yok.",
+      "baslik": "[Küçük hata, bekçi #1426 notu; #1426'nın yan etkisi] «Σήμερα»da kart sırası çizime göre değişince yeniden giriş (REI) kartı büyük yazıda ve küçük ekranda ilk ekrandan çıktı (bekçi ölçümü, Demo sezon, Chromium): 320×568 %100'de kesik; 375×667 %125'te yalnız birkaç piksel; 320×667 %125'te hiç görünmüyor. Ayrıca 320×667 %100'de (ve Türkçe 375×667'de) bilinmeyen bekleme kartı sekme çubuğunun altında kalıyor. Daha dar çözüm önerisi: büyük yazı açıkken ya da ekran kısayken yeniden giriş kartını «Κοπή σήμερα»nın üstünde göster (normal boyda çizimdeki sıra kalsın); karar Bora'ya soruldu, cevap gelene kadar önce kırmızı testi yaz (91c4363d'de (#1426 öncesi) geçen, #1426 sonrasında kırmızı; 320×568 yalnız %100'de ölçüldü, %125'teki eski hali ölçülmedi: 320×568'de %100'de, 375×667 ve 320×667'de %125'te kartın üst-alt kenarı sekme çubuğunun üstünde). Yeni metin yok.",
       "kaynak": "bekçi #1426 notu (2026-12-25)",
       "onay": "Güvenlik kuralı 2 (bekleme/yeniden giriş uyarısının görünürlüğü); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak). Sıra seçimi Bora'ya soruldu (2026-12-25).",
       "sahip": "aloni-gelistirme",
@@ -7048,8 +7045,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "hata-181e (1. parça)",
-    "sonuc": "PR #1431 açık, bekçi ve CI bekliyor."
+    "is": "hata-181e (1)",
+    "sonuc": "#1431 birleşti (4e45c5e4): bekçi ONAY 3dfdd7e6, CI 10/10, Codex temiz."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
