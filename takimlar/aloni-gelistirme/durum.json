@@ -1,10 +1,15 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-24",
+  "guncelleme": "2026-12-25",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "rk-1",
+    "parca": "4b-7",
+    "pr": 1424,
+    "dal": "1225-rk-1-card-record"
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -186,9 +191,9 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-23",
-        "sonuc": "4b-7 (karttaki «Καταγραφή») yazıldı, birleştirilemez: dal 1223-rk-1-card-record (PR açılmadı). Kart çizimdeki gibi oldu ama Σήμερα ~50 px uzuyor; screen-heights 4 ölçüde bütçeyi aşıyor (yerel Chromium: today.height 1731 > 1680, job-open 864 > 813, loads-line 777 > 726, history-open 1497 > 1446) ve bütçeler gevşemez. Soru bekleyen_kararlar'da. Cevap gelince dal main'e alınıp sürdürülür. 2026-12-24: Bora seçenek (b)'yi seçti (sohbet, aynen: «Seçenek b»): «Καταγραφή» karta konur, «Νέος ψεκασμός» kalır, Σήμερα'nın ~50 px uzamasına bir kez izin verilir. Sıradaki adım: dal 1223-rk-1-card-record main'e alınır; screen-heights bütçeleri (today.height, job-open, loads-line, history-open ve WebKit karşılıkları) ölçülen yeni değere gerekçeli DECISIONS satırıyla bir kez yükseltilir; başka hiçbir bütçe gevşemez.",
-        "pr": null
+        "tarih": "2026-12-25",
+        "sonuc": "4b-7: #1424 açık (Bora «Seçenek b»): «Καταγραφή» «Κοπή σήμερα» kartında, altta yalnız «Νέος ψεκασμός»; büyük yazıda iki düğme alt alta. Σήμερα 375 px'te 1682 → 1731 px; dört yükseklik bütçesi bir kez yükseltildi (Chromium ve CI WebKit ölçümü). Bekçi, CI ve Codex bekliyor; birleşmedi.",
+        "pr": 1424
       },
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
@@ -7000,8 +7005,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "hata-184",
-    "sonuc": "#1422 birleşti (c57ee87c, head 5d758f68) bekçi 2. turda ONAY (1. tur RED: Güneş %106–112,5 375–396 px hava kutuları 3+1, kayıt eksikti)."
+    "is": "rk-1 (4b-7)",
+    "sonuc": "#1424 açık, bekçi, CI ve Codex bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
