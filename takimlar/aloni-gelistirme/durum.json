@@ -4,7 +4,10 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-181f",
+    "pr": 1443
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -6697,12 +6700,12 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
+      "durum": "pr-acik",
+      "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-25",
-        "sonuc": "1. parça birleşti (#1433, c08929a4; bekçi ONAY 4e7cf01c, CI 10/10, Codex temiz): %200 yazıda tarla sayfasındaki saha işleri, verim ve ΚΑΕΚ kartlarında kelime ve sayılar artık ortadan bölünmüyor; dar kartta «Διαγραφή» kaydın altına iniyor. Bekçi notları: (1) «normal boyda değişmez» Güneş'te tam doğru değil: 320 ve 340 px'te «Διαγραφή» kaydın altına iniyor (normal boy testi Güneş'i açmıyor); (2) büyük yazıda ΚΑΕΚ numarası ve verim satırları çevredeki metinden küçük. Kalan: Ρυθμίσεις, bitki sayfası, arşiv kaydı, Παραγγελίες tarih başlıkları, bekçi #1429 notları; %200'de alt sekme yazıları hâlâ bölünüyor.",
-        "pr": 1433
+        "sonuc": "2. parça PR #1443 (Ρυθμίσεις: büyük yazıda kelimeler bütün), bekçi ve Codex bekliyor; CI bc07694f'de yeşil. Kalan: (3) Bitki sayfası, (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, bekçi #1429 notları. 1. parça #1433 birleşmişti.",
+        "pr": 1443
       },
       "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor."
     },
@@ -7136,8 +7139,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "hata-187b",
-    "sonuc": "#1441 birleşti (e6e90b46); bekçi ONAY, CI 10/10, Codex temiz."
+    "is": "hata-181f (2)",
+    "sonuc": "PR #1443 açık, bekçi bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

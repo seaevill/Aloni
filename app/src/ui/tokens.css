@@ -132,6 +132,18 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 .card.yield [data-testid="water-recorded"], .card.yield [data-testid="yield-unknown"] { font-size:min(1em, 7.5vw); }
 .work-range { white-space:nowrap; }   /* «3–17» in the weather line of a record: no line break after the dash */
 .kaek-num { font-size:min(1em, 7vw); }
+/* hata-181f (2): at large text «Ρυθμίσεις και σύνδεση» cut long words. The two choice buttons go one under the other in a narrow card, a rule's state goes under its name when both do not fit, and words stop growing before they are wider than their card. At normal text size no size limit is reached; a rule name that was split there (320–375 px) now keeps its word and the state goes under it. */
+.more-v2 .ds-appbar-strip + h1 { font-size:min(var(--t-title), 16vw); }
+.more-v2 .ds-card { container-type:inline-size; }
+.more-v2 .ds-card .btn { font-size:min(var(--fs-row), 9cqi); }
+.more-v2 .ds-card :is(p:not(.ds-muted), label.field, li, strong, summary) { font-size:min(1em, 11cqi); }
+.more-v2 .ds-card p.ds-muted { font-size:min(var(--fs-body), 11cqi); }
+.more-v2 .rule-row { flex-wrap:wrap; }
+.more-v2 .rule-name { min-width:min-content; overflow-wrap:break-word; font-size:min(var(--fs-body), 11cqi); }
+@container (max-width:14rem) {
+  .more-v2 .seg.two { grid-template-columns:minmax(0, 1fr); }
+  .more-v2 .rule-row .ds-chip { max-width:100%; }
+}
 /* hata-180: at large text the three year sums go one under the other (three columns broke words apart), and the ΚΑΕΚ number / «not entered» takes its own row (a long title left it no room). */
 .yearcmp, .kaek { container-type:inline-size; }
 @container (max-width:14rem) {
