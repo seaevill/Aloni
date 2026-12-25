@@ -1,0 +1,114 @@
+import { expect, test, type Page } from '@playwright/test';
+import { openSettings } from './helpers/tabs';
+
+// hata-181f (2b): at large text the sign-in block of «Ρυθμίσεις και σύνδεση» (waiting for the code, and signed in) was cut off or split the e-mail address. MOCK backend: nothing leaves the machine.
+const WIDTHS = [320, 340, 360, 375, 390, 430, 440];
+const EMAIL = 'bora@example.org';
+const GRANT = { access_token: 'a-new', refresh_token: 'r-new', expires_in: 3600, user: { id: 'u-new', email: EMAIL } };
+
+async function open(page: Page, lang: string, email = EMAIL) {
+  const answer = (body: string) => ({ status: 200, contentType: 'application/json', body });
+  await page.route('**/mock/auth/v1/otp', (r) => r.fulfill(answer('{}')));
+  await page.route('**/mock/auth/v1/verify', (r) => r.fulfill(answer(JSON.stringify({ ...GRANT, user: { id: 'u-new', email } }))));
+  await page.route('**/mock/rest/v1/rpc/accept_invitation', (r) => r.fulfill({ status: 404, contentType: 'application/json', body: '{"code":"P0002","message":"no invitation"}' }));
+  await page.route('**/mock/rest/v1/farm_members*', (r) => r.fulfill(answer('[]')));
+  await page.addInitScript((l) => localStorage.setItem('lang', l), lang);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await page.goto('/');
+  await openSettings(page);
+}
+
+async function askCode(page: Page, email = EMAIL) {
+  await page.getByTestId('sign-in').locator('input').first().fill(email);
+  await page.getByTestId('signin-send').click();
+  await expect(page.getByTestId('signin-sent')).toBeVisible();
+}
+
+async function enterCode(page: Page) {
+  await page.getByTestId('sign-in').locator('input').nth(1).fill('123456');
+  await page.getByTestId('signin-verify').click();
+  await expect(page.getByTestId('create-farm')).toBeVisible();   // the longest signed-in block: address, farm code, first-farm form, sign out
+}
+
+/** Words of the block drawn on two lines, and words or controls past an edge of their button or card. A word with a hyphen inside may wrap there. SignIn draws the address and the farm code in pieces that end at «@» or «-»: each piece must stay whole. */
+const broken = (page: Page, testid: string) => page.getByTestId(testid).evaluate((card) => {
+  const out: string[] = [];
+  const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+  const lines = (node: Text, from: number, to: number) => {
+    const range = document.createRange();
+    range.setStart(node, from); range.setEnd(node, to);
+    return [...range.getClientRects()].filter((r) => r.width > 0);
+  };
+  const edge = card.getBoundingClientRect();
+  let words = 0;
+  for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+    const b = (node.parentElement!.closest('button') ?? card).getBoundingClientRect();
+    for (const m of node.data.matchAll(/[^\s\u200b]+/g)) {
+      const rects = lines(node, m.index, m.index + m[0].length);
+      if (rects.length) words++;
+      if (new Set(rects.map((r) => Math.round(r.top))).size > 1 && !/.-./.test(m[0])) out.push(`split «${m[0]}»`);
+      if (rects.some((r) => r.right > b.right + 0.5 || r.left < b.left - 0.5)) out.push(`outside «${m[0]}»`);
+    }
+  }
+  for (const el of card.querySelectorAll('input, button')) {
+    const r = el.getBoundingClientRect();
+    if (r.right > edge.right + 0.5 || r.left < edge.left - 0.5) out.push(`${el.tagName.toLowerCase()} past the card`);
+  }
+  if (words < 4) out.push(`only ${words} words seen`);
+  if (document.documentElement.scrollWidth > innerWidth) out.push('the page slides sideways');
+  return [...new Set(out)];
+});
+
+async function sweep(page: Page, testid: string, sun: boolean) {
+  await page.addStyleTag({ content: 'html { font-size: var(--zoom); } html[data-sun] { font-size: calc(var(--zoom) * 1.125); }' });
+  if (sun) await page.evaluate(() => { document.documentElement.dataset.sun = ''; });
+  for (const zoom of ['125%', '150%', '175%', '200%']) {
+    await page.evaluate((z) => document.documentElement.style.setProperty('--zoom', z), zoom);
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 667 });
+      expect.soft(await broken(page, testid), `${testid}, ${zoom}, ${width} px`).toEqual([]);
+    }
+  }
+}
+
+for (const lang of ['el', 'tr', 'en']) for (const sun of [false, true]) {
+  test(`${lang}${sun ? ', Daylight mode' : ''}: waiting for the code, nothing is cut at large text`, async ({ page }) => {
+    test.slow();
+    await open(page, lang);
+    await askCode(page);
+    await sweep(page, 'sign-in', sun);
+  });
+  test(`${lang}${sun ? ', Daylight mode' : ''}: signed in, nothing is cut at large text`, async ({ page }) => {
+    test.slow();
+    await open(page, lang);
+    await askCode(page);
+    await enterCode(page);
+    await sweep(page, 'signed-in', sun);
+  });
+}
+
+test('at normal text size the address stays in one piece on its line and nothing is cut', async ({ page }) => {
+  await open(page, 'el');
+  await askCode(page);
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 667 });
+    expect(await broken(page, 'sign-in'), `sign-in ${width} px`).toEqual([]);
+  }
+  await enterCode(page);
+  for (const width of WIDTHS) {
+    await page.setViewportSize({ width, height: 667 });
+    expect(await broken(page, 'signed-in'), `signed-in ${width} px`).toEqual([]);
+  }
+});
+
+for (const zoom of ['100%', '200%']) test(`an address wider than the card is broken, never pushed past the edge (${zoom} text)`, async ({ page }) => {
+  const long = 'konstantinos.papadimitrakopoulos@agrotikos-synetairismos-megaron.example.org';
+  await open(page, 'el', long);
+  await askCode(page, long);
+  await page.setViewportSize({ width: 320, height: 667 });
+  await page.evaluate((z) => { document.documentElement.style.fontSize = z; }, zoom);
+  const past = async (testid: string) => (await broken(page, testid)).filter((x) => !x.startsWith('split'));   // a split is expected here
+  expect(await past('sign-in'), 'waiting for the code').toEqual([]);
+  await enterCode(page);
+  expect(await past('signed-in'), 'signed in').toEqual([]);
+});

@@ -15,6 +15,10 @@ import { CreateFarm } from './CreateFarm';
 import { Card } from './ds';
 
 const save = saveSession;
+/** hata-181f (2b): places where a narrow line may break a long word: after a hyphen of the farm code and after «@» of an address (WebKit and Chromium do not break «4e95-4d95» by themselves). No character is added. */
+const breakable = (s: string) => (s.match(/[^@-]*[@-]|[^@-]+/g) ?? []).flatMap((part, i) => (i ? [<wbr />, part] : [part]));
+/** The address (with the full stop after it) stays in one piece and moves to the next line whole; it breaks only when it is wider than the line. */
+const withAddress = (text: string) => text.split(/(\S*@\S*)/).map((part, i) => (i % 2 ? <span class="mail-address">{breakable(part)}</span> : part));
 const ERR_KEY: Record<CodeError, I18nKey> = { wrong: 'signin.err.wrong', expired: 'signin.err.expired', rate: 'signin.err.rate', server: 'signin.err.server', net: 'signin.err.net', other: 'signin.error' };
 
 /** Άλλα → Ρυθμίσεις και σύνδεση → «Σύνδεση»: sign-in with an e-mail code (owner and worker alike). Shown only when AUTH_ENABLED. After the first sign-in an open invitation for the address is claimed. */
@@ -43,8 +47,8 @@ export function SignIn() {
   };
   const unsent = syncEnabled.value ? unsentOps.value : 0;       // same count as «delete the data on this phone»: waiting, refused, refused-then-seen
   if (session.value) return (
-    <Card testid="signed-in">{t('signin.as', { email: session.value.email })}
-      <small data-testid="farm-id">{t('signin.farmId', { id: realFarmId.value })}</small>
+    <Card testid="signed-in">{withAddress(t('signin.as', { email: session.value.email }))}
+      <small data-testid="farm-id">{breakable(t('signin.farmId', { id: realFarmId.value }))}</small>
       <CreateFarm />
       {asking && unsent > 0 ? (
         <>
@@ -63,7 +67,7 @@ export function SignIn() {
       <strong>{t('signin.title')}</strong>
       <label class="field">{t('signin.email')}<input class="input" type="email" value={email} autoComplete="email" onInput={(e) => setEmail((e.target as HTMLInputElement).value)} /></label>
       {!sent && <button class="btn" data-testid="signin-send" onClick={() => void ask()}>{t('signin.send')}</button>}
-      {sent && <p class="muted" data-testid="signin-sent">{t('signin.sent', { email: email.trim().toLowerCase() })}</p>}
+      {sent && <p class="muted" data-testid="signin-sent">{withAddress(t('signin.sent', { email: email.trim().toLowerCase() }))}</p>}
       {sent && <label class="field">{t('signin.code')}<input class="input" inputMode="numeric" pattern="[0-9]*" value={code} autoComplete="one-time-code" onInput={(e) => setCode((e.target as HTMLInputElement).value.replace(/\D/g, '').slice(0, 6))} /></label>}
       {sent && <button class="btn" data-testid="signin-verify" disabled={!cleanCode(code)} onClick={() => void enter()}>{t('signin.verify')}</button>}
       {sent && <button class="btn secondary" data-testid="signin-resend" disabled={wait > 0} onClick={() => void ask()}>{resendLabel}</button>}
