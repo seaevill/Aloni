@@ -4,12 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "rk-1",
-    "parca": "4b-7",
-    "pr": 1424,
-    "dal": "1225-rk-1-card-record"
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -192,7 +187,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-25",
-        "sonuc": "4b-7: #1424 açık (Bora «Seçenek b»): «Καταγραφή» «Κοπή σήμερα» kartında, altta yalnız «Νέος ψεκασμός»; büyük yazıda iki düğme alt alta. Σήμερα 375 px'te 1682 → 1731 px; dört yükseklik bütçesi bir kez yükseltildi (Chromium ve CI WebKit ölçümü). Bekçi, CI ve Codex bekliyor; birleşmedi.",
+        "sonuc": "4b-7 #1424 birleşti (aaf68859, head 86048e50): Bora «Seçenek b» — «Καταγραφή» (mevcut harvest.save) «Κοπή σήμερα» kartında «Λίστα κοπής» yanında, altta yalnız «Νέος ψεκασμός». Σήμερα 375 px'te 1682→1731 (+49; dört anahtar +49/+50, Chromium ölçümü; WebKit main ölçülmedi, bütçe farkı +62 eski bütçenin gerçeğin ~12 px altında kalmasından). Büyük yazıda düğmeler alt alta. Ekim kendiliğinden seçilmiyor; hasat formu ve bekleme engelleri değişmedi. Bekçi ONAY 1. tur, CI 10/10, Codex temiz. Kalan rk-1: «ελεύθερα χωράφια» ve «όχι σίγουρα» (Bora), 4c don/hastalık/REI kartları, 4d dipnot ve «Καλημέρα».",
         "pr": 1424
       },
       "gosterim": true,
@@ -7006,7 +7001,7 @@
   "son_kosu": {
     "tarih": "2026-12-25",
     "is": "rk-1 (4b-7)",
-    "sonuc": "#1424 açık, bekçi, CI ve Codex bekliyor."
+    "sonuc": "#1424 birleşti (aaf68859, head 86048e50) bekçi 1. turda ONAY; yan yana resim Bora'ya gönderildi (sohbet)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
