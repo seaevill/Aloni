@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-24",
+  "guncelleme": "2026-12-25",
   "son_denetim": {
-    "pr": "1419",
-    "sha": "a920cb6d73f2677fae9e3e294f49a318862887a1",
-    "takim": "aloni-gelistirme (hata-181c 1. parça)",
-    "karar": "ONAY (1. tur). %100–137,5 main ile aynı; %200'de yalnız sipariş satırı ve gün adı küçülüyor; main CSS ile 8 kırmızı. CI 10/10, Codex temiz. Notlar: ara boylarda hava kutuları kayıyor, kesim kartı bekleme cümlesi harf harf diziliyor (hata-184). Ayrıca #1418 (16ba4f81) ONAY."
+    "pr": "1422",
+    "sha": "5d758f686d7ad9264e6538079f0b1caad83748d7",
+    "takim": "aloni-gelistirme (hata-184)",
+    "karar": "ONAY (2. tur; 1. tur RED 0e3c867a: Güneş %106,25–112,5'te 375–396 px'te hava kutuları 3+1'e düşüyordu, kayıt ve koruma testi bunu atlıyordu). Düzeltme sonrası 320–440 px birer piksel taramada main'den kötü durum yok; 8712 büyük yazı karşılaştırması temiz. CI 10/10, Codex temiz. Ayrıca #1420 (86e565bf) ve #1421 (fc969580) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 521,
-    "red": 74
+    "onay": 524,
+    "red": 75
   }
 }
