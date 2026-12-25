@@ -6604,7 +6604,7 @@
       "deneme": 0,
       "son_deneme": {
         "tarih": "2026-12-25",
-        "sonuc": "#1422 birleşti (c57ee87c, head 5d758f68): Σήμερα %112,5–200'de hava kutuları/günler sarıyor (değer küçülmüyor), kesim kartı bekleme cümlesi bölünmüyor, «Αζοξυστροβίνη» bütün, «Επανείσοδος» kartta. Normal boy main ile aynı (Güneş kartında ≤0,5 px); Güneş %106–112,5'te tek satır korunuyor, yalnız 320–327 px'te (main yana kayıyordu) sarıyor. 8712 karşılaştırmada bölünme/taşma yok. Bekçi 1. tur RED 0e3c867a, 2. tur ONAY; CI 10/10, Codex temiz.",
+        "sonuc": "#1422 birleşti (c57ee87c, head 5d758f68): Σήμερα %112,5–200'de hava kutuları/günler sarıyor (değer küçülmüyor), kesim kartı bekleme cümlesi bölünmüyor, «Αζοξυστροβίνη» bütün, «Επανείσοδος» kartta. Güneş kapalıyken hava kartı normal boyda main ile aynı (≤0,5 px). Güneş açıkken dar telefonda (kart ≤20rem) dört kutunun çevresindeki boşluk azalıyor ve %106,25–112,5'te 343 px'e kadar bugünkü kayıt satırı değişiyor (simge ayrı satıra); %110–112,5'te 320–327 px'te (main 7–13 px yana kayıyordu) kutular/günler ikinci satıra geçiyor. %112,5–200 arası 8712 karşılaştırmada bekleme, güvenlik ve kayıt sözcüklerinde bölünme/taşma yok (diğer bölünmeler hata-181d'de). Bekçi 1. tur RED 0e3c867a, 2. tur ONAY; CI 10/10, Codex temiz.",
         "pr": 1422
       }
     },
