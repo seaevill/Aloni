@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-25",
   "son_denetim": {
-    "pr": "1431",
-    "sha": "3dfdd7e65f4012037b6127b1d6f3c742119fd9e8",
-    "takim": "aloni-gelistirme (hata-181e 1a)",
-    "karar": "ONAY (1. tur). Tarla adı başlığı 11vw ile sınırlı; main 48 durumda kesik, head 0; %100 main ile aynı; yeni test main CSS'inde 13 kırmızı/1 yeşil, dalda 14/14; CI 10/10, Codex temiz. Not: 320 px Güneş %112,5'te 35,4→35,2 px; %200 Güneş'te ad satır metninden 0,8 px küçük. Ayrıca #1430 (9fa7bb3d) ONAY."
+    "pr": "1433",
+    "sha": "4e7cf01cd1526cf357bea25cf5bfa652bcf4b6e0",
+    "takim": "aloni-gelistirme (hata-181f 1)",
+    "karar": "ONAY (1. tur). Metinler main ile aynı (490 durum), %100'de yerleşim aynı; yeni test main'de 12 kırmızı/1 yeşil; «Διαγραφή» 56–64 px, kendi kaydına 2 px, sonrakine 19 px + ayırıcı; sezon Demo'su gerçek ΚΑΕΚ bileşenini çiziyor; CI 10/10, Codex temiz. Notlar: Güneş'te 320/340 px'te «Διαγραφή» alta iniyor; Διαγραφή onaysız siliyor (→ hata-186); DECISIONS satırında eksik `|`. Ayrıca #1432 (181c8f4c) ONAY."
   },
   "denetim_sayaci": {
-    "onay": 532,
+    "onay": 534,
     "red": 78
   }
 }
