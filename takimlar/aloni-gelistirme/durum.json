@@ -1077,9 +1077,13 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam»; sağ kolun kararı, docs/DECISIONS.md 2026-12-13",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
+      "durum": "bora-gorsel-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-25",
+        "sonuc": "#1435 (head db4c52d8): seçili ekim satırında ürün ve tarla adı mevcut « · » ile ayrıldı («Σέσκουλα · Πάχη Παραλιακό»); yeni metin yok, bütçeler aynı. Bekçi ONAY yalnız kod; takımın «hata düzeltmesi önizleme değil» okuması kabul edilmedi (YONETICI.md «Preview», DECISIONS 2026-12-10/13): gosterim: true → gorsel_onay olmadan birleşmez. PR başlığı «[Önizleme]» yapıldı; 375 px önce/sonra resmi 25 Ara'da Bora'ya gönderildi.",
+        "pr": 1435
+      },
       "gosterim": true
     },
     {
@@ -6657,9 +6661,9 @@
     },
     {
       "id": "hata-186",
-      "baslik": "[Küçük hata, bekçi #1433 notu; main'de de var] Tarla sayfasındaki saha işi kaydında «Διαγραφή» düğmesi onay sormadan ve geri alma sunmadan siliyor; dar görünümde «+ Λίπανση» düğmesinin 12 px üstünde, yanlış dokunma riski. Önce incele: bu kayıt türü ekleme-yalnız (append-only) kayıtlara giriyor mu (TECH-SPEC, CLAUDE.md «Spray, harvest and stock records are append-only»), silme gerçekten satırı mı siliyor yoksa düzeltme satırı mı yazıyor. Daha dar çözüm önerisi: mevcut onay/geri al bileşeni varsa onu kullan (yeni metin gerekiyorsa mevcut çevirilerden; yoksa Bora'ya sor). Önce kırmızı test: «Διαγραφή»ya bir dokunuşun kaydı onaysız kaldırdığını gösteren test. Bekleyen soruysa durumu bora-bekliyor yap.",
+      "baslik": "[Küçük hata, bekçi #1433 notu; main'de de var] Tarla sayfasındaki saha işi kaydında «Διαγραφή» düğmesi onay sormadan ve geri alma sunmadan siliyor; dar görünümde «+ Λίπανση» düğmesinin 12 px üstünde, yanlış dokunma riski. Önce incele: bu kayıt türü ekleme-yalnız (append-only) kayıtlara giriyor mu (TECH-SPEC, CLAUDE.md «Spray, harvest and stock records are append-only»), silme gerçekten satırı mı siliyor yoksa düzeltme satırı mı yazıyor. Daha dar çözüm önerisi: mevcut onay/geri al bileşeni varsa onu kullan (yeni metin gerekiyorsa mevcut çevirilerden; yoksa Bora'ya sor). Önce kırmızı test: «Διαγραφή»ya bir dokunuşun kaydı onaysız kaldırdığını gösteren test. Bekleyen soruysa durumu bora-bekliyor yap. [Bekçi #1434 notu: sunucu eşitlemesi açıkken silme satırı yok etmiyor, deleted_at ile işaretliyor (app/src/fieldwork/fieldwork.ts:67-75); kapalıyken yerel kayıt listeden çıkıyor.]",
       "kaynak": "bekçi #1433 notu (2026-12-25)",
-      "onay": "Güvenlik kuralı 2 ve kayıt bütünlüğü; Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak). Yeni metin gerekirse Bora'ya sorulur.",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak); kayıt bütünlüğü. Yeni metin gerekirse Bora'ya sorulur.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "sirada",
@@ -7060,8 +7064,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "hata-181f (1)",
-    "sonuc": "#1433 birleşti (c08929a4): bekçi ONAY 4e7cf01c, CI 10/10, Codex temiz."
+    "is": "hata-166",
+    "sonuc": "#1435 açık, «[Önizleme]» yapıldı: bekçi ONAY yalnız kod (db4c52d8), Codex temiz; gosterim: true olduğu için Bora'nın görsel onayı bekleniyor (önce/sonra resmi Bora'ya gönderildi)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

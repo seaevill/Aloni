@@ -416,3 +416,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-25 (#1430) Kayıtta test tarifi 'ölçülmedi' uyarısıyla düzeltildiyse, tarifin boyut ve yazı listesinden ölçülmemiş durumun da çıkarıldığını kontrol et.
 - 2026-12-25 (#1431) Depodaki node_modules içinde kendine dönen mutlak linkler var (node_modules/node_modules, app/node_modules/node_modules): mktemp kopyasında silmeden e2e koşarsan uygulama açılış ekranında kalır ve her test zaman aşımına düşer; bunu kırmızı test sayma, önce linkleri sil ve uygulamanın açıldığını gör.
 - 2026-12-25 (#1433) 'Normal boy değişmedi' iddiasını yalnız yazı boyutuyla değil yerleşimle ve Güneş açıkken de ölç: kapsayıcı sorgusunun rem eşiği Güneş'in %112,5 yazısında dar ekranda devreye girer.
+- 2026-12-25 (#1435) 'Bu madde önizleme değil' diyen okumada tek paragrafa güvenme: birleştirme adımının kendi koşulunu, daha yeni karar satırlarını ve aynı türdeki eski PR'ların nasıl açıldığını karşılaştır.
