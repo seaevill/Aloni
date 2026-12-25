@@ -6600,11 +6600,11 @@
       "onay": "Güvenlik kuralı 2 (bekleme bilgisi okunur kalır); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 1,
+      "durum": "tamam",
+      "deneme": 0,
       "son_deneme": {
-        "tarih": "2026-12-24",
-        "sonuc": "Σήμερα, dal 1224-hata-184-today-mid-sizes: %112,5–200 yazıda hava kutuları ve günler sığmayınca alt satıra geçiyor (değer küçülmüyor), bekleme cümlesi bölünmüyor («Κοπή» sayısı altına iniyor), «Αζοξυστροβίνη» ve «Επανείσοδος» bütün. Yeni test el/tr/en, normal ve Güneş, 320–440 px: main'de 6 kırmızı, dalda 6 yeşil; vitest 1976+231, e2e 1525 (yerel Chromium). Bekçi ve CI bekliyor. Bekçi 1. tur RED (Güneş %106,25–112,5'te 396 px'e kadar bir kutu alt satıra düşüyordu); düzeltildi: aynı aralıkta satır sayısı main ile aynı (yalnız main'in 7–13 px yana kaydığı 320–327 px'te ikinci satır), koruma testi bu boyları da ölçüyor. e2e 1525.",
+        "tarih": "2026-12-25",
+        "sonuc": "#1422 birleşti (c57ee87c, head 5d758f68): Σήμερα %112,5–200'de hava kutuları/günler sarıyor (değer küçülmüyor), kesim kartı bekleme cümlesi bölünmüyor, «Αζοξυστροβίνη» bütün, «Επανείσοδος» kartta. Normal boy main ile aynı (Güneş kartında ≤0,5 px); Güneş %106–112,5'te tek satır korunuyor, yalnız 320–327 px'te (main yana kayıyordu) sarıyor. 8712 karşılaştırmada bölünme/taşma yok. Bekçi 1. tur RED 0e3c867a, 2. tur ONAY; CI 10/10, Codex temiz.",
         "pr": 1422
       }
     },
@@ -6999,9 +6999,9 @@
     "not": "Yönetici 20261213-0005: bakim-1213 (main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
-    "tarih": "2026-12-24",
-    "is": "hata-181c (1. parça)",
-    "sonuc": "#1419 birleşti (e7ae3d16, head a920cb6d) bekçi 1. turda ONAY."
+    "tarih": "2026-12-25",
+    "is": "hata-184",
+    "sonuc": "#1422 birleşti (c57ee87c, head 5d758f68) bekçi 2. turda ONAY (1. tur RED: Güneş %106–112,5 375–396 px hava kutuları 3+1, kayıt eksikti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
