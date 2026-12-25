@@ -144,6 +144,10 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
   .more-v2 .seg.two { grid-template-columns:minmax(0, 1fr); }
   .more-v2 .rule-row .ds-chip { max-width:100%; }
 }
+/* hata-181f (2b): the sign-in block (waiting for the code, signed in). The address moves to the next line whole (.mail-address, SignIn.tsx); a word wider than the card breaks instead of sliding the page. */
+.mail-address { display:inline-block; max-width:100%; }
+.more-v2 :is([data-testid="sign-in"], [data-testid="signed-in"]) { overflow-wrap:break-word; }
+.more-v2 [data-testid="signed-in"] { font-size:min(1em, 10vw); }   /* «Συνδεδεμένος:» is the card's own text: at 200 % in Daylight mode it was wider than a 320 px card */
 /* hata-180: at large text the three year sums go one under the other (three columns broke words apart), and the ΚΑΕΚ number / «not entered» takes its own row (a long title left it no room). */
 .yearcmp, .kaek { container-type:inline-size; }
 @container (max-width:14rem) {

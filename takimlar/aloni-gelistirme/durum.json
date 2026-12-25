@@ -4,7 +4,10 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-181f",
+    "pr": 1445
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -6697,12 +6700,12 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "pr-acik",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-25",
-        "sonuc": "2. parça #1443 birleşti (ec3d39f6; bekçi ONAY 1b432c7a, CI 10/10, Codex temiz): Ρυθμίσεις ekranında büyük yazıda kelimeler bütün; normal boyda dar ekranda bildirim kuralı adı artık bölünmüyor, durum etiketi altına iniyor. Kalan: (2b) girişli ve kod bekleyen Ρυθμίσεις, (3) Bitki sayfası, (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429 ve #1443 notları. iPhone'da denenmedi.",
-        "pr": 1443
+        "sonuc": "2b parçası PR #1445 (girişli ve kod bekleyen Ρυθμίσεις: büyük yazıda kesilme yok); bekçi ve CI bekliyor. Kalan: (3) Bitki sayfası, (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429 ve #1443 (B, C) notları. iPhone'da denenmedi.",
+        "pr": 1445
       },
       "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor."
     },
@@ -7136,8 +7139,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-25",
-    "is": "hata-181f (2)",
-    "sonuc": "#1443 birleşti (ec3d39f6); bekçi ONAY, CI 10/10, Codex temiz; madde sırada kalan parçalarla."
+    "is": "hata-181f (2b)",
+    "sonuc": "PR #1445 açık, bekçi bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
