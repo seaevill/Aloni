@@ -31,6 +31,7 @@ import { CrateCounter, MAX_CRATES } from './CrateCounter';
  */
 /** Language-free symbols (see WorkerApp). */
 const MARK = { ok: '✓' } as const;
+const SEP = { names: ' · ' } as const;   // hata-166: between the crop and the field of the chosen line, never «ΣπανάκιΚάτω Κάμπος»
 const MAIN = new Set(['growing', 'harvesting']);
 
 /** `preselect` (dv-24): the planting a «Κοπή» button on Σήμερα was drawn for. It is chosen ONLY if, when the form has read its tables, that planting is free by the same rules as the chips below (not planned, no running or unknown wait, no re-entry line; an unreadable table makes `gateOf` unknown, so it needs no flag of its own); otherwise nothing is chosen. Never the worker, never the destination. */
@@ -142,7 +143,7 @@ export function HarvestForm({ onDone, farmId = activeFarm.value, actorId, big = 
       {!blocked && chosen && reiOf.has(text(chosen.parcel_id)) && <p class="badge blocked bi" role="status" data-testid="harvest-rei"><Icon name="lock" size="var(--icon-sm)" /> {reiNote}</p>}
       {wrongClock && <p class="badge blocked bi" role="alert" data-testid="harvest-clock-wrong"><Icon name="lock" size="var(--icon-sm)" /> {t('harvest.clock.wrong')}</p>}
       {blocked && <p class="badge blocked bi" role="alert" data-testid="harvest-blocked"><Icon name="lock" size="var(--icon-sm)" /> {reason}</p>}
-      {chosen && <p class="caption" data-testid="harvest-chosen"><strong>{labelOf(chosen)}</strong><small>{parcelOf(chosen)}</small></p>}
+      {chosen && <p class="caption" data-testid="harvest-chosen"><strong>{labelOf(chosen)}</strong>{SEP.names}<small>{parcelOf(chosen)}</small></p>}
       <CrateCounter value={crates} onChange={setCrates} typed={!big} />
       {actorId === undefined && (
         <>
