@@ -4,7 +4,10 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "q-3f",
+    "pr": 1457
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -6795,6 +6798,21 @@
       "id": "q-3f",
       "baslik": "[Test güvenilirliği] app/tests/e2e/hata-175-bar-title-200.spec.ts:40 ara sıra düşüyor: #1413 (WebKit), #1428 (yerel), #1438 (CI, yeniden denemeyle birlikte iki kez; yeniden çalıştırınca geçti), #1447 ve #1449 (CI, ilk denemede düştü, ikincide geçti). Nedenini bul (bekleme koşulu mu, yazı tipi yüklenmesi mi) ve testi hiçbir beklentiyi gevşetmeden kararlı yap; atlama/karantina yok. Ayrı gözlem (2026-12-26, #1452, kodsuz kayıt PR'ı): app/tests/e2e/worker-sheet-guard.spec.ts:65 satır 82'de `sheet-notices` bulunamadı, ilk denemede ve retry'da; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Aynı işte nedenini de bul ya da ayrı madde aç.",
       "kaynak": "sağ kol, CI gözlemi (2026-12-25)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "test",
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-26",
+        "sonuc": "#1457 açık, bekçi bekliyor. main ac0fb648f bu testle kırmızıydı: test «Σήμερα»yı veri çizilmeden bir kez kaydırıyordu (sayfa telefon boyunda, kaydırma 0'a kırpılıyor, tekrar edilmiyor). Beklenen değerler aynı; yalnız test değişti. worker-sheet-guard gözlemi q-3h'ye ayrıldı.",
+        "pr": 1457
+      }
+    },
+    {
+      "id": "q-3h",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok.",
+      "kaynak": "q-3f'den ayrıldı (2026-12-26)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "test",
