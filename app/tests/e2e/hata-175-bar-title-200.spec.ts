@@ -19,9 +19,13 @@ async function check(page: Page, lang: string, sun: boolean): Promise<void> {
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 667 });
       for (const y of [0, 400]) {
-        await page.evaluate((top) => window.scrollTo(0, top), y);
-        await expect(page.locator('.ds-appbar')).toHaveAttribute('data-line', y === 0 ? 'no' : 'yes');
         const at = `${sun ? 'sun ' : ''}${lang} ${tab} ${width} px, scroll ${y}`;
+        // q-3f: a screen is drawn after its database read. A scroll asked for before that is clamped (the page is only as tall as the phone) and nothing repeats it, so the bar never changed: ask again until the bar has answered.
+        await expect(async () => {
+          await page.evaluate((top) => window.scrollTo(0, top), y);
+          await expect(page.locator('.ds-appbar'), at).toHaveAttribute('data-line', y === 0 ? 'no' : 'yes', { timeout: 1000 });
+          if (y > 0) await expect(page.getByTestId('demo-chip'), at).toBeVisible({ timeout: 1000 });
+        }).toPass({ timeout: 10_000 });
         // the title size has a transition: poll until it rests
         await expect.poll(() => page.evaluate(() => {
           const bar = document.querySelector<HTMLElement>('.ds-appbar')!;
