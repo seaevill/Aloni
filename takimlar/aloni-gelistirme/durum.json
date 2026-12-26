@@ -6747,7 +6747,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(5) «Σήμερα» beş günlük hava satırı: PR #1468 açık, bekçi kararı ve CI bekliyor. 320–338 px + Güneş + %200'de iki günün sıcaklığı artık birbirine değmiyor; %100/%112,5 main ile aynı. Kalan parçalar: gün adlarının yakınlığı, «Μαϊντανός», eski bekçi notları, #1461 notları 2 ve 5, 320 px %200 el'de sipariş satırının 6 px yana kayması, süren bekleme testinde hi.",
+        "sonuc": "(5) «Σήμερα» beş günlük hava satırı: PR #1468 açık, bekçi kararı ve CI bekliyor. Bekçi 1. tur RED (yağış bitişikti, ölçüm yalnız Demo verisiyleydi) düzeltildi: büyük yazıda dar kartta sıcaklık ve yağış değmiyor; %100/%112,5 main ile aynı; main'de bozuk olan bazı haftalarda 3. satır (kart +93–122 px). Kalan parçalar: gün adlarının yakınlığı, «Μαϊντανός», eski bekçi notları, #1461 notları 2 ve 5, 320 px %200 el'de sipariş satırının 6 px yana kayması, süren bekleme testinde hi.",
         "pr": 1468
       }
     },
