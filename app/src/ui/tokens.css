@@ -103,6 +103,8 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
   .done-card .ds-row-title { font-size:min(var(--fs-row), 10.5cqi); }
 }
 @container (max-width:8rem) { .rei-today .badge.blocked { flex-wrap:wrap; } }   /* narrower: the box of this line is 11 rem at normal size on a 320 px phone */
+/* hata-181h (4): there the lock takes its own line, and a drawn box has no empty leading above it: it keeps clear of the tag on the card's edge (one class more than today-v2.css, which loads later) */
+@container (max-width:8rem) { .today .cond .rei-today .cond-line .badge.blocked { padding-top:var(--sp-4); } }
 /* hata-184: in Daylight mode, when the card is narrow for its text (20 rem or less: a 360 px phone, or larger text on a wider one), there is less air around the four tiles, so that they stay one row where they fit */
 @container (max-width:20rem) {
   html[data-sun] .cond .wx-card.full .wx-tiles { gap:var(--sp-2); padding-inline:var(--sp-2); }

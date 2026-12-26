@@ -102,3 +102,5 @@ html[data-sun] .today .cond .rei-today .cond-line { border-inline-start:var(--sp
 .today .cond .cond-line.urgent-line { padding-top:max(var(--sp-10), calc(var(--fs-14) * var(--lh-compact) - var(--sp-14))); }
 /* hata-181h (3): «Καθυστερημένες» is one word of 14 letters: at 200 % on a small phone it is drawn as large as the phone lets it, never split */
 .today h3.late:lang(el) { font-size:min(var(--fs-18), 10vw); }
+/* hata-181h (4): the same on the re-entry card, where the tag lay on the lock and on «until when» (the narrowest box: tokens.css, 8rem) */
+.today .cond .rei-today .cond-line { padding-top:max(var(--sp-10), calc(var(--fs-14) * var(--lh-compact) - var(--sp-14))); }
