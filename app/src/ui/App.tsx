@@ -19,6 +19,7 @@ import { guarding, leaveAsk, tabReset } from './backstack';
 import { typed } from '../pwa/update';
 import { docTitle, sectionKey, setDocTitle } from '../pwa/title';
 import { Toast } from './Toast';
+import { fitTabs } from './tabFit';
 import { DemoLoadedLive } from './demoAction';
 import { Onboarding, useOnboarding } from './Onboarding';
 import { AUTH_ENABLED, DEMO_FARM_ID } from '../config';
@@ -124,7 +125,8 @@ function AppReady() {
       <Toast />
       <DemoLoadedLive />
       <SheetHost />
-      <nav class="tabs" aria-label={t('nav.main')}>
+      <nav class="tabs" aria-label={t('nav.main')} ref={fitTabs}>
+        <i class="rem-probe" aria-hidden="true" />
         {TABS.map(({ id, icon, label }) => (
           <button key={id} data-tab={id} aria-current={(tab.value === 'stock' ? 'more' : tab.value) === id ? 'page' : undefined} onClick={() => goTab(id)}>
             <span class="ico" aria-hidden="true"><Icon name={icon} /></span>

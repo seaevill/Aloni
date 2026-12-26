@@ -6743,12 +6743,12 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-181f ile aynı dayanak). Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "pr-acik",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(1) Άλλα ana menüsü #1459 birleşti (290cdc5b; bekçi ONAY 0453c8ec, CI 11/11, Codex temiz): büyük yazıda simge ve ok bir satırda, ad altında tam genişlikte; adlar ortadan bölünmüyor. %100/%112,5'te (Güneş × %112,5 = etkin %126,6 dahil) main ile 0 fark, başka ekranlara sızma yok (bekçi son head'de ölçtü). Bekçi notları: büyük yazıda adlar main'den küçük çizilebiliyor (%200 + Güneş'te 38,25 yerine ~31,7 px, oran 0,83; önceden sığanlar dahil); her satır uzamıyor (ör. open-register kısaldı); yeni spec hi'yi kapsamıyor (elle ölçüldü, bölünme yok); hi + Güneş %200 ölçülemedi. Kalan: alt sekme çubuğu, Σήμερα, hava satırı, «Μαϊντανός», eski bekçi notları.",
-        "pr": 1459
+        "sonuc": "(2) alt sekme çubuğu: PR #1461 açık. Bekçi 1. tur RED (c923a821): %112,5'te main'de sığan yazılar küçülüyordu, DECISIONS/PR aralığı yanlıştı, Hintçe arayüz (lang=hi) bölünüyordu. 1. düzeltme: CSS formülü (8d8cb783) CI'da WebKit yazı tipinde kuralı tutmadı; yerine telefonda ölçüm (tabFit.ts). 320–440 px her pikselde, her sekme seçiliyken, main'de sığan yerde fark 0 (344 px ve Güneş 381 px'te 0,04 px; main orada Παραγγελίες seçiliyken bölünüyor), bölünme 0 (Chromium; iPhone ölçülmedi). Bekçi bekliyor. Önceki parça: (1) #1459 birleşti (bekçi notları DECISIONS 2026-12-26). Kalan parçalar (Σήμερα, hava satırı, «Μαϊντανός», eski bekçi notları) `baslik`ta; birleşince madde yeniden «sirada» olur. `deneme` başarılı parçada artırılmadı.",
+        "pr": 1461
       }
     },
     {
@@ -7198,8 +7198,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-26",
-    "is": "hata-181h (1)",
-    "sonuc": "#1459 birleşti (290cdc5b); bekçi ONAY, CI 11/11, Codex temiz; madde sırada kalan parçalarla."
+    "is": "hata-181h (2)",
+    "sonuc": "PR #1461 bekçi 1. tur RED sonrası düzeltildi, bekçi bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
