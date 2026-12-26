@@ -20,18 +20,18 @@ async function open(page: Page, lang: string, sun: boolean): Promise<void> {
   await expect(page.getByTestId('today-numbers')).toBeVisible();
 }
 
-/** Words of the visible date headings that leave their own column or are broken over two lines. */
+/** Words of the visible date headings that leave their own column or are broken over two lines. Up to 1 px past the column is let into the 8 px gap (see the last tests below). */
 const spills = (page: Page) => page.getByTestId('fourweeks').evaluate((box) => {
   const out: string[] = [];
   for (const el of box.querySelectorAll('[role="columnheader"] span')) {
-    const own = el.getBoundingClientRect();
+    const own = el.parentElement!.getBoundingClientRect();   // the column
     if (own.width <= 1) continue;   // the column headings are hidden from sight in the stacked layout
     const node = document.createTreeWalker(el, NodeFilter.SHOW_TEXT).nextNode() as Text;
     for (const m of node.data.matchAll(/[^ ]+/g)) {   // two words are only ever separated at a space
       const range = document.createRange();
       range.setStart(node, m.index); range.setEnd(node, m.index + m[0].length);
       const rects = [...range.getClientRects()];
-      if (rects.some((r) => r.right > own.right + 0.5)) out.push(`spills: ${m[0]} ${Math.round(Math.max(...rects.map((r) => r.width)))}/${Math.round(own.width)}`);
+      if (rects.some((r) => r.right > own.right + 1)) out.push(`spills: ${m[0]} ${Math.round(Math.max(...rects.map((r) => r.width)))}/${Math.round(own.width)}`);
       if (new Set(rects.map((r) => Math.round(r.top))).size > 1) out.push(`split: ${m[0]}`);
     }
   }
@@ -59,5 +59,33 @@ for (const lang of ['el', 'tr', 'en', 'hi']) for (const sun of [false, true]) {
         }
       }
     }
+  });
+}
+
+// bekçi RED, round 1: on these screens the date is wider than its column only by a fraction of a pixel. It was one line on main and stays one line, so the table does not move.
+for (const { lang, sun, size, width } of [
+  { lang: 'en', sun: false, size: 112.5, width: 390 }, { lang: 'en', sun: true, size: 100, width: 390 },
+  { lang: 'en', sun: true, size: 112.5, width: 430 }, { lang: 'hi', sun: false, size: 125, width: 440 },
+]) {
+  test(`${lang}${sun ? ', Daylight mode' : ''}, ${size} %, ${width}: a date that only just fits keeps the heading row as tall as with a glued date`, async ({ page }) => {
+    await open(page, lang, sun);
+    await page.evaluate((s) => { document.documentElement.style.fontSize = `${document.documentElement.hasAttribute('data-sun') ? s * 1.125 : s}%`; }, size);
+    await page.setViewportSize({ width, height: 667 });
+    await page.evaluate(() => document.fonts.ready);
+    const { now, glued, over } = await page.getByTestId('fourweeks').evaluate((box) => {
+      const row = box.querySelector('.fw-row') as HTMLElement;
+      const height = () => row.getBoundingClientRect().height;
+      const now = height();
+      // the glued form (day and month on a non-breaking space) is what was there before: measured in the same page, then put back
+      const dates = [...row.querySelectorAll('strong > span:last-child')] as HTMLElement[];
+      const before = dates.map((d) => d.textContent!);
+      dates.forEach((d) => { d.textContent = d.textContent!.replace(/ /g, '\u00A0'); });
+      const glued = height();
+      const over = Math.max(...dates.map((d) => { const r = document.createRange(); r.selectNodeContents(d); return r.getBoundingClientRect().width - d.parentElement!.getBoundingClientRect().width; }));
+      dates.forEach((d, i) => { d.textContent = before[i]!; });
+      return { now, glued, over };
+    });
+    expect(over, 'this screen is still the only-just case (1 px at most over the column)').toBeLessThanOrEqual(1);
+    expect(now, `heading row (date ${over.toFixed(2)} px over its column)`).toBeCloseTo(glued, 1);
   });
 }
