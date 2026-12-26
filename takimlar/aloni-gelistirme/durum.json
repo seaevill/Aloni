@@ -6748,7 +6748,7 @@
       "son_deneme": {
         "tarih": "2026-12-26",
         "sonuc": "(3) «Σήμερα» büyük yazıda: PR açık, bekçi bekliyor. Bekleme kartında «Δείτε γιατί» düğmesi artık cümleyi ezmiyor (320 px %200'de cümle 8 px'e sıkışıyordu), «Αναμονή» etiketi cümlenin üstüne binmiyor, «Καθυστερημένες» bölünmüyor. %100/%112,5'te kart yalnız main'de en uzun kelimenin sığmadığı yerde değişiyor (DECISIONS 2026-12-26). Hasat düğmesi bölünmesi Demo sezonda 320/375/440 px'te yeniden üretilemedi. Kalan parçalar: hava satırı, «Μαϊντανός», eski bekçi notları, #1461 notları 2 ve 5; yeni görülen: 320 px %200 el'de «Σήμερα» sipariş satırı yüzünden 6 px yana kayıyor (main'de de var). Önceki parçalar: #1459, #1461.",
-        "pr": null
+        "pr": 1463
       }
     },
     {
