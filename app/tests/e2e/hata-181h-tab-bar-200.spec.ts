@@ -2,7 +2,8 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 
 // hata-181h (2): at large text the five tab labels broke in the middle of the word («Σήμερ|α», «Παραγγελ|ίες») or, with Daylight mode on a narrow phone, were cut.
-const WIDTHS = [320, 340, 359, 360, 375, 390, 430, 440];
+// the widths around which the labels stop fitting at 112.5 % on their own (337, 345, 382) are among them
+const WIDTHS = [320, 336, 337, 340, 344, 345, 350, 353, 359, 360, 375, 381, 382, 385, 389, 390, 430, 440];
 
 async function open(page: Page, lang: string) {
   await page.setViewportSize({ width: 375, height: 667 });
@@ -19,39 +20,40 @@ const set = async (page: Page, sun: boolean, zoom: string, width: number) => {
   await page.setViewportSize({ width, height: 667 });
 };
 
-/** Labels drawn on two lines, past an edge of their tab, or smaller than the normal 14 px. */
+/** Labels drawn on two lines, past an edge of their tab, or smaller than the normal 14 px; with every tab in turn as the selected (bold) one. */
 const broken = (page: Page) => page.locator('nav.tabs').evaluate((nav) => {
-  const out: string[] = [];
-  for (const b of nav.querySelectorAll('button')) {
-    const label = b.querySelector('.lbl')!;
-    const range = document.createRange(); range.selectNodeContents(label);
-    const rects = [...range.getClientRects()].filter((r) => r.width > 0);
-    const box = b.getBoundingClientRect();
-    if (!rects.length) out.push(`no text in «${label.textContent}»`);
-    if (new Set(rects.map((r) => Math.round(r.top))).size > 1) out.push(`split «${label.textContent}»`);
-    if (rects.some((r) => r.left < box.left - 0.5 || r.right > box.right + 0.5)) out.push(`cut «${label.textContent}»`);
-    if (parseFloat(getComputedStyle(label).fontSize) < 13.99) out.push(`small «${label.textContent}»`);
-  }
-  if (document.documentElement.scrollWidth > innerWidth) out.push('the page slides sideways');
-  return out;
-});
-
-/** The bar with and without the rule of hata-181h (2): font size and box of everything in it. */
-const withAndWithout = (page: Page) => page.locator('nav.tabs').evaluate((nav) => {
-  const read = () => [nav, ...nav.querySelectorAll('*')].map((el) => {
-    const r = el.getBoundingClientRect();
-    return `${el.tagName} ${Math.round(parseFloat(getComputedStyle(el).fontSize) * 10)} ${[r.x, r.y, r.width, r.height].map((n) => Math.round(n * 10)).join(' ')}`;
+  const out = new Set<string>();
+  const tabs = [...nav.querySelectorAll('button')];
+  const was = tabs.map((b) => b.getAttribute('aria-current'));
+  tabs.forEach((selected) => {
+    tabs.forEach((b) => b.toggleAttribute('aria-current', false));
+    selected.setAttribute('aria-current', 'page');
+    for (const b of tabs) {
+      const label = b.querySelector('.lbl')!;
+      const range = document.createRange(); range.selectNodeContents(label);
+      const rects = [...range.getClientRects()].filter((r) => r.width > 0);
+      const box = b.getBoundingClientRect();
+      if (!rects.length) out.add(`no text in «${label.textContent}»`);
+      if (new Set(rects.map((r) => Math.round(r.top))).size > 1) out.add(`split «${label.textContent}»`);
+      if (rects.some((r) => r.left < box.left - 0.5 || r.right > box.right + 0.5)) out.add(`cut «${label.textContent}»`);
+      if (parseFloat(getComputedStyle(label).fontSize) < 13.99) out.add(`small «${label.textContent}»`);
+    }
   });
-  const limited = read();
-  const off = document.createElement('style');
-  off.textContent = 'html nav.tabs button { font-size:var(--fs-14) !important; } @media (max-width:359px) { html[data-sun] nav.tabs button { font-size:calc(var(--fs-14) / 1.125) !important; } }';
-  document.head.append(off);
-  const free = read();
-  off.remove();
-  return { limited, free };
+  tabs.forEach((b, i) => { b.toggleAttribute('aria-current', false); if (was[i]) b.setAttribute('aria-current', was[i]!); });
+  if (document.documentElement.scrollWidth > innerWidth) out.add('the page slides sideways');
+  return [...out];
 });
 
-for (const lang of ['el', 'tr', 'en']) {
+/** The sizes main had: the two button rules without the limit of hata-181h (2). */
+const MAIN = 'html nav.tabs button { font-size:var(--fs-14) !important; } @media (max-width:359px) { html[data-sun] nav.tabs button { font-size:calc(var(--fs-14) / 1.125) !important; } }';
+
+/** Font size and box of everything in the bar. */
+const bar = (page: Page) => page.locator('nav.tabs').evaluate((nav) => [nav, ...nav.querySelectorAll('*')].map((el) => {
+  const r = el.getBoundingClientRect();
+  return `${el.tagName} ${Math.round(parseFloat(getComputedStyle(el).fontSize) * 10)} ${[r.x, r.y, r.width, r.height].map((n) => Math.round(n * 10)).join(' ')}`;
+}));
+
+for (const lang of ['el', 'tr', 'en', 'hi']) {
   test(`${lang}: no tab label is split or cut from 100 % to 200 % text, Daylight mode off and on`, async ({ page }) => {
     test.slow();
     await open(page, lang);
@@ -61,14 +63,21 @@ for (const lang of ['el', 'tr', 'en']) {
     }
   });
 
-  test(`${lang}: at normal text size the tab bar is as it was`, async ({ page }) => {
+  test(`${lang}: at 100 % and 112.5 % text, wherever the labels fitted without the limit, the tab bar is as it was`, async ({ page }) => {
+    test.slow();
     await open(page, lang);
-    // 112.5 %: Greek labels below 360 px (any mode) and up to 375 px (Daylight mode) were already broken there, so they are not compared
+    let compared = 0;
     for (const sun of [false, true]) for (const zoom of ['100%', '112.5%']) for (const width of WIDTHS) {
-      if (lang === 'el' && zoom === '112.5%' && width < (sun ? 390 : 360)) continue;
       await set(page, sun, zoom, width);
-      const { limited, free } = await withAndWithout(page);
-      expect(limited, `${sun ? 'Daylight, ' : ''}${zoom}, ${width} px`).toEqual(free);
+      const limited = await bar(page);
+      const off = await page.addStyleTag({ content: MAIN });
+      const fitted = (await broken(page)).length === 0;
+      const free = await bar(page);
+      await off.evaluate((el) => (el as HTMLElement).remove());
+      if (!fitted) continue;   // already split or cut without the limit: the only places it may change what is drawn
+      compared++;
+      expect.soft(limited, `${sun ? 'Daylight, ' : ''}${zoom}, ${width} px`).toEqual(free);
     }
+    expect(compared).toBeGreaterThanOrEqual(2 * WIDTHS.length);   // every 100 % case at least
   });
 }

@@ -6747,7 +6747,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(2) alt sekme çubuğu: PR #1461 açık, bekçi bekliyor. Yazılar büyük yazıda sütunun aldığı kadar büyür, 14 px altına inmez (el 200 %: 320 px'te 14, 440 px'te 20 px). Chromium'da ölçüldü; WebKit CI'da, iPhone denenmedi. Önceki parça: (1) #1459 birleşti (bekçi notları DECISIONS 2026-12-26). Kalan parçalar (Σήμερα, hava satırı, «Μαϊντανός», eski bekçi notları) `baslik`ta; birleşince madde yeniden «sirada» olur. `deneme` başarılı parçada artırılmadı.",
+        "sonuc": "(2) alt sekme çubuğu: PR #1461 açık. Bekçi 1. tur RED (c923a821): %112,5'te main'de sığan yazılar küçülüyordu, DECISIONS/PR aralığı yanlıştı, Hintçe arayüz (lang=hi) bölünüyordu. 1. düzeltme yapıldı, bekçi bekliyor: 320–440 px her pikselde, her sekme seçiliyken, main'de sığan yerde fark 0, bölünme 0 (Chromium; WebKit CI'da, iPhone ölçülmedi). el/hi 200 %: 320 px'te 14, 440 px'te 20,41 px. Önceki parça: (1) #1459 birleşti (bekçi notları DECISIONS 2026-12-26). Kalan parçalar (Σήμερα, hava satırı, «Μαϊντανός», eski bekçi notları) `baslik`ta; birleşince madde yeniden «sirada» olur. `deneme` başarılı parçada artırılmadı.",
         "pr": 1461
       }
     },
@@ -7199,7 +7199,7 @@
   "son_kosu": {
     "tarih": "2026-12-26",
     "is": "hata-181h (2)",
-    "sonuc": "PR #1461 açık, bekçi bekliyor."
+    "sonuc": "PR #1461 bekçi 1. tur RED sonrası düzeltildi, bekçi bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
