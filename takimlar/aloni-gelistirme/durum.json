@@ -4,7 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": "hata-181h",
   "sirada": [
     {
       "id": "lp-1",
@@ -6743,12 +6743,12 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-181f ile aynı dayanak). Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "pr-acik",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(3) «Σήμερα» büyük yazıda: #1463 birleşti (bekçi 1. tur RED: kayıtta süren bekleme kartının ölçüleri eksikti; kayıt ve test düzeltildi; 2. tur ONAY). Bekleme kartında «Δείτε γιατί» düğmesi artık cümleyi ezmiyor (320 px %200'de cümle 8 px'e sıkışıyordu), «Αναμονή» etiketi cümlenin üstüne binmiyor, «Καθυστερημένες» bölünmüyor. %100/%112,5'te kart yalnız main'de en uzun kelimenin sığmadığı yerde değişiyor (bilinmiyor ve süren durum aralıkları ayrı ayrı DECISIONS 2026-12-26). Hasat düğmesi bölünmesi Demo sezonda 320/375/440 px'te yeniden üretilemedi. Kalan parçalar: hava satırı, «Μαϊντανός», eski bekçi notları, #1461 notları 2 ve 5; yeni görülen: 320 px %200 el'de «Σήμερα» sipariş satırı yüzünden 6 px yana kayıyor (main'de de var). Önceki parçalar: #1459, #1461, #1463. Bekçi #1463 notları: 1 süren bekleme testi hi'yi kapsamıyor (yalnız ölçümle kayıtlı) ve 3 REI kartı → `baslik`a eklendi; 2 ve 4 işlem yok (CI bu head'i kapsadı; resimler main'de docs/design/v2/shots/hata-181h-today-320-*.png); 5 bu kayıtta yapıldı.",
-        "pr": 1463
+        "sonuc": "(4) «Σήμερα» yeniden giriş (REI) kartı büyük yazıda: PR #1465 açık, bekçi kararı ve CI bekliyor. «Επανείσοδος» etiketi artık kilit işaretinin ve «ne zamana kadar» cümlesinin üstüne binmiyor (#1463 notu 3). %100/%112,5'te kart main ile aynı. Nottaki «karttan taşan kelimeler» yeniden üretilemedi. Kalan parçalar: hava satırı, «Μαϊντανός», eski bekçi notları, #1461 notları 2 ve 5, 320 px %200 el'de sipariş satırının 6 px yana kayması, süren bekleme testinde hi.",
+        "pr": 1465
       }
     },
     {
@@ -7199,8 +7199,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-26",
-    "is": "hata-181h (3)",
-    "sonuc": "PR #1463 birleşti (bekçi 2. tur ONAY, CI 11/11, Codex temiz); madde yeniden sirada."
+    "is": "hata-181h (4)",
+    "sonuc": "PR #1465 açık; bekçi ve CI bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
