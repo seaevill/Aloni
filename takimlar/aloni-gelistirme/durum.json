@@ -4,10 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "q-3f",
-    "pr": 1457
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -6801,21 +6798,21 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "test",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "#1457 açık, bekçi bekliyor. main ac0fb648f bu testle kırmızıydı: test «Σήμερα»yı veri çizilmeden bir kez kaydırıyordu (sayfa telefon boyunda, kaydırma 0'a kırpılıyor, tekrar edilmiyor). Beklenen değerler aynı; yalnız test değişti. worker-sheet-guard gözlemi q-3h'ye ayrıldı.",
+        "sonuc": "#1457 birleşti (dbd8a722; bekçi ONAY 7823d1d6, CI 11/11, Codex temiz): test Σήμερα'yı veri çizilmeden bir kez kaydırıyordu (sayfa 667 px, kaydırma 0'a kırpılıyordu); kaydırma artık toPass içinde tekrarlanıyor, beklentiler aynı. Bekçi beş ayrı ürün bozmasında testin kırmızı kaldığını gördü. worker-sheet-guard:65 gözlemi q-3h'de.",
         "pr": 1457
       }
     },
     {
       "id": "q-3h",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok.",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
-      "tur": "test",
+      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
@@ -7197,8 +7194,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-26",
-    "is": "hata-181g (1)",
-    "sonuc": "#1453 iki bekçi RED'i ile durdu (iki düzeltme hakkı doldu); birleşmedi, Bora kararı bekliyor. Kalan parçalar hata-181h'de."
+    "is": "q-3f",
+    "sonuc": "#1457 birleşti (dbd8a722); bekçi ONAY, CI 11/11, Codex temiz."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

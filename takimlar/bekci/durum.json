@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1455",
-    "sha": "44596fe558e9cb0f09d5d6cbcad76d15d5ae7c6f",
-    "takim": "aloni-gelistirme (kayıt, #1454 notları)",
-    "karar": "ONAY; CI 11/11; #1454 not eşlemesi tam; not 1 (hata-181h kural istisnası) sonraki kayıtta netleştirildi."
+    "pr": "1457",
+    "sha": "7823d1d61a81df526ca13225d1e819fd598fbba3",
+    "takim": "aloni-gelistirme (q-3f)",
+    "karar": "ONAY; CI 11/11, Codex temiz; beş ürün bozmasında 8/8 kırmızı, geç çizimde eski test düşüyor yenisi geçiyor; üç not. Sayaca ayrıca #1456 ONAY (62c1dec7) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 554,
+    "onay": 556,
     "red": 85
   }
 }
