@@ -90,7 +90,8 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 .loads-line { container-type:inline-size; }
 @container (max-width:9.75rem) { .loads-text { flex-wrap:wrap; row-gap:var(--sp-4); padding-block:var(--sp-8); font-size:min(1em, 11cqi); } }
 /* hata-181c: in Daylight mode «Κυρ 22» (one unbreakable piece) was 4 px wider than its third of a 320 px phone, so Σήμερα slid sideways: the day shrinks to its column */
-@container (max-width:14rem) { .cond .wx-card.full .wx-tiles { display:grid; grid-template-columns:repeat(2, minmax(min-content, 1fr)); } .cond .wx-card.full .wx-tile:nth-child(2) { border-inline-end:0; } .today .cond .wx-card.full .wx-row { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); } .today .cond .wx-card.full .wx-row .d > .dn { font-size:min(1em, 8cqi); } }
+/* hata-181h (5): three days in a row, but a day is never narrower than its temperature: at 200 % on a 320 px phone two temperatures ran into each other; a day that no longer fits takes the next line */
+@container (max-width:14rem) { .cond .wx-card.full .wx-tiles { display:grid; grid-template-columns:repeat(2, minmax(min-content, 1fr)); } .cond .wx-card.full .wx-tile:nth-child(2) { border-inline-end:0; } .today .cond .wx-card.full .wx-row { justify-content:flex-start; } .today .cond .wx-card.full .wx-row .d { flex:0 0 33.333%; } .today .cond .wx-card.full .wx-row .d > .t { padding-inline:var(--sp-2); } .today .cond .wx-card.full .wx-row .d > .dn { font-size:min(1em, 8cqi); } }
 /* hata-184: at large text the wait sentence of the cut card was squeezed beside the count to one letter a line: no word of it is split, so the count moves under it when the two do not fit */
 .cut-card .cut-title { min-width:min-content; }
 .cut-card .cut-note { overflow-wrap:break-word; }
