@@ -12,7 +12,7 @@ function fits(tabs: HTMLElement[]): boolean {
       range.selectNodeContents(l);
       const rects = [...range.getClientRects()].filter((r) => r.width > 0);
       const box = tabs[i].getBoundingClientRect();
-      return new Set(rects.map((r) => Math.round(r.top))).size < 2 && rects.every((r) => r.left >= box.left - 0.5 && r.right <= box.right + 0.5);
+      return rects.every((r) => Math.abs(r.top - rects[0].top) < 1) && rects.every((r) => r.left >= box.left - 0.5 && r.right <= box.right + 0.5);
     });
   });
   labels.forEach((l) => l.style.removeProperty('font-weight'));
