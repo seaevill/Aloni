@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1449",
-    "sha": "c5394524cb013704fe51948c2d3c4169e2dddb08",
-    "takim": "aloni-gelistirme (q-3g)",
-    "karar": "ONAY; CI 11/11, Codex temiz; 1625 test 5 parçada, birleşim parçasız listeyle aynı; yeni test main ci.yml ile 2 kırmızı. Notlar: QUALITY.md eski parça adları, DECISIONS'ta süre ölçüsü karışık, test adım düzeyi if'i yakalamıyor. Sayaca ayrıca #1448 kayıt PR'ı ONAY (d8095ba7) eklendi."
+    "pr": "1451",
+    "sha": "e94785aaf6dd7fa46a7972e0cf9954cc6c672936",
+    "takim": "aloni-gelistirme (hata-181f 4)",
+    "karar": "RED (2. tur; 1. tur f4f075d6 RED): yazı kutusu normal boyda main'den farklı, düzeltme formu etiketleri addan büyük; iki düzeltme hakkı doldu, Bora'ya bildirildi. Sayaca ayrıca #1450 1. tur RED (c11e9f78) ve 2. tur ONAY (9be67fe7) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 550,
-    "red": 79
+    "onay": 551,
+    "red": 82
   }
 }

@@ -6712,14 +6712,25 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "bora-bekliyor",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(3) Bitki sayfası #1447 birleşti (419313d5; bekçi 1. tur RED 51d40224: «tarihler dahil» iddiası yanlıştı, etken madde adı tarihten küçüktü; düzeltildi, 2. tur ONAY c3ce58e7, CI 10/10, Codex temiz). %125'ten itibaren bitki adı çizimin altına iniyor; ad, durum çipi, bekleme satırı, son ilaçlama kartının adı (8vw) ve tarihleri (7vw) büyümeyi bırakıyor. e2e 2/4 iki kez süre sınırında iptal oldu, yeniden koşuda 19 dk 57 sn ile geçti (q-3g). Kalan: (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429, #1443 (B, C), #1445 notları ve aşağıdaki #1447 notları (H)–(K). iPhone'da denenmedi.",
-        "pr": 1447
+        "sonuc": "(4) Αρχείο ψεκασμών #1451 açık, birleşmedi: bekçi iki düzeltme hakkı doldu. 1. tur RED (f4f075d6): «Κωδικός εγγραφής» satırı addan büyüktü, test yalnız `small` ölçüyordu; düzeltildi. 2. tur RED (e94785aa): gerçek çiftlik görünümünde yazı kutusu normal boyda main'den 1 px büyük (16→17 px, %112,5'te 18→19,125) (%200, 440 px, Güneş açıkken de 36→37,4 px büyüyor) ve kart içindeki ilaçlama düzeltme formunun etiketleri %200'de addan büyük; açıklama ikisini de yanlış söylüyor. CI 11/11, Codex temiz, bilgi gizlenmiyor. Bora kararı: (a) bekçi ile bir düzeltme turu daha, ya da (b) PR'ı kapat. Kalan parçalar hata-181g'ye taşındı: (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429, #1443 (B, C), #1445 ve #1447 notları.",
+        "pr": 1451
       },
-      "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor. #1447 bekçi notları (2026-12-26): (H) Türkçe «bilinmiyor» katlanmış yıl karşılaştırmasında bölünüyor, iki Demo'da da ve main'de de: Güneş kapalı %112,5'te 320–321 px, %137,5'te 375 px, %150'de 412 px; Güneş açık %100'de 320–321 px, %125'te 385–390 px, %137,5'te 412 px, %150'de 440 px. (I) %200/320 px'te durum çipi 28→18,7 px, bekleme satırı 28→23 px, bitki adı 56→43,2 px (Güneş 31,5/31,5/63'ten aynı değerlere); hiçbiri normal boyun altına inmiyor, ama bitki adı sınırı ad sığdığında da uygulanıyor («Σπανάκι»). (J) «κλούβες/ημέρα» türü birimler büyük yazıda eğik çizgiden bölünüyor. (K) Güneş açık ve telefon yazı ayarı %112,5 iken (etkin %126,6) sayfa main'den farklı çiziliyor; «%100 ve %112,5'te aynı» yalnız kök yazı boyu için doğru. İşlem gerekmeyen #1447 notları: test azaltması kapsamı daraltmıyor (çıkarılan durumlar yalnız PR içindeydi); kayıt bu kayıt PR'ında; iPhone'da denenmedi (Bora listesinde)."
+      "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor. #1447 bekçi notları (2026-12-26): (H) Türkçe «bilinmiyor» katlanmış yıl karşılaştırmasında bölünüyor, iki Demo'da da ve main'de de: Güneş kapalı %112,5'te 320–321 px, %137,5'te 375 px, %150'de 412 px; Güneş açık %100'de 320–321 px, %125'te 385–390 px, %137,5'te 412 px, %150'de 440 px. (I) %200/320 px'te durum çipi 28→18,7 px, bekleme satırı 28→23 px, bitki adı 56→43,2 px (Güneş 31,5/31,5/63'ten aynı değerlere); hiçbiri normal boyun altına inmiyor, ama bitki adı sınırı ad sığdığında da uygulanıyor («Σπανάκι»). (J) «κλούβες/ημέρα» türü birimler büyük yazıda eğik çizgiden bölünüyor. (K) Güneş açık ve telefon yazı ayarı %112,5 iken (etkin %126,6) sayfa main'den farklı çiziliyor; «%100 ve %112,5'te aynı» yalnız kök yazı boyu için doğru. İşlem gerekmeyen #1447 notları: test azaltması kapsamı daraltmıyor (çıkarılan durumlar yalnız PR içindeydi); kayıt bu kayıt PR'ında; iPhone'da denenmedi (Bora listesinde). #1451 bekçi notları (2026-12-26): (L) ilaçlama düzeltme formu açıkken sayfa dar ekranda yana kayıyor (320 px'te %112,5'ten, daha genişte %150'den itibaren; main'de de var). (N) sebep listesinin grup/açıklama düğmesi %200'de altındaki satırlardan küçük (main'de de var). (O) #1451 dalında %200, 440 px, Güneş açıkken «sebep» yazı kutusu 37,4 px (main'de 36 px): sınır orada kutuyu küçültmüyor, büyütüyor; 2. tur RED'in normal boy düzeltmesiyle birlikte giderilmeli. #1451 PR açıklamasından (bekçi notu değil): (M) %200'de kaydırınca üst çubuktaki küçük başlık (`ds-appbar-small`, ortak bileşen) tek harfe iniyor. Gerçek çiftliğe özgü ΑΦΜ kutusu ve yıl süzgeci, WebKit ve iPhone ölçülmedi."
+    },
+    {
+      "id": "hata-181g",
+      "baslik": "[Küçük görünüm hatası, hata-181f kalanı; main'den geliyor] %200 yazıda, ekran başına ayrı PR: (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü; ayrıca hata-181f `not` alanındaki #1429, #1443 (B, C), #1445, #1447 (H)–(K) ve #1451 (L)–(O) notları. Kurallar hata-181f ile aynı: önce kırmızı test, %100 ve %112,5'te main ile aynı px (her seçici, kart içinde açılan formlar dahil), yeni metin yok.",
+      "kaynak": "hata-181f bölünmesi (2026-12-26): (4) #1451 Bora kararı beklerken kalan parçalar beklemesin diye",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-181f ile aynı dayanak). Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     },
     {
       "id": "hata-182",
@@ -6767,7 +6778,7 @@
     },
     {
       "id": "q-3f",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-175-bar-title-200.spec.ts:40 ara sıra düşüyor: #1413 (WebKit), #1428 (yerel), #1438 (CI, yeniden denemeyle birlikte iki kez; yeniden çalıştırınca geçti), #1447 ve #1449 (CI, ilk denemede düştü, ikincide geçti). Nedenini bul (bekleme koşulu mu, yazı tipi yüklenmesi mi) ve testi hiçbir beklentiyi gevşetmeden kararlı yap; atlama/karantina yok.",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-175-bar-title-200.spec.ts:40 ara sıra düşüyor: #1413 (WebKit), #1428 (yerel), #1438 (CI, yeniden denemeyle birlikte iki kez; yeniden çalıştırınca geçti), #1447 ve #1449 (CI, ilk denemede düştü, ikincide geçti). Nedenini bul (bekleme koşulu mu, yazı tipi yüklenmesi mi) ve testi hiçbir beklentiyi gevşetmeden kararlı yap; atlama/karantina yok. Ayrı gözlem (2026-12-26, #1452, kodsuz kayıt PR'ı): app/tests/e2e/worker-sheet-guard.spec.ts:65 satır 82'de `sheet-notices` bulunamadı, ilk denemede ve retry'da; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Aynı işte nedenini de bul ya da ayrı madde aç.",
       "kaynak": "sağ kol, CI gözlemi (2026-12-25)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
@@ -7142,7 +7153,8 @@
     "2026-12-25 · rk-1 4d-1 #1428 (Bora): bekçi iki kez RED verdi (1. tur 823b6c82: «Καλημέρα» çubuğu iki satıra sardı; 2. tur 9398df34: yalnız DECISIONS'taki «79 of 144», doğrusu «79 of 288»; kod temiz). bekçi kurallar.md:27 üçüncü çağrıda karar vermeyi yasaklıyor, bu yüzden birleşemez. Soru: (a) sayı düzeltilip bekçi bu bir kez daha baksın mı (öneri), (b) PR kapansın mı? Bora'ya sohbette soruldu.",
     "2026-12-25 · rk-1 «Καλημέρα» yeri (Bora): bar iki satıra sarınca selam çıkarıldı. Seçenek: koyu başlıkta hava kutularının üstünde ayrı bir satır, bar «Σήμερα» kalır; sayfa biraz uzar. Bora'ya sohbette soruldu.",
     "2026-12-25 · rk-1 «Σημερινές δουλειές» başlığı (Bora): çizimdeki başlık ~34 px ekliyor ve iki ekran yüksekliği bütçesini aşıyor. Eklensin mi (bütçeler büyür) yoksa çizimden ayrılınsın mı? Bora'ya sohbette soruldu.",
-    "2026-12-25 · rk-1 Türkçe «Kaydet» (Bora): Σήμερα kartındaki kayıt düğmesinin Türkçesi yeterince açık mı? Bora'ya sohbette soruldu."
+    "2026-12-25 · rk-1 Türkçe «Kaydet» (Bora): Σήμερα kartındaki kayıt düğmesinin Türkçesi yeterince açık mı? Bora'ya sohbette soruldu.",
+    "2026-12-26 · hata-181f (4) #1451 (Bora): Αρχείο ψεκασμών büyük yazı düzeltmesi bekçiden iki kez döndü (yazı kutusu normal boyda 1 px büyüyor; düzeltme formu etiketleri %200'de addan büyük). (a) Bir düzeltme turu daha verilsin mi, (b) PR kapatılıp parça yeniden mi yazılsın? Bora'ya sohbette soruldu."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
@@ -7151,8 +7163,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-26",
-    "is": "q-3g",
-    "sonuc": "#1449 birleşti (485ca4a3); bekçi ONAY, CI 11/11, Codex temiz."
+    "is": "hata-181f (4)",
+    "sonuc": "#1451 iki bekçi RED'i ile durdu (iki düzeltme hakkı doldu); birleşmedi, Bora kararı bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
