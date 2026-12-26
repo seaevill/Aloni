@@ -458,3 +458,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-26 (#1467) Kayıtta bir ölçüm sonucu bekçiye atfediliyorsa cümleyi yayımlanan karar yorumunda ara: PR derlemesi için yazılan sonuç main'de de ölçülmüş gibi aktarılabilir.
 - 2026-12-26 (#1468) Sarma kuralı getiren düzeltmede "satır sayısı aynı" ve "değen 0" sözünü yalnız Demo verisiyle kabul etme: bilinmeyen, iki haneli yağış, ondalıklı ve eksi haftayı enjekte edip satır sayısını ve kart yüksekliğini main ile yan yana ölç.
 - 2026-12-26 (#1468, 2. tur) "Main'de temizken değişmiyor" iddiasında "temiz"in tanımını (değme mi, taşma ve yana kayma da mı) iki ayrı süzgeçle say: yalnız değmeye bakınca taşan durumlarda çıkan yeni satır cümlenin dışında kalır.
+- 2026-12-26 (#1469) Kayıt PR'ında bekçiden aktarılan sayılara eklenen etiketi (yazı boyu, veri seti, dil) yayımlanan karar yorumuyla tek tek eşleştir: sayı doğru olsa da etiketi yorumda hiç yazmıyor olabilir.
