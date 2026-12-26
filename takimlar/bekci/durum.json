@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1468",
-    "sha": "be32f21b7c917910b507142574aeaa816a79f587",
-    "takim": "aloni-gelistirme (hata-181h 5)",
-    "karar": "ONAY (2. tur); CI 11/11, Codex temiz; 52.272 durumda %100/112,5 main ile aynı, main'de temiz olup dalda bozulan 0, 3. satır yalnız main'in bozuk olduğu yerde; beş not. Sayaca ayrıca #1467 ONAY (696e4112) ve #1468 1. tur RED (0f5a4406) eklendi."
+    "pr": "1469",
+    "sha": "1c6c95f8bc00a8ef266d5067e10fa015f3370d62",
+    "takim": "aloni-gelistirme (sağ kol kayıt PR'ı, #1468 sonrası)",
+    "karar": "ONAY; CI 11/11; üç not (baslik'ta giderilen hava satırı maddesi kapatılsın; 13,5/15,7/16,0 px'in yazı boyu eşlemesi yorumda yok; yazım)."
   },
   "denetim_sayaci": {
-    "onay": 567,
+    "onay": 568,
     "red": 88
   }
 }
