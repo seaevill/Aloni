@@ -78,7 +78,7 @@ html[data-sun] .cond .wx-card.full .wx-tile { border:var(--bw-1) solid var(--her
 .today .cond > .wx-card:not(.full) { padding:var(--sp-4) var(--sp-14); }
 .today .cond :is(.rei-today .cond-line, .urgent-line) { position:relative; display:grid; grid-template-columns:auto minmax(0, 1fr) auto; align-items:center; gap:var(--sp-6) var(--sp-8); padding:var(--sp-10) var(--sp-14) var(--sp-8); margin:var(--sp-12) 0 0; }   /* the tag sits ON the card's top edge (out of the flow), so a card costs 12 px for it, not a whole line: the height budget of Σήμερα (screen-heights) does not move */
 .today .cond .rei-today .cond-line { grid-template-columns:minmax(0, 1fr); }
-.today .cond .urgent-line .btn { margin-block:calc(-1 * var(--sp-6)); }   /* the 56 px target stays; it reaches into the card's padding, so the card is as tall as its sentence needs */
+.today .cond .cond-line.urgent-line .btn { margin-block:calc(-1 * var(--sp-6)); }   /* the 56 px target stays; it reaches into the card's padding, so the card is as tall as its sentence needs */
 .today .cond .today-register { padding:var(--sp-4) var(--sp-14); margin:var(--sp-8) 0 0; }
 .today .cond :is(.rei-today .cond-line, .urgent-line)::before { content:attr(data-tag); content:attr(data-tag) / ""; position:absolute; top:calc(-1 * var(--sp-10)); inset-inline-start:var(--sp-14); font-size:var(--fs-14); font-weight:700; line-height:var(--lh-compact); padding:0 var(--sp-8); border-radius:var(--r-pill); background:var(--amber-bg); color:var(--amber-fg); }   /* the tag is drawn, not a text node: the sentence in the card (and every test and screen reader that reads it) is unchanged; its word is the one the sentence already has */
 .today .cond .rei-today .badge.blocked { background:none; color:var(--fg); padding:0; margin:0; border-radius:0; font-size:var(--fs-18); }
@@ -93,3 +93,12 @@ html[data-sun] .today .cond .rei-today .cond-line { border-inline-start:var(--sp
 .today .cond-cards { padding:0; border:0; margin:0 0 var(--sp-2); }
 .today .cond-cards:empty { display:none; }
 
+
+/* hata-181h (3): at large text the «Δείτε γιατί» button of the wait card squeezed the sentence beside it to 8 px. A row that wraps: the button stands beside the sentence while its longest word fits there, and under it when not. */
+.today .cond .cond-line.urgent-line { display:flex; flex-wrap:wrap; }
+.today .cond .cond-line.urgent-line strong { flex:1 1 0; min-width:min-content; }
+.today .cond .cond-line.urgent-line .btn { margin-inline-start:auto; }
+/* hata-181h (3): the tag on the card's top edge grows with the text, the card's top padding did not: at large text the tag lay on the sentence */
+.today .cond .cond-line.urgent-line { padding-top:max(var(--sp-10), calc(var(--fs-14) * var(--lh-compact) - var(--sp-14))); }
+/* hata-181h (3): «Καθυστερημένες» is one word of 14 letters: at 200 % on a small phone it is drawn as large as the phone lets it, never split */
+.today h3.late:lang(el) { font-size:min(var(--fs-18), 10vw); }

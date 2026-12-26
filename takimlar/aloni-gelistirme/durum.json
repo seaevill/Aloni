@@ -4,7 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": "hata-181h",
   "sirada": [
     {
       "id": "lp-1",
@@ -6743,12 +6743,12 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-181f ile aynı dayanak). Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "pr-acik",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(2) alt sekme çubuğu: #1461 birleşti (bekçi 1. tur RED, 2. tur ONAY). Yazı sığdığı sürece main boyu; sığmayan yerde beş yazı birlikte sığan en büyük boya iner, en az 14 px (tabFit.ts, telefonda ölçüm). %200'de el/hi 14,11 / 17,34 / 20,56 px (320 / 375 / 440 px). Bekçi #1461 notları: 1 Güneş aralığı iki parça (320–337 ve 360–381 px), DECISIONS 2026-12-26 ek satırı; 2 büyük yazıda ilk açılışta ve formdan dönüşte bir kare ölçülmemiş çubuk (rAF), 5 spec'in %112,5 karşılaştırması main sığmıyorsa sessiz geçiyor — ikisi de bu maddenin kalan parçalarına eklendi; 3 defterdeki terk edilen ders geçersiz işaretlendi; 4 tasarım sonucu Bora'ya soruldu; 6 iPhone'da denenmedi; 7 PR metni satır sayısı (44), işlem yok. Önceki parça: (1) #1459. Kalan parçalar (Σήμερα, hava satırı, «Μαϊντανός», eski bekçi notları) `baslik`ta.",
-        "pr": 1461
+        "sonuc": "(3) «Σήμερα» büyük yazıda: PR açık, bekçi bekliyor. Bekleme kartında «Δείτε γιατί» düğmesi artık cümleyi ezmiyor (320 px %200'de cümle 8 px'e sıkışıyordu), «Αναμονή» etiketi cümlenin üstüne binmiyor, «Καθυστερημένες» bölünmüyor. %100/%112,5'te kart yalnız main'de en uzun kelimenin sığmadığı yerde değişiyor (DECISIONS 2026-12-26). Hasat düğmesi bölünmesi Demo sezonda 320/375/440 px'te yeniden üretilemedi. Kalan parçalar: hava satırı, «Μαϊντανός», eski bekçi notları, #1461 notları 2 ve 5; yeni görülen: 320 px %200 el'de «Σήμερα» sipariş satırı yüzünden 6 px yana kayıyor (main'de de var). Önceki parçalar: #1459, #1461.",
+        "pr": null
       }
     },
     {
