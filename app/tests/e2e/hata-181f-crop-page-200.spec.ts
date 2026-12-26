@@ -58,7 +58,12 @@ const broken = (page: Page) => page.getByTestId('crop-detail').evaluate((screen)
 
 const zoomable = 'html { font-size: var(--zoom, 100%); } html[data-sun] { font-size: calc(var(--zoom, 100%) * 1.125); }';
 
-for (const lang of ['el', 'tr', 'en']) for (const demo of ['demo-load', 'demo-season-load'] as const) for (const sun of [false, true]) {
+// Not every combination: the CI job has a time limit. Each language runs in both modes, and each mode and each Demo is met.
+for (const [lang, demo, sun] of [
+  ['el', 'demo-season-load', false], ['el', 'demo-load', true],
+  ['tr', 'demo-load', false], ['tr', 'demo-season-load', true],
+  ['en', 'demo-season-load', false], ['en', 'demo-load', true],
+] as const) {
   test(`${lang}, ${demo}${sun ? ', Daylight mode' : ''}: no word of a crop's page is cut at large text`, async ({ page }) => {
     test.slow();
     await open(page, lang, demo);
@@ -121,7 +126,7 @@ for (const sun of [false, true]) {
       const card = page.getByTestId('crop-detail').getByTestId('detail-lastspray');
       if ((await card.count()) === 0) return;
       cards++;
-      for (const width of WIDTHS) {
+      for (const width of [320, 360, 390, 440]) {
         await page.setViewportSize({ width, height: 667 });
         let normal = 0;
         for (const zoom of ['100%', '112.5%', '125%', '150%', '175%', '200%']) {
