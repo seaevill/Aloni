@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1463",
-    "sha": "1b34096aad31a3e00f952d31eebc3bb092073f50",
-    "takim": "aloni-gelistirme (hata-181h 3)",
-    "karar": "ONAY (2. tur); CI 11/11, Codex temiz; ürün kodu 1. turdan beri aynı, iki durumun (bilinmiyor / süren bekleme) px tabloları ölçümle satır satır uyuyor; beş not. Sayaca ayrıca #1462 ONAY (a6bf2e88) ve #1463 1. tur RED (ac4e53e9) eklendi."
+    "pr": "1465",
+    "sha": "7f93ceb7a4ddc146571be158ecc3f5eabdb6a5f4",
+    "takim": "aloni-gelistirme (hata-181h 4)",
+    "karar": "ONAY (1. tur); CI 11/11, Codex temiz; %100/112,5'te REI kartı dört durumda (tek/çift, süren/άγνωστο) eleman eleman main ile aynı, tokens.css sızıntısı yok; altı not. Sayaca ayrıca #1464 ONAY (d914811d) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 562,
+    "onay": 564,
     "red": 87
   }
 }
