@@ -109,7 +109,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
         <section data-testid="fourweeks">
           <h2>{t('ui.fw.title')}</h2>
           <div class="fw-box"><div class="fw-grid" role="table">
-            <div class="fw-row" role="row"><span /> {weeksAhead.map((w) => <strong key={w} role="columnheader" data-testid="fourweeks-head" aria-label={dayLabel(w)}><span>{dayLabel(w).split('\u00A0')[0]}</span> <span>{dayLabel(w).split('\u00A0').slice(1).join('\u00A0')}</span></strong>)}</div>
+            <div class="fw-row" role="row"><span /> {weeksAhead.map((w) => <strong key={w} role="columnheader" data-testid="fourweeks-head" aria-label={dayLabel(w)}><span>{dayLabel(w).split('\u00A0')[0]}</span> <span>{dayLabel(w).split('\u00A0').slice(1).join(' ')}</span></strong>)}</div>
             {fourSlugs.map((c) => (
               <div class="fw-row" role="row" key={c.slug} data-testid="fourweeks-row">
                 <span role="rowheader">{cropName(c, lang.value)}</span>
