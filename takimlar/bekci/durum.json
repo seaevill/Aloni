@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1453",
-    "sha": "cf34c978eb70a280600ca990d223779df135e8d9",
-    "takim": "aloni-gelistirme (hata-181g 1)",
-    "karar": "RED (2. tur; 1. tur 4bcb381e RED): yeni test saati sabitlemiyor, 52 haftanın 40'ında kırmızı; iki düzeltme hakkı doldu, Bora'ya bildirildi. Sayaca ayrıca #1452 1. tur RED (b2f2e07d) ve 2. tur ONAY (52b515a9) eklendi."
+    "pr": "1454",
+    "sha": "1fae009c715f08b17c070ff873dec49ce0d0f714",
+    "takim": "aloni-gelistirme (kayıt, hata-181g 1)",
+    "karar": "ONAY; CI 11/11; #1452 ve #1453 not eşlemesi tam; altı not (hata-181h gönderme alanı ve yazı boyu aralığı bu kayıtta düzeltildi)."
   },
   "denetim_sayaci": {
-    "onay": 552,
+    "onay": 553,
     "red": 85
   }
 }
