@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1451",
-    "sha": "e94785aaf6dd7fa46a7972e0cf9954cc6c672936",
-    "takim": "aloni-gelistirme (hata-181f 4)",
-    "karar": "RED (2. tur; 1. tur f4f075d6 RED): yazı kutusu normal boyda main'den farklı, düzeltme formu etiketleri addan büyük; iki düzeltme hakkı doldu, Bora'ya bildirildi. Sayaca ayrıca #1450 1. tur RED (c11e9f78) ve 2. tur ONAY (9be67fe7) eklendi."
+    "pr": "1453",
+    "sha": "cf34c978eb70a280600ca990d223779df135e8d9",
+    "takim": "aloni-gelistirme (hata-181g 1)",
+    "karar": "RED (2. tur; 1. tur 4bcb381e RED): yeni test saati sabitlemiyor, 52 haftanın 40'ında kırmızı; iki düzeltme hakkı doldu, Bora'ya bildirildi. Sayaca ayrıca #1452 1. tur RED (b2f2e07d) ve 2. tur ONAY (52b515a9) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 551,
-    "red": 82
+    "onay": 552,
+    "red": 85
   }
 }
