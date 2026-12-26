@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1469",
-    "sha": "1c6c95f8bc00a8ef266d5067e10fa015f3370d62",
-    "takim": "aloni-gelistirme (sağ kol kayıt PR'ı, #1468 sonrası)",
-    "karar": "ONAY; CI 11/11; üç not (baslik'ta giderilen hava satırı maddesi kapatılsın; 13,5/15,7/16,0 px'in yazı boyu eşlemesi yorumda yok; yazım)."
+    "pr": "1471",
+    "sha": "2d35f10763299d09a55dfcc5eba209330f86533a",
+    "takim": "aloni-gelistirme (hata-181h 6)",
+    "karar": "ONAY (2. tur); CI 11/11, Codex temiz; kayma px'leri kayıtta; boşluğun ada bakmadan daralması (adsız çiftlikte bozuk olmayan yerde ≤1,81 px) iş ölçütünün lafzına tam uymuyor ama kayıtlı ve kabul, genel istisna değil; beş not. Sayaca ayrıca #1470 ONAY (e4880a63) ve #1471 1. tur RED (ccbf4e4e) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 568,
-    "red": 88
+    "onay": 570,
+    "red": 89
   }
 }
