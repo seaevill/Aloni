@@ -6701,7 +6701,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "#1449 birleşti (485ca4a3; bekçi ONAY c5394524, CI 11/11, Codex temiz): e2e 4 yerine 5 parça; 1625 testin hepsi parçalarda, birleşim parçasız listeyle aynı. Parça süreleri 702–924 sn (önce 660–1204; tek koşu ölçümü). 2/5'te hata-175-bar-title-200.spec.ts:40 bir kez düşüp yeniden denemede geçti (q-3f). Bekçi notu 3: yeni test adım düzeyinde `if: matrix.shard != 5` eklenmesini yakalamıyor (sonraki CI bakımında bakılabilir).",
+        "sonuc": "#1449 birleşti (485ca4a3; bekçi ONAY c5394524, CI 11/11, Codex temiz): e2e 4 yerine 5 parça; 1625 testin hepsi parçalarda, birleşim parçasız listeyle aynı. Parça süreleri 686–924 sn (önce 660–1204; tek koşu ölçümü). 2/5'te hata-175-bar-title-200.spec.ts:40 bir kez düşüp yeniden denemede geçti (q-3f). Bekçi notu 3: yeni test adım düzeyinde `if: matrix.shard != 5` eklenmesini yakalamıyor (sonraki CI bakımında bakılabilir).",
         "pr": 1449
       }
     },
