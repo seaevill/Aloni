@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1447",
-    "sha": "c3ce58e74ec78d79bb66af3a0803fb970427f3ea",
-    "takim": "aloni-gelistirme (hata-181f 3)",
-    "karar": "ONAY (2. tur; 1. tur 51d40224 RED); CI 10/10, Codex temiz; spec 9/9, main tokens.css ile 6 kırmızı; altı not PR yorumunda, hata-181f (H)–(K) ve q-3g'ye aktarıldı. Sayaca ayrıca #1446 kayıt PR'ı ONAY (d23d646a) eklendi."
+    "pr": "1449",
+    "sha": "c5394524cb013704fe51948c2d3c4169e2dddb08",
+    "takim": "aloni-gelistirme (q-3g)",
+    "karar": "ONAY; CI 11/11, Codex temiz; 1625 test 5 parçada, birleşim parçasız listeyle aynı; yeni test main ci.yml ile 2 kırmızı. Notlar: QUALITY.md eski parça adları, DECISIONS'ta süre ölçüsü karışık, test adım düzeyi if'i yakalamıyor. Sayaca ayrıca #1448 kayıt PR'ı ONAY (d8095ba7) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 548,
+    "onay": 550,
     "red": 79
   }
 }

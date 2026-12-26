@@ -6697,9 +6697,13 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-26",
+        "sonuc": "#1449 birleşti (485ca4a3; bekçi ONAY c5394524, CI 11/11, Codex temiz): e2e 4 yerine 5 parça; 1625 testin hepsi parçalarda, birleşim parçasız listeyle aynı. Parça süreleri 702–924 sn (önce 660–1204; tek koşu ölçümü). 2/5'te hata-175-bar-title-200.spec.ts:40 bir kez düşüp yeniden denemede geçti (q-3f). Bekçi notu 3: yeni test adım düzeyinde `if: matrix.shard != 5` eklenmesini yakalamıyor (sonraki CI bakımında bakılabilir).",
+        "pr": 1449
+      }
     },
     {
       "id": "hata-181f",
@@ -6763,7 +6767,7 @@
     },
     {
       "id": "q-3f",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-175-bar-title-200.spec.ts:40 ara sıra düşüyor: #1413 (WebKit), #1428 (yerel), #1438 (CI, yeniden denemeyle birlikte iki kez; yeniden çalıştırınca geçti), #1447 (CI, ilk denemede düştü, ikincide geçti). Nedenini bul (bekleme koşulu mu, yazı tipi yüklenmesi mi) ve testi hiçbir beklentiyi gevşetmeden kararlı yap; atlama/karantina yok.",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-175-bar-title-200.spec.ts:40 ara sıra düşüyor: #1413 (WebKit), #1428 (yerel), #1438 (CI, yeniden denemeyle birlikte iki kez; yeniden çalıştırınca geçti), #1447 ve #1449 (CI, ilk denemede düştü, ikincide geçti). Nedenini bul (bekleme koşulu mu, yazı tipi yüklenmesi mi) ve testi hiçbir beklentiyi gevşetmeden kararlı yap; atlama/karantina yok.",
       "kaynak": "sağ kol, CI gözlemi (2026-12-25)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
@@ -7147,8 +7151,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-26",
-    "is": "hata-181f (3)",
-    "sonuc": "#1447 birleşti (419313d5); bekçi 1. tur RED (51d40224), 2. tur ONAY (c3ce58e7), CI 10/10, Codex temiz; madde sırada kalan parçalarla."
+    "is": "q-3g",
+    "sonuc": "#1449 birleşti (485ca4a3); bekçi ONAY, CI 11/11, Codex temiz."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
