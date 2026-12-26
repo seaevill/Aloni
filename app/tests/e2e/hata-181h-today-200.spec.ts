@@ -1,5 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
+import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
+import { setup, spray } from './helpers/farm';
 import { iphone } from './helpers/iphone';
 import { goTab, openSettings } from './helpers/tabs';
 
@@ -30,7 +32,8 @@ const broken = (page: Page) => page.evaluate(() => {
   const out: string[] = [];
   const card = document.querySelector('[data-testid="urgent"]')!;
   const sentence = card.querySelector('strong')!;
-  for (const el of [document.querySelector('.today h3.late')!, sentence]) {
+  const late = document.querySelector('.today h3.late');   // the season Demo has late jobs (open() waits for the heading); the farm with a running wait has none
+  for (const el of late ? [late, sentence] : [sentence]) {
     const box = el.getBoundingClientRect();
     const node = el.firstChild as Text;
     for (const m of node.data.matchAll(/\S+/g)) {
@@ -63,6 +66,29 @@ for (const lang of ['el', 'tr', 'en']) for (const sun of [false, true]) {
     }
   });
 }
+
+// the card has two sentences: «unknown» (the season Demo, above) and a waiting period that is running, which is longer
+test('on a real farm the card of a running waiting period keeps its words whole at every text size', async ({ page }) => {
+  test.setTimeout(180_000);
+  await fixClock(page);
+  await iphone(page);
+  await page.emulateMedia({ reducedMotion: 'reduce' });
+  await setup(page, true);
+  await spray(page);
+  await page.getByTestId('spray-save').click();
+  await expect(page.getByTestId('spray-saved')).toBeVisible();
+  for (const lang of ['el', 'tr', 'en']) {
+    await page.setViewportSize({ width: 375, height: 800 });
+    await page.evaluate((l) => localStorage.setItem('lang', l), lang);
+    await page.reload();
+    await goTab(page, 'today');
+    await expect(page.getByTestId('urgent').locator('strong')).toContainText({ el: 'Αναμονή λήγει', tr: 'Bekleme', en: 'Waiting' }[lang]!);
+    for (const sun of [false, true]) for (const size of SIZES) for (const width of WIDTHS) {
+      await resize(page, width, size, sun);
+      expect.soft(await broken(page), `${lang}${sun ? ', Daylight' : ''}, ${size} %, ${width} px`).toEqual([]);
+    }
+  }
+});
 
 test('at 100 and 112.5 % the button of the wait card stays beside the sentence on a 390 px phone, and the heading keeps its size', async ({ page }) => {
   await open(page, 'el');
