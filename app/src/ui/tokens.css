@@ -178,11 +178,12 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 }
 /* hata-180: the register causes stay inside their card */
 .card.register-cause { grid-template-columns:minmax(0, 1fr); }
-/* hata-181f (4): at large text the register split ingredient names («amyloliquefacien / s») and in the cause list they crossed the card border. Names stop growing at 8vw (25.6 px at 320 px), and so do the lines under them, so that a name is never smaller than its lines; the screen title, the draft badge, the fill-in heading and the export buttons stop before a long word is wider than its box. At normal text size no limit is reached. */
+/* hata-181f (4): at large text the register split ingredient names («amyloliquefacien / s») and in the cause list they crossed the card border. Names stop growing at 8vw (25.6 px at 320 px), and so do the other texts of a card (lines and the record-id summary), so that none of them is drawn larger than the name; the correction buttons and the typing box keep their normal-size ratio to the name (17:16, hence 8.5vw); the screen title, the draft badge, the fill-in heading and the export buttons stop before a long word is wider than its box. At normal text size no limit is reached. */
 .register .ds-appbar-strip + h1 { font-size:min(var(--t-title), 12vw); }
 .register .register-record small { font-size:min(var(--fs-14), 8vw); }
 .register .register-record h2 { font-size:min(var(--fs-18), 8vw); }
-.register .register-fill-rec > strong, .register .register-fill-item > span { font-size:min(1em, 8vw); }
+.register .register-id summary, .register .register-fill-rec > strong, .register .register-fill-item > span { font-size:min(1em, 8vw); }
+.register .register-fill-item > .btn, .register .register-fill-edit > .btn, .register .register-fill-edit > .input { font-size:min(var(--fs-row), 8.5vw); }
 .register .register-fillin h2 { font-size:min(var(--fs-18), 8.5vw); }
 .register .badge.blocked { font-size:min(var(--fs-14), 8vw); }
 .register .register-actions .btn { font-size:min(var(--fs-row), 8.5vw); }
