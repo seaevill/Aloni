@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-25",
+  "guncelleme": "2026-12-26",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -6691,6 +6691,17 @@
       }
     },
     {
+      "id": "q-3g",
+      "baslik": "[CI bakımı] e2e 2/4 parçası 20 dakikalık iş sınırına dayandı: #1443 17,8 dk, #1445 18,4 dk, #1446 süre sınırında iptal, main b67c7fda 19 dk 59 sn, #1447 iki kez iptal, yeniden koşuda 19 dk 57 sn. Parçaları dengele ya da parça sayısını/süre sınırını artır (.github/workflows/ci.yml). Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; değişiklikten önce ve sonra parça sürelerini PR'a yaz.",
+      "kaynak": "sağ kol, CI gözlemi; bekçi #1447 notu 3 (2026-12-26)",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "hata-181f",
       "baslik": "[Küçük görünüm hatası, hata-181e kalanı; main'den geliyor] %200 yazıda, ekran başına ayrı PR: (1) tarla sayfası: saha işleri kartı (gün/ay adları, sayılar), «Καταγεγραμμένη» verim kartı, ΚΑΕΚ numarası ortadan bölünüyor; (2) Ρυθμίσεις'teki uzun kelimeler; (3) Bitki sayfasında başlık/durum çipi/bekleme satırı; (4) arşiv kaydında «amyloliquefaciens» kart kenarını 13,5 px aşıyor; (5) Παραγγελίες tarih başlıkları %112,5–137,5 yazıda 440 px'e kadar sıkışıyor (bekçi #1417). Her parça: önce kırmızı test, mevsim Demo'su, el/tr/en, normal ve Güneş. Ad, doz ve sayılar anlamı bozacak biçimde bölünmesin. Yeni metin yok. [Bekçi #1429 notları: (1) kartın altındaki tarih (rem boyutlu small) 8vw sınırına uymuyor, büyük yazıda ilaç satırından büyük görünüyor (320 px %200: 28 > 25,6 px; Güneş 31,5); (2) hata-181d testi timeline-all ve seen sayısını okumadan önce ilk timeline-event'i beklemeli.] [Bekçi #1443 notları: (2b) girişli ve kod bekleyen Ρυθμίσεις 320 px %125–200'de kesiliyor (çiftlik kodu satırı SignIn.tsx:47, e-posta; «bora@example.org.» %175–200'de ortadan bölünüyor), main'de de aynı; (A) Άλλα ana menüsünde %150–200'de «Φωτογραφίες», «Πληροφορίες», «Εβδομαδιαία», «Fotoğraflar», «Çalışanlar», «Information» bölünüyor; (B) `.more-v2 .ds-card .btn` font-size min(var(--fs-row), 9cqi) düğme yazısını 320 px %200 Güneş'te 38,3'ten 22,9 px'e indiriyor, sığan düğmeler de küçülüyor: alt sınırı yükselt ya da yalnız sığmayanda küçült, yazı boyunu main ile yan yana test et; (C) testin 'sınırlar kapalı' kopyası main'i değil kuralın varsayımını ölçüyor ve 360 px altını (Güneş 390) atlıyor. İşlem gerekmeyen notlar: 1 (PR gövdesi düzeltildi), 5 (iyileşme), 7 (resimler isteğe bağlı).] [Bekçi #1445 notları: (D) el 375 px normal yazıda çiftlik kodu main'de bütündü, şimdi tireden iki satıra bölünüyor; kodu adres gibi inline-block yapıp bütün olarak alta indirmeyi dene; (E) canlıya geçiş (go-live) bloğu büyük yazıda ölçülmedi; (F) SignIn işçi «çıkış yapıldı» ekranında da kullanılıyor (App.tsx:116), orada .more-v2 CSS'i yok; o ekran (Hintçe dahil) %125–200'de ölçülmedi; (G) %200 Güneş 320/340 px'te «Συνδεδεμένος:» ve adres satırı 36'dan 32/34 px'e küçülüyor, tr/en'de gereksiz yere de; spec yazı boyunu main ile karşılaştırmıyor. İşlem gerekmeyen notlar: 1, 3, 5 (iyileşme/eşit), 6 (PR gövdesi sayısı: son spec main'de 15'te 12 kırmızı), 9 (iPhone).]",
       "kaynak": "hata-181e bölünmesi (2026-12-25)",
@@ -6700,11 +6711,11 @@
       "durum": "sirada",
       "deneme": 1,
       "son_deneme": {
-        "tarih": "2026-12-25",
-        "sonuc": "2b #1445 birleşti (1ac141e5; bekçi ONAY d13c99ac, CI 10/10, Codex temiz): girişli ve kod bekleyen Ρυθμίσεις büyük yazıda kesilmiyor; e-posta «@» sonrası, çiftlik kodu tirelerden kırılıyor. Normal boyda da fark var: adres «Συνδεδεμένος:» yanında, çiftlik kodu kendi satırında; el 375 px'te kod tireden ikiye bölünüyor. Kalan: (3) Bitki sayfası, (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429 ve #1443 (B, C) notları, #1445 notları. iPhone'da ve canlı hesapla denenmedi.",
-        "pr": 1445
+        "tarih": "2026-12-26",
+        "sonuc": "(3) Bitki sayfası #1447 birleşti (419313d5; bekçi 1. tur RED 51d40224: «tarihler dahil» iddiası yanlıştı, etken madde adı tarihten küçüktü; düzeltildi, 2. tur ONAY c3ce58e7, CI 10/10, Codex temiz). %125'ten itibaren bitki adı çizimin altına iniyor; ad, durum çipi, bekleme satırı, son ilaçlama kartının adı (8vw) ve tarihleri (7vw) büyümeyi bırakıyor. e2e 2/4 iki kez süre sınırında iptal oldu, yeniden koşuda 19 dk 57 sn ile geçti (q-3g). Kalan: (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429, #1443 (B, C), #1445 notları ve aşağıdaki #1447 notları (H)–(K). iPhone'da denenmedi.",
+        "pr": 1447
       },
-      "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor."
+      "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor. #1447 bekçi notları (2026-12-26): (H) Türkçe «bilinmiyor» katlanmış yıl karşılaştırmasında bölünüyor, iki Demo'da da ve main'de de: Güneş kapalı %112,5'te 320–321 px, %137,5'te 375 px, %150'de 412 px; Güneş açık %100'de 320–321 px, %125'te 385–390 px, %137,5'te 412 px, %150'de 440 px. (I) %200/320 px'te durum çipi 28→18,7 px, bekleme satırı 28→23 px, bitki adı 56→43,2 px (Güneş 31,5/31,5/63'ten aynı değerlere); hiçbiri normal boyun altına inmiyor, ama bitki adı sınırı ad sığdığında da uygulanıyor («Σπανάκι»). (J) «κλούβες/ημέρα» türü birimler büyük yazıda eğik çizgiden bölünüyor. (K) Güneş açık ve telefon yazı ayarı %112,5 iken (etkin %126,6) sayfa main'den farklı çiziliyor; «%100 ve %112,5'te aynı» yalnız kök yazı boyu için doğru. İşlem gerekmeyen #1447 notları: test azaltması kapsamı daraltmıyor (çıkarılan durumlar yalnız PR içindeydi); kayıt bu kayıt PR'ında; iPhone'da denenmedi (Bora listesinde)."
     },
     {
       "id": "hata-182",
@@ -6752,7 +6763,7 @@
     },
     {
       "id": "q-3f",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-175-bar-title-200.spec.ts:40 ara sıra düşüyor: #1413 (WebKit), #1428 (yerel), #1438 (CI, yeniden denemeyle birlikte iki kez; yeniden çalıştırınca geçti). Nedenini bul (bekleme koşulu mu, yazı tipi yüklenmesi mi) ve testi hiçbir beklentiyi gevşetmeden kararlı yap; atlama/karantina yok.",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-175-bar-title-200.spec.ts:40 ara sıra düşüyor: #1413 (WebKit), #1428 (yerel), #1438 (CI, yeniden denemeyle birlikte iki kez; yeniden çalıştırınca geçti), #1447 (CI, ilk denemede düştü, ikincide geçti). Nedenini bul (bekleme koşulu mu, yazı tipi yüklenmesi mi) ve testi hiçbir beklentiyi gevşetmeden kararlı yap; atlama/karantina yok.",
       "kaynak": "sağ kol, CI gözlemi (2026-12-25)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
@@ -7135,9 +7146,9 @@
     "not": "Yönetici 20261213-0005: bakim-1213 (main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
-    "tarih": "2026-12-25",
-    "is": "hata-181f (2b)",
-    "sonuc": "#1445 birleşti (1ac141e5); bekçi ONAY, CI 10/10, Codex temiz; madde sırada kalan parçalarla."
+    "tarih": "2026-12-26",
+    "is": "hata-181f (3)",
+    "sonuc": "#1447 birleşti (419313d5); bekçi 1. tur RED (51d40224), 2. tur ONAY (c3ce58e7), CI 10/10, Codex temiz; madde sırada kalan parçalarla."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

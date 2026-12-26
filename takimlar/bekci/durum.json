@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-25",
+  "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1445",
-    "sha": "d13c99acd87e1e6f59bacce328c26eea782d78fb",
-    "takim": "aloni-gelistirme (hata-181f 2b)",
-    "karar": "ONAY; CI 10/10, Codex temiz; son spec main'de 15'te 12 kırmızı. Dokuz not PR yorumunda; hata-181f sırada (D–G)."
+    "pr": "1447",
+    "sha": "c3ce58e74ec78d79bb66af3a0803fb970427f3ea",
+    "takim": "aloni-gelistirme (hata-181f 3)",
+    "karar": "ONAY (2. tur; 1. tur 51d40224 RED); CI 10/10, Codex temiz; spec 9/9, main tokens.css ile 6 kırmızı; altı not PR yorumunda, hata-181f (H)–(K) ve q-3g'ye aktarıldı. Sayaca ayrıca #1446 kayıt PR'ı ONAY (d23d646a) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 546,
-    "red": 78
+    "onay": 548,
+    "red": 79
   }
 }
