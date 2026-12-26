@@ -430,3 +430,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-25 (#1446) Kayıt PR'ında da CI'yi iş iş bitene kadar bekle: `check` kırmızıysa logdan testin mi düştüğünü, işin süre sınırında mı iptal olduğunu ayır; içerik ONAY alsa da aynı SHA yeşil olmadan birleştirme yoktur.
 - 2026-12-26 (#1447, 1. tur) «Kart büyümeyi bırakıyor» cümlesini kartın her metin öğesinde ölç: rem boyutlu `small` kartın kendi yazı sınırına uymaz ve addan büyük kalabilir.
 - 2026-12-26 (#1447, 2. tur) «Aynı sayfada açık kalan» kusurun koşulunu iki modda, 320-440 px arasında ve her yazı boyunda süpürerek doğrula: tek örnekten yazılan koşul açığı dar gösterir.
+- 2026-12-26 (#1448) Kayıt metnindeki ölçü karar yorumlarında yoksa (ör. Güneş modu px değerleri) onaylamadan önce ölçerek doğrula; yorumla karşılaştırmak yetmez.
+- 2026-12-26 (#1449) CI matrisini değiştiren PR'da iki şeyi ayrıca ara: kapı listesi tutan belgelerde eski check adlarını (`QUALITY.md`, `YONETICI.md`) ve gerekçedeki sürelerin iş süresi mi test adımı süresi mi olduğunu (API'deki adım zamanlarından ölç).
