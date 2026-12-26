@@ -35,6 +35,7 @@ nav.tabs button[aria-current="page"] .ico { background:var(--c-ink); color:var(-
 nav.tabs button[aria-current="page"] .lbl { font-weight:700; }
 nav.tabs .ico svg { display:block; width:var(--icon); height:var(--icon); }
 nav.tabs .lbl { white-space:normal; overflow-wrap:anywhere; hyphens:manual; text-align:center; }
+nav.tabs .rem-probe { position:absolute; width:var(--fs-16); height:var(--none); visibility:hidden; }   /* hata-181h: its size changes with the text size, so tabFit.ts measures the labels again */
 @supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { .worker-actions { -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 @supports ((backdrop-filter:none) or (-webkit-backdrop-filter:none)) { nav.tabs { background:var(--bar); -webkit-backdrop-filter:var(--blur-bar); backdrop-filter:var(--blur-bar); } }
 /* dv-15 buttons (design v2 PLAN §3): primary = brand fill with a faint top light and a 1 px shadow (no gloss, none in Sun mode); secondary = surface + 1.5 px strong line; tertiary (.quiet) = brand text; destructive (.danger) = secondary in the warn colour.

@@ -47,14 +47,7 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 /* hata-71: Daylight mode (text 112.5 %) at 320 px: the five tab labels need 332 px at 17.6 px, the bar has 320, so every label broke inside its word («Σήμερ/α»). Below 360 px the label keeps the normal 14 px (the 112.5 % taken back out) (the icons and the 64 px bar stay big) and the side padding goes; the labels then fit whole on one line. Colours are not touched. */
 @media (max-width:359px) { main .seg button.pick.dated { grid-column:1 / -1; } } /* hata-102: a chip with a date in its text takes the whole row (its «Πέμ 10 Δεκ,» unit is wider than half a row at 320 px) */
 @media (max-width:359px) { main .seg.days { grid-template-columns:repeat(2,minmax(0,1fr)); } } /* dv-25: a 320 px phone: the job form day chips are two rows of two, so no word is broken (`main` makes it win over styles.css) */
-/* hata-181h (2): at large text the five tab labels broke inside the word. They grow only as far as the five columns hold them (a share of the screen width) and never go under the normal 14 px. Greek names are the longest
-   (lang=hi shows them too, as the fallback); their limit follows the width at which each size still fitted without it, so a label that fitted keeps its size. Daylight mode below 360 px and widths from 381 px have their own line. */
-:root { --tab-label-max:max(14px, 4.93vw); }
-html:lang(el), html:lang(hi) { --tab-label-max:max(14px, min(7.04vw - 8.53px, 4.57vw)); }
-@media (min-width:381px) { html:lang(el), html:lang(hi) { --tab-label-max:4.6385vw; } }
-@media (max-width:359px) { html[data-sun]:lang(el), html[data-sun]:lang(hi) { --tab-label-max:max(14px, min(10.29vw - 18.92px, 4.673vw)); } }
-html nav.tabs button { font-size:min(var(--fs-14), var(--tab-label-max)); }
-@media (max-width:359px) { html[data-sun] nav.tabs button { font-size:min(calc(var(--fs-14) / 1.125), var(--tab-label-max)); padding-inline:var(--sp-2); } html[data-sun] nav.tabs .lbl { white-space:nowrap; } }
+@media (max-width:359px) { html[data-sun] nav.tabs button { font-size:calc(var(--fs-14) / 1.125); padding-inline:var(--sp-2); } html[data-sun] nav.tabs .lbl { white-space:nowrap; } }
 /* hata-156: Daylight mode at 320 px. (1) The bar title keeps its word whole (no wrap) and, once the page has scrolled, takes the normal size back out of the 112.5 % (as the tab labels do, hata-71). The Demo chip «ΕΠΙΔΕΙΞΗ» stays (it tells the Demo from the real data) but is a little smaller; the bar gap and the count button side padding tighten, and the count button may shrink, so title + chip + buttons fit the 320 px row and nothing is pushed off the screen (no sideways scroll). (2) The «Χωρίς φύτευση» line leaves the «＋» column free. */
 @media (max-width:359px) {
   html[data-sun] .ds-appbar { gap:var(--s-1); }

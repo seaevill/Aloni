@@ -6747,7 +6747,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(2) alt sekme çubuğu: PR #1461 açık. Bekçi 1. tur RED (c923a821): %112,5'te main'de sığan yazılar küçülüyordu, DECISIONS/PR aralığı yanlıştı, Hintçe arayüz (lang=hi) bölünüyordu. 1. düzeltme yapıldı, bekçi bekliyor: 320–440 px her pikselde, her sekme seçiliyken, main'de sığan yerde fark 0, bölünme 0 (Chromium; WebKit CI'da, iPhone ölçülmedi). el/hi 200 %: 320 px'te 14, 440 px'te 20,41 px. Önceki parça: (1) #1459 birleşti (bekçi notları DECISIONS 2026-12-26). Kalan parçalar (Σήμερα, hava satırı, «Μαϊντανός», eski bekçi notları) `baslik`ta; birleşince madde yeniden «sirada» olur. `deneme` başarılı parçada artırılmadı.",
+        "sonuc": "(2) alt sekme çubuğu: PR #1461 açık. Bekçi 1. tur RED (c923a821): %112,5'te main'de sığan yazılar küçülüyordu, DECISIONS/PR aralığı yanlıştı, Hintçe arayüz (lang=hi) bölünüyordu. 1. düzeltme: CSS formülü (8d8cb783) CI'da WebKit yazı tipinde kuralı tutmadı; yerine telefonda ölçüm (tabFit.ts). 320–440 px her pikselde, her sekme seçiliyken, main'de sığan yerde fark 0 (344 px ve Güneş 381 px'te 0,04 px; main orada Παραγγελίες seçiliyken bölünüyor), bölünme 0 (Chromium; iPhone ölçülmedi). Bekçi bekliyor. Önceki parça: (1) #1459 birleşti (bekçi notları DECISIONS 2026-12-26). Kalan parçalar (Σήμερα, hava satırı, «Μαϊντανός», eski bekçi notları) `baslik`ta; birleşince madde yeniden «sirada» olur. `deneme` başarılı parçada artırılmadı.",
         "pr": 1461
       }
     },
