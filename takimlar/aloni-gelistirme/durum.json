@@ -4,7 +4,10 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-181g",
+    "pr": 1453
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -6728,9 +6731,13 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-181f ile aynı dayanak). Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-26",
+        "sonuc": "Parça 1 (Παραγγελίες «4 hafta» tarih başlıkları), PR açık. 1. tur bekçi RED (4bcb381e): 4 ekranda sığan tarih ikiye bölünüyordu ve kayıttaki «hiçbir şey oynamıyor» sözü yanlıştı; düzeltildi (sütunu 1 px'e kadar aşan tarih tek satırda kalır), bekçi ve CI yeniden bekliyor. Parça birleşince madde «sirada»ya döner (deneme 0): Άλλα ana menüsü, bekçi notları; ayrıca «Μαϊντανός» ürün sütununu 340 px'te 3,3 px (%112,5 ya da Güneş + %100) ve 375 px'te 2,2 px (%125) aşıyor (main'de de).",
+        "pr": 1453
+      }
     },
     {
       "id": "hata-182",
@@ -7163,8 +7170,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-26",
-    "is": "hata-181f (4)",
-    "sonuc": "#1451 iki bekçi RED'i ile durdu (iki düzeltme hakkı doldu); birleşmedi, Bora kararı bekliyor."
+    "is": "hata-181g (1)",
+    "sonuc": "PR #1453: 1. tur bekçi RED düzeltildi; bekçi yeniden bekliyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

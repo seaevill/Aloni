@@ -172,6 +172,7 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 @container (max-width:17rem) {
   .fw-grid > .fw-row { grid-template-columns:minmax(0, 1fr); gap:0; }
   .fw-grid > .fw-row:first-child { position:absolute; width:1px; height:1px; min-height:0; overflow:hidden; clip-path:inset(50%); }
+  .fw-grid > .fw-row strong > span:last-child { margin-right:var(--none); }
   .fw-row > [role="rowheader"] { font-weight:700; }
   .fw-row > [role="cell"] { display:flex; flex-wrap:wrap; justify-content:space-between; column-gap:var(--sp-8); }
   .fw-row > [role="cell"]::before { content:attr(data-week); }

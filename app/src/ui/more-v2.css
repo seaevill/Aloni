@@ -16,6 +16,10 @@
 .fw-grid { display:grid; gap:var(--sp-8); }
 .fw-row strong { display:flex; flex-direction:column; min-width:0; font-size:var(--fs-14); }
 .fw-row { display:grid; grid-template-columns:minmax(0,2fr) repeat(4, minmax(0,1fr)); gap:var(--sp-8); align-items:center; min-height:var(--tap); }
+/* hata-181g: in a narrow column the day and the month of a week heading take two lines (a plain space, not a glued one); the headings then hang from the same top line */
+.fw-grid > .fw-row:first-child { align-content:center; align-items:start; }
+/* a date that is wider than its column only by a fraction of a pixel stays on one line: the 1 px goes into the 8 px gap */
+.fw-row strong > span:last-child { margin-right:calc(var(--sp-2) / -2); }
 
 /* Άλλα: the menu is three grouped lists (dv-12); 24 px between groups, 8 px between a heading and its list. The worker-view row (Demo only, now in Ρυθμίσεις και σύνδεση) is the only tinted one. */
 .more-group { margin:0 0 var(--s-6); }
