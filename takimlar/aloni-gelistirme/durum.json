@@ -4,7 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": "hata-181f",
   "sirada": [
     {
       "id": "lp-1",
@@ -6712,12 +6712,12 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "pr-acik",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(3) Bitki sayfası #1447 birleşti (419313d5; bekçi 1. tur RED 51d40224: «tarihler dahil» iddiası yanlıştı, etken madde adı tarihten küçüktü; düzeltildi, 2. tur ONAY c3ce58e7, CI 10/10, Codex temiz). %125'ten itibaren bitki adı çizimin altına iniyor; ad, durum çipi, bekleme satırı, son ilaçlama kartının adı (8vw) ve tarihleri (7vw) büyümeyi bırakıyor. e2e 2/4 iki kez süre sınırında iptal oldu, yeniden koşuda 19 dk 57 sn ile geçti (q-3g). Kalan: (4) arşiv kaydı, (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429, #1443 (B, C), #1445 notları ve aşağıdaki #1447 notları (H)–(K). iPhone'da denenmedi.",
-        "pr": 1447
+        "sonuc": "(4) İlaçlama arşivi («Αρχείο ψεκασμών»): PR #1451 açık. Bekçi 1. tur RED (f4f075d6): «ad altındaki satırlardan küçük olmaz» iddiası yanlıştı, katlanmış «Κωδικός εγγραφής» satırı addan büyüktü (%150–200) ve test yalnız small satırlarını ölçüyordu. Düzeltildi: kartın bütün yazıları ölçülüyor, gerçek çiftlik düğmeleri ve yazı kutusu da eklendi; yeni bekçi kararı ve CI bekliyor. Yerelde (Chromium) 13/13 yeşil; %100 ve %112,5'te Demo ekranındaki her öğe main ile aynı. Ölçülmedi: WebKit, iPhone. Görülen, dokunulmayan: %200'de kaydırınca üst çubuktaki küçük başlık tek harfe iniyor (ortak bileşen). Kalan: (5) Παραγγελίες tarih başlıkları, Άλλα ana menüsü, #1429, #1443 (B, C), #1445 ve #1447 notları.",
+        "pr": 1451
       },
       "not": "hata-181b ölçümünde görülen, henüz ele alınmayan: %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); normal boyda 320–390 px'te «haftalık siparişler» tablosunun tarih başlıkları sütununa sığmıyor (birbirine değiyor). İkisi de main'den geliyor. hata-184 (#1422) ekran görüntülerinde görülen: %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor. #1447 bekçi notları (2026-12-26): (H) Türkçe «bilinmiyor» katlanmış yıl karşılaştırmasında bölünüyor, iki Demo'da da ve main'de de: Güneş kapalı %112,5'te 320–321 px, %137,5'te 375 px, %150'de 412 px; Güneş açık %100'de 320–321 px, %125'te 385–390 px, %137,5'te 412 px, %150'de 440 px. (I) %200/320 px'te durum çipi 28→18,7 px, bekleme satırı 28→23 px, bitki adı 56→43,2 px (Güneş 31,5/31,5/63'ten aynı değerlere); hiçbiri normal boyun altına inmiyor, ama bitki adı sınırı ad sığdığında da uygulanıyor («Σπανάκι»). (J) «κλούβες/ημέρα» türü birimler büyük yazıda eğik çizgiden bölünüyor. (K) Güneş açık ve telefon yazı ayarı %112,5 iken (etkin %126,6) sayfa main'den farklı çiziliyor; «%100 ve %112,5'te aynı» yalnız kök yazı boyu için doğru. İşlem gerekmeyen #1447 notları: test azaltması kapsamı daraltmıyor (çıkarılan durumlar yalnız PR içindeydi); kayıt bu kayıt PR'ında; iPhone'da denenmedi (Bora listesinde)."
     },
