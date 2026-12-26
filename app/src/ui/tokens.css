@@ -161,6 +161,13 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 .mail-address { display:inline-block; max-width:100%; }
 .more-v2 :is([data-testid="sign-in"], [data-testid="signed-in"]) { overflow-wrap:break-word; }
 .more-v2 [data-testid="signed-in"] { font-size:min(1em, 10vw); }   /* «Συνδεδεμένος:» is the card's own text: at 200 % in Daylight mode it was wider than a 320 px card */
+/* hata-181h (1): at large text the icon, the arrow and the padding left the Άλλα menu names too little room. In a narrow group (14rem or less: never at 100 % or 112.5 % text) the name takes the full line under the icon and the arrow, and stops growing at 11cqi. */
+.more-group { container-type:inline-size; }
+@container (max-width:14rem) {
+  .more-group .ds-lrow[data-lead] { flex-wrap:wrap; justify-content:space-between; padding-inline:var(--s-2); --row-inset:var(--s-2); }
+  .more-group .ds-lrow-text { order:1; flex:1 0 100%; }
+  .more-group .ds-lrow-title { font-size:min(var(--t-row), 11cqi); overflow-wrap:break-word; }
+}
 /* hata-180: at large text the three year sums go one under the other (three columns broke words apart), and the ΚΑΕΚ number / «not entered» takes its own row (a long title left it no room). */
 .yearcmp, .kaek { container-type:inline-size; }
 @container (max-width:14rem) {
