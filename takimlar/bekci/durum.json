@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1454",
-    "sha": "1fae009c715f08b17c070ff873dec49ce0d0f714",
-    "takim": "aloni-gelistirme (kayıt, hata-181g 1)",
-    "karar": "ONAY; CI 11/11; #1452 ve #1453 not eşlemesi tam; altı not (hata-181h gönderme alanı ve yazı boyu aralığı bu kayıtta düzeltildi)."
+    "pr": "1455",
+    "sha": "44596fe558e9cb0f09d5d6cbcad76d15d5ae7c6f",
+    "takim": "aloni-gelistirme (kayıt, #1454 notları)",
+    "karar": "ONAY; CI 11/11; #1454 not eşlemesi tam; not 1 (hata-181h kural istisnası) sonraki kayıtta netleştirildi."
   },
   "denetim_sayaci": {
-    "onay": 553,
+    "onay": 554,
     "red": 85
   }
 }
