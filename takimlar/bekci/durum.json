@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1465",
-    "sha": "7f93ceb7a4ddc146571be158ecc3f5eabdb6a5f4",
-    "takim": "aloni-gelistirme (hata-181h 4)",
-    "karar": "ONAY (1. tur); CI 11/11, Codex temiz; %100/112,5'te REI kartı dört durumda (tek/çift, süren/άγνωστο) eleman eleman main ile aynı, tokens.css sızıntısı yok; altı not. Sayaca ayrıca #1464 ONAY (d914811d) eklendi."
+    "pr": "1466",
+    "sha": "7fd1d001af84c362772ce01a8326b1ade7832798",
+    "takim": "aloni-gelistirme (sağ kol kayıt PR'ı, #1465 sonrası)",
+    "karar": "ONAY; CI 11/11; kayıt PR'ı; iki not (REI kalanı baslik'ta kapatılsın; defter metni karşılaştırması)."
   },
   "denetim_sayaci": {
-    "onay": 564,
+    "onay": 565,
     "red": 87
   }
 }
