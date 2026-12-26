@@ -4,7 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": "hata-181h",
+  "simdi": null,
   "sirada": [
     {
       "id": "lp-1",
@@ -6738,16 +6738,16 @@
     },
     {
       "id": "hata-181h",
-      "baslik": "[Küçük görünüm hatası, hata-181f/181g kalanı; main'den geliyor] Yazı boyu %100–200 (bazı maddeler %100 ya da %112,5'te de oluşuyor: «Μαϊντανός», #1445 (D), #1447 (H), #1451 (L)), ekran başına ayrı PR: Άλλα ana menüsü; %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor; «Μαϊντανός» ürün sütununu aşıyor (340 px'te 3,3 px: %112,5 ya da Güneş + %100; 375 px'te 2,2 px: %125). Ayrıca hata-181f `baslik` alanındaki #1429, #1443 (B, C) ve #1445 notları ile `not` alanındaki #1447 (H)–(K) ve #1451 (L), (N) notları; (M) (üst çubuk küçük başlığı tek harf, #1451 PR açıklamasından). #1451 (O) burada değil: yalnız birleşmemiş #1451 dalında oluşuyor (hata-181f). Kurallar: önce kırmızı test; %100 ve %112,5'te main ile aynı px (her seçici, kart içinde açılan formlar dahil, main ile eleman eleman); tek istisna o PR'ın düzelttiği, o boyda main'de bozuk olan adı geçen eleman ve onun doğrudan yol açtığı kayma, PR'da ve DECISIONS'ta px değerleriyle yazılır; tarih/gün çizen ekranın testinde saat page.clock ile sabit; yeni metin yok. Ayrıca bekçi #1461 notları 2 (büyük yazıda ilk açılışta ve formdan dönüşte sekme çubuğu bir kare ölçülmeden görünüyor, tabFit.ts rAF) ve 5 (hata-181h-tab-bar spec'inin %112,5 karşılaştırması main sığmıyorsa sessiz geçiyor; alt sınır yalnız %100'ü garanti ediyor).",
+      "baslik": "[Küçük görünüm hatası, hata-181f/181g kalanı; main'den geliyor] Yazı boyu %100–200 (bazı maddeler %100 ya da %112,5'te de oluşuyor: «Μαϊντανός», #1445 (D), #1447 (H), #1451 (L)), ekran başına ayrı PR: Άλλα ana menüsü; %200'de alt sekme çubuğunun yazıları ortadan bölünüyor ya da kesiliyor (beş sekme); %200'de Σήμερα'da «Καθυστερημένες» ve hasat düğmesi kelime ortasından bölünüyor; 320 px + Güneş + %200'de beş günlük hava satırında iki günün sıcaklığı birbirine değiyor; «Μαϊντανός» ürün sütununu aşıyor (340 px'te 3,3 px: %112,5 ya da Güneş + %100; 375 px'te 2,2 px: %125). Ayrıca hata-181f `baslik` alanındaki #1429, #1443 (B, C) ve #1445 notları ile `not` alanındaki #1447 (H)–(K) ve #1451 (L), (N) notları; (M) (üst çubuk küçük başlığı tek harf, #1451 PR açıklamasından). #1451 (O) burada değil: yalnız birleşmemiş #1451 dalında oluşuyor (hata-181f). Kurallar: önce kırmızı test; %100 ve %112,5'te main ile aynı px (her seçici, kart içinde açılan formlar dahil, main ile eleman eleman); tek istisna o PR'ın düzelttiği, o boyda main'de bozuk olan adı geçen eleman ve onun doğrudan yol açtığı kayma, PR'da ve DECISIONS'ta px değerleriyle yazılır; tarih/gün çizen ekranın testinde saat page.clock ile sabit; yeni metin yok. Ayrıca bekçi #1461 notları 2 (büyük yazıda ilk açılışta ve formdan dönüşte sekme çubuğu bir kare ölçülmeden görünüyor, tabFit.ts rAF) ve 5 (hata-181h-tab-bar spec'inin %112,5 karşılaştırması main sığmıyorsa sessiz geçiyor; alt sınır yalnız %100'ü garanti ediyor). Ayrıca bekçi #1462 notu 1 (docs/design/v2/shots/hata-181h-tabs-320-after.png terk edilen 1. tur vw commit'inden; son çözümle yeniden çekilsin) ve #1463 notları: 3 [güvenlik gösterimi] %150–200'de REI kartının «Επανείσοδος» etiketi kartın üstündeki kilit işaretine biniyor (320 px %200'de 15 px; main'de de var), %200 dar ekranda REI cümlesinde kutusundan taşan kelimeler olabilir (doğrulanmadı); bekleme kartındaki düzeltme REI kartına uygulanmamış; 1 hata-181h-today-200 spec'inin süren bekleme testi hi'yi kapsamıyor.",
       "kaynak": "hata-181g bölünmesi ve bekçi #1452 notları 1–3 (2026-12-26)",
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-181f ile aynı dayanak). Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
+      "durum": "sirada",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-26",
-        "sonuc": "(3) «Σήμερα» büyük yazıda: PR açık; bekçi 1. tur RED (kayıtta bekleme süresi süren kartın ölçüleri eksikti), kayıt ve test düzeltildi, yeni bekçi kararı bekliyor. Bekleme kartında «Δείτε γιατί» düğmesi artık cümleyi ezmiyor (320 px %200'de cümle 8 px'e sıkışıyordu), «Αναμονή» etiketi cümlenin üstüne binmiyor, «Καθυστερημένες» bölünmüyor. %100/%112,5'te kart yalnız main'de en uzun kelimenin sığmadığı yerde değişiyor (bilinmiyor ve süren durum aralıkları ayrı ayrı DECISIONS 2026-12-26). Hasat düğmesi bölünmesi Demo sezonda 320/375/440 px'te yeniden üretilemedi. Kalan parçalar: hava satırı, «Μαϊντανός», eski bekçi notları, #1461 notları 2 ve 5; yeni görülen: 320 px %200 el'de «Σήμερα» sipariş satırı yüzünden 6 px yana kayıyor (main'de de var). Önceki parçalar: #1459, #1461.",
+        "sonuc": "(3) «Σήμερα» büyük yazıda: #1463 birleşti (bekçi 1. tur RED: kayıtta süren bekleme kartının ölçüleri eksikti; kayıt ve test düzeltildi; 2. tur ONAY). Bekleme kartında «Δείτε γιατί» düğmesi artık cümleyi ezmiyor (320 px %200'de cümle 8 px'e sıkışıyordu), «Αναμονή» etiketi cümlenin üstüne binmiyor, «Καθυστερημένες» bölünmüyor. %100/%112,5'te kart yalnız main'de en uzun kelimenin sığmadığı yerde değişiyor (bilinmiyor ve süren durum aralıkları ayrı ayrı DECISIONS 2026-12-26). Hasat düğmesi bölünmesi Demo sezonda 320/375/440 px'te yeniden üretilemedi. Kalan parçalar: hava satırı, «Μαϊντανός», eski bekçi notları, #1461 notları 2 ve 5; yeni görülen: 320 px %200 el'de «Σήμερα» sipariş satırı yüzünden 6 px yana kayıyor (main'de de var). Önceki parçalar: #1459, #1461, #1463. Bekçi #1463 notları: 1 süren bekleme testi hi'yi kapsamıyor (yalnız ölçümle kayıtlı) ve 3 REI kartı → `baslik`a eklendi; 2 ve 4 işlem yok (CI bu head'i kapsadı; resimler main'de docs/design/v2/shots/hata-181h-today-320-*.png); 5 bu kayıtta yapıldı.",
         "pr": 1463
       }
     },
@@ -7190,7 +7190,7 @@
     "2026-12-25 · rk-1 Türkçe «Kaydet» (Bora): Σήμερα kartındaki kayıt düğmesinin Türkçesi yeterince açık mı? Bora'ya sohbette soruldu.",
     "2026-12-26 · hata-181f (4) #1451 (Bora): Αρχείο ψεκασμών büyük yazı düzeltmesi bekçiden iki kez döndü (yazı kutusu normal boyda 1 px büyüyor; düzeltme formu etiketleri %200'de addan büyük). (a) Bir düzeltme turu daha verilsin mi, (b) PR kapatılıp parça yeniden mi yazılsın? Bora'ya sohbette soruldu.",
     "2026-12-26 · hata-181g (1) #1453 (Bora): Παραγγελίες tarih başlıkları düzeltmesi bekçiden iki kez döndü; son sorun yalnız testte (saat sabitlenmemiş, ileri haftalarda test kırmızıya dönüyor), ürün kodu doğru ölçüldü. (a) Bir düzeltme turu daha verilsin mi, (b) PR kapatılsın mı? Bora'ya sohbette soruldu.",
-    "2026-12-26 · hata-181h (2) #1461 (Bora, bekçi notu 4): dar telefonda çok büyük yazıda alt sekme adları. (a) Küçük ama bütün (şimdiki, birleşti: %200'de el 14–20 px), (b) büyük ama bölünmüş (eski, 28 px), (c) başka düzen (iki sıra vb., daha büyük iş). Bora'ya sohbette soruldu; önce/sonra resmi gönderildi."
+    "2026-12-26 · hata-181h (2) #1461 (Bora, bekçi notu 4): dar telefonda çok büyük yazıda alt sekme adları. (a) Küçük ama bütün (şimdiki, birleşti: %200'de el 14,11–20,56 px), (b) büyük ama bölünmüş (eski, 28 px), (c) başka düzen (iki sıra vb., daha büyük iş). Bora'ya sohbette soruldu; önce/sonra resmi gönderildi."
   ],
   "gunluk": {
     "tarih": "2026-12-13",
@@ -7199,8 +7199,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-26",
-    "is": "hata-181h (2)",
-    "sonuc": "PR #1461 birleşti (bekçi 2. tur ONAY, CI 11/11, Codex temiz); madde yeniden sirada."
+    "is": "hata-181h (3)",
+    "sonuc": "PR #1463 birleşti (bekçi 2. tur ONAY, CI 11/11, Codex temiz); madde yeniden sirada."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

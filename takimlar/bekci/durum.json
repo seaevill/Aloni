@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-26",
   "son_denetim": {
-    "pr": "1461",
-    "sha": "eaf2e57afbab2b632e0e6fa10c845cbb77ea37c0",
-    "takim": "aloni-gelistirme (hata-181h 2)",
-    "karar": "ONAY (2. tur); CI 11/11, Codex temiz; 320–440 px her pikselde main'de sığan yerde fark 0, bölünme 0 (lang=hi dahil); 344 px ve Güneş 381 px'teki 0,04 px istisna kapsamında; yedi not. Sayaca ayrıca #1460 ONAY (9d82864f) ve #1461 1. tur RED (c923a821) eklendi."
+    "pr": "1463",
+    "sha": "1b34096aad31a3e00f952d31eebc3bb092073f50",
+    "takim": "aloni-gelistirme (hata-181h 3)",
+    "karar": "ONAY (2. tur); CI 11/11, Codex temiz; ürün kodu 1. turdan beri aynı, iki durumun (bilinmiyor / süren bekleme) px tabloları ölçümle satır satır uyuyor; beş not. Sayaca ayrıca #1462 ONAY (a6bf2e88) ve #1463 1. tur RED (ac4e53e9) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 560,
-    "red": 86
+    "onay": 562,
+    "red": 87
   }
 }
