@@ -44,8 +44,8 @@ export function StoreStock() {
       const board = tomorrowBoard(o.orders, o.map, nextDay(today));
       // op-3d (B4): per crop, each with ITS count, never a total across crops (hata-67); a product without a crop link is said as «not counted», never left out (hata-147).
       const list = orderedList(Object.entries(board.ordered).map(([slug, ordered]) => ({ slug, ordered })));
-      if (list === '' && board.unmapped > 0) { setTomorrow({ line: t('orders.unmapped', { n: board.unmapped }) }); return; }
-      setTomorrow({ line: t('ui.store.tomorrow', { n: list === '' ? formatCrates(Number('0')) : list }), ...(board.unmapped > 0 ? { unmapped: t('tomorrow.unmapped', { n: board.unmapped }) } : {}) });
+      if (list === '' && board.unmapped > 0) { setTomorrow({ line: tn('orders.unmapped', board.unmapped) }); return; }
+      setTomorrow({ line: t('ui.store.tomorrow', { n: list === '' ? formatCrates(Number('0')) : list }), ...(board.unmapped > 0 ? { unmapped: tn('tomorrow.unmapped', board.unmapped) } : {}) });
     }).catch(() => { if (live) setTomorrow({ line: t('ui.store.tomorrow.unknown') }); });
     return () => { live = false; };
   }, [farm, dataVersion.value, crops.length, harvests.rows?.length]);

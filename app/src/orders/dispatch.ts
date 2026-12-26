@@ -1,4 +1,5 @@
 import type { KlouvesOrders } from './klouves';
+import { isLostProductId } from './customers';
 
 // «Αποστολή»: what goes out on one day, per client (from the Κλούβες backup, read by hand). Display and a text to copy for the driver.
 // It carries NO spray, waiting-period or label information: held crops are shown on screen only.
@@ -16,7 +17,7 @@ export function fractionText(q: number): string {
   return whole === 0 ? FRACTION[rest] : `${whole}${FRACTION[rest]}`;
 }
 
-export interface DispatchItem { productId: string; name: string; qty: number; slug: string | undefined }
+export interface DispatchItem { productId: string; name: string; qty: number; slug: string | undefined; /** op-3e: the crop row of this server order is missing: `name` is a raw id, the screen says «άγνωστο είδος» */ lost?: true }
 /** `source`: a client id `own:…` was typed on this phone (or is its server row); any other id came from the Κλούβες import. `twin` (hata-86): the same customer has a line for the same crop on this day from BOTH sources, so the order may be counted twice.
  * The app cannot know which one is right: nothing is merged or dropped, the card only says so. */
 export interface DispatchClient { clientId: string; name: string; items: DispatchItem[]; total: number; source?: 'phone' | 'klouves'; twin?: boolean }
@@ -40,6 +41,7 @@ export function dispatchDay(orders: KlouvesOrders | undefined, map: Readonly<Rec
   const out: DispatchClient[] = [];
   for (const [clientId, items] of Object.entries(day)) {
     const list = oneRowPerCrop(Object.entries(items).filter(([, q]) => q > 0).map(([productId, qty]) => ({ productId, name: pname(productId), qty, slug: map[productId] })));
+    for (const item of list) if (isLostProductId(item.productId)) item.lost = true;
     if (list.length === 0) continue;
     out.push({ clientId, name: cname(clientId), items: list, total: list.reduce((a, i) => a + i.qty, 0), source: clientId.startsWith('own:') ? 'phone' : 'klouves', twin: false });
   }
@@ -50,10 +52,10 @@ export function dispatchDay(orders: KlouvesOrders | undefined, map: Readonly<Rec
   return out.sort((a, b) => a.name.localeCompare(b.name, 'el'));
 }
 
-export interface DispatchLabels { header: string; total: (qty: string, n: number) => string }
+export interface DispatchLabels { header: string; total: (qty: string, n: number) => string; /** what a line with a missing crop row is called (op-3e); without it the line keeps its stored name */ unknownName?: string }
 /** The text for the driver: one line per client, then the total. */
 export function dispatchText(clients: readonly DispatchClient[], labels: DispatchLabels): string {
-  const lines = clients.map((c) => `${c.name}: ${c.items.map((i) => `${i.name} ${fractionText(i.qty)}`).join(' · ')}`);
+  const lines = clients.map((c) => `${c.name}: ${c.items.map((i) => `${i.lost === true && labels.unknownName !== undefined ? labels.unknownName : i.name} ${fractionText(i.qty)}`).join(' · ')}`);
   const all = clients.reduce((a, c) => a + c.total, 0);
   return [labels.header, ...lines, labels.total(fractionText(all), all)].join('\n');
 }

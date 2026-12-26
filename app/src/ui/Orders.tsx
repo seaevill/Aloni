@@ -62,7 +62,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
   const slugs = CATALOG.filter((c) => now.bySlug[c.slug] !== undefined || before.bySlug[c.slug] !== undefined);
   const date = shiftDay(today, offset);
   const clients = dispatchDay(orders, map, date);
-  const dispatchTxt = dispatchText(clients, { header: t('dispatch.header', { day: dayLabel(date).replace(/\u00A0/g, ' ') }), total: (q, n) => tn('dispatch.total', oneOrMore(n), { q }) });
+  const dispatchTxt = dispatchText(clients, { header: t('dispatch.header', { day: dayLabel(date).replace(/\u00A0/g, ' ') }), unknownName: t('dispatch.unknownCrop'), total: (q, n) => tn('dispatch.total', oneOrMore(n), { q }) });
   const copy = async () => setCopied(await copyText(dispatchTxt, { share: typeof navigator.share === 'function' ? (d) => navigator.share(d) : undefined, clipboard: navigator.clipboard }));
   const heldSlug = (slug: string | undefined): boolean => { const s = slug === undefined ? undefined : supply[slug]; return s !== undefined && s.free === 0 && (s.unreadable === true || s.held + s.unknown > 0); }; // nothing free but something held or unknown: shown in red, never counted as supply
   const weeksAhead = thisWeek === undefined ? [] : [0, 1, 2, 3].map((k) => shiftDay(thisWeek, 7 * k));
@@ -87,7 +87,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
             <div class="card" key={c.clientId} data-testid="dispatch-client">
               <strong>{c.name}</strong>{c.twin && c.source === 'klouves' && <span class="badge unsigned" data-testid="dispatch-twin">{t('ui.cust.imported')}</span>}
               {c.items.map((i) => (
-                <small key={i.productId} data-testid="dispatch-item">{t('dispatch.line', { name: i.name, qty: formatCrates(i.qty) })}{i.slug === undefined && <span class="badge unsigned">{t('dispatch.unmapped')}</span>}{heldSlug(i.slug) && <span class="badge blocked" data-testid="dispatch-held">{t('dispatch.held')}</span>}</small>
+                <small key={i.productId} data-testid="dispatch-item">{t('dispatch.line', { name: i.lost === true ? t('dispatch.unknownCrop') : i.name, qty: formatCrates(i.qty) })}{i.slug === undefined && <span class="badge unsigned">{t('dispatch.unmapped')}</span>}{heldSlug(i.slug) && <span class="badge blocked" data-testid="dispatch-held">{t('dispatch.held')}</span>}</small>
               ))}
               <small data-testid="dispatch-client-total">{tn('dispatch.total', oneOrMore(c.total), { q: formatCrates(c.total) })}</small>
             </div>
@@ -137,7 +137,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
         );
       })}
       {slugs.length > 0 && <p class="muted">{t('orders.sow.note')}</p>}
-      {unmapped > 0 && <p class="muted" data-testid="orders-unmapped">{t('orders.unmapped', { n: formatQty(unmapped) })}</p>}
+      {unmapped > 0 && <p class="muted" data-testid="orders-unmapped">{tn('orders.unmapped', unmapped)}</p>}
       {orders && (
         <details class="card" data-testid="orders-map">
           <summary>{t('orders.map.toggle', { n: orders.products.length })}</summary>
