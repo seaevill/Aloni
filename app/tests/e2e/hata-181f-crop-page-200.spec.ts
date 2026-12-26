@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { loadDemoAndSettle } from './helpers/demo';
 import { iphone } from './helpers/iphone';
+import { settleDrawn } from './helpers/settle';
 import { openSettings } from './helpers/tabs';
 
 // hata-181f (3): at 200 % text a crop's page broke words in the middle: the crop name, the status chip of a planting, the wait line and the ingredient name of the last spraying.
@@ -26,6 +27,7 @@ async function eachCrop(page: Page, visit: (name: string) => Promise<void>) {
     await page.getByTestId('crop-open').nth(i).click();
     const detail = page.getByTestId('crop-detail');
     await expect(detail.getByTestId('detail-lastspray').or(detail.getByTestId('detail-nospray'))).toHaveCount(1);
+    await settleDrawn(page);   // «no sprays» shows until the rows are read
     await visit((await detail.locator('h1').textContent()) ?? '');
     await page.getByTestId('detail-back').click();
   }
@@ -95,7 +97,7 @@ test('at normal text size no word is cut and nothing moves or changes size', asy
         off.textContent = '.detail .crop-detail-hero { flex-wrap:nowrap !important; container-type:normal !important; } .detail .crop-detail-name { flex:0 1 auto !important; min-width:0 !important; }'
           + ' .detail .crop-detail-hero .ds-title { font-size:var(--fs-title) !important; overflow-wrap:anywhere !important; } .detail .crop-planting-row { container-type:normal !important; }'
           + ' .detail .crop-planting-wait { font-size:var(--fs-14) !important; overflow-wrap:anywhere !important; } .detail .crop-planting-head .ds-chip { font-size:var(--fs-meta) !important; }'
-          + ' .detail [data-testid="detail-lastspray"] { font-size:1em !important; }';
+          + ' .detail [data-testid="detail-lastspray"] { font-size:1em !important; } .detail [data-testid="detail-lastspray"] small { font-size:var(--fs-14) !important; }';
         document.head.append(off);
         const free = read();
         off.remove();
@@ -106,3 +108,48 @@ test('at normal text size no word is cut and nothing moves or changes size', asy
     }
   });
 });
+
+// bekçi #1447: only the name of the last spraying stopped growing, so at large text it was drawn smaller than the dates under it.
+for (const sun of [false, true]) {
+  test(`on the last spraying card the ingredient name is never smaller than the dates under it${sun ? ', Daylight mode' : ''}`, async ({ page }) => {
+    test.slow();
+    await open(page, 'el', 'demo-season-load');
+    await page.addStyleTag({ content: zoomable });
+    if (sun) await page.evaluate(() => { document.documentElement.dataset.sun = ''; });
+    let cards = 0;
+    await eachCrop(page, async (name) => {
+      const card = page.getByTestId('crop-detail').getByTestId('detail-lastspray');
+      if ((await card.count()) === 0) return;
+      cards++;
+      for (const width of WIDTHS) {
+        await page.setViewportSize({ width, height: 667 });
+        let normal = 0;
+        for (const zoom of ['100%', '112.5%', '125%', '150%', '175%', '200%']) {
+          await page.evaluate((z) => document.documentElement.style.setProperty('--zoom', z), zoom);
+          // this build and main (the rules of the card switched off): the size of the name and of every line under it
+          const [here, main] = await card.evaluate((el) => {
+            const read = () => [el, ...el.querySelectorAll('small')].map((x) => parseFloat(getComputedStyle(x).fontSize));
+            const here = read();
+            const off = document.createElement('style');
+            off.textContent = '.detail [data-testid="detail-lastspray"] { font-size:1em !important; } .detail [data-testid="detail-lastspray"] small { font-size:var(--fs-14) !important; }';
+            document.head.append(off);
+            const main = read();
+            off.remove();
+            return [here, main];
+          });
+          const at = `${name}, ${zoom}, ${width} px`;
+          expect(here.length, at).toBeGreaterThan(2);
+          const [title, ...dates] = here as [number, ...number[]];
+          for (const [i, date] of dates.entries()) {
+            expect.soft(date, `${at}: a date is larger than the name`).toBeLessThanOrEqual(title);
+            expect.soft(date, `${at}: a date is larger than on main`).toBeLessThanOrEqual(main[i + 1]!);
+          }
+          if (zoom === '100%') normal = dates[0]!;
+          else expect.soft(dates[0]!, `${at}: large text made a date smaller than normal`).toBeGreaterThanOrEqual(normal);
+          if (zoom === '100%' || zoom === '112.5%') expect.soft(here, `${at}: as on main`).toEqual(main);
+        }
+      }
+    });
+    expect(cards, 'crops with a last spraying').toBeGreaterThan(1);
+  });
+}
