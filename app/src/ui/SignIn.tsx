@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'preact/hooks';
+import { useEffect, useLayoutEffect, useRef, useState } from 'preact/hooks';
 import { AUTH_ENABLED, BACKEND } from '../config';
 import { adoptFarm } from '../db/adopt';
 import { activeFarm, dataVersion, db, realFarmId } from '../db';
@@ -13,7 +13,7 @@ import { unsentOps } from '../repo';
 import { syncEnabled } from '../sync/golive';
 import { CreateFarm } from './CreateFarm';
 import { Card } from './ds';
-import { fitCode } from './codeFit';
+import { keepCodeWhole } from './codeFit';
 
 const save = saveSession;
 /** hata-181f (2b): places where a narrow line may break a long word: after a hyphen of the farm code and after «@» of an address (WebKit and Chromium do not break «4e95-4d95» by themselves). No character is added. */
@@ -38,6 +38,8 @@ export function SignIn() {
     });
   }, []);
   useEffect(() => { if (elapsed >= RESEND_WAIT_S) return; const id = setInterval(() => setElapsed((n) => n + 1), 1000); return () => clearInterval(id); }, [elapsed >= RESEND_WAIT_S]);
+  const farmLine = useRef<HTMLElement>(null);
+  useLayoutEffect(() => keepCodeWhole(farmLine.current));              // hata-181h (10): no dependency list on purpose, see codeFit.ts
   if (!AUTH_ENABLED) return null;
   const ask = async () => { try { await requestCode(BACKEND, email); setSent(true); setFailed(undefined); setElapsed(0); } catch (e) { setFailed(codeError(e)); } };
   const enter = async () => {
@@ -51,7 +53,7 @@ export function SignIn() {
   const unsent = syncEnabled.value ? unsentOps.value : 0;       // same count as «delete the data on this phone»: waiting, refused, refused-then-seen
   if (session.value) return (
     <Card testid="signed-in">{withAddress(t('signin.as', { email: session.value.email }))}
-      <small data-testid="farm-id" ref={fitCode}>{withCode(t('signin.farmId', { id: realFarmId.value }))}</small>
+      <small data-testid="farm-id" ref={farmLine}>{withCode(t('signin.farmId', { id: realFarmId.value }))}</small>
       <CreateFarm />
       {asking && unsent > 0 ? (
         <>

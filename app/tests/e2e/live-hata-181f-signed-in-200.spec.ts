@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs';
 import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 
@@ -30,8 +31,8 @@ async function enterCode(page: Page) {
   await expect(page.getByTestId('create-farm')).toBeVisible();   // the longest signed-in block: address, farm code, first-farm form, sign out
 }
 
-/** The farm code is fitted one frame after the card changes size (codeFit.ts): wait until that has happened. */
-const settled = (page: Page) => page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => done())))));
+/** Waits for one painted frame after a size change and no longer: the farm code must already be fitted in that frame (codeFit.ts). */
+const settled = (page: Page) => page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => setTimeout(done))));
 
 /** Words of the block drawn on two lines, and words or controls past an edge of their button or card. A word with a hyphen inside may wrap there. SignIn draws the address and the farm code in pieces that end at «@» or «-»: each piece must stay whole. */
 const broken = (page: Page, testid: string) => page.getByTestId(testid).evaluate((card) => {
@@ -140,22 +141,22 @@ for (const lang of ['el', 'tr', 'en']) test(`${lang}: at normal text size the fa
         return tops.size;
       }, CODE);
       expect.soft(lines, `${zoom}, ${width} px: lines of the code`).toBe(1);
+      await expect.soft(page.locator('[data-testid="farm-id"] .farm-code.whole'), `${zoom}, ${width} px: kept whole`).toHaveCount(1);   // also in en, where the plain text often fits by itself
       expect.soft(await broken(page, 'signed-in'), `${zoom}, ${width} px`).toEqual([]);
     }
   }
 });
 
+const LABEL: Record<string, string> = { el: 'Κωδικός κτήματος', tr: 'Çiftlik kodu', en: 'Farm code', hi: 'Κωδικός κτήματος' };
+
 /** bekçi #1479 (round 1): where the code does not fit, the card must be exactly as tall as with the code as plain text (as before). The first code is a wide one. */
 for (const code of ['5e302544-387b-4975-9057-905665290b81', CODE]) for (const lang of ['el', 'tr', 'en', 'hi']) test(`${lang}, code ${code.slice(0, 4)}: the card is never taller than with the code as plain text`, async ({ page }) => {
   test.slow();
   await fixCode(page, code);
-  await open(page, 'el');
+  await open(page, lang);                                        // open() sets the language on every load: it cannot be switched afterwards
   await askCode(page);
   await enterCode(page);
-  await page.evaluate((l) => localStorage.setItem('lang', l), lang);
-  await page.reload();
-  await openSettings(page);
-  await expect(page.getByTestId('farm-id')).toContainText(code);
+  await expect(page.getByTestId('farm-id')).toContainText(`${LABEL[lang]}: ${code}`);
   const card = page.getByTestId('signed-in');
   const height = () => card.evaluate((c) => c.getBoundingClientRect().height);
   for (const [size, sun] of [['100%', false], ['112.5%', false], ['112.5%', true]] as const) {   // Daylight is 100 % text × 1.125
@@ -170,6 +171,45 @@ for (const code of ['5e302544-387b-4975-9057-905665290b81', CODE]) for (const la
       expect.soft(now, `${size}${sun ? ' Daylight' : ''}, ${width} px`).toBeLessThanOrEqual(before + 0.5);
     }
   }
+});
+
+/** bekçi #1479 (round 2): a backup restored on an empty phone changes the farm code while the card is on screen. The code is measured again, without any change of size. */
+test('a narrow farm code replaced by a wide one (restore) stays inside the card', async ({ page }) => {
+  const narrow = 'eeeeeeee-eeee-4eee-beee-eeeeeeeeeeee', wide = 'dddddddd-dddd-4ddd-bddd-dddddddddddd';
+  await page.addInitScript(() => {
+    const seen: string[] = [];
+    (window as unknown as { errors: string[] }).errors = seen;
+    window.addEventListener('error', (e) => seen.push(e.message));       // «ResizeObserver loop …» arrives here
+  });
+  await fixCode(page, narrow);
+  await open(page, 'el');
+  await askCode(page);
+  await enterCode(page);
+  const download = page.waitForEvent('download');
+  await page.getByRole('button', { name: 'Εξαγωγή αντιγράφου' }).click();
+  const path = test.info().outputPath('backup.json');
+  await (await download).saveAs(path);
+  await page.getByTestId('backup-confirm-yes').click();
+  const whole = page.locator('[data-testid="farm-id"] .farm-code.whole');
+  let width = 340;                                          // the narrowest phone that keeps the narrow code whole: there is no room for a wider one
+  for (; width <= 440; width++) {
+    await page.setViewportSize({ width, height: 667 });
+    await settled(page);
+    if (await whole.count()) break;
+  }
+  await expect(whole).toHaveCount(1);
+  const file = readFileSync(path, 'utf8').replaceAll(narrow, wide);
+  await page.locator('input[type=file]').setInputFiles({ name: 'other.json', mimeType: 'application/json', buffer: Buffer.from(file) });
+  await expect(page.getByTestId('farm-id')).toContainText(wide);
+  await settled(page);
+  const gap = await page.getByTestId('farm-id').evaluate((small) => {
+    const card = small.closest('[data-testid="signed-in"]')!.getBoundingClientRect();
+    return card.right - Math.max(...[...small.querySelector('.farm-code')!.getClientRects()].map((r) => r.right));
+  });
+  expect(gap, `${width} px: from the code to the card's outer edge`).toBeGreaterThanOrEqual(4);
+  expect(await broken(page, 'signed-in'), `${width} px`).toEqual([]);
+  for (const w of [440, 320, 375, 360]) { await page.setViewportSize({ width: w, height: 667 }); await settled(page); }
+  expect(await page.evaluate(() => (window as unknown as { errors: string[] }).errors)).toEqual([]);
 });
 
 for (const zoom of ['100%', '200%']) test(`an address wider than the card is broken, never pushed past the edge (${zoom} text)`, async ({ page }) => {
