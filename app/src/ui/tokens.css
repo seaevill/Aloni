@@ -122,6 +122,8 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 .btn.register-cause-head { font-size:min(var(--fs-row), 7vw); min-width:0; overflow-wrap:anywhere; }
 /* hata-181d: at 200 % text an active ingredient name on the field page is wider than the card of a narrow phone and was cut inside the word. Only there do these two lines stop growing; at normal text size 8vw (25.6 px at 320 px) is above their size. */
 .parcel-head [data-testid="detail-key-spray"], .parcel-timeline .card[data-kind="spray"] { font-size:min(1em, 8vw); }
+/* hata-181h (9): the date under such a card kept growing and was drawn larger than its line (320 px, 200 %: 28 over 25.6 px); it stops where the line stops, so it changes only where it was larger */
+.parcel-timeline .card[data-kind="spray"] small { font-size:min(var(--fs-14), 8vw); }
 /* hata-181e: at large text the field name was wider than the card of a phone and was cut off. It stops growing at 11vw (35.2 px at 320 px; 28 px at normal size, unchanged). */
 .parcel-head-name h1 { font-size:min(var(--fs-30), 11vw); }
 /* hata-181f: at 200 % text the delete button took most of a work record, so the date and the words beside it broke in the middle: in a narrow card (14rem or less, as in hata-177) the button goes under the record. The yield title and the ΚΑΕΚ number stop growing before they are wider than the card; at normal text size neither limit is reached. */

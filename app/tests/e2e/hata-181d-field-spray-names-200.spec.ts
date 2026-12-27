@@ -48,6 +48,7 @@ for (const load of ['demo-load', 'demo-season-load'] as const) for (const lang o
       await page.setViewportSize({ width: 375, height: 667 });
       await page.getByTestId('parcel-open').nth(i).click();
       await expect(page.getByTestId('parcel-detail')).toBeVisible();
+      await expect(page.getByTestId('timeline-event').first()).toBeVisible();   // the history is read after the page is drawn (bekçi #1429 note 2)
       const all = page.getByTestId('timeline-all');
       if (await all.count()) await all.evaluate((b) => (b as HTMLElement).click());
       seen += await page.locator('[data-testid="timeline-event"][data-kind="spray"]').count();
