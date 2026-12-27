@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-27",
   "son_denetim": {
-    "pr": "1477",
-    "sha": "f109cfed2cfb20de92d529e9d4190a9b7b992710",
-    "takim": "aloni-gelistirme (hata-181h 9)",
-    "karar": "ONAY (1. tur); CI 11/11, Codex temiz; 320 px'te tarih %200'de 28 → 25,6, Güneş %200'de 31,5 → 25,6 px; %100 ve %112,5 main ile aynı; #1464 notu 1 Chromium'a özgü, kapanabilir, WebKit ölçülmedi; dört not. Sayaca ayrıca #1476 ONAY (47aab0be) eklendi."
+    "pr": "1479",
+    "sha": "fd0ed43c2cde10d928d4a82eb1dc24e8fa91a606",
+    "takim": "aloni-gelistirme (hata-181h 10)",
+    "karar": "Karar yok (3. çağrı, kurallar.md:27): iki düzeltme hakkı doldu, Bora'ya bildirildi. 1. tur RED d50d3621, 2. tur RED 581ec38d. fd0ed43c'de CI 11/11, Codex temiz; doğrulamada yeni RED dayanağı yok; dört not. Sayaca ayrıca #1478 ONAY (45490551) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 576,
-    "red": 91
+    "onay": 577,
+    "red": 93
   }
 }
