@@ -6747,7 +6747,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-27",
-        "sonuc": "(10) Ρυθμίσεις ve σύνδεση ekranında çiftlik kodu normal yazıda tireden bölünüyordu (bekçi #1445 D): PR #1479 açık; bekçi ve CI bekliyor. 320–370 px telefonlarda kod sığmadığı için eskisi gibi bölünüyor.",
+        "sonuc": "(10) Ρυθμίσεις ve σύνδεση ekranında çiftlik kodu normal yazıda tireden bölünüyordu (bekçi #1445 D): PR #1479 açık; bekçi ve CI bekliyor. Bekçi 1. tur RED (d50d3621: geniş harfli kodda kart bir satır uzuyordu; yalnız el ölçülmüştü); düzeltildi: kodun sığıp sığmadığı ölçülüyor, sığmayan yerde eskisi gibi bölünüyor, kart hiçbir ölçümde main'den uzun değil.",
         "pr": 1479
       }
     },

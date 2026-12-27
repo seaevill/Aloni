@@ -30,6 +30,9 @@ async function enterCode(page: Page) {
   await expect(page.getByTestId('create-farm')).toBeVisible();   // the longest signed-in block: address, farm code, first-farm form, sign out
 }
 
+/** The farm code is fitted one frame after the card changes size (codeFit.ts): wait until that has happened. */
+const settled = (page: Page) => page.evaluate(() => new Promise<void>((done) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(() => done())))));
+
 /** Words of the block drawn on two lines, and words or controls past an edge of their button or card. A word with a hyphen inside may wrap there. SignIn draws the address and the farm code in pieces that end at «@» or «-»: each piece must stay whole. */
 const broken = (page: Page, testid: string) => page.getByTestId(testid).evaluate((card) => {
   const out: string[] = [];
@@ -66,6 +69,7 @@ async function sweep(page: Page, testid: string, sun: boolean) {
     await page.evaluate((z) => document.documentElement.style.setProperty('--zoom', z), zoom);
     for (const width of WIDTHS) {
       await page.setViewportSize({ width, height: 667 });
+      await settled(page);
       expect.soft(await broken(page, testid), `${testid}, ${zoom}, ${width} px`).toEqual([]);
     }
   }
@@ -97,20 +101,24 @@ test('at normal text size the address stays in one piece on its line and nothing
   await enterCode(page);
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 667 });
+    await settled(page);
     expect(await broken(page, 'signed-in'), `signed-in ${width} px`).toEqual([]);
   }
 });
+
+/** The phone's own farm is the first id the app makes: fixes the farm code, because its width depends on its letters. */
+const fixCode = (page: Page, code: string) => page.addInitScript((id) => {
+  const real = crypto.randomUUID.bind(crypto);
+  let first = true;
+  crypto.randomUUID = () => (first ? ((first = false), id as `${string}-${string}-${string}-${string}-${string}`) : real());
+}, code);
 
 /** hata-181h (10), bekçi #1445 note D: on a phone with room for it, the farm code was still split at a hyphen. A fixed code, because its width depends on its letters. */
 const CODE = '7c3a9f1e-4e95-4d95-a1b2-9f8e7d6c5b4a';
 const onOneLine = { '100%': [375, 390, 430, 440], '112.5%': [430, 440] };
 
 for (const lang of ['el', 'tr', 'en']) test(`${lang}: at normal text size the farm code is on one line, inside its card`, async ({ page }) => {
-  await page.addInitScript((id) => {
-    const real = crypto.randomUUID.bind(crypto);
-    let first = true;
-    crypto.randomUUID = () => (first ? ((first = false), id as `${string}-${string}-${string}-${string}-${string}`) : real());   // the phone's own farm is the first id made
-  }, CODE);
+  await fixCode(page, CODE);
   await open(page, lang);
   await askCode(page);
   await enterCode(page);
@@ -119,6 +127,7 @@ for (const lang of ['el', 'tr', 'en']) test(`${lang}: at normal text size the fa
     await page.evaluate((z) => { document.documentElement.style.fontSize = z; }, zoom);
     for (const width of widths) {
       await page.setViewportSize({ width, height: 667 });
+      await settled(page);
       const lines = await page.getByTestId('farm-id').evaluate((small, code) => {
         const walker = document.createTreeWalker(small, NodeFilter.SHOW_TEXT);
         const tops = new Set<number>();
@@ -132,6 +141,33 @@ for (const lang of ['el', 'tr', 'en']) test(`${lang}: at normal text size the fa
       }, CODE);
       expect.soft(lines, `${zoom}, ${width} px: lines of the code`).toBe(1);
       expect.soft(await broken(page, 'signed-in'), `${zoom}, ${width} px`).toEqual([]);
+    }
+  }
+});
+
+/** bekçi #1479 (round 1): where the code does not fit, the card must be exactly as tall as with the code as plain text (as before). The first code is a wide one. */
+for (const code of ['5e302544-387b-4975-9057-905665290b81', CODE]) for (const lang of ['el', 'tr', 'en', 'hi']) test(`${lang}, code ${code.slice(0, 4)}: the card is never taller than with the code as plain text`, async ({ page }) => {
+  test.slow();
+  await fixCode(page, code);
+  await open(page, 'el');
+  await askCode(page);
+  await enterCode(page);
+  await page.evaluate((l) => localStorage.setItem('lang', l), lang);
+  await page.reload();
+  await openSettings(page);
+  await expect(page.getByTestId('farm-id')).toContainText(code);
+  const card = page.getByTestId('signed-in');
+  const height = () => card.evaluate((c) => c.getBoundingClientRect().height);
+  for (const [size, sun] of [['100%', false], ['112.5%', false], ['112.5%', true]] as const) {   // Daylight is 100 % text × 1.125
+    await page.evaluate(([z, s]) => { document.documentElement.style.fontSize = z; if (s) document.documentElement.dataset.sun = ''; else delete document.documentElement.dataset.sun; }, [size, sun] as const);
+    for (const width of [320, 360, 370, 374, 375, 390, 408, 410, 412, 415, 430, 440]) {
+      await page.setViewportSize({ width, height: 667 });
+      await settled(page);
+      const now = await height();
+      const plain = await page.addStyleTag({ content: '.farm-code { display:inline !important; margin:0 !important; white-space:normal !important; }' });
+      const before = await height();
+      await plain.evaluate((el) => (el as Element).remove());
+      expect.soft(now, `${size}${sun ? ' Daylight' : ''}, ${width} px`).toBeLessThanOrEqual(before + 0.5);
     }
   }
 });

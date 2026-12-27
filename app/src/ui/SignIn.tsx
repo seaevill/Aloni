@@ -13,13 +13,14 @@ import { unsentOps } from '../repo';
 import { syncEnabled } from '../sync/golive';
 import { CreateFarm } from './CreateFarm';
 import { Card } from './ds';
+import { fitCode } from './codeFit';
 
 const save = saveSession;
 /** hata-181f (2b): places where a narrow line may break a long word: after a hyphen of the farm code and after «@» of an address (WebKit and Chromium do not break «4e95-4d95» by themselves). No character is added. */
 const breakable = (s: string) => (s.match(/[^@-]*[@-]|[^@-]+/g) ?? []).flatMap((part, i) => (i ? [<wbr />, part] : [part]));
 /** The address (with the full stop after it) stays in one piece and moves to the next line whole; it breaks only when it is wider than the line. */
 const withAddress = (text: string) => text.split(/(\S*@\S*)/).map((part, i) => (i % 2 ? <span class="mail-address">{breakable(part)}</span> : part));
-/** hata-181h (10): the farm code moves to the next line whole where the card has room for it (.farm-code, tokens.css). */
+/** hata-181h (10): marks the farm code so that it can be kept in one piece where it fits (codeFit.ts). */
 const withCode = (text: string) => text.split(/(\S*-\S*)/).map((part, i) => (i % 2 ? <span class="farm-code">{breakable(part)}</span> : part));
 const ERR_KEY: Record<CodeError, I18nKey> = { wrong: 'signin.err.wrong', expired: 'signin.err.expired', rate: 'signin.err.rate', server: 'signin.err.server', net: 'signin.err.net', other: 'signin.error' };
 
@@ -50,7 +51,7 @@ export function SignIn() {
   const unsent = syncEnabled.value ? unsentOps.value : 0;       // same count as «delete the data on this phone»: waiting, refused, refused-then-seen
   if (session.value) return (
     <Card testid="signed-in">{withAddress(t('signin.as', { email: session.value.email }))}
-      <small data-testid="farm-id">{withCode(t('signin.farmId', { id: realFarmId.value }))}</small>
+      <small data-testid="farm-id" ref={fitCode}>{withCode(t('signin.farmId', { id: realFarmId.value }))}</small>
       <CreateFarm />
       {asking && unsent > 0 ? (
         <>
