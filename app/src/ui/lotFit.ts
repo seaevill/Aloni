@@ -7,7 +7,7 @@ export function fitCode(el: HTMLElement | null): void {
     const s = el.style;
     s.cssText = '';
     const k = el.clientWidth / el.scrollWidth;   // stock-v2.css («bdi») caps it at the room there is; the scroll width is the code's own
-    if (k >= 1) return;
+    if (!(k < 1)) return;   // fits, or an inline bdi (both widths 0)
     s.fontSize = `max(14px,${k * 97}%)`;   // 97, not 100: letter spacing does not shrink with the letters
     if (el.scrollWidth > el.clientWidth) s.whiteSpace = 'normal';
   })).observe(el.parentElement!);

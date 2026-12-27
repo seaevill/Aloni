@@ -98,3 +98,40 @@ test('200 % text: a code too long for any line at a readable size wraps inside i
   await expect(heading).toContainText(LONG);
   await expect.poll(async () => { const d = await drawn(heading, LONG); return { inside: d.inside, readable: d.px >= 14 }; }).toEqual({ inside: true, readable: true });
 });
+
+// bekçi #1481: the small title of the scrolled bar draws the same heading. It must look as plain text does (one line, the code's start seen, cut with «…»), never lose the whole code or wrap.
+for (const size of [100, 200]) {
+  test(`${size} % text: the small title in the scrolled bar is drawn as plain text, the code is not lost and the bar does not grow`, async ({ page }) => {
+    test.setTimeout(120_000);
+    await page.setViewportSize({ width: 375, height: 667 });
+    await iphone(page);
+    await page.addStyleTag({ content: `html { font-size: ${size}%; } .toast { display: none !important; } .ds-appbar-small { transition: none !important; }` });
+    await seed(page, ['LOT20261234567', LONG]);
+    for (const lang of ['EL', 'EN']) {
+      await openLang(page, lang);
+      for (const code of ['LOT20261234567', LONG]) {
+        await page.getByTestId('lot').filter({ hasText: code }).getByTestId('lot-detail-open').click();
+        const bar = page.getByTestId('appbar');
+        const small = page.getByTestId('appbar-small').first();
+        for (const width of WIDTHS) {
+          await page.setViewportSize({ width, height: 360 });   // short, so that the heading can leave under the bar
+          await expect(async () => {
+            await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+            await expect(small).toHaveAttribute('data-shown', 'yes', { timeout: 1000 });
+          }).toPass();
+          await page.evaluate(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done))));
+          const at = `${code} ${lang} ${width}px`;
+          const drawnBar = await bar.screenshot();
+          const height = (await bar.boundingBox())!.height;
+          // the same bar with the same words as one text node
+          await small.evaluate((e) => { const plain = e.cloneNode(false) as HTMLElement; plain.textContent = e.textContent; plain.id = 'plain'; e.after(plain); (e as HTMLElement).style.display = 'none'; });
+          expect((await bar.boundingBox())!.height, at).toBe(height);
+          expect((await bar.screenshot()).equals(drawnBar), at).toBe(true);
+          await small.evaluate((e) => { document.getElementById('plain')!.remove(); (e as HTMLElement).style.display = ''; });
+        }
+        await page.setViewportSize({ width: 375, height: 667 });
+        await page.getByTestId('lot-detail').locator('.ds-appbar-back').click();
+      }
+    }
+  });
+}

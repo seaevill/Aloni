@@ -54,3 +54,4 @@
 
 /* hata-182: a batch code is one whole line; lotFit.ts shrinks it to fit and lets it wrap only when it is too long even at 14 px. */
 bdi { display: inline-block; max-width: 100%; white-space: nowrap; overflow-wrap: anywhere; }
+.ds-appbar-small bdi { display: inline; }   /* the scrolled bar's small title stays plain text: one line cut with «…» (an inline box has no width, so lotFit.ts leaves it alone) */
