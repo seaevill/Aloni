@@ -174,7 +174,7 @@ html[data-sun] { --hero-bg:#ffffff; --hero-tile:#ffffff; --hero-fg:#000000; --he
 /* hata-180: at large text the three year sums go one under the other (three columns broke words apart), and the ΚΑΕΚ number / «not entered» takes its own row (a long title left it no room). */
 .yearcmp, .kaek { container-type:inline-size; }
 @container (max-width:14rem) {
-  .yearcmp > .yearcmp-sums { grid-template-columns:minmax(0, 1fr); }
+  .yearcmp > .yearcmp-sums > div { flex-basis:100%; }
   .kaek.card > .kaek-num, .kaek.card > [data-testid="kaek-none"] { grid-column:1 / -1; text-align:start; }
 }
 /* hata-181b: at large text the four week columns of «orders per week» do not fit beside the crop name (numbers lay on the names, the page slid sideways). Up to 17rem of width each crop stands alone and every number carries the date of its week; the column headings stay for screen readers. At normal size the box is 18rem or more (Daylight mode on a 320 px phone: 16rem, stacked too). */
