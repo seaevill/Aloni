@@ -4,7 +4,10 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-182",
+    "pr": 1481
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -6758,9 +6761,13 @@
       "onay": "Güvenlik kuralı 1 (kayıt verisi doğru okunur); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-27",
+        "sonuc": "PR #1481 açık, birleşmedi (head 8983501c). Bekçi 1. tur RED c1bc975a (kaydırılmış çubuğun küçük başlığında parti kodu kayboluyor ya da sarıyor; DECISIONS cümlesi yanlış) → düzeltme → 2. tur ONAY 8983501c. CI: e2e shard 3/5 iki kez 20 dk süre sınırında iptal (1. koşu 261/325, yeniden koşu 298/325; düşen test yok), check kırmızı; diğer 9 kontrol yeşil. Yeniden koşu bir kez yapıldı, ikinci kez yapılmadı. Sonraki koşu: shard 3 yeşil olmadan birleştirme yok.",
+        "pr": 1481
+      }
     },
     {
       "id": "hata-183",
@@ -7195,14 +7202,14 @@
     "2026-12-27 · hata-181h (Bora, bekçi #1475 notu 4 ve #1476 notu 3): fazladan uzak dal `1227-hata-181h-today-order-line` (c02c6023) bu oturumdan silinemiyor (proxy 403); Bora GitHub'dan silebilir. Bora'ya 2026-12-27'de sohbette soruldu."
   ],
   "gunluk": {
-    "tarih": "2026-12-13",
+    "tarih": "2026-12-27",
     "kod_isi": 1,
-    "not": "Yönetici 20261213-0005: bakim-1213 (main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
+    "not": "Yönetici 20261227-1805: hata-182 (YONETICI §4 adım 3). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
     "tarih": "2026-12-27",
-    "is": "hata-181h (9)",
-    "sonuc": "PR #1477 birleşti (2b8fb773): bekçi 1. tur ONAY; CI 11/11, Codex temiz."
+    "is": "hata-182 (yönetici 20261227-1805)",
+    "sonuc": "PR #1481 açık: bekçi ONAY 8983501c (2. tur), CI e2e 3/5 iki kez süre sınırında iptal; birleşmedi."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
