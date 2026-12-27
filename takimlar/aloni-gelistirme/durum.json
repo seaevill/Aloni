@@ -4,7 +4,10 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-182",
+    "pr": null
+  },
   "sirada": [
     {
       "id": "lp-1",
@@ -6758,9 +6761,13 @@
       "onay": "Güvenlik kuralı 1 (kayıt verisi doğru okunur); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-27",
+        "sonuc": "PR açık: parti kodu kartta ve başlıkta tek satırda; sığmazsa küçülür (en az 14 px). Bekçi ve CI bekliyor.",
+        "pr": null
+      }
     },
     {
       "id": "hata-183",
@@ -7195,9 +7202,9 @@
     "2026-12-27 · hata-181h (Bora, bekçi #1475 notu 4 ve #1476 notu 3): fazladan uzak dal `1227-hata-181h-today-order-line` (c02c6023) bu oturumdan silinemiyor (proxy 403); Bora GitHub'dan silebilir. Bora'ya 2026-12-27'de sohbette soruldu."
   ],
   "gunluk": {
-    "tarih": "2026-12-13",
+    "tarih": "2026-12-27",
     "kod_isi": 1,
-    "not": "Yönetici 20261213-0005: bakim-1213 (main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
+    "not": "Yönetici 20261227-1805: hata-182 (YONETICI §4 adım 3). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
     "tarih": "2026-12-27",
