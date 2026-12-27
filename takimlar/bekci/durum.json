@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-27",
   "son_denetim": {
-    "pr": "1481",
-    "sha": "8983501cf0075878379366081da91a751710bf3f",
-    "takim": "aloni-gelistirme (hata-182)",
-    "karar": "ONAY (2. tur, içerik); 1. tur RED c1bc975a (küçük başlıkta parti kodu kayboluyor/sarıyor) giderildi, küçük başlık main ile aynı; 1986 birim + 146 e2e geçti, ilk yük 199.872/199.902 B; CI yeşil DEĞİL: e2e shard 3/5 20 dk süre sınırında iptal (261/325, düşen test yok), check kırmızı; aynı SHA yeşil olmadan birleştirme yok."
+    "pr": "1483",
+    "sha": "72d1b2a63491902010e56e06c504d14c6cc0b466",
+    "takim": "aloni-gelistirme (yönetici kaydı 20261227-2106)",
+    "karar": "ONAY (kısa mekanik kontrol: 3 izinli dosya, sır yok, GitHub ile tutarlı). Not: «~50 sn» test sürelerinin toplamı, 2 işçiyle iş süresine etkisi yaklaşık yarısı; karar anında CI henüz sürüyordu."
   },
   "denetim_sayaci": {
-    "onay": 577,
+    "onay": 578,
     "red": 92
   }
 }
