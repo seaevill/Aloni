@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-27 23:09 Atina — yönetici koşusu 20261227-2106
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda kod işi yapılmadı.
+2. **Senin için faydası:** Yok; bu koşu yalnızca durumu kontrol etti ve seni uyarmak için yazıldı.
+3. **Ne denendi, ne başarısız oldu:** Sıradaki iş hâlâ açık olan [#1481](https://github.com/seaevill/Aloni/pull/1481) (hata-182, Αποθήκη'de parti kodu tek satır). Bekçinin ONAY'ı hâlâ geçerli (son değişiklikte verildi), 9 kontrol yeşil; ama uçtan uca testlerin 3. grubu 20 dakikalık süre sınırında iki kez iptal olmuştu (düşen test yok). Yeni ölçüm: ana dalda (main) aynı 3. grup bu akşam 19 dk 3 sn sürdü — sınıra 57 saniye kaldı. Bu PR'ın yeni testleri o gruba yaklaşık 50 saniye ekliyor. Yani sorun bu PR'ın kodu değil, test grubunun süre bütçesi. Bu yüzden takıma düzeltme yaptırmadım (işin kapsamı dışında kalırdı), üçüncü kez yeniden denemedim (yeniden deneme çözüm değil), birleştirmedim.
+4. **Önerim:** Geçen gün 2. grup için yapılan bakım (q-3g: 4 gruptan 5'e) gibi bir CI bakım işi: testleri 6 gruba bölmek ya da süre sınırını 25 dakikaya çıkarmak. Hiçbir test atlanmaz, gevşetilmez. Bu yapılmadan #1481 ve test ekleyen her yeni iş takılır; main de bir sonraki test eklemesinde kırmızıya dönebilir.
+5. **Senden gereken karar:** Bu CI bakım işine onay veriyor musun? (a) 6 gruba böl, (b) süre sınırını 25 dakikaya çıkar, (c) ikisi de. Onay gelene kadar sıradaki iş (#1481) beklediği için yönetici yeni iş almıyor.
+
+PR'lar: https://github.com/seaevill/Aloni/pull/1481 (açık, birleşmedi) ve bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı): 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-27 22:05 Atina — yönetici koşusu 20261227-1805
 1. **Uygulamada ne değişti:** Henüz hiçbir şey (PR birleşmedi). Hazırlanan değişiklik (hata-182): Αποθήκη'de parti kartında ve partinin sayfa başlığında parti kodu artık tireden ya da ortasından bölünmüyor; tek satırda bütün kalıyor, sığmazsa harfler biraz küçülüyor (en az 14 px). Çok uzun bir kod 14 px'te de sığmazsa satıra sarılıyor, hiçbir harf kaybolmuyor. Kaydırınca üstte çıkan küçük başlık eskisi gibi (tek satır, sonu «…»). Kod ve sözler aynı.
 2. **Senin için faydası:** «PR04-» / «A» gibi bölünmüş bir parti kodu yanlış okunabiliyordu; denetimde ve geri çağırmada kod tek parça okunur.
