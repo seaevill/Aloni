@@ -6,7 +6,7 @@
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
   "simdi": {
     "id": "hata-182",
-    "pr": null
+    "pr": 1481
   },
   "sirada": [
     {
@@ -6766,7 +6766,7 @@
       "son_deneme": {
         "tarih": "2026-12-27",
         "sonuc": "PR açık: parti kodu kartta ve başlıkta tek satırda; sığmazsa küçülür (en az 14 px). Bekçi ve CI bekliyor.",
-        "pr": null
+        "pr": 1481
       }
     },
     {
