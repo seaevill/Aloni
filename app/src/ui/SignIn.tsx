@@ -19,6 +19,8 @@ const save = saveSession;
 const breakable = (s: string) => (s.match(/[^@-]*[@-]|[^@-]+/g) ?? []).flatMap((part, i) => (i ? [<wbr />, part] : [part]));
 /** The address (with the full stop after it) stays in one piece and moves to the next line whole; it breaks only when it is wider than the line. */
 const withAddress = (text: string) => text.split(/(\S*@\S*)/).map((part, i) => (i % 2 ? <span class="mail-address">{breakable(part)}</span> : part));
+/** hata-181h (10): the farm code moves to the next line whole where the card has room for it (.farm-code, tokens.css). */
+const withCode = (text: string) => text.split(/(\S*-\S*)/).map((part, i) => (i % 2 ? <span class="farm-code">{breakable(part)}</span> : part));
 const ERR_KEY: Record<CodeError, I18nKey> = { wrong: 'signin.err.wrong', expired: 'signin.err.expired', rate: 'signin.err.rate', server: 'signin.err.server', net: 'signin.err.net', other: 'signin.error' };
 
 /** Άλλα → Ρυθμίσεις και σύνδεση → «Σύνδεση»: sign-in with an e-mail code (owner and worker alike). Shown only when AUTH_ENABLED. After the first sign-in an open invitation for the address is claimed. */
@@ -48,7 +50,7 @@ export function SignIn() {
   const unsent = syncEnabled.value ? unsentOps.value : 0;       // same count as «delete the data on this phone»: waiting, refused, refused-then-seen
   if (session.value) return (
     <Card testid="signed-in">{withAddress(t('signin.as', { email: session.value.email }))}
-      <small data-testid="farm-id">{breakable(t('signin.farmId', { id: realFarmId.value }))}</small>
+      <small data-testid="farm-id">{withCode(t('signin.farmId', { id: realFarmId.value }))}</small>
       <CreateFarm />
       {asking && unsent > 0 ? (
         <>

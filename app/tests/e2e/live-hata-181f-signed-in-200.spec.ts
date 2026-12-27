@@ -101,6 +101,41 @@ test('at normal text size the address stays in one piece on its line and nothing
   }
 });
 
+/** hata-181h (10), bekçi #1445 note D: on a phone with room for it, the farm code was still split at a hyphen. A fixed code, because its width depends on its letters. */
+const CODE = '7c3a9f1e-4e95-4d95-a1b2-9f8e7d6c5b4a';
+const onOneLine = { '100%': [375, 390, 430, 440], '112.5%': [430, 440] };
+
+for (const lang of ['el', 'tr', 'en']) test(`${lang}: at normal text size the farm code is on one line, inside its card`, async ({ page }) => {
+  await page.addInitScript((id) => {
+    const real = crypto.randomUUID.bind(crypto);
+    let first = true;
+    crypto.randomUUID = () => (first ? ((first = false), id as `${string}-${string}-${string}-${string}-${string}`) : real());   // the phone's own farm is the first id made
+  }, CODE);
+  await open(page, lang);
+  await askCode(page);
+  await enterCode(page);
+  await expect(page.getByTestId('farm-id')).toContainText(CODE);
+  for (const [zoom, widths] of Object.entries(onOneLine)) {
+    await page.evaluate((z) => { document.documentElement.style.fontSize = z; }, zoom);
+    for (const width of widths) {
+      await page.setViewportSize({ width, height: 667 });
+      const lines = await page.getByTestId('farm-id').evaluate((small, code) => {
+        const walker = document.createTreeWalker(small, NodeFilter.SHOW_TEXT);
+        const tops = new Set<number>();
+        for (let node = walker.nextNode() as Text | null; node; node = walker.nextNode() as Text | null) {
+          if (!code.includes(node.data)) continue;                       // the pieces of the code only, not the label
+          const range = document.createRange();
+          range.selectNodeContents(node);
+          for (const r of range.getClientRects()) if (r.width > 0) tops.add(Math.round(r.top));
+        }
+        return tops.size;
+      }, CODE);
+      expect.soft(lines, `${zoom}, ${width} px: lines of the code`).toBe(1);
+      expect.soft(await broken(page, 'signed-in'), `${zoom}, ${width} px`).toEqual([]);
+    }
+  }
+});
+
 for (const zoom of ['100%', '200%']) test(`an address wider than the card is broken, never pushed past the edge (${zoom} text)`, async ({ page }) => {
   const long = 'konstantinos.papadimitrakopoulos@agrotikos-synetairismos-megaron.example.org';
   await open(page, 'el', long);
