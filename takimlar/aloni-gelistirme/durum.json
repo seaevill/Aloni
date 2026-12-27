@@ -6765,7 +6765,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-27",
-        "sonuc": "PR #1481 açık, birleşmedi (head 8983501c). Bekçi 1. tur RED c1bc975a (kaydırılmış çubuğun küçük başlığında parti kodu kayboluyor ya da sarıyor; DECISIONS cümlesi yanlış) → düzeltme → 2. tur ONAY 8983501c. CI: e2e shard 3/5 iki kez 20 dk süre sınırında iptal (1. koşu 261/325, yeniden koşu 298/325; düşen test yok), check kırmızı; diğer 9 kontrol yeşil. Yeniden koşu bir kez yapıldı, ikinci kez yapılmadı. Sonraki koşu: shard 3 yeşil olmadan birleştirme yok.",
+        "sonuc": "PR #1481 açık, birleşmedi (head 8983501c). Bekçi 1. tur RED c1bc975a (kaydırılmış çubuğun küçük başlığında parti kodu kayboluyor ya da sarıyor; DECISIONS cümlesi yanlış) → düzeltme → 2. tur ONAY 8983501c. CI: e2e shard 3/5 iki kez 20 dk süre sınırında iptal (1. koşu 261/325, yeniden koşu 298/325; düşen test yok), check kırmızı; diğer 9 kontrol yeşil. Yeniden koşu bir kez yapıldı, ikinci kez yapılmadı. Sonraki koşu: shard 3 yeşil olmadan birleştirme yok. · Yönetici 20261227-2106: main a4f531d'de e2e 3/5 yeşil ama 19 dk 3 sn (sınır 20 dk, pay 57 sn); bu PR'ın yeni testlerinin toplam süresi ~50 sn (2 işçiyle parçaya eklenen pay daha az olabilir; ölçülmedi). Takım düzeltmesi başlatılmadı (sorun PR'ın kapsamı dışında: parça süresi), üçüncü yeniden koşu yapılmadı. Bora'nın (a)/(b) cevabı ya da onaylı bir CI bakım maddesi gelene dek PR açık bekler.",
         "pr": 1481
       }
     },
@@ -7200,17 +7200,18 @@
     "2026-12-26 · hata-181h (2) #1461 (Bora, bekçi notu 4): dar telefonda çok büyük yazıda alt sekme adları. (a) Küçük ama bütün (şimdiki, birleşti: %200'de el 14,11–20,56 px), (b) büyük ama bölünmüş (eski, 28 px), (c) başka düzen (iki sıra vb., daha büyük iş). Bora'ya sohbette soruldu; önce/sonra resmi gönderildi.",
     "2026-12-26 · hata-181h «Καυκαλήθρα» (Bora): Παραγγελίες dört haftalık tablosunda uzun ürün adı («Καυκαλήθρα», Türkçe «Kafkalitra (yabani maydanozgil)») normal yazı boyunda bile 320 px'ten başlayarak, yazı büyüdükçe daha çok, sütunundan taşıp (en çok el 20,6 px, tr 25,7 px) kasa sayısının üstüne biniyor (main'de de). (a) Uzun ad iki satıra insin, satır uzasın (sağ kol önerisi); (b) ad sütunu genişlesin, sayı sütunları daralsın; (c) ad kısaltılsın («…»), tamamı dokununca görünsün. Bora'ya sohbette soruldu.",
     "2026-12-27 · hata-181h (Bora, bekçi #1475 notu 4 ve #1476 notu 3): fazladan uzak dal `1227-hata-181h-today-order-line` (c02c6023) bu oturumdan silinemiyor (proxy 403); Bora GitHub'dan silebilir. Bora'ya 2026-12-27'de sohbette soruldu.",
-    "2026-12-27 · hata-182 #1481 (Bora): e2e 3. test grubu 20 dk süre sınırında iki kez iptal oldu (düşen test yok; main'de 18,6 dk). (a) Süre sınırı uzatılsın mı, (b) testler daha çok gruba mı bölünsün? Yönetici raporunda soruldu (REPORT.md 2026-12-27 22:05). İlgili madde hata-187f yalnız birleşmemiş #1480'de."
+    "2026-12-27 · hata-182 #1481 (Bora): e2e 3. test grubu 20 dk süre sınırında iki kez iptal oldu (düşen test yok; main'de 18,6 dk). (a) Süre sınırı uzatılsın mı, (b) testler daha çok gruba mı bölünsün? Yönetici raporunda soruldu (REPORT.md 2026-12-27 22:05). İlgili madde hata-187f yalnız birleşmemiş #1480'de.",
+    "2026-12-27 · hata-182 #1481 (Bora, tekrar; yönetici 20261227-2106): main'in kendisi de e2e 3. parçada 20 dk sınırına 57 sn kaldı (a4f531d: 19 dk 3 sn). Öneri: q-3g gibi bir CI bakım maddesi (6 parça ya da 25 dk sınır; hiçbir test atlanmaz). Onay verilene dek #1481 ve test ekleyen her PR birleşemez; main de her an kırmızıya dönebilir."
   ],
   "gunluk": {
     "tarih": "2026-12-27",
     "kod_isi": 1,
-    "not": "Yönetici 20261227-1805: hata-182 (YONETICI §4 adım 3). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
+    "not": "Yönetici 20261227-1805: hata-182 (YONETICI §4 adım 3). Yönetici 20261227-2106: kod işi yok (simdi #1481 parça süresi kararını bekliyor). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
     "tarih": "2026-12-27",
-    "is": "hata-182 (yönetici 20261227-1805)",
-    "sonuc": "PR #1481 açık: bekçi ONAY 8983501c (2. tur), CI e2e 3/5 iki kez süre sınırında iptal; birleşmedi."
+    "is": "hata-182 izleme (yönetici 20261227-2106)",
+    "sonuc": "Kod işi yok. #1481 açık: bekçi ONAY 8983501c geçerli, e2e 3/5 süre sınırı sorunu sürüyor; main yeşil ama 3. parça 19 dk 3 sn. Bora'nın kararı bekleniyor."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
