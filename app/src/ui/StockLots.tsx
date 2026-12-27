@@ -12,7 +12,7 @@ import { UnsyncedMark } from './states';
 import { useRows } from './useRows';
 import { isCalendarDate } from '@aloni/rules-core';
 import { BackBar } from './BackBar';
-import { lotCode } from './LotCode';
+import { fitCode } from './lotFit';
 import { Card, Chip, ListRow, PageHead } from './ds';
 import el from '../content/stock/el.json';
 import tr from '../content/stock/tr.json';
@@ -58,7 +58,7 @@ export function StockLots({ product, onBack, readOnly = false }: { product: Row;
     return {
       lot, flags, lines, daysLeft,
       // hata-182: the code is drawn whole, after the words (every language ends «stock.batch» with it: tests/unit/batch-title.test.ts)
-      title: text(lot.batch) ? <>{t('stock.batch', { batch: '' })}{lotCode(text(lot.batch))}</> : t('stock.noBatch'),
+      title: text(lot.batch) ? <>{t('stock.batch', { batch: '' })}<bdi ref={fitCode}>{text(lot.batch)}</bdi></> : t('stock.noBatch'),
       expiry: expiryDate ? t('stock.expiry', { date: formatDateLong(expiryDate) }) : words.unknown,
       balance: t('stock.balance', { qty: qtyText(balance, unit) }),
     };

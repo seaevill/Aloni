@@ -1,6 +1,7 @@
 // hata-182: a batch code whole on one line. Wider than its box, its letters shrink, down to 14 px; longer even then, it wraps. The code itself is never changed or cut.
 // In the first-load chunk on purpose: a first session that is offline must draw it.
-function fit(el: HTMLElement | null): void {
+/** Ref of the `bdi` that holds a lot's batch code. */
+export function fitCode(el: HTMLElement | null): void {
   // screen, text size and Daylight mode all change the box around it; fitting waits for the next frame (no resize loop)
   if (el) new ResizeObserver(() => requestAnimationFrame(() => {
     const s = el.style;
@@ -11,5 +12,3 @@ function fit(el: HTMLElement | null): void {
     if (el.scrollWidth > el.clientWidth) s.whiteSpace = 'normal';
   })).observe(el.parentElement!);
 }
-
-export const lotCode = (code: string) => <bdi ref={fit}>{code}</bdi>;
