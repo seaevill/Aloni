@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-27",
   "son_denetim": {
-    "pr": "1475",
-    "sha": "70dfe510008d6ac315263070dfc503308f1e88ac",
-    "takim": "aloni-gelistirme (hata-181h 8)",
-    "karar": "ONAY (1. tur); CI 11/11, Codex temiz; main 258 durumda «bilinmiyor»u bölüyor (yalnız tr), dal hiçbirinde; kart yalnız bu durumlarda 25,2–37,8 px kısa; beş not. Sayaca ayrıca #1474 1. tur RED (d6eabf8a) ve 2. tur ONAY (f95c55b5) eklendi."
+    "pr": "1477",
+    "sha": "f109cfed2cfb20de92d529e9d4190a9b7b992710",
+    "takim": "aloni-gelistirme (hata-181h 9)",
+    "karar": "ONAY (1. tur); CI 11/11, Codex temiz; 320 px'te tarih %200'de 28 → 25,6, Güneş %200'de 31,5 → 25,6 px; %100 ve %112,5 main ile aynı; #1464 notu 1 Chromium'a özgü, kapanabilir, WebKit ölçülmedi; dört not. Sayaca ayrıca #1476 ONAY (47aab0be) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 574,
+    "onay": 576,
     "red": 91
   }
 }
