@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-27",
   "son_denetim": {
-    "pr": "1473",
-    "sha": "63aa029eb73fe24b78909075d5b30e03a1c1d9b7",
-    "takim": "aloni-gelistirme (hata-181h 7)",
-    "karar": "ONAY (2. tur); CI 11/11, Codex temiz; tarih/saat kutusu hiçbir ölçülen ekranda değerinden dar değil (yazı küçülerek sığıyor, el-GR'de en küçük 14,8 px); uzun işçi adı kaymaları px ile kayıtta; altı not. Sayaca ayrıca #1472 ONAY (ca93718a) ve #1473 1. tur RED (f97d9de9) eklendi."
+    "pr": "1475",
+    "sha": "70dfe510008d6ac315263070dfc503308f1e88ac",
+    "takim": "aloni-gelistirme (hata-181h 8)",
+    "karar": "ONAY (1. tur); CI 11/11, Codex temiz; main 258 durumda «bilinmiyor»u bölüyor (yalnız tr), dal hiçbirinde; kart yalnız bu durumlarda 25,2–37,8 px kısa; beş not. Sayaca ayrıca #1474 1. tur RED (d6eabf8a) ve 2. tur ONAY (f95c55b5) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 572,
-    "red": 90
+    "onay": 574,
+    "red": 91
   }
 }
