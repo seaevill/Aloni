@@ -9,6 +9,7 @@ import { athensInstant, athensLocalNow } from '../spray/time';
 import { balanceOf } from '../stock/stock';
 import { useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
+import { fitDates } from './dateFit';
 import type { Row } from '../db/schema';
 import { UNIT_KEYS } from './LabelUseForm';
 import { nameOf } from './screens';
@@ -39,7 +40,7 @@ export function SprayCorrection({ spray, onDone }: { spray: Row; onDone: () => v
   };
   const e = !r.ok && failed ? r.errors : undefined;
   return (
-    <div class="card" data-testid="spray-correction">
+    <div class="card" data-testid="spray-correction" ref={fitDates}>
       <h2>{t('spray.correct.title')}</h2>
       <p class="muted">{t('spray.correct.note')}</p>
       <label class="field">{t('spray.dose')}<span class="inbox"><input class="input" value={dose} inputMode="decimal" autoComplete="off" data-testid="corr-dose" onInput={(ev) => setDose((ev.target as HTMLInputElement).value)} /></span></label>

@@ -6747,7 +6747,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-27",
-        "sonuc": "(7) Ψεκασμοί kaydı düzeltme formu, büyük yazıda yana kayma (#1451 L): PR #1473 açık; bekçi ve CI bekliyor. Yerelde yalnız Chromium: yeni spec 6/6 (düzeltmesiz 6/6 kırmızı), ilgili e2e 255, birim 1983 + 231.",
+        "sonuc": "(7) Ψεκασμοί kaydı düzeltme formu, büyük yazıda yana kayma (#1451 L): PR #1473 açık. Bekçi 1. tur RED (tarih/saat kutusu kesiliyordu; uzun adla kaymalar kayıtlarda yoktu); düzeltildi, 2. tur ve CI bekliyor.",
         "pr": 1473
       }
     },

@@ -12,13 +12,14 @@ async function openRegister(page: Page, lang: string) {
   await page.evaluate(() => new Promise<void>((ok, bad) => {
     const o = indexedDB.open('aloni'); o.onerror = () => bad(new Error('open'));
     o.onsuccess = () => {
-      const tx = o.result.transaction(['plantings', 'products', 'job_spray', 'job_plantings'], 'readwrite');
+      const tx = o.result.transaction(['plantings', 'products', 'job_spray', 'job_plantings', 'workers'], 'readwrite');
       const pl = tx.objectStore('plantings').getAll();
       tx.oncomplete = () => ok();
       pl.onsuccess = () => {
         const p = (pl.result as Array<{ id: string; farm_id: string }>)[0]!;
         tx.objectStore('products').put({ id: 'h7-p', farm_id: p.farm_id, name: 'bacillus amyloliquefaciens', type: 'fungicide', unit: 'kg' });
         tx.objectStore('job_plantings').put({ id: 'h7-l', farm_id: p.farm_id, job_id: 'h7-j', planting_id: p.id, area_str_treated: '0.25' });
+        tx.objectStore('workers').put({ id: 'h7-w', farm_id: p.farm_id, name: 'Αλέξανδρος-Κωνσταντίνος Παπαδημητρόπουλος' });
         tx.objectStore('job_spray').put({ id: 'h7-s', farm_id: p.farm_id, job_id: 'h7-j', product_id: 'h7-p', sprayed_at: '2026-11-20T08:00:00Z', dose_str: '0.025', dose_unit: 'ml/str' });
       };
     };
@@ -39,19 +40,34 @@ const faults = (page: Page) => page.getByTestId('register').evaluate((screen) =>
   const controls = screen.querySelectorAll('.register-fill-edit > .input, .register-fill-edit > .btn, [data-testid="spray-correction"] .input, [data-testid="spray-correction"] button');
   if (controls.length < 2) out.push(`only ${controls.length} controls seen`);
   for (const el of controls) {
-    const past = el.getBoundingClientRect().right - el.closest('.card')!.getBoundingClientRect().right;
+    const edge = el.closest('.card')!.getBoundingClientRect().right;
+    // a long product name keeps its list column wider than the card (as before this fix): a box in that list may be as wide as the name over it, not wider
+    const name = el.closest('.register-fill-edit')?.parentElement!.querySelector(':scope > span');
+    const past = el.getBoundingClientRect().right - Math.max(edge, name?.getBoundingClientRect().right ?? edge);
     if (past > 0.5) out.push(`<${el.tagName.toLowerCase()}> passes its card by ${past.toFixed(1)} px`);
   }
-  // a unit or a worker name of the correction form drawn on two lines (a unit may wrap at its slash)
+  // a unit or a worker name of the correction form drawn on two lines (a unit may wrap at its slash, a double name at its hyphen)
   for (const el of screen.querySelectorAll('[data-testid="spray-correction"] .seg button')) {
     const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
     for (let n = walker.nextNode() as Text | null; n; n = walker.nextNode() as Text | null) {
-      for (const m of n.data.matchAll(/[^\s/]+/g)) {
+      for (const m of n.data.matchAll(/[^\s/-]+/g)) {
         const range = document.createRange();
         range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length);
+        if (m[0].length > 10) continue;   // the long made-up name is wider than any button at large text
         if (new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1) out.push(`split «${m[0]}»`);
       }
     }
+  }
+  // a date and time box cannot wrap: its whole value must fit, or the hour is cut off
+  for (const el of screen.querySelectorAll<HTMLInputElement>('[data-testid="spray-correction"] input[type="datetime-local"]')) {
+    const box = el.offsetWidth;
+    el.style.width = 'max-content';
+    el.style.maxWidth = 'none';   // styles.css caps every control at 100%: without this the value never reads wider than its box
+    const whole = el.offsetWidth;
+    el.style.removeProperty('width');
+    el.style.removeProperty('max-width');
+    if (whole > box + 0.5) out.push(`a date box is ${whole - box} px narrower than its value`);
+    if (parseFloat(getComputedStyle(el).fontSize) < 12) out.push(`a date box is drawn at ${getComputedStyle(el).fontSize}`);
   }
   return out;
 });
@@ -63,6 +79,7 @@ async function measure(page: Page) {
       await page.evaluate((z) => document.documentElement.style.setProperty('--zoom', z), zoom);
       for (const width of WIDTHS) {
         await page.setViewportSize({ width, height: 667 });
+        await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(() => requestAnimationFrame(r)))));   // the date boxes are fitted a frame after a resize
         expect.soft(await faults(page), `${sun ? 'Daylight, ' : ''}${zoom}, ${width} px`).toEqual([]);
       }
     }

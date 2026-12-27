@@ -60,8 +60,8 @@
 .register-cause-head { margin: 0; text-align: start; justify-content: space-between; }
 .register-cause-head::after { content: '›'; margin-inline-start: var(--rs-8); }
 .register-cause-head[aria-expanded="true"]::after { content: '⌄'; }
-/* hata-181h (7): at large text an open correction form made the page slide sideways, because a grid column is at least as wide as the input inside it. The column may now be as narrow as the card; where the form already fitted, nothing changes. */
-.register-fill-rec, .register-fill-item, .register-fill-edit { grid-template-columns:minmax(0, 1fr); }
+/* hata-181h (7): at large text an open correction form made the page slide sideways, because its grid column grew as wide as the inputs inside it. An open form no longer widens the column; names and closed rows are sized as before. */
+.register-fill-item > [data-testid="spray-correction"], .register-fill-edit { contain:inline-size; }
 /* the unit and applicator choices of that form stay two in a row while both words fit; where one does not, it takes its own line instead of being split */
 .register-fill-item .seg.two { display:flex; flex-wrap:wrap; }
 .register-fill-item .seg.two > button { flex:0 0 calc(50% - var(--sp-8) / 2); min-width:auto; max-width:100%; }
