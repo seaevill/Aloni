@@ -1,7 +1,10 @@
 /* «Φέτος – πέρυσι» */
 .yearcmp { display: grid; gap: var(--sp-2); margin-block: var(--sp-12); }
 .yearcmp small { display: block; }
-.yearcmp-sums { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--sp-2); }
+/* Equal thirds, but never narrower than the longest word: the one that does not fit takes the next line (hata-181h: «bilinmiyor» split in the middle). */
+.yearcmp-sums { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+.yearcmp-sums > div { flex: 1 1 0; min-width: min-content; }
+.yearcmp-sums :is(small, strong) { overflow-wrap: break-word; }   /* «details strong» (styles.css) says `anywhere`: the longest word would count as one letter */
 .yearcmp-sums strong { display: block; }
 .yearcmp-grid { inline-size: 100%; block-size: var(--thumb); }
 .yearcmp-bar.this { fill: var(--green); }
