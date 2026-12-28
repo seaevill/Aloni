@@ -1,9 +1,14 @@
-# Target drawings, 2026-12-14 (proposed, waiting for Bora)
+# Target drawings, 2026-12-14 (the visual target since 2026-12-15)
 
 On 2026-12-14 Bora asked whether the three mock images he had been sent were the
 app we plan to finish, given the UI drafts he sent before the project started.
 They were not based on his drafts. The finished-app picture was redrawn from his
 drafts the same day; these files are that redraw.
+
+**Status (2026-12-28):** the target. Bora, 2026-12-15: «Arayüz için tam yetkiye sahipsin zaten»;
+2026-12-28: «bu arayüze en yakın hale gelmemiz için gerekli olan tüm eksiklikleri yerine getirin»
+(about `img/simera.png`). The programme that brings every screen to these drawings is
+[`SPEC-2026-12-28.md`](SPEC-2026-12-28.md). The paragraph below is the 2026-12-14 history.
 
 **Status (2026-12-14):** proposed. Bora has been asked whether these drawings
 become the single visual target for each screen, starting with «Σήμερα». Until he
