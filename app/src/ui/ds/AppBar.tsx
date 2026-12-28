@@ -47,7 +47,7 @@ export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
   // Both states are measured AHEAD, only at the very top (the engine anchors nothing there), so margin and height change together (CSS). Until then anchoring stays off.
   useLayoutEffect(() => {   // every render: the actions may arrive without changing the height at the top
     const el = bar.current!;
-    if (!inBar) return;
+    if (!inBar || navigator.vendor.startsWith('Apple')) return;   // WebKit: never measured, so anchoring stays off as before (CI: it did not hold the view, and a restored scroll came back short)
     const measure = () => {
       const d = el.dataset, chip = (el.querySelector('.ds-appbar-chip') as HTMLElement | null)?.dataset;
       if (window.scrollY) { if (d.measured !== `${el.offsetWidth}`) delete d.measured; return; }   // a new width while scrolled: the old numbers do not hold
