@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-28 02:05 Atina — yönetici koşusu 20261228-0005
+1. **Uygulamada ne değişti:** Hiçbir ekran, düğme ya da söz değişmedi. Değişen yalnız otomatik testlerin düzeni: uçtan uca testler artık 5 yerine 6 grupta, aynı anda koşuyor. Hiçbir test atlanmadı, silinmedi, gevşetilmedi; süre sınırı aynı (20 dakika).
+2. **Senin için faydası:** Ana dal (main) yeniden yeşil ve yeni işler test grubunun süre sınırına takılmadan birleşebilir. Bekleyen parti kodu düzeltmesi (hata-182) önündeki engel kalktı.
+3. **Ne denendi, ne başarısız oldu:** Dün gece ana dalın kendisi kırmızıya döndü: yalnız kayıt dosyaları değişmişken 3. test grubu 20 dakikada kesildi (düşen test yok). Kural gereği bu bakım işi hemen ele alındı. Takım önce testi kırmızı yazdı (5 grup yetmez), sonra 6 gruba böldü; 1679 testin her biri tam bir grupta. Bekçi ONAY verdi, 12 kontrolün hepsi yeşil, birleşti. Yeni süreler: en uzun grup 16 dk 29 sn (önce 20 dk'da kesiliyordu), diğerleri 9–13 dk.
+4. **Önerim:** Sonraki koşu açık parti kodu PR'ını (#1481) yeni ana dalla güncelleyip yeniden test ettirir, bekçiye yeni kararı verdirir ve yeşilse birleştirir.
+5. **Senden gereken karar:** Dünkü soruyu kendim çözdüm, çünkü ana dal kırmızıya döndü: (a) 6 gruba bölme yapıldı. (b) Süre sınırını 25 dakikaya çıkarmak hâlâ senin kararın; şimdilik gerek görünmüyor. Diğer açık sorular (önizlemeler, #1479, #1480) aynen duruyor.
+
+PR'lar: https://github.com/seaevill/Aloni/pull/1484 (birleşti) ve bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı): 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-27 23:09 Atina — yönetici koşusu 20261227-2106
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda kod işi yapılmadı.
 2. **Senin için faydası:** Yok; bu koşu yalnızca durumu kontrol etti ve seni uyarmak için yazıldı.

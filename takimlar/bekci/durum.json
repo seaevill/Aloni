@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-27",
+  "guncelleme": "2026-12-28",
   "son_denetim": {
-    "pr": "1483",
-    "sha": "72d1b2a63491902010e56e06c504d14c6cc0b466",
-    "takim": "aloni-gelistirme (yönetici kaydı 20261227-2106)",
-    "karar": "ONAY (kısa mekanik kontrol: 3 izinli dosya, sır yok, GitHub ile tutarlı). Not: «~50 sn» test sürelerinin toplamı, 2 işçiyle iş süresine etkisi yaklaşık yarısı; karar anında CI henüz sürüyordu."
+    "pr": "1484",
+    "sha": "4322d917101c282d6891b90a2da3b30f3495220e",
+    "takim": "aloni-gelistirme (bakim-1228)",
+    "karar": "ONAY (6 parça: 1679 test, birleşim parçasız listeyle aynı; 5 parçada yeni birim test kırmızı). Not: e2e parça süreleri karar anında ölçülmemişti; PR tablosundaki «After» sütunu CI bitince doldurulmalı."
   },
   "denetim_sayaci": {
-    "onay": 578,
+    "onay": 579,
     "red": 92
   }
 }
