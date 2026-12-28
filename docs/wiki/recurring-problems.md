@@ -17,6 +17,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 - Same family (docs/autopilot/BLOCKERS.md): 2026-11-24 the live site and `workers.dev` previews cannot be fetched from the agent environment, so «verified live» can only come from Bora; 2026-11-24 a routine created without the repo as a source got 403 on the repo; 2026-11-26 the ministry label register answers 403, so q-30 (real Demo labels) is `ertelendi`.
 - 2026-11-28 (report 4-accuracy §5): the Playwright WebKit download is blocked (403), so local e2e runs on the Chromium fallback and shows Chromium-only failures (offline `icon-192.png` console error). Queue item ev-53 makes the fallback comparable.
 - (2026-12-07 update) ev-53 is `ertelendi` in `durum.json` `erteleme_pe1` (held since 2026-12-02 with the other engineering items without a farmer task; DECISIONS row «pe-1 report delivered»); WebKit evidence is still CI-only (BLOCKERS.md row 2026-11-24).
+- (2026-12-28 update) ev-53 is now `tamam` (`takimlar/aloni-gelistirme/durum.json` at 2ed69a8).
 
 ## MMDD branch-name hook
 
@@ -39,6 +40,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 - 2026-11-27 (same defter, is-3 and is-5): BACKLOG held the same job twice ([ ] and [x]); grep code and tests before writing new code.
 - Rule of thumb: a number in a document is a claim. Generate it from the code or test that owns it, or date it.
 - (2026-12-07 update) ev-17 is no longer `sirada`: it is `ertelendi` in `erteleme_pe1` (2026-12-02), and on 2026-12-05 it stayed held because it «would delete or loosen tests (QUALITY 3b)» while ev-18 and ev-21 were released (DECISIONS row 2026-12-05). `docs/STATUS.md:176` (22 of 28, dated 2026-11-30) is unchanged at 36d7fbe. The README named in the 2026-11-28 line of this section is `packages/rules-core/fixtures/golden/README.md` (there is no `fixtures/golden/README.md` at the repo root). This section's «Rule of thumb» dates from 2026-11-28 (#667).
+- (2026-12-28 update) ev-17 is now `tamam` (`takimlar/aloni-gelistirme/durum.json` at 2ed69a8); the pe-1 hold was lifted on 2026-12-08. `docs/STATUS.md:176` still says 22 of 28 and adds that `app/tests/unit/golden.test.ts` checks the number against `LANDED.length`.
 
 ## Shared clones and the branch hook in sub-agent work
 
@@ -48,3 +50,7 @@ Problems seen more than once, with the known workaround. Dated; add a line when 
 ## 2026-12-01: parallel design PRs and the screen-height fixture
 
 On the night of 2026-11-30/12-01, `app/tests/fixtures/screen-heights.json` conflicted on most parallel design PRs (each re-measures every screen), and a conflicted PR gets no GitHub CI. Budgets derived from Chromium for WebKit were wrong at least twice. Proposal (not decided): one budget file per screen, or let CI write the measured values. Source: [night-2026-11-30.md](night-2026-11-30.md).
+
+## 2026-12-26 to 28: e2e shards hit the 20-minute job limit
+
+- 2026-12-26: e2e went from four to five shards (q-3g); 2026-12-28: to six (#1484), then eight (#1486), each time because a shard was cancelled at the limit with no failed test seen (DECISIONS rows of those days). Shards are cut by test count, not by time. Raising the limit to 25 minutes is Bora's open question (REPORT.md «2026-12-28 05:31 Atina»).

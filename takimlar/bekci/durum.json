@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-27",
+  "guncelleme": "2026-12-28",
   "son_denetim": {
-    "pr": "1477",
-    "sha": "f109cfed2cfb20de92d529e9d4190a9b7b992710",
-    "takim": "aloni-gelistirme (hata-181h 9)",
-    "karar": "ONAY (1. tur); CI 11/11, Codex temiz; 320 px'te tarih %200'de 28 → 25,6, Güneş %200'de 31,5 → 25,6 px; %100 ve %112,5 main ile aynı; #1464 notu 1 Chromium'a özgü, kapanabilir, WebKit ölçülmedi; dört not. Sayaca ayrıca #1476 ONAY (47aab0be) eklendi."
+    "pr": "1491",
+    "sha": "a12400ac7d124a2fe5bf39ff3bc5ac14326f2b37",
+    "takim": "aloni-gelistirme (yönetici 20261228-0906 kayıt PR'ı)",
+    "karar": "ONAY (yalnız kayıt ve wiki; sır yok; durum.json geçerli, yalnız son_kosu ve bir bekleyen karar; ders sayıları 139/183 doğrulandı). Not: PR açıklaması guncelleme alanının da değiştiğini söylüyor, değişmedi; #1488 aynı dosyalara dokunuyor."
   },
   "denetim_sayaci": {
-    "onay": 576,
-    "red": 91
+    "onay": 581,
+    "red": 92
   }
 }

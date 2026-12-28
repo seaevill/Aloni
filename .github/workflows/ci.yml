@@ -73,8 +73,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # q-3g (2026-12-26): five parts; with four, part 2 took 16-20 minutes and hit the limit below. The divisor is strategy.job-total (tests/unit/ci-e2e-shards.test.ts)
-        shard: [1, 2, 3, 4, 5]
+        # bakim-1228b (2026-12-28): eight parts; with six, part 3 still hit the limit below (parts are cut by test count, not by time). The divisor is strategy.job-total (tests/unit/ci-e2e-shards.test.ts)
+        shard: [1, 2, 3, 4, 5, 6, 7, 8]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
