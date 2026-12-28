@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-28",
   "son_denetim": {
-    "pr": "1484",
-    "sha": "4322d917101c282d6891b90a2da3b30f3495220e",
-    "takim": "aloni-gelistirme (bakim-1228)",
-    "karar": "ONAY (6 parça: 1679 test, birleşim parçasız listeyle aynı; 5 parçada yeni birim test kırmızı). Not: e2e parça süreleri karar anında ölçülmemişti; PR tablosundaki «After» sütunu CI bitince doldurulmalı."
+    "pr": "1486",
+    "sha": "011cbf67f265ed0918927b993de10e1c312633a4",
+    "takim": "aloni-gelistirme (bakim-1228b)",
+    "karar": "ONAY (8 parça: 1679 test, birleşim parçasız listeyle aynı; 6 parçada yeni birim test kırmızı; CI tüm kapılar yeşil, en uzun parça 13:46). Not: yavaş koşucuda 4. parçanın payı tahminen ~2 dk; takımın durum.json son_kosu alanı koşu sonunda bakim-1228b'ye güncellenmeli."
   },
   "denetim_sayaci": {
-    "onay": 579,
+    "onay": 580,
     "red": 92
   }
 }

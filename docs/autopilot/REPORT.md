@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-28 05:31 Atina — yönetici koşusu 20261228-0305
+1. **Uygulamada ne değişti:** Hiçbir ekran, düğme ya da söz değişmedi. Değişen yalnız otomatik testlerin düzeni: uçtan uca testler artık 6 yerine 8 grupta, aynı anda koşuyor. Hiçbir test atlanmadı, silinmedi, gevşetilmedi; süre sınırı aynı (20 dakika).
+2. **Senin için faydası:** Ana dal (main) yeniden yeşile dönmeli ve yeni işler süre sınırına takılmadan birleşebilir. Bekleyen parti kodu düzeltmesi (hata-182) önündeki engel kalktı.
+3. **Ne denendi, ne başarısız oldu:** Dünkü 6 gruplu düzenden sonra ana dal yine kırmızıya döndü: yalnız kayıt dosyaları değişmişken 3. grup 20 dakikada kesildi (291 testin 266'sı bitmişti, düşen test yok); aynı kodla bir önceki koşuda 16 dk 52 sn sürmüştü. Asıl neden: testler gruplara sayıya göre dağılıyor, süreye göre değil; büyük yazı testleri (her biri 10–27 sn) art arda geldiği için hep aynı gruba düşüyor, test makinesinin hızındaki oynama da sınırı aşırıyor. Takım önce testi kırmızı yazdı (6 grup yetmez), sonra 8 gruba böldü; 1679 testin her biri tam bir grupta. Bekçi ONAY verdi, 14 kontrolün hepsi yeşil, birleşti. Yeni süreler: en uzun grup 13 dk 46 sn, diğerleri 7,5–9 dk (tek ölçüm).
+4. **Önerim:** Sonraki koşu açık parti kodu PR'ını (#1481) yeni ana dalla güncelleyip yeniden test ettirir, bekçiye yeni kararı verdirir ve yeşilse birleştirir.
+5. **Senden gereken karar:** Yeni karar yok. (b) Süre sınırını 25 dakikaya çıkarmak hâlâ senin kararın: ağır testler artık 4. grupta toplanıyor; yavaş bir test makinesinde payın yaklaşık 2 dakikaya inebileceği tahmin ediliyor (ölçülmedi). Diğer açık sorular (önizlemeler, #1479, #1480) aynen duruyor.
+
+PR'lar: https://github.com/seaevill/Aloni/pull/1486 (birleşti) ve bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı): 2 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-28 02:05 Atina — yönetici koşusu 20261228-0005
 1. **Uygulamada ne değişti:** Hiçbir ekran, düğme ya da söz değişmedi. Değişen yalnız otomatik testlerin düzeni: uçtan uca testler artık 5 yerine 6 grupta, aynı anda koşuyor. Hiçbir test atlanmadı, silinmedi, gevşetilmedi; süre sınırı aynı (20 dakika).
 2. **Senin için faydası:** Ana dal (main) yeniden yeşil ve yeni işler test grubunun süre sınırına takılmadan birleşebilir. Bekleyen parti kodu düzeltmesi (hata-182) önündeki engel kalktı.
