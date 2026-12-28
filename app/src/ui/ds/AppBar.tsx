@@ -43,6 +43,26 @@ export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
     on(); window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+  // hata-183: what the bar gives up (or gains: the Demo chip) when the page scrolls stays in the page as its bottom margin, so nothing below moves and scroll anchoring can stay on.
+  // Both states are measured AHEAD, only at the very top (the engine anchors nothing there), so margin and height change together (CSS). Until then anchoring stays off.
+  useLayoutEffect(() => {   // every render: the actions may arrive without changing the height at the top
+    const el = bar.current!;
+    if (!inBar) return;
+    const measure = () => {
+      const d = el.dataset, chip = (el.querySelector('.ds-appbar-chip') as HTMLElement | null)?.dataset;
+      if (window.scrollY) { if (d.measured !== `${el.offsetWidth}`) delete d.measured; return; }   // a new width while scrolled: the old numbers do not hold
+      const line = d.line, shown = chip?.shown;
+      const height = (l: string, c: string) => { d.line = l; if (chip) chip.shown = c; return el.getBoundingClientRect().height; };
+      const top = height('no', 'no');
+      for (const c of ['no', 'yes']) el.style.setProperty(`--hold-${c}`, `${top - height('yes', c)}px`);
+      height(line!, shown!);
+      d.measured = `${el.offsetWidth}`;
+    };
+    const seen = new ResizeObserver(measure);   // fires at once, then on a new size (back at the top too)
+    seen.observe(el);
+    measure();
+    return () => seen.disconnect();
+  });
   const h1 = heading === undefined ? null : <h1 class="ds-appbar-title" tabIndex={-1} ref={title}>{heading}</h1>;
   return (
     <>
