@@ -17,12 +17,14 @@ Every line is dated and cites its source. Decisions live in `docs/DECISIONS.md`;
 - Production is Bora's: Claude never reads or writes it; SQL PRs are merged and applied by Bora (CLAUDE.md «Production rules»).
 - Money, accounts, store publishing and anything irreversible go to Bora first (CLAUDE.md «Who you work with»).
 - Freeze: Bora 2026-11-30 (decision 5 ★, `docs/meetings/2026-11-30/BORA.md`): from 2026-12-15 00:00 to 2027-01-05 (Athens) only spray-register, backup and bug-fix merges (`docs/autopilot/YONETICI.md` «Freeze»). On 2026-12-13 the sağ kol read Bora's new directive as not lifting it and asked him; during the freeze the runner opens no new branch for such items, and the sağ kol may still prepare previews.
+- (2026-12-28 update) The freeze line above is cancelled: Bora, the same day (about 18:00Z), «15 Aralık–5 Ocak arasındaki takvime bağlı geliştirme ve yayın dondurmasını iptal ediyorum.» (DECISIONS 2026-12-13; YONETICI.md «Freeze cancelled»).
 - New previews made after the 2026-12-11 delegation need Bora's yes per PR (DECISIONS 2026-12-11, 11 Dec record).
 
 ## Open at the start (2026-12-13)
 
 - Previews waiting for Bora: #1289, #1291, #1293, #1295 (opened 11 Dec, bekçi ONAY), and the older #1129, #1193, #1195.
 - Bora's open questions: where orders are written (op-3 question 1), `today.*` budgets (op-2b), Orders tap budgets (op-4b), the security SQL pre-checks (RUNBOOK §22, §17/§18) and #922.
+- (2026-12-28 update) lp-1 … lp-8 are `tamam` (`takimlar/aloni-gelistirme/durum.json` at 2ed69a8). Previews #1129, #1193, #1195, #1289, #1291, #1293 and #1295 are still open (GitHub, read 2026-12-28).
 
 ## Related
 

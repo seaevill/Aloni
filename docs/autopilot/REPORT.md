@@ -12,6 +12,61 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-28 11:10 Atina — yönetici koşusu 20261228-0906
+1. **Uygulamada ne değişti:** Hiçbir ekran, düğme ya da söz değişmedi. Bugün pazartesi; 07:00'den sonraki ilk yönetici koşusu olduğu için kod işi yerine haftalık denetim yapıldı (YONETICI.md «Weekly audit», senin 28 Kasım onayın): yalnız adım 1–3. `kurallar.md` ve `defter.md` dosyalarına senin cevabın olmadan dokunulmadı. (08:05 koşusu 26 saniyede kayıt yazmadan durmuştu; muhtemel neden ana oturumun 08:01'deki PR'ları, doğrulanmadı.)
+2. **Senin için faydası:** Ekiplerin son üç haftada tekrar tekrar düştüğü hatalar tek tabloda; onaylarsan kural olur ve aynı hata bir daha yapılmaz. Proje bilgi sayfaları (wiki) güncellendi: 12 sayfa kontrol edildi, 10 sayfaya tarihli «(2026-12-28 update)» satırı eklendi (dondurmanın iptali, bekletmenin kalkması, testlerin 8 grupta koşması, işlerin güncel durumu; «vt» görsel hedef programı yalnız açık PR olarak anıldı). Eski yazı silinmedi; sahipsiz sayfa ya da kırık bağlantı yok.
+3. **Ne denendi, ne başarısız oldu:** 8 Aralık'tan beri yazılan dersler okundu (geliştirme 139, bekçi 183). Ana dal (main) yeşil (2ed69a8, 8 test grubunun hepsi başarılı). Açık parti kodu PR'ı [#1481](https://github.com/seaevill/Aloni/pull/1481) (hata-182) artık ana dalla çakışıyor; bu koşuda ele alınmadı (denetim kod işinin yerini alır). Başarısız bir şey yok. Not: dersler ajanın kendi gruplamasıyla toplandı; PR numaraları defterden aynen alındı, GitHub'dan tek tek doğrulanmadı.
+4. **Önerim:** Sonraki koşu #1481'i ana dalla birleştirip yeniden test ettirir, bekçiye yeni kararı verdirir ve yeşilse birleştirir. Günlük tasarım incelemesi de bugün sonraki koşuya kalıyor (pazartesi kuralı).
+5. **Senden gereken karar:** Aşağıdaki 11 yeni aday (N1–N7, M1, P1–P3) için her satıra «kurala ekle», «defterde kalsın» ya da «sil» de; istersen «hepsi önerildiği gibi». 30 Kasım (#779, A1–A9/B1–B9) ve 7 Aralık (G1–G7, K1–K7, O1–O2) tabloları da hâlâ cevapsız; tek cevapla üçünü birden kapatabilirsin. Cevabından sonra adım 4–6 tek bir PR'da yapılır ve birleştirmeyi sen yaparsın.
+
+**Kural adayları (2026-12-28):**
+
+| Takım | Kural adayı (tek cümle) | Dayandığı dersler | Öneri |
+|---|---|---|---|
+| aloni-gelistirme | **N1.** Görünüm değişikliği hiçbir güvenlik uyarısını, bilinmeyen işaretini ya da yazılan değeri gizlemez, kesmez ya da zayıflatmaz (ekran sığdırmak için de); bunu, ekrandaki yazının gerçekten görünüp görünmediğini ölçen bir test gösterir. | 2026-12-08 (dv-17), 2026-12-09 (hata-157, ar-4a), 2026-12-15 (rk-1 (3)), 2026-12-25 (hata-181e (1a)), 2026-12-27 (hata-181h (7) RED); bekçi: 2026-12-08 (#1199), 2026-12-09 (#1220, #1227), 2026-12-25 (#1426) | kurala ekle |
+| aloni-gelistirme | **N2.** Ana ekrana (Σήμερα) bir şey eklemeden önce ekran boyu payı güncel ana sürümde ölçülür (son söz GitHub'daki iPhone tarayıcısı ölçümünde); sığmıyorsa sınır gevşetilmez, önce yer açılır ya da Bora'ya sorulur. | 2026-12-08 (ar-1a), 2026-12-15 (rk-1 (1)), 2026-12-22 (rk-1 (4b), rk-1 (4b-2)), 2026-12-23 (rk-1 (4b-5), rk-1 (4b-7)); bekçi: 2026-12-23 (#1377) | kurala ekle |
+| aloni-gelistirme | **N3.** PR'a, rapora ve kılavuza yalnız gerçekten ölçülen ya da denenen şey, koşuluyla birlikte yazılır («aynı», «değişmedi», «geri alınır», «N test kırmızıydı»). | 2026-12-09 (tp-10, dv-32), 2026-12-10 (op-3, op-7, op-9; op-4), 2026-12-22 (rk-1 (4b-3, RED)), 2026-12-24 (hata-184 (RED)), 2026-12-26 (hata-181f (3) (RED), hata-181h (3) (RED), hata-181h (5) (RED), hata-181h (6) (RED)); bekçi: 2026-12-09 (#1235) | kurala ekle |
+| aloni-gelistirme | **N4.** Bir iş «telefonda (özellikle işçi telefonunda) görünsün» diyorsa kod yazmadan önce bilginin o telefona gerçekten ulaşıp ulaşmadığına bakılır; ulaşmıyorsa yarım çözüm yapılmaz, veritabanı sorusu Bora'nın bekleyen kararlarına yazılır. | 2026-12-09 (ar-3a), 2026-12-11 (tp-15), 2026-12-12 (tp-19); bekçi: 2026-12-09 (#1229), 2026-12-11 (#1286) | kurala ekle |
+| aloni-gelistirme | **N5.** Birleştirmeden önce üç şeye bakılır: PR metninde başka PR'ı kendiliğinden kapatacak söz (closes/fixes/resolved #N) yok, taşınan dalda bu işe ait olmayan değişiklik yok, art arda birleşecek ikinci PR birincinin üstünde testlerden geçmiş. | 2026-12-10 (op-1: üç açık PR kapandı; sağ kol: #1246 + #1247 ana sürümü kırdı), 2026-12-11 (op-4b: #1294 birleşmiş #1262'yi geri aldı; sağ kol: #1292); bekçi: 2026-12-11 (#1294) | kurala ekle |
+| aloni-gelistirme | **N6.** «İş kalmadı / Bora bekleniyor» demeden önce sıradaki işler tek tek sayılır, karar gerekmeyenler yapılır, gerekenler Bora'ya tek satırlık öneriyle sorulur ve beklerken kilit bırakılır. | 2026-12-08 (pe-1), 2026-12-10 (sağ kol: 10 iş karar gerektirmiyordu) | kurala ekle |
+| aloni-gelistirme | **N7.** Ekran testleri depodaki resimleri yeniden yazdığı için kayda almadan önce yalnız işe ait dosyalar bırakılır; sığ (geçmişi eksik) kopyada tarih testlerinin düşmesi ortamdandır. | 2026-12-09 (dt-10, q-3e), 2026-12-22 (rk-1 (4b)), 2026-12-23 (rk-1 (4b-6), hata-169), 2026-12-24 (hata-177), 2026-12-25 (hata-181e (1a), hata-187b (1), hata-181f (2)) | defterde kalsın |
+| bekci | **M1.** Kayıt PR'ında bekçi, her bekçi notunun ve yarım kalan işin kalıcı iş tanımında durduğunu (sonraki koşuda ezilen «son deneme» alanında değil) ve kapanan işin açık görünmediğini iki yönlü eşleştirir. | 2026-12-23 (#1381), 2026-12-25 (#1438, #1442, #1444), 2026-12-26 (#1452 iki ders, #1454, #1464, #1466, #1472) | kurala ekle |
+| aloni-gelistirme ve bekci | **P1.** Yazı, düğme ya da yerleşim değişikliği %100–200 yazıda, 320–440 px'te, güneş modunda, tüm dillerde ve yalnız Demo'ya değil en uzun gerçek adlarla ve boş/bilinmeyen veriyle ölçülür ve ana sürümle yan yana karşılaştırılır. | ekip: 2026-12-24 (hata-174, hata-181b, hata-184 (RED)), 2026-12-25 (hata-181d (1), hata-181f (2)), 2026-12-26 (hata-181f (4) (RED ×2), hata-181h (5) (RED), hata-181h (6)); bekçi: 2026-12-24 (#1395, #1407, #1419, #1422), 2026-12-25 (#1426, #1428, #1439, #1443), 2026-12-26 (#1468) | kurala ekle |
+| aloni-gelistirme ve bekci | **P2.** Uygulamanın ilk açılış boyutu, geçmişi tam bir kopyada testin kendi yöntemiyle ölçülür; sığmıyorsa sınır yükseltilmez, iş bölünür ya da önce yer açılır. | ekip: 2026-12-22 (rk-1 (4b-3)), 2026-12-23 (hata-168, hata-168b, hata-168c (RED), hata-168d, hata-171), 2026-12-24 (bakim-ilkyuk); bekçi: 2026-12-23 (#1378, #1382, #1382 2. tur, #1390) | kurala ekle |
+| aloni-gelistirme ve bekci | **P3.** Testleri parçalara bölen ayar değişince hiçbir testin atlanmadığı sayıyla gösterilir; süre sınırında iptal olan parça «test düştü» ile karıştırılmaz (önce günlüğe ve ana sürümdeki süreye bakılır). | ekip: 2026-12-22 (ci-1), 2026-12-26 (q-3g), 2026-12-27 (yönetici 20261227-1805, 20261227-2106), 2026-12-28 (bakim-1228, bakim-1228b); bekçi: 2026-12-22 (#1364), 2026-12-27 (#1481 2. tur, #1483), 2026-12-28 (#1484, #1486) | kurala ekle |
+
+**Güçlenen eski adaylar:**
+- **A1:** pe-1, ev-49 (12-08/09), yönetici 20261211-1505.
+- **A2:** hata-181c (12-24), hata-181g (1) (RED ×2) (12-26), #1453 2. tur.
+- **A3:** dv-26, dv-28, dv-31 (12-08), dv-22 (12-09), tp-14, tp-18 (12-11), rk-1 (4c-1) (12-22), hata-178 (RED) (12-24); bekçi #1409 (12-24), #1481 (12-27).
+- **A4:** tp-18 (12-11), rk-1 (4b-3) (12-22).
+- **A7:** yönetici 12-12, hata-173, hata-174 (12-24), hata-181h (4) (12-26); bekçi #1431, #1441 (12-25).
+- **A8:** q-2m, q-3b (12-08), bakim-1213 (12-13), ci-1 (12-22), q-3f (12-26).
+- **A9:** yönetici 20261211-1805.
+- **B1:** #1357 (12-22), #1378 (12-23). **B3:** #1358 (12-22), #1389 (12-23), #1404 (12-24). **B4:** op-4 (12-10), #1272 (12-10). **B6:** #1192 (12-08), #1359 (12-22). **B7:** #1195 (12-08), ar-6a (12-08).
+- **G1:** ar-5a, ar-4a (12-09), rk-1 (4b-3, RED) (12-22), #1220 (12-09).
+- **G2:** hata-143n (12-11), hata-167 (12-22), hata-168b, hata-168d, hata-171 (12-23); bekçi #1367 (12-22), #1384 (12-23).
+- **G4:** ar-5a (12-09), #1397 (12-24).
+- **G6:** #1218 (12-09).
+- **G7:** q-2m (12-08), hata-143n (12-11), q-3f (12-26); bekçi #1457 (12-26).
+- **O1:** ev-65 (12-09); bekçi #1208, #1214, #1216, #1217 (12-09), #1357, #1361 (12-22), #1369, #1382 2. tur (12-23).
+- **O2:** dv-26 (12-08), q-4, op-7 (12-10), hata-184 (RED) (12-24); bekçi 12-08 (genel), 12-09 (genel), #1272/#1274 (12-10), #1426 (12-25).
+- **K1:** #1191 (12-08), #1288 (12-11), #1366 (12-22), #1374 (12-23), #1416, #1418 (12-24), #1423, #1425 (12-25), #1460, #1467, #1469 (12-26). En çok güçlenen aday.
+- **K2:** #1400 (12-24), #1458 (12-26). **K3:** #1364 (12-22), #1457 (12-26). **K5:** #1441 (12-25). **K6:** hata-170 (12-23, ekip). **K7:** #1357 2. tur (12-22).
+- K4 ve G3, G5 için yeni ders görmedim.
+
+**Biçimi bozuk ya da çelişen dersler:**
+- takimlar/aloni-gelistirme/defter.md **satır 411**: kendisi «GEÇERSİZ» diyor (geçerlisi satır 412) → sil.
+- Aynı dosya **satır 344**: ders değil olay anlatımı (bir izin kontrolü bir PR'ı durdurdu). **Satır 328**: ağırlıkla olay anlatımı, sonundaki cümle ders.
+- Aynı dosya **satır 423 ile 424**: biri süre sınırında «bir kez yeniden koş» diyor, öteki pay çok azsa «yeniden koşma»; koşul tek derste birleştirilmeli (423, bekçi adayı K2'nin «yeniden koşturma önerme» fikriyle de gerilimli).
+- Aynı dosya **satır 347/415 ile 377**: test tarayıcısı için iki farklı adres veriliyor (küçük tutarsızlık).
+- takimlar/bekci/defter.md **satır 335**: hiçbir şey değişmediyse testleri yeniden koşmadan eski ölçüme dayan diyor; bekçi kuralı 8 («testleri kendin çalıştır») ile gerilimli, netleşmeli.
+- Aynı dosya **satır 360**: defter farkta yoksa madde 5'ten RED vermeden önce başka PR'a bak diyor; bekçi kuralı 9 («güncellememişse RED») bu istisnayı yazmıyor.
+
+**Okunan ders sayısı (8 Aralık ve sonrası):** aloni-gelistirme 139 (satır 288–426), bekci 183 (satır 295–477).
+
+PR'lar: bu koşunun kayıt PR'ı (yalnız kayıt ve wiki). Bugünkü kod işi (yönetici sayımı): 2 / 4 (denetim kod işi sayılmaz). Birleşti ≠ canlıda.
+
 ## 2026-12-28 05:31 Atina — yönetici koşusu 20261228-0305
 1. **Uygulamada ne değişti:** Hiçbir ekran, düğme ya da söz değişmedi. Değişen yalnız otomatik testlerin düzeni: uçtan uca testler artık 6 yerine 8 grupta, aynı anda koşuyor. Hiçbir test atlanmadı, silinmedi, gevşetilmedi; süre sınırı aynı (20 dakika).
 2. **Senin için faydası:** Ana dal (main) yeniden yeşile dönmeli ve yeni işler süre sınırına takılmadan birleşebilir. Bekleyen parti kodu düzeltmesi (hata-182) önündeki engel kalktı.
