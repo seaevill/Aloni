@@ -9,9 +9,9 @@ const e2e = ci.slice(ci.indexOf('\n  e2e:'), ci.indexOf('\n  check:'));
 describe('ci.yml: every e2e part runs', () => {
   const parts = (e2e.match(/^\s*shard: \[([\d, ]+)\]$/m)?.[1] ?? '').split(',').map(Number);
 
-  it('the matrix is 1..N without a gap or a repeat, five parts or more (four reached the 20-minute limit)', () => {
+  it('the matrix is 1..N without a gap or a repeat, eight parts or more (six reached the 20-minute limit)', () => {
     expect(parts).toEqual(parts.map((_, i) => i + 1));
-    expect(parts.length).toBeGreaterThanOrEqual(5);
+    expect(parts.length).toBeGreaterThanOrEqual(8);
     expect(e2e).not.toMatch(/^\s*(exclude|include):/m);
   });
 
