@@ -15,6 +15,8 @@
 
 - 2026-12-15: Bora wrote «Arayüz için tam yetkiye sahipsin zaten»; the sağ kol read it as his answer to the 14 Dec question. On that reading the drawings became the target; rk-1 («Σήμερα») went back to `sirada` with a brief that links `img/simera.png` and his drafts; rk-2 … rk-5 wait for rk-1. The three working rules sit in the item briefs (`durum.json`) until the next `/denetim`, because `kurallar.md` changes need Bora's yes there. Supersedes the «waiting for Bora's yes» status above.
 
+- 2026-12-28 (confirmed and extended): Bora, with live «Σήμερα» next to `img/simera.png`, asked to close every gap to this interface on every screen, with full authority (verbatim in [visual-target-programme-2026-12-28.md](visual-target-programme-2026-12-28.md), PR #1488). This confirms the 2026-12-15 reading: the drawings are the single target. Working rule (2) above is now in force as a delegation: the bekçi compares each screen PR with its drawing at 375 px before ONAY.
+
 ## Related
 
 - [owner-preferences.md](owner-preferences.md): 2026-12-01 «birleşsin kanka» approved the design-v2 mockup as the target look; whether the 2026-12-14 drawings replace it is Bora's answer.

@@ -5,10 +5,10 @@
     "pr": "1486",
     "sha": "011cbf67f265ed0918927b993de10e1c312633a4",
     "takim": "aloni-gelistirme (bakim-1228b)",
-    "karar": "ONAY (8 parça: 1679 test, birleşim parçasız listeyle aynı; 6 parçada yeni birim test kırmızı; CI tüm kapılar yeşil, en uzun parça 13:46). Not: yavaş koşucuda 4. parçanın payı tahminen ~2 dk; takımın durum.json son_kosu alanı koşu sonunda bakim-1228b'ye güncellenmeli."
+    "karar": "ONAY (8 parça: 1679 test, birleşim parçasız listeyle aynı; 6 parçada yeni birim test kırmızı; CI tüm kapılar yeşil, en uzun parça 13:46). Not: yavaş koşucuda 4. parçanın payı tahminen ~2 dk; takımın durum.json son_kosu alanı koşu sonunda bakim-1228b'ye güncellenmeli. Sayaca ayrıca (2026-12-28 kayıt PR'ı) #1478 ONAY (45490551), #1479 1. tur RED (d50d3621) ve 2. tur RED (581ec38d; 3. çağrıda fd0ed43c'ye karar yok, kurallar.md:27), #1480 1. tur RED (2c12739d) ve 2. tur RED (9404fb77) eklendi."
   },
   "denetim_sayaci": {
-    "onay": 580,
-    "red": 92
+    "onay": 581,
+    "red": 96
   }
 }

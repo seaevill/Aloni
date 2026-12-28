@@ -35,3 +35,4 @@ Long-lived memory of how this repo is run. English. Started 2026-11-28.
 
 - [launch-program-2026-12-13.md](launch-program-2026-12-13.md): Bora's 2026-12-13 market-launch programme: seven research seats, synthesis, then UI and feature development as previews; freeze and production limits (as of 2026-12-13).
 - [marathon-2026-12-13.md](marathon-2026-12-13.md): Bora's 2026-12-13 marathon (freeze cancelled, quality-based release) and the product recovery mode the same evening (five screens redesigned, measured); Codex as PR reviewer (as of 2026-12-13).
+- [visual-target-programme-2026-12-28.md](visual-target-programme-2026-12-28.md): Bora's 2026-12-28 instruction (close every gap to the drawings in `docs/design/hedef-2026-12-14/`, full authority, every screen); visual approval delegated to the bekçi at 375 px; `vt-*` items from `SPEC-2026-12-28.md`; which open questions it answered (as of 2026-12-28).
