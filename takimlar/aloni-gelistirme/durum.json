@@ -7254,8 +7254,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-28",
-    "is": "hata-183 (yönetici 20261228-1806)",
-    "sonuc": "§4 adım 1–2: main yeşil (48057b9), simdi boştu. Adım 3: dv-27/dt-2/dv-28 önizleme sınırı; q-3d koşulu yok (listelenen testler düşmedi); hata-90/ev-46 SQL (#922 açık); hata-94/hata-126 yüklenmemiş SQL'e bağlı; dl-1 sağ kolun; hata-181h #1479 açık ve Bora kararı birleşmemiş #1488'de → hata-183 alındı. PR #1494, CI yeşil, bekçi RED (yeni testler CI'da atlanıyor). Ayrıca kanıt: main 9640630'da (15:06 UTC) live-clock-gate.spec.ts:9 iki denemede «route.fulfill: Fetch response has been disposed» ile düştü, sonraki main 48057b9 yeşil; bunu kapsayan onaylı madde yok (açık #1488'deki hata-187f bölüm 2 başka bir test ve başka bir mesaj: «route.fetch: Request context disposed»)."
+    "is": "yalnız rapor (yönetici 20261228-2105)",
+    "sonuc": "§4 adım 1: main yeşil (db4fa0a, tüm kontroller başarılı). Adım 2: simdi hata-183 PR #1494 açık, bekçi RED (bdc89c39) sonrası takım düzeltmesi gerekiyor; düzeltme bir kod işi, gunluk.kod_isi 4/4 (2026-12-28 Atina sınırı) dolu → yalnız rapor. Önizlemeler: gorsel_onay taşıyan açık madde yok (rk-1 bora-bekliyor). Akşam listesi 20261228-1806 koşusunda yazıldı. Zincir yok (sınır dolu; zincir izni 2026-12-01'de bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
