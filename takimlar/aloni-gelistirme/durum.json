@@ -4,7 +4,21 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-183",
+    "baslik": "[Küçük hata, bekçi #1411 notu; #1411'in yan etkisi] Başlık çubuklu ekranlarda kaydırma bağlaması kapatıldığı için (Android, masaüstü Chrome) kaydırılmışken üstte bir satır belirince («kaydedildi», hata satırı, yeniden giriş satırı) düğmeler 54 px (%100) / 154 px (%200) aşağı kayıyor; parmak komşu düğmeye (ör. hasat yerine ilaçlama formu) gelebiliyor. Daha dar çözüm: yapışık çubuğun yüksekliği kaydırınca değişmesin (büyük/küçük başlık aynı yükseklikte ya da yer tutucu), sonra overflow-anchor tekrar açılsın; hata-179 titreme testi yeşil kalmalı. Önce kırmızı test: kaydırılmış «Σήμερα»ya üstten satır ekleyip parmağın altındaki düğmeyi ölç (Chromium; WebKit'te bağlama yoksa testin orada da anlamlı olduğunu yaz). Yeni metin yok.",
+    "kaynak": "bekçi #1411 notu (2026-12-24)",
+    "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+    "sahip": "aloni-gelistirme",
+    "tur": "hata",
+    "durum": "pr_acik",
+    "deneme": 1,
+    "son_deneme": {
+      "tarih": "2026-12-28",
+      "sonuc": "PR açık, birleşmedi: bekçi ve CI (WebKit) bekleniyor. İlk yük ölçüsü 195983 → 200007 B (main 199811, sınır 199902 idi; 209000 B tavan değişmedi).",
+      "pr": null
+    }
+  },
   "sirada": [
     {
       "id": "bakim-1228b",
@@ -6797,17 +6811,6 @@
         "sonuc": "BİRLEŞTİ: PR #1481 squash 7242dcbc (yönetici 20261228-1205). Dal main 236fb20 ile merge edildi (takım; uygulama kodu değişmedi), bekçi 3. tur ONAY 8eb0bdc2 (PR yorumu), head'de check, sql, static, pr-size, Workers Builds ve 8 e2e parçasının hepsi yeşil. Bekçi notu: dv-38c 320 px testi parça 2/8'de ilk denemede düştü, yeniden denemede geçti (bu PR o ekrana dokunmuyor); ilk yük bekçi ölçümünde 199.811 B (PR 199.872 B diyor), sınır 199.902 B. Önceki geçmiş: 1. tur RED c1bc975a, 2. tur ONAY 8983501c, e2e süre engeli bakim-1228b (#1486) ile çözüldü.",
         "pr": 1481
       }
-    },
-    {
-      "id": "hata-183",
-      "baslik": "[Küçük hata, bekçi #1411 notu; #1411'in yan etkisi] Başlık çubuklu ekranlarda kaydırma bağlaması kapatıldığı için (Android, masaüstü Chrome) kaydırılmışken üstte bir satır belirince («kaydedildi», hata satırı, yeniden giriş satırı) düğmeler 54 px (%100) / 154 px (%200) aşağı kayıyor; parmak komşu düğmeye (ör. hasat yerine ilaçlama formu) gelebiliyor. Daha dar çözüm: yapışık çubuğun yüksekliği kaydırınca değişmesin (büyük/küçük başlık aynı yükseklikte ya da yer tutucu), sonra overflow-anchor tekrar açılsın; hata-179 titreme testi yeşil kalmalı. Önce kırmızı test: kaydırılmış «Σήμερα»ya üstten satır ekleyip parmağın altındaki düğmeyi ölç (Chromium; WebKit'te bağlama yoksa testin orada da anlamlı olduğunu yaz). Yeni metin yok.",
-      "kaynak": "bekçi #1411 notu (2026-12-24)",
-      "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
     },
     {
       "id": "hata-185",
