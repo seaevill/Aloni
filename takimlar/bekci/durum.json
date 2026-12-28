@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-28",
   "son_denetim": {
-    "pr": "1486",
-    "sha": "011cbf67f265ed0918927b993de10e1c312633a4",
-    "takim": "aloni-gelistirme (bakim-1228b)",
-    "karar": "ONAY (8 parça: 1679 test, birleşim parçasız listeyle aynı; 6 parçada yeni birim test kırmızı; CI tüm kapılar yeşil, en uzun parça 13:46). Not: yavaş koşucuda 4. parçanın payı tahminen ~2 dk; takımın durum.json son_kosu alanı koşu sonunda bakim-1228b'ye güncellenmeli."
+    "pr": "1487",
+    "sha": "f1e5090255710ed7d4652fc060e6154e806ea860",
+    "takim": "yönetici kayıt PR'ı (20261228-0305)",
+    "karar": "ONAY (yalnız 5 kayıt dosyası; sır yok; JSON geçerli; #1486 kayıtları GitHub ile uyuşuyor). Not: karar anında bu head'in CI'ı ve main a37207eb CI'ı hâlâ koşuyordu; birleştirme için head'de tüm kapılar yeşil olmalı."
   },
   "denetim_sayaci": {
-    "onay": 580,
+    "onay": 581,
     "red": 92
   }
 }
