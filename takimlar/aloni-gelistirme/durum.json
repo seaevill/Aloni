@@ -10,6 +10,22 @@
   },
   "sirada": [
     {
+      "id": "bakim-1228b",
+      "baslik": "Bakım: main yine kırmızı (47da72b, yalnız kayıt dosyaları değişmişti) — 6 parçaya bölündükten sonra da e2e (shard 3/6) 20 dakikalık iş sınırında iptal oldu (01:10:38Z; 291 testin 266'sı bitmişti, düşen test yok). Aynı kodla af6fd2c'de aynı parça 16 dk 52 sn sürdü; diğer 5 parça 8–14 dk. Kök neden: Playwright parçaları test sayısına göre böler (fullyParallel kapalı → dosya grupları), süreye göre değil; 3. parça, alfabetik sırada art arda gelen ağır büyük-yazı testlerini (hata-181h-*-200, hata-18x; test başına 10–27 sn) topluyor, koşucu hızındaki ±3 dk oynama da sınırı aşırıyor. Düzeltme: e2e parça sayısını 6'dan 8'e çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total; tests/unit/ci-e2e-shards.test.ts en az 8), böylece parça başına ~210 test. Süre sınırı (20 dk) değişmez — 25 dk sorusu (b) Bora'da. Belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği kullanılmaz. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır. hata-182 #1481 bunu bekliyor.",
+      "kaynak": "Yönetici 20261228-0305: CI run 52197791187, iş 161412368259 (e2e 3/6, «The operation was canceled» 01:10:38Z). Önceki: bakim-1228 #1484 (3. parça 16:29 ve 16:52, pay 3 dk).",
+      "onay": "YONETICI.md §4 adım 1 (main kırmızı → bakım; Bora 2026-11-27 onaylı tek yönetici düzeni); q-3g ve bakim-1228 emsali, Bora 2026-12-11 «Tam yetkiye sahipsin devam». Süre sınırını uzatma sorusu (b) Bora'da açık kalır.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-28",
+        "sonuc": "Birleşti: #1486 (a37207eb; bekçi ONAY 011cbf67, CI 14/14 yeşil). e2e 6 yerine 8 parça, süre sınırı 20 dk aynı; 1679 testin her biri tek parçada (197–218 test/parça). Parça süreleri (tek koşu): 8:40, 8:23, 8:56, 13:46, 7:36, 8:45, 7:55, 8:28 (önce 47da72b: 3/6 20:04 iptal; af6fd2c: 3/6 16:52). Ağır büyük-yazı testleri artık 4/8'de; yavaş koşucuda pay tahminen ~2 dk (ölçülmedi). Takım raporunda: ortak yazar satırı 'Claude Sonnet 5.6' (çalışan model).",
+        "pr": 1486
+      },
+      "gosterim": false
+    },
+    {
       "id": "bakim-1228",
       "baslik": "Bakım: main kırmızı (27 Aralık 21:49 UTC, e283809, yalnız kayıt dosyaları değişmişti) — e2e (shard 3/5) 20 dakikalık iş sınırında iptal oldu (325 testin ~296'sı bitmişti, düşen test yok; a4f531d'de aynı parça 19 dk 3 sn). Kök neden parça süre bütçesi. q-3g (#1449) gibi: e2e parça sayısını 5'ten 6'ya çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total, tests/unit/ci-e2e-shards.test.ts). Süre sınırı (20 dk) değişmez. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. Değişiklikten önce ve sonra parça sürelerini PR'a yaz. hata-182 #1481 bunu bekliyor.",
       "kaynak": "Yönetici 20261228-0005: CI run 52174268598, iş 161336511845 (e2e 3/5, «The operation was canceled» 21:49:49Z). Önceki: #1481 iki kez aynı parçada iptal.",
@@ -7044,6 +7060,11 @@
       "id": "bakim-1228",
       "baslik": "Bakım: main kırmızı (e2e 3/5 süre sınırında iptal) — e2e 5 yerine 6 parça; hiçbir test atlanmadı",
       "pr": 1484
+    },
+    {
+      "id": "bakim-1228b",
+      "baslik": "Bakım: main yine kırmızı (e2e 3/6 süre sınırında iptal) — e2e 6 yerine 8 parça; hiçbir test atlanmadı",
+      "pr": 1486
     }
   ],
   "bekleyen_kararlar": [
@@ -7227,13 +7248,13 @@
   ],
   "gunluk": {
     "tarih": "2026-12-28",
-    "kod_isi": 1,
-    "not": "Yönetici 20261228-0005: bakim-1228 (YONETICI §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
+    "kod_isi": 2,
+    "not": "Yönetici 20261228-0005: bakim-1228; yönetici 20261228-0305: bakim-1228b (ikisi de §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
     "tarih": "2026-12-28",
-    "is": "bakim-1228 (yönetici 20261228-0005)",
-    "sonuc": "Main kırmızıydı (e2e 3/5 süre sınırında iptal). #1484 ile 6 parça; birleşti (af6fd2c2). #1481 (hata-182) açık: main'in gerisinde, yeni 6 parçalı CI ve bekçinin yeni head'e kararı gerekiyor (sonraki koşu, §4 adım 2)."
+    "is": "bakim-1228b (yönetici 20261228-0305)",
+    "sonuc": "Main yine kırmızıydı (47da72b, e2e 3/6 süre sınırında iptal, düşen test yok). #1486 ile 8 parça; birleşti (a37207eb). #1481 (hata-182) açık: main'in gerisinde, yeni 8 parçalı CI ve bekçinin yeni head'e kararı gerekiyor (sonraki koşu, §4 adım 2)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
