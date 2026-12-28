@@ -4,10 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "hata-182",
-    "pr": 1481
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "bakim-1228b",
@@ -6793,11 +6790,11 @@
       "onay": "Güvenlik kuralı 1 (kayıt verisi doğru okunur); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
-        "tarih": "2026-12-27",
-        "sonuc": "PR #1481 açık, birleşmedi (head 8983501c). Bekçi 1. tur RED c1bc975a (kaydırılmış çubuğun küçük başlığında parti kodu kayboluyor ya da sarıyor; DECISIONS cümlesi yanlış) → düzeltme → 2. tur ONAY 8983501c. CI: e2e shard 3/5 iki kez 20 dk süre sınırında iptal (1. koşu 261/325, yeniden koşu 298/325; düşen test yok), check kırmızı; diğer 9 kontrol yeşil. Yeniden koşu bir kez yapıldı, ikinci kez yapılmadı. Sonraki koşu: shard 3 yeşil olmadan birleştirme yok. · Yönetici 20261227-2106: main a4f531d'de e2e 3/5 yeşil ama 19 dk 3 sn (sınır 20 dk, pay 57 sn); bu PR'ın yeni testlerinin toplam süresi ~50 sn (2 işçiyle parçaya eklenen pay daha az olabilir; ölçülmedi). Takım düzeltmesi başlatılmadı (sorun PR'ın kapsamı dışında: parça süresi), üçüncü yeniden koşu yapılmadı. Bora'nın (a)/(b) cevabı ya da onaylı bir CI bakım maddesi gelene dek PR açık bekler. · 2026-12-28 (yönetici 20261228-1205): süre engeli main'de giderildi (bakim-1228b #1486, e2e 8 parça); dal main 236fb20 ile birleştirildi (merge, force yok; çakışma yalnız DECISIONS, defter, durum). Uygulama kodu değişmedi. Yerel (Chromium): typecheck temiz, npm test app 1986 + rules-core 231 geçti (6 atlandı), lint 0 hata, first-load-budget + hata-182 + stock + dt-4 27/27. Yeni head için CI ve bekçi bekleniyor.",
+        "tarih": "2026-12-28",
+        "sonuc": "BİRLEŞTİ: PR #1481 squash 7242dcbc (yönetici 20261228-1205). Dal main 236fb20 ile merge edildi (takım; uygulama kodu değişmedi), bekçi 3. tur ONAY 8eb0bdc2 (PR yorumu), head'de check, sql, static, pr-size, Workers Builds ve 8 e2e parçasının hepsi yeşil. Bekçi notu: dv-38c 320 px testi parça 2/8'de ilk denemede düştü, yeniden denemede geçti (bu PR o ekrana dokunmuyor); ilk yük bekçi ölçümünde 199.811 B (PR 199.872 B diyor), sınır 199.902 B. Önceki geçmiş: 1. tur RED c1bc975a, 2. tur ONAY 8983501c, e2e süre engeli bakim-1228b (#1486) ile çözüldü.",
         "pr": 1481
       }
     },
@@ -7242,20 +7239,20 @@
     "2026-12-26 · hata-181h (2) #1461 (Bora, bekçi notu 4): dar telefonda çok büyük yazıda alt sekme adları. (a) Küçük ama bütün (şimdiki, birleşti: %200'de el 14,11–20,56 px), (b) büyük ama bölünmüş (eski, 28 px), (c) başka düzen (iki sıra vb., daha büyük iş). Bora'ya sohbette soruldu; önce/sonra resmi gönderildi.",
     "2026-12-26 · hata-181h «Καυκαλήθρα» (Bora): Παραγγελίες dört haftalık tablosunda uzun ürün adı («Καυκαλήθρα», Türkçe «Kafkalitra (yabani maydanozgil)») normal yazı boyunda bile 320 px'ten başlayarak, yazı büyüdükçe daha çok, sütunundan taşıp (en çok el 20,6 px, tr 25,7 px) kasa sayısının üstüne biniyor (main'de de). (a) Uzun ad iki satıra insin, satır uzasın (sağ kol önerisi); (b) ad sütunu genişlesin, sayı sütunları daralsın; (c) ad kısaltılsın («…»), tamamı dokununca görünsün. Bora'ya sohbette soruldu.",
     "2026-12-27 · hata-181h (Bora, bekçi #1475 notu 4 ve #1476 notu 3): fazladan uzak dal `1227-hata-181h-today-order-line` (c02c6023) bu oturumdan silinemiyor (proxy 403); Bora GitHub'dan silebilir. Bora'ya 2026-12-27'de sohbette soruldu.",
-    "2026-12-27 · hata-182 #1481 (Bora): e2e 3. test grubu 20 dk süre sınırında iki kez iptal oldu (düşen test yok; main'de 18,6 dk). (a) Süre sınırı uzatılsın mı, (b) testler daha çok gruba mı bölünsün? Yönetici raporunda soruldu (REPORT.md 2026-12-27 22:05). İlgili madde hata-187f yalnız birleşmemiş #1480'de.",
-    "2026-12-27 · hata-182 #1481 (Bora, tekrar; yönetici 20261227-2106): main'in kendisi de e2e 3. parçada 20 dk sınırına 57 sn kaldı (a4f531d: 19 dk 3 sn). Öneri: q-3g gibi bir CI bakım maddesi (6 parça ya da 25 dk sınır; hiçbir test atlanmaz). Onay verilene dek #1481 ve test ekleyen her PR birleşemez; main de her an kırmızıya dönebilir.",
+    "2026-12-27 · hata-182 #1481 (Bora): e2e 3. test grubu 20 dk süre sınırında iki kez iptal oldu (düşen test yok; main'de 18,6 dk). (a) Süre sınırı uzatılsın mı, (b) testler daha çok gruba mı bölünsün? Yönetici raporunda soruldu (REPORT.md 2026-12-27 22:05). İlgili madde hata-187f yalnız birleşmemiş #1480'de. [KAPANDI 2026-12-28: bakim-1228b #1486 e2e'yi 8 parçaya böldü; #1481 yeşil CI ile birleşti, 7242dcbc]",
+    "2026-12-27 · hata-182 #1481 (Bora, tekrar; yönetici 20261227-2106): main'in kendisi de e2e 3. parçada 20 dk sınırına 57 sn kaldı (a4f531d: 19 dk 3 sn). Öneri: q-3g gibi bir CI bakım maddesi (6 parça ya da 25 dk sınır; hiçbir test atlanmaz). Onay verilene dek #1481 ve test ekleyen her PR birleşemez; main de her an kırmızıya dönebilir. [KAPANDI 2026-12-28: bakim-1228b #1486 e2e'yi 8 parçaya böldü; #1481 yeşil CI ile birleşti, 7242dcbc]",
     "2026-12-28 · yönetici 20261228-0005: main 3. parça süre sınırında kırmızıya döndüğü için YONETICI §4 adım 1 ile e2e 6 parçaya bölündü (#1484, birleşti). Önceki sorunun (a) kısmı böylece yapıldı; (b) süre sınırını 25 dk'ya çıkarmak hâlâ Bora'nın kararı (şimdilik gerek görünmüyor: en uzun parça 16 dk 29 sn).",
     "2026-12-28 · Haftalık denetim (yönetici 20261228-0906, YONETICI «Weekly audit» adım 1–3; REPORT.md «2026-12-28 11:10 Atina» bölümü): 8 Aralık'tan beri yazılan dersler okundu (geliştirme 139, bekçi 183). 11 yeni kural adayı (N1–N7, M1, P1–P3) için Bora «kurala ekle / defterde kalsın / sil» desin; 30 Kasım (#779) ve 7 Aralık tabloları hâlâ cevapsız. kurallar.md ve defter.md onaydan önce değişmez."
   ],
   "gunluk": {
     "tarih": "2026-12-28",
-    "kod_isi": 2,
-    "not": "Yönetici 20261228-0005: bakim-1228; yönetici 20261228-0305: bakim-1228b (ikisi de §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
+    "kod_isi": 3,
+    "not": "Yönetici 20261228-0005: bakim-1228; yönetici 20261228-0305: bakim-1228b (ikisi de §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261228-1205: hata-182 #1481 ana dala alma (takım düzeltmesi, §4 adım 2) ve birleştirme."
   },
   "son_kosu": {
     "tarih": "2026-12-28",
-    "is": "haftalık denetim (yönetici 20261228-0906)",
-    "sonuc": "Pazartesi 07:00 sonrası ilk koşu: kod işi yerine haftalık denetim (adım 1–3) ve wiki kontrolü (10 sayfaya tarihli güncelleme satırı). kurallar.md/defter.md dokunulmadı. #1481 (hata-182) main ile çakışıyor (mergeable_state dirty); sonraki koşu §4 adım 2 ile ana dalla birleştirip bekçiye yeni kararı verdirir."
+    "is": "hata-182 #1481 (yönetici 20261228-1205)",
+    "sonuc": "§4 adım 2: simdi hata-182'nin PR'ı main ile çakışıyordu; takım main'i dala merge etti (yalnız kayıt dosyalarında çakışma), bekçi 3. tur ONAY 8eb0bdc2, tüm kapılar yeşil, squash 7242dcbc. Günlük tasarım incelemesi bu koşuda yapılmadı (adım 2 önce gelir); sonraki koşuya kaldı."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
