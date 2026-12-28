@@ -7251,8 +7251,8 @@
   },
   "son_kosu": {
     "tarih": "2026-12-28",
-    "is": "hata-182 #1481 (yönetici 20261228-1205)",
-    "sonuc": "§4 adım 2: simdi hata-182'nin PR'ı main ile çakışıyordu; takım main'i dala merge etti (yalnız kayıt dosyalarında çakışma), bekçi 3. tur ONAY 8eb0bdc2, tüm kapılar yeşil, squash 7242dcbc. Günlük tasarım incelemesi bu koşuda yapılmadı (adım 2 önce gelir); sonraki koşuya kaldı."
+    "is": "günlük tasarım incelemesi (yönetici 20261228-1505)",
+    "sonuc": "§4 adım 1–2: main yeşil (7242dcb), simdi boş. Önceki koşunun kayıt PR'ı #1492 (bekçi ONAY 31a5dcd9, yeniden koşturulan iki e2e parçasıyla 14/14 yeşil) squash 9640630 ile birleşti. Pazartesi kuralı gereği günün tasarım incelemesi bu koşuda yapıldı (kod işi sayılmaz); sıra değişmedi, yeni iş eklenmedi."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
