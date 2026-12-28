@@ -15,8 +15,8 @@
     "deneme": 1,
     "son_deneme": {
       "tarih": "2026-12-28",
-      "sonuc": "PR açık, birleşmedi: bekçi ve CI (WebKit) bekleniyor. İlk yük ölçüsü 195983 → 200007 B (main 199811, sınır 199902 idi; 209000 B tavan değişmedi).",
-      "pr": null
+      "sonuc": "PR #1494 açık, birleşmedi: bekçi ve CI (WebKit) bekleniyor. İlk yük ölçüsü 195983 → 200007 B (main 199811, sınır 199902 idi; 209000 B tavan değişmedi).",
+      "pr": 1494
     }
   },
   "sirada": [
