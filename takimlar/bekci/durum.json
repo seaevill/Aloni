@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-28",
   "son_denetim": {
-    "pr": "1495",
-    "sha": "1fa64dc5feca5f38e7ec5d8aa9b08e2d5456c266",
-    "takim": "yönetici kayıtları (20261228-1806)",
-    "karar": "RED (anayasa 2 / §8 kayıtlar uyuşmalı: REPORT.md live-clock-gate hatasını hata-187f bölüm 2 ile «aynı hata mesajı» diyor; logda «route.fulfill: Fetch response has been disposed», maddede «route.fetch: Request context disposed»). Diğer mekanik kontroller temiz."
+    "pr": "1496",
+    "sha": "c1902cbd9cf773501fc9cbe47e909cc1638900a9",
+    "takim": "yönetici kayıtları (20261228-2105)",
+    "karar": "ONAY (yalnız 3 kayıt dosyası, sır yok, main db4fa0a, #1494 başı bdc89c39 ve RED yorumu GitHub ile uyuşuyor, sınır kuralı doğru uygulanmış). Not: durum.json «gorsel_onay taşıyan açık madde yok» diyor; rk-1'de gorsel_onay alanı var ama #1428 Bora cevabı bekliyor."
   },
   "denetim_sayaci": {
-    "onay": 582,
+    "onay": 583,
     "red": 94
   }
 }

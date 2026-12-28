@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-28 23:06 Atina — yönetici koşusu 20261228-2105
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir ekran, düğme ya da söz değişmedi.
+2. **Senin için faydası:** Ana dal (main) yeşil (db4fa0a, tüm otomatik kontroller başarılı). Bekleyen iş kayboldu mu diye bakıldı: kaybolmadı, yarın sabah sürecek.
+3. **Ne denendi, ne başarısız oldu:** Hiçbir şey denenmedi. Açık iş hata-183 ([#1494](https://github.com/seaevill/Aloni/pull/1494)) bekçiden RED almıştı ve bir düzeltme turu gerekiyor; bu bir kod işi sayılıyor ve bugünkü sınır (4 iş) dolu. Kural gereği bu koşu yalnız rapor yazdı. Gece yarısından (Atina) sonraki ilk koşu düzeltme turunu yapabilir. Başarısız bir şey yok.
+4. **Önerim:** Sonraki koşu #1494'ün düzeltme turunu yapsın (yeni testleri GitHub'da Chromium ile de koşturmak ya da testi iPhone motorunda anlamlı yapmak).
+5. **Senden gereken karar:** Yeni karar yok. Önceki koşunun soruları duruyor: iPhone'daki (Safari) kayma ayrı iş olsun mu; açık önizlemeler ve kayıt PR'ları (#1488, #1480, #1489, #1490, #1479).
+
+PR'lar: [#1494](https://github.com/seaevill/Aloni/pull/1494) (açık, bekçi RED, birleşmedi) ve bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı): 4 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-28 22:13 Atina — yönetici koşusu 20261228-1806
 1. **Uygulamada ne değişti:** Henüz hiçbir şey (PR birleşmedi). Hazırlanan değişiklik (hata-183): üstte başlık çubuğu olan ekranlarda («Σήμερα» gibi), sayfa kaydırılmışken üstte bir satır belirince («kaydedildi», hata satırı, yeniden giriş satırı) düğmeler artık parmağın altından aşağı kaymıyor. PR birleşince Android'de ve bilgisayardaki Chrome'da düzelecek; iPhone'da (Safari) davranış eskisi gibi kalacak. Başlığın kaydırınca büyükten küçüğe geçiş animasyonu kaldırıldı. Yeni söz yok. Resimler (375 px, Demo): [önce](https://github.com/seaevill/Aloni/blob/1228-hata-183-anchor-bar/docs/design/v2/shots/hata-183-line-375-before.png), [sonra](https://github.com/seaevill/Aloni/blob/1228-hata-183-anchor-bar/docs/design/v2/shots/hata-183-line-375-after.png), [kaydırılmış](https://github.com/seaevill/Aloni/blob/1228-hata-183-anchor-bar/docs/design/v2/shots/hata-183-scrolled-375.png).
 2. **Senin için faydası:** Hasat düğmesine basarken parmağın yanlışlıkla ilaçlama formuna gitmesi riski azalır (Android'de).
