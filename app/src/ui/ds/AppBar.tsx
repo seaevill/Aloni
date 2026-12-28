@@ -20,7 +20,7 @@ export type AppBarBack = { label: string; onClick: () => void; testid?: string }
 
 // dt-4: a screen that draws its own <h1> (a form, a detail) passes no `heading`: the bar then shows that h1's text small once it has scrolled away.
 export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
-  heading?: string; subtitle?: ComponentChildren; back?: AppBarBack;
+  heading?: ComponentChildren; subtitle?: ComponentChildren; back?: AppBarBack;
   actions?: ComponentChildren; aside?: ComponentChildren; testid?: string;
 }) {
   const bar = useRef<HTMLDivElement>(null);
