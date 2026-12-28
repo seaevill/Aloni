@@ -12,6 +12,23 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-28 17:08 Atina — yönetici koşusu 20261228-1505
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir ekran, düğme ya da söz değişmedi. Önceki koşunun kayıt PR'ı ([#1492](https://github.com/seaevill/Aloni/pull/1492), yalnız rapor ve iş listesi) birleşti. Pazartesi olduğu için günün tasarım incelemesi bu koşuya kalmıştı; yapıldı (aşağıda).
+2. **Senin için faydası:** Ana dal (main) yeşil (tüm otomatik kontroller başarılı, 7242dcb). Bugün birleşen parti kodu düzeltmesinin ekranda nasıl durduğu Demo sezonunda resimle kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** #1492 ilk denemede iki test grubu 20 dakika sınırına takıldığı için bekliyordu; o iki grup yeniden koştu ve 14 kontrolün hepsi yeşil oldu, bekçi onayı aynı sürümdeydi, birleştirildi. Yeni kod işi başlatılmadı (günün ilk tasarım incelemesi kod işinin yerini alır). Başarısız bir şey yok.
+4. **Önerim:** Sonraki koşu sıradaki onaylı işi alır: açık önizleme sayısı sınırın (3) üstünde olduğu için «önce bana göster» işaretli işler (dv-27, dt-2, dv-28) atlanır; sıradaki q-3d (birkaç testin ara sıra düşmesini önleyen düzeltme, ekran değişmez). Bugünkü kod işi sınırına bir iş kaldı.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyen önizlemeler (#1435, #1428 ve diğerleri) ile sabahki kural adayı tabloları hâlâ cevabını bekliyor.
+
+**Tasarım tutanağı (28 Aralık):**
+- Son 24 saatte birleşen tek ekran işi: hata-182 ([#1481](https://github.com/seaevill/Aloni/pull/1481)), «Αποθήκη» içinde parti kartı ve partinin başlığı. Bu koşuda Demo sezonunda 375 px resim alındı (yerelde Chromium ile; telefondaki Safari motoruyla değil), resim kayda konmadı.
+- Uyuyor: «Παρτίδα PR04-A» kartta ve başlıkta tek satır, bütün; normal yazıda küçülmemiş. PR'daki [kart sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-182-card-375-after.png) ve [başlık sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-182-heading-375-after.png) resimleriyle aynı görünüyor.
+- Kayan bir şey görmedim. PR'ın kendi notu duruyor: kaydırınca üst çubuktaki küçük başlıkta uzun kod «…» ile kesilir (değişmedi).
+- Diğer iki birleşen PR (#1484, #1486) yalnız test düzeni; ekran değişmedi.
+- Açık önizlemelerin hiçbirinde 25 Aralık'tan beri yeni değişiklik yok; önceki değerlendirmeler geçerli.
+- Sıra değişikliği yok; yeni iş eklenmedi. Bu kayıt resim içermez.
+
+PR'lar: [#1492](https://github.com/seaevill/Aloni/pull/1492) birleşti (9640630) ve bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı): 3 / 4 (tasarım incelemesi sayılmaz). Birleşti ≠ canlıda.
+
 ## 2026-12-28 14:35 Atina — yönetici koşusu 20261228-1205
 1. **Uygulamada ne değişti:** «Απόθεμα» (stok) ekranında parti kodu artık parti kartında ve partinin başlığında tek satırda, bütün olarak görünüyor; büyük yazıda ya da uzun kodlarda gerekirse biraz küçülüyor. Önceden kod tireden ya da ortasından bölünüyordu («Παρτίδα PR04-» / «A» gibi). Kodun kendisi değişmedi, yeni yazı eklenmedi. Resimler (önce/sonra, 375 px): [kart önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-182-card-375-before.png), [kart sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-182-card-375-after.png), [başlık önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-182-heading-375-before.png), [başlık sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-182-heading-375-after.png).
 2. **Senin için faydası:** Parti kodu yanlış okunmaz; denetimde ya da müşteriye bir partiyi gösterirken kodun tamamı tek bakışta görünür.
