@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-27",
+  "guncelleme": "2026-12-28",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -9,6 +9,22 @@
     "pr": 1481
   },
   "sirada": [
+    {
+      "id": "bakim-1228",
+      "baslik": "Bakım: main kırmızı (27 Aralık 21:49 UTC, e283809, yalnız kayıt dosyaları değişmişti) — e2e (shard 3/5) 20 dakikalık iş sınırında iptal oldu (325 testin ~296'sı bitmişti, düşen test yok; a4f531d'de aynı parça 19 dk 3 sn). Kök neden parça süre bütçesi. q-3g (#1449) gibi: e2e parça sayısını 5'ten 6'ya çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total, tests/unit/ci-e2e-shards.test.ts). Süre sınırı (20 dk) değişmez. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. Değişiklikten önce ve sonra parça sürelerini PR'a yaz. hata-182 #1481 bunu bekliyor.",
+      "kaynak": "Yönetici 20261228-0005: CI run 52174268598, iş 161336511845 (e2e 3/5, «The operation was canceled» 21:49:49Z). Önceki: #1481 iki kez aynı parçada iptal.",
+      "onay": "YONETICI.md §4 adım 1 (main kırmızı → bakım; Bora 2026-11-27 onaylı tek yönetici düzeni); q-3g emsali, Bora 2026-12-11 «Tam yetkiye sahipsin devam». Süre sınırını uzatma sorusu (b) Bora'da açık kalır.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-28",
+        "sonuc": "Birleşti: #1484 (af6fd2c2; bekçi ONAY 4322d917, CI 12/12 yeşil). e2e 5 yerine 6 parça, süre sınırı 20 dk aynı; 1679 testin her biri tek parçada, birleşim parçasız listeyle aynı. Parça süreleri (tek koşu): 13:11, 12:37, 16:29, 8:58, 9:26, 11:17 (önce e283809: 13:02, 14:22, 20:04 iptal, 12:07, 12:03). 3. parça hâlâ en uzun, pay 3,5 dk.",
+        "pr": 1484
+      },
+      "gosterim": false
+    },
     {
       "id": "lp-1",
       "baslik": "[Araştırma, koltuk: çiftçi] Megara ovasında yapraklı sebze yetiştiren, kasa ile satan, işçi çalıştıran bir çiftçinin gözüyle uygulamanın son hali: günlük işler (sabah, ilaçlama, kesim, yükleme, sipariş, işçi), neyi kolaylaştırıyor, neyi zorlaştırıyor, eksik ne, parasını neden öder ya da ödemez. Main f5493b6 üzerinde, yalnız Demo çiftlik; üretim okunmaz ve yazılmaz. Her bulgu kanıt / tahmin / bilinmeyen diye etiketli; rapor Türkçe, Bora için. Çıktı docs/urun/2026-12-13-pazara-cikis/ altında (sentez PR'ı).",
@@ -7023,6 +7039,11 @@
       "id": "bakim-1213",
       "baslik": "Bakım: main kırmızı — Σήμερα'da «+» kaydırmadan sonra eski yerinde kalıp «Δείτε γιατί» bağlantısını örtebiliyordu (WebKit ölçüm gecikmesi); yer artık ölçülen konumdan doğrulanıyor",
       "pr": 1311
+    },
+    {
+      "id": "bakim-1228",
+      "baslik": "Bakım: main kırmızı (e2e 3/5 süre sınırında iptal) — e2e 5 yerine 6 parça; hiçbir test atlanmadı",
+      "pr": 1484
     }
   ],
   "bekleyen_kararlar": [
@@ -7201,17 +7222,18 @@
     "2026-12-26 · hata-181h «Καυκαλήθρα» (Bora): Παραγγελίες dört haftalık tablosunda uzun ürün adı («Καυκαλήθρα», Türkçe «Kafkalitra (yabani maydanozgil)») normal yazı boyunda bile 320 px'ten başlayarak, yazı büyüdükçe daha çok, sütunundan taşıp (en çok el 20,6 px, tr 25,7 px) kasa sayısının üstüne biniyor (main'de de). (a) Uzun ad iki satıra insin, satır uzasın (sağ kol önerisi); (b) ad sütunu genişlesin, sayı sütunları daralsın; (c) ad kısaltılsın («…»), tamamı dokununca görünsün. Bora'ya sohbette soruldu.",
     "2026-12-27 · hata-181h (Bora, bekçi #1475 notu 4 ve #1476 notu 3): fazladan uzak dal `1227-hata-181h-today-order-line` (c02c6023) bu oturumdan silinemiyor (proxy 403); Bora GitHub'dan silebilir. Bora'ya 2026-12-27'de sohbette soruldu.",
     "2026-12-27 · hata-182 #1481 (Bora): e2e 3. test grubu 20 dk süre sınırında iki kez iptal oldu (düşen test yok; main'de 18,6 dk). (a) Süre sınırı uzatılsın mı, (b) testler daha çok gruba mı bölünsün? Yönetici raporunda soruldu (REPORT.md 2026-12-27 22:05). İlgili madde hata-187f yalnız birleşmemiş #1480'de.",
-    "2026-12-27 · hata-182 #1481 (Bora, tekrar; yönetici 20261227-2106): main'in kendisi de e2e 3. parçada 20 dk sınırına 57 sn kaldı (a4f531d: 19 dk 3 sn). Öneri: q-3g gibi bir CI bakım maddesi (6 parça ya da 25 dk sınır; hiçbir test atlanmaz). Onay verilene dek #1481 ve test ekleyen her PR birleşemez; main de her an kırmızıya dönebilir."
+    "2026-12-27 · hata-182 #1481 (Bora, tekrar; yönetici 20261227-2106): main'in kendisi de e2e 3. parçada 20 dk sınırına 57 sn kaldı (a4f531d: 19 dk 3 sn). Öneri: q-3g gibi bir CI bakım maddesi (6 parça ya da 25 dk sınır; hiçbir test atlanmaz). Onay verilene dek #1481 ve test ekleyen her PR birleşemez; main de her an kırmızıya dönebilir.",
+    "2026-12-28 · yönetici 20261228-0005: main 3. parça süre sınırında kırmızıya döndüğü için YONETICI §4 adım 1 ile e2e 6 parçaya bölündü (#1484, birleşti). Önceki sorunun (a) kısmı böylece yapıldı; (b) süre sınırını 25 dk'ya çıkarmak hâlâ Bora'nın kararı (şimdilik gerek görünmüyor: en uzun parça 16 dk 29 sn)."
   ],
   "gunluk": {
-    "tarih": "2026-12-27",
+    "tarih": "2026-12-28",
     "kod_isi": 1,
-    "not": "Yönetici 20261227-1805: hata-182 (YONETICI §4 adım 3). Yönetici 20261227-2106: kod işi yok (simdi #1481 parça süresi kararını bekliyor). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
+    "not": "Yönetici 20261228-0005: bakim-1228 (YONETICI §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
-    "tarih": "2026-12-27",
-    "is": "hata-182 izleme (yönetici 20261227-2106)",
-    "sonuc": "Kod işi yok. #1481 açık: bekçi ONAY 8983501c geçerli, e2e 3/5 süre sınırı sorunu sürüyor; main yeşil ama 3. parça 19 dk 3 sn. Bora'nın kararı bekleniyor."
+    "tarih": "2026-12-28",
+    "is": "bakim-1228 (yönetici 20261228-0005)",
+    "sonuc": "Main kırmızıydı (e2e 3/5 süre sınırında iptal). #1484 ile 6 parça; birleşti (af6fd2c2). #1481 (hata-182) açık: main'in gerisinde, yeni 6 parçalı CI ve bekçinin yeni head'e kararı gerekiyor (sonraki koşu, §4 adım 2)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
