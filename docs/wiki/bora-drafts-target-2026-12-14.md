@@ -14,6 +14,8 @@
 - The rk-1 … rk-5 previews (PRs #1334–#1339, #1342–#1344) were built before this; they are held until Bora answers, then compared with the drawings.
 
 - 2026-12-15: Bora wrote «Arayüz için tam yetkiye sahipsin zaten»; the sağ kol read it as his answer to the 14 Dec question. On that reading the drawings became the target; rk-1 («Σήμερα») went back to `sirada` with a brief that links `img/simera.png` and his drafts; rk-2 … rk-5 wait for rk-1. The three working rules sit in the item briefs (`durum.json`) until the next `/denetim`, because `kurallar.md` changes need Bora's yes there. Supersedes the «waiting for Bora's yes» status above.
+- (2026-12-28 update) rk-1 is `bora-bekliyor` and rk-2 … rk-5 are `ertelendi` (`takimlar/aloni-gelistirme/durum.json` at 2ed69a8); the last attempt recorded for rk-1 is part 4c, #1426 (2026-12-25). The rk-5 preview #1334 is still open (GitHub, read 2026-12-28).
+- (2026-12-28 update) Bora's newer visual-target programme («vt», PRs #1489 and #1490) is only proposed: both PRs are open.
 
 ## Related
 
