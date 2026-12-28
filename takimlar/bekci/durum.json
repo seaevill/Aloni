@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-28",
   "son_denetim": {
-    "pr": "1481",
-    "sha": "8eb0bdc25ed452f8d8ab370ceab61d584f3656e9",
-    "takim": "aloni-gelistirme (hata-182, main 236fb20 ile merge turu)",
-    "karar": "ONAY (8983501c sonrası app/src değişmedi; check, sql, Workers Builds yeşil; 1683 passed + 1 flaky = 1684. Not: dv-38c 320 px testi shard 2/8'de ilk denemede düştü, yeniden denemede geçti; ilk yük bu ölçümde 199.811 B, PR 199.872 diyor)."
+    "pr": "1495",
+    "sha": "1fa64dc5feca5f38e7ec5d8aa9b08e2d5456c266",
+    "takim": "yönetici kayıtları (20261228-1806)",
+    "karar": "RED (anayasa 2 / §8 kayıtlar uyuşmalı: REPORT.md live-clock-gate hatasını hata-187f bölüm 2 ile «aynı hata mesajı» diyor; logda «route.fulfill: Fetch response has been disposed», maddede «route.fetch: Request context disposed»). Diğer mekanik kontroller temiz."
   },
   "denetim_sayaci": {
     "onay": 582,
-    "red": 92
+    "red": 94
   }
 }

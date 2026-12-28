@@ -4,7 +4,21 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-183",
+    "baslik": "[Küçük hata, bekçi #1411 notu; #1411'in yan etkisi] Başlık çubuklu ekranlarda kaydırma bağlaması kapatıldığı için (Android, masaüstü Chrome) kaydırılmışken üstte bir satır belirince («kaydedildi», hata satırı, yeniden giriş satırı) düğmeler 54 px (%100) / 154 px (%200) aşağı kayıyor; parmak komşu düğmeye (ör. hasat yerine ilaçlama formu) gelebiliyor. Daha dar çözüm: yapışık çubuğun yüksekliği kaydırınca değişmesin (büyük/küçük başlık aynı yükseklikte ya da yer tutucu), sonra overflow-anchor tekrar açılsın; hata-179 titreme testi yeşil kalmalı. Önce kırmızı test: kaydırılmış «Σήμερα»ya üstten satır ekleyip parmağın altındaki düğmeyi ölç (Chromium; WebKit'te bağlama yoksa testin orada da anlamlı olduğunu yaz). Yeni metin yok.",
+    "kaynak": "bekçi #1411 notu (2026-12-24)",
+    "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+    "sahip": "aloni-gelistirme",
+    "tur": "hata",
+    "durum": "pr-acik",
+    "deneme": 1,
+    "son_deneme": {
+      "tarih": "2026-12-28",
+      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261228-1806). Head bdc89c39: CI 14/14 yeşil. Bekçi 1. tur RED (bdc89c39): yeni hata-183-anchor-under-bar.spec.ts WebKit'te test.skip, CI yalnız WebKit koştuğu için 5 yeni test CI'da atlanıyor. Düzeltme turu günlük kod işi sınırı (4) dolduğu için sonraki koşuya kaldı. Takım notları: iPhone/WebKit'te kayma sürüyor (WebKit eski davranışta); ilk yük ölçüsü 195983 → 200007 B (DECISIONS satırı, 209000 B tavan değişmedi).",
+      "pr": 1494
+    }
+  },
   "sirada": [
     {
       "id": "bakim-1228b",
@@ -6799,17 +6813,6 @@
       }
     },
     {
-      "id": "hata-183",
-      "baslik": "[Küçük hata, bekçi #1411 notu; #1411'in yan etkisi] Başlık çubuklu ekranlarda kaydırma bağlaması kapatıldığı için (Android, masaüstü Chrome) kaydırılmışken üstte bir satır belirince («kaydedildi», hata satırı, yeniden giriş satırı) düğmeler 54 px (%100) / 154 px (%200) aşağı kayıyor; parmak komşu düğmeye (ör. hasat yerine ilaçlama formu) gelebiliyor. Daha dar çözüm: yapışık çubuğun yüksekliği kaydırınca değişmesin (büyük/küçük başlık aynı yükseklikte ya da yer tutucu), sonra overflow-anchor tekrar açılsın; hata-179 titreme testi yeşil kalmalı. Önce kırmızı test: kaydırılmış «Σήμερα»ya üstten satır ekleyip parmağın altındaki düğmeyi ölç (Chromium; WebKit'te bağlama yoksa testin orada da anlamlı olduğunu yaz). Yeni metin yok.",
-      "kaynak": "bekçi #1411 notu (2026-12-24)",
-      "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "hata-185",
       "baslik": "[Küçük hata, bekçi #1426 notu; #1426'nın yan etkisi] «Σήμερα»da kart sırası çizime göre değişince yeniden giriş (REI) kartı büyük yazıda ve küçük ekranda ilk ekrandan çıktı (bekçi ölçümü, Demo sezon, Chromium): 320×568 %100'de kesik; 375×667 %125'te yalnız birkaç piksel; 320×667 %125'te hiç görünmüyor. Ayrıca 320×667 %100'de (ve Türkçe 375×667'de) bilinmeyen bekleme kartı sekme çubuğunun altında kalıyor. Daha dar çözüm önerisi: büyük yazı açıkken ya da ekran kısayken yeniden giriş kartını «Κοπή σήμερα»nın üstünde göster (normal boyda çizimdeki sıra kalsın); karar Bora'ya soruldu, cevap gelene kadar önce kırmızı testi yaz (91c4363d'de (#1426 öncesi) geçen, #1426 sonrasında kırmızı; 320×568 yalnız %100'de ölçüldü, %125'teki eski hali ölçülmedi: 320×568'de %100'de, 375×667 ve 320×667'de %125'te kartın üst-alt kenarı sekme çubuğunun üstünde). Yeni metin yok.",
       "kaynak": "bekçi #1426 notu (2026-12-25)",
@@ -7246,13 +7249,13 @@
   ],
   "gunluk": {
     "tarih": "2026-12-28",
-    "kod_isi": 3,
-    "not": "Yönetici 20261228-0005: bakim-1228; yönetici 20261228-0305: bakim-1228b (ikisi de §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261228-1205: hata-182 #1481 ana dala alma (takım düzeltmesi, §4 adım 2) ve birleştirme."
+    "kod_isi": 4,
+    "not": "Yönetici 20261228-0005: bakim-1228; yönetici 20261228-0305: bakim-1228b (ikisi de §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261228-1205: hata-182 #1481 ana dala alma (takım düzeltmesi, §4 adım 2) ve birleştirme. Yönetici 20261228-1806: hata-183 #1494 (§4 adım 3). Sınır doldu."
   },
   "son_kosu": {
     "tarih": "2026-12-28",
-    "is": "günlük tasarım incelemesi (yönetici 20261228-1505)",
-    "sonuc": "§4 adım 1–2: main yeşil (7242dcb), simdi boş. Önceki koşunun kayıt PR'ı #1492 (bekçi ONAY 31a5dcd9, yeniden koşturulan iki e2e parçasıyla 14/14 yeşil) squash 9640630 ile birleşti. Pazartesi kuralı gereği günün tasarım incelemesi bu koşuda yapıldı (kod işi sayılmaz); sıra değişmedi, yeni iş eklenmedi."
+    "is": "hata-183 (yönetici 20261228-1806)",
+    "sonuc": "§4 adım 1–2: main yeşil (48057b9), simdi boştu. Adım 3: dv-27/dt-2/dv-28 önizleme sınırı; q-3d koşulu yok (listelenen testler düşmedi); hata-90/ev-46 SQL (#922 açık); hata-94/hata-126 yüklenmemiş SQL'e bağlı; dl-1 sağ kolun; hata-181h #1479 açık ve Bora kararı birleşmemiş #1488'de → hata-183 alındı. PR #1494, CI yeşil, bekçi RED (yeni testler CI'da atlanıyor). Ayrıca kanıt: main 9640630'da (15:06 UTC) live-clock-gate.spec.ts:9 iki denemede «route.fulfill: Fetch response has been disposed» ile düştü, sonraki main 48057b9 yeşil; bunu kapsayan onaylı madde yok (açık #1488'deki hata-187f bölüm 2 başka bir test ve başka bir mesaj: «route.fetch: Request context disposed»)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
