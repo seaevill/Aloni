@@ -57,7 +57,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
-  if (shown) return <CustomerPage customer={shown} orders={shown.local ? file : orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (shown.local && o) { setFile(o); setMap(m ?? map); } else if (!server && o) { setOrders(o); setMap(m ?? map); } dataVersion.value++; try { await reload(); return true; } catch (e) { logRefused(e); return false; } }} />;   // hata-143n: the WRITE is already done (a phone-only change is written from storage by `store.ts`); what was written is shown at once, and a refused read-back after it is logged and said, never reported as «not saved»
+  if (shown) return <CustomerPage customer={shown} orders={shown.local ? file : orders} map={map} onBack={() => { setOpen(undefined); dataVersion.value++; }} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} unread={server && orderRows.failed} farm={farm} onSaved={async (o, m) => { if (shown.local && o) { setFile(o); setMap(m ?? map); } else if (!server && o) { setOrders(o); setMap(m ?? map); } dataVersion.value++; try { await reload(); return true; } catch (e) { logRefused(e); return false; } }} />;   // hata-143n: the WRITE is already done (a phone-only change is written from storage by `store.ts`); what was written is shown at once, and a refused read-back after it is logged and said, never reported as «not saved»
   // hata-193: a new customer is written ONCE. `put` can reject AFTER its transaction landed (the sync counters are read next), and the list read-back can be refused: neither is «not saved».
   const addCustomer = async (c: Customer): Promise<void> => {
     if (server) {
@@ -120,7 +120,7 @@ function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Custo
   );
 }
 
-function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows, orderRows, farm }: { customer: Customer; orders: KlouvesOrders; map: Record<string, string>; onBack: () => void; onSaved: (o?: KlouvesOrders, m?: Record<string, string>) => Promise<boolean>; server: boolean; cropRows: readonly import('../db/schema').Row[]; orderRows: readonly import('../db/schema').Row[]; farm: string }) {
+function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows, orderRows, unread, farm }: { customer: Customer; orders: KlouvesOrders; map: Record<string, string>; onBack: () => void; onSaved: (o?: KlouvesOrders, m?: Record<string, string>) => Promise<boolean>; server: boolean; cropRows: readonly import('../db/schema').Row[]; orderRows: readonly import('../db/schema').Row[]; /** hata-197: the stored orders could not be read: not «no orders» */ unread: boolean; farm: string }) {
   const today = athensToday(new Date()) ?? '';
   const [slug, setSlug] = useState(''); const [crates, setCrates] = useState(''); const [day, setDay] = useState(nextDay(today));
   const [err, setErr] = useState<'crates' | 'day' | 'crop' | undefined>(undefined); const [saved, setSaved] = useState(false);
@@ -152,7 +152,12 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       const crop = cropRows.find((c) => c.slug === slug);
       const built = crop ? buildCustomerOrder({ customerId: customer.id, cropId: String(crop.id), crates, day }, farm, new Date().toISOString(), orderId.current) : undefined;
       if (!built?.ok) { setErr(built === undefined ? 'crop' : built.reason === 'day' ? 'day' : 'crates'); return; }
-      await put(db, 'customer_orders', built.row, 'insert');
+      // hata-197 (as hata-193): `put` can reject AFTER its transaction landed. «written» only if the stored row says what this form says; either way the list is read again, so a row that is there is shown.
+      await put(db, 'customer_orders', built.row, 'insert').catch(async (e) => {
+        const at = await db.customer_orders.get(orderId.current).catch(() => undefined);
+        if (!at || ['customer_id', 'crop_id', 'crates_str', 'for_day', 'status', 'deleted_at'].some((f) => at[f] !== built.row[f])) { await refreshed(); throw e; }
+        logRefused(e);
+      });
       setErr(undefined); await refreshed(); orderId.current = crypto.randomUUID(); setCrates(''); setSaved(true); return;
     }
     const r = await addLocalOrder(db, farm, { customerId: customer.id, customerName: customer.name, slug, cropName: cropName(slug), day, crates });   // the sum is built from the stored order file, not from this screen's copy
@@ -180,8 +185,8 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       <SaveFailed failed={failed} />
       <SheetActions><button class="btn" data-testid="order-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button></SheetActions>
       <h2>{t('ui.cust.orders')}</h2>
-      {listFailed && <p class="msg error" role="alert" data-testid="orders-list-failed">{t('state.error')}</p>}
-      {lines.length === 0 && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
+      {(listFailed || unread) && <p class="msg error" role="alert" data-testid="orders-list-failed">{t('state.error')}</p>}
+      {lines.length === 0 && !unread && <p class="muted" data-testid="customer-orders-none">{t('ui.cust.orders.none')}</p>}
       <OrderLines lines={lines} onCorrect={correct} onCancel={cancel} />
     </section>
   );
