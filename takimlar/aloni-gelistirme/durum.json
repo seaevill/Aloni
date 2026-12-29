@@ -7,9 +7,9 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "hata-188",
-      "baslik": "[P0 takibi, güvenlik anlamı; bekçi kuyruk notu #1505] Ürün sayfasındaki «Για κοπή: n από m» satırında m, arşivlenmiş tarladaki ekimleri de sayıyor. Neden: arşivleme tarlaya `deleted_at` yazar (app/src/parcels/parcel.ts `archived`), ekime dokunmaz; app/src/ui/CropDetail.tsx m'yi yalnız ekimin `deleted_at` alanına bakarak sayar; n ise `cutToday`'den gelir ve silinmiş tarlaları atlar. Düzeltme: m de silinmiş (arşivlenmiş) tarlanın ekimlerini saymaz. Arşiv düğmesi yalnız gerçek çiftlikte. Önce kırmızı test (arşivlenmiş tarlada bir ekim: «1 από 2» yerine «1 από 1»). Yeni metin yok, düzen değişmez. ≤450 satır.",
-      "kaynak": "Bekçi #1505 2. tur notu 1; Bora emri 2026-12-29 §2 (AL-01 takibi)",
+      "id": "hata-189",
+      "baslik": "[P0 takibi, güvenlik anlamı; bekçi #1506 notu] «Χωράφια» listesinde yeniden giriş (REI) satırı olan bir tarla, satırında «Κοπή: δεν υπάρχει καταγεγραμμένη αναμονή» gösterebilir. Neden: app/src/ui/Parcels.tsx `waitLine(wait)` çağrısına REI argümanını geçirmiyor ve o günün REI satırını hiç hesaplamıyor; app/src/ui/waitLine.ts serbest durumda REI verilmezse `cut.free` yazar (verilirse hata-50 kuralıyla REI satırını yazar). Ürün sayfası (CropPlantings.tsx) aynı çağrıya `reiWhen` geçiriyor. Düzeltme: liste satırı da o günün REI satırını alıp `waitLine`'a geçirir; mevcut metin, yeni metin yok, düzen değişmez. Çipin rengi ve metni bu işte değişmez (gerekirse önizleme ve Bora'ya soru). Önce kırmızı test (REI'li tarla listede «δεν υπάρχει καταγεγραμμένη αναμονή» demez). ≤450 satır.",
+      "kaynak": "Bekçi #1506 notu 4; Bora emri 2026-12-29 §2 (REI/PHI tüm ekranlarda tutarlı)",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -19,9 +19,9 @@
       "son_deneme": null
     },
     {
-      "id": "hata-189",
-      "baslik": "[P0 takibi, güvenlik anlamı; bekçi #1506 notu] «Χωράφια» listesinde yeniden giriş (REI) satırı olan bir tarla, satırında «Κοπή: δεν υπάρχει καταγεγραμμένη αναμονή» gösterebilir. Neden: app/src/ui/Parcels.tsx `waitLine(wait)` çağrısına REI argümanını geçirmiyor ve o günün REI satırını hiç hesaplamıyor; app/src/ui/waitLine.ts serbest durumda REI verilmezse `cut.free` yazar (verilirse hata-50 kuralıyla REI satırını yazar). Ürün sayfası (CropPlantings.tsx) aynı çağrıya `reiWhen` geçiriyor. Düzeltme: liste satırı da o günün REI satırını alıp `waitLine`'a geçirir; mevcut metin, yeni metin yok, düzen değişmez. Çipin rengi ve metni bu işte değişmez (gerekirse önizleme ve Bora'ya soru). Önce kırmızı test (REI'li tarla listede «δεν υπάρχει καταγεγραμμένη αναμονή» demez). ≤450 satır.",
-      "kaynak": "Bekçi #1506 notu 4; Bora emri 2026-12-29 §2 (REI/PHI tüm ekranlarda tutarlı)",
+      "id": "hata-190",
+      "baslik": "[P0 takibi, bilinmeyen ≠ 0; bekçi #1509/#1510 notları; HİPOTEZ] al-08a'nın kapsam dışı bıraktığı okumalar: app/src/ui/LoadsBoard.tsx ve TomorrowSheet.tsx `loadOrders`, `loadDestinations` ve `loadOuts`'u; HarvestHistory.tsx ve TodayDone.tsx `loadDestinations`'ı hata yakalamadan okuyor. Okuma reddedilirse bu ekranların ne gösterdiği henüz ölçülmedi. Önce kırmızı test: her okuma reddedilince ekran sayı, 0, «boş» ya da eski veri yerine mevcut «άγνωστο» metnini gösterir (StoreStock.tsx'teki al-08a çözümüyle aynı yol). Hipotez kırmızı çıkmazsa düzeltme yazılmaz, sonuç kayda geçer. Yeni metin yok, düzen değişmez. Büyükse ekran başına bölünür (her PR ≤450 satır).",
+      "kaynak": "Bekçi #1509 notu 5, #1510 2. tur notu 1; Bora emri 2026-12-29 §2 (AL-08/11)",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -7133,6 +7133,11 @@
       "id": "al-08a",
       "baslik": "[P0, bilinmeyen ≠ 0] «Συγκομιδή στην αποθήκη» (app/src/ui/StoreStock.tsx) iki ayar kaydını (stock/destination.ts, stock/store-out.ts) hata yakalamadan okuyordu;…",
       "pr": 1509
+    },
+    {
+      "id": "hata-188",
+      "baslik": "Ürün sayfası arşivlenmiş tarlanın ekimlerini «Για κοπή» toplamında, sonraki serbest günde ve «Άγνωστη αναμονή» sayısında artık saymıyor; tarla tablosu okunamazsa n «άγνωστο».",
+      "pr": 1512
     }
   ],
   "bekleyen_kararlar": [

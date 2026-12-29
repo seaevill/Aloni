@@ -448,3 +448,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 · al-01a (#1506) · İki ekran aynı sayıyı söylüyorsa süzgeci kopyalama, aynı işlevden say; testi de bir ekranın satırlarını öteki ekranın sayısıyla karşılaştırarak yaz.
 - 2026-12-29 · al-07a (#1507) · Demo verisi `reference/`'tan ham gelir: telefon sözleşmesine (`*_str` metin) `importDemo`'da, ek satırlar (`demo-extra`) kurulmadan önce çevir; testi tablo tablo bütün `*_str` alanlarını tarayarak yaz.
 - 2026-12-29 · al-08a (#1509) · Tek bir ayar kaydının okunamamasını denemek için IDB get'i anahtar önekiyle reddet (tüm settings tablosunu kırma); Demo satırlarında destination yazılı olduğundan «eski yol» için cevapları testte settings'e taşı.
+- 2026-12-29 · hata-188 (#1512) · Bir ekrandaki sayıyı süzerken aynı satırın diğer sayılarını da aynı süzgeçten geçir; «okunamazsa 0 olmaz» testini bilerek yanlış bir süzgeçle kırmızı göster.
