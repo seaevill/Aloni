@@ -132,16 +132,25 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
   const refreshed = async (o?: KlouvesOrders, m?: Record<string, string>): Promise<void> => { setListFailed(!(await onSaved(o, m))); };
   const changed = async (o: KlouvesOrders, m: Record<string, string>): Promise<void> => { setSaved(false); await refreshed(o, m); };
   // hata-76: a correction or a cancel is an UPDATE of the same server row (SQL 0037's owner policy, audited), or of the sum in this phone's order file before the server is on; nothing is deleted.
+  // hata-198 (as hata-197): `put` can reject AFTER the change landed. «written» only if the stored row is this change (`updated_at`: the same count typed again is not); if not, the list is read again and the refusal stands.
+  const update = async (row: import('../db/schema').Row): Promise<void> => {
+    await put(db, 'customer_orders', row, 'update').catch(async (e) => {
+      const at = await db.customer_orders.get(String(row.id)).catch(() => undefined);
+      if (!at || ['customer_id', 'crop_id', 'crates_str', 'for_day', 'status', 'deleted_at', 'updated_at'].some((f) => at[f] !== row[f])) { await changed(orders, map); throw e; }
+      logRefused(e);
+    });
+    await changed(orders, map);
+  };
   const correct = async (l: OrderLine, n: string): Promise<boolean> => {
     if (l.local) { const r = await changeLocalOrder(db, farm, l.local, n); if (!r.ok) return false; await changed(r.orders, r.map); return true; }
     const row = orderRows.find((r) => r.id === l.key); const b = row && correctCustomerOrder(row, n, stamp());
     if (!b?.ok) return false;
-    await put(db, 'customer_orders', b.row, 'update'); await changed(orders, map); return true;
+    await update(b.row); return true;
   };
   const cancel = async (l: OrderLine): Promise<void> => {
     if (l.local) { const r = await changeLocalOrder(db, farm, l.local, undefined); if (r.ok) await changed(r.orders, r.map); return; }
     const row = orderRows.find((r) => r.id === l.key); const b = row && cancelCustomerOrder(row, stamp());
-    if (b?.ok) { await put(db, 'customer_orders', b.row, 'update'); await changed(orders, map); }
+    if (b?.ok) await update(b.row);
   };
   const { busy, failed, submit: guard } = useSubmit(true);
   const orderId = useRef(crypto.randomUUID());   // ONE id per order: if the write went through but the screen then failed, the next tap writes the SAME row, not a second order
@@ -152,6 +161,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       const crop = cropRows.find((c) => c.slug === slug);
       const built = crop ? buildCustomerOrder({ customerId: customer.id, cropId: String(crop.id), crates, day }, farm, new Date().toISOString(), orderId.current) : undefined;
       if (!built?.ok) { setErr(built === undefined ? 'crop' : built.reason === 'day' ? 'day' : 'crates'); return; }
+      if (unread) { await refreshed(); throw new Error('order list unread: nothing written'); }   // bekçi note 3 on PR 1531: an order that may already be there cannot be seen; the list is read again first
       // hata-197 (as hata-193): `put` can reject AFTER its transaction landed. «written» only if the stored row says what this form says; either way the list is read again, so a row that is there is shown.
       await put(db, 'customer_orders', built.row, 'insert').catch(async (e) => {
         const at = await db.customer_orders.get(orderId.current).catch(() => undefined);
