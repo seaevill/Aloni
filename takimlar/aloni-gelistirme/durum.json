@@ -19,18 +19,6 @@
       "son_deneme": null
     },
     {
-      "id": "hata-192",
-      "baslik": "[P0 takibi, bilinmeyen ≠ 0; bekçi #1516 notu 7; HİPOTEZ] app/src/ui/Customers.tsx `reload` içinde `loadOrders`'ı hata yakalamadan okuyor (hata-190'ın kapsamına girmedi). Okuma reddedilirse müşteri ekranının ne gösterdiği henüz ölçülmedi. Önce kırmızı test (okuma reddi enjekte edilir; hata-190'ın testindeki yol): ekran sayı, 0, «boş» ya da eski veri yerine mevcut «άγνωστο» metnini gösterir. Hipotez kırmızı çıkmazsa düzeltme yazılmaz, sonuç kayda geçer. Yeni metin yok, düzen değişmez. Kesim kartındaki sipariş etiketinin (CutCardOrders.tsx) siparişler okunamayınca kaybolması bu işin dışında: görünen bir değişiklik olduğu için ayrı önizleme işi. ≤450 satır.",
-      "kaynak": "Bekçi #1516 notu 7; Bora emri 2026-12-29 §2 (AL-08/11)",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "bakim-1228b",
       "baslik": "Bakım: main yine kırmızı (47da72b, yalnız kayıt dosyaları değişmişti) — 6 parçaya bölündükten sonra da e2e (shard 3/6) 20 dakikalık iş sınırında iptal oldu (01:10:38Z; 291 testin 266'sı bitmişti, düşen test yok). Aynı kodla af6fd2c'de aynı parça 16 dk 52 sn sürdü; diğer 5 parça 8–14 dk. Kök neden: Playwright parçaları test sayısına göre böler (fullyParallel kapalı → dosya grupları), süreye göre değil; 3. parça, alfabetik sırada art arda gelen ağır büyük-yazı testlerini (hata-181h-*-200, hata-18x; test başına 10–27 sn) topluyor, koşucu hızındaki ±3 dk oynama da sınırı aşırıyor. Düzeltme: e2e parça sayısını 6'dan 8'e çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total; tests/unit/ci-e2e-shards.test.ts en az 8), böylece parça başına ~210 test. Süre sınırı (20 dk) değişmez — 25 dk sorusu (b) Bora'da. Belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği kullanılmaz. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır. hata-182 #1481 bunu bekliyor.",
       "kaynak": "Yönetici 20261228-0305: CI run 52197791187, iş 161412368259 (e2e 3/6, «The operation was canceled» 01:10:38Z). Önceki: bakim-1228 #1484 (3. parça 16:29 ve 16:52, pay 3 dk).",
@@ -7148,6 +7136,11 @@
       "id": "hata-190",
       "baslik": "LoadsBoard, TomorrowSheet, HarvestHistory, TodayDone (Σήμερα «Τι έγινε σήμερα») ve Orders.tsx okumaları reddedilince eski ya da sayılı metin yerine mevcut «άγνωστο» gösteriyor; yüklemeler okunamazsa «Φορτώθηκε» pasif.",
       "pr": 1516
+    },
+    {
+      "id": "hata-192",
+      "baslik": "Hipotez çürüdü, düzeltme gerekmedi (bekçi #1519, 2026-12-29): Customers.tsx `reload`'un kendi catch'i yok ama çağıranları yakalıyor (useRead, onSaved try/catch, useSubmit); sipariş okuması reddedilince Πελάτες ekranı mevcut hata bandını («Κάτι πήγε στραβά. Δοκιμάστε ξανά.») gösteriyor, sayı ya da «boş» göstermiyor. Kesim kartındaki sipariş etiketinin (CutCardOrders.tsx) siparişler okunamayınca kaybolması ayrı önizleme işi.",
+      "pr": null
     }
   ],
   "bekleyen_kararlar": [

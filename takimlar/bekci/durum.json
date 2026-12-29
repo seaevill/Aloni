@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1516",
-    "sha": "f93c412e8597431afc96ba6b2963b8136e83bc57",
-    "takim": "aloni-gelistirme (hata-190)",
-    "karar": "ONAY (1. tur); birleşti (1598a086). Sayaca ayrıca eklenen: #1517 2. tur ONAY (df55d0d6)."
+    "pr": "1519",
+    "sha": "cb3bdbef4e3b59befac65a3fdce73942b904d2ab",
+    "takim": "aloni-gelistirme (kayıt)",
+    "karar": "RED (1. tur): hata-192'nin dayanağı yanlış; `reload` çağıranlarda yakalanıyor, sipariş okuması reddedilince ekran zaten hata bandı gösteriyor. Sayaca bu PR'da ayrıca eklenenler: #1517 2. tur ONAY (df55d0d6), #1516 ONAY (f93c412e)."
   },
   "denetim_sayaci": {
     "onay": 602,
-    "red": 112
+    "red": 113
   }
 }
