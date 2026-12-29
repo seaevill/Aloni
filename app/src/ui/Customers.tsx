@@ -142,13 +142,30 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
     await changed(orders, map);
   };
   const correct = async (l: OrderLine, n: string): Promise<boolean> => {
-    if (l.local) { const r = await changeLocalOrder(db, farm, l.local, n); if (!r.ok) return false; await changed(r.orders, r.map); return true; }
+    if (l.local) {
+      const r = await changeLocalOrder(db, farm, l.local, n);
+      if (r.ok) { await changed(r.orders, r.map); return true; }
+      if (r.reason === 'crates') return false;
+      await refreshed(); throw new Error('order not corrected: the line is not in the order file');   // hata-200: not a wrong number; nothing was written
+    }
     const row = orderRows.find((r) => r.id === l.key); const b = row && correctCustomerOrder(row, n, stamp());
-    if (!b?.ok) return false;
+    if (!b?.ok) {
+      if (b?.reason === 'crates') return false;
+      throw new Error(`order not corrected: ${String(row?.status)}`);   // hata-200: the order is no longer open: not a wrong number
+    }
     await update(b.row); return true;
   };
   const cancel = async (l: OrderLine): Promise<void> => {
-    if (l.local) { const r = await changeLocalOrder(db, farm, l.local, undefined); if (r.ok) await changed(r.orders, r.map); return; }
+    if (l.local) {
+      const at = l.local; const r = await changeLocalOrder(db, farm, at, undefined);
+      if (r.ok) { await changed(r.orders, r.map); return; }
+      // hata-200: the line is not in the stored file any more. It is said «cancelled» only if it was cancelled there AFTER this screen read the file (an earlier cancel of the same day, customer and crop does not count).
+      const times = (o?: KlouvesOrders): number => (o?.cancelled ?? []).filter((c) => c.d === at.d && c.client === at.client && c.product === at.product).length;
+      const now = (await db.settings.get(ordersKey(farm)))?.value as KlouvesOrders | undefined;
+      setSaved(false); await refreshed();
+      if (times(now) <= times(orders)) throw new Error('order not cancelled: the line is not in the order file');
+      return;
+    }
     const row = orderRows.find((r) => r.id === l.key); const b = row && cancelCustomerOrder(row, stamp());
     if (b?.ok) await update(b.row);
     else if (row?.status !== 'cancelled') throw new Error(`order not cancelled: ${String(row?.status)}`);   // hata-199: nothing was written, so it is not said done; a row already cancelled is
