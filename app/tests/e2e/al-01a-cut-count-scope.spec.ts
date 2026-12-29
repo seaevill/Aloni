@@ -82,5 +82,47 @@ test('parcels unreadable: the product page gives no count («άγνωστο»), 
   await page.evaluate(() => sessionStorage.setItem('__breakRead', '1'));
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').first().click();
-  await expect(page.getByTestId('crop-status')).toContainText('Για κοπή: — άγνωστο από');
+  await expect(page.getByTestId('crop-status')).toContainText('Για κοπή: — άγνωστο από 1 φυτεύσεις');   // hata-188: fields unreadable = which one is archived is not known: m stays the plantings, never 0
+});
+
+/** hata-188: writes one more field with a planting of the same crop, sprayed with no signed label (its wait is «unknown»), then that field is archived (archiving leaves its plantings as they are). `onlyOld`: archives the farm's own field instead. */
+async function archiveField(page: Page, onlyOld: boolean): Promise<void> {
+  const [planting] = await rowsOf<Record<string, unknown>>(page, 'plantings');
+  const [field] = await rowsOf<Record<string, unknown>>(page, 'parcels');
+  await page.evaluate(([p, f, only]) => new Promise<void>((ok, no) => {
+    const r = indexedDB.open('aloni');
+    r.onsuccess = () => {
+      const tx = r.result.transaction(['plantings', 'parcels', 'job_plantings', 'job_spray'], 'readwrite');
+      const gone = { deleted_at: '2026-11-18T08:00:00Z' };
+      if (only) {   // the crop's one field is archived; one empty live field stays, so the crops list is still shown
+        tx.objectStore('parcels').put({ ...f, ...gone });
+        tx.objectStore('parcels').put({ ...f, id: crypto.randomUUID(), name: 'Νέο' });
+      }
+      else {
+        const parcel = crypto.randomUUID(); const sown = crypto.randomUUID(); const job = crypto.randomUUID();
+        tx.objectStore('parcels').put({ ...f, ...gone, id: parcel, name: 'Παλιό' });
+        tx.objectStore('plantings').put({ ...p, id: sown, parcel_id: parcel });
+        tx.objectStore('job_plantings').put({ id: crypto.randomUUID(), farm_id: p.farm_id, job_id: job, planting_id: sown });
+        tx.objectStore('job_spray').put({ id: crypto.randomUUID(), farm_id: p.farm_id, job_id: job, sprayed_at: '2026-11-17T08:00:00Z' });
+      }
+      tx.oncomplete = () => { r.result.close(); ok(); }; tx.onerror = () => no(tx.error);
+    };
+  }), [planting!, field!, onlyOld] as const);
+  await page.reload();
+  await goTab(page, 'crops');
+  await page.getByTestId('crop-open').first().click();
+}
+
+test('hata-188: a planting on an archived field is in neither n nor m, nor in the unknown waits (Σήμερα drops it too); its row stays', async ({ page }) => {
+  await fixClock(page); await iphone(page); await setup(page, false);
+  await archiveField(page, false);
+  await expect(page.getByTestId('detail-planting')).toHaveCount(2);
+  await expect(page.getByTestId('crop-status')).toHaveText('Για κοπή: 1 από 1 φυτεύσεις');
+});
+
+test('hata-188: every planting on an archived field: no «Για κοπή» line at all, the row stays', async ({ page }) => {
+  await fixClock(page); await iphone(page); await setup(page, false);
+  await archiveField(page, true);
+  await expect(page.getByTestId('detail-planting')).toHaveCount(1);
+  await expect(page.getByTestId('crop-status')).toHaveCount(0);
 });
