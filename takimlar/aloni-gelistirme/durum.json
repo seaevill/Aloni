@@ -4,21 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "hata-183",
-    "baslik": "[Küçük hata, bekçi #1411 notu; #1411'in yan etkisi] Başlık çubuklu ekranlarda kaydırma bağlaması kapatıldığı için (Android, masaüstü Chrome) kaydırılmışken üstte bir satır belirince («kaydedildi», hata satırı, yeniden giriş satırı) düğmeler 54 px (%100) / 154 px (%200) aşağı kayıyor; parmak komşu düğmeye (ör. hasat yerine ilaçlama formu) gelebiliyor. Daha dar çözüm: yapışık çubuğun yüksekliği kaydırınca değişmesin (büyük/küçük başlık aynı yükseklikte ya da yer tutucu), sonra overflow-anchor tekrar açılsın; hata-179 titreme testi yeşil kalmalı. Önce kırmızı test: kaydırılmış «Σήμερα»ya üstten satır ekleyip parmağın altındaki düğmeyi ölç (Chromium; WebKit'te bağlama yoksa testin orada da anlamlı olduğunu yaz). Yeni metin yok.",
-    "kaynak": "bekçi #1411 notu (2026-12-24)",
-    "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
-    "sahip": "aloni-gelistirme",
-    "tur": "hata",
-    "durum": "pr-acik",
-    "deneme": 1,
-    "son_deneme": {
-      "tarih": "2026-12-29",
-      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261229-0006). Takım 1. düzeltme turu: test.skip kaldırıldı, spec playwright.config.ts'teki yeni «chromium» projesinde CI'da koşuyor (shard 8/8: 5 test [chromium] geçti); yeni birim testi ci-chromium-anchor.test.ts. Head 5c7b7890: CI 14/14 yeşil. Bekçi 2. tur RED (5c7b7890, kurallar madde 8): PR «hata-179 yeşil» diyor ama hata-179-title-flicker.spec.ts:44 dalda Chromium'da kararsız kırmızı (--repeat-each=5: 10 koşuda 2; main'in AppBar.tsx+ds.css'i ile 10/10 yeşil); CI hata-179'u yalnız WebKit'te koşuyor. Kalan: 1 düzeltme hakkı (üçüncü RED'de Bora'ya). Düzeltme turu bu koşunun kilit süresine sığmadığı için sonraki koşuya kaldı. Not: shard 4/8 süresi 19 dk 19 sn (20 dk sınırına yakın). 2026-12-29 ikinci ve son düzeltme turu (takım): ölçüm artık data-line yazmıyor (data-probe), hata-179 CI'da WebKit + Chromium'da koşuyor; yeni head'de bekçi ve CI bekleniyor.",
-      "pr": 1494
-    }
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "bakim-1228b",
@@ -6813,6 +6799,21 @@
       }
     },
     {
+      "id": "hata-183",
+      "baslik": "[Küçük hata, bekçi #1411 notu; #1411'in yan etkisi] Başlık çubuklu ekranlarda kaydırma bağlaması kapatıldığı için (Android, masaüstü Chrome) kaydırılmışken üstte bir satır belirince («kaydedildi», hata satırı, yeniden giriş satırı) düğmeler 54 px (%100) / 154 px (%200) aşağı kayıyor; parmak komşu düğmeye (ör. hasat yerine ilaçlama formu) gelebiliyor. Daha dar çözüm: yapışık çubuğun yüksekliği kaydırınca değişmesin (büyük/küçük başlık aynı yükseklikte ya da yer tutucu), sonra overflow-anchor tekrar açılsın; hata-179 titreme testi yeşil kalmalı. Önce kırmızı test: kaydırılmış «Σήμερα»ya üstten satır ekleyip parmağın altındaki düğmeyi ölç (Chromium; WebKit'te bağlama yoksa testin orada da anlamlı olduğunu yaz). Yeni metin yok.",
+      "kaynak": "bekçi #1411 notu (2026-12-24)",
+      "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-29",
+        "sonuc": "BİRLEŞTİ: PR #1494 squash 4a048631 (yönetici 20261229-0305). Takım 2. (son) düzeltme turu: ölçüm data-line yerine data-probe kullanıyor, hata-179 CI'da WebKit + Chromium projelerinde koşuyor; main dala alındı. Bekçi 3. karar ONAY 4bb740c5 (PR yorumu; «üçüncü çağrı» maddesini «üçüncü RED» diye yorumladı, /denetim'de netleşmeli). Head'de check, sql, static, pr-size, Workers Builds ve 8 e2e parçasının hepsi yeşil. Bekçi notları: hata-181f-field-cards-200.spec.ts:70 parça 4/8'de ilk denemede zaman aşımı, yeniden denemede geçti (bu PR'la ilgisiz görünüyor); ilk yük ölçüsü 195.983 → 200.007 B (sınır 199.902 → 204.007 B, değişiklik ~240 B ekliyor; 209.000 B tavan aynı). iPhone (WebKit) kayma sürüyor. Önceki: 1. RED bdc89c39 (test.skip), 2. RED 5c7b7890 (hata-179 Chromium kararsız).",
+        "pr": 1494
+      }
+    },
+    {
       "id": "hata-185",
       "baslik": "[Küçük hata, bekçi #1426 notu; #1426'nın yan etkisi] «Σήμερα»da kart sırası çizime göre değişince yeniden giriş (REI) kartı büyük yazıda ve küçük ekranda ilk ekrandan çıktı (bekçi ölçümü, Demo sezon, Chromium): 320×568 %100'de kesik; 375×667 %125'te yalnız birkaç piksel; 320×667 %125'te hiç görünmüyor. Ayrıca 320×667 %100'de (ve Türkçe 375×667'de) bilinmeyen bekleme kartı sekme çubuğunun altında kalıyor. Daha dar çözüm önerisi: büyük yazı açıkken ya da ekran kısayken yeniden giriş kartını «Κοπή σήμερα»nın üstünde göster (normal boyda çizimdeki sıra kalsın); karar Bora'ya soruldu, cevap gelene kadar önce kırmızı testi yaz (91c4363d'de (#1426 öncesi) geçen, #1426 sonrasında kırmızı; 320×568 yalnız %100'de ölçüldü, %125'teki eski hali ölçülmedi: 320×568'de %100'de, 375×667 ve 320×667'de %125'te kartın üst-alt kenarı sekme çubuğunun üstünde). Yeni metin yok.",
       "kaynak": "bekçi #1426 notu (2026-12-25)",
@@ -7249,13 +7250,13 @@
   ],
   "gunluk": {
     "tarih": "2026-12-29",
-    "kod_isi": 1,
-    "not": "Yönetici 20261229-0006: hata-183 #1494 takım düzeltme turu (§4 adım 2). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
+    "kod_isi": 2,
+    "not": "Yönetici 20261229-0006: hata-183 #1494 takım düzeltme turu (§4 adım 2). Yönetici 20261229-0305: #1494 ikinci (son) düzeltme turu ve birleştirme. Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
     "tarih": "2026-12-29",
-    "is": "hata-183 #1494 düzeltme turu (yönetici 20261229-0006)",
-    "sonuc": "§4 adım 1: main yeşil (22d2879, tüm kontroller başarılı). Adım 2: simdi hata-183 PR #1494, bekçi 1. RED sonrası takım düzeltti (head 5c7b7890, CI 14/14 yeşil); bekçi 2. tur RED (hata-179 Chromium'da kararsız). Birleşmedi. İkinci (son) düzeltme turu sonraki koşuya: bu koşunun kilit süresi (150 dk) yetmiyor. Zincir yok (zincir izni 2026-12-01'de bitti)."
+    "is": "hata-183 #1494 son düzeltme turu + birleştirme (yönetici 20261229-0305)",
+    "sonuc": "§4 adım 1: main yeşil (14d13df, tüm kontroller başarılı). Adım 2: simdi hata-183 PR #1494; takım 2. düzeltme turu (head 4bb740c5), bekçi ONAY aynı SHA'da, 14/14 kontrol yeşil; squash 4a048631 ile birleşti. Zincir yok (zincir izni 2026-12-01'de bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

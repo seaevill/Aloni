@@ -3,12 +3,12 @@
   "guncelleme": "2026-12-29",
   "son_denetim": {
     "pr": "1494",
-    "sha": "5c7b7890f91f4ec2c1028620761e89b800a4903c",
-    "takim": "aloni-gelistirme (hata-183, 2. tur)",
-    "karar": "RED (kurallar.md madde 8: PR «hata-179 yeşil» diyor; yerel Chromium'da dalda 10 koşuda 2, tam alt kümede 1 kez kırmızı, main'in AppBar.tsx+ds.css'i ile 10/10 yeşil). CI 14/14 yeşil, hata-179 CI'da yalnız WebKit'te koşuyor."
+    "sha": "4bb740c55eef405f3d5c61c978eb92e69be77782",
+    "takim": "aloni-gelistirme (hata-183, 2. düzeltme turu sonrası)",
+    "karar": "ONAY (CI 14/14 yeşil, shard 4'te 1 ilgisiz görünen flaky; chromium projesi --repeat-each=10 80/80; kenar boşluğu geri alınınca hata-179 2/2 kırmızı). Not: ilk yük ratchet'i +4.105 B sınır payı açıyor."
   },
   "denetim_sayaci": {
-    "onay": 583,
+    "onay": 584,
     "red": 95
   }
 }
