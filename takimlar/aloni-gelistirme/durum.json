@@ -19,6 +19,18 @@
       "son_deneme": null
     },
     {
+      "id": "hata-193",
+      "baslik": "[Veri bütünlüğü, çift kayıt; bekçi #1519 2. tur notu 2] Πελάτες → yeni müşteri, sunucu modunda: app/src/ui/Customers.tsx `onSave` müşteriyi önce yazar (`put(db, 'customers', r.row, 'insert')`), sonra `await reload()` çağırır. Geri okuma reddedilirse `useSubmit(true)` hatayı yakalar ve ekran kaydın başarısız olduğunu söyler, oysa satır yazılmıştır; `submit` her dokunuşta yeni `crypto.randomUUID()` ürettiği için ikinci dokunuş ikinci bir müşteri satırı yazar. Sipariş yolunda (aynı dosya) bu durum tek `orderId` ref'iyle ve `onSaved` try/catch ile kapatılmış. Düzeltme: yeni müşteri için de tek kimlik (ikinci dokunuş aynı satırı yazar) ve yazma başarılı olduktan sonra reddedilen geri okuma «kaydedilmedi» diye söylenmez (hata-143n yolu). Önce kırmızı test (geri okuma reddi + iki dokunuş → tek müşteri satırı). Yeni metin yok, düzen değişmez. ≤450 satır.",
+      "kaynak": "Bekçi #1519 2. tur notu 2 (kaynak okuması); Bora emri 2026-12-29 §0.7 ve §9 (repeated tap, append-only, yanlış kayıt)",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / çift kayıt testleri)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "bakim-1228b",
       "baslik": "Bakım: main yine kırmızı (47da72b, yalnız kayıt dosyaları değişmişti) — 6 parçaya bölündükten sonra da e2e (shard 3/6) 20 dakikalık iş sınırında iptal oldu (01:10:38Z; 291 testin 266'sı bitmişti, düşen test yok). Aynı kodla af6fd2c'de aynı parça 16 dk 52 sn sürdü; diğer 5 parça 8–14 dk. Kök neden: Playwright parçaları test sayısına göre böler (fullyParallel kapalı → dosya grupları), süreye göre değil; 3. parça, alfabetik sırada art arda gelen ağır büyük-yazı testlerini (hata-181h-*-200, hata-18x; test başına 10–27 sn) topluyor, koşucu hızındaki ±3 dk oynama da sınırı aşırıyor. Düzeltme: e2e parça sayısını 6'dan 8'e çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total; tests/unit/ci-e2e-shards.test.ts en az 8), böylece parça başına ~210 test. Süre sınırı (20 dk) değişmez — 25 dk sorusu (b) Bora'da. Belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği kullanılmaz. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır. hata-182 #1481 bunu bekliyor.",
       "kaynak": "Yönetici 20261228-0305: CI run 52197791187, iş 161412368259 (e2e 3/6, «The operation was canceled» 01:10:38Z). Önceki: bakim-1228 #1484 (3. parça 16:29 ve 16:52, pay 3 dk).",
