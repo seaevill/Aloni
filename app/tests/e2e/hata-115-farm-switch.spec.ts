@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { goTab, openCustomers, openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 import { setup, spray } from './helpers/farm';
+import { tapSettled } from './helpers/settle';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -101,7 +102,7 @@ test('S4 TomorrowNotes and RecurringJobs: a note and a recurring rule typed in t
   await expect(page.getByTestId('parcel-save')).toBeHidden();
   await removeDemoOnRealFarm(page);
   await goTab(page, 'today');
-  await page.locator('[data-testid="jobs-none"], [data-testid="tasks-counts"]').first().click();
+  await tapSettled(page, ['jobs-none', 'tasks-counts']);
   const sheet = page.getByTestId('sheet-jobs');
   await sheet.getByTestId('note-text').fill('ΔΟΚΙΜΗ-115-ΣΗΜΕΙΩΣΗ');
   await sheet.getByTestId('rec-add').click();

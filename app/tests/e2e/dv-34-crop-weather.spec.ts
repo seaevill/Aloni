@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
+import { tapSettled } from './helpers/settle';
 
 // dv-34 (design rule R5: every fact has ONE home): the 14-day weather grid is not on the crop side. The planting sheet of a crop has at most ONE «›» row; the days live on the field's weather sheet.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -15,7 +16,7 @@ async function demo(page: Page): Promise<void> {
 const spinachSheet = async (page: Page) => {
   await goTab(page, 'crops');
   await page.getByTestId('crop-open').filter({ hasText: 'Σπανάκι' }).first().click();
-  await page.getByTestId('detail-planting').first().click();
+  await tapSettled(page, 'detail-planting');   // the crop page's status line arrives after the rows and pushes them down 22 px
   return page.getByTestId('planting');
 };
 

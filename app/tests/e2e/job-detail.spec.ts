@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { tapSettled } from './helpers/settle';
 
 // Εργασίες → «Καθυστερημένες» → a job opens its detail: day, late, crop · field, product, who it was given to, the spray record and the harvests since. Unknown is written with its reason.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -25,7 +26,7 @@ test('a late job opens its detail with every fact or the reason it is missing', 
   }));
   await page.reload();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const late = page.getByTestId('sheet-jobs-overdue');
   await expect(late).toBeVisible();
   await late.getByTestId('job-row').click();

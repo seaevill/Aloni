@@ -56,13 +56,18 @@ test('season Demo, every crop: n is the number of its rows under «Χωρίς α
   const cards = page.getByTestId('crop-open');
   await expect(cards.first()).toBeVisible();
   const total = await cards.count();
+  // q-3d: the crop page draws its rows after its own reads answer, so «how many rows» is taken from the phone's database, not from the page as it is at this instant (a count of 0 skipped a crop)
+  const plantings = (await rowsOf<{ crop_id: string; deleted_at?: string }>(page, 'plantings')).filter((p) => !p.deleted_at);
+  const crops = await rowsOf<{ id: string; name_el: string }>(page, 'crops');
+  const rowsFor = (name: string): number => plantings.filter((p) => crops.some((c) => c.id === p.crop_id && c.name_el === name)).length;
   let counted = 0; let reiRows = 0;
   for (let i = 0; i < total; i += 1) {
     await cards.nth(i).click();
     const detail = page.getByTestId('crop-detail');
     const name = (await detail.locator('h1').innerText()).trim();
     const rows = detail.getByTestId('detail-planting');
-    if (await rows.count() > 0) {
+    await expect(rows, name).toHaveCount(rowsFor(name));
+    if (rowsFor(name) > 0) {
       const mine = free.filter((r) => r.includes(name)).length;
       counted += mine;
       await expect(detail.getByTestId('crop-status'), name).toContainText(`Για κοπή: ${mine} από `);

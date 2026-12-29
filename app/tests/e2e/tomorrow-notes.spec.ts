@@ -18,7 +18,7 @@ test('a worker writes a note for tomorrow; the owner sees it in Εργασίες
   await expect(page.getByTestId('note')).toHaveCount(1);
   await page.getByTestId('worker-exit').click();
   await page.locator('nav.tabs [data-tab="today"]').click();
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const sheet = page.getByTestId('sheet-jobs');
   await expect(sheet.getByTestId('note')).toContainText('Να φέρουμε κλούβες');
   await expect(sheet.getByTestId('note-by-worker')).toBeVisible();
