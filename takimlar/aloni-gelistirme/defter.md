@@ -456,3 +456,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 · hata-194 (#1523) · «Kaydedilmedi» diyen formdan çıkış da bir geri okuma yoludur; test, çıkıştan sonraki ekranı hem okunur hem okunamaz durumda ölçmeli.
 - 2026-12-29 · hata-196 (inceleme) · Taşımada bir kayıt atlanıyorsa ona bağlı kayıtlar (siparişler) da sınanmalı.
 - 2026-12-29 · hata-195 (#1527) · `maxLength` eklenen kutunun ret yolunu `fill` sınayamaz; değeri JS ile ata, `input` olayı gönder ve sınırı ayrı testle sına.
+- 2026-12-29 · hata-196 (#1529) · Dexie işlemi içinde fazladan bir async yardımcı katmanı işlemi erken bitirebiliyor (PrematureCommitError); okumaları doğrudan await et ve eski taşıma testlerini koştur.
