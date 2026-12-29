@@ -11,19 +11,11 @@
     "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
     "sahip": "aloni-gelistirme",
     "tur": "hata",
-<<<<<<< HEAD
-    "durum": "pr_acik",
-    "deneme": 1,
-    "son_deneme": {
-      "tarih": "2026-12-28",
-      "sonuc": "PR #1494 açık, birleşmedi: bekçi RED (bdc89c39: yeni testler CI'da atlanıyordu) 2026-12-29'da düzeltildi (ayrı «chromium» Playwright projesi, atlama yok); bekçi ve CI yeniden bekleniyor. İlk yük ölçüsü 195983 → 200007 B (main 199811, sınır 199902 idi; 209000 B tavan değişmedi).",
-=======
     "durum": "pr-acik",
     "deneme": 1,
     "son_deneme": {
       "tarih": "2026-12-28",
-      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261228-1806). Head bdc89c39: CI 14/14 yeşil. Bekçi 1. tur RED (bdc89c39): yeni hata-183-anchor-under-bar.spec.ts WebKit'te test.skip, CI yalnız WebKit koştuğu için 5 yeni test CI'da atlanıyor. Düzeltme turu günlük kod işi sınırı (4) dolduğu için sonraki koşuya kaldı. Takım notları: iPhone/WebKit'te kayma sürüyor (WebKit eski davranışta); ilk yük ölçüsü 195983 → 200007 B (DECISIONS satırı, 209000 B tavan değişmedi).",
->>>>>>> origin/main
+      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261228-1806). Head bdc89c39: CI 14/14 yeşil. Bekçi 1. tur RED (bdc89c39): yeni hata-183-anchor-under-bar.spec.ts WebKit'te test.skip, CI yalnız WebKit koştuğu için 5 yeni test CI'da atlanıyor. Düzeltme turu günlük kod işi sınırı (4) dolduğu için sonraki koşuya kaldı. 2026-12-29 takım düzeltmesi: spec ayrı «chromium» Playwright projesinde, atlama yok; yeni head'de bekçi ve CI bekleniyor. Takım notları: iPhone/WebKit'te kayma sürüyor (WebKit eski davranışta); ilk yük ölçüsü 195983 → 200007 B (DECISIONS satırı, 209000 B tavan değişmedi).",
       "pr": 1494
     }
   },
