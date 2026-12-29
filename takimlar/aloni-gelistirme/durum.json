@@ -15,7 +15,7 @@
     "deneme": 1,
     "son_deneme": {
       "tarih": "2026-12-29",
-      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261229-0006). Takım 1. düzeltme turu: test.skip kaldırıldı, spec playwright.config.ts'teki yeni «chromium» projesinde CI'da koşuyor (shard 8/8: 5 test [chromium] geçti); yeni birim testi ci-chromium-anchor.test.ts. Head 5c7b7890: CI 14/14 yeşil. Bekçi 2. tur RED (5c7b7890, kurallar madde 8): PR «hata-179 yeşil» diyor ama hata-179-title-flicker.spec.ts:44 dalda Chromium'da kararsız kırmızı (--repeat-each=5: 10 koşuda 2; main'in AppBar.tsx+ds.css'i ile 10/10 yeşil); CI hata-179'u yalnız WebKit'te koşuyor. Kalan: 1 düzeltme hakkı (üçüncü RED'de Bora'ya). Düzeltme turu bu koşunun kilit süresine sığmadığı için sonraki koşuya kaldı. Not: shard 4/8 süresi 19 dk 19 sn (20 dk sınırına yakın).",
+      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261229-0006). Takım 1. düzeltme turu: test.skip kaldırıldı, spec playwright.config.ts'teki yeni «chromium» projesinde CI'da koşuyor (shard 8/8: 5 test [chromium] geçti); yeni birim testi ci-chromium-anchor.test.ts. Head 5c7b7890: CI 14/14 yeşil. Bekçi 2. tur RED (5c7b7890, kurallar madde 8): PR «hata-179 yeşil» diyor ama hata-179-title-flicker.spec.ts:44 dalda Chromium'da kararsız kırmızı (--repeat-each=5: 10 koşuda 2; main'in AppBar.tsx+ds.css'i ile 10/10 yeşil); CI hata-179'u yalnız WebKit'te koşuyor. Kalan: 1 düzeltme hakkı (üçüncü RED'de Bora'ya). Düzeltme turu bu koşunun kilit süresine sığmadığı için sonraki koşuya kaldı. Not: shard 4/8 süresi 19 dk 19 sn (20 dk sınırına yakın). 2026-12-29 ikinci ve son düzeltme turu (takım): ölçüm artık data-line yazmıyor (data-probe), hata-179 CI'da WebKit + Chromium'da koşuyor; yeni head'de bekçi ve CI bekleniyor.",
       "pr": 1494
     }
   },

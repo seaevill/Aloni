@@ -43,6 +43,29 @@ export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
     on(); window.addEventListener('scroll', on, { passive: true });
     return () => window.removeEventListener('scroll', on);
   }, []);
+  // hata-183: what the bar gives up (or gains: the Demo chip) when the page scrolls stays in the page as its bottom margin, so nothing below moves and scroll anchoring can stay on.
+  // Both states are measured AHEAD, only at the very top (the engine anchors nothing there), so margin and height change together (CSS). Until then anchoring stays off.
+  useLayoutEffect(() => {   // every render: the actions may arrive without changing the height at the top
+    const el = bar.current!;
+    if (!inBar || navigator.vendor.startsWith('Apple')) return;   // WebKit: never measured, so anchoring stays off as before (CI: it did not hold the view, and a restored scroll came back short)
+    const measure = () => {
+      const d = el.dataset, chip = (el.querySelector('.ds-appbar-chip') as HTMLElement | null)?.dataset;
+      if (window.scrollY) { if (d.measured !== `${el.offsetWidth}`) delete d.measured; return; }   // a new width while scrolled: the old numbers do not hold
+      if (d.line !== 'no') return;   // back at the top but not drawn yet: the next render measures
+      const shown = chip?.shown;
+      const height = (c: string) => { if (chip) chip.shown = c; return el.getBoundingClientRect().height; };
+      const top = height('no');
+      d.probe = '';   // the scrolled title size without writing data-line, which others watch (hata-179 counts its changes)
+      for (const c of ['no', 'yes']) el.style.setProperty(`--hold-${c}`, `${top - height(c)}px`);
+      delete d.probe;
+      if (chip) chip.shown = shown;
+      d.measured = `${el.offsetWidth}`;
+    };
+    const seen = new ResizeObserver(measure);   // fires at once, then on a new size (back at the top too)
+    seen.observe(el);
+    measure();
+    return () => seen.disconnect();
+  });
   const h1 = heading === undefined ? null : <h1 class="ds-appbar-title" tabIndex={-1} ref={title}>{heading}</h1>;
   return (
     <>
