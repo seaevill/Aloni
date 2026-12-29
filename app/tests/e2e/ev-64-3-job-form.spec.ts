@@ -41,7 +41,9 @@ test('axe: the job form has no serious or critical violation (empty form, and fi
   await fixClock(page); await iphone(page);
   await openForm(page);
   const { default: AxeBuilder } = await import('@axe-core/playwright');
-  const bad = async () => (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical').map((v) => v.id);
+  // one entry per offending element (rule, selector, colours and ratio), so a red run in CI's WebKit names the culprit
+  const bad = async () => (await new AxeBuilder({ page }).analyze()).violations.filter((v) => v.impact === 'serious' || v.impact === 'critical')
+    .flatMap((v) => v.nodes.map((n) => `${v.id} ${n.target.join(' ')} ${JSON.stringify(n.any.map((a) => a.data))}`));
   expect(await bad()).toEqual([]);
   await page.getByRole('button', { name: 'Σπανάκι · Κάτω Κάμπος' }).click();
   await page.getByRole('button', { name: 'Kocide 2000' }).click();
