@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1536",
-    "sha": "6b2d59cb082bbe107187c67224930c6c0077fb23",
-    "takim": "aloni-gelistirme (hata-199)",
-    "karar": "ONAY (1. tur); birleşti (476ac400). Sayaca ayrıca eklenen: #1535 ONAY (6b49ac81)."
+    "pr": "1538",
+    "sha": "df4358d6205d10ec5c75f9d7f85b1ad0f00235e7",
+    "takim": "aloni-gelistirme (hata-200)",
+    "karar": "ONAY (1. tur); birleşti (ea84381e). Sayaca ayrıca eklenen: #1537 ONAY (9d1fd84f)."
   },
   "denetim_sayaci": {
-    "onay": 621,
+    "onay": 623,
     "red": 117
   }
 }

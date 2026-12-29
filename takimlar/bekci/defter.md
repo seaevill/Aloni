@@ -541,3 +541,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 (#1534) "Okunamıyorsa yazma" kapısını onaylarken yalnız ikinci satırın yazılmadığına bakma: okuma düzelince kapının açıldığını (her dokunuşta yeniden okuma tetikleniyor mu) da sınayan bir adım iste, yoksa form kalıcı kilitlenebilir.
 - 2026-12-29 (#1535) Kuyruktaki "ekran yapılmış gibi gösterir" iddiasını yalnız yazan işlevden değil, sonucu bekleyip durumu kuran çağıran satıra kadar izleyerek doğrula.
 - 2026-12-29 (#1536) "Yazılmadıysa hata göster" düzeltmesini onaylarken aynı işlevin öbür dallarını (telefon modu gibi) da sessiz `return` için oku ve genel "tekrar deneyin" metninin o durumda işe yarayıp yaramadığını ayrıca yaz.
+- 2026-12-29 (#1537) Kuyruğa "yanlış hata metni" maddesi eklerken aynı işlevin telefon ve sunucu dallarını ayrı ayrı oku: false dönüşü tek metne bağlayan çağıran, her ret nedenini o metinle gösterir.
+- 2026-12-29 (#1538) "Yazılmadıysa hata göster" düzeltmesinde satır listeden kaybolabiliyorsa, açık soru durumunun (`act`) da kapandığını sına; aynı anahtarlı yeni satır eski soruyla açılabilir.
