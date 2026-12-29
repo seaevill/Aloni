@@ -151,6 +151,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
     if (l.local) { const r = await changeLocalOrder(db, farm, l.local, undefined); if (r.ok) await changed(r.orders, r.map); return; }
     const row = orderRows.find((r) => r.id === l.key); const b = row && cancelCustomerOrder(row, stamp());
     if (b?.ok) await update(b.row);
+    else if (row?.status !== 'cancelled') throw new Error(`order not cancelled: ${String(row?.status)}`);   // hata-199: nothing was written, so it is not said done; a row already cancelled is
   };
   const { busy, failed, submit: guard } = useSubmit(true);
   const orderId = useRef(crypto.randomUUID());   // ONE id per order: if the write went through but the screen then failed, the next tap writes the SAME row, not a second order
