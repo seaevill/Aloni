@@ -54,14 +54,13 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server && o) { setOrders(o); setMap(m ?? map); } dataVersion.value++; try { await reload(); return true; } catch (e) { logRefused(e); return false; } }} />;   // hata-143n: the WRITE is already done (a phone-only change is written from storage by `store.ts`); what was written is shown at once, and a refused read-back after it is logged and said, never reported as «not saved»
   // hata-193: a new customer is written ONCE. `put` can reject AFTER its transaction landed (the sync counters are read next), and the list read-back can be refused: neither is «not saved».
   const addCustomer = async (c: Customer): Promise<void> => {
-    let written = true;
     if (server) {
       const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id);
-      written = r.ok;
-      if (r.ok) await put(db, 'customers', r.row, 'insert').catch(async (e) => { const at = await db.customers.get(c.id); if (!at || ['name', 'phone', 'note'].some((f) => (at[f] ?? '') !== (r.row[f] ?? ''))) throw e; logRefused(e); });   // «written» only if the stored row says what was typed
+      if (!r.ok) throw new Error(`customer refused: ${r.reason}`);   // hata-195: nothing is written, so the form stays with what was typed and says so (the save-failed path)
+      await put(db, 'customers', r.row, 'insert').catch(async (e) => { const at = await db.customers.get(c.id); if (!at || ['name', 'phone', 'note'].some((f) => (at[f] ?? '') !== (r.row[f] ?? ''))) throw e; logRefused(e); });   // «written» only if the stored row says what was typed
       dataVersion.value++;
     } else await putLocal(db, key(farm), [...(list ?? []), c]);
-    if (written) setList([...(list ?? []).filter((x) => x.id !== c.id), c]);   // shown at once: the next phone-only save is built from this list
+    setList([...(list ?? []).filter((x) => x.id !== c.id), c]);   // shown at once: the next phone-only save is built from this list
     try { await reload(); } catch (e) { logRefused(e); setListFailed(true); }
     setAdding(false);
   };
@@ -108,7 +107,7 @@ function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Custo
       <label class="field">{t('ui.cust.name')}<input class="input" data-kind="name" value={name} autoComplete="off" data-testid="customer-name" onInput={(e) => setName((e.target as HTMLInputElement).value)} /></label>
       {bad && <p class="msg error" role="alert" data-testid="customer-name-error">{t('ui.cust.err.name')}</p>}
       <label class="field">{t('ui.cust.phone')}<input class="input" type="tel" value={phone} autoComplete="off" data-testid="customer-phone" onInput={(e) => setPhone((e.target as HTMLInputElement).value)} /></label>
-      <label class="field">{t('ui.cust.note')}<input class="input" value={note} autoComplete="off" data-testid="customer-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
+      <label class="field">{t('ui.cust.note')}<input class="input" value={note} maxLength={2000} autoComplete="off" data-testid="customer-note" onInput={(e) => setNote((e.target as HTMLInputElement).value)} /></label>
       <SaveFailed failed={failed} />
       <SheetActions><button class="btn" data-testid="customer-save" disabled={busy} onClick={() => void guard(submit)}>{t('ui.cust.save')}</button></SheetActions>
     </section>
