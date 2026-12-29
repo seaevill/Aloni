@@ -78,15 +78,16 @@ export function TodayB() {
   const held = ct.lines.filter((l) => l.state === 'from' || (l.state === 'free' && l.rei !== undefined));
   const ends = [...held.flatMap((l) => (l.state === 'from' ? [l.at] : l.rei?.state === 'running' ? [l.rei.until] : []))].sort();
   const heldText = held.length === 0 ? '' : ends[0] === undefined ? t('ui.todb.held', { n: held.length }) : t('ui.todb.held.first', { n: held.length, d: formatDateTime(ends[0]) });
-  const day = loads?.kind === 'board' && !loads.isToday ? 'tomorrow' : 'today';
+  const day = loads && loads.kind !== 'noimport' && !loads.isToday ? 'tomorrow' : 'today';
   const orders = ((): { num: string; heading: string; facts?: string } => {
     if (!loads) return { num: DASH, heading: '' };
     if (loads.kind === 'noimport') return { num: DASH, heading: t('ui.todb.orders.noimport') };
     const w = day === 'tomorrow' ? t('ui.todb.day.tomorrow') : t('ui.todb.day.today');
+    if (loads.kind === 'unread') return { num: t('value.unknown'), heading: t('ui.todb.orders', { day: w }) };
     const ordered = loads.rows.filter((r) => r.ordered > Number('0'));
     if (ordered.length === 0) return { num: '0', heading: t('ui.todb.orders', { day: w }) };
     // hata-67 (council Q2): the number is ALWAYS how many crop types are ordered for the day; the line under it is names only (no unlabelled counts, no crate sum across crops). The labelled per-crop facts are behind the row, on the loads board.
-    const facts = [loads.noCut.length > 0 ? t('loads.nocut', { names: namesOf(loads.noCut) }) : orderedNames(ordered.map((r) => r.slug)), loads.unmarked > 0 ? t('loads.unmarked', { n: loads.unmarked }) : ''].filter((x) => x !== '').join(' · ');
+    const facts = [loads.noCut.length > 0 ? t('loads.nocut', { names: namesOf(loads.noCut) }) : orderedNames(ordered.map((r) => r.slug)), loads.unmarked !== 0 ? t('loads.unmarked', { n: loads.unmarked ?? t('loads.store.unknown') }) : ''].filter((x) => x !== '').join(' · ');
     return { num: String(ordered.length), heading: t('ui.todb.orders', { day: w }), facts };
   })();
   const wx = farmDay(perParcel, athensToday(new Date()) ?? '');

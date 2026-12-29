@@ -19,29 +19,34 @@ import { lazyScreen } from './lazyScreen';
 registerSheet('crate', lazyScreen<SheetProps>(() => import('./CrateLabelSheet').then((m) => m.CrateLabelSheet)));
 
 /** The answers the harvest form saved on this phone (harvest id → where it went); reloaded after every save. `loaded` is false until the first read has finished (a record's destination may only be there). */
-export function usePhoneDestinationState(): { dest: Record<string, DestinationRecord>; loaded: boolean } {
-  const [state, setState] = useState<{ dest: Record<string, DestinationRecord>; loaded: boolean }>({ dest: {}, loaded: false });
+// hata-190: a refused read is an answer too (`failed`): the screen is drawn, and says «unknown» where only the phone knows.
+type PhoneDestinations = { dest: Record<string, DestinationRecord>; loaded: boolean; failed?: boolean };
+export function usePhoneDestinationState(): PhoneDestinations {
+  const [state, setState] = useState<PhoneDestinations>({ dest: {}, loaded: false });
   const reader = useReader();
-  useEffect(() => { const ver = dataVersion.value; void loadDestinations(db, activeFarm.value).then((dest) => { reader.ver = Math.max(reader.ver, ver); setState({ dest, loaded: true }); }); }, [activeFarm.value, dataVersion.value]);
+  useEffect(() => {
+    const ver = dataVersion.value; const done = (next: PhoneDestinations): void => { reader.ver = Math.max(reader.ver, ver); setState(next); };
+    void loadDestinations(db, activeFarm.value).then((dest) => done({ dest, loaded: true }), () => done({ dest: {}, loaded: true, failed: true }));
+  }, [activeFarm.value, dataVersion.value]);
   return state;
 }
-export const usePhoneDestinations = (): Record<string, DestinationRecord> => usePhoneDestinationState().dest;
-const where = (d: DoneRecord): string => (d.destination === 'store' ? t('ui.done.dest.store') : d.destination === 'dispatch' ? t('ui.done.dest.dispatch') : t('ui.done.dest.unknown'));
+const destUnknown = (unread: boolean | undefined): string => (unread ? t('loads.store.unknown') : t('ui.done.dest.unknown'));
+const where = (d: DoneRecord, unread: boolean | undefined): string => (d.destination === 'store' ? t('ui.done.dest.store') : d.destination === 'dispatch' ? t('ui.done.dest.dispatch') : destUnknown(unread));
 const cratesOf = (d: DoneRecord): string => (d.crates === undefined ? t('ui.done.crates.unknown') : t('ui.done.crates', { n: d.crates }));
 const crop = (rows: readonly Row[] | null, id: string): Row | undefined => (rows ?? []).find((c) => c.id === id);
 
-function DoneRow({ d, crops, parcels }: { d: DoneRecord; crops: readonly Row[] | null; parcels: readonly Row[] | null }) {
+function DoneRow({ d, crops, parcels, destUnread }: { d: DoneRecord; crops: readonly Row[] | null; parcels: readonly Row[] | null; destUnread: boolean | undefined }) {
   const c = crop(crops, d.cropId); const p = crop(parcels, d.parcelId);
-  const line = d.kind === 'spray' ? [t('ui.done.spray'), c ? nameOf(c) : '', d.product] : [t('ui.done.harvest'), c ? nameOf(c) : '', `${cratesOf(d)} → ${where(d)}`];
+  const line = d.kind === 'spray' ? [t('ui.done.spray'), c ? nameOf(c) : '', d.product] : [t('ui.done.harvest'), c ? nameOf(c) : '', `${cratesOf(d)} → ${where(d, destUnread)}`];
   const heading = line.filter((x) => x !== '').join(' · ');
   const icon = <CropIcon slug={String(c?.slug ?? '')} size="var(--icon-sm)" />;
   return <ListRow testid="today-done-row" icon={icon} heading={heading} meta={p ? nameOf(p) : undefined} onClick={() => openSheet('done', `${d.kind}:${d.id}`)} />;
 }
 
 /** One row per record made today: «Ψεκασμός · Αντίδια · Kocide 2000» or «Συγκομιδή · Αντίδια · 12 κλούβες → Αποθήκη». A tap opens the record's detail. */
-export function TodayDone({ records }: { records: readonly DoneRecord[] }) {
+export function TodayDone({ records, destUnread }: { records: readonly DoneRecord[]; destUnread?: boolean | undefined }) {
   const crops = useRows('crops'); const parcels = useRows('parcels');
-  return <>{records.map((d) => <DoneRow key={d.id} d={d} crops={crops.rows} parcels={parcels.rows} />)}</>;
+  return <>{records.map((d) => <DoneRow key={d.id} d={d} crops={crops.rows} parcels={parcels.rows} destUnread={destUnread} />)}</>;
 }
 
 function DoneSheet({ id, close }: SheetProps) {
@@ -57,8 +62,8 @@ function DoneSheet({ id, close }: SheetProps) {
   const job = (jobs.rows ?? []).find((j) => j.id === row.job_id);
   const worker = nameById(workers.rows, kind === 'spray' ? row.applicator_id : row.cut_by ?? job?.worker_id);
   const at = String(kind === 'spray' ? row.sprayed_at : row.harvested_at);
-  const phone = usePhoneDestinations();
-  const word = row.destination ?? phone[String(row.id)]?.d;   // the row's own column wins; then this phone's answer
+  const phone = usePhoneDestinationState();
+  const word = row.destination ?? phone.dest[String(row.id)]?.d;   // the row's own column wins; then this phone's answer
   const dest = word === 'store' ? t('ui.done.dest.store') : isDispatch(word) ? t('ui.done.dest.dispatch') : undefined;
   const whole = parseWhole<'Crates'>(typeof row.crates_str === 'string' ? row.crates_str : '');
   const n = whole.known ? t('ui.done.crates', { n: String(whole.value) }) : undefined;
@@ -70,7 +75,7 @@ function DoneSheet({ id, close }: SheetProps) {
       <SheetFact name={t('ui.done.who')} value={worker || undefined} unknown={t('ui.done.worker.unknown')} />
       {kind === 'spray' && <SheetFact name={t('ui.done.product')} value={nameById(products.rows, row.product_id) || undefined} unknown={t('ui.unknown')} />}
       {kind === 'harvest' && <SheetFact name={t('ui.done.harvest')} value={n} unknown={t('ui.done.crates.unknown')} />}
-      {kind === 'harvest' && <SheetFact name={t('ui.done.dest')} value={dest} unknown={t('ui.done.dest.unknown')} />}
+      {kind === 'harvest' && <SheetFact name={t('ui.done.dest')} value={dest} unknown={destUnknown(phone.failed)} />}
       {kind === 'harvest' && <ListRow testid="crate-open" heading={t('ui.crate.open')} onClick={() => openSheet('crate', String(row.id))} />}
       {kind === 'spray' && typeof row.product_id === 'string' && <ListRow heading={t('ui.done.productpage')} onClick={() => openSheet('product', String(row.product_id))} />}
     </DetailSheet>

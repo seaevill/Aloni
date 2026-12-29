@@ -18,14 +18,19 @@ export function HarvestHistory({ onOpen, owner }: { onOpen: (source: HarvestSour
   const crops = useRows('crops');
   const parcels = useRows('parcels');
   const workers = useRows('workers');
-  const [phoneDest, setPhoneDest] = useState<Record<string, DestinationRecord>>({});
-  useEffect(() => { void loadDestinations(db, activeFarm.value).then(setPhoneDest); }, [activeFarm.value, dataVersion.value]);
+  const [phoneDest, setPhoneDest] = useState<Record<string, DestinationRecord> | null>({});   // hata-190: null = could not be read
+  useEffect(() => {
+    let live = true;
+    void loadDestinations(db, activeFarm.value).then((d) => { if (live) setPhoneDest(d); }, () => { if (live) setPhoneDest(null); });
+    return () => { live = false; };
+  }, [activeFarm.value, dataVersion.value]);
   const rows = (harvests.rows ?? []).filter((r) => r.farm_id === activeFarm.value && !r.deleted_at).sort((a, b) => text(b.harvested_at).localeCompare(text(a.harvested_at)));
   const plantingById = new Map((plantings.rows ?? []).map((p) => [text(p.id), p]));
   const eventOf = (row: (typeof rows)[number]): HarvestEvent => {
     const planting = plantingById.get(text(row.planting_id));
     const crates = parseWhole<'Crates'>(text(row.crates_str));
-    const destination = historyDestination(row, phoneDest, row.farm_id === DEMO_FARM_ID);
+    const answer = historyDestination(row, phoneDest ?? {}, row.farm_id === DEMO_FARM_ID);
+    const destination = phoneDest === null && answer === 'unknown' ? 'unread' as const : answer;
     return {
       id: text(row.id),
       at: text(row.harvested_at),

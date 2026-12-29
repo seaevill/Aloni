@@ -13,6 +13,7 @@ export interface WhatHappenedInput {
   /** jobs closed today with «Δεν έγινε» */ skipped: readonly { parcelId: string; reason: string | undefined }[];
   /** days late of every open job planned for an earlier day */ lateDays: readonly number[];
   /** the Athens day of the latest harvest written before today */ lastCutDay: string | undefined;
+  /** hata-190: where the harvests went, as kept on the phone, could not be read */ destUnread?: boolean | undefined;
 }
 
 /** Greek «από την Πέμ 19 Νοε» / «από τη Δευ 30 Νοε»: τη(ν) keeps the ν before a vowel and before κ π τ ξ ψ γκ μπ ντ. The other languages take the plain date. */
@@ -33,6 +34,7 @@ export function whatHappened(i: WhatHappenedInput): { recorded: boolean; sentenc
   const harvests = i.records.filter((r) => r.kind === 'harvest');
   const known = harvests.filter((r) => r.crates !== undefined);
   const total = sum(known);
+  const unread = i.destUnread === true && harvests.some((r) => r.destination === undefined);   // then no store / direct count and no «not written»
   if (harvests.length === 0) {
     say('nocut', t('ui.wh.nocut'));
     if (i.lastCutDay !== undefined) say('lastcut', t('ui.wh.lastcut', { d: dateWithArticle(i.lastCutDay) }));
@@ -41,10 +43,11 @@ export function whatHappened(i: WhatHappenedInput): { recorded: boolean; sentenc
     const items = group(known, (r) => `${r.cropId}|${r.parcelId}`).map((g) => ({ n: sum(g), crop: nm(g[0]!.cropId, t('ui.wh.crop.unknown')), from: where('ui.wh.from', g[0]!.parcelId) }));
     say('cut', items.length === 1 ? tn('ui.wh.cut1', total, { crop: items[0]!.crop, from: items[0]!.from }) : tn('ui.wh.cut', total, { list: join(items.map((x) => tn('ui.wh.item', x.n, { crop: x.crop, from: x.from }))) }));
     const store = sum(known.filter((r) => r.destination === 'store')); const dispatch = sum(known.filter((r) => r.destination === 'dispatch'));
-    if (store > 0) say('store', tn('ui.wh.store', store));
-    if (dispatch > 0) say('dispatch', tn('ui.wh.dispatch', dispatch));
+    if (store > 0 && !unread) say('store', tn('ui.wh.store', store));
+    if (dispatch > 0 && !unread) say('dispatch', tn('ui.wh.dispatch', dispatch));
   }
-  const noDest = harvests.filter((r) => r.destination === undefined);
+  if (unread) say('dest-unread', `${t('ui.done.dest')}: ${t('loads.store.unknown')}`);
+  const noDest = unread ? [] : harvests.filter((r) => r.destination === undefined);
   if (noDest.length > 0) { const c = sum(noDest.filter((r) => r.crates !== undefined)); say('dest-unknown', tn('ui.wh.dest.unknown', noDest.length, { c: c > 0 ? ` (${tn('ui.wh.crates', c)})` : '' })); }
   const bad = harvests.length - known.length;
   if (bad > 0) say('bad-crates', tn('ui.wh.bad', bad));

@@ -15,7 +15,7 @@ export interface HarvestEvent {
   worker?: string;
   at: string;
   count: string;
-  destination: 'store' | 'direct' | 'unknown';
+  destination: 'store' | 'direct' | 'unknown' | /** hata-190: the answer kept on the phone could not be read */ 'unread';
   plantingId: string;
   crates: number | undefined;
 }
@@ -29,7 +29,7 @@ const copy = { el, en, hi, tr };
 const dateText = (at: string) => at ? formatDateTime(at) : t('value.unknown');
 const groups = ['store', 'direct', 'unknown'] as const;
 const label = (destination: HarvestEvent['destination']) => destination === 'store' ? t('ui.done.dest.store')
-  : destination === 'direct' ? t('ui.done.dest.dispatch') : copy[lang.value].destination;
+  : destination === 'direct' ? t('ui.done.dest.dispatch') : destination === 'unread' ? t('loads.store.unknown') : copy[lang.value].destination;
 
 // TODO(ds): DetailSheet
 export function HarvestBreakdown({ source, onBack }: { source: HarvestSource; onBack: () => void }) {
@@ -46,6 +46,8 @@ export function HarvestBreakdown({ source, onBack }: { source: HarvestSource; on
     return !!at && at <= now && plantings.some((planting) => planting.id === event.plantingId)
       && harvestGate(event.plantingId, now, links, sprays, plantings, labels).ok;
   };
+  const unread = source.history.some((event) => event.destination === 'unread');   // then no store / direct total, and no «no harvests»
+  const cards: readonly HarvestEvent['destination'][] = unread ? ['store', 'direct', 'unread'] : groups;
   return <section data-testid="harvest-breakdown">
     <PageHead heading={source.crop} back={onBack} backText={t('info.back')} />
     <Card>
@@ -57,15 +59,17 @@ export function HarvestBreakdown({ source, onBack }: { source: HarvestSource; on
     </Card>
     <section data-testid="harvest-crop-history">
       <SectionHead heading={t('history.title')} />
-      {groups.map((group) => {
+      {cards.map((group) => {
         const records = source.history.filter((event) => event.destination === group);
-        const counted = group === 'unknown' ? [] : records.filter(eligible);
+        const answered = group === 'store' || group === 'direct';
+        const counted = records.filter(eligible).filter(() => answered && !unread);
         const total = counted.length ? counted.reduce((sum, event) => sum + event.crates, 0) : undefined;
         return <Card key={group} testid="harvest-destination-group">
           <h3>{label(group)}</h3>
           {total !== undefined && <p data-testid="harvest-destination-total">{tn('harvest.count', total)}</p>}
-          {group !== 'unknown' && records.length > 0 && counted.length < records.length && <p class="muted">{copy[lang.value].excluded}</p>}
-          {records.length === 0 && <p class="muted">{t('harvest.empty')}</p>}
+          {answered && unread && <p class="muted">{t('loads.store.unknown')}</p>}
+          {answered && !unread && records.length > 0 && counted.length < records.length && <p class="muted">{copy[lang.value].excluded}</p>}
+          {records.length === 0 && !unread && <p class="muted">{t('harvest.empty')}</p>}
           {records.map((event) => <div key={event.id} data-testid="harvest-crop-event">
             <ListRow heading={event.parcel} meta={event.count} />
             <small>{dateText(event.at)}</small>
