@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { cutToday, cutFreeWhy } from '../../src/summary/cutlist';
+import { cutToday, cutFreeWhy, cropCutCount } from '../../src/summary/cutlist';
 import type { Row } from '../../src/db/schema';
 import { signedLabelFor } from '../helpers/labels';
 
@@ -98,5 +98,21 @@ describe('cutToday with a field re-entry line (hata-50)', () => {
   it('escape attempt: without the line map nothing changes (the gate itself is untouched), and an unsprayed field has no line', () => {
     expect(cutToday(parcels, plantings, links, spray, name, NOW, LABS).lines.every((l) => l.rei === undefined)).toBe(true);
     expect(reiByParcel(reiToday(parcels, NOW, '2026-11-19', plantings, [], [], LABS)).size).toBe(0);
+  });
+});
+
+// al-01a: the product page counts «Για κοπή: n» from the very list Σήμερα draws.
+describe('cropCutCount (al-01a)', () => {
+  const one = (status: string, id: string): Row => ({ id, farm_id: 'f', parcel_id: 'p1', crop_id: 'spinach', status });
+  const all = [one('growing', 'g'), one('harvesting', 'h'), one('planned', 'pl'), one('finished', 'fi')];
+  it('only growing and harvesting plantings count', () => {
+    expect(cropCutCount(cutToday(parcels, all, [], [], name, NOW, LABS), 'spinach')).toBe(2);
+    expect(cropCutCount(cutToday(parcels, all, [], [], name, NOW, LABS), 'rocket')).toBe(0);
+  });
+  it('escape attempts: a re-entry line, an unreadable table or a deleted field is never counted', () => {
+    const rei = reiByParcel([{ parcelId: 'p1', parcel: 'x', state: 'unknown', until: '' }]);
+    expect(cropCutCount(cutToday(parcels, all, [], [], name, NOW, LABS, rei), 'spinach')).toBe(0);
+    expect(cropCutCount(cutToday(parcels, all, [], [], name, NOW, LABS, new Map(), true), 'spinach')).toBe(0);
+    expect(cropCutCount(cutToday([{ ...parcels[0]!, deleted_at: NOW }], all, [], [], name, NOW, LABS), 'spinach')).toBe(0);
   });
 });
