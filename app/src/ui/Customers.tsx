@@ -65,7 +65,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
     try { await reload(); } catch (e) { logRefused(e); setListFailed(true); }
     setAdding(false);
   };
-  if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={addCustomer} />;
+  if (adding) return <NewCustomer onBack={() => { setAdding(false); read.retry(); }} onSave={addCustomer} />;   // hata-194: a form left unsaved may still have written its row (said «not saved»): the list is read again, an unread one is not «no customers»
   return (
     <section data-testid="customers">
       <BackBar onBack={onBack} testId="customers-back" />
