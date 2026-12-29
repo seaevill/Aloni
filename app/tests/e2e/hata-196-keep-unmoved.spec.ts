@@ -15,7 +15,9 @@ test('the unmoved customer is listed with the whole note and the «only on this 
   const errors = await iphone(page);
   await setup(page, true);
   const farm = await page.evaluate(() => new Promise<string>((ok) => { const r = indexedDB.open('aloni'); r.onsuccess = () => { const q = r.result.transaction('crops').objectStore('crops').getAll(); q.onsuccess = () => ok((q.result as { farm_id: string }[])[0]!.farm_id); }; }));
-  await put(page, [{ key: `customers:${farm}`, value: [{ id: 'cu1', name: 'Πελάτης Δοκιμή', phone: '', note: NOTE }] }, { key: 'readiness', value: { migration: '0037' } }]);
+  await put(page, [{ key: `customers:${farm}`, value: [{ id: 'cu1', name: 'Πελάτης Δοκιμή', phone: '', note: NOTE }] }, { key: 'readiness', value: { migration: '0037' } },
+    { key: `klouves_orders:${farm}`, value: { products: [{ id: 'own-crop:spinach', name: 'Σπανάκι' }], clients: [{ id: 'own:cu1', name: 'Πελάτης Δοκιμή' }], weeks: { '2026-11-16': { 'own-crop:spinach': 4 } }, skipped: 0, days: { '2026-11-18': { 'own:cu1': { 'own-crop:spinach': 4 } } } } },
+    { key: `klouves_cropmap:${farm}`, value: { 'own-crop:spinach': 'spinach' } }]);
   await page.reload();
   await page.locator('nav.tabs [data-tab="more"]').click();
   await openCustomers(page);
@@ -26,20 +28,21 @@ test('the unmoved customer is listed with the whole note and the «only on this 
   await row.click();
   await expect(page.getByTestId('customer-page')).toContainText(NOTE);
   await expect(line).toHaveCount(1);
+  await expect(page.getByTestId('customer-order')).toContainText('4 κλούβες');   // typed before the move: still here
   await page.getByTestId('order-crop-spinach').click();
   await page.getByTestId('order-crates').fill('7');
   await page.getByTestId('order-save').click();
   await expect(page.getByTestId('order-saved')).toBeVisible();
-  await expect(page.getByTestId('customer-order')).toContainText('7 κλούβες');
+  await expect(page.getByTestId('customer-order').filter({ hasText: '7 κλούβες' })).toBeVisible();
   expect(await rowsOf(page, 'customer_orders')).toEqual([]);
   const file = async () => (await rowsOf<{ key: string; value: { days?: Record<string, Record<string, unknown>> } }>(page, 'settings')).find((s) => s.key === `klouves_orders:${farm}`)?.value.days;
-  expect(await file()).toEqual({ '2026-11-17': { 'own:cu1': { 'own-crop:spinach': 7 } } });
+  expect(await file()).toEqual({ '2026-11-17': { 'own:cu1': { 'own-crop:spinach': 7 } }, '2026-11-18': { 'own:cu1': { 'own-crop:spinach': 4 } } });
   expect(await rowsOf(page, 'outbox').then((o) => o.filter((r) => JSON.stringify(r).includes('cu1')))).toEqual([]);
   // still there after a reload, on the page too
   await page.reload();
   await page.locator('nav.tabs [data-tab="more"]').click();
   await openCustomers(page);
   await row.click();
-  await expect(page.getByTestId('customer-order')).toContainText('7 κλούβες');
+  await expect(page.getByTestId('customer-order').filter({ hasText: '7 κλούβες' })).toBeVisible();
   expect(errors).toEqual([]);
 });

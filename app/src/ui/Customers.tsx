@@ -1,16 +1,18 @@
 import { logRefused, useSubmit } from './useSubmit';
 import { SaveFailed } from './SaveFailed';
+import { Fragment } from 'preact';
 import { useRef, useState } from 'preact/hooks';
 import { activeFarm, dataVersion, db } from '../db';
 import { t } from '../i18n';
 import { formatCrates } from '../i18n/format';
-import { addLocalOrder, changeLocalOrder, loadOrders } from '../orders/store';
+import { addLocalOrder, changeLocalOrder, loadOrders, ordersKey } from '../orders/store';
 import { clientIdsOf, customerWeek, ordersOfCustomer, weekCratesByClient } from '../orders/customers';
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { CATALOG } from '../crops/catalog';
 import { put, putLocal } from '../repo';
 import { serverRecordsOn } from '../owner-records/mode';
+import { unmovedCustomers } from '../owner-records/migrate';
 import { buildCustomer, buildCustomerOrder, cancelCustomerOrder, correctCustomerOrder } from '../owner-records/records';
 import { useRows } from './useRows';
 import { useRead } from './useRead';
@@ -22,12 +24,15 @@ import { OrderLines, type OrderLine } from './CustomerOrderLines';
 
 // Παραγγελίες → Πελάτες: the owner's customers (name, phone, note) and the orders he types for them. Everything stays on this phone, per farm; only the owner opens this screen. The orders go into the same shape the Κλούβες import
 // uses, so «Αύριο φεύγουν» and the supply table read them.
-export interface Customer { id: string; name: string; phone: string; note: string }
+export interface Customer { id: string; name: string; phone: string; note: string; /** hata-196: kept on this phone although the farm is on the server records */ local?: boolean }
 const key = (farm: string): string => `customers:${farm}`;
 const EMPTY: KlouvesOrders = { products: [], weeks: {}, skipped: 0, days: {}, clients: [] };
 
 export async function loadCustomers(farm: string, server: boolean): Promise<Customer[]> {
-  if (server) return (await db.customers.where('farm_id').equals(farm).toArray()).filter((c) => !c.deleted_at).map((c) => ({ id: String(c.id), name: String(c.name), phone: String(c.phone ?? ''), note: String(c.note ?? '') }));
+  if (server) {
+    const rows = (await db.customers.where('farm_id').equals(farm).toArray()).filter((c) => !c.deleted_at).map((c) => ({ id: String(c.id), name: String(c.name), phone: String(c.phone ?? ''), note: String(c.note ?? '') }));
+    return [...rows, ...(await unmovedCustomers(db, farm)).map((c) => ({ ...c, local: true }))];
+  }
   return ((await db.settings.get(key(farm)))?.value as Customer[] | undefined) ?? [];
 }
 
@@ -36,13 +41,14 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const [list, setList] = useState<Customer[] | undefined>(undefined);
   const [orders, setOrders] = useState<KlouvesOrders>(EMPTY);
   const [map, setMap] = useState<Record<string, string>>({});
+  const [file, setFile] = useState<KlouvesOrders>(EMPTY);   // the order file as stored (no server rows): an unmoved customer's own lines are read and changed there
   const [adding, setAdding] = useState(false);
   const [server, setServer] = useState(false);
   const crops = useRows('crops');
   const orderRows = useRows('customer_orders');
   const [open, setOpen] = useState<string | undefined>(undefined);
   const [listFailed, setListFailed] = useState(false);   // hata-193: the new customer was written but the list could not be read back
-  const reload = async () => { const on = await serverRecordsOn(db, farm); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); setListFailed(false); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
+  const reload = async () => { const on = await serverRecordsOn(db, farm); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setFile(((await db.settings.get(ordersKey(farm)))?.value as KlouvesOrders | undefined) ?? EMPTY); setList(await loadCustomers(farm, on)); setListFailed(false); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
   const read = useRead(reload, [farm]);   // hata-149 part 2: an unread list is not «no customers»: «add» would write the one new customer over the stored list, so it waits for the read
   const week = weekCratesByClient(orders, athensToday(new Date()) ?? '');
   const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? '' : t('ui.cust.week', { n: formatCrates(n) }); };
@@ -51,7 +57,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const unmatched = ownIds.filter((id) => customerWeek(orders, week, id, ownIds).kind === 'unknown').length;
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
-  if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server && o) { setOrders(o); setMap(m ?? map); } dataVersion.value++; try { await reload(); return true; } catch (e) { logRefused(e); return false; } }} />;   // hata-143n: the WRITE is already done (a phone-only change is written from storage by `store.ts`); what was written is shown at once, and a refused read-back after it is logged and said, never reported as «not saved»
+  if (shown) return <CustomerPage customer={shown} orders={shown.local ? file : orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (shown.local && o) { setFile(o); setMap(m ?? map); } else if (!server && o) { setOrders(o); setMap(m ?? map); } dataVersion.value++; try { await reload(); return true; } catch (e) { logRefused(e); return false; } }} />;   // hata-143n: the WRITE is already done (a phone-only change is written from storage by `store.ts`); what was written is shown at once, and a refused read-back after it is logged and said, never reported as «not saved»
   // hata-193: a new customer is written ONCE. `put` can reject AFTER its transaction landed (the sync counters are read next), and the list read-back can be refused: neither is «not saved».
   const addCustomer = async (c: Customer): Promise<void> => {
     if (server) {
@@ -72,7 +78,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
       {read.failed ? <div data-testid="customers-unread"><ErrorState onRetry={read.retry} /></div> : read.loaded && <>
       {listFailed && <p class="msg error" role="alert" data-testid="customers-list-failed">{t('state.error')}</p>}
       {list !== undefined && list.length === 0 && imported.length === 0 && <p class="muted" data-testid="customers-none">{t('ui.cust.none')}</p>}
-      {(list ?? []).map((c) => <ListRow key={c.id} testid="customer" heading={c.name} meta={[c.phone === '' ? t('ui.cust.phone.none') : c.phone, ownWeek(c.id)].filter((x) => x !== '').join(' · ')} onClick={() => setOpen(c.id)} />)}
+      {(list ?? []).map((c) => <Fragment key={c.id}><ListRow testid="customer" heading={c.name} meta={[c.phone === '' ? t('ui.cust.phone.none') : c.phone, ownWeek(c.id)].filter((x) => x !== '').join(' · ')} onClick={() => setOpen(c.id)} />{c.local && <p class="muted">{t('ui.cust.local')}</p>}</Fragment>)}
       {unmatched > 0 && onOrders && <button class="btn secondary" data-testid="customers-match" onClick={onOrders}>{t('orders.map.toggle', { n: unmatched })}</button>}
       {imported.map((c) => <ListRow key={c.id} testid="customer-imported" heading={c.name} meta={[t('ui.cust.imported'), weekLine(c.id)].filter((x) => x !== '').join(' · ')} />)}
       <button class="btn" data-testid="customer-add" onClick={() => setAdding(true)}>{t('ui.cust.add')}</button>
@@ -82,11 +88,11 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   );
 }
 
-/** hata-76: what the client page lists. On the server path an own order is its server row (with its status; a cancelled one stays in the list); the Κλούβες import lines come from the order file. On the phone-only path an own line is a sum of the
+/** hata-76: what the client page lists (`fileOwn`, hata-196: an unmoved customer's lines are in the file also on the server path; `orders` is then the stored file). On the server path an own order is its server row (with its status; a cancelled one stays in the list); the Κλούβες import lines come from the order file. On the phone-only path an own line is a sum of the
  * order file (`local` says which) and the lines cancelled there are read from its `cancelled` list (hata-80: also on the server path, read-only history of what was cancelled on this phone before the move). Imported lines are shown but cannot be changed here. */
-export function orderLines(customerId: string, orders: KlouvesOrders, map: Record<string, string>, server: boolean, rows: readonly import('../db/schema').Row[], cropRows: readonly import('../db/schema').Row[], cropName: (slug: string) => string): OrderLine[] {
+export function orderLines(customerId: string, orders: KlouvesOrders, map: Record<string, string>, server: boolean, rows: readonly import('../db/schema').Row[], cropRows: readonly import('../db/schema').Row[], cropName: (slug: string) => string, fileOwn = !server): OrderLine[] {
   const ids = clientIdsOf(customerId);
-  const fromFile: OrderLine[] = ordersOfCustomer(orders, map, customerId).filter((o) => !(server && o.client.startsWith('own:'))).map((o) => ({ key: `${o.d}|${o.client}|${o.product}`, d: o.d, crop: cropName(o.slug), n: o.n, status: 'open' as const, own: o.client.startsWith('own:'), local: { d: o.d, client: o.client, product: o.product } }));
+  const fromFile: OrderLine[] = ordersOfCustomer(orders, map, customerId).filter((o) => fileOwn || !o.client.startsWith('own:')).map((o) => ({ key: `${o.d}|${o.client}|${o.product}`, d: o.d, crop: cropName(o.slug), n: o.n, status: 'open' as const, own: o.client.startsWith('own:'), local: { d: o.d, client: o.client, product: o.product } }));
   const gone: OrderLine[] = (orders.cancelled ?? []).filter((c) => ids.includes(c.client) && (map[c.product] ?? '') !== '').map((c, i) => ({ key: `x${i}|${c.d}|${c.product}`, d: c.d, crop: cropName(map[c.product] ?? ''), n: c.n, status: 'cancelled' as const, own: false }));
   const fromServer: OrderLine[] = !server ? [] : rows.filter((r) => r.customer_id === customerId && !r.deleted_at).map((r) => ({ key: String(r.id), d: String(r.for_day), crop: cropName(String(cropRows.find((c) => c.id === r.crop_id)?.slug ?? '')), n: Number(r.crates_str), status: r.status === 'cancelled' ? 'cancelled' as const : r.status === 'sent' ? 'sent' as const : 'open' as const, own: true }));
   return [...fromServer, ...fromFile, ...gone].sort((a, b) => b.d.localeCompare(a.d));
@@ -119,7 +125,8 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
   const [slug, setSlug] = useState(''); const [crates, setCrates] = useState(''); const [day, setDay] = useState(nextDay(today));
   const [err, setErr] = useState<'crates' | 'day' | 'crop' | undefined>(undefined); const [saved, setSaved] = useState(false);
   const cropName = (s: string): string => CATALOG.find((c) => c.slug === s)?.el ?? s;
-  const lines = orderLines(customer.id, orders, map, server, orderRows, cropRows, cropName);
+  const toServer = server && !customer.local;   // hata-196: never a server order for a customer the server does not have
+  const lines = orderLines(customer.id, orders, map, server, orderRows, cropRows, cropName, !toServer);
   const stamp = (): string => new Date().toISOString();
   const [listFailed, setListFailed] = useState(false);   // hata-143n: the order was written but the list could not be read back: said with the existing «something went wrong» text, never a clean «saved» next to a list that cannot show it
   const refreshed = async (o?: KlouvesOrders, m?: Record<string, string>): Promise<void> => { setListFailed(!(await onSaved(o, m))); };
@@ -141,7 +148,7 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
   const submit = async () => {
     setSaved(false);
     if (slug === '') { setErr('crop'); return; }
-    if (server) {                                                  // the order is a SERVER row (synced between phones); the screens read it back through loadOrders
+    if (toServer) {                                                // the order is a SERVER row (synced between phones); the screens read it back through loadOrders
       const crop = cropRows.find((c) => c.slug === slug);
       const built = crop ? buildCustomerOrder({ customerId: customer.id, cropId: String(crop.id), crates, day }, farm, new Date().toISOString(), orderId.current) : undefined;
       if (!built?.ok) { setErr(built === undefined ? 'crop' : built.reason === 'day' ? 'day' : 'crates'); return; }
@@ -160,9 +167,10 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
         <p data-testid="customer-phone-line">{customer.phone === '' ? t('ui.cust.phone.none') : <a href={telHref(customer.phone)}>{customer.phone}</a>}</p>
         {customer.note !== '' && <p>{customer.note}</p>}
       </Card>
+      {customer.local && <p class="muted">{t('ui.cust.local')}</p>}
       <h2>{t('ui.cust.neworder')}</h2>
       <div class="seg two" role="group" aria-label={t('ui.cust.crop')}>
-        {CATALOG.filter((c) => !server || cropRows.some((r) => r.slug === c.slug && !r.deleted_at)).map((c) => <button key={c.slug} aria-pressed={slug === c.slug} data-testid={`order-crop-${c.slug}`} onClick={() => setSlug(c.slug)}>{c.el}</button>)}
+        {CATALOG.filter((c) => !toServer || cropRows.some((r) => r.slug === c.slug && !r.deleted_at)).map((c) => <button key={c.slug} aria-pressed={slug === c.slug} data-testid={`order-crop-${c.slug}`} onClick={() => setSlug(c.slug)}>{c.el}</button>)}
       </div>
       <label class="field">{t('ui.cust.crates')}<input class="input" inputMode="numeric" value={crates} autoComplete="off" data-testid="order-crates" onInput={(e) => setCrates((e.target as HTMLInputElement).value)} /></label>
       <label class="field">{t('ui.cust.day')}<input class="input" type="date" value={day} data-testid="order-day" onInput={(e) => setDay((e.target as HTMLInputElement).value)} /></label>

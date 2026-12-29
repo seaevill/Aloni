@@ -3,12 +3,23 @@ import { put, putLocal } from '../repo';
 import { buildCustomer, buildCustomerOrder, buildWorkerCard } from './records';
 import { mondayOf, type KlouvesOrders } from '../orders/klouves';
 import { mapKey, ordersKey } from '../orders/store';
+import { clientIdOf } from '../orders/customers';
 import { READ_CAP_MS } from '../ui/useRead';
 
 // The one-time move of what the owner typed on THIS phone (customers, own orders, worker cards) into the server tables, once 0037 is confirmed. Idempotent: a marker per farm, and every row keeps the id it had.
 // The own entries are taken out of the local order file afterwards (the screens read the server rows), so nothing is counted twice. The Κλούβες import part of that file is left untouched.
 const MARK = (farm: string): string => `owner_records_moved:${farm}`;
 interface LocalCustomer { id: string; name: string; phone: string; note: string }
+
+/** hata-196: the phone's customers the server row cannot hold (e.g. a note over 2000 characters), so the move never wrote them. They stay as typed in this phone's list, and so do their orders; the screens read them from there.
+ * A customer that has a server row (also a removed one) is not one of these. */
+function unmovedOf(local: unknown, rows: readonly { id?: unknown }[], farm: string): LocalCustomer[] {
+  const onServer = new Set(rows.map((c) => String(c.id)));
+  return ((local as LocalCustomer[] | undefined) ?? []).filter((c) => !onServer.has(c.id) && !buildCustomer(c, farm, '', c.id).ok);
+}
+export async function unmovedCustomers(db: AppDB, farm: string): Promise<LocalCustomer[]> {
+  return unmovedOf((await db.settings.get(`customers:${farm}`))?.value, await db.customers.where('farm_id').equals(farm).toArray(), farm);
+}
 
 // hata-151: Customers, Today, Orders, the loads board and the worker card all call this on open. Several runs at once each read «not moved yet» and wrote the same rows (customers: ConstraintError, a rejected read; orders and cards: a second copy under a new id).
 // Now callers share ONE run per farm, and the whole move is ONE transaction that re-reads the marker inside, so a second tab (no shared run) cannot repeat it either. It moves everything or nothing.
@@ -51,11 +62,14 @@ async function moveOwnLines(db: AppDB, farm: string, now: string): Promise<void>
   const crops = await db.crops.where('farm_id').equals(farm).toArray();
   const hasOwn = Object.values(orders.days).some((d) => Object.keys(d).some((c) => c.startsWith('own:'))) || (orders.clients ?? []).some((c) => c.id.startsWith('own:')) || orders.products.some((p) => p.id.startsWith('own-crop:'));
   if (!hasOwn) return;                      // nothing of this phone's own in the file: the Κλούβες import (its weekly totals too) is not touched
+  // hata-196: a server row for an unmoved customer's order would name a customer the server does not have. Read directly here: a helper's extra `await` level ends this Dexie transaction too early.
+  const phoneList = (await db.settings.get(`customers:${farm}`))?.value;
+  const stays = new Set(unmovedOf(phoneList, await db.customers.where('farm_id').equals(farm).toArray(), farm).map((c) => clientIdOf(c.id)));
   const days: NonNullable<KlouvesOrders['days']> = {};
   for (const [day, byClient] of Object.entries(orders.days)) {
     const byClientKept: Record<string, Record<string, number>> = {};
     for (const [client, items] of Object.entries(byClient)) {
-      if (!client.startsWith('own:')) { byClientKept[client] = items; continue; }
+      if (!client.startsWith('own:') || stays.has(client)) { byClientKept[client] = items; continue; }
       const left: Record<string, number> = {};
       for (const [product, qty] of Object.entries(items)) {
         const slug = map[product] ?? '';
