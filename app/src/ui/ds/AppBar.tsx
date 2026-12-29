@@ -51,11 +51,14 @@ export function AppBar({ heading, subtitle, back, actions, aside, testid }: {
     const measure = () => {
       const d = el.dataset, chip = (el.querySelector('.ds-appbar-chip') as HTMLElement | null)?.dataset;
       if (window.scrollY) { if (d.measured !== `${el.offsetWidth}`) delete d.measured; return; }   // a new width while scrolled: the old numbers do not hold
-      const line = d.line, shown = chip?.shown;
-      const height = (l: string, c: string) => { d.line = l; if (chip) chip.shown = c; return el.getBoundingClientRect().height; };
-      const top = height('no', 'no');
-      for (const c of ['no', 'yes']) el.style.setProperty(`--hold-${c}`, `${top - height('yes', c)}px`);
-      height(line!, shown!);
+      if (d.line !== 'no') return;   // back at the top but not drawn yet: the next render measures
+      const shown = chip?.shown;
+      const height = (c: string) => { if (chip) chip.shown = c; return el.getBoundingClientRect().height; };
+      const top = height('no');
+      d.probe = '';   // the scrolled title size without writing data-line, which others watch (hata-179 counts its changes)
+      for (const c of ['no', 'yes']) el.style.setProperty(`--hold-${c}`, `${top - height(c)}px`);
+      delete d.probe;
+      if (chip) chip.shown = shown;
       d.measured = `${el.offsetWidth}`;
     };
     const seen = new ResizeObserver(measure);   // fires at once, then on a new size (back at the top too)

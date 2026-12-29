@@ -71,3 +71,18 @@ test('200 % text without the Demo strip: an empty strip does not swallow the bar
   await expect(page.locator('.ds-appbar')).toHaveAttribute('data-line', 'yes');
   expect(Math.abs((await at()) - top)).toBeLessThan(1);
 });
+
+// bekçi, round 2: measuring must not write data-line (hata-179 counts those writes as flicker, and CI's Chromium runs it).
+test('measuring the bar at the top never writes data-line', async ({ page }) => {
+  await openToday(page, 200);
+  await page.evaluate(() => {
+    const bar = document.querySelector<HTMLElement>('.ds-appbar')!;
+    const seen = window as unknown as { writes: number };
+    seen.writes = 0;
+    new MutationObserver((list) => { seen.writes += list.length; }).observe(bar, { attributes: true, attributeFilter: ['data-line'] });
+  });
+  await page.setViewportSize({ width: 320, height: 667 });
+  await expect(page.locator('.ds-appbar')).toHaveAttribute('data-measured', '320');
+  await frames(page);
+  expect(await page.evaluate(() => (window as unknown as { writes: number }).writes)).toBe(0);
+});

@@ -15,7 +15,7 @@
     "deneme": 1,
     "son_deneme": {
       "tarih": "2026-12-28",
-      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261228-1806). Head bdc89c39: CI 14/14 yeşil. Bekçi 1. tur RED (bdc89c39): yeni hata-183-anchor-under-bar.spec.ts WebKit'te test.skip, CI yalnız WebKit koştuğu için 5 yeni test CI'da atlanıyor. Düzeltme turu günlük kod işi sınırı (4) dolduğu için sonraki koşuya kaldı. 2026-12-29 takım düzeltmesi: spec ayrı «chromium» Playwright projesinde, atlama yok; yeni head'de bekçi ve CI bekleniyor. Takım notları: iPhone/WebKit'te kayma sürüyor (WebKit eski davranışta); ilk yük ölçüsü 195983 → 200007 B (DECISIONS satırı, 209000 B tavan değişmedi).",
+      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261228-1806). Head bdc89c39: CI 14/14 yeşil. Bekçi 1. tur RED (bdc89c39): yeni hata-183-anchor-under-bar.spec.ts WebKit'te test.skip, CI yalnız WebKit koştuğu için 5 yeni test CI'da atlanıyor. Düzeltme turu günlük kod işi sınırı (4) dolduğu için sonraki koşuya kaldı. 2026-12-29 takım düzeltmesi: spec ayrı «chromium» Playwright projesinde, atlama yok; yeni head'de bekçi ve CI bekleniyor. Takım notları: iPhone/WebKit'te kayma sürüyor (WebKit eski davranışta); ilk yük ölçüsü 195983 → 200007 B (DECISIONS satırı, 209000 B tavan değişmedi). 2026-12-29 ikinci ve son düzeltme turu (5c7b7890 RED: hata-179 Chromium'da ara ara kırmızı): ölçüm artık data-line yazmıyor (data-probe), hata-179 CI'da WebKit + Chromium'da koşuyor; yeni head'de bekçi ve CI bekleniyor.",
       "pr": 1494
     }
   },
