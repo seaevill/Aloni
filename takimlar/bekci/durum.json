@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1499",
-    "sha": "cac1f143af5a76f03d6db7647cd22d25688b3ab0",
-    "takim": "aloni-gelistirme (hata-187c)",
-    "karar": "ONAY, birleştirme koşullu: check KIRMIZI (e2e shard 2: ev-64-3-job-form axe color-contrast, iki deneme; q-3h'de kayıtlı kararsız testle aynı imza, Chromium'da dalda ve main CSS'iyle 3/3 yeşil). Parça yeniden koşulup yeşil olmadan birleştirilmez. Yeni test main CSS'iyle 5/5 kırmızı; 4140 bileşimde #1439 öncesinden yüksek bildirim yok."
+    "pr": "1500",
+    "sha": "3ddcb35b56a40643a76d9db5fbf21304929255cb",
+    "takim": "aloni-gelistirme (yönetici kaydı 20261229-0605)",
+    "karar": "RED: kayıt «14 kontrolün 13'ü yeşil» diyor; cac1f143'te 14 kontrolün 12'si başarılı, 2'si (e2e shard 2/8, check) başarısız."
   },
   "denetim_sayaci": {
     "onay": 585,
-    "red": 95
+    "red": 96
   }
 }
