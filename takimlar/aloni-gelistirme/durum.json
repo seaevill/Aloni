@@ -7,10 +7,10 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "hata-200",
-      "baslik": "[Yanlış «yapıldı» / yanlış hata metni; bekçi #1536 notu, takım hata-199 raporu; kod okuması] Πελάτες → müşteri sayfası: (1) yalnız telefonda tutulan siparişte iptal: app/src/ui/Customers.tsx `cancel`, `changeLocalOrder` `ok: false` döndürünce hiçbir şey yazmadan sessizce döner; çağıran (CustomerOrderLines) iptali yapılmış gibi gösterebilir. (2) Sunucu modunda artık `open` olmayan siparişte düzeltme: `correctCustomerOrder` `reason: 'status'` döndürür, `correct` `false` döner ve ekran kasa sayısı hatası metnini (ui.cust.err.crates) gösterir. İkisi de henüz testle doğrulanmadı: önce kırmızı test; hipotez çürürse kayda öyle yazılır. Düzeltme yalnız mevcut metinlerle yapılır (hata-199'daki gibi genel hata metni); yeni metin gerekirse dur ve Bora'ya sor. ≤450 satır.",
-      "kaynak": "Bekçi #1536 notu; hata-199 (#1536) takım raporu",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / offline-tekrar testleri)",
+      "id": "hata-201",
+      "baslik": "[Bayat satırın geri yazılması, tek telefon; bekçi #1538 notu] Πελάτες → müşteri sayfası, sunucu modunda düzeltme/iptal: app/src/ui/Customers.tsx `correct` ve `cancel` yazılacak satırı ekrandaki `orderRows` listesinden alır; liste henüz yeniden okunmadıysa (ör. sipariş bu telefonda çekilen bir senkronla `cancelled` olduysa) satırın tamamı eski `open` durumuyla geri yazılabilir. Düzeltme SQL'siz: satır yazmayla aynı Dexie işleminde depodan okunur ve kontrol onunla yapılır. Önce kırmızı test (satır depoda `cancelled` yapılır, liste yeniden okutulmadan kaydedilir; sonuç satır `cancelled` kalır, ekran mevcut genel hata metnini gösterir). Aynı işte bekçi #1538'in ikinci notu sınanır: ret sonrası açık soru durumu (`act`) temizlenmiyor, aynı anahtarlı yeni kart eski soruyla açılabilir (kod okuması). İki telefondaki durum ev-38'de. Yeni metin yok. ≤450 satır.",
+      "kaynak": "Bekçi #1538 notları; hata-200 (#1538) takım raporu",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / offline-tekrar testleri, veri bütünlüğü)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "gosterim": false,
@@ -3923,7 +3923,8 @@
         "sonuc": "B #973 a887b9d HAZIR (#922'den sonra): tekrar gelen işlem kendi ürettiği sürümü (applied_ops.seq, yazma-bir-kez private.note_op_seq) geri alır; 0044 öncesi işlem için seq null. Bekçi ONAY, Codex «no major issues». #922 birleşince run.sh çakışması çözülür, son SHA'ya bekçi+Codex yeniden bakar. C #975 19ff4d2 ONAY: duplicate seq'i sürüm olur; seq yoksa satırın sonraki düzenlemesi sunucuda reddedilir (-1), asla kontrolsüz gitmez (iki probe ile gerçek PG'de). #979 7956060 ONAY (yığın, #975 üstünde): çatışmada «Αυτό που είχατε γράψει» mevcut Yunanca etiketler ve virgüllü sayılarla; iş/sipariş gibi eşlenmemiş kayıtta yalnız neden/çözüm metni. SIRA: 0043 yüklenir → #973 birleşir + 0044 yüklenir → #975 (Bora, supabase/tests) → #979.",
         "pr": 973
       },
-      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). Sözlük kaydı bekliyor: «Αυτό που είχατε γράψει» ve satır biçimi «εσείς … · τώρα …» (bekçi: yeni terim değil, «γράψατε» zaten kabul)."
+      "not": "★ (madde 23): eski SQL işleri sırayla, birer birer: ev-38 → ev-46 → ar-1d; her biri ayrı PR ve aynı anda tek SQL PR'ı açık. SQL kuralı (CLAUDE.md «Production rules»; Bora 30 Kasım 2026 ★: «ekip SQL dosyasını ve testini yazsın, sen yüklersin»): ekip yeni, daha yüksek numaralı migration dosyasını ve gerçek authenticated sahip/işçi rolleriyle kırmızı testi bir PR'da YAZAR; hiçbir zaman uygulamaz (execute_sql, apply_migration, «Supabase migrate» yok) ve supabase/** içeren PR'ı birleştirmez. Bağımsız inceleme ve Codex kuralı geçerli. Bora birleştirir ve «Supabase migrate (manual)» ile yükler (YONETICI.md «SQL items»). Sözlük kaydı bekliyor: «Αυτό που είχατε γράψει» ve satır biçimi «εσείς … · τώρα …» (bekçi: yeni terim değil, «γράψατε» zaten kabul).",
+      "not_2026_12_29": "Bekçi #1538 notu (kod okuması): `customer_orders` için 0037 güncelleme politikasında `status` geçişini koruyan bir şey yok, 0012 `apply_one` satırın tamamını sürüm kontrolü olmadan yazar (son yazan kazanır). İki telefonda A siparişi iptal eder, henüz çekmemiş B eski `open` satırla kasa sayısını düzeltirse sipariş `open` olarak geri gelir (eski sürüm audit_log'da kalır). Bu işe iki telefon kırmızı testi eklenir (A iptal / B eski satırla düzeltme ve tersi); 0044 ve telefonun `base` göndermesi bunu kapatmalı. Ayrı yeni SQL işi açılmaz."
     },
     {
       "id": "hata-90",
@@ -7186,6 +7187,11 @@
       "id": "hata-199",
       "baslik": "Πελάτες müşteri sayfası, sunucu modunda iptal: iptal sorusu açıkken sipariş artık `open` değilse (ör. `sent`) hiçbir şey yazılmaz ve «iptal edildi» yerine mevcut genel hata metni gösterilir; başka yerde zaten iptal edilmiş sipariş yine iptal edilmiş sayılır ve yeniden yazılmaz. Okunamayan liste kapısının okuma düzelince açıldığını sınayan test eklendi. Yeni metin yok.",
       "pr": 1536
+    },
+    {
+      "id": "hata-200",
+      "baslik": "Πελάτες müşteri sayfası: hiçbir şey yazmayan iptal ya da düzeltme artık «iptal edildi» ya da kasa sayısı metni göstermez, mevcut genel hata metnini gösterir: telefon modunda iptal (satır dosyada yoksa), sunucu modunda `open` olmayan siparişte düzeltme, telefon modunda düzeltme (`reason: 'missing'`). Başka yerde iptal edilmiş sipariş yine «iptal edildi» sayılır. Satır listeden kaybolursa hata metni listenin altında çıkar. Yeni metin yok.",
+      "pr": 1538
     }
   ],
   "bekleyen_kararlar": [
