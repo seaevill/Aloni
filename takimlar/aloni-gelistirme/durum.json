@@ -7,9 +7,9 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "hata-197",
-      "baslik": "[Yanlış «kaydedilmedi»; bekçi #1521 notu 2 ve #1520 notu; hata-193'ün sipariş yolu] Πελάτες → müşteri sayfası → yeni sipariş, sunucu modunda: app/src/ui/Customers.tsx `submit` `await put(db, 'customer_orders', built.row, 'insert')` çağırır; `put` işlem bittikten sonra da reddedebilir (hata-193: outbox sayacı okuması). O zaman sipariş yazılmış olduğu halde ekran kaydın başarısız olduğunu söyler; tek `orderId` sayesinde ikinci dokunuş çift satır yazmaz ama aynı kimlikle `insert` yine reddedilir ve ekran yine «kaydedilmedi» der. Önce kırmızı test (sunucu modu, yazma sonrası ret: sipariş satırı var, ekran «kaydedilmedi» demez). Düzeltme hata-193'teki yolla: ret olursa satır okunur, alanları eşleşiyorsa yazılmış sayılır. Yeni metin yok, düzen değişmez. ≤450 satır.",
-      "kaynak": "Bekçi #1521 2. tur notu 2, #1527 notu; hata-193 (#1521) çözümü",
+      "id": "hata-198",
+      "baslik": "[Yanlış «kaydedilmedi»; bekçi #1528 notu 3, #1531 notu 2; hata-197'nin düzeltme/iptal yolu] Πελάτες → müşteri sayfası, sunucu modunda bir siparişi düzeltme ya da iptal: app/src/ui/Customers.tsx `correct` ve `cancel` `await put(db, 'customer_orders', b.row, 'update')` çağırır; `put` yazma bittikten sonra da reddedebilir (hata-193). O zaman değişiklik yazılmış olduğu halde ekran başarısız gösterebilir. Bu kod okumasıdır, henüz testle doğrulanmadı: önce kırmızı test (sunucu modu, yazma sonrası ret); hipotez çürürse kayda öyle yazılır. Düzeltme hata-193/197 yoluyla (satır geri okunur, alanlar eşleşiyorsa yazılmış sayılır); gerçek ret yine başarısız der. Yeni metin yok, düzen değişmez. ≤450 satır.",
+      "kaynak": "Bekçi #1528 notu 3, #1531 notu 2; hata-197 (#1531) çözümü",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / offline-tekrar testleri)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -17,7 +17,7 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "not_2026_12_29": "2026-12-29 kabul ölçütüne ek (bekçi #1528 notu): yazma sonrası ret durumunda sayfa yazılmış siparişi göstermeli (bugün «sipariş yok» gösterebilir); sayfadan çıkıp yeniden girip siparişi yeniden yazınca kimlik yenilendiği için ikinci satır oluşmamalı ya da ekran siparişin zaten yazıldığını göstermeli; test satır sayısını ve listede görünen siparişleri birlikte ölçer. Gerçekten reddedilen yazma (satır yok) yine «kaydedilmedi» der; bu olumsuz yol da test edilir."
+      "not_2026_12_29": "Bekçi #1531 notu 3 (koddan çıkarıldı, denenmedi): sipariş listesi okunamıyorken sayfadan çıkıp aynı siparişi yeniden yazmak ikinci bir satır oluşturabilir (ekran bu sırada «sipariş yok» değil hata metni gösterir). Bu işte kırmızı testle sınanır; doğrulanırsa ve sığmazsa ayrı madde açılır."
     },
     {
       "id": "bakim-1228b",
@@ -1177,19 +1177,6 @@
         "pr": 1435
       },
       "gosterim": true
-    },
-    {
-      "id": "q-3d",
-      "baslik": "[Test kararlılığı] `tapSettled`'a geçmeyen aynı sınıftan dokunuşlar: `job-detail.spec.ts:28`, `jobs-sheet.spec.ts:23`, `tomorrow-notes.spec.ts:19`, incele `hata-115-farm-switch.spec.ts:104`. Ayrıca `settleLayout` için tavan ve «durulmadı» mesajı; 20 kare (~333 ms) eşiği görülen 295–347 ms boşluklara karşı gözden geçirilsin. Yalnız biri düşerse ya da bir işi engellerse ele alınır.",
-      "kaynak": "#1200 ve #1202 bekçi (2026-12-08)",
-      "onay": "Bora 2026-12-02 talimatı (güvenlikten sonra tasarım, kullanılabilirlik ve operasyonel iyileştirme; anlamlı iş oldukça çalış) ve 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin»",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
-      "gosterim": false,
-      "not": "2026-12-13 (sağ kol, Bora'nın yetkisiyle): izleme listesine eklendi: (1) hata-157-fab-touch.spec.ts:49 (11 Aralık iki denemede düştü; 12 Aralık main kırmızı → bakim-1213 #1311 düzeltti, izleme sürer); (2) account-wipe-two-tabs-143m.spec.ts:20 (13 Aralık #1314'ün ilk koşusunda WebKit'te 60 sn zaman aşımı, diğer 431 test yeşil). Biri yeniden düşerse q-3d alınır."
     },
     {
       "id": "ar-6b",
@@ -6912,6 +6899,19 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
+    },
+    {
+      "id": "q-3i",
+      "baslik": "[Test kararlılığı, izleme] q-3d (#1532) kapsamında ele alınmayan izleme listesi: hata-157-fab-touch.spec.ts:49 ve account-wipe-two-tabs-143m.spec.ts:20. Biri yeniden düşerse ya da bir işi engellerse ele alınır; test atlanmaz, gevşetilmez.",
+      "kaynak": "q-3d notu (2026-12-13); bekçi #1532 notu",
+      "onay": "Bora 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin» (q-3d ile aynı)",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "not": "2026-12-13 (sağ kol, Bora'nın yetkisiyle): izleme listesine eklendi: (1) hata-157-fab-touch.spec.ts:49 (11 Aralık iki denemede düştü; 12 Aralık main kırmızı → bakim-1213 #1311 düzeltti, izleme sürer); (2) account-wipe-two-tabs-143m.spec.ts:20 (13 Aralık #1314'ün ilk koşusunda WebKit'te 60 sn zaman aşımı, diğer 431 test yeşil). Biri yeniden düşerse q-3d alınır. 2026-12-29: q-3d #1532 ile bitti; bu izleme artık q-3i altında sürer (biri yeniden düşerse q-3i alınır)."
     }
   ],
   "biten": [
@@ -7167,6 +7167,16 @@
       "id": "hata-196",
       "baslik": "Gerçek çiftlikte sunucu kayıtlarına geçişte (0037) taşınamayan müşteri (ör. notu 2000 karakteri aşan) ve onun siparişleri telefonda kalır ve Πελάτες'te mevcut «yalnız bu telefonda» etiketiyle görünür; veri değişmez, yeni metin yok.",
       "pr": 1529
+    },
+    {
+      "id": "hata-197",
+      "baslik": "Πελάτες müşteri sayfası, sunucu modunda yeni sipariş: yazma sonrası ret olursa satır geri okunur, altı alan eşleşiyorsa kaydedildi sayılır; aksi halde liste yeniden okunur ve «kaydedilmedi» denir. Sayfadan çıkınca da liste yeniden okunur; okunamayan sipariş listesinde «sipariş yok» yerine mevcut hata metni çıkar. Yeni metin yok.",
+      "pr": 1531
+    },
+    {
+      "id": "q-3d",
+      "baslik": "Test kararlılığı: dört dokunuş ve dv-34:22 dokunuşu `tapSettled` oldu; `settleLayout` ek 500 ms durağanlık, 10 sn tavan ve «did not settle» mesajı aldı; al-01a «every crop» testi satırları `toHaveCount` ile bekliyor; loads-farm-switch modülü önceden yüklüyor. Dört dokunuşun main'de düştüğü ve dv-34:22'nin nedeni kanıtlanmadı.",
+      "pr": 1532
     }
   ],
   "bekleyen_kararlar": [
@@ -7350,7 +7360,7 @@
     "2026-12-28 · Haftalık denetim (yönetici 20261228-0906, YONETICI «Weekly audit» adım 1–3; REPORT.md «2026-12-28 11:10 Atina» bölümü): 8 Aralık'tan beri yazılan dersler okundu (geliştirme 139, bekçi 183). 11 yeni kural adayı (N1–N7, M1, P1–P3) için Bora «kurala ekle / defterde kalsın / sil» desin; 30 Kasım (#779) ve 7 Aralık tabloları hâlâ cevapsız. kurallar.md ve defter.md onaydan önce değişmez.",
     "2026-12-29 · hata-187c / #1499 (Bora): geri-al bildirimi büyük yazıda artık sınırsız büyümüyor (320 px'te yaklaşık %130–140'tan sonra aynı boyda kalıyor; ekranı 5 saniye örtmesin diye). Bu, D15'teki «telefonun büyük yazı ayarı her yazıyı büyütür» kararından sapma. Soru: bildirimde bu tavan kabul mü, yoksa yazı büyüsün ve bildirim yüksek kalsın mı? Raporda soruldu.",
     "2026-12-29 · Bora'nın yazılı emri («ALONI 24 saat yoğun ürün geliştirme emri», sohbete eklenen dosya; kapsamını Bora onayladı) 2026-12-27/28'de sorulan iki soruyu cevaplıyor. (1) «Bekçi #1479'a bir kez daha (3. çağrı) baksın mı, yoksa PR kapansın mı?» → üçüncü çağrı YOK. Emir §0.5, aynen: «Bekçi RED sebepleri birebir takıma; en fazla iki düzeltme, üçüncüde engelli ve bağımsız işe geç.» hata-181h engelli, #1479 birleşmez (sağ kol kapatır); kod düzeltmesi (fd0ed43c, head 75d00702) ancak yeni, ayrı denetlenen bir iş olarak dönebilir. Aynı nedenle kayıt PR'ları #1480 ve #1488 (ikisi de iki RED) ile vt spec/kuyruk PR'ları #1489 (iki RED) ve #1490 (1. tur RED, 2. tur ONAY; aşağıdaki geçersiz okumaya dayanıyor) birleşmedi ve kapalı; #1480/#1488'in hâlâ geçerli kayıtları (bekçi sayacı, defter dersleri, hata-187e, hata-187f) 2026-12-29 kayıt PR'ına taşındı, #1488'in 2026-12-28 «tam yetki» okumaları taşınmadı. (2) Görsel onay: emir §0.6, aynen: «Görsel değişiklikleri önce mevcut preview prosedürüyle göster; gorsel_onay olmadan merge etme, max 3 açık preview.» ve «Prompt yeni görsel tasarım için otomatik merge izni değildir.» Sağ kolun 2026-12-28 okuması («görsel onay bekçiye devredildi», yalnız birleşmemiş #1488'de yazılıydı) GEÇERSİZ; ekran PR'ları YONETICI «Preview» ile Bora'nın gorsel_onay'ını bekler. docs/design/hedef-2026-12-14/ çizimleri görsel hedef olarak kalır. AÇIK kalan Bora soruları (emir bunları cevaplamıyor): rk-1 Σήμερα'daki büyük «Νέος ψεκασμός» düğmesi çizimdeki gibi kalksın mı (cevaba kadar 2026-12-24 «Seçenek b»: kalır); selam ve başlık çizimdeki «Καλημέρα, Bora» / «Τι κάνουμε σήμερα» olsun mu (cevaba kadar 2026-12-22 seçimi «Καλημέρα» / «Σημερινές δουλειές»); «ΚΟΠΗ ΣΗΜΕΡΑ» çipi büyük harfle mi (açık; mevcut greek-register testi CSS büyük harfi yasaklıyor); haftalık denetim kural adayı tabloları (30 Kasım, 7 Aralık, 28 Aralık); geri-al bildiriminde yazı boyu tavanı (hata-187c, 2026-12-29 satırı). #1428 (rk-1 4d-1), #1451 (hata-181f) ve #1453 (hata-181g) için «bir düzeltme turu daha mı?» soruları bu kayıtta değiştirilmedi (bora-bekliyor); §0.5 bunlara da uygulanırsa engelli olurlar, kararı sağ kol verir.",
-    "2026-12-29 · hata-196 (#1529): notu 2000 karakteri aşan müşteri sunucu kayıtlarına taşınamıyor ve siparişleriyle birlikte yalnız o telefonda kalıyor. Bora karar verir: sınır yeni bir SQL migration ile yükseltilsin mi, yoksa o notlar Bora tarafından kısaltılsın mı. Bekçi #1529 notu: geçişi bu düzeltmeden önce yapmış telefonlarda bu siparişler artık görünür ama yalnız telefonda kalır; düzeltme ya da iptal sunucuda reddedilir."
+    "2026-12-29 · hata-196 (#1529): notu 2000 karakteri aşan müşteri sunucu kayıtlarına taşınamıyor ve siparişleriyle birlikte yalnız o telefonda kalıyor. Bora karar verir: sınır yeni bir SQL migration ile yükseltilsin mi, yoksa o notlar Bora tarafından kısaltılsın mı. Bekçi #1529 notu: geçişi bu düzeltmeden önce yapmış telefonlarda bu siparişler artık görünür ama yalnız telefonda kalır; düzeltme ya da iptal sunucuda reddedilir. Bekçi #1530 notu: notları kısaltma seçeneği bugün uygulamadan yapılamaz (müşteri düzenleme ekranı yok); seçilirse ayrı bir kod işi gerekir."
   ],
   "gunluk": {
     "tarih": "2026-12-29",
