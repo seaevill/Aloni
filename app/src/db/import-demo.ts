@@ -7,6 +7,7 @@ import { DEMO_FARM_ID, DEMO_NAMESPACE } from '../config';
 import { AppDB, FARM_TABLES, type FarmTable, type Row, type WeatherRow } from './schema';
 import { demoExtraRows } from './demo-extra';
 import { uuidv5 } from './uuid';
+import { decimalText } from '../repo/from-server';
 
 // Shape of reference/prototype/data.json (only what the importer relies on).
 export interface PrototypeData {
@@ -51,13 +52,27 @@ function fixGreekName(r: Record<string, unknown>): Record<string, unknown> {
 const legacyId = (table: FarmTable, r: Record<string, unknown>, i: number): string =>
   typeof r.id === 'string' ? r.id : table === 'orders_weekly' && typeof r.crop_id === 'string' ? r.crop_id : String(i);
 
+/** The prototype file holds numbers where the phone keeps decimal TEXT (`area_str`, `area_str_treated`): the same text form a pulled server row gets (nothing rounded; a number with no honest text is dropped = unknown). */
+function textNumbers(data: PrototypeData): PrototypeData {
+  const out: PrototypeData = { ...data };
+  for (const t of FARM_TABLES) {
+    const rows = data[t] as Array<Record<string, unknown>> | undefined;
+    if (rows) out[t] = rows.map((r) => Object.fromEntries(Object.entries(r).flatMap(([k, v]) => {
+      if (typeof v !== 'number' || !(k.endsWith('_str') || k.endsWith('_str_treated'))) return [[k, v]];
+      const text = decimalText(v);
+      return text === undefined ? [] : [[k, text]];
+    })));
+  }
+  return out;
+}
+
 /**
  * Loads the prototype sample data into the Demo farm ONLY, with UUIDv5 ids (stable: importing twice gives the same ids).
- * Values are copied exactly: nothing is rounded, defaulted or invented (missing label data stays missing = unknown).
+ * Values are copied exactly (numbers in `*_str` fields become the same number as text): nothing is rounded, defaulted or invented (missing label data stays missing = unknown).
  * Re-running replaces the previous demo rows; the real farm is never touched.
  */
 export async function importDemo(db: AppDB, raw: PrototypeData): Promise<void> {
-  const data: PrototypeData = shiftDemoDates(raw, typeof raw.meta.today === 'string' ? raw.meta.today : '', athensToday(new Date()) ?? '');   // the sample farm always has recent work around the real today
+  const data: PrototypeData = textNumbers(shiftDemoDates(raw, typeof raw.meta.today === 'string' ? raw.meta.today : '', athensToday(new Date()) ?? ''));   // the sample farm always has recent work around the real today
   const src = (t: FarmTable) => (data[t] as Array<Record<string, unknown>> | undefined) ?? [];
   const ids = {} as Record<FarmTable, Map<string, string>>;
   for (const t of FARM_TABLES) ids[t] = new Map(await Promise.all(src(t).map(async (r, i) => [legacyId(t, r, i), await uuidv5(`${t}:${legacyId(t, r, i)}`, DEMO_NAMESPACE)] as const)));
