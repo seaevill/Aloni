@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1499",
-    "sha": "df4b74ba928b73795ae7f2fcfba06dcf696cfe1f",
-    "takim": "aloni-gelistirme (hata-187c, 2. bekçi çağrısı)",
-    "karar": "ONAY (CI 14/14 yeşil; axe beklentisi gevşememiş, kırmızı 'nedeni bilinmiyor' diye kayıtlı; main CSS'iyle yeni test 5/5 kırmızı; yerelde yalnız Chromium)."
+    "pr": "1502",
+    "sha": "3828098e59ec5deee6120cf793500a4ca57ee33b",
+    "takim": "aloni-gelistirme (yönetici 20261229-1206 kayıt PR'ı)",
+    "karar": "ONAY (yalnız 3 kayıt dosyası, sır yok, main/PR durumları GitHub ile uyuşuyor; denetim anında head kontrolleri sürüyordu, birleştirme yeşil koşula bağlı)."
   },
   "denetim_sayaci": {
-    "onay": 586,
+    "onay": 587,
     "red": 96
   }
 }

@@ -7257,12 +7257,12 @@
   "gunluk": {
     "tarih": "2026-12-29",
     "kod_isi": 4,
-    "not": "Yönetici 20261229-0006: hata-183 #1494 takım düzeltme turu (§4 adım 2). Yönetici 20261229-0305: #1494 ikinci (son) düzeltme turu ve birleştirme. Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261229-0605: hata-187c (§4 adım 3). Yönetici 20261229-0905: #1499 takım CI turu (§4 adım 2) ve birleştirme."
+    "not": "Yönetici 20261229-0006: hata-183 #1494 takım düzeltme turu (§4 adım 2). Yönetici 20261229-0305: #1494 ikinci (son) düzeltme turu ve birleştirme. Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261229-0605: hata-187c (§4 adım 3). Yönetici 20261229-0905: #1499 takım CI turu (§4 adım 2) ve birleştirme. Yönetici 20261229-1206: günün tasarım incelemesi (iş değil, sayılmaz); kod işi yok (sınır 4/4)."
   },
   "son_kosu": {
     "tarih": "2026-12-29",
-    "is": "hata-187c PR #1499 (yönetici 20261229-0905)",
-    "sonuc": "§4 adım 1: main yeşil (0399e3f). Adım 2: simdi hata-187c #1499 açık, check kırmızı → takım CI turu (kırmızı yeniden üretilemedi, ürün kodu değişmedi, test mesajı zenginleşti), head df4b74ba 14/14 yeşil, bekçi ONAY df4b74ba, birleşti 3e9240c2. Günün tasarım incelemesi (09:00 sonrası ilk koşu) adım 2 önce geldiği için sonraki koşuya kaldı. Günlük sınır 4/4. Zincir yok (izin 2026-12-01'de bitti)."
+    "is": "tasarım incelemesi (yönetici 20261229-1206)",
+    "sonuc": "§4 adım 1: main yeşil (f468929, 14 kontrol). Adım 2: simdi boş; gorsel_onay ile bekleyen açık önizleme yok (rk-1'in #1426'sı açık değil). Günün tasarım incelemesi yapıldı: son 24 saatte birleşen #1494 (hata-183) ve #1499 (hata-187c) ekranları 375 px Demo sezonunda yerelde Chromium ile çekildi, PR resimleriyle uyuşuyor. Sıra değişmedi. Günlük sınır 4/4: kod işi yok. Zincir yok (izin 2026-12-01'de bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {

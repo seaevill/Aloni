@@ -12,6 +12,23 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-29 14:08 Atina — yönetici koşusu 20261229-1206
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bugünkü kod işi sınırı dolu (4 / 4), bu yüzden yeni iş başlatılmadı. Bu koşu yalnız günün tasarım incelemesini yaptı (sabahki koşularda açık iş önce geldiği için kalmıştı).
+2. **Senin için faydası:** Dün ve bu sabah birleşen iki ekran değişikliğinin plana uyduğu ayrıca kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (14 kontrolün hepsi başarılı ya da atlandı). Açık bir iş, senin görsel onayını almış bekleyen bir önizleme yok. Resimler bilgisayarda Chrome motoruyla çekildi; iPhone'da elle denenmedi. Başarısız bir şey yok.
+4. **Önerim:** Yarın sabahki ilk koşu sıradaki onaylı işi alsın. Ara sıra düşen testlerin işi (q-3h) sırada.
+5. **Senden gereken karar:** Yeni karar yok. Önceki sorular duruyor: bildirimdeki yazının %130–140'tan sonra büyümemesi kabul mü; bekçinin «üçüncü çağrı» yorumu; ilk açılış payı (~4 KB); sağ kolun kayıt PR'ları (#1488, #1480, #1489, #1490) ve #1479; açık önizlemeler (#1435, #1428 ve diğerleri).
+
+**Tasarım tutanağı (29 Aralık):**
+- Son 24 saatte birleşen iki ekran işi: hata-183 ([#1494](https://github.com/seaevill/Aloni/pull/1494), üst başlık çubuğu altında kayma) ve hata-187c ([#1499](https://github.com/seaevill/Aloni/pull/1499), «Αναίρεση» bildirimi). Demo sezonunda 375 px resim alındı (yerelde Chromium ile), kayda konmadı.
+- Uyuyor: «Σήμερα» kaydırılınca üstte ince çubuk («Σήμερα», ΕΠΙΔΕΙΞΗ, zil, paylaş) PR'daki [kaydırılmış resim](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-183-scrolled-375.png) ile aynı.
+- Uyuyor: «Διαγραφή επίδειξης» sonrası bildirim 375 px'te 88 piksel yüksek, tek satır yazı ve «Αναίρεση» düğmesi; [320 px Güneş sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-187c-320-sun-after.png) ile aynı düzen.
+- Küçük gözlem (yeni iş açılmadı): «Σήμερα» aşağı kaydırılınca sağ alttaki yuvarlak «+» düğmesi «Τι έγινε σήμερα» yazısının satır sonunu örtüyor. Daha önce de böyleydi; bu iki PR ile ilgisi yok. İstersen iş olarak eklenir.
+- Açık önizlemelerde 25 Aralık'tan beri yeni değişiklik yok; önceki değerlendirmeler geçerli.
+- Sıra değişikliği yok; yeni iş eklenmedi.
+
+PR'lar: bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı): 4 / 4 (tasarım incelemesi sayılmaz). Birleşti ≠ canlıda.
+
 ## 2026-12-29 12:19 Atina — yönetici koşusu 20261229-0905
 1. **Uygulamada ne değişti:** hata-187c birleşti. Bir şeyi arşivleyince altta çıkan «Αναίρεση» (geri al) bildirimi, Güneş modunda ve dar ekranda (320 px) yine eski boyunda (125 yerine 88 piksel). Büyük yazıda (%200) bildirim ekranın yarısını 5 saniye örtmüyor; düğme taşmıyor. İşçi ekranındaki bildirim de aynı teste girdi. Yeni söz yok. Resimler: [320 px Güneş önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-187c-320-sun-before.png), [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-187c-320-sun-after.png), [320 px %200 önce](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-187c-320-200-before.png), [sonra](https://github.com/seaevill/Aloni/blob/main/docs/design/v2/shots/hata-187c-320-200-after.png).
 2. **Senin için faydası:** Arşivledikten sonra «geri al» bildirimi sayfanın altını gereksiz yere kapatmaz, büyük yazıda düğmeler okunur kalır.
