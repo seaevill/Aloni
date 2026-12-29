@@ -11,11 +11,19 @@
     "onay": "Güvenlik kuralı 2 (yanlış forma dokunma riski); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak)",
     "sahip": "aloni-gelistirme",
     "tur": "hata",
+<<<<<<< HEAD
     "durum": "pr_acik",
     "deneme": 1,
     "son_deneme": {
       "tarih": "2026-12-28",
       "sonuc": "PR #1494 açık, birleşmedi: bekçi RED (bdc89c39: yeni testler CI'da atlanıyordu) 2026-12-29'da düzeltildi (ayrı «chromium» Playwright projesi, atlama yok); bekçi ve CI yeniden bekleniyor. İlk yük ölçüsü 195983 → 200007 B (main 199811, sınır 199902 idi; 209000 B tavan değişmedi).",
+=======
+    "durum": "pr-acik",
+    "deneme": 1,
+    "son_deneme": {
+      "tarih": "2026-12-28",
+      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261228-1806). Head bdc89c39: CI 14/14 yeşil. Bekçi 1. tur RED (bdc89c39): yeni hata-183-anchor-under-bar.spec.ts WebKit'te test.skip, CI yalnız WebKit koştuğu için 5 yeni test CI'da atlanıyor. Düzeltme turu günlük kod işi sınırı (4) dolduğu için sonraki koşuya kaldı. Takım notları: iPhone/WebKit'te kayma sürüyor (WebKit eski davranışta); ilk yük ölçüsü 195983 → 200007 B (DECISIONS satırı, 209000 B tavan değişmedi).",
+>>>>>>> origin/main
       "pr": 1494
     }
   },
@@ -7249,13 +7257,13 @@
   ],
   "gunluk": {
     "tarih": "2026-12-28",
-    "kod_isi": 3,
-    "not": "Yönetici 20261228-0005: bakim-1228; yönetici 20261228-0305: bakim-1228b (ikisi de §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261228-1205: hata-182 #1481 ana dala alma (takım düzeltmesi, §4 adım 2) ve birleştirme."
+    "kod_isi": 4,
+    "not": "Yönetici 20261228-0005: bakim-1228; yönetici 20261228-0305: bakim-1228b (ikisi de §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261228-1205: hata-182 #1481 ana dala alma (takım düzeltmesi, §4 adım 2) ve birleştirme. Yönetici 20261228-1806: hata-183 #1494 (§4 adım 3). Sınır doldu."
   },
   "son_kosu": {
     "tarih": "2026-12-28",
-    "is": "günlük tasarım incelemesi (yönetici 20261228-1505)",
-    "sonuc": "§4 adım 1–2: main yeşil (7242dcb), simdi boş. Önceki koşunun kayıt PR'ı #1492 (bekçi ONAY 31a5dcd9, yeniden koşturulan iki e2e parçasıyla 14/14 yeşil) squash 9640630 ile birleşti. Pazartesi kuralı gereği günün tasarım incelemesi bu koşuda yapıldı (kod işi sayılmaz); sıra değişmedi, yeni iş eklenmedi."
+    "is": "yalnız rapor (yönetici 20261228-2105)",
+    "sonuc": "§4 adım 1: main yeşil (db4fa0a, tüm kontroller başarılı). Adım 2: simdi hata-183 PR #1494 açık, bekçi RED (bdc89c39) sonrası takım düzeltmesi gerekiyor; düzeltme bir kod işi, gunluk.kod_isi 4/4 (2026-12-28 Atina sınırı) dolu → yalnız rapor. Önizlemeler: gorsel_onay taşıyan açık madde yok (rk-1 bora-bekliyor). Akşam listesi 20261228-1806 koşusunda yazıldı. Zincir yok (sınır dolu; zincir izni 2026-12-01'de bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
