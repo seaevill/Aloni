@@ -16,7 +16,7 @@ const doneOn = (d: Done | undefined, o: OrderLine): boolean => d !== undefined &
 export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly OrderLine[]; onCorrect: (line: OrderLine, crates: string) => Promise<boolean>; onCancel: (line: OrderLine) => Promise<void> }) {
   const [act, setAct] = useState<Act | undefined>(undefined); const [val, setVal] = useState(''); const [bad, setBad] = useState(false); const [done, setDone] = useState<Done | undefined>(undefined);
   const { busy, failed, submit: guard } = useSubmit(true);   // hata-143d: a refused correction / cancel keeps the form open and says so
-  const open = (a: Act, v = ''): void => { setAct(a); setVal(v); setBad(false); setDone(undefined); };
+  const open = (a: Act, v = ''): void => { setAct(a); setVal(v); setBad(false); setDone(undefined); if (failed) void guard(() => undefined); };   // hata-200: another question does not start with the last one's «something went wrong»
   const doneText = (): string => (done?.kind === 'corrected' ? t('ui.cust.corrected') : t('ui.cust.cancelled.done'));
   const doneIdx = lines.findIndex((o) => doneOn(done, o));   // -1: the line is gone from the list, the message stays under it
   return (
@@ -39,7 +39,7 @@ export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly Ord
                 {bad && <p class="msg error" role="alert" data-testid="order-edit-error">{t('ui.cust.err.crates')}</p>}
                 <SaveFailed failed={failed} />
                 <div class="actions2">
-                  <button class="btn" data-testid="order-edit-save" disabled={busy} onClick={() => void guard(async () => { if (await onCorrect(o, val)) { setAct(undefined); setDone({ kind: 'corrected', key: o.key, d: o.d, crop: o.crop }); } else setBad(true); })}>{t('ui.cust.save')}</button>
+                  <button class="btn" data-testid="order-edit-save" disabled={busy} onClick={() => void guard(async () => { setBad(false); if (await onCorrect(o, val)) { setAct(undefined); setDone({ kind: 'corrected', key: o.key, d: o.d, crop: o.crop }); } else setBad(true); })}>{t('ui.cust.save')}</button>
                   <button class="btn secondary" data-testid="order-edit-close" onClick={() => setAct(undefined)}>{t('ui.sheet.close')}</button>
                 </div>
               </div>
@@ -58,6 +58,7 @@ export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly Ord
           </div>
         );
       })}
+      {act !== undefined && !lines.some((o) => o.key === act.key) && <SaveFailed failed={failed} />}{/* hata-200: the line was gone when the list was read again: the refusal is still said */}
       {done !== undefined && doneIdx < 0 && <p class="msg" role="status" data-testid="order-change-done">{doneText()}</p>}
     </div>
   );
