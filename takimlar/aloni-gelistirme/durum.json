@@ -7,18 +7,6 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "hata-195",
-      "baslik": "[Veri kaybı, sessiz; bekçi #1520 notu 4 ve #1521 notu 2] Πελάτες → yeni müşteri, sunucu modunda: not 2000 karakteri aşarsa app/src/owner-records/records.ts `buildCustomer` `{ ok: false, reason: 'note' }` döner; app/src/ui/Customers.tsx `addCustomer` hiçbir şey yazmaz ama yine de `setAdding(false)` ile formu kapatır, kullanıcıya bir şey söylenmez ve yazılan ad, telefon, not kaybolur. Not kutusunda (`customer-note`) uzunluk sınırı yok. Düzeltme: `buildCustomer` reddederse form açık kalır ve yazılanlar korunur (mevcut kayıt hatası yolu, hata-143d); ayrıca not kutusuna 2000 karakter sınırı. Önce kırmızı test (2001 karakterlik not → form kapanmaz, hiçbir satır yazılmaz, yazılanlar durur). Yeni metin gerekiyorsa dur ve Bora'ya sor; düzen değişmez. Sipariş yolundaki «yazma sonrası ret» bu işin dışında. ≤450 satır.",
-      "kaynak": "Bekçi #1520 notu 4, #1521 notu 2; Bora emri 2026-12-29 §9",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (eksik/yanlış kayıt testleri)",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "hata-196",
       "baslik": "[Veri görünmez oluyor, sessiz; bekçi #1524 notu 2] Gerçek çiftlikte sunucu kayıtlarına geçişte (0037 onayı) app/src/owner-records/migrate.ts `move`, telefonda tutulan müşterileri `buildCustomer` ile sunucu satırına çevirir ve `if (r.ok)` ile reddedilenleri sessizce atlar; geçiş yalnız ilk koşuda (`first`) müşterileri taşır. Böylece notu 2000 karakteri aşan bir müşteri geçişten sonra Πελάτες'te görünmez ve hiçbir yerde söylenmez (bekçi denemesi: ekranda 0 müşteri, tabloda 0 satır; veri `settings` içinde kalıyor). Aynı dosyada işçi kartları da `if (r.ok)` ile atlanıyor (bakılmalı). Önce kırmızı test. Düzeltme yolu veriyi değiştirmeden seçilir (notu kesmek ya da uydurmak yok); taşınamayan kayıt kaybolmamalı ve görünür kalmalı. Yeni metin ya da veri kararı gerekirse dur ve Bora'ya sor. ≤450 satır.",
       "kaynak": "Bekçi #1524 notu 2; Bora emri 2026-12-29 §9 (eksik veri, append-only kayıt)",
@@ -30,6 +18,18 @@
       "deneme": 0,
       "son_deneme": null,
       "not_2026_12_29": "2026-12-29 kabul ölçütüne ek (bekçi #1525 notları 1 ve 3; takımın kırmızı birim testi yalnız yerelde: /tmp/claude-0/s/319671349487/scratchpad/wt-h196, commit 8c18b3f1f, GitHub'a gönderilmedi; yalnız müşteriyi ölçüyor, sipariş için ayrı doğrulama gerekir): (1) müşterisi taşınamayan sipariş satırları da kaybolmamalı: bugün `moveOwnLines` müşterinin taşınıp taşınmadığına bakmadan siparişi sunucu satırına çevirip telefondaki dosyadan siliyor, yarın panosu siparişi göstermiyor; bu satırlar telefonda kalır, sayılır ve görünür. (2) Geçişi önceden yapmış (`owner_records_moved` işaretli) telefonlar da kapsanır. Sağ kolun seçtiği yol (veri değişmez, yeni metin yok): taşınamayan müşteri ve siparişleri telefonda kalır, Πελάτες'te tam notuyla, mevcut `ui.cust.local` metniyle (bugün yalnız telefon modunda gösteriliyor, Customers.tsx; sunucu modunda göstermek kod değişikliği ister, yeni metin istemez) görünür. Taşınamayan müşterinin sayfasından girilen yeni sipariş de telefona yazılmalı: sunucu modunda bugün sunucuda olmayan customer_id ile yazılır ve loadOrders onu atlar — kabul testine dahil. Sunucudaki 2000 sınırını yükseltmek (SQL) ya da notu kısaltmak Bora kararıdır, önerilmedi."
+    },
+    {
+      "id": "hata-197",
+      "baslik": "[Yanlış «kaydedilmedi»; bekçi #1521 notu 2 ve #1520 notu; hata-193'ün sipariş yolu] Πελάτες → müşteri sayfası → yeni sipariş, sunucu modunda: app/src/ui/Customers.tsx `submit` `await put(db, 'customer_orders', built.row, 'insert')` çağırır; `put` işlem bittikten sonra da reddedebilir (hata-193: outbox sayacı okuması). O zaman sipariş yazılmış olduğu halde ekran kaydın başarısız olduğunu söyler; tek `orderId` sayesinde ikinci dokunuş çift satır yazmaz ama aynı kimlikle `insert` yine reddedilir ve ekran yine «kaydedilmedi» der. Önce kırmızı test (sunucu modu, yazma sonrası ret: sipariş satırı var, ekran «kaydedilmedi» demez). Düzeltme hata-193'teki yolla: ret olursa satır okunur, alanları eşleşiyorsa yazılmış sayılır. Yeni metin yok, düzen değişmez. ≤450 satır.",
+      "kaynak": "Bekçi #1521 2. tur notu 2, #1527 notu; hata-193 (#1521) çözümü",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / offline-tekrar testleri)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     },
     {
       "id": "bakim-1228b",
@@ -7169,6 +7169,11 @@
       "id": "hata-194",
       "baslik": "Πελάτες: yeni müşteri formundan geri çıkışta liste yeniden okunur; yazılmış ama okunamamış satır listede görünür (okuma yine reddedilirse mevcut hata ekranı). hata-193 alan karşılaştırmasındaki telefon ve not testle korunuyor.",
       "pr": 1523
+    },
+    {
+      "id": "hata-195",
+      "baslik": "Πελάτες yeni müşteri, sunucu modunda: not 2000 karakteri aşınca form kapanmıyor, yazılanlar kalıyor, mevcut kayıt hatası metni görünüyor; yeni müşteri not kutusu 2000 karakterle sınırlı (mevcut notlar değişmez).",
+      "pr": 1527
     }
   ],
   "bekleyen_kararlar": [
