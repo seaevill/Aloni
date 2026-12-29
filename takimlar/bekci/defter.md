@@ -539,3 +539,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 (#1533) Kuyruğa yeni kimlikli madde ekleyen kayıtta kimliği bütün listelerde (biten ve sirada içindeki tamam olanlar dahil) ara; "not N" atıflarını da yorumdaki madde sırasını sayarak doğrula.
 - 2026-12-29 (#1533, 2. tur) Kayıt içinde "bu PR" yazma, PR numarasını yaz; başka bir PR'ın son_denetim alanına düşen "bu PR" reddi yanlış PR'a bağlar.
 - 2026-12-29 (#1534) "Okunamıyorsa yazma" kapısını onaylarken yalnız ikinci satırın yazılmadığına bakma: okuma düzelince kapının açıldığını (her dokunuşta yeniden okuma tetikleniyor mu) da sınayan bir adım iste, yoksa form kalıcı kilitlenebilir.
+- 2026-12-29 (#1535) Kuyruktaki "ekran yapılmış gibi gösterir" iddiasını yalnız yazan işlevden değil, sonucu bekleyip durumu kuran çağıran satıra kadar izleyerek doğrula.
+- 2026-12-29 (#1536) "Yazılmadıysa hata göster" düzeltmesini onaylarken aynı işlevin öbür dallarını (telefon modu gibi) da sessiz `return` için oku ve genel "tekrar deneyin" metninin o durumda işe yarayıp yaramadığını ayrıca yaz.
