@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1502",
-    "sha": "3828098e59ec5deee6120cf793500a4ca57ee33b",
-    "takim": "aloni-gelistirme (yönetici 20261229-1206 kayıt PR'ı)",
-    "karar": "ONAY (yalnız 3 kayıt dosyası, sır yok, main/PR durumları GitHub ile uyuşuyor; denetim anında head kontrolleri sürüyordu, birleştirme yeşil koşula bağlı). Sayaca ayrıca (2026-12-29 kayıt PR'ı; birleşmemiş #1480/#1488'den taşındı, main'de sayılmamıştı) ONAY +2: #1478 (45490551), #1490 2. tur (82b9ce19); RED +9: #1479 1. tur (d50d3621) ve 2. tur (581ec38d), #1480 1. tur (2c12739d) ve 2. tur (9404fb77), #1488 1. tur (e6f829d3) ve 2. tur (7a6f720d), #1489 1. tur (d423b1be) ve 2. tur (5d056b9f), #1490 1. tur (a142b8bf)."
+    "pr": "1508",
+    "sha": "194af61bd8e1381664acc3b91b093384164ca2fc",
+    "takim": "aloni-gelistirme (kayıt)",
+    "karar": "RED (1. tur): al-07a `*_str` kalıbı demo-extra'daki `area_str_treated`'i kapsamıyordu. Sayaca bu PR'da ayrıca eklenenler: #1503 ONAY (af2ac0ea); #1504 RED ×2 (523bc890, 27a0e200); #1505 RED ×2 (12705a6c, d627dbdb)."
   },
   "denetim_sayaci": {
-    "onay": 589,
-    "red": 105
+    "onay": 590,
+    "red": 110
   }
 }
