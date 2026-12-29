@@ -3,7 +3,7 @@ import { delLocal, putLocal } from '../repo';
 import type { KlouvesOrders } from './klouves';
 import { addCustomerOrder, cancelLocalOrder, correctLocalOrder, keepOwnLines, type AddOrderResult, type CustomerOrderInput, type LocalLine } from './customers';
 import { serverRecordsOn } from '../owner-records/mode';
-import { moveLocalOwnerRecords } from '../owner-records/migrate';
+import { moveLocalOwnerRecords, unmovedCustomers } from '../owner-records/migrate';
 import { athensDayOf, nextDay } from './tomorrow';
 
 // The Κλούβες import and the crop map belong to ONE farm (T5, 2026-11-19, safety rule 4): a real client list never shows up in the demo and a demo sample never in the real farm.
@@ -18,11 +18,12 @@ export async function loadOrders(db: AppDB, farmId: string): Promise<{ orders: K
   let m = ((await db.settings.get(mapKey(farmId)))?.value as Record<string, string> | undefined) ?? {};
   if (server) {                                                     // the owner's own orders come from the SERVER rows (synced between phones), added to the Κλούβες import in the same shape
     const customers = await db.customers.where('farm_id').equals(farmId).toArray();
+    const unmoved = await unmovedCustomers(db, farmId);              // hata-196: an earlier move already made rows for some of their orders: still counted, under the phone's name
     const crops = await db.crops.where('farm_id').equals(farmId).toArray();
     const orders = (await db.customer_orders.where('farm_id').equals(farmId).toArray()).filter((r) => !r.deleted_at && r.status !== 'cancelled');
     let merged: KlouvesOrders = o ?? { products: [], weeks: {}, skipped: 0, days: {}, clients: [] };
     for (const r of orders) {
-      const c = customers.find((x) => x.id === r.customer_id); const crop = crops.find((x) => x.id === r.crop_id);
+      const c: { id?: unknown; name?: unknown; deleted_at?: unknown } | undefined = customers.find((x) => x.id === r.customer_id) ?? unmoved.find((x) => x.id === r.customer_id); const crop = crops.find((x) => x.id === r.crop_id);
       if (!c || c.deleted_at) continue;
       if (!crop) {                                                  // op-3a (B6): the crop row is not on this phone (yet): the order is NOT dropped. It goes in under a product with no crop link, so the board's existing «not counted» note (orders.unmapped / tomorrow.unmapped, «δεν μετριέται» on the load card) names it
         const lost = addCustomerOrder(merged, {}, { customerId: String(c.id), customerName: String(c.name), slug: `?${String(r.crop_id)}`, cropName: String(r.crop_id), day: String(r.for_day), crates: String(r.crates_str) });
