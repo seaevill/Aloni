@@ -7,21 +7,9 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "hata-191",
-      "baslik": "[P0 takibi, güvenlik anlamı; bekçi #1514 notları 1 ve 3] app/src/ui/waitLine.ts, çağıranın verdiği o günün REI satırını yalnız serbest (`free`) dalında yazıyor; `planned`, `running` (beklemesi süren) ve bilinmeyen dallarında REI argümanı kullanılmıyor. Böylece Χωράφια listesinde (Parcels.tsx) ve ürün sayfası ekim satırlarında (CropPlantings.tsx) bekleme sürerken daha geç biten bir yeniden giriş süresi ya da yalnız planlı ekimi olan tarlanın REI'si satırda görünmez. Düzeltme: REI verildiyse her dalda mevcut metinle satıra eklenir (yeni metin yok, düzen değişmez). Önce kırmızı test, iki ekimle: beklemesi süren ekim + aynı tarlada başka bir ekimden gelen daha geç biten REI; yalnız planlı (ilaçlanmış) ekimli tarla + REI. Serbest dalda REI «serbest» metninin yerine geçmeye devam eder. Bilinmeyen REI'nin ertesi gün kaybolması (Σήμερα kuralı) bu işin dışında, ayrı soru. ≤450 satır.",
-      "kaynak": "Bekçi #1514 notları 1 ve 3; Bora emri 2026-12-29 §2 (REI/PHI tüm ekranlarda tutarlı)",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "hata-193",
-      "baslik": "[Veri bütünlüğü, çift kayıt; bekçi #1519 2. tur notu 2] Πελάτες → yeni müşteri, sunucu modunda: app/src/ui/Customers.tsx `onSave` müşteriyi önce yazar (`put(db, 'customers', r.row, 'insert')`), sonra `await reload()` çağırır. Geri okuma reddedilirse `useSubmit(true)` hatayı yakalar ve ekran kaydın başarısız olduğunu söyler, oysa satır yazılmıştır; `submit` her dokunuşta yeni `crypto.randomUUID()` ürettiği için ikinci dokunuş ikinci bir müşteri satırı yazar. Sipariş yolunda (aynı dosya) bu durum tek `orderId` ref'iyle ve `onSaved` try/catch ile kapatılmış. Düzeltme: yeni müşteri için de tek kimlik (ikinci dokunuş aynı satırı yazar) ve yazma başarılı olduktan sonra reddedilen geri okuma «kaydedilmedi» diye söylenmez (hata-143n yolu). Önce kırmızı test (geri okuma reddi + iki dokunuş → tek müşteri satırı). Yeni metin yok, düzen değişmez. ≤450 satır.",
-      "kaynak": "Bekçi #1519 2. tur notu 2 (kaynak okuması); Bora emri 2026-12-29 §0.7 ve §9 (repeated tap, append-only, yanlış kayıt)",
+      "id": "hata-194",
+      "baslik": "[Veri bütünlüğü, çift kayıt; bekçi #1521 2. tur notu 1; hata-193'ün kalanı] Πελάτες → yeni müşteri, sunucu modunda: satır yazıldıktan hemen sonra hem `outbox` hem `customers` okuması reddedilirse ekran «kaydedilmedi» der; kişi formdan kaydetmeden geri çıkarsa liste yeniden okunmaz (app/src/ui/Customers.tsx `onBack={() => setAdding(false)}`), ekran «müşteri yok» der ve aynı kişi yeniden eklenince ikinci aynı satır yazılır. Main'de tek okuma reddi yetiyordu; hata-193 sonrası koşul dar (iki ret). Düzeltme: formdan çıkışta liste yeniden okunur (okunamazsa mevcut hata metni), böylece yazılmış satır görünür. Önce kırmızı test. Aynı işte hata-193 karşılaştırmasındaki `phone` ve `note` alanlarına test eklenir (bekçi #1521 notu 3). Yeni metin yok, düzen değişmez. ≤450 satır.",
+      "kaynak": "Bekçi #1521 2. tur notları 1 ve 3; Bora emri 2026-12-29 §9 (tekrar dokunma / çift kayıt)",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / çift kayıt testleri)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -7153,6 +7141,16 @@
       "id": "hata-192",
       "baslik": "Hipotez çürüdü, düzeltme gerekmedi (bekçi #1519, 2026-12-29): Customers.tsx `reload`'un kendi catch'i yok ama çağıranları yakalıyor (useRead, onSaved try/catch, useSubmit); sipariş okuması reddedilince Πελάτες ekranı mevcut hata bandını («Κάτι πήγε στραβά. Δοκιμάστε ξανά.») gösteriyor, sayı ya da «boş» göstermiyor. Kesim kartındaki sipariş etiketinin (CutCardOrders.tsx) siparişler okunamayınca kaybolması ayrı önizleme işi.",
       "pr": null
+    },
+    {
+      "id": "hata-191",
+      "baslik": "`waitLine` o günün yeniden giriş (REI) satırını serbest dışındaki dallarda da (planlı, beklemesi süren, bilinmeyen) yazıyor; okunamayan tabloda tek «άγνωστο». Ürün sayfası tam sezon Demo'da ~20 px uzadı; beş crop.* ekran bütçesi DECISIONS satırıyla güncellendi.",
+      "pr": 1518
+    },
+    {
+      "id": "hata-193",
+      "baslik": "Πελάτες yeni müşteri, sunucu modunda: geri okuma reddedilince yazılan satır listeye eklenir, mevcut hata metni gösterilir, ikinci dokunuş ikinci satır yazmaz; satır yalnız ad/telefon/not eşleşirse yazılmış sayılır.",
+      "pr": 1521
     }
   ],
   "bekleyen_kararlar": [
