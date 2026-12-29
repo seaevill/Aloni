@@ -41,7 +41,8 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const crops = useRows('crops');
   const orderRows = useRows('customer_orders');
   const [open, setOpen] = useState<string | undefined>(undefined);
-  const reload = async () => { const on = await serverRecordsOn(db, farm); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
+  const [listFailed, setListFailed] = useState(false);   // hata-193: the new customer was written but the list could not be read back
+  const reload = async () => { const on = await serverRecordsOn(db, farm); setServer(on); const o = await loadOrders(db, farm); setOrders(o.orders ?? EMPTY); setMap(o.map); setList(await loadCustomers(farm, on)); setListFailed(false); };      // loadOrders first: it moves the local records to the server tables once, when the owner confirmed 0037
   const read = useRead(reload, [farm]);   // hata-149 part 2: an unread list is not «no customers»: «add» would write the one new customer over the stored list, so it waits for the read
   const week = weekCratesByClient(orders, athensToday(new Date()) ?? '');
   const weekLine = (client: string): string => { const n = week.get(client); return n === undefined ? '' : t('ui.cust.week', { n: formatCrates(n) }); };
@@ -51,12 +52,26 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
   const imported = (orders.clients ?? []).filter((c) => !c.id.startsWith('own:') && !ownIds.includes(c.id));      // a client the list already owns is shown once, under its own row
   const shown = (list ?? []).find((c) => c.id === open);
   if (shown) return <CustomerPage customer={shown} orders={orders} map={map} onBack={() => setOpen(undefined)} server={server} cropRows={crops.rows ?? []} orderRows={orderRows.rows ?? []} farm={farm} onSaved={async (o, m) => { if (!server && o) { setOrders(o); setMap(m ?? map); } dataVersion.value++; try { await reload(); return true; } catch (e) { logRefused(e); return false; } }} />;   // hata-143n: the WRITE is already done (a phone-only change is written from storage by `store.ts`); what was written is shown at once, and a refused read-back after it is logged and said, never reported as «not saved»
-  if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={async (c) => { if (server) { const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id); if (r.ok) await put(db, 'customers', r.row, 'insert'); dataVersion.value++; } else await putLocal(db, key(farm), [...(list ?? []), c]); await reload(); setAdding(false); }} />;
+  // hata-193: a new customer is written ONCE. `put` can reject AFTER its transaction landed (the sync counters are read next), and the list read-back can be refused: neither is «not saved».
+  const addCustomer = async (c: Customer): Promise<void> => {
+    let written = true;
+    if (server) {
+      const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id);
+      written = r.ok;
+      if (r.ok) await put(db, 'customers', r.row, 'insert').catch(async (e) => { if (!(await db.customers.get(c.id))) throw e; logRefused(e); });
+      dataVersion.value++;
+    } else await putLocal(db, key(farm), [...(list ?? []), c]);
+    if (written) setList([...(list ?? []).filter((x) => x.id !== c.id), c]);   // shown at once: the next phone-only save is built from this list
+    try { await reload(); } catch (e) { logRefused(e); setListFailed(true); }
+    setAdding(false);
+  };
+  if (adding) return <NewCustomer onBack={() => setAdding(false)} onSave={addCustomer} />;
   return (
     <section data-testid="customers">
       <BackBar onBack={onBack} testId="customers-back" />
       <h1 tabIndex={-1}>{t('ui.cust.title')}</h1>
       {read.failed ? <div data-testid="customers-unread"><ErrorState onRetry={read.retry} /></div> : read.loaded && <>
+      {listFailed && <p class="msg error" role="alert" data-testid="customers-list-failed">{t('state.error')}</p>}
       {list !== undefined && list.length === 0 && imported.length === 0 && <p class="muted" data-testid="customers-none">{t('ui.cust.none')}</p>}
       {(list ?? []).map((c) => <ListRow key={c.id} testid="customer" heading={c.name} meta={[c.phone === '' ? t('ui.cust.phone.none') : c.phone, ownWeek(c.id)].filter((x) => x !== '').join(' · ')} onClick={() => setOpen(c.id)} />)}
       {unmatched > 0 && onOrders && <button class="btn secondary" data-testid="customers-match" onClick={onOrders}>{t('orders.map.toggle', { n: unmatched })}</button>}
@@ -84,7 +99,8 @@ export const telHref = (phone: string): string => 'tel:' + phone.replace(/(?!^\+
 function NewCustomer({ onBack, onSave }: { onBack: () => void; onSave: (c: Customer) => Promise<void> }) {
   const [name, setName] = useState(''); const [phone, setPhone] = useState(''); const [note, setNote] = useState(''); const [bad, setBad] = useState(false);
   const { busy, failed, submit: guard } = useSubmit(true);   // hata-143d: a refused save keeps the typed name, phone and note, and says so
-  const submit = async () => { if (name.trim() === '') { setBad(true); return; } await onSave({ id: crypto.randomUUID(), name: name.trim(), phone: phone.trim(), note: note.trim() }); };
+  const customerId = useRef(crypto.randomUUID());   // ONE id per new customer: a second tap writes the SAME row, never a second one
+  const submit = async () => { if (name.trim() === '') { setBad(true); return; } await onSave({ id: customerId.current, name: name.trim(), phone: phone.trim(), note: note.trim() }); };
   return (
     <section data-testid="customer-new">
       <BackBar onBack={onBack} testId="customer-new-back" />
