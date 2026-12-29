@@ -19,6 +19,18 @@
       "son_deneme": null
     },
     {
+      "id": "hata-195",
+      "baslik": "[Veri kaybı, sessiz; bekçi #1520 notu 4 ve #1521 notu 2] Πελάτες → yeni müşteri, sunucu modunda: not 2000 karakteri aşarsa app/src/owner-records/records.ts `buildCustomer` `{ ok: false, reason: 'note' }` döner; app/src/ui/Customers.tsx `addCustomer` hiçbir şey yazmaz ama yine de `setAdding(false)` ile formu kapatır, kullanıcıya bir şey söylenmez ve yazılan ad, telefon, not kaybolur. Not kutusunda (`customer-note`) uzunluk sınırı yok. Düzeltme: `buildCustomer` reddederse form açık kalır ve yazılanlar korunur (mevcut kayıt hatası yolu, hata-143d); ayrıca not kutusuna 2000 karakter sınırı. Önce kırmızı test (2001 karakterlik not → form kapanmaz, hiçbir satır yazılmaz, yazılanlar durur). Yeni metin gerekiyorsa dur ve Bora'ya sor; düzen değişmez. Sipariş yolundaki «yazma sonrası ret» bu işin dışında. ≤450 satır.",
+      "kaynak": "Bekçi #1520 notu 4, #1521 notu 2; Bora emri 2026-12-29 §9",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (eksik/yanlış kayıt testleri)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "bakim-1228b",
       "baslik": "Bakım: main yine kırmızı (47da72b, yalnız kayıt dosyaları değişmişti) — 6 parçaya bölündükten sonra da e2e (shard 3/6) 20 dakikalık iş sınırında iptal oldu (01:10:38Z; 291 testin 266'sı bitmişti, düşen test yok). Aynı kodla af6fd2c'de aynı parça 16 dk 52 sn sürdü; diğer 5 parça 8–14 dk. Kök neden: Playwright parçaları test sayısına göre böler (fullyParallel kapalı → dosya grupları), süreye göre değil; 3. parça, alfabetik sırada art arda gelen ağır büyük-yazı testlerini (hata-181h-*-200, hata-18x; test başına 10–27 sn) topluyor, koşucu hızındaki ±3 dk oynama da sınırı aşırıyor. Düzeltme: e2e parça sayısını 6'dan 8'e çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total; tests/unit/ci-e2e-shards.test.ts en az 8), böylece parça başına ~210 test. Süre sınırı (20 dk) değişmez — 25 dk sorusu (b) Bora'da. Belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği kullanılmaz. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır. hata-182 #1481 bunu bekliyor.",
       "kaynak": "Yönetici 20261228-0305: CI run 52197791187, iş 161412368259 (e2e 3/6, «The operation was canceled» 01:10:38Z). Önceki: bakim-1228 #1484 (3. parça 16:29 ve 16:52, pay 3 dk).",
