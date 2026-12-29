@@ -24,7 +24,7 @@
     },
     {
       "id": "al-08a",
-      "baslik": "[P0, bilinmeyen ≠ 0] «Συγκομιδή στην αποθήκη» (app/src/ui/StoreStock.tsx) varış ve çıkış ayarlarını ve job_harvest tablosunu okurken hatayı yakalamıyordu: okunamayınca blok «depoda bir şey yok» diyebiliyor, deponun tamamını kalan gösterebiliyor ya da boş kalabiliyordu (Bora emri 2026-12-29 §2: bilinmeyen 0 değildir, okunamayan serbest değildir). Düzeltme: bu üç okumadan biri başarısız olursa blok ve pencere sayı yerine mevcut «άγνωστο» metnini gösterir. Önce kırmızı test. Yeni metin yok, düzen değişmez. Aynı ayarları okuyan LoadsBoard.tsx ve TomorrowSheet.tsx kapsam dışı (ayrı madde). ≤450 satır.",
+      "baslik": "[P0, bilinmeyen ≠ 0] «Συγκομιδή στην αποθήκη» (app/src/ui/StoreStock.tsx) iki ayar kaydını (stock/destination.ts, stock/store-out.ts) hata yakalamadan okuyordu; job_harvest, plantings ve crops okumalarının hatasını useRows yakalayıp `failed` yazıyor ama StoreStock.tsx bu bayrağa bakmıyordu. Okunamayınca blok «depoda bir şey yok» diyebiliyor, deponun tamamını kalan gösterebiliyor ya da boş kalabiliyordu (Bora emri 2026-12-29 §2: bilinmeyen 0 değildir, okunamayan serbest değildir). Düzeltme: bu beş okumadan biri başarısız olursa blok ve pencere sayı yerine mevcut «άγνωστο» metnini gösterir. Önce kırmızı test. Yeni metin yok, düzen değişmez. Aynı ayarları okuyan LoadsBoard.tsx ve TomorrowSheet.tsx kapsam dışı (ayrı madde). ≤450 satır.",
       "kaynak": "Bora emri 2026-12-29 §2 (AL-08/11); bağımsız denetim 2026-12-29",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
       "sahip": "aloni-gelistirme",
