@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1505",
-    "sha": "d627dbdbbcd9b11e7fe5f9ca521ca5f8730140d2",
+    "pr": "1508",
+    "sha": "194af61bd8e1381664acc3b91b093384164ca2fc",
     "takim": "aloni-gelistirme (kayıt)",
-    "karar": "RED (2. tur), PR kapandı (Bora emri 2026-12-29 §0.5). Sayaca ayrıca eklenenler: #1503 ONAY (af2ac0ea); #1504 RED ×2 (523bc890, 27a0e200, PR kapandı); #1505 1. tur RED (12705a6c)."
+    "karar": "RED (1. tur): al-07a `*_str` kalıbı demo-extra'daki `area_str_treated`'i kapsamıyordu. Sayaca bu PR'da ayrıca eklenenler: #1503 ONAY (af2ac0ea); #1504 RED ×2 (523bc890, 27a0e200); #1505 RED ×2 (12705a6c, d627dbdb)."
   },
   "denetim_sayaci": {
     "onay": 590,
-    "red": 109
+    "red": 110
   }
 }

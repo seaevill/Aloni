@@ -8,14 +8,19 @@
   "sirada": [
     {
       "id": "al-07a",
-      "baslik": "[P0, veri doğruluğu, yalnız Demo] Klasik Demo'da tarlanın alanı var ama verim satırı «άγνωστο» diyor (bağımsız denetim 2026-12-29 AL-07: Μεσαίο Χωράφι 8 στρ., 20 kasa). Neden: reference/prototype/data.json alanları sayı olarak tutuyor, app/src/db/import-demo.ts bunları olduğu gibi yazıyor; app/src/summary/parcel-yield.ts:8 yalnız metin okuyor. Telefonun sözleşmesi ondalık metin: gerçek çiftlik verisini app/src/repo/from-server.ts:55 `decimalText` ile metne çeviriyor. Düzeltme: importDemo `*_str` sayılarını aynı `decimalText` ile metne çevirir, demo-extra satırları dahil (import-demo.ts:92). Gerçek çiftlik yolu değişmez (güvenlik kuralı 4); yuvarlama yok; geçersiz ya da eksik alan yine bilinmiyor. Önce kırmızı test (her iki Demo'da `*_str` alanları metin; 20 kasa / 8 στρ. = 2,5 yalnız örnek test). Yeni metin yok, düzen değişmez; Demo'da «άγνωστο» yerine sayı görünür (veri hatası düzeltmesi). ≤450 satır.",
+      "baslik": "[P0, veri doğruluğu, yalnız Demo] Klasik Demo'da tarlanın alanı var ama verim satırı «άγνωστο» diyor (bağımsız denetim 2026-12-29 AL-07: Μεσαίο Χωράφι 8 στρ., 20 kasa). Neden: reference/prototype/data.json alanları sayı olarak tutuyor, app/src/db/import-demo.ts bunları olduğu gibi yazıyor; app/src/summary/parcel-yield.ts:8 yalnız metin okuyor. Telefonun sözleşmesi ondalık metin: gerçek çiftlik verisini app/src/repo/from-server.ts:55 `decimalText` ile metne çeviriyor. Düzeltme: importDemo, from-server.ts ile aynı kuralla, üst düzey `*_str` ve `*_str_treated` sayı alanlarını `decimalText` ile metne çevirir; demo-extra satırları dahil (import-demo.ts:92; demo-extra.ts:115 ve :120 `area_str_treated`). İç içe etiket verisine (ör. products.registered[].dose_per_str) dokunulmaz (güvenlik kuralı 1). Gerçek çiftlik yolu değişmez (güvenlik kuralı 4); yuvarlama yok; geçersiz ya da eksik alan yine bilinmiyor. Önce kırmızı test (her iki Demo'da üst düzey `*_str` ve `*_str_treated` alanları metin; 20 kasa / 8 στρ. = 2,5 yalnız örnek test). Yeni metin yok, düzen değişmez; Demo'da «άγνωστο» yerine sayı görünür (veri hatası düzeltmesi). ≤450 satır.",
       "kaynak": "Bağımsız denetim 2026-12-29 AL-07",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
+      "durum": "pr-acik",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": {
+        "tarih": "2026-12-29",
+        "sonuc": "Kod PR'ı #1507 açık (head 430c8bc8); bekçi ve CI bekleniyor. Kuyruk kaydı #1508.",
+        "pr": 1507
+      },
+      "gosterim": false
     },
     {
       "id": "bakim-1228b",
