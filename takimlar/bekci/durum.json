@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1510",
-    "sha": "b263167822a52807e170c3ee60c6e1b311f932f7",
-    "takim": "aloni-gelistirme (kayıt)",
-    "karar": "RED (1. tur): al-08a job_harvest okumasının hatasının yakalanmadığını söylüyordu; yakalanıyor, StoreStock bayrağa bakmıyordu. Sayaca bu PR'da ayrıca eklenenler: #1508 2. tur ONAY (e7c5945d), #1506 ONAY (74831405), #1507 ONAY (430c8bc8)."
+    "pr": "1509",
+    "sha": "4a8ef3572fde1dbc2435618962422a4e04d81267",
+    "takim": "aloni-gelistirme (al-08a)",
+    "karar": "ONAY (1. tur); birleşti (1cebaf81). Sayaca ayrıca eklenen: #1510 2. tur ONAY (b365e51f)."
   },
   "denetim_sayaci": {
-    "onay": 593,
+    "onay": 595,
     "red": 111
   }
 }
