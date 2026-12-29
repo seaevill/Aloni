@@ -6775,13 +6775,14 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-181f ile aynı dayanak). Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 1,
+      "durum": "engelli",
+      "deneme": 2,
       "son_deneme": {
         "tarih": "2026-12-27",
-        "sonuc": "(9) Tarla sayfası geçmişinde ilaçlama kartının tarihi büyük yazıda satırından büyüktü (bekçi #1429 notu 1 ve 2): PR #1477 birleşti (2b8fb773). Bekçi 1. tur ONAY; CI 11/11, Codex temiz. 320 px %200'de tarih 28 → 25,6 px, Güneş %200'de 31,5 → 25,6 px; %100 ve %112,5 main ile aynı. Bekçi #1464 notu 1 kod değişmeden kapandı (yalnız Chromium, çizimden sonra yazı boyu değişince; WebKit ölçülmedi).",
-        "pr": 1477
-      }
+        "sonuc": "(10) «Ρυθμίσεις και σύνδεση» ekranında çiftlik kodu sığarsa alta inmesin (ölçümle yerleşim, codeFit.ts): PR #1479 açık, birleşmedi. Bekçi 1. tur RED (d50d3621: geniş kodla kart 370–374 / 408–415 px'te +17,6/+19 px büyüyordu), 2. tur RED (581ec38d: yedek geri yüklemede kod değişince yeniden ölçülmüyor, kod kartın 23,8 px dışına taşıyordu; px tabloları yanlıştı; Codex P2 aynı). İkinci düzeltme fd0ed43c (head 75d00702 = fd0ed43c + main birleştirmesi): CI 11/11, Codex temiz; bekçi 3. çağrıda kurallar.md:27 gereği karar vermedi. Bora 2026-12-29: üçüncü çağrı yok (emir §0.5), madde engelli.",
+        "pr": 1479
+      },
+      "not": "2026-12-29 (sağ kol kaydı): ENGELLİ. Bekçi iki kez RED verdi (#1479 d50d3621, 581ec38d); Bora'nın 2026-12-29 yazılı emri §0.5, aynen: «en fazla iki düzeltme, üçüncüde engelli ve bağımsız işe geç.» Bu, 2026-12-27'de sorulan «bekçi #1479'a bir kez daha baksın mı?» sorusunun cevabı: hayır. #1479 birleşmez (sağ kol kapatır). Kod düzeltmesi dalda duruyor (fd0ed43c, head 75d00702); ancak YENİ, ayrı denetlenen bir iş olarak geri dönebilir. baslik'taki öbür açık parçalar (ör. «Καυκαλήθρα» düzeni, Bora kararı bekliyor; bekçi #1468 notu 4) bu madde engelli olduğu için alınmaz; sağ kol onları gerekirse ayrı maddeye böler."
     },
     {
       "id": "hata-182",
@@ -6873,6 +6874,28 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-187e",
+      "baslik": "[Küçük görünüm hatası, bekçi #1479 1. tur notu 3; main'de de var] «Ρυθμίσεις και σύνδεση» ekranında oturum açıkken 430 px'te e-posta adresi ile «Κωδικός» etiketi bitişik görünüyor («bora@example.orgΚωδικός»): arada boşluk ya da satır sonu yok. Önce kırmızı test (430 px, dört dil, %100 ve %112,5); %100 ve %112,5'te diğer elemanlar main ile aynı px; yeni metin yok.",
+      "kaynak": "bekçi #1479 1. tur notu 3 (2026-12-27); birleşmemiş kayıt PR'ları #1480/#1488'den 2026-12-29'da taşındı",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "hata-187f",
+      "baslik": "[Test güvenilirliği / CI bakımı, bekçi #1479 3. çağrı] (1) [KAPANDI, #1484/#1486: e2e önce 6, sonra 8 parçaya bölündü, süre sınırı 20 dk aynı] CI e2e 3/5 parçası 20 dakika sınırının dibinde: #1479'da altı koşunun üçü (fd0ed43c'de üç denemenin ikisi) yaklaşık 1203 sn'de iptal oldu, geçen koşuda testler 15,2 dk; main'de aynı parça 14,6–18,7 dk. (2) e2e 5/5 bir kez teste ait olmayan «route.fetch: Request context disposed» hatasıyla düştü (315 geçti, live-job-cycle koşmadı); olası kaynak app/tests/e2e/helpers/mock-server.ts:30'da kapanan sayfada kalan istek (kanıtlanmadı). Nedeni bul ve düzelt; hiçbir test atlanmaz, karantinaya alınmaz, beklenti gevşetilmez.",
+      "kaynak": "bekçi #1479 3. çağrı notu 3 ve CI yeniden koşuları (2026-12-27); birleşmemiş kayıt PR'ları #1480/#1488'den 2026-12-29'da taşındı",
+      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
@@ -7252,7 +7275,8 @@
     "2026-12-27 · hata-182 #1481 (Bora, tekrar; yönetici 20261227-2106): main'in kendisi de e2e 3. parçada 20 dk sınırına 57 sn kaldı (a4f531d: 19 dk 3 sn). Öneri: q-3g gibi bir CI bakım maddesi (6 parça ya da 25 dk sınır; hiçbir test atlanmaz). Onay verilene dek #1481 ve test ekleyen her PR birleşemez; main de her an kırmızıya dönebilir. [KAPANDI 2026-12-28: bakim-1228b #1486 e2e'yi 8 parçaya böldü; #1481 yeşil CI ile birleşti, 7242dcbc]",
     "2026-12-28 · yönetici 20261228-0005: main 3. parça süre sınırında kırmızıya döndüğü için YONETICI §4 adım 1 ile e2e 6 parçaya bölündü (#1484, birleşti). Önceki sorunun (a) kısmı böylece yapıldı; (b) süre sınırını 25 dk'ya çıkarmak hâlâ Bora'nın kararı (şimdilik gerek görünmüyor: en uzun parça 16 dk 29 sn).",
     "2026-12-28 · Haftalık denetim (yönetici 20261228-0906, YONETICI «Weekly audit» adım 1–3; REPORT.md «2026-12-28 11:10 Atina» bölümü): 8 Aralık'tan beri yazılan dersler okundu (geliştirme 139, bekçi 183). 11 yeni kural adayı (N1–N7, M1, P1–P3) için Bora «kurala ekle / defterde kalsın / sil» desin; 30 Kasım (#779) ve 7 Aralık tabloları hâlâ cevapsız. kurallar.md ve defter.md onaydan önce değişmez.",
-    "2026-12-29 · hata-187c / #1499 (Bora): geri-al bildirimi büyük yazıda artık sınırsız büyümüyor (320 px'te yaklaşık %130–140'tan sonra aynı boyda kalıyor; ekranı 5 saniye örtmesin diye). Bu, D15'teki «telefonun büyük yazı ayarı her yazıyı büyütür» kararından sapma. Soru: bildirimde bu tavan kabul mü, yoksa yazı büyüsün ve bildirim yüksek kalsın mı? Raporda soruldu."
+    "2026-12-29 · hata-187c / #1499 (Bora): geri-al bildirimi büyük yazıda artık sınırsız büyümüyor (320 px'te yaklaşık %130–140'tan sonra aynı boyda kalıyor; ekranı 5 saniye örtmesin diye). Bu, D15'teki «telefonun büyük yazı ayarı her yazıyı büyütür» kararından sapma. Soru: bildirimde bu tavan kabul mü, yoksa yazı büyüsün ve bildirim yüksek kalsın mı? Raporda soruldu.",
+    "2026-12-29 · Bora'nın yazılı emri («ALONI 24 saat yoğun ürün geliştirme emri», sohbete eklenen dosya; kapsamını Bora onayladı) 2026-12-27/28'de sorulan iki soruyu cevaplıyor. (1) «Bekçi #1479'a bir kez daha (3. çağrı) baksın mı, yoksa PR kapansın mı?» → üçüncü çağrı YOK. Emir §0.5, aynen: «Bekçi RED sebepleri birebir takıma; en fazla iki düzeltme, üçüncüde engelli ve bağımsız işe geç.» hata-181h engelli, #1479 birleşmez (sağ kol kapatır); kod düzeltmesi (fd0ed43c, head 75d00702) ancak yeni, ayrı denetlenen bir iş olarak dönebilir. Aynı nedenle kayıt PR'ları #1480 ve #1488 (ikisi de iki RED) ile vt spec/kuyruk PR'ları #1489 (iki RED) ve #1490 (1. tur RED, 2. tur ONAY; aşağıdaki geçersiz okumaya dayanıyor) birleşmedi ve kapalı; #1480/#1488'in hâlâ geçerli kayıtları (bekçi sayacı, defter dersleri, hata-187e, hata-187f) 2026-12-29 kayıt PR'ına taşındı, #1488'in 2026-12-28 «tam yetki» okumaları taşınmadı. (2) Görsel onay: emir §0.6, aynen: «Görsel değişiklikleri önce mevcut preview prosedürüyle göster; gorsel_onay olmadan merge etme, max 3 açık preview.» ve «Prompt yeni görsel tasarım için otomatik merge izni değildir.» Sağ kolun 2026-12-28 okuması («görsel onay bekçiye devredildi», yalnız birleşmemiş #1488'de yazılıydı) GEÇERSİZ; ekran PR'ları YONETICI «Preview» ile Bora'nın gorsel_onay'ını bekler. docs/design/hedef-2026-12-14/ çizimleri görsel hedef olarak kalır. AÇIK kalan Bora soruları (emir bunları cevaplamıyor): rk-1 Σήμερα'daki büyük «Νέος ψεκασμός» düğmesi çizimdeki gibi kalksın mı (cevaba kadar 2026-12-24 «Seçenek b»: kalır); selam ve başlık çizimdeki «Καλημέρα, Bora» / «Τι κάνουμε σήμερα» olsun mu (cevaba kadar 2026-12-22 seçimi «Καλημέρα» / «Σημερινές δουλειές»); «ΚΟΠΗ ΣΗΜΕΡΑ» çipi büyük harfle mi (açık; mevcut greek-register testi CSS büyük harfi yasaklıyor); haftalık denetim kural adayı tabloları (30 Kasım, 7 Aralık, 28 Aralık); geri-al bildiriminde yazı boyu tavanı (hata-187c, 2026-12-29 satırı). #1428 (rk-1 4d-1), #1451 (hata-181f) ve #1453 (hata-181g) için «bir düzeltme turu daha mı?» soruları bu kayıtta değiştirilmedi (bora-bekliyor); §0.5 bunlara da uygulanırsa engelli olurlar, kararı sağ kol verir."
   ],
   "gunluk": {
     "tarih": "2026-12-29",
@@ -7264,7 +7288,7 @@
     "is": "tasarım incelemesi (yönetici 20261229-1206)",
     "sonuc": "§4 adım 1: main yeşil (f468929, 14 kontrol). Adım 2: simdi boş; gorsel_onay ile bekleyen açık önizleme yok (rk-1'in #1426'sı açık değil). Günün tasarım incelemesi yapıldı: son 24 saatte birleşen #1494 (hata-183) ve #1499 (hata-187c) ekranları 375 px Demo sezonunda yerelde Chromium ile çekildi, PR resimleriyle uyuşuyor. Sıra değişmedi. Günlük sınır 4/4: kod işi yok. Zincir yok (izin 2026-12-01'de bitti)."
   },
-  "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
+  "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night». Ek (Bora 29 Aralık 2026, yazılı emir «ALONI 24 saat yoğun ürün geliştirme emri» §0.2, aynen: «bu talimatı, başlangıçtan itibaren 24 saatlik geçici yoğun modda, günlük sabit iş sayısı sınırının kaldırılması için Bora'nın açık, süreli kararı olarak kayda geçir. Anayasa ve takım kurallarını değiştirme.» … «24 saatin sonunda normal sınıra dön.»): 2026-12-29 16:12 → 2026-12-30 16:12 Atina arası günlük sabit kod işi sınırı (4) yok; onaylı iş kaldıkça her koşu zincirle biter. Pencerede başlayan işler 30 Aralık sınırına sayılmaz, 30 Aralık sayımı 16:12'de başlar (bu sıfırlama sağ kolun seçimi). Gece kotasından farkı: önizlemeler gevşemez (gorsel_onay olmadan birleşme yok, en çok 3 açık önizleme; emir §0.6). Aynı kalanlar: anayasa, takım kuralları, güvenlik kuralları, tek runner ve lock/aloni (her koşu sonunda bırakılır), bekçi en fazla iki düzeltme turu, sonra engelli (emir §0.5). 2026-12-30 16:12'den sonra sınır 4, zamanlayıcı 3 saatte bir. Kurallar: YONETICI.md «Intensive day».",
   "erteleme_pe1": {
     "tarih": "2026-12-01",
     "neden": "pe-1: Bora yeni yön verdi (özellikten önce kullanılabilirlik). Rapor ve Bora'nın onaylayacağı yeni öncelik listesi gelene dek bekler; iptal değil, yeniden sıralanacak.",
