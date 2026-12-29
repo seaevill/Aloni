@@ -23,6 +23,22 @@
       "gosterim": false
     },
     {
+      "id": "al-08a",
+      "baslik": "[P0, bilinmeyen ≠ 0] «Συγκομιδή στην αποθήκη» (app/src/ui/StoreStock.tsx) varış ve çıkış ayarlarını ve job_harvest tablosunu okurken hatayı yakalamıyordu: okunamayınca blok «depoda bir şey yok» diyebiliyor, deponun tamamını kalan gösterebiliyor ya da boş kalabiliyordu (Bora emri 2026-12-29 §2: bilinmeyen 0 değildir, okunamayan serbest değildir). Düzeltme: bu üç okumadan biri başarısız olursa blok ve pencere sayı yerine mevcut «άγνωστο» metnini gösterir. Önce kırmızı test. Yeni metin yok, düzen değişmez. Aynı ayarları okuyan LoadsBoard.tsx ve TomorrowSheet.tsx kapsam dışı (ayrı madde). ≤450 satır.",
+      "kaynak": "Bora emri 2026-12-29 §2 (AL-08/11); bağımsız denetim 2026-12-29",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "gosterim": false,
+      "durum": "pr-acik",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-29",
+        "sonuc": "Kod PR'ı #1509 açık (head 4a8ef357); bekçi ve CI bekleniyor.",
+        "pr": 1509
+      }
+    },
+    {
       "id": "bakim-1228b",
       "baslik": "Bakım: main yine kırmızı (47da72b, yalnız kayıt dosyaları değişmişti) — 6 parçaya bölündükten sonra da e2e (shard 3/6) 20 dakikalık iş sınırında iptal oldu (01:10:38Z; 291 testin 266'sı bitmişti, düşen test yok). Aynı kodla af6fd2c'de aynı parça 16 dk 52 sn sürdü; diğer 5 parça 8–14 dk. Kök neden: Playwright parçaları test sayısına göre böler (fullyParallel kapalı → dosya grupları), süreye göre değil; 3. parça, alfabetik sırada art arda gelen ağır büyük-yazı testlerini (hata-181h-*-200, hata-18x; test başına 10–27 sn) topluyor, koşucu hızındaki ±3 dk oynama da sınırı aşırıyor. Düzeltme: e2e parça sayısını 6'dan 8'e çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total; tests/unit/ci-e2e-shards.test.ts en az 8), böylece parça başına ~210 test. Süre sınırı (20 dk) değişmez — 25 dk sorusu (b) Bora'da. Belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği kullanılmaz. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır. hata-182 #1481 bunu bekliyor.",
       "kaynak": "Yönetici 20261228-0305: CI run 52197791187, iş 161412368259 (e2e 3/6, «The operation was canceled» 01:10:38Z). Önceki: bakim-1228 #1484 (3. parça 16:29 ve 16:52, pay 3 dk).",
@@ -7110,6 +7126,11 @@
       "id": "bakim-1228b",
       "baslik": "Bakım: main yine kırmızı (e2e 3/6 süre sınırında iptal) — e2e 6 yerine 8 parça; hiçbir test atlanmadı",
       "pr": 1486
+    },
+    {
+      "id": "al-01a",
+      "baslik": "[P0, güvenlik anlamı] Ürün sayfasındaki «Για κοπή» sayısı Σήμερα'nın kesim listesiyle aynı kurala bağlandı (bitmiş ve büyümeyen ekim, bekleyen/bilinmeyen bekleme ve yeniden giriş yasaklı tarla sayılmaz; okunamayan tablo «άγνωστο»). Bora emri 2026-12-29 §2, bağımsız denetim AL-01.",
+      "pr": 1506
     }
   ],
   "bekleyen_kararlar": [
