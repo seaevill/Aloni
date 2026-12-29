@@ -7,36 +7,16 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "al-07a",
-      "baslik": "[P0, veri doğruluğu, yalnız Demo] Klasik Demo'da tarlanın alanı var ama verim satırı «άγνωστο» diyor (bağımsız denetim 2026-12-29 AL-07: Μεσαίο Χωράφι 8 στρ., 20 kasa). Neden: reference/prototype/data.json alanları sayı olarak tutuyor, app/src/db/import-demo.ts bunları olduğu gibi yazıyor; app/src/summary/parcel-yield.ts:8 yalnız metin okuyor. Telefonun sözleşmesi ondalık metin: gerçek çiftlik verisini app/src/repo/from-server.ts:55 `decimalText` ile metne çeviriyor. Düzeltme: importDemo, from-server.ts ile aynı kuralla, üst düzey `*_str` ve `*_str_treated` sayı alanlarını `decimalText` ile metne çevirir; demo-extra satırları dahil (import-demo.ts:92; demo-extra.ts:115 ve :120 `area_str_treated`). İç içe etiket verisine (ör. products.registered[].dose_per_str) dokunulmaz (güvenlik kuralı 1). Gerçek çiftlik yolu değişmez (güvenlik kuralı 4); yuvarlama yok; geçersiz ya da eksik alan yine bilinmiyor. Önce kırmızı test (her iki Demo'da üst düzey `*_str` ve `*_str_treated` alanları metin; 20 kasa / 8 στρ. = 2,5 yalnız örnek test). Yeni metin yok, düzen değişmez; Demo'da «άγνωστο» yerine sayı görünür (veri hatası düzeltmesi). ≤450 satır.",
-      "kaynak": "Bağımsız denetim 2026-12-29 AL-07",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "durum": "pr-acik",
-      "deneme": 0,
-      "son_deneme": {
-        "tarih": "2026-12-29",
-        "sonuc": "Kod PR'ı #1507 açık (head 430c8bc8); bekçi ve CI bekleniyor. Kuyruk kaydı #1508.",
-        "pr": 1507
-      },
-      "gosterim": false
-    },
-    {
-      "id": "al-08a",
-      "baslik": "[P0, bilinmeyen ≠ 0] «Συγκομιδή στην αποθήκη» (app/src/ui/StoreStock.tsx) iki ayar kaydını (stock/destination.ts, stock/store-out.ts) hata yakalamadan okuyordu; job_harvest, plantings ve crops okumalarının hatasını useRows yakalayıp `failed` yazıyor ama StoreStock.tsx bu bayrağa bakmıyordu. Okunamayınca blok «depoda bir şey yok» diyebiliyor, deponun tamamını kalan gösterebiliyor ya da boş kalabiliyordu (Bora emri 2026-12-29 §2: bilinmeyen 0 değildir, okunamayan serbest değildir). Düzeltme: bu beş okumadan biri başarısız olursa blok ve pencere sayı yerine mevcut «άγνωστο» metnini gösterir. Önce kırmızı test. Yeni metin yok, düzen değişmez. Aynı ayarları okuyan LoadsBoard.tsx ve TomorrowSheet.tsx kapsam dışı (ayrı madde). ≤450 satır.",
-      "kaynak": "Bora emri 2026-12-29 §2 (AL-08/11); bağımsız denetim 2026-12-29",
+      "id": "hata-188",
+      "baslik": "[P0 takibi, güvenlik anlamı; bekçi kuyruk notu #1505] Ürün sayfasındaki «Για κοπή: n από m» satırında m, arşivlenmiş tarladaki ekimleri de sayıyor. Neden: arşivleme tarlaya `deleted_at` yazar (app/src/parcels/parcel.ts `archived`), ekime dokunmaz; app/src/ui/CropDetail.tsx m'yi yalnız ekimin `deleted_at` alanına bakarak sayar; n ise `cutToday`'den gelir ve silinmiş tarlaları atlar. Düzeltme: m de silinmiş (arşivlenmiş) tarlanın ekimlerini saymaz. Arşiv düğmesi yalnız gerçek çiftlikte. Önce kırmızı test (arşivlenmiş tarlada bir ekim: «1 από 2» yerine «1 από 1»). Yeni metin yok, düzen değişmez. ≤450 satır.",
+      "kaynak": "Bekçi #1505 2. tur notu 1; Bora emri 2026-12-29 §2 (AL-01 takibi)",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "gosterim": false,
-      "durum": "pr-acik",
-      "deneme": 1,
-      "son_deneme": {
-        "tarih": "2026-12-29",
-        "sonuc": "Kod PR'ı #1509 açık (head 4a8ef357); bekçi ve CI bekleniyor.",
-        "pr": 1509
-      }
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     },
     {
       "id": "bakim-1228b",
@@ -7131,6 +7111,16 @@
       "id": "al-01a",
       "baslik": "[P0, güvenlik anlamı] Ürün sayfasındaki «Για κοπή» sayısı Σήμερα'nın kesim listesiyle aynı kurala bağlandı (bitmiş ve büyümeyen ekim, bekleyen/bilinmeyen bekleme ve yeniden giriş yasaklı tarla sayılmaz; okunamayan tablo «άγνωστο»). Bora emri 2026-12-29 §2, bağımsız denetim AL-01.",
       "pr": 1506
+    },
+    {
+      "id": "al-07a",
+      "baslik": "[P0, veri doğruluğu, yalnız Demo] Klasik Demo'da tarlanın alanı var ama verim satırı «άγνωστο» diyor (bağımsız denetim 2026-12-29 AL-07: Μεσαίο Χωράφι 8 στρ., 2…",
+      "pr": 1507
+    },
+    {
+      "id": "al-08a",
+      "baslik": "[P0, bilinmeyen ≠ 0] «Συγκομιδή στην αποθήκη» (app/src/ui/StoreStock.tsx) iki ayar kaydını (stock/destination.ts, stock/store-out.ts) hata yakalamadan okuyordu;…",
+      "pr": 1509
     }
   ],
   "bekleyen_kararlar": [

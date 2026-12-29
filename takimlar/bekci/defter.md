@@ -507,3 +507,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 (#1506) Bir ekranın güvenlik cümlesini düzelten PR'da aynı yardımcıyı (`waitLine`) çağıran bütün ekranları ara; yeni argümanı almayan çağıran aynı çelişkiyi taşımaya devam eder ve «bilinen boşluklar» listesinde de unutulabilir.
 - 2026-12-29 (#1507) Veri biçimi düzelten PR'da içe aktarılan bütün tabloları önce ve sonra döküp alan alan karşılaştır: yalnız hedef alanların türünün değiştiği, hiçbir değerin kaymadığı tek koşuda kanıtlanır.
 - 2026-12-29 (#1510) «Hata yakalanmıyordu» diyen kuyruk cümlesini okuma yardımcısının kendisini açarak sına: `useRows` hatayı yakalayıp `failed` yazar, kusur çoğu zaman çağıranın o bayrağa bakmamasıdır.
+- 2026-12-29 (#1510, 2. tur) "Aynı veriyi okuyan X ve Y kapsam dışı" diyen kuyruk cümlesinde okuma işlevinin bütün çağıranlarını grep'le; listede olmayan çağıranı sonraki maddeye not olarak yaz.
+- 2026-12-29 (#1509) Kırmızı test yeni bir test kimliğini bekliyorsa «main'de düştü» tek başına kanıt değildir: o beklentiyi geçici kopyada kaldırıp main'in ekrana gerçekten yanlış sayı ya da «boş» yazdığını metinden oku.
