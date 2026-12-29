@@ -7,9 +7,9 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "hata-190",
-      "baslik": "[P0 takibi, bilinmeyen ≠ 0; bekçi #1509/#1510 notları; HİPOTEZ] al-08a'nın kapsam dışı bıraktığı okumalar: app/src/ui/LoadsBoard.tsx ve TomorrowSheet.tsx `loadOrders`, `loadDestinations` ve `loadOuts`'u; HarvestHistory.tsx ve TodayDone.tsx `loadDestinations`'ı hata yakalamadan okuyor. Okuma reddedilirse bu ekranların ne gösterdiği henüz ölçülmedi. Önce kırmızı test: her okuma reddedilince ekran sayı, 0, «boş» ya da eski veri yerine mevcut «άγνωστο» metnini gösterir (StoreStock.tsx'teki al-08a çözümüyle aynı yol). Hipotez kırmızı çıkmazsa düzeltme yazılmaz, sonuç kayda geçer. Yeni metin yok, düzen değişmez. Büyükse ekran başına bölünür (her PR ≤450 satır).",
-      "kaynak": "Bekçi #1509 notu 5, #1510 2. tur notu 1; Bora emri 2026-12-29 §2 (AL-08/11)",
+      "id": "hata-191",
+      "baslik": "[P0 takibi, güvenlik anlamı; bekçi #1514 notları 1 ve 3] app/src/ui/waitLine.ts, çağıranın verdiği o günün REI satırını yalnız serbest (`free`) dalında yazıyor; `planned`, `running` (beklemesi süren) ve bilinmeyen dallarında REI argümanı kullanılmıyor. Böylece Χωράφια listesinde (Parcels.tsx) ve ürün sayfası ekim satırlarında (CropPlantings.tsx) bekleme sürerken daha geç biten bir yeniden giriş süresi ya da yalnız planlı ekimi olan tarlanın REI'si satırda görünmez. Düzeltme: REI verildiyse her dalda mevcut metinle satıra eklenir (yeni metin yok, düzen değişmez). Önce kırmızı test, iki ekimle: beklemesi süren ekim + aynı tarlada başka bir ekimden gelen daha geç biten REI; yalnız planlı (ilaçlanmış) ekimli tarla + REI. Serbest dalda REI «serbest» metninin yerine geçmeye devam eder. Bilinmeyen REI'nin ertesi gün kaybolması (Σήμερα kuralı) bu işin dışında, ayrı soru. ≤450 satır.",
+      "kaynak": "Bekçi #1514 notları 1 ve 3; Bora emri 2026-12-29 §2 (REI/PHI tüm ekranlarda tutarlı)",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -19,9 +19,9 @@
       "son_deneme": null
     },
     {
-      "id": "hata-191",
-      "baslik": "[P0 takibi, güvenlik anlamı; bekçi #1514 notları 1 ve 3] app/src/ui/waitLine.ts, çağıranın verdiği o günün REI satırını yalnız serbest (`free`) dalında yazıyor; `planned`, `running` (beklemesi süren) ve bilinmeyen dallarında REI argümanı kullanılmıyor. Böylece Χωράφια listesinde (Parcels.tsx) ve ürün sayfası ekim satırlarında (CropPlantings.tsx) bekleme sürerken daha geç biten bir yeniden giriş süresi ya da yalnız planlı ekimi olan tarlanın REI'si satırda görünmez. Düzeltme: REI verildiyse her dalda mevcut metinle satıra eklenir (yeni metin yok, düzen değişmez). Önce kırmızı test, iki ekimle: beklemesi süren ekim + aynı tarlada başka bir ekimden gelen daha geç biten REI; yalnız planlı (ilaçlanmış) ekimli tarla + REI. Serbest dalda REI «serbest» metninin yerine geçmeye devam eder. Bilinmeyen REI'nin ertesi gün kaybolması (Σήμερα kuralı) bu işin dışında, ayrı soru. ≤450 satır.",
-      "kaynak": "Bekçi #1514 notları 1 ve 3; Bora emri 2026-12-29 §2 (REI/PHI tüm ekranlarda tutarlı)",
+      "id": "hata-192",
+      "baslik": "[P0 takibi, bilinmeyen ≠ 0; bekçi #1516 notu 7; HİPOTEZ] app/src/ui/Customers.tsx `reload` içinde `loadOrders`'ı hata yakalamadan okuyor (hata-190'ın kapsamına girmedi). Okuma reddedilirse müşteri ekranının ne gösterdiği henüz ölçülmedi. Önce kırmızı test (okuma reddi enjekte edilir; hata-190'ın testindeki yol): ekran sayı, 0, «boş» ya da eski veri yerine mevcut «άγνωστο» metnini gösterir. Hipotez kırmızı çıkmazsa düzeltme yazılmaz, sonuç kayda geçer. Yeni metin yok, düzen değişmez. Kesim kartındaki sipariş etiketinin (CutCardOrders.tsx) siparişler okunamayınca kaybolması bu işin dışında: görünen bir değişiklik olduğu için ayrı önizleme işi. ≤450 satır.",
+      "kaynak": "Bekçi #1516 notu 7; Bora emri 2026-12-29 §2 (AL-08/11)",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2 (P0)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
@@ -7143,6 +7143,11 @@
       "id": "hata-189",
       "baslik": "«Χωράφια» listesinin bekleme satırı o günün yeniden giriş (REI) satırını `waitLine`'a geçiriyor; REI'li tarla artık «Κοπή: δεν υπάρχει καταγεγραμμένη αναμονή» demiyor.",
       "pr": 1514
+    },
+    {
+      "id": "hata-190",
+      "baslik": "LoadsBoard, TomorrowSheet, HarvestHistory, TodayDone (Σήμερα «Τι έγινε σήμερα») ve Orders.tsx okumaları reddedilince eski ya da sayılı metin yerine mevcut «άγνωστο» gösteriyor; yüklemeler okunamazsa «Φορτώθηκε» pasif.",
+      "pr": 1516
     }
   ],
   "bekleyen_kararlar": [
