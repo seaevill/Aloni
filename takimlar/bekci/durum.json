@@ -5,10 +5,10 @@
     "pr": "1531",
     "sha": "908a2c34be81e47a3bb4e5a72122c20f3944615d",
     "takim": "aloni-gelistirme (hata-197)",
-    "karar": "ONAY (1. tur); birleşti (3dfd12ac). Sayaca ayrıca eklenen: #1530 ONAY (feaab168), #1532 ONAY (2d456753)."
+    "karar": "ONAY (1. tur); birleşti (3dfd12ac). Sayaca ayrıca eklenen: #1530 ONAY (feaab168), #1532 ONAY (2d456753). Bu PR'ın 1. turu: RED (a9fbc23a), sayaca eklendi."
   },
   "denetim_sayaci": {
     "onay": 617,
-    "red": 116
+    "red": 117
   }
 }

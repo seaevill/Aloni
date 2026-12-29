@@ -8,15 +8,16 @@
   "sirada": [
     {
       "id": "hata-198",
-      "baslik": "[Yanlış «kaydedilmedi»; bekçi #1528 notu 3, #1531 notu 3; hata-197'nin düzeltme/iptal yolu] Πελάτες → müşteri sayfası, sunucu modunda bir siparişi düzeltme ya da iptal: app/src/ui/Customers.tsx `correct` ve `cancel` `await put(db, 'customer_orders', b.row, 'update')` çağırır; `put` yazma bittikten sonra da reddedebilir (hata-193). O zaman değişiklik yazılmış olduğu halde ekran başarısız gösterebilir. Bu kod okumasıdır, henüz testle doğrulanmadı: önce kırmızı test (sunucu modu, yazma sonrası ret); hipotez çürürse kayda öyle yazılır. Düzeltme hata-193/197 yoluyla (satır geri okunur, alanlar eşleşiyorsa yazılmış sayılır); gerçek ret yine başarısız der. Yeni metin yok, düzen değişmez. ≤450 satır.",
-      "kaynak": "Bekçi #1528 notu 3, #1531 notu 3; hata-197 (#1531) çözümü",
+      "baslik": "[Yanlış «kaydedilmedi»; bekçi #1528 notu 3, #1531 notu 2; hata-197'nin düzeltme/iptal yolu] Πελάτες → müşteri sayfası, sunucu modunda bir siparişi düzeltme ya da iptal: app/src/ui/Customers.tsx `correct` ve `cancel` `await put(db, 'customer_orders', b.row, 'update')` çağırır; `put` yazma bittikten sonra da reddedebilir (hata-193). O zaman değişiklik yazılmış olduğu halde ekran başarısız gösterebilir. Bu kod okumasıdır, henüz testle doğrulanmadı: önce kırmızı test (sunucu modu, yazma sonrası ret); hipotez çürürse kayda öyle yazılır. Düzeltme hata-193/197 yoluyla (satır geri okunur, alanlar eşleşiyorsa yazılmış sayılır); gerçek ret yine başarısız der. Yeni metin yok, düzen değişmez. ≤450 satır.",
+      "kaynak": "Bekçi #1528 notu 3, #1531 notu 2; hata-197 (#1531) çözümü",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / offline-tekrar testleri)",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "gosterim": false,
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not_2026_12_29": "Bekçi #1531 notu 3 (koddan çıkarıldı, denenmedi): sipariş listesi okunamıyorken sayfadan çıkıp aynı siparişi yeniden yazmak ikinci bir satır oluşturabilir (ekran bu sırada «sipariş yok» değil hata metni gösterir). Bu işte kırmızı testle sınanır; doğrulanırsa ve sığmazsa ayrı madde açılır."
     },
     {
       "id": "bakim-1228b",
@@ -6900,7 +6901,7 @@
       "son_deneme": null
     },
     {
-      "id": "q-3e",
+      "id": "q-3i",
       "baslik": "[Test kararlılığı, izleme] q-3d (#1532) kapsamında ele alınmayan izleme listesi: hata-157-fab-touch.spec.ts:49 ve account-wipe-two-tabs-143m.spec.ts:20. Biri yeniden düşerse ya da bir işi engellerse ele alınır; test atlanmaz, gevşetilmez.",
       "kaynak": "q-3d notu (2026-12-13); bekçi #1532 notu",
       "onay": "Bora 2026-12-08 «Hepsini su saniyeden itibaren baslat yetki senin» (q-3d ile aynı)",
@@ -6910,7 +6911,7 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "not": "2026-12-13 (sağ kol, Bora'nın yetkisiyle): izleme listesine eklendi: (1) hata-157-fab-touch.spec.ts:49 (11 Aralık iki denemede düştü; 12 Aralık main kırmızı → bakim-1213 #1311 düzeltti, izleme sürer); (2) account-wipe-two-tabs-143m.spec.ts:20 (13 Aralık #1314'ün ilk koşusunda WebKit'te 60 sn zaman aşımı, diğer 431 test yeşil). Biri yeniden düşerse q-3d alınır."
+      "not": "2026-12-13 (sağ kol, Bora'nın yetkisiyle): izleme listesine eklendi: (1) hata-157-fab-touch.spec.ts:49 (11 Aralık iki denemede düştü; 12 Aralık main kırmızı → bakim-1213 #1311 düzeltti, izleme sürer); (2) account-wipe-two-tabs-143m.spec.ts:20 (13 Aralık #1314'ün ilk koşusunda WebKit'te 60 sn zaman aşımı, diğer 431 test yeşil). Biri yeniden düşerse q-3d alınır. 2026-12-29: q-3d #1532 ile bitti; bu izleme artık q-3i altında sürer (biri yeniden düşerse q-3i alınır)."
     }
   ],
   "biten": [
@@ -7174,7 +7175,7 @@
     },
     {
       "id": "q-3d",
-      "baslik": "Test kararlılığı: dört dokunuş `tapSettled` oldu; `settleLayout` ek 500 ms durağanlık, 10 sn tavan ve «did not settle» mesajı aldı; al-01a «every crop» testi satırları `toHaveCount` ile bekliyor; loads-farm-switch modülü önceden yüklüyor. Dört dokunuşun main'de düştüğü ve dv-34:22'nin nedeni kanıtlanmadı.",
+      "baslik": "Test kararlılığı: dört dokunuş ve dv-34:22 dokunuşu `tapSettled` oldu; `settleLayout` ek 500 ms durağanlık, 10 sn tavan ve «did not settle» mesajı aldı; al-01a «every crop» testi satırları `toHaveCount` ile bekliyor; loads-farm-switch modülü önceden yüklüyor. Dört dokunuşun main'de düştüğü ve dv-34:22'nin nedeni kanıtlanmadı.",
       "pr": 1532
     }
   ],
