@@ -12,6 +12,9 @@ import { put } from '../repo';
 import { Analyses } from './Analyses';
 import { parcelFreeCount, parcelWait } from '../summary/wait';
 import { instantOf } from '../spray/time';
+import { athensToday } from '../plantings/planting';
+import { reiByParcel, reiToday } from '../summary/rei';
+import { reiWhen } from './ReiLines';
 import { waitLine } from './waitLine';
 import { EditTrail } from './EditTrail';
 import { ParcelForm } from './ParcelForm';
@@ -51,6 +54,7 @@ export function Parcels() {
   const freeOf = (r: Row) => parcelFreeCount(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable);
   /** fields where every plantable planting is free to cut: the same count as the header line «Χωρίς αναμονή: N» */
   const freeParcels = live.filter((r) => { const f = freeOf(r); return f.total > 0 && f.free === f.total; }).length;
+  const reiOf = reiByParcel(reiToday(live, nowIso, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable || q.failed));   // hata-189: a row on a field with a re-entry line says that line, never «free» (hata-50)
   const archive = (r: Row) => { setTried(String(r.id)); return submit(async () => {
     await put(db, 'parcels', archived(r, new Date().toISOString()));
     dataVersion.value++;
@@ -69,6 +73,7 @@ export function Parcels() {
       {live.length > 0 && <RecordSearch query={query} onQuery={setQuery} empty={filtered.length === 0} />}
       {filtered.map((r) => {
         const wait = parcelWait(String(r.id), nowIso, plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable);
+        const rei = reiOf.get(String(r.id));
         const short = SHORT[wait.state];
         const fc = freeOf(r);
         const mixed = fc.free > 0 && fc.free < fc.total;     // «1 από 2 ελεύθερες»: some plantings are free, the field as a whole still waits (its tone and the line below say how)
@@ -80,7 +85,7 @@ export function Parcels() {
             <span class="parcel-card-text"><strong>{String(r.name)}</strong>{typeof r.area_str !== 'undefined' && <small>{formatArea(r.area_str as number | string)}</small>}{cropLine !== '' && <small data-testid="parcel-crops">{cropLine}</small>}<span class="parcel-sketch-state" data-testid="parcel-sketch-status"><Chip tone={short.tone}>{chipText}</Chip></span></span>
             <span aria-hidden="true" class="chev" />
           </button>
-          <small data-testid="parcel-wait">{waitLine(wait)}</small>
+          <small data-testid="parcel-wait">{waitLine(wait, rei && reiWhen(rei, t))}</small>
           <UnsyncedMark id={r.id} />
           {!demo && <button class="btn quiet" data-testid="parcel-archive" disabled={busy} onClick={() => void archive(r)}>{t('parcel.archive')}</button>}
           {tried === String(r.id) && <SaveFailed failed={failed} />}
