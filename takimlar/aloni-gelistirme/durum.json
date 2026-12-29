@@ -7,6 +7,162 @@
   "simdi": null,
   "sirada": [
     {
+      "id": "al-07a",
+      "baslik": "[P0, veri doğruluğu, Demo] Klasik Demo'da tarla alanı var ama verim «alan eksik» diyor (Μεσαίο Χωράφι: başlık 8 στρ., «Καταγεγραμμένη απόδοση χωραφιού: άγνωστο – το εμβαδόν του χωραφιού λείπει»). Kanıt: reference/prototype/data.json'da parcels.area_str sayı (8), plantings.area_str ve demo job_plantings.area_str_treated da sayı; importDemo (app/src/db/import-demo.ts:79-89) değeri olduğu gibi kopyalıyor; parcel-yield.ts:8 ve summary/crop-stats.ts:10 yalnız metin okuyor → no-area / unusable. Telefonun sözleşmesi «ondalık METİN» (repo/from-server.ts:12-14,55 sunucudan gelen sayıyı metne çevirir; gerçek çiftlik etkilenmiyor). Düzeltme: importDemo, `_str` / `_str_treated` ile biten sayı alanlarını from-server.ts'deki decimalText ile metne çevirir (tek yer; yuvarlama yok, geçersiz sayı = alan yok = bilinmiyor). Önce kırmızı test: (1) importDemo sonrası her iki Demo'da (klasik ve sezon) her `*_str` değeri string; (2) klasik Demo Μεσαίο Χωράφι: 20 kasa / 8 στρ. = 2,5 kasa/στρ. (yalnız örnek test, verim tahmini değil); (3) eksik/0/geçersiz alan ve okunamayan kasa yine «bilinmiyor»; (4) parcelWater ve crop-stats aynı veriyle. Su yalnız ölçülen m³; öneri yok. Güvenlik kuralları 1–5 (özellikle 4: değişiklik yalnız Demo içe aktarımında, gerçek çiftlik satırı yok). Yeni metin yok. ≤450 satır; hiçbir test gevşetilmez/atlanmaz.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-07",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "al-01a",
+      "baslik": "[P0, güvenlik anlamı] Ürün sayfasındaki «Για κοπή: n από m φυτεύσεις» sayısı Σήμερα'nın kesim listesiyle aynı kapsamı kullanmıyor: CropDetail.tsx:41 bekleme engeli olmayan HER canlı ekimi sayıyor (planned/finished dahil), cutlist.ts:39 yalnız growing/harvesting ekimi «χωρίς αναμονή» satırına alıyor. Düzeltme: ürün sayfası n'yi kesim listesinin kuralıyla sayar (planlanmış ya da bitmiş ekim asla «για κοπή» sayılmaz; bekleyen/bilinmeyen sayılmaz; okunamayan tablo = sayı yok, «άγνωστο»). Önce kırmızı test: aynı üründe bekleme engeli olmayan bir planned ve bir finished ekim → Σήμερα ve ürün sayfası aynı n; REI satırlı serbest ekim iki ekranda da serbest çizilmez (hata-50). Hasat kilidi değişmez; olgunluk/doz/etiket kararı yok (kural 1–3). Yeni metin yok, düzen değişmez. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-01 (AL-05 sayım kapsamı)",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "al-01c",
+      "baslik": "[P0, test; yalnız test, uygulama değişmez] Ekim kimliği ve bekleme durumu bütün ekranlarda tutarlı mı: aynı tarlada aynı üründen iki ekim (klasik Demo Μεσαίο Χωράφι: Ρόκα 1 = bilinmeyen bekleme, Ρόκα 2 = ψεκασμός yok). Σήμερα «Λίστα κοπής», ürün sayfası satırları, tarla sayfası satırları ve hasat formu çipleri her ekimi kendi ekim tarihi ve kendi durumuyla gösterir; bilinmeyen/bekleyen ekim hasat formunda kaydedilemez (kaçış denemeleri: «Κοπή» ile ön seçim kimliği, sheet adresine kimlik yazma, geri gidip başka ekime geçme, okunamayan tablo). Kırmızı çıkan her nokta ayrı `hata-*` maddesi olur (bu PR düzeltme içermez). Doz/etiket/olgunluk uydurma yok; kural 1–5. Yeni metin yok. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-01, AL-04",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "al-08a",
+      "baslik": "[P0, unknown ≠ 0; HİPOTEZ, önce kırmızı test] «Συγκομιδή στην αποθήκη» (StoreStock.tsx:24-26) varış ve çıkış kayıtlarını (stock/destination.ts:10, stock/store-out.ts:10, db.settings) hata yakalamadan okuyor: okunamazsa varış {} ve çıkış {} kalır → kasalar «άγνωστο – παλιά καταγραφή»ya düşer, blok «depoda bir şey yok» diyebilir ve çıkan 0 sayılıp «kalan» deponun tamamı görünür; job_harvest okunamazsa blok yalnız başlığını gösterir. Bitti sayılır: bu üç okuma başarısız olunca blok ve pencere sayı yerine mevcut «άγνωστο» metnini gösterir, 0 ya da «boş» demez; kırmızı test (Dexie settings.get / job_harvest okuma hatası) önce. Ayrılmış/sevk edilmiş/PHI bekleyen kasa kullanılabilir sayılmaz (op-3 değişmezleri a–c). Kırmızı çıkmazsa madde kanıtla kapanır. Yeni Yunanca metin gerekirse Bora'ya sorulur. Kural 1–5. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-08, AL-11 (P0 unknown ≠ 0)",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "al-04a",
+      "baslik": "[P0, ekim kimliği] Tarla sayfasındaki ekim satırı (ParcelDetail.tsx:88,123) ürünün genel sayfasına gidiyor; aynı tarladaki iki Ρόκα arasında yeniden seçim gerekiyor. Düzeltme: satır o tek ekimin mevcut sayfasını açar (registerSheet('planting'), PlantingById; openSheetFrom ile kapatınca aynı tarla sayfasına, aynı kaydırma yerine döner). Ürün genel sayfası Φυτά sekmesinden ayrı kalır. Önce kırmızı test: 8 Δεκ ve 19 Δεκ Ρόκα satırları farklı ekimi açar (başlık tarla, satır tarih/alan/durum), geri = aynı tarla ve scroll; doğrudan adres ve yeniden yükleme; yanlış ekime işlem yok. Yeni metin yok. Görsel değişiklik: önizleme, 375 px önce/sonra (320/390/430 de), gorsel_onay olmadan birleşmez. Kural 1–5. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-04",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "al-04b",
+      "baslik": "[P0, güvenlik önce; al-04a'dan sonra] Tek ekim sayfası (PlantingSheet.tsx:38-49) bekleme ve yeniden giriş durumunu hiç göstermiyor; büyük çizim ve gübre planı önde. Düzeltme: başlığın hemen altında o ekimin mevcut bekleme satırı (ürün sayfası CropPlantings'teki aynı metin: «Κοπή από: …», «άγνωστο … μπλοκαρισμένη», «δεν υπάρχει καταγεγραμμένη αναμονή») ve tarlada REI sürüyorsa Σήμερα'daki aynı ReiLines satırı; son ψεκασμός; çizim ve gübre planı altta. Okunamayan tablo = «άγνωστο», asla serbest. Önce kırmızı test (bilinmeyen, süren, serbest, REI, okunamayan). Yeni metin yok; yeni Yunanca gerekirse Bora'ya sorulur. Önizleme, 375 px önce/sonra; gorsel_onay. Kural 1–3 (PHI/REI kısaltılmaz, karar verilmez). ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-04 (AL-06 ekim satırı)",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "al-01b",
+      "baslik": "[P0, anlam] Ürün sayfasının sayı satırı «Για κοπή: 2 από 3» olgunluk sözü veriyormuş gibi okunuyor (10 günlük «Σε ανάπτυξη» roka sayılıyor); Σήμερα'daki açıklama («Χωρίς αναμονή. Αν είναι ώριμες, δεν το ξέρουμε.», ui.today.forCut.note) burada yok. Düzeltme: CropDetail sayı satırının altında aynı mevcut cümle; EN/TR çevirileri «Ready to cut» / «Kesime hazır» (ui.crop.status.cut, ui.week.eligible) mevcut sözlükteki «No waiting period» / «Beklemesi yok» anlamına çekilir. Yunanca anahtarlar DEĞİŞMEZ (Yunanca sözcük Bora'nın cevabına kadar, soru Q1). Önce kırmızı test (EN/TR metninde «Ready/hazır» yok; ürün sayfasında not var; Yunanca değişmedi). Önizleme 375 px önce/sonra; gorsel_onay. Kural 1–3. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-01",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §2",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "al-12a",
+      "baslik": "[P1, görev satırı] Σήμερα'daki gecikmiş/bugünkü iş satırında ilaçlama işinin türü yok («Πράσο · Ανατολικό · Ελένη · Πέμ 24 Δεκ»): Today.tsx:178-179 jobLine kindTitle'ı kullanıyor, kindTitle ψεκασμός için boş dönüyor (jobkind.ts). Düzeltme: satır fiille başlar (mevcut ui.job.kind.spray «Ψεκασμός» ve diğer tür anahtarları) + ürün · tarla · kişi · tarih; gecikme satırı aynı. Detayda mevcut izinli eylemler değişmez; uygulanmamış işe «tamamlandı» ya da ilaç önerisi yok; REI/PHI uyarısı korunur. Önce kırmızı test (her tür bir satır, gecikmiş 4 iş birbirinden ayırt edilir). Yeni metin yok. Önizleme 320/375 önce/sonra; gorsel_onay. lp-11 (#1325) ile çakışmaz (iş formu). Kural 1–5. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-12",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §3",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "al-06a",
+      "baslik": "[P1, tarla sayfası] Tarla sayfasında şematik çizim ve numaralı lejant ad/alan/durumdan önce geliyor (ParcelDetail.tsx:94-107). Düzeltme: üstte ad, alan, kesim durumu (detail-cut, detail-cut-mixed), REI satırı ve son ψεκασμός; «Ενδεικτικό σχέδιο» etiketli çizim bunların altında (aynı bileşenler, gerçek koordinat iddiası yok, yeni harita hizmeti yok). Önce kırmızı test: 375×667 ve 320×568, %100/%125 yazıda ad, alan ve engel ilk ekranda; çizim notu kalır. Yükseklik bütçeleri gevşemez. Yeni metin yok; zaman çizelgesi filtresi ve «συγκομιδή / κοπή-καθαρισμός» terimleri ayrı soru (Q3). Önizleme 320/375/390/430 önce/sonra; gorsel_onay. Kural 1–5. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-06",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §4",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "al-09a",
+      "baslik": "[P1, depo detayı] Ürün depo penceresinde üç satırın adı aynı: «Συγκομιδή στην αποθήκη» ×3 (StoreStock.tsx:72-74, SheetFact name={t('ui.store.title')}); asıl ad değerin içinde. Düzeltme: üç satır kendi adıyla (Αποθήκη / Απευθείας φόρτωση / άγνωστο – παλιά καταγραφή; Yunanca sözcükler aynen, yalnız ad-değer ayrılır), değer sayı. Depo 74, doğrudan sevk 0, bilinmeyen ayrı kalır; yaş «kontrol et» uyarısı, bozuldu/satılabilir kararı yok; kasa kg'a çevrilmez. Önce kırmızı test (erişilebilir adlar farklı ve doğru; değerler aynı). Yeni Yunanca gerekirse Bora'ya sorulur. Önizleme 375 px önce/sonra; gorsel_onay. #1291 (op-3e) ve #1336 (rk-2) bu satırlara dokunmuyor. Kural 1–5. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-09",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §5",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "al-10a",
+      "baslik": "[P1, erişilebilirlik; HİPOTEZ, önce kırmızı test] «Νέος ψεκασμός» adım başlıkları (h2.step, styles.css:18-20 CSS sayacı) ve doz kutusu (SprayForm.tsx:173 aria-labelledby=spray-dose-h): denetim erişilebilirlik ağacında bölüm numaralarını iki kez ve dozu adsız gördü. Bitti sayılır: Chromium ve WebKit'te getByRole ile doz kutusunun adı «Δόση» (sayı eki yok), her adım başlığı tek numara/ad; axe temiz. Kırmızı çıkmazsa madde kanıtla kapanır. Görünüm değişmez; doz değeri/biçimi değişmez (kural 1). rk-4 (#1335) ile aynı dosya: önce onun durumu kontrol edilir, açık dala bina edilmez. Yeni metin yok. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-10",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §6",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": false
+    },
+    {
+      "id": "al-13a",
+      "baslik": "[P1, girdi stoku] «Αποθήκη» (Stock.tsx) 17 ürünü kayıt sırasıyla listeliyor; negatif miktar, süresi geçmiş parti ve eksik ruhsat no kartları altta kalıyor (Haftalık rapor ayrıca iki süresi geçmiş uyarı veriyor). Düzeltme: mevcut uyarı rozetleri olan kartlar üstte (negatif → süresi geçmiş → eksik belge → diğerleri), sıra kararlı; tip filtreleri aynı çalışır; değerler ve ondalık birimler aynen. Önce kırmızı test. Yeni metin yok; «Αποθήκη» ile «Συγκομιδή στην αποθήκη» ad ayrımı ayrı soru (Q6); dv-17b'ye dokunmaz. Etiket/lot verisi uydurulmaz (kural 1). Önizleme 375 px önce/sonra; gorsel_onay. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-13",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §6",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
+      "id": "al-14a",
+      "baslik": "[P1, sahip → işçi kartı] Άλλα → Εργάτες → işçi kartı yalnız soyad/telefon gösteriyor; sahip o kişinin açık işlerini göremiyor. Düzeltme: kartta o işçiye atanmış gecikmiş ve bugünkü işler (JobsSheet'in mevcut satırı, mevcut başlık «Εργασίες»); satır mevcut iş penceresini açar. Yalnız sahip görür; müşteri, fiyat, başka işçinin özel verisi, konum yok; işçi ekranı değişmez. Önce kırmızı test (sahip görür; işçi rolünde kart açılmaz; Demo/gerçek çiftlik ayrımı; okunamayan iş tablosu = «άγνωστο»). Yeni Yunanca gerekirse Bora'ya sorulur. Önizleme 375 px önce/sonra; gorsel_onay. op-5 ve rk-3 ile çakışmaz (sahip tarafı). Kural 4–5. ≤450 satır.",
+      "kaynak": "Bağımsız denetim 2026-12-29 AL-14",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §7",
+      "sahip": "aloni-gelistirme",
+      "tur": "ozellik",
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null,
+      "gosterim": true
+    },
+    {
       "id": "bakim-1228b",
       "baslik": "Bakım: main yine kırmızı (47da72b, yalnız kayıt dosyaları değişmişti) — 6 parçaya bölündükten sonra da e2e (shard 3/6) 20 dakikalık iş sınırında iptal oldu (01:10:38Z; 291 testin 266'sı bitmişti, düşen test yok). Aynı kodla af6fd2c'de aynı parça 16 dk 52 sn sürdü; diğer 5 parça 8–14 dk. Kök neden: Playwright parçaları test sayısına göre böler (fullyParallel kapalı → dosya grupları), süreye göre değil; 3. parça, alfabetik sırada art arda gelen ağır büyük-yazı testlerini (hata-181h-*-200, hata-18x; test başına 10–27 sn) topluyor, koşucu hızındaki ±3 dk oynama da sınırı aşırıyor. Düzeltme: e2e parça sayısını 6'dan 8'e çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total; tests/unit/ci-e2e-shards.test.ts en az 8), böylece parça başına ~210 test. Süre sınırı (20 dk) değişmez — 25 dk sorusu (b) Bora'da. Belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği kullanılmaz. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır. hata-182 #1481 bunu bekliyor.",
       "kaynak": "Yönetici 20261228-0305: CI run 52197791187, iş 161412368259 (e2e 3/6, «The operation was canceled» 01:10:38Z). Önceki: bakim-1228 #1484 (3. parça 16:29 ve 16:52, pay 3 dk).",
@@ -176,7 +332,8 @@
       "durum": "calisiyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": false
+      "gosterim": false,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-16): ölçüm hangi Demo ile yapıldığını yazar: denetim KLASİK Demo'yu («Φόρτωση επίδειξης») gördü; sezon Demo'su yalnız Ρυθμίσεις'te. İkisinin ekranları farklı ve klasik Demo'nun tarihleri yükleme gününe sabit; baseline Demo türünü ve sabit Atina saatini kaydeder."
     },
     {
       "id": "ci-1",
@@ -231,7 +388,9 @@
       "yunanca_metin_onay": "Bora 2026-12-22 (sohbet, düğme cevabı, aynen): önce «Yazıları değiştir», sağ kolun önerilerinden sonra «Önerilerin hepsi». Onaylı metinler (el): (1) «Καλημέρα» (isimsiz selam; «Καλημέρα, Bora» yerine) (2) «Σημερινές δουλειές» («Τι κάνουμε σήμερα» yerine) (3) «Κίνδυνος ασθένειας» (aynı) (4) «Λίστα κοπής» (aynı) (5) «ελάχ. απόψε 1,5°» («απόψε 1,5°» yerine; sayı veriden gelir) (6) «φύλλα υγρά ~11 ώρες» («φύλλο υγρό ~11 ώρ.» yerine; sayı veriden gelir) (7) «Ενημερώστε τον πελάτη πριν την κοπή» («Πείτε το στον πελάτη πριν την κοπή» yerine) (8) «Γιατί;» (aynı) (9) dipnot «Οι κάρτες καιρού εμφανίζονται μόνο με κανόνες εγκεκριμένους από τον γεωπόνο» («…βγαίνουν μόνο με κανόνες που έχει εγκρίνει ο γεωπόνος» yerine). Bu onay yalnız metindir: hiçbir hava kuralını açmaz; 3, 5, 6 ve 9 imzasız [SET] kurallarla karar vermez, bildirim göndermez (CLAUDE.md güvenlik kuralı 3). tr/en karşılıkları geliştirici yazar, anlamı aynı tutar; Hintçe yok. || Bora 2026-12-22 (sağ kol iletti), aynen: «Çizimdeki gibi olsun» — ΚΟΠΗ ΣΗΜΕΡΑ kartı (hedef-2026-12-14/img/simera.png): çip «ΚΟΠΗ ΣΗΜΕΡΑ» + «{n} πελάτες»; başlık «{total} κλούβες · {free} από ελεύθερα χωράφια» (sayılar veriden, yarımlar ½); açıklama «{Crop} {qty} όχι σίγουρα: η {parcel} δεν έχει γνωστή αναμονή, στα {parcel} κανείς δεν μπαίνει έως {Day HH:MM}.» yalnız gerçek bekleme/bilinmeyen/REI verisinden, belirsiz yoksa cümle yazılmaz; düğmeler «Λίστα κοπής» (dolu) / «Καταγραφή» (çerçeveli). Son cümle çizimdeki değil, Bora'nın önceki seçimi: «Ενημερώστε τον πελάτη πριν την κοπή». Güvenlik kuralları değişmedi.",
       "not_2026_12_22": "2026-12-22: Bora (sohbet, aynen): «birde cloudflare üzerinden taslağı yüklemedin galiba yolladığın fotoğraf ve benim açtığım link ile hiç bir bağlantı yok». Sağ kol canlı siteyi (aloni.ormanbora.workers.dev, main ce8af75ab) 375 px'te Demo yükleyerek çekti ve çizimle yan yana koydu: yalnız üstteki koyu blok (başlık, tarih, Demo hapı, hava kutuları) çizime benziyor; altı hâlâ eski düzen («Άγνωστη αναμονή» kartı, ψεκασμός kayıt notu, iki büyük düğme, «Για κοπή σήμερα» 12 satırlık ekim listesi). Yeni telefonda ilk açılışta boş başlangıç ekranı çıkar; çizime benzeyen ekran ancak «Φόρτωση επίδειξης» ile görünür. Bora haklı. Sıradaki parça (öncelik): koyu bloğun altındaki eski düzen çizimdeki «Σημερινές δουλειές» kart listesine döner (ilk kart «ΚΟΠΗ ΣΗΜΕΡΑ» + «Λίστα κοπής» / «Καταγραφή»; sonra bekleme/REI ve hava kartları; dipnot). Kritik işlevler erişilebilir kalır (ψεκασμός ve συγκομιδή kaydı, αναμονή/REI uyarıları, «άγνωστο» durumları). Her parça birleşince sağ kol canlı siteden yeni yan yana resmi Bora'ya gönderir.",
       "not_2026_12_22b": "2026-12-22 sağ kol (Bora'nın 22 Aralık hedefine göre, bkz. not_2026_12_22): Sıradaki parçalar Σήμερα'nın kendisini değiştirir, arada durmadan. 4b: koyu bloğun altında «Σημερινές δουλειές» başlığı ve ilk kart «ΚΟΠΗ ΣΗΜΕΡΑ» + «Λίστα κοπής» (mevcut «Κοπή σήμερα» penceresini açar) / «Καταγραφή» (hasat formu) düğmeleri; uzun ekim satırları Σήμερα'dan kalkar ve yalnız «Λίστα κοπής» arkasında kalır. Bu Bora'nın kararıdır (çizim hedef); ayrıca sorulmaz. dv-29 ilk ekran sözleşmesi «ilk ekranda bir kesim satırı» yerine «ilk ekranda ΚΟΠΗ ΣΗΜΕΡΑ kartı, sayısıyla» olarak güncellenir (aynı bilgi, yeni yer; sağ kolun okuması). Satırları okuyan testler gerekirse birden çok PR'a bölünür (her PR ≤450 satır); geç kayıt rozeti, elle etiket kaynağı satırı ve bekleme açıklaması pencerede de olmalı. 4c: bekleme/REI ve hava kartları kart listesine; 4d: dipnot (onaylı metin 9) ve «Καλημέρα». Kartın başlık/açıklama cümleleri: Bora 2026-12-22 «Çizimdeki gibi olsun» dedi (yunanca_metin_onay); yalnız «{free} από ελεύθερα χωράφια» sayısının tanımı bekleyen_kararlar'da açık, cevaba kadar bu sayı gösterilmez.",
-      "not_2026_12_25": "2026-12-25 takım: kalan 4d parçaları Bora cevabı bekliyor (dipnot #1428: bekçi iki kez RED, bekleyen_kararlar; «Καλημέρα»nın yeri; «Σημερινές δουλειές» başlığı iki yükseklik bütçesini aşıyor, #1428 gövdesi). Bu yüzden sıradaki iş hata-186 alındı."
+      "not_2026_12_25": "2026-12-25 takım: kalan 4d parçaları Bora cevabı bekliyor (dipnot #1428: bekçi iki kez RED, bekleyen_kararlar; «Καλημέρα»nın yeri; «Σημερινές δουλειές» başlığı iki yükseklik bütçesini aşıyor, #1428 gövdesi). Bu yüzden sıradaki iş hata-186 alındı.",
+      "not_2026_12_29": "2026-12-29 (bekçi #1503 notu 1): Yukarıdaki gorsel_onay alanı (Bora 2026-12-15 «Arayüz için tam yetkiye sahipsin zaten» ve sağ kolun o günkü okuması) Bora'nın 2026-12-29 yazılı emri §0.6'ya göre artık birleşme izni SAYILMAZ: «gorsel_onay olmadan merge etme, max 3 açık preview», «Prompt yeni görsel tasarım için otomatik merge izni değildir.» rk-1'in her ekran PR'ı YONETICI «Preview» ile Bora'nın yeni gorsel_onay'ını bekler. Alan geçmiş kaydı olarak silinmedi. Taranan diğer dolu gorsel_onay alanları (dv-2, dv-11, pe-4) bitmiş işlerin tek PR onayları; açık maddede başka gorsel_onay yok.",
+      "not_2026_12_29b": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-02): AL-02 bu programın kendisi; yeni madde yok. Kabul ölçütü denetimden: PHI/REI/bilinmeyen riski 375×667 ve 320×568'de, %100 ve %125 yazıda ilk ekranda."
     },
     {
       "id": "hata-186",
@@ -487,7 +646,8 @@
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1336, #1339.",
-      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır."
+      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-08): aynı sayfadaki iki tarih denetimi («Σήμερα φεύγουν [Σήμερα|Αύριο]» ve «Αποστολή ανά πελάτη») ile sipariş→hazırlama→yükleme→sevk zinciri bu programda; yeni madde yok. Net formül Bora'da (Q8)."
     },
     {
       "id": "rk-3",
@@ -502,7 +662,8 @@
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1337.",
-      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır."
+      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-14): işçi tarafı ve RLS bu programda (SQL'i Bora uygular); sahip tarafındaki işçi kartı ayrı madde al-14a."
     },
     {
       "id": "rk-4",
@@ -517,7 +678,8 @@
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1335 (rk-4a #1333 birleşti: ölçüm ve bütçe, ekran değişmedi).",
-      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır."
+      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-10): akış bu programda; karışımda ikinci ürünün sıfırlanması ve başlangıç saatinin önceden doldurulmaması main'de zaten var (SprayForm.tsx:97, :52). Erişilebilir ad hipotezi ayrı madde al-10a."
     },
     {
       "id": "rk-5",
@@ -532,7 +694,8 @@
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1334.",
-      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır."
+      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-03): AL-03'ün istediği katlanmış ön seçim #1334'te (rk-5) zaten var; yeni AL-03 maddesi yok. #1334 ve #1435 (hata-166) ikisi de HarvestForm.tsx:145'e dokunuyor: birleşme sırası karar ister; #1334 bugünkü main'e taşınıp yeniden bekçi ve gorsel_onay (bekleyen_kararlar Q4)."
     },
     {
       "id": "lp-9",
@@ -580,7 +743,8 @@
         "sonuc": "Önizleme; bekçi ONAY 4a76736 (Codex P1 düzeltildi); Bora'nın görsel onayını bekler",
         "pr": 1325
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-12): denetim #1325'in durum kontrolünü istiyor; değişiklik yok. Görev satırındaki fiil ayrı madde al-12a (çakışmaz)."
     },
     {
       "id": "lp-12",
@@ -768,7 +932,8 @@
         "sonuc": "Önizleme #1291 (917bfc5): bekçi 1. çağrı ONAY eaf210b (SHOULD sözlük tablosu, NIT tr tekil + NBSP), düzeltme 917bfc5, 2. çağrı ONAY. Önce/sonra 375 px resimleri Bora'ya gitti; «birleşsin mi?» bekleniyor (yetki sonrası açılan önizleme).",
         "pr": 1291
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-09): denetim #1291'in yeniden denetimini istiyor; #1291 üç «Συγκομιδή στην αποθήκη» satır adına dokunmuyor (ayrı madde al-09a)."
     },
     {
       "id": "op-4b",
@@ -784,7 +949,8 @@
         "sonuc": "1. parça birleşti #1297 (9ff8b17): Orders spec yardımcıları, uygulama kodu yok (bekçi ONAY 56c6524). Önce #1294 denendi: 1. çağrı RED (birleşmiş #1262'yi sessizce geri alıyordu), 2. çağrı RED (pr-size 643 > 450; içerik temiz) → ikiye bölündü, #1294 kapatıldı, #1272 kapatıldı. 2. parça (bölüm düzeni) Bora'nın dokunma bütçesi kararını bekliyor: O2 2→3, O7 6→7, O8 4→5 dokunuş, kaydırma 2009→1802, 2344→227, 1946→920 px; tap-budgets.json'u değiştirme denemesi izin kontrolünce durduruldu. 2. parça spec'i dört çipi doğrulamalı; sonra yardımcılar çip yoksa hata vermeli.",
         "pr": 1297
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-08): aynı sayfadaki iki tarih denetimi («Σήμερα φεύγουν [Σήμερα|Αύριο]» ve «Αποστολή ανά πελάτη») ile sipariş→hazırlama→yükleme→sevk zinciri bu programda; yeni madde yok. Net formül Bora'da (Q8)."
     },
     {
       "id": "op-2b",
@@ -800,7 +966,8 @@
         "sonuc": "1. parça önizleme #1295 (4fc7efe) bekçi ONAY: SafetyBlock, varsayılan ekran piksel piksel aynı, B'de F2 düzeldi (kare testi). 2. parça yalnız yerel prototip (19c1943, push yok; ölçüm tablosu #1295'e yorum olarak eklendi, kaynak geliştiricinin raporu): hava tek satır + bir adlı bilinmeyen satırı ve «+N» + bekleme satırı, acil satır kalır → 375 px'te today.* bütçelerini 94–123 px aşıyor (sipariş ve geciken satırları eklenmeden). Bora: bütçeler yeniden tabanlansın mı, standart ekran mı kalsın? Bütçe yükseltilmedi.",
         "pr": 1295
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-02): AL-02 bu programın kendisi; yeni madde yok. Kabul ölçütü denetimden: PHI/REI/bilinmeyen riski 375×667 ve 320×568'de, %100 ve %125 yazıda ilk ekranda."
     },
     {
       "id": "op-1",
@@ -834,7 +1001,8 @@
         "pr": 1266
       },
       "gosterim": false,
-      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-08/11): değişmezler (a)(b)(c) yeniden doğrulandı; net formül hâlâ Bora'da (S1–S8, Q8). Bulunan tek korumasız okuma yolu (StoreStock.tsx:24-26) ayrı madde al-08a."
     },
     {
       "id": "op-4",
@@ -885,7 +1053,8 @@
         "pr": 1273
       },
       "gosterim": true,
-      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-14): işçi tarafı ve RLS bu programda (SQL'i Bora uygular); sahip tarafındaki işçi kartı ayrı madde al-14a."
     },
     {
       "id": "op-6",
@@ -953,7 +1122,8 @@
         "pr": 1279
       },
       "gosterim": true,
-      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı."
+      "not": "tur, sıra ve başlıktaki ayrıntılar sağ kolun okuması; Bora'nın sözü yalnız onay alanındaki alıntı.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-16): tur, varsayılan Demo ve Demo tarihlerinin bugüne kaydırılması sorusuna (Q7) bağlı."
     },
     {
       "id": "op-3d",
@@ -1032,7 +1202,8 @@
         "tarih": "2026-12-11",
         "sonuc": "2026-12-11 bekçi analizi (salt okur; PR'a yorum olarak eklendi): başlıktaki «Να κοπούν σήμερα» aynı sipariş Κλούβες ve Aloni'de yazılıysa 16 diyor (beklenen 8; op-3 A1); depo düşülmüyor (soru 4). Main ile tek çakışma DECISIONS.md. Bora'nın op-3 soru 1 cevabına kadar bekler.",
         "pr": 1193
-      }
+      },
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-08): aynı sayfadaki iki tarih denetimi («Σήμερα φεύγουν [Σήμερα|Αύριο]» ve «Αποστολή ανά πελάτη») ile sipariş→hazırlama→yükleme→sevk zinciri bu programda; yeni madde yok. Net formül Bora'da (Q8)."
     },
     {
       "id": "ar-6a",
@@ -1079,7 +1250,8 @@
         "sonuc": "1. parça (Ταμείο) birleşti: #1192 (50cba5a). Ödenmemiş satır sayfasında «Διόρθωση» ikincil oldu (görünüm başına bir birincil); Ταμείο'nun geri kalanı v2 ölçütlerini zaten karşılıyordu (bekçi doğruladı). Kalan: Πελάτες parçası, ar-6a (#1195) birleştikten sonra; o sırada ar-6a'nın taslak satırlarındaki birden çok koyu «Επιβεβαίωση» düğmesi de toparlanacak.",
         "pr": 1192
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-17): ortak tasarım dili bu programın parçası (docs/design/v2/PLAN.md); yeni madde yok."
     },
     {
       "id": "dv-25",
@@ -1163,7 +1335,8 @@
         "sonuc": "#1435 (head db4c52d8): seçili ekim satırında ürün ve tarla adı mevcut « · » ile ayrıldı («Σέσκουλα · Πάχη Παραλιακό»); yeni metin yok, bütçeler aynı. Bekçi ONAY yalnız kod; takımın «hata düzeltmesi önizleme değil» okuması kabul edilmedi (YONETICI.md «Preview», DECISIONS 2026-12-10/13): gosterim: true → gorsel_onay olmadan birleşmez. PR başlığı «[Önizleme]» yapıldı; 375 px önce/sonra resmi 25 Ara'da Bora'ya gönderildi.",
         "pr": 1435
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-03): AL-03'ün istediği katlanmış ön seçim #1334'te (rk-5) zaten var; yeni AL-03 maddesi yok. #1334 ve #1435 (hata-166) ikisi de HarvestForm.tsx:145'e dokunuyor: birleşme sırası karar ister; #1334 bugünkü main'e taşınıp yeniden bekçi ve gorsel_onay (bekleyen_kararlar Q4)."
     },
     {
       "id": "q-3d",
@@ -1200,7 +1373,8 @@
       "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-13): ruhsat numarası uyarısı bu madde; kritik-önce sıralama al-13a, «Αποθήκη» ad ayrımı Q6."
     },
     {
       "id": "ev-64",
@@ -1464,7 +1638,8 @@
         "sonuc": "HAZIR (Bora birleştirir ve yükler). bdfca83: Codex'in dört bulgusu kapandı, her biri önce kırmızı test/elle iki bağlantılı kanıtla: P1 eşitlenmemiş telefonun arşivi user_id'yi boşaltıyordu (workers_keep_user_id, S-09); P2 eşzamanlı iki arşiv (üyelik kilidi, case 3); P2 geri alma ∥ arşiv (geri almada da kilit, case 4); P2 davet kabulü ∥ arşiv kilitlenmesi, arşiv kurban gidip erişim açık kalıyordu (accept_invitation önce işçi satırını kilitler). accept_invitation için md5 tanım koruması. Bekçi ONAY bdfca83, Codex son SHA'da «no major issues». pr-size 450/450: bir sonraki SQL dokunuşu ayrı PR. Bora'ya adımlar verildi: yedek, RUNBOOK §17 ve §18 salt-okunur kontroller, birleştir, dry-run, apply.",
         "pr": 922
       },
-      "gosterim": false
+      "gosterim": false,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-14): işçi tarafı ve RLS bu programda (SQL'i Bora uygular); sahip tarafındaki işçi kartı ayrı madde al-14a."
     },
     {
       "id": "hata-64",
@@ -3173,7 +3348,8 @@
         "sonuc": "İki parça birleşti: dt-2a (#1253, 426567e; φύτευση, kibar çoğul, bilinmeyen-bekleme çipi) ve dt-2b (#1254, 8f2bd21; büyük harfle vurgu yok, kısaltılmış gün/sıra sayısı yok). Kalan bulgular Yunanca ifade gerektiriyor: Bora'nın kararı.",
         "pr": 1254
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-17): ortak tasarım dili bu programın parçası (docs/design/v2/PLAN.md); yeni madde yok."
     },
     {
       "id": "dv-13",
@@ -3494,7 +3670,8 @@
         "sonuc": "PR 1198 kapatıldı; yerine #1289 (2e2af38, bugünkü main'den): taslak uyarısı main'deki kırmızı vurgusunu korur (DECISIONS 2026-12-11), yazdırma/CSV/makine CSV/uyarı CSV/JSON main ile bayt bayt aynı, doz satırı kayıtlı metin. Bekçi ONAY (1. çağrı). Resimler Bora'ya gitti; birleşmeyi bekliyor (izin kontrolü otomatik birleştirmeyi durdurdu).",
         "pr": 1289
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-11): RegisterFillByCause + RegisterFillIn çift gruplaması bu maddede; Demo'nun salt okunur olduğunu söyleyen cümle Q5."
     },
     {
       "id": "dv-28",
@@ -3510,7 +3687,8 @@
         "sonuc": "4. parça birleşti: #1218 (d870882). Ρυθμίσεις Card + Status çipleri + görünüm başına tek birincil düğme (giriş varsa Demo ikincil); 5 ölü CSS değişkeni silindi, `--leaf` contrast.test için kaldı. Sayfa 3.886 → 4.200 px (kartların iç boşluğu; bütçeli ekran değil). Kalan: hiçbir *-v2.css boşalmadı (12'si de canlı ekranlarda), eski değişken adlarının süpürülmesi (yüzlerce okuma) ayrı dilim(ler).",
         "pr": 1218
       },
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-17): ortak tasarım dili bu programın parçası (docs/design/v2/PLAN.md); yeni madde yok."
     },
     {
       "id": "dv-29",
@@ -3616,7 +3794,8 @@
       "tur": "ozellik",
       "durum": "bora-bekliyor",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-17): ortak tasarım dili bu programın parçası (docs/design/v2/PLAN.md); yeni madde yok."
     },
     {
       "id": "ev-29",
@@ -3908,7 +4087,8 @@
       "tur": "ozellik",
       "durum": "bora-bekliyor",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-01): REI kapsamı ziraat mühendisinin kararı olarak kalır; uygulama karar vermez."
     },
     {
       "id": "ev-38",
@@ -4984,7 +5164,8 @@
         "sonuc": "PR 1147 kapatıldı; yerine #1293 (3701d8e, bugünkü main'den): işçi ekranında tekrarlanan işler okunamayınca hata bandının üstünde «Επαναλαμβανόμενες σήμερα» başlığı (mevcut anahtar, el ve hi). Bekçi ONAY (1. çağrı, PR 1147 ile karakter karakter aynı). Resimler Bora'ya gitti; birleşmeyi bekliyor.",
         "pr": 1293
       },
-      "gosterim": false
+      "gosterim": false,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-14): işçi tarafı ve RLS bu programda (SQL'i Bora uygular); sahip tarafındaki işçi kartı ayrı madde al-14a."
     },
     {
       "id": "q-2u",
@@ -5049,7 +5230,8 @@
         "pr": 1129
       },
       "gosterim": false,
-      "not": "2026-12-11: op-4b'nin 2. parçası birleşince «yerine geçti» notuyla kapanır (DECISIONS 2026-12-11)."
+      "not": "2026-12-11: op-4b'nin 2. parçası birleşince «yerine geçti» notuyla kapanır (DECISIONS 2026-12-11).",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-08): aynı sayfadaki iki tarih denetimi («Σήμερα φεύγουν [Σήμερα|Αύριο]» ve «Αποστολή ανά πελάτη») ile sipariş→hazırlama→yükleme→sevk zinciri bu programda; yeni madde yok. Net formül Bora'da (Q8)."
     },
     {
       "id": "hata-143e",
@@ -5205,7 +5387,8 @@
       "durum": "bora-bekliyor",
       "deneme": 0,
       "son_deneme": null,
-      "gosterim": true
+      "gosterim": true,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-02): AL-02 bu programın kendisi; yeni madde yok. Kabul ölçütü denetimden: PHI/REI/bilinmeyen riski 375×667 ve 320×568'de, %100 ve %125 yazıda ilk ekranda."
     },
     {
       "id": "hata-99",
@@ -5616,7 +5799,8 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. ar-1b/ar-1c op-3'ün sipariş–kesim tasarımından sonra yeniden değerlendirilir."
+      "not": "op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. ar-1b/ar-1c op-3'ün sipariş–kesim tasarımından sonra yeniden değerlendirilir.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-10): akış bu programda; karışımda ikinci ürünün sıfırlanması ve başlangıç saatinin önceden doldurulmaması main'de zaten var (SprayForm.tsx:97, :52). Erişilebilir ad hipotezi ayrı madde al-10a."
     },
     {
       "id": "tp-8",
@@ -5628,7 +5812,8 @@
       "durum": "ertelendi",
       "deneme": 0,
       "son_deneme": null,
-      "not": "op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. ar-1b/ar-1c op-3'ün sipariş–kesim tasarımından sonra yeniden değerlendirilir."
+      "not": "op-10 (Bora 2026-12-10 madde 10: «Yeni büyük özellikler eklemeden önce mevcut özelliklerin bağlantılarını, güvenliğini ve kullanılabilirliğini güçlendir.»): op-1…op-8 bitene dek bekler; iptal değil. ar-1b/ar-1c op-3'ün sipariş–kesim tasarımından sonra yeniden değerlendirilir.",
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-10): akış bu programda; karışımda ikinci ürünün sıfırlanması ve başlangıç saatinin önceden doldurulmaması main'de zaten var (SprayForm.tsx:97, :52). Erişilebilir ad hipotezi ayrı madde al-10a."
     },
     {
       "id": "tp-9",
@@ -6823,7 +7008,8 @@
       "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-02): AL-02'nin kabulü tam olarak bu hata (REI kartı 320×568 / %125'te ilk ekrandan çıkıyor); al- P0 maddelerinden sonra öncelikli."
     },
     {
       "id": "hata-187c",
@@ -6876,7 +7062,8 @@
       "tur": "hata",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not_2026_12_29": "2026-12-29 (bağımsız denetim eşleştirmesi, AL-06): zaman çizelgesinin eksikliği bu madde; filtre adları ve terim ayrımı Q3."
     },
     {
       "id": "hata-187e",
@@ -7276,7 +7463,8 @@
     "2026-12-28 · yönetici 20261228-0005: main 3. parça süre sınırında kırmızıya döndüğü için YONETICI §4 adım 1 ile e2e 6 parçaya bölündü (#1484, birleşti). Önceki sorunun (a) kısmı böylece yapıldı; (b) süre sınırını 25 dk'ya çıkarmak hâlâ Bora'nın kararı (şimdilik gerek görünmüyor: en uzun parça 16 dk 29 sn).",
     "2026-12-28 · Haftalık denetim (yönetici 20261228-0906, YONETICI «Weekly audit» adım 1–3; REPORT.md «2026-12-28 11:10 Atina» bölümü): 8 Aralık'tan beri yazılan dersler okundu (geliştirme 139, bekçi 183). 11 yeni kural adayı (N1–N7, M1, P1–P3) için Bora «kurala ekle / defterde kalsın / sil» desin; 30 Kasım (#779) ve 7 Aralık tabloları hâlâ cevapsız. kurallar.md ve defter.md onaydan önce değişmez.",
     "2026-12-29 · hata-187c / #1499 (Bora): geri-al bildirimi büyük yazıda artık sınırsız büyümüyor (320 px'te yaklaşık %130–140'tan sonra aynı boyda kalıyor; ekranı 5 saniye örtmesin diye). Bu, D15'teki «telefonun büyük yazı ayarı her yazıyı büyütür» kararından sapma. Soru: bildirimde bu tavan kabul mü, yoksa yazı büyüsün ve bildirim yüksek kalsın mı? Raporda soruldu.",
-    "2026-12-29 · Bora'nın yazılı emri («ALONI 24 saat yoğun ürün geliştirme emri», sohbete eklenen dosya; kapsamını Bora onayladı) 2026-12-27/28'de sorulan iki soruyu cevaplıyor. (1) «Bekçi #1479'a bir kez daha (3. çağrı) baksın mı, yoksa PR kapansın mı?» → üçüncü çağrı YOK. Emir §0.5, aynen: «Bekçi RED sebepleri birebir takıma; en fazla iki düzeltme, üçüncüde engelli ve bağımsız işe geç.» hata-181h engelli, #1479 birleşmez (sağ kol kapatır); kod düzeltmesi (fd0ed43c, head 75d00702) ancak yeni, ayrı denetlenen bir iş olarak dönebilir. Aynı nedenle kayıt PR'ları #1480 ve #1488 (ikisi de iki RED) ile vt spec/kuyruk PR'ları #1489 (iki RED) ve #1490 (1. tur RED, 2. tur ONAY; aşağıdaki geçersiz okumaya dayanıyor) birleşmedi ve kapalı; #1480/#1488'in hâlâ geçerli kayıtları (bekçi sayacı, defter dersleri, hata-187e, hata-187f) 2026-12-29 kayıt PR'ına taşındı, #1488'in 2026-12-28 «tam yetki» okumaları taşınmadı. (2) Görsel onay: emir §0.6, aynen: «Görsel değişiklikleri önce mevcut preview prosedürüyle göster; gorsel_onay olmadan merge etme, max 3 açık preview.» ve «Prompt yeni görsel tasarım için otomatik merge izni değildir.» Sağ kolun 2026-12-28 okuması («görsel onay bekçiye devredildi», yalnız birleşmemiş #1488'de yazılıydı) GEÇERSİZ; ekran PR'ları YONETICI «Preview» ile Bora'nın gorsel_onay'ını bekler. docs/design/hedef-2026-12-14/ çizimleri görsel hedef olarak kalır. AÇIK kalan Bora soruları (emir bunları cevaplamıyor): rk-1 Σήμερα'daki büyük «Νέος ψεκασμός» düğmesi çizimdeki gibi kalksın mı (cevaba kadar 2026-12-24 «Seçenek b»: kalır); selam ve başlık çizimdeki «Καλημέρα, Bora» / «Τι κάνουμε σήμερα» olsun mu (cevaba kadar 2026-12-22 seçimi «Καλημέρα» / «Σημερινές δουλειές»); «ΚΟΠΗ ΣΗΜΕΡΑ» çipi büyük harfle mi (açık; mevcut greek-register testi CSS büyük harfi yasaklıyor); haftalık denetim kural adayı tabloları (30 Kasım, 7 Aralık, 28 Aralık); geri-al bildiriminde yazı boyu tavanı (hata-187c, 2026-12-29 satırı). #1428 (rk-1 4d-1), #1451 (hata-181f) ve #1453 (hata-181g) için «bir düzeltme turu daha mı?» soruları bu kayıtta değiştirilmedi (bora-bekliyor); §0.5 bunlara da uygulanırsa engelli olurlar, kararı sağ kol verir."
+    "2026-12-29 · Bora'nın yazılı emri («ALONI 24 saat yoğun ürün geliştirme emri», sohbete eklenen dosya; kapsamını Bora onayladı) 2026-12-27/28'de sorulan iki soruyu cevaplıyor. (1) «Bekçi #1479'a bir kez daha (3. çağrı) baksın mı, yoksa PR kapansın mı?» → üçüncü çağrı YOK. Emir §0.5, aynen: «Bekçi RED sebepleri birebir takıma; en fazla iki düzeltme, üçüncüde engelli ve bağımsız işe geç.» hata-181h engelli, #1479 birleşmez (sağ kol kapatır); kod düzeltmesi (fd0ed43c, head 75d00702) ancak yeni, ayrı denetlenen bir iş olarak dönebilir. Aynı nedenle kayıt PR'ları #1480 ve #1488 (ikisi de iki RED) ile vt spec/kuyruk PR'ları #1489 (iki RED) ve #1490 (1. tur RED, 2. tur ONAY; aşağıdaki geçersiz okumaya dayanıyor) birleşmedi ve kapalı; #1480/#1488'in hâlâ geçerli kayıtları (bekçi sayacı, defter dersleri, hata-187e, hata-187f) 2026-12-29 kayıt PR'ına taşındı, #1488'in 2026-12-28 «tam yetki» okumaları taşınmadı. (2) Görsel onay: emir §0.6, aynen: «Görsel değişiklikleri önce mevcut preview prosedürüyle göster; gorsel_onay olmadan merge etme, max 3 açık preview.» ve «Prompt yeni görsel tasarım için otomatik merge izni değildir.» Sağ kolun 2026-12-28 okuması («görsel onay bekçiye devredildi», yalnız birleşmemiş #1488'de yazılıydı) GEÇERSİZ; ekran PR'ları YONETICI «Preview» ile Bora'nın gorsel_onay'ını bekler. docs/design/hedef-2026-12-14/ çizimleri görsel hedef olarak kalır. AÇIK kalan Bora soruları (emir bunları cevaplamıyor): rk-1 Σήμερα'daki büyük «Νέος ψεκασμός» düğmesi çizimdeki gibi kalksın mı (cevaba kadar 2026-12-24 «Seçenek b»: kalır); selam ve başlık çizimdeki «Καλημέρα, Bora» / «Τι κάνουμε σήμερα» olsun mu (cevaba kadar 2026-12-22 seçimi «Καλημέρα» / «Σημερινές δουλειές»); «ΚΟΠΗ ΣΗΜΕΡΑ» çipi büyük harfle mi (açık; mevcut greek-register testi CSS büyük harfi yasaklıyor); haftalık denetim kural adayı tabloları (30 Kasım, 7 Aralık, 28 Aralık); geri-al bildiriminde yazı boyu tavanı (hata-187c, 2026-12-29 satırı). #1428 (rk-1 4d-1), #1451 (hata-181f) ve #1453 (hata-181g) için «bir düzeltme turu daha mı?» soruları bu kayıtta değiştirilmedi (bora-bekliyor); §0.5 bunlara da uygulanırsa engelli olurlar, kararı sağ kol verir.",
+    "2026-12-29 · Bağımsız denetim AL-01…AL-17 (Bora'nın 24 saat emri; eşleştirme kaydı): 13 yeni al- maddesi sıraya girdi, aşağıdakiler cevap gelene kadar madde değil. Q1 (AL-01): Ürün sayfasındaki «Για κοπή: n από m φυτεύσεις» ve hafta çubuğundaki «Έτοιμες για κοπή {n}» olgunluk sözü gibi okunuyor; Yunancası «Χωρίς αναμονή: n από m φυτεύσεις» olsun mu, mevcut mu kalsın? (al-01b yalnız EN/TR'yi ve notu değiştirir.) Q2 (AL-05): Klasik Demo'da Αντίδι ekiminin durumu «ready» (uygulamada yok) → Σήμερα «Νότιος Κάμπος: Χωρίς φύτευση» diyor, Χωράφια ekimi gösteriyor. (a) İçe aktarımda «ready» hangi duruma çevrilsin (σε συγκομιδή / σε ανάπτυξη / bilinmeyen)? (b) Canlı ama büyüyen ekimi olmayan tarla için yeni Yunanca ifade (ör. «Καμία φύτευση σε ανάπτυξη»)? (c) Φυτά listesinde ürün çipi en kötü durum yerine dağılım («2 χωρίς αναμονή · 1 άγνωστη») olsun mu? Q3 (AL-06): Tarla sayfasında «Συγκομιδή: … κλούβες» ile «Κοπή / καθαρισμός» terim ayrımı ve zaman çizelgesi filtre adları (σπορά / συγκομιδή / ψεκασμός / άρδευση / καθαρισμός) yeni Yunanca — onay? Q4 (AL-03): rk-5 önizlemesi #1334 (seçili ekim katlanmış, yeni metin yok) AL-03'ü karşılıyor; bugünkü main'e taşınıp yeniden bekçiye gitsin mi, görsel onayın? Q5 (AL-11): Demo'da Αρχείο ψεκασμών salt okunur; bunu söyleyen bir cümle (yeni Yunanca) eklensin mi? Q6 (AL-13): Girdi stoku «Αποθήκη» ile kasa deposu «Συγκομιδή στην αποθήκη» karışıyor; girdi stoku için yeni ad (ör. «Αποθήκη εισροών») ister misin? Q7 (AL-16): «Φόρτωση επίδειξης» düğmeleri klasik Demo'yu (16 Kasım prototipi) yüklüyor; dolu sezon Demo'su yalnız Ρυθμίσεις'te. Varsayılan sezon Demo'su olsun mu? Demo tarihleri yükleme gününe sabit kalıyor: açılışta bugüne yeniden kaydırılsın ya da yeniden yükleme önerilsin mi? (Çok testi etkiler, parçalara bölünür.) Q8 (AL-08): Net kasa ihtiyacı formülü zaten açık (op-3 S1–S8, önce S1 ve S4; pe-2 K3) — hatırlatma, yeni soru değil. Q9 (süreç, önizleme taşması): Açık önizleme 15 (#1129, #1193, #1195, #1289, #1291, #1293, #1295, #1325, #1334, #1335, #1336, #1337, #1339, #1428, #1435), sınır 3; gösterimli al- maddeleri (al-04a, al-04b, al-01b, al-12a, al-06a, al-09a, al-13a, al-14a) başlayamaz. Hangilerini onaylıyorsun, hangileri kapansın? İstersen sağ kol bir kapatma listesi önersin. Q10 (AL-15): Haftalık raporda dönem seçimi ve kaynak kayda gidiş yeni özellik; şimdilik sıraya alınmadı (P2). Yukarıdaki 2026-12-29 «AÇIK kalan Bora soruları» listesine eklenecek, hâlâ açık iki soru: «Καυκαλήθρα» (Παραγγελίες dört haftalık tablosunda uzun ad, 2026-12-26 satırı) ve büyük yazıda alt sekme adları (hata-181h (2) #1461, 2026-12-26 satırı)."
   ],
   "gunluk": {
     "tarih": "2026-12-29",
