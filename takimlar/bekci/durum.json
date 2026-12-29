@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1522",
-    "sha": "93c3c4d241900a4eac0e66570b180251fd73d1f1",
+    "pr": "1524",
+    "sha": "4d0f419e0a30a7c125c801005965583b62ee8522",
     "takim": "aloni-gelistirme (kayıt)",
-    "karar": "ONAY (1. tur); birleşti (e758d670)."
+    "karar": "ONAY (1. tur); birleşti (7bdd44f4)."
   },
   "denetim_sayaci": {
-    "onay": 607,
+    "onay": 608,
     "red": 115
   }
 }
