@@ -58,7 +58,7 @@ export function Customers({ onBack, onOrders }: { onBack: () => void; onOrders?:
     if (server) {
       const r = buildCustomer({ name: c.name, phone: c.phone, note: c.note }, farm, new Date().toISOString(), c.id);
       written = r.ok;
-      if (r.ok) await put(db, 'customers', r.row, 'insert').catch(async (e) => { if (!(await db.customers.get(c.id))) throw e; logRefused(e); });
+      if (r.ok) await put(db, 'customers', r.row, 'insert').catch(async (e) => { const at = await db.customers.get(c.id); if (!at || ['name', 'phone', 'note'].some((f) => (at[f] ?? '') !== (r.row[f] ?? ''))) throw e; logRefused(e); });   // «written» only if the stored row says what was typed
       dataVersion.value++;
     } else await putLocal(db, key(farm), [...(list ?? []), c]);
     if (written) setList([...(list ?? []).filter((x) => x.id !== c.id), c]);   // shown at once: the next phone-only save is built from this list
