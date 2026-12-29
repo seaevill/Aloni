@@ -457,3 +457,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 · hata-196 (inceleme) · Taşımada bir kayıt atlanıyorsa ona bağlı kayıtlar (siparişler) da sınanmalı.
 - 2026-12-29 · hata-195 (#1527) · `maxLength` eklenen kutunun ret yolunu `fill` sınayamaz; değeri JS ile ata, `input` olayı gönder ve sınırı ayrı testle sına.
 - 2026-12-29 · hata-196 (#1529) · Dexie işlemi içinde fazladan bir async yardımcı katmanı işlemi erken bitirebiliyor (PrematureCommitError); okumaları doğrudan await et ve eski taşıma testlerini koştur.
+- 2026-12-29 · hata-197 (#1531) · Yazma sonrası ret yolunda yalnız mesajı değil ekrandaki listeyi de sına: satır okuyucuları (`useRows`) `dataVersion` artmadan yenilenmez, «kaydedilmedi» dalında da yeniden okunmazsa sayfa «sipariş yok» der ve kullanıcı aynı siparişi ikinci kez yazar.
+- 2026-12-29 · q-3d (#1532) · Az önce açılan ekranda `locator.count()` ile dallanma: beklenen sayıyı veriden alıp `toHaveCount` ile bekle.
