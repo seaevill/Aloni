@@ -31,7 +31,7 @@ export interface LoadRows { crops: readonly Row[]; plantings: readonly Row[]; li
 /** One crop of the board: the facts (gap.ts) plus the planting counts the board has always shown (held and unknown ones never count as supply). */
 const NO_SUPPLY: { free: number; held: number; unknown: number; unreadable?: true } = { free: Number('0'), held: Number('0'), unknown: Number('0') };
 export interface BoardRow extends CropFacts { free: number; held: number; unknown: number; unreadable?: true | undefined }
-export type Loads = { kind: 'noimport' } | { kind: 'board'; date: string; isToday: boolean; rows: BoardRow[]; unmapped: number; /** crops ordered whose plantings are ALL held or unknown (slugs) */ noCut: string[]; /** loads of today without a «Φορτώθηκε»; 0 for any other day */ unmarked: number };
+export type Loads = { kind: 'noimport' } | { kind: 'unread'; isToday: boolean } | { kind: 'board'; date: string; isToday: boolean; rows: BoardRow[]; unmapped: number; /** crops ordered whose plantings are ALL held or unknown (slugs) */ noCut: string[]; /** loads of today without a «Φορτώθηκε»; 0 for any other day; undefined when what was loaded could not be read */ unmarked: number | undefined };
 
 /** True before 12:00 in Athens (the two-digit hour is compared as text: «09» < «12»). */
 export const athensMorning = (d: Date): boolean => new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Athens', hour: '2-digit', hourCycle: 'h23' }).format(d) < '12';
@@ -46,7 +46,7 @@ export function loadsDay(now: Date): { day: string; isToday: boolean } {
 export type LoadsPick = 'today' | 'tomorrow';
 const pickedDay = (now: Date, pick: LoadsPick): { day: string; isToday: boolean } => { const today = athensToday(now) ?? ''; return pick === 'today' ? { day: today, isToday: true } : { day: nextDay(today), isToday: false }; };
 
-type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord> };
+type LoadsData = { orders: KlouvesOrders | undefined; map: Record<string, string>; dest: Awaited<ReturnType<typeof loadDestinations>>; outs: Record<string, OutRecord>; /** hata-190: a refused read is «unknown», never an empty or an older answer */ ordersUnread: boolean; destUnread: boolean; outsUnread: boolean };
 /** hata-110: the last read, per farm. Σήμερα shows its loads line again after every save (the form replaces the whole screen); a line that started empty and appeared 0.2 s later pushed everything below it down by its height. The screen now starts from the last read and the re-read replaces it in place. */
 let lastLoads: { farm: string; ver: number; data: LoadsData } | undefined;
 /** The orders import, the destinations and the store outs of this farm; undefined only until the very first read. Re-read when the data changes; Σήμερα keeps one mounted (`useLoadsData()`) so the form's save can wait for it. */
@@ -59,7 +59,11 @@ export function useLoadsData(): LoadsData | undefined {
   useEffect(() => {
     if (lastLoads?.farm === farm && lastLoads.ver === ver) { reader.ver = Math.max(reader.ver, ver); setHeld({ farm, data: lastLoads.data }); return undefined; }
     let live = true;
-    void (async () => { const r = await loadOrders(db, farm); const dest = await loadDestinations(db, farm); const outs = await loadOuts(db, farm); const next = { ...r, dest, outs }; if (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver) lastLoads = { farm, ver, data: next }; reader.ver = Math.max(reader.ver, ver); if (live) setHeld({ farm, data: next }); })();
+    void (async () => { const none = (): undefined => undefined;
+      const r = await loadOrders(db, farm).catch(none); const dest = await loadDestinations(db, farm).catch(none); const outs = await loadOuts(db, farm).catch(none);
+      const next: LoadsData = { orders: r?.orders, map: r?.map ?? {}, dest: dest ?? {}, outs: outs ?? {}, ordersUnread: !r, destUnread: !dest, outsUnread: !outs };
+      if (lastLoads === undefined || lastLoads.farm !== farm || lastLoads.ver <= ver) lastLoads = r && dest && outs ? { farm, ver, data: next } : undefined;
+      reader.ver = Math.max(reader.ver, ver); if (live) setHeld({ farm, data: next }); })();
     return () => { live = false; };
   }, [farm, ver]);
   if (held?.farm === farm) return held.data;
@@ -72,16 +76,18 @@ export function useLoads(rows: LoadRows, pick?: LoadsPick): Loads | undefined {
   const [tick, setTick] = useState(Date.now());
   useEffect(() => { const id = setInterval(() => setTick(Date.now()), 60_000); return () => clearInterval(id); }, []);
   if (!data) return undefined;
-  if (!data.orders?.days) return { kind: 'noimport' };
   const now = new Date(tick);
   const { day, isToday } = pick === undefined ? loadsDay(now) : pickedDay(now, pick);
+  if (data.ordersUnread) return { kind: 'unread', isToday };
+  if (!data.orders?.days) return { kind: 'noimport' };
   const supply = supplyByCrop(now.toISOString(), rows.crops, rows.plantings, rows.links, rows.sprays, rows.harvests, rows.labels, rows.unreadable === true);
   const board = tomorrowBoard(data.orders, data.map, day);
   const today = athensToday(now) ?? '';
   const store = storeStock(today, rows.harvests, rows.plantings, rows.crops, data.dest, outBySlug(data.outs));
   const facts = board.hasOrders ? loadFacts({ ordered: board.ordered, cutToday: cutTodayBySlug(today, rows.harvests, rows.plantings, rows.crops), store, supply }) : [];
-  const boardRows = facts.map((f): BoardRow => { const sp = supply[f.slug] ?? NO_SUPPLY; return { ...f, free: sp.free, held: sp.held, unknown: sp.unknown, unreadable: sp.unreadable }; });
-  return { kind: 'board', date: board.date, isToday, rows: boardRows, unmapped: board.unmapped, noCut: noCutSlugs(facts), unmarked: unmarkedLoads(isToday ? dispatchDay(data.orders, data.map, day) : [], day, data.outs) };
+  const boardRows = facts.map((f): BoardRow => { const sp = supply[f.slug] ?? NO_SUPPLY; return { ...f, inStore: data.destUnread || data.outsUnread ? undefined : f.inStore, free: sp.free, held: sp.held, unknown: sp.unknown, unreadable: sp.unreadable }; });
+  const unmarked = unmarkedLoads(isToday ? dispatchDay(data.orders, data.map, day) : [], day, data.outs);
+  return { kind: 'board', date: board.date, isToday, rows: boardRows, unmapped: board.unmapped, noCut: noCutSlugs(facts), unmarked: data.outsUnread && unmarked > 0 ? undefined : unmarked };
 }
 
 const cropLabel = (slug: string): string => { const c = CATALOG.find((x) => x.slug === slug); return c ? cropName(c, lang.value) : slug; };
@@ -102,13 +108,14 @@ export function LoadsLine({ rows }: { rows: LoadRows }) {
   const loads = useLoads(rows);
   if (!loads) return null;
   if (loads.kind === 'noimport') return <p class="muted cut-empty" data-testid="tomorrow-noimport">{t('tomorrow.noimport')}</p>;
-  const list = orderedList(loads.rows);
+  const list = loads.kind === 'unread' ? t('loads.store.unknown') : orderedList(loads.rows);
   // hata-147: «no orders» is only said when the day has NO order at all. A product without a crop link is an order the line cannot name: it is said as «not counted», never as «none» (and in a mix, after the named crops).
-  const unmappedOnly = list === '' && loads.unmapped > 0;
-  const text = unmappedOnly ? t('orders.unmapped', { n: loads.unmapped }) : list === '' ? t(loads.isToday ? 'loads.none.today' : 'tomorrow.none') : t(loads.isToday ? 'loads.line.today' : 'loads.line.tomorrow', { list });
+  const unmapped = loads.kind === 'board' ? loads.unmapped : 0;
+  const unmappedOnly = list === '' && unmapped > 0;
+  const text = unmappedOnly ? t('orders.unmapped', { n: unmapped }) : list === '' ? t(loads.isToday ? 'loads.none.today' : 'tomorrow.none') : t(loads.isToday ? 'loads.line.today' : 'loads.line.tomorrow', { list });
   return (
-    <button type="button" class="row loads-line" data-testid="loads-line" data-fab-yield="text" data-state={unmappedOnly ? 'unmapped' : list === '' ? 'none' : 'ordered'} onClick={() => openSheet('loads', 'all')}>
-      <span class="loads-text">{loads.noCut.length > 0 && <span aria-hidden="true" class="loads-ico" data-fab-keep><Icon name="clock" size="var(--icon-sm)" /></span>}<span>{text}{list !== '' && loads.unmapped > 0 && <small class="muted loads-unmapped" data-testid="loads-unmapped">{t('tomorrow.unmapped', { n: loads.unmapped })}</small>}</span></span>
+    <button type="button" class="row loads-line" data-testid="loads-line" data-fab-yield="text" data-state={loads.kind === 'unread' ? 'unread' : unmappedOnly ? 'unmapped' : list === '' ? 'none' : 'ordered'} onClick={() => openSheet('loads', 'all')}>
+      <span class="loads-text">{loads.kind === 'board' && loads.noCut.length > 0 && <span aria-hidden="true" class="loads-ico" data-fab-keep><Icon name="clock" size="var(--icon-sm)" /></span>}<span>{text}{list !== '' && unmapped > 0 && <small class="muted loads-unmapped" data-testid="loads-unmapped">{t('tomorrow.unmapped', { n: unmapped })}</small>}</span></span>
       <span aria-hidden="true" class="chev" />
     </button>
   );
@@ -131,7 +138,7 @@ export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'clos
     const Box = inline ? (InlineFrame as unknown as typeof DetailSheet) : DetailSheet;
     return <Box heading={t(today ? 'loads.title.today' : 'tomorrow.title')} icon={<Icon name="crate" />} onClose={close} testid="sheet-loads"><ErrorState onRetry={retry} /></Box>;
   }
-  const isToday = loads.kind === 'board' && loads.isToday;
+  const isToday = loads.kind !== 'noimport' && loads.isToday;
   const noneText = t(isToday ? 'loads.none.today' : 'tomorrow.none');
   const day = loads.kind === 'board' ? loads.date : '';
   const cropSheetId = (slug: string): string => [slug, day].join('|');   // a crop opened from the board names the day the board shows (hata-66), never the clock's
@@ -140,6 +147,7 @@ export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'clos
     <Frame heading={t(isToday ? 'loads.title.today' : 'tomorrow.title')} icon={<Icon name="crate" />} onClose={close} testid="sheet-loads">
       <section data-testid="tomorrow">
         {loads.kind === 'noimport' && <p class="muted" data-testid="tomorrow-noimport-sheet">{t('tomorrow.noimport')}</p>}
+        {loads.kind === 'unread' && <p class="muted" data-testid="tomorrow-unread">{t('loads.store.unknown')}</p>}
         {loads.kind === 'board' && (
           <div class="seg two" data-testid="loads-days">
             <button type="button" aria-pressed={isToday} data-testid="loads-day-today" onClick={() => setPick('today')}>{t('dispatch.today')}</button>
@@ -148,7 +156,7 @@ export function LoadsSheet({ close, id, inline = false }: Pick<SheetProps, 'clos
         )}
         {loads.kind === 'board' && loads.rows.length === 0 && <p class="muted" data-testid="tomorrow-none">{noneText}</p>}
         {loads.kind === 'board' && loads.noCut.length > 0 && <p data-testid="loads-nocut">{t('loads.nocut', { names: namesOf(loads.noCut) })}</p>}
-        {loads.kind === 'board' && loads.unmarked > 0 && <p data-testid="loads-unmarked">{t('loads.unmarked', { n: loads.unmarked })}</p>}
+        {loads.kind === 'board' && loads.unmarked !== 0 && <p data-testid="loads-unmarked">{t('loads.unmarked', { n: loads.unmarked ?? t('loads.store.unknown') })}</p>}
         {loads.kind === 'board' && byName(loads.rows).map((r: BoardRow) => (
           <div class="card" key={r.slug} data-testid="tomorrow-row">
             <div class="field-head"><button type="button" class="row" data-testid="tomorrow-open" onClick={() => openSheet('tomorrow', cropSheetId(r.slug))}><strong>{cropLabel(r.slug)}</strong></button></div>

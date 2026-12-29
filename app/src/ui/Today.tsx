@@ -188,7 +188,7 @@ export function Today() {
   const lateDays = jobGroups.overdue.map((j) => daysLate(text(j.planned_for), athensToday(new Date()) ?? '')).filter((n): n is number => n !== undefined);
   const sprayRead = Math.min(links.ver, sprays.ver) >= sprayWrittenAt;   // hata-168: rows read BEFORE the last spraying are not this day's state: a slow read or a Back during the save shows «loading», never «free»
   const ready = phone.loaded && sprayRead && [harvestRows, sprays, jobs, links, workers].every((q) => q.rows !== null);   // dl-1: every table the sentences read has loaded (they load one by one: a half-loaded day would say «no cut» or leave the last-cut line out)
-  const happened = whatHappened({ records: doneToday, name: named, skipped: skippedToday(hub.skippedToday, links.rows ?? [], plantings.rows ?? []), lateDays, lastCutDay: lastCutDay(harvestRows.rows ?? [], athensToday(new Date()) ?? '') });
+  const happened = whatHappened({ records: doneToday, name: named, skipped: skippedToday(hub.skippedToday, links.rows ?? [], plantings.rows ?? []), lateDays, lastCutDay: lastCutDay(harvestRows.rows ?? [], athensToday(new Date()) ?? ''), destUnread: phone.failed });
   const doneJobs = jobsWithoutRecord(hub.doneToday, sprays.rows ?? [], harvestRows.rows ?? [], athensToday(new Date()) ?? '');   // hata-56: a closed job and its record are one row
   const openJobs = [...jobGroups.overdue, ...jobGroups.today, ...jobGroups.tomorrow, ...jobGroups.later];
   const live = (q: Rows) => q.rows?.filter((r) => !r.deleted_at) ?? [];
@@ -310,7 +310,7 @@ export function Today() {
             <details class="fold who-more" data-testid="today-who-more">
               <summary><span>{t('ui.wh.more', { n: doneJobs.length + doneToday.length })}</span><span aria-hidden="true" class="chev" /></summary>
               {doneJobs.length > 0 && <div data-testid="jobs-done">{doneJobs.map((j) => <div class="card" key={j.id} data-testid="job-done-today">{jobLine(j)}<small>{formatDateTime(text(j.done_at))}</small></div>)}</div>}
-              {doneToday.length > 0 && <div class="card done-card"><TodayDone records={doneToday} /></div>}
+              {doneToday.length > 0 && <div class="card done-card"><TodayDone records={doneToday} destUnread={phone.failed} /></div>}
             </details>
           )}
           {ready && doneJobs.length === 0 && doneToday.length === 0 && <small class="muted" data-testid="today-who-none">{t('today.who.none')}</small>}

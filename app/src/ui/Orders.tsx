@@ -27,6 +27,7 @@ const COPY_NOTE = { shared: '', copied: 'dispatch.copied', manual: 'dispatch.man
 export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterDispatch?: ComponentChildren }) {
   const [orders, setOrders] = useState<KlouvesOrders | undefined>(undefined);
   const [map, setMap] = useState<Record<string, string>>({});
+  const [unread, setUnread] = useState(false);   // hata-190: the stored orders could not be read: «unknown», never «none imported»
   const [bad, setBad] = useState(false); const [note, setNote] = useState(0); const [mapFailed, setMapFailed] = useState(false);
   const crops = useRows('crops'); const plantings = useRows('plantings'); const links = useRows('job_plantings'); const sprays = useRows('job_spray'); const harvests = useRows('job_harvest'); const labels = useRows('label_uses');
   const { failed: importFailed, submit } = useSubmit(true);   // hata-143i: a refused import is said, never an unhandled rejection
@@ -34,7 +35,7 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
   const farm = activeFarm.value;
   useEffect(() => {
     let live = true;
-    void loadOrders(db, farm).then((r) => { if (live) { setOrders(r.orders); setMap(r.map); } });      // this farm's own import only
+    void loadOrders(db, farm).then((r) => { if (live) { setOrders(r.orders); setMap(r.map); setUnread(false); } }, () => { if (live) { setOrders(undefined); setUnread(true); } });      // this farm's own import only
     return () => { live = false; };
   }, [farm, dataVersion.value]);
   const load = async (file: File | undefined) => {
@@ -120,7 +121,8 @@ export function Orders({ top, afterDispatch }: { top?: ComponentChildren; afterD
           <p class="muted">{t('ui.fw.note')}</p>
         </section>
       )}
-      {!orders && <p class="muted" data-testid="orders-empty">{t('orders.empty')}</p>}
+      {unread && <p class="muted" data-testid="orders-unknown">{t('loads.store.unknown')}</p>}
+      {!orders && !unread && <p class="muted" data-testid="orders-empty">{t('orders.empty')}</p>}
       {orders && slugs.length === 0 && <p class="muted" data-testid="orders-none">{t('orders.none')}</p>}
       {slugs.map((c) => {
         const s = supply[c.slug];
