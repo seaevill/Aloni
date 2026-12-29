@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1524",
-    "sha": "4d0f419e0a30a7c125c801005965583b62ee8522",
+    "pr": "1526",
+    "sha": "7028e470ef8906b9e94e0e38e1afa7aa6b2af27a",
     "takim": "aloni-gelistirme (kayıt)",
-    "karar": "ONAY (1. tur); birleşti (7bdd44f4)."
+    "karar": "RED (1. tur): wiki maddesi PR geçmişiyle uyuşmuyordu (#1490 2. turda ONAY almıştı; tur başına birden çok gerekçe vardı; #1489 spec PR'ı). Sayaca bu PR'da ayrıca eklenenler: #1525 ONAY (43e79d3a), #1523 ONAY (181a0566)."
   },
   "denetim_sayaci": {
-    "onay": 608,
-    "red": 115
+    "onay": 610,
+    "red": 116
   }
 }
