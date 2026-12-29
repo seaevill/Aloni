@@ -53,7 +53,7 @@ test('an unknown row says the unknown re-entry line too and stays «άγνωστ
   await spray(page);
   await page.getByTestId('spray-save').click();
   await goTab(page, 'parcels');
-  await expect(page.getByTestId('parcel-wait')).toContainText(/άγνωστο.* · Επανείσοδος: άγνωστο/);
+  await expect(page.getByTestId('parcel-wait')).toContainText(/άγνωστο.*μπλοκαρισμένη\. Επανείσοδος: άγνωστο/);
   await openCrop(page, /Σπανάκι/);
-  await expect(page.getByTestId('planting-wait')).toContainText(/άγνωστο.* · Επανείσοδος: άγνωστο/);
+  await expect(page.getByTestId('planting-wait')).toContainText(/άγνωστο.*μπλοκαρισμένη\. Επανείσοδος: άγνωστο/);
 });

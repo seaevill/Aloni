@@ -21,7 +21,9 @@ const reiText = (pls: Row[], links: Row[], sprays: Row[], labels: Row[], unreada
 const says = (w: Wait, rei: string, state: Wait['state']) => {
   expect(w.state).toBe(state);
   const line = waitLine(w, rei);
-  expect(line).toBe(`${waitLine(w)} · ${rei}`);   // the existing sentence, then the re-entry line
+  const base = waitLine(w);
+  expect(line).toBe(`${base}${base.endsWith('.') ? ' ' : ' · '}${rei}`);   // the existing sentence, then the re-entry line
+  expect(line).not.toContain('. ·');
 };
 
 describe('re-entry line on a card that waits, is planned or unknown', () => {
