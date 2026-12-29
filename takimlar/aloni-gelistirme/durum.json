@@ -4,21 +4,7 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": {
-    "id": "hata-187c",
-    "baslik": "[Küçük hata, bekçi #1439 notları] #1439'un bildirim CSS'i bütün geri-al bildirimlerine uygulanıyor: (1) Güneş modu yazısında (%112,5), 320 px, el: planting.archived, product.archived ve workers.archived bildirimleri 88'den 125 px'e, «saved+where» örneği 158'den 194 px'e çıkıyor (main'de bu boyutta taşma yoktu; eklenen yan iç boşluk düğmeyi 96'dan 109 px'e genişletip alt satıra itiyor). (2) %200'de bildirim 145–352 px yüksek; sayfanın büyük kısmı 5 sn örtülüyor. (3) İşçi görünümü bildirimi büyük yazıda ölçülmedi. Önce kırmızı test: %112,5'te 320 px'te bu üç bildirimin yüksekliği main ile aynı; %125–200'de düğme taşması 0 kalır. Yeni metin yok. Kabul ölçütü (bekçi #1440): ayrıca %200'de 320 ve 375 px'te bildirim yüksekliği ölçülüp bir sınıra bağlanır (sınırı takım önerir, ekran bütçesi gibi yazılır) ve işçi görünümü bildirimi %125–200'de aynı taşma testine girer; bu iki madde sessizce düşmez.",
-    "kaynak": "bekçi #1439 notları (2026-12-25)",
-    "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
-    "sahip": "aloni-gelistirme",
-    "tur": "hata",
-    "durum": "pr-acik",
-    "deneme": 1,
-    "son_deneme": {
-      "tarih": "2026-12-29",
-      "sonuc": "PR #1499 açık, birleşmedi (yönetici 20261229-0605). Head cac1f143: takım: styles.css +5/−2, yeni test ve resimler (PR toplam ~115 satır), yeni metin yok; yeni hata-187c-toast-height.spec.ts main CSS'iyle 5/5 kırmızı, dalda yeşil (Chromium). Bekçi ONAY cac1f143 (PR yorumu), birleştirme koşullu. CI: 14 kontrolün 12'si yeşil; e2e shard 2/8 ve ona bağlı check kırmızı: shard 2/8'de ev-64-3-job-form.spec.ts:40 axe color-contrast iki denemede düştü (q-3h ile aynı imza: «Ο εργάτης αποθηκεύτηκε» bildirimi açıkken; main a38b430'da yeşil). Bu PR o bildirimin CSS'ini değiştirdiği için yeniden koşturup geçirilmedi; sonraki koşu ihlal eden öğeyi WebKit'te bulup düzeltir (takım düzeltme turu, kalan 2 hak) ve bekçiyi yeniden çağırır. Bekçi notları: büyük yazıda bildirim yazısı 320 px'te ~%130–140'tan sonra büyümüyor (D15'ten sapma, Bora'ya soruldu); 390–430 px %200'de «kaydedildi + nerede» 280 px sınırını aşabiliyor (en çok 293).",
-      "pr": 1499
-    }
-  },
+  "simdi": null,
   "sirada": [
     {
       "id": "bakim-1228b",
@@ -6845,11 +6831,11 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "pr-acik",
+      "durum": "tamam",
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-29",
-        "sonuc": "PR #1499 açık, birleşmedi (yönetici 20261229-0605). Head cac1f143: takım: styles.css +5/−2, yeni test ve resimler (PR toplam ~115 satır), yeni metin yok; yeni hata-187c-toast-height.spec.ts main CSS'iyle 5/5 kırmızı, dalda yeşil (Chromium). Bekçi ONAY cac1f143 (PR yorumu), birleştirme koşullu. CI: 14 kontrolün 12'si yeşil; e2e shard 2/8 ve ona bağlı check kırmızı: shard 2/8'de ev-64-3-job-form.spec.ts:40 axe color-contrast iki denemede düştü (q-3h ile aynı imza: «Ο εργάτης αποθηκεύτηκε» bildirimi açıkken; main a38b430'da yeşil). Bu PR o bildirimin CSS'ini değiştirdiği için yeniden koşturup geçirilmedi; sonraki koşu ihlal eden öğeyi WebKit'te bulup düzeltir (takım düzeltme turu, kalan 2 hak) ve bekçiyi yeniden çağırır. Bekçi notları: büyük yazıda bildirim yazısı 320 px'te ~%130–140'tan sonra büyümüyor (D15'ten sapma, Bora'ya soruldu); 390–430 px %200'de «kaydedildi + nerede» 280 px sınırını aşabiliyor (en çok 293).",
+        "sonuc": "BİRLEŞTİ: PR #1499 squash 3e9240c2 (yönetici 20261229-0905). Takım CI turu (2. kod işi bu madde için): cac1f143'teki ev-64-3-job-form.spec.ts:40 axe color-contrast kırmızısı yeniden üretilemedi, nedeni bilinmiyor; ürün kodu değişmedi; test artık ihlal eden öğeyi, renkleri ve oranı yazıyor (geçme koşulu aynı); docs/DECISIONS.md'ye «yeniden üretilemedi, q-3h'de açık» satırı. Head df4b74ba'da check, sql, static, pr-size, Workers Builds ve 8 e2e parçasının 14'ü de yeşil. Kırmızıdan yeşile dönüş düzeltme kanıtı değildir (QUALITY 1). Bekçi 2. karar ONAY df4b74ba (PR yorumu 8182197434). Açık: 320 px'te bildirim yazısı ~%130–140'tan sonra büyümüyor (Bora'ya soruldu); 390–430 px %200'de «kaydedildi + nerede» en çok 293 px (280 sınırı). iPhone'da elle denenmedi.",
         "pr": 1499
       }
     },
@@ -6877,7 +6863,8 @@
       "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not": "2026-12-29 (yönetici 20261229-0905): ev-64-3 axe color-contrast #1499 cac1f143'te (bildirim CSS'ini değiştiren PR) yine ilk denemede ve retry'da düştü; WebKit'te 40 tekrar + kaydırma taramasında ihlal yok; sonraki dört commit'te geçti. Test artık ihlal eden öğeyi, renkleri ve oranı yazıyor: tekrar düşerse log kanıt verir. Bekçi notu: aynı PR'ın koşularında üç flaky daha (retry'da geçti): dv-31-spray-form.spec.ts:52 ve dl-1-today-sheets-voice.spec.ts:121 (655ff15), hata-181f-field-cards-200.spec.ts:70 (3028722)."
     },
     {
       "id": "hata-187d",
@@ -7269,13 +7256,13 @@
   ],
   "gunluk": {
     "tarih": "2026-12-29",
-    "kod_isi": 3,
-    "not": "Yönetici 20261229-0006: hata-183 #1494 takım düzeltme turu (§4 adım 2). Yönetici 20261229-0305: #1494 ikinci (son) düzeltme turu ve birleştirme. Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261229-0605: hata-187c (§4 adım 3)."
+    "kod_isi": 4,
+    "not": "Yönetici 20261229-0006: hata-183 #1494 takım düzeltme turu (§4 adım 2). Yönetici 20261229-0305: #1494 ikinci (son) düzeltme turu ve birleştirme. Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261229-0605: hata-187c (§4 adım 3). Yönetici 20261229-0905: #1499 takım CI turu (§4 adım 2) ve birleştirme."
   },
   "son_kosu": {
     "tarih": "2026-12-29",
-    "is": "hata-187c PR #1499 (yönetici 20261229-0605)",
-    "sonuc": "§4 adım 1: main yeşil (a38b430). Adım 2: simdi boş. Adım 3: dv-27/dt-2/dv-28 önizleme sınırı; q-3d koşulu yok; hata-90/ev-46 SQL sırası (#922); hata-94/hata-126 yüklenmemiş SQL; dl-1 sağ kolun; hata-181h #1479 açık; hata-185'in Bora cevabı yalnız birleşmemiş #1488'de → hata-187c alındı. PR #1499, bekçi koşullu ONAY, check kırmızı (shard 2 axe), birleşmedi. Zincir yok (izin 2026-12-01'de bitti)."
+    "is": "hata-187c PR #1499 (yönetici 20261229-0905)",
+    "sonuc": "§4 adım 1: main yeşil (0399e3f). Adım 2: simdi hata-187c #1499 açık, check kırmızı → takım CI turu (kırmızı yeniden üretilemedi, ürün kodu değişmedi, test mesajı zenginleşti), head df4b74ba 14/14 yeşil, bekçi ONAY df4b74ba, birleşti 3e9240c2. Günün tasarım incelemesi (09:00 sonrası ilk koşu) adım 2 önce geldiği için sonraki koşuya kaldı. Günlük sınır 4/4. Zincir yok (izin 2026-12-01'de bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
