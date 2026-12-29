@@ -453,3 +453,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 · hata-190 (#1516) · Okuma hatasında «yüklendi» bayrağı hiç kurulmazsa ekran sessizce boş kalır; ret testi yalnız listelenen dosyayı değil, okumayı kullanan ekranı (Σήμερα) da sınamalı.
 - 2026-12-29 · hata-191 (#1518) · "Her dalda ekle" denen satırda okunamayan durumu ayrıca düşün, yoksa «άγνωστο» iki kez yazılır; satır ekleyen değişiklikte screen-heights mutlaka yerelde koşulmalı.
 - 2026-12-29 · hata-193 (#1521) · `put` işlem bittikten sonra outbox'ı okur, reddi «yazılmadı» demek değildir; çift kayıt testinde satır sayısıyla birlikte her denemede ekranın ne dediğini testid ile ayırarak ölç.
+- 2026-12-29 · hata-194 (#1523) · «Kaydedilmedi» diyen formdan çıkış da bir geri okuma yoludur; test, çıkıştan sonraki ekranı hem okunur hem okunamaz durumda ölçmeli.
+- 2026-12-29 · hata-196 (inceleme) · Taşımada bir kayıt atlanıyorsa ona bağlı kayıtlar (siparişler) da sınanmalı.

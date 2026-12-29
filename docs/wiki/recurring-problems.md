@@ -54,3 +54,8 @@ On the night of 2026-11-30/12-01, `app/tests/fixtures/screen-heights.json` confl
 ## 2026-12-26 to 28: e2e shards hit the 20-minute job limit
 
 - 2026-12-26: e2e went from four to five shards (q-3g); 2026-12-28: to six (#1484), then eight (#1486), each time because a shard was cancelled at the limit with no failed test seen (DECISIONS rows of those days). Shards are cut by test count, not by time. Raising the limit to 25 minutes is Bora's open question (REPORT.md «2026-12-28 05:31 Atina»).
+
+## Big record PRs stall on the two-round limit (2026-12-29)
+
+- 2026-12-29: record/queue PRs that carried many items at once (#1488, #1489, #1490, #1504, #1505) each got a bekçi RED for one weak or wrong sentence per round and hit the two-round limit (Bora's order 2026-12-29 §0.5: no third round), so they were closed unmerged.
+- Working practice since 2026-12-29 (#1508 onward): one queue item per record PR; the item text holds only the shortest facts verified against the source and the audit, and the code PR carries the detail. From #1508 to #1525 most such PRs passed in one or two rounds.

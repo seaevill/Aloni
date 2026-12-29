@@ -7,18 +7,6 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "hata-194",
-      "baslik": "[Veri bütünlüğü, çift kayıt; bekçi #1521 2. tur notu 1; hata-193'ün kalanı] Πελάτες → yeni müşteri, sunucu modunda: satır yazıldıktan hemen sonra hem `outbox` hem `customers` okuması reddedilirse ekran «kaydedilmedi» der; kişi formdan kaydetmeden geri çıkarsa liste yeniden okunmaz (app/src/ui/Customers.tsx `onBack={() => setAdding(false)}`), ekran «müşteri yok» der ve aynı kişi yeniden eklenince ikinci aynı satır yazılır. Main'de tek okuma reddi yetiyordu; hata-193 sonrası koşul dar (iki ret). Düzeltme: formdan çıkışta liste yeniden okunur (okunamazsa mevcut hata metni), böylece yazılmış satır görünür. Önce kırmızı test. Aynı işte hata-193 karşılaştırmasındaki `phone` ve `note` alanlarına test eklenir (bekçi #1521 notu 3). Yeni metin yok, düzen değişmez. ≤450 satır.",
-      "kaynak": "Bekçi #1521 2. tur notları 1 ve 3; Bora emri 2026-12-29 §9 (tekrar dokunma / çift kayıt)",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / çift kayıt testleri)",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "hata-195",
       "baslik": "[Veri kaybı, sessiz; bekçi #1520 notu 4 ve #1521 notu 2] Πελάτες → yeni müşteri, sunucu modunda: not 2000 karakteri aşarsa app/src/owner-records/records.ts `buildCustomer` `{ ok: false, reason: 'note' }` döner; app/src/ui/Customers.tsx `addCustomer` hiçbir şey yazmaz ama yine de `setAdding(false)` ile formu kapatır, kullanıcıya bir şey söylenmez ve yazılan ad, telefon, not kaybolur. Not kutusunda (`customer-note`) uzunluk sınırı yok. Düzeltme: `buildCustomer` reddederse form açık kalır ve yazılanlar korunur (mevcut kayıt hatası yolu, hata-143d); ayrıca not kutusuna 2000 karakter sınırı. Önce kırmızı test (2001 karakterlik not → form kapanmaz, hiçbir satır yazılmaz, yazılanlar durur). Yeni metin gerekiyorsa dur ve Bora'ya sor; düzen değişmez. Sipariş yolundaki «yazma sonrası ret» bu işin dışında. ≤450 satır.",
       "kaynak": "Bekçi #1520 notu 4, #1521 notu 2; Bora emri 2026-12-29 §9",
@@ -40,7 +28,8 @@
       "gosterim": false,
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not_2026_12_29": "2026-12-29 kabul ölçütüne ek (bekçi #1525 notları 1 ve 3; takım kırmızı testi 8c18b3f1f, dal 1229-hata-196-migrate-skipped): (1) müşterisi taşınamayan sipariş satırları da kaybolmamalı: bugün `moveOwnLines` müşterinin taşınıp taşınmadığına bakmadan siparişi sunucu satırına çevirip telefondaki dosyadan siliyor, yarın panosu siparişi göstermiyor; bu satırlar telefonda kalır, sayılır ve görünür. (2) Geçişi önceden yapmış (`owner_records_moved` işaretli) telefonlar da kapsanır. Sağ kolun seçtiği yol (veri değişmez, yeni metin yok): taşınamayan müşteri ve siparişleri telefonda kalır, Πελάτες'te tam notuyla mevcut «yalnız bu telefonda» yazısıyla görünür. Sunucudaki 2000 sınırını yükseltmek (SQL) ya da notu kısaltmak Bora kararıdır, önerilmedi."
     },
     {
       "id": "bakim-1228b",
@@ -7175,6 +7164,11 @@
       "id": "hata-193",
       "baslik": "Πελάτες yeni müşteri, sunucu modunda: geri okuma reddedilince yazılan satır listeye eklenir, mevcut hata metni gösterilir, ikinci dokunuş ikinci satır yazmaz; satır yalnız ad/telefon/not eşleşirse yazılmış sayılır.",
       "pr": 1521
+    },
+    {
+      "id": "hata-194",
+      "baslik": "Πελάτες: yeni müşteri formundan geri çıkışta liste yeniden okunur; yazılmış ama okunamamış satır listede görünür (okuma yine reddedilirse mevcut hata ekranı). hata-193 alan karşılaştırmasındaki telefon ve not testle korunuyor.",
+      "pr": 1523
     }
   ],
   "bekleyen_kararlar": [
