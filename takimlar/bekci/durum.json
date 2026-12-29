@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1494",
-    "sha": "4bb740c55eef405f3d5c61c978eb92e69be77782",
-    "takim": "aloni-gelistirme (hata-183, 2. düzeltme turu sonrası)",
-    "karar": "ONAY (CI 14/14 yeşil, shard 4'te 1 ilgisiz görünen flaky; chromium projesi --repeat-each=10 80/80; kenar boşluğu geri alınınca hata-179 2/2 kırmızı). Not: ilk yük ratchet'i +4.105 B sınır payı açıyor."
+    "pr": "1499",
+    "sha": "cac1f143af5a76f03d6db7647cd22d25688b3ab0",
+    "takim": "aloni-gelistirme (hata-187c)",
+    "karar": "ONAY, birleştirme koşullu: check KIRMIZI (e2e shard 2: ev-64-3-job-form axe color-contrast, iki deneme; q-3h'de kayıtlı kararsız testle aynı imza, Chromium'da dalda ve main CSS'iyle 3/3 yeşil). Parça yeniden koşulup yeşil olmadan birleştirilmez. Yeni test main CSS'iyle 5/5 kırmızı; 4140 bileşimde #1439 öncesinden yüksek bildirim yok."
   },
   "denetim_sayaci": {
-    "onay": 584,
+    "onay": 585,
     "red": 95
   }
 }
