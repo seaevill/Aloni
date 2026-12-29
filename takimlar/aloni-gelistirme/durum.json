@@ -15,7 +15,7 @@
     "deneme": 1,
     "son_deneme": {
       "tarih": "2026-12-28",
-      "sonuc": "PR #1494 açık, birleşmedi: bekçi ve CI (WebKit) bekleniyor. İlk yük ölçüsü 195983 → 200007 B (main 199811, sınır 199902 idi; 209000 B tavan değişmedi).",
+      "sonuc": "PR #1494 açık, birleşmedi: bekçi RED (bdc89c39: yeni testler CI'da atlanıyordu) 2026-12-29'da düzeltildi (ayrı «chromium» Playwright projesi, atlama yok); bekçi ve CI yeniden bekleniyor. İlk yük ölçüsü 195983 → 200007 B (main 199811, sınır 199902 idi; 209000 B tavan değişmedi).",
       "pr": 1494
     }
   },

@@ -6,8 +6,7 @@ import { goTab, openSettings } from './helpers/tabs';
 // hata-183: scroll anchoring was off on the screens with a title bar (hata-179), so a line appearing above a scrolled list («saved», an error) pushed every button down under the finger.
 // Anchoring is on again; to keep hata-179 away, the room the bar gives up when its title shrinks stays in the page.
 
-// WebKit keeps the old behaviour (anchoring off, nothing measured: see AppBar.tsx), so there is nothing of this to hold it to. CI runs WebKit only: these run locally with PW_BROWSER=chromium.
-test.skip(({ browserName }) => browserName === 'webkit', 'the fix is for engines that are not WebKit');
+// WebKit keeps the old behaviour (anchoring off, nothing measured: see AppBar.tsx), so this spec runs in the «chromium» project of playwright.config.ts, in CI too.
 
 async function openToday(page: Page, percent: number): Promise<void> {
   await page.setViewportSize({ width: 375, height: 667 });
