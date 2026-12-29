@@ -66,10 +66,13 @@ html[data-sun] .btn.secondary { background-color:var(--white); border:var(--bw-2
 .toast { box-shadow:var(--shadow-toast); font-weight:500; }
 html[data-sun] .toast { box-shadow:none; }
 .toast { flex-wrap:wrap; } .toast > span { flex:1 1 40%; }   /* hata-187: at large text «Αναίρεση» is never narrower than its word; when both do not fit on one line it goes under the sentence */
-.toast .btn { min-width:min-content; margin-left:auto; padding:0 var(--sp-8); flex-direction:column; gap:var(--none); } .toast .btn::before { content:""; width:calc(var(--btn-min-w) - var(--sp-16) - 2 * var(--bw-2)); }
+.toast .btn { min-width:min-content; margin-left:auto; padding:0; flex-direction:column; gap:var(--none); } .toast .btn::before { content:""; width:calc(var(--btn-min-w) - 2 * var(--bw-2)); }
+/* hata-187c: any side padding pushes a long «Αναίρεση» past 96 px and the toast grows a line (88 → 125 px in Daylight text at 320 px); the 8 px gap keeps a long word's sentence beside it. Above about 140 % text the words stop growing (screen width), or a toast covers half the page. */
+.toast { column-gap:var(--sp-8); }
+.toast > span { font-size:min(var(--fs-body), 7vw); } .toast .btn { font-size:min(var(--fs-row), 7vw); } .toast .toast-where { font-size:min(var(--fs-14), 6vw); }
 /* dv-23: on a screen that carries the «＋» the toast sits ABOVE the place CSS gives it (the plus can still hop up or down to clear the page's own buttons, but it starts clear of the toast), so the toast covers neither the plus at its place nor the tab bar */
 main:has(.quick-fab) ~ .toast { bottom:calc(var(--nav-h) + var(--sp-16) + var(--tap) + var(--sp-16) + env(safe-area-inset-bottom)); }
-.toast .toast-where { display:block; font-size:var(--fs-14); }
+.toast .toast-where { display:block; }
 .msg.warn { color:var(--amber-fg); }
 .line { display:flex; flex-direction:column; gap:var(--sp-4); padding:var(--sp-8) 0; border-top:var(--bw-1) solid var(--line); }
 .photos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--sp-8); margin:0 0 var(--sp-12); }
