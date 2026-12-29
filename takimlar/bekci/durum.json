@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1504",
-    "sha": "27a0e200125935a0726a850343120ee5a7c528c8",
-    "takim": "aloni-gelistirme (sağ kol 2026-12-29 kuyruk kaydı)",
-    "karar": "RED, 2. tur (1. tur RED 523bc890: al-13a kartta olmayan rozetlere dayanıyordu). PR birleşmeden kapandı (Bora emri 2026-12-29 §0.5: üçüncü tur yok); P0 kısmı yeni, küçük kayıt PR'ında. Sayaca ayrıca #1503 1. tur ONAY (af2ac0ea) +1."
+    "pr": "1505",
+    "sha": "12705a6c9b7b4cd8877319f9696fe6816d3f1878",
+    "takim": "aloni-gelistirme (sağ kol 2026-12-29 P0 kuyruk kaydı)",
+    "karar": "RED, 1. tur: al-01a «planned sayılıyor» yanlış (wait.ts:19 'planned' döner; asıl fark finished ve REI hariç tutma), al-01c'nin kesim listesi ve tarla satırı iddiaları JSX ile uyuşmuyor. Notlar: al-07a düzenleme formu ve yüklü Demo, al-08a LoadsBoard/TomorrowSheet, takım defteri satırı. Önceki: #1504 RED ×2 (523bc890, 27a0e200), kapandı."
   },
   "denetim_sayaci": {
     "onay": 590,
-    "red": 107
+    "red": 108
   }
 }
