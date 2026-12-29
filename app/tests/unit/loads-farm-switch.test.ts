@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 
 // hata-112 (safety rule 4): Σήμερα keeps ONE LoadsLine mounted while the farm changes (Demo <-> the real farm, loading or removing the Demo). `useState(initial)` only reads its initial value on the first mount, so the hook handed the
 // PREVIOUS farm's loads to the new farm for a frame. These tests render one mounted component through a farm switch and look at the value of EVERY render, not only the settled one. The hooks are a small stand-in with preact's ordering:
@@ -29,6 +29,9 @@ const farmOrders = vi.hoisted(() => ({ read: vi.fn() }));
 vi.mock('../../src/orders/store', () => ({ loadOrders: async (_db: unknown, farm: string) => farmOrders.read(farm) }));
 vi.mock('../../src/stock/destination', () => ({ loadDestinations: async () => ({}) }));
 vi.mock('../../src/stock/store-out', () => ({ loadOuts: async () => ({}), outBySlug: () => ({}) }));
+
+// q-3d: the first import of the board loads and transforms its whole module graph (~2 s alone, past the 5 s of a test under load). It is done once here, so no test is timed for it; every test still gets a fresh module (resetModules).
+beforeAll(async () => { await import('../../src/ui/LoadsBoard'); }, 60_000);
 
 const orders = (farm: string) => ({ orders: { days: { '2026-12-03': { [farm]: 7 } } }, map: { marker: farm } });
 type Seen = Array<{ farm: string; marker: string | undefined }>;

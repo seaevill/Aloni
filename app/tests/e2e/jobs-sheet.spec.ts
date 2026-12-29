@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { tapSettled } from './helpers/settle';
 
 // «Εργασίες» counts open the jobs sheet: which jobs, for whom, when; nothing in it changes a job.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -20,7 +21,7 @@ test('the counts line opens the jobs sheet; a job planned for a worker shows pro
   await page.getByRole('button', { name: 'Γιώργος' }).click();
   await page.getByTestId('job-save').click();
   await expect(page.getByTestId('job-saved')).toBeVisible();
-  await page.getByTestId('tasks-counts').click();
+  await tapSettled(page, 'tasks-counts');
   const row = sheet.getByTestId('sheet-jobs-today').locator('.ds-row');
   await expect(row).toHaveCount(1);
   await expect(row).toContainText('Kocide 2000');
