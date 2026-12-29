@@ -509,3 +509,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 (#1510) «Hata yakalanmıyordu» diyen kuyruk cümlesini okuma yardımcısının kendisini açarak sına: `useRows` hatayı yakalayıp `failed` yazar, kusur çoğu zaman çağıranın o bayrağa bakmamasıdır.
 - 2026-12-29 (#1510, 2. tur) "Aynı veriyi okuyan X ve Y kapsam dışı" diyen kuyruk cümlesinde okuma işlevinin bütün çağıranlarını grep'le; listede olmayan çağıranı sonraki maddeye not olarak yaz.
 - 2026-12-29 (#1509) Kırmızı test yeni bir test kimliğini bekliyorsa «main'de düştü» tek başına kanıt değildir: o beklentiyi geçici kopyada kaldırıp main'in ekrana gerçekten yanlış sayı ya da «boş» yazdığını metinden oku.
+- 2026-12-29 (#1511) Bir maddeyi biten'e kısaltarak taşırken başlıktaki «ayrı madde» / «kapsam dışı» cümlesinin kuyrukta karşılığı olduğunu grep'le; yoksa kısaltma o işin tek izini siler.
