@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-29",
   "son_denetim": {
-    "pr": "1514",
-    "sha": "53f43b753c2a27596006f0d92f47e63199697234",
-    "takim": "aloni-gelistirme (hata-189)",
-    "karar": "ONAY (1. tur); birleşti (b8e1576a). Sayaca ayrıca eklenen: #1515 ONAY (2eebc97a)."
+    "pr": "1517",
+    "sha": "e870b6e2aac177120835a069a248e00e45468a71",
+    "takim": "aloni-gelistirme (kayıt)",
+    "karar": "RED (1. tur): takım defterindeki hata-189 dersi «yalnız arşivlenmiş ekimle» diyordu; ilaçlanmış planlı ekim de aynı durumu kuruyor. Sayaca bu PR'da ayrıca eklenenler: #1515 ONAY (2eebc97a), #1514 ONAY (53f43b75)."
   },
   "denetim_sayaci": {
     "onay": 600,
-    "red": 111
+    "red": 112
   }
 }
