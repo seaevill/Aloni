@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-29 03:39 Atina — yönetici koşusu 20261229-0006
+1. **Uygulamada ne değişti:** Henüz hiçbir şey (PR birleşmedi). Hazırlanan değişiklik aynı: hata-183, üstte başlık çubuğu olan ekranlarda («Σήμερα» gibi) kaydırılmışken üstte bir satır belirince düğmeler parmağın altından kaymıyor (Android ve bilgisayardaki Chrome; iPhone'da eskisi gibi).
+2. **Senin için faydası:** Birleşince hasat yerine yanlışlıkla ilaçlama formuna basma riski azalır (Android'de). Bu koşuda yeni test artık GitHub'da da gerçekten çalışıyor.
+3. **Ne denendi, ne başarısız oldu:** Takım bekçinin ilk RED'ini düzeltti: atlanan yeni testler artık GitHub'da Chrome motoruyla koşuyor ve geçiyor; 14 kontrolün hepsi yeşil. Bekçi ikinci turda yine RED verdi: eski «başlık titremesi» testi bu dalda Chrome motorunda ara sıra düşüyor (10 denemede 2), ana dalın koduyla hiç düşmüyor; GitHub bu testi yalnız iPhone motorunda koştuğu için yakalamıyor. Kural gereği birleştirilmedi. Bir düzeltme hakkı kaldı; üçüncü RED gelirse iş durur ve sana sorulur. Düzeltme bu koşunun süresine sığmadığı için sonraki koşuya kaldı. Ayrıca: bir test parçası 20 dakikalık sınırın 19 dakikasını kullandı (iptal riski).
+4. **Önerim:** Sonraki koşu son düzeltme turunu yapsın: titreme testini Chrome motorunda da kararlı yeşil yapıp GitHub'da koşturmak.
+5. **Senden gereken karar:** Yeni karar yok. Önceki sorular duruyor: iPhone'daki (Safari) kayma ayrı iş olsun mu; açık önizlemeler ve kayıt PR'ları (#1488, #1480, #1489, #1490, #1479).
+
+PR'lar: [#1494](https://github.com/seaevill/Aloni/pull/1494) (açık, bekçi 2. RED, birleşmedi; [bekçi kararı](https://github.com/seaevill/Aloni/pull/1494#issuecomment-8170683336)) ve bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı): 1 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-28 23:06 Atina — yönetici koşusu 20261228-2105
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir ekran, düğme ya da söz değişmedi.
 2. **Senin için faydası:** Ana dal (main) yeşil (db4fa0a, tüm otomatik kontroller başarılı). Bekleyen iş kayboldu mu diye bakıldı: kaybolmadı, yarın sabah sürecek.
