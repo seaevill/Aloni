@@ -4,6 +4,9 @@ import { formatQty } from '../i18n/format';
 import { effectiveSprays } from '../spray/spray';
 import { athensDayOfInstant, instantOf } from '../spray/time';
 import { plantingWait } from '../summary/wait';
+import { cropCutCount, cutToday } from '../summary/cutlist';
+import { reiByParcel, reiToday } from '../summary/rei';
+import { athensToday } from '../plantings/planting';
 import { activeFarm, realFarmId } from '../db';
 import type { Row } from '../db/schema';
 import { BackBar } from './BackBar';
@@ -31,14 +34,18 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
   const jobIds = new Set((links.rows ?? []).filter((l) => mine.some((p) => p.id === l.planting_id)).map((l) => l.job_id));
   const last = effectiveSprays((sprays.rows ?? []).filter((s) => jobIds.has(s.job_id))).sort((a, b) => text(b.sprayed_at).localeCompare(text(a.sprayed_at)))[0];
   const now = instantOf(new Date()) ?? '';
-  const unreadable = anyFailed(plantings, links, sprays, labels);   // hata-132: a table the phone could not read is not an empty one: the wait is «unknown», never «free» (the same tables as hata-130, minus the crops list this page does not read)
+  const unreadable = anyFailed(plantings, links, sprays, labels, parcels);   // hata-132: a table the phone could not read is not an empty one: the wait is «unknown», never «free» (the same tables as hata-130, minus the crops list this page does not read; al-01a: the fields too, the re-entry line is drawn from them)
   const waitOf = (p: Row) => plantingWait(String(p.id), now, links.rows ?? [], sprays.rows ?? [], plantings.rows ?? [], labels.rows ?? [], unreadable);
+  // al-01a: n is counted by Σήμερα's cut list itself (one rule for both screens). No count before every table has answered: a table still loading is not an empty one.
+  const answered = [plantings, parcels, links, sprays, labels].every((q) => q.rows !== null || q.failed);
+  const rei = reiByParcel(reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable));
+  const cut = cutToday(parcels.rows ?? [], plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], () => '', now, labels.rows ?? [], rei, unreadable);
   // «Για κοπή: 1 από 2 φυτεύσεις · επόμενη ελεύθερη 13 Δεκ»: only FREE plantings count; a running wait gives the next day; an unknown wait is named, never counted as free
   const waits = mine.map(waitOf);
   const next = waits.flatMap((w) => (w.state === 'running' && w.until !== undefined ? [w.until] : [])).sort()[0];
   const unknownCount = waits.filter((w) => w.state === 'unknown').length;
   const sprayUnknown = anyFailed(plantings, links, sprays);   // hata-134: «no sprays yet» is a claim about rows the phone could not read
-  const status = [t('ui.crop.status.cut', { n: unreadable ? t('value.unknown') : formatQty(waits.filter((w) => w.state === 'free').length), m: formatQty(mine.length) }),   // hata-134: unreadable tables = no count at all, never «0»
+  const status = [t('ui.crop.status.cut', { n: unreadable ? t('value.unknown') : formatQty(cropCutCount(cut, String(crop.id))), m: formatQty(mine.length) }),   // hata-134: unreadable tables = no count at all, never «0»
     next === undefined ? '' : t('ui.crop.status.next', { d: formatDate(athensDayOfInstant(next)) }),
     unknownCount === 0 ? '' : t('ui.crop.status.unknown', { n: formatQty(unknownCount) })].filter((x) => x !== '').join(' · ');
   return (
@@ -51,8 +58,8 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
           {typeof crop.latin === 'string' && crop.latin !== '' && <p class="latin" lang="la">{crop.latin}</p>}
         </div>
       </header>
-      {mine.length > 0 && <p class="crop-status" data-testid="crop-status">{status}</p>}
-      <CropPlantings slug={text(crop.slug)} mine={mine} plantings={plantings.rows ?? []} parcels={parcels.rows ?? []} demo={demo} waitOf={waitOf} onEdit={onEdit} />
+      {mine.length > 0 && answered && <p class="crop-status" data-testid="crop-status">{status}</p>}
+      <CropPlantings slug={text(crop.slug)} mine={mine} plantings={plantings.rows ?? []} parcels={parcels.rows ?? []} demo={demo} waitOf={waitOf} reiOf={rei} onEdit={onEdit} />
       <h2>{t('detail.lastspray')}</h2>
       {sprayUnknown && <p class="muted" data-testid="detail-spray-unknown">{t('value.unknown')}</p>}
       {!sprayUnknown && !last && <p class="muted" data-testid="detail-nospray">{t('spray.empty')}</p>}

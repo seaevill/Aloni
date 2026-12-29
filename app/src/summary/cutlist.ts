@@ -25,6 +25,9 @@ export interface CutToday {
 /** The sheet may say «the signed label shows the waiting is over» only when every free line was sprayed (a free, sprayed planting is free only through a signed label); otherwise the sentence over-promises and stays off. */
 export const cutFreeWhy = (free: readonly CutLine[]): boolean => free.length > 0 && free.every((l) => l.state === 'free' && l.sprayed);
 
+/** al-01a: the product page's «Για κοπή: n» is the number of this crop's rows that Σήμερα's list draws free: growing or harvesting, gate open, no re-entry line. Planned, finished, held and unknown never count. */
+export const cropCutCount = (ct: CutToday, cropId: string): number => ct.lines.filter((l) => l.cropId === cropId && l.state === 'free' && l.rei === undefined).length;
+
 export function cutToday(parcels: readonly Row[], plantings: readonly Row[], links: readonly Row[], sprays: readonly Row[], cropName: (id: unknown) => string, now: string, labels: readonly Row[], rei: ReadonlyMap<string, ReiLine> = new Map(), unreadable = false): CutToday {
   const lines: CutLine[] = [];
   const noPlanting: Row[] = [];
