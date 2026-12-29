@@ -41,11 +41,13 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
   const rei = reiByParcel(reiToday((parcels.rows ?? []).filter((p) => !p.deleted_at), now, athensToday(new Date()) ?? '', plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], labels.rows ?? [], unreadable));
   const cut = cutToday(parcels.rows ?? [], plantings.rows ?? [], links.rows ?? [], sprays.rows ?? [], () => '', now, labels.rows ?? [], rei, unreadable);
   // «Για κοπή: 1 από 2 φυτεύσεις · επόμενη ελεύθερη 13 Δεκ»: only FREE plantings count; a running wait gives the next day; an unknown wait is named, never counted as free
-  const waits = mine.map(waitOf);
+  const archived = new Set((parcels.rows ?? []).filter((x) => x.deleted_at).map((x) => x.id));
+  const counted = mine.filter((p) => !archived.has(String(p.parcel_id)));   // hata-188: Σήμερα drops archived fields, so their plantings are in no part of the line (m, next day, unknown count); fields unreadable = empty set, m is never 0 for it. Their rows stay below
+  const waits = counted.map(waitOf);
   const next = waits.flatMap((w) => (w.state === 'running' && w.until !== undefined ? [w.until] : [])).sort()[0];
   const unknownCount = waits.filter((w) => w.state === 'unknown').length;
   const sprayUnknown = anyFailed(plantings, links, sprays);   // hata-134: «no sprays yet» is a claim about rows the phone could not read
-  const status = [t('ui.crop.status.cut', { n: unreadable ? t('value.unknown') : formatQty(cropCutCount(cut, String(crop.id))), m: formatQty(mine.length) }),   // hata-134: unreadable tables = no count at all, never «0»
+  const status = [t('ui.crop.status.cut', { n: unreadable ? t('value.unknown') : formatQty(cropCutCount(cut, String(crop.id))), m: formatQty(counted.length) }),   // hata-134: unreadable tables = no count at all, never «0»
     next === undefined ? '' : t('ui.crop.status.next', { d: formatDate(athensDayOfInstant(next)) }),
     unknownCount === 0 ? '' : t('ui.crop.status.unknown', { n: formatQty(unknownCount) })].filter((x) => x !== '').join(' · ');
   return (
@@ -58,7 +60,7 @@ export function CropDetail({ crop, onBack, onEdit }: { crop: Row; onBack: () => 
           {typeof crop.latin === 'string' && crop.latin !== '' && <p class="latin" lang="la">{crop.latin}</p>}
         </div>
       </header>
-      {mine.length > 0 && answered && <p class="crop-status" data-testid="crop-status">{status}</p>}
+      {counted.length > 0 && answered && <p class="crop-status" data-testid="crop-status">{status}</p>}
       <CropPlantings slug={text(crop.slug)} mine={mine} plantings={plantings.rows ?? []} parcels={parcels.rows ?? []} demo={demo} waitOf={waitOf} reiOf={rei} onEdit={onEdit} />
       <h2>{t('detail.lastspray')}</h2>
       {sprayUnknown && <p class="muted" data-testid="detail-spray-unknown">{t('value.unknown')}</p>}
