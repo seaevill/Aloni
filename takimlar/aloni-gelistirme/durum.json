@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-28",
+  "guncelleme": "2026-12-29",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -14,8 +14,8 @@
     "durum": "pr-acik",
     "deneme": 1,
     "son_deneme": {
-      "tarih": "2026-12-28",
-      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261228-1806). Head bdc89c39: CI 14/14 yeşil. Bekçi 1. tur RED (bdc89c39): yeni hata-183-anchor-under-bar.spec.ts WebKit'te test.skip, CI yalnız WebKit koştuğu için 5 yeni test CI'da atlanıyor. Düzeltme turu günlük kod işi sınırı (4) dolduğu için sonraki koşuya kaldı. 2026-12-29 takım düzeltmesi: spec ayrı «chromium» Playwright projesinde, atlama yok; yeni head'de bekçi ve CI bekleniyor. Takım notları: iPhone/WebKit'te kayma sürüyor (WebKit eski davranışta); ilk yük ölçüsü 195983 → 200007 B (DECISIONS satırı, 209000 B tavan değişmedi). 2026-12-29 ikinci ve son düzeltme turu (5c7b7890 RED: hata-179 Chromium'da ara ara kırmızı): ölçüm artık data-line yazmıyor (data-probe), hata-179 CI'da WebKit + Chromium'da koşuyor; yeni head'de bekçi ve CI bekleniyor.",
+      "tarih": "2026-12-29",
+      "sonuc": "PR #1494 açık, birleşmedi (yönetici 20261229-0006). Takım 1. düzeltme turu: test.skip kaldırıldı, spec playwright.config.ts'teki yeni «chromium» projesinde CI'da koşuyor (shard 8/8: 5 test [chromium] geçti); yeni birim testi ci-chromium-anchor.test.ts. Head 5c7b7890: CI 14/14 yeşil. Bekçi 2. tur RED (5c7b7890, kurallar madde 8): PR «hata-179 yeşil» diyor ama hata-179-title-flicker.spec.ts:44 dalda Chromium'da kararsız kırmızı (--repeat-each=5: 10 koşuda 2; main'in AppBar.tsx+ds.css'i ile 10/10 yeşil); CI hata-179'u yalnız WebKit'te koşuyor. Kalan: 1 düzeltme hakkı (üçüncü RED'de Bora'ya). Düzeltme turu bu koşunun kilit süresine sığmadığı için sonraki koşuya kaldı. Not: shard 4/8 süresi 19 dk 19 sn (20 dk sınırına yakın). 2026-12-29 ikinci ve son düzeltme turu (takım): ölçüm artık data-line yazmıyor (data-probe), hata-179 CI'da WebKit + Chromium'da koşuyor; yeni head'de bekçi ve CI bekleniyor.",
       "pr": 1494
     }
   },
@@ -7248,14 +7248,14 @@
     "2026-12-28 · Haftalık denetim (yönetici 20261228-0906, YONETICI «Weekly audit» adım 1–3; REPORT.md «2026-12-28 11:10 Atina» bölümü): 8 Aralık'tan beri yazılan dersler okundu (geliştirme 139, bekçi 183). 11 yeni kural adayı (N1–N7, M1, P1–P3) için Bora «kurala ekle / defterde kalsın / sil» desin; 30 Kasım (#779) ve 7 Aralık tabloları hâlâ cevapsız. kurallar.md ve defter.md onaydan önce değişmez."
   ],
   "gunluk": {
-    "tarih": "2026-12-28",
-    "kod_isi": 4,
-    "not": "Yönetici 20261228-0005: bakim-1228; yönetici 20261228-0305: bakim-1228b (ikisi de §4 adım 1, main kırmızı). Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261228-1205: hata-182 #1481 ana dala alma (takım düzeltmesi, §4 adım 2) ve birleştirme. Yönetici 20261228-1806: hata-183 #1494 (§4 adım 3). Sınır doldu."
+    "tarih": "2026-12-29",
+    "kod_isi": 1,
+    "not": "Yönetici 20261229-0006: hata-183 #1494 takım düzeltme turu (§4 adım 2). Sınır 4. kod_isi yalnız yöneticinin sayımıdır."
   },
   "son_kosu": {
-    "tarih": "2026-12-28",
-    "is": "yalnız rapor (yönetici 20261228-2105)",
-    "sonuc": "§4 adım 1: main yeşil (db4fa0a, tüm kontroller başarılı). Adım 2: simdi hata-183 PR #1494 açık, bekçi RED (bdc89c39) sonrası takım düzeltmesi gerekiyor; düzeltme bir kod işi, gunluk.kod_isi 4/4 (2026-12-28 Atina sınırı) dolu → yalnız rapor. Önizlemeler: gorsel_onay taşıyan açık madde yok (rk-1 bora-bekliyor). Akşam listesi 20261228-1806 koşusunda yazıldı. Zincir yok (sınır dolu; zincir izni 2026-12-01'de bitti)."
+    "tarih": "2026-12-29",
+    "is": "hata-183 #1494 düzeltme turu (yönetici 20261229-0006)",
+    "sonuc": "§4 adım 1: main yeşil (22d2879, tüm kontroller başarılı). Adım 2: simdi hata-183 PR #1494, bekçi 1. RED sonrası takım düzeltti (head 5c7b7890, CI 14/14 yeşil); bekçi 2. tur RED (hata-179 Chromium'da kararsız). Birleşmedi. İkinci (son) düzeltme turu sonraki koşuya: bu koşunun kilit süresi (150 dk) yetmiyor. Zincir yok (zincir izni 2026-12-01'de bitti)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night».",
   "erteleme_pe1": {
