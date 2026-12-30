@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1586",
-    "sha": "739f9250e071bf87bf3d2657ac0d3b894fc4e165",
-    "takim": "aloni-gelistirme (kayıt + rapor)",
-    "karar": "ONAY"
+    "pr": "1579",
+    "sha": "483699f67145e61e065a05774c69a1e83b9aeb47",
+    "takim": "aloni-gelistirme (hata-185 düzeltmesi, önizleme)",
+    "karar": "ONAY (yalnız içerik; Bora'nın gorsel_onay'ı olmadan birleşmez). Sayaca ayrıca eklenen (sağ kol oturumundaki, daha önce sayılmamış): #1584 ONAY (713551d0), #1587 ONAY (adb1a7b9), #1588 ONAY (2d07c6d6) ve ek commit ONAY (54e68f88)."
   },
   "denetim_sayaci": {
-    "onay": 668,
+    "onay": 673,
     "red": 131
   }
 }

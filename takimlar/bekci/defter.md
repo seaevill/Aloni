@@ -600,3 +600,7 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1583, 2. tur) Rapordaki «bir test düştü» gibi adsız bir cümlenin kaynağını CI günlüğünde ve PR yorumunda bul; test adı hiçbir `durum.json` maddesinde yoksa not olarak kuyruğa yazdır.
 - 2026-12-30 (#1585) Rapordaki her saati GitHub damgasıyla karşılaştır: `gh api` UTC döndürür, rapor Atina saati kullanır (kışın +2); «11:23'ten beri» aslında 13:23'tü.
 - 2026-12-30 (#1586) «Yavaş çalıştırıcı» iddiasını iptal edilen ve yeşil parçaların günlüklerinden test sürelerinin ortancasını hesaplayarak doğrula (19,0 sn / 4,4 sn); birkaç satıra bakmak yetmez.
+- 2026-12-30 (#1584) Döngüyle üretilen bir testin düşüşünü kayda yazarken yalnız `dosya:satır` yetmez; CI günlüğündeki tam test adını da yaz, yoksa hangi durumun düştüğü sonradan bilinemez.
+- 2026-12-30 (#1587) Önizleme onayı kaydını denetlerken `gorsel_onay` metninin PR numarası ve head SHA ile sınırlandığına, madde `sirada`ya dönüyorsa eski onayın sonraki dilime sayılamayacağına ve onayın birleşmeden önce `durum.json`'a yazılıp yazılmadığına bak.
+- 2026-12-30 (#1588) Ekran işini `sirada`ya alan kayıtta «önizleme olarak açılır» cümlesiyle yetinme; maddede `"gosterim": true` alanını da ara, çünkü birleştirme kapısı metne değil bu alana bakıyor.
+- 2026-12-30 (#1579, düzeltme) Bir uyarıyı ilk ekrana taşıyan PR'da yalnız taşınan kartı ve komşu kartları değil, aşağı itilen kartın içindeki uyarı satırlarını da (`today-held`) main ile yan yana ölç.
