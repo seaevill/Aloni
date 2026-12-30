@@ -579,3 +579,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1567) Kayıt PR'ında sayaca eklenen her ONAY'ı ilgili PR'ın yorumundaki head SHA ile, «atlandı/yeşil» ifadesini de o SHA'nın check-run listesiyle karşılaştır.
 - 2026-12-30 (#1568) Toplu PR kapatma kaydında her PR'ın kapalı/birleşmemiş durumunu ve dal ucunu tek tek sorgula; "bağlı işlerin durumu zaten uygundu" cümlesini de `durum.json` içindeki tüm bağlı maddelerden kontrol et.
 - 2026-12-30 (#1569) "Az önce basılmış düğme" diye taşınan ölçümleri onaylarken öğenin gerçekten ölçek kuralına (`.btn`, `.seg button`, `.ds-row`) girdiğini ve son basılanın o öğe olduğunu koddan oku; beklemeyi kapatıp yeni testin düştüğünü de gör.
+- 2026-12-30 (#1571) Kayda "şu spec'ler şu parçaya düşüyor" yazılmadan önce `--list --shard=i/N` ile her dosyayı tek tek doğrula; biten başlığını da PR açıklamasından değil, bekçinin o PR'a yazdığı notlarla birlikte oku.

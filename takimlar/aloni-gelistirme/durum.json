@@ -6849,7 +6849,7 @@
     },
     {
       "id": "bakim-1230",
-      "baslik": "[CI bakımı] e2e (shard 4/8) 20 dakikalık iş sınırına yaklaştı: kayıt PR'ı #1568'de iş sınırda iptal oldu (run 52710996757, job 163133029660; 08:22:30→08:42:35Z, 204 test bitmişti, düşen yok); main'de son koşularda 14m01s–19m37s (8073d585: 19m37s). Bugün eklenen hata-193…201 spec'leri test başına ~9 sn ve 4. parçaya düşüyor. Düzeltme: parçaları dengele (bakim-1228b emsali: parça sayısını artır, ci-e2e-shards.test.ts eşiği), belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği yok. Süre sınırı (20 dk) değişmez; hiçbir test atlanmaz, gevşetilmez; uygulama kodu değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır.",
+      "baslik": "[CI bakımı] e2e (shard 4/8) 20 dakikalık iş sınırına yaklaştı: kayıt PR'ı #1568'de iş sınırda iptal oldu (run 52710996757, job 163133029660; 08:22:30→08:42:35Z, 204 test bitmişti, düşen yok); main'de son koşularda 14m01s–19m37s (8073d585: 19m37s). Bugün eklenen spec'lerden hata-193…197 (test başına ~9 sn) 4. parçaya, hata-198…201 5. parçaya düşüyor (bekçi #1571, `--list --shard`). main 357a62ff'de de shard 4/8 20m03s'de iptal oldu. Düzeltme: parçaları dengele (bakim-1228b emsali: parça sayısını artır, ci-e2e-shards.test.ts eşiği), belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği yok. Süre sınırı (20 dk) değişmez; hiçbir test atlanmaz, gevşetilmez; uygulama kodu değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır.",
       "kaynak": "#1568 CI (run 52710996757); main shard 4/8 süreleri (2026-12-30)",
       "onay": "YONETICI.md §4 adım 1 düzeni ve bakim-1228b (#1486) emsali; Bora 2026-12-29 emri",
       "sahip": "aloni-gelistirme",
@@ -6857,7 +6857,8 @@
       "gosterim": false,
       "durum": "sirada",
       "deneme": 0,
-      "son_deneme": null
+      "son_deneme": null,
+      "not_2026_12_30": "Takımın PR'ı #1570 açık (bekçi #1571 notu); iş ikinci kez alınmaz."
     },
     {
       "id": "q-3h",
@@ -7237,7 +7238,7 @@
     },
     {
       "id": "q-3m",
-      "baslik": "Test güvenilirliği: dokunma hedefini erken ölçen dokuz yer `boxAtRest`'e taşındı: kayan sayfada ölçen hata-46-crop-sheet-plantings:40 ve hata-47-tappable-rows:34; az önce basılmış düğmeyi (`.btn`, `.seg button`, `.ds-row` `:active` scale(.98), 120 ms) ölçen error-report, spray-v2, onboarding, live-invite-layout, start-chips, harvest-steps, ev-40-spray-calc (son ikisi payı yüzünden kızaramazdı; tutarlılık için). rest-box.spec.ts'e basılıp bırakılan düğme testi eklendi. Eşikler aynı (44/56/72), pay yok; durağan ölçümler (crop-page-2:27 dahil) değişmedi. Bu dokuz yerde kayıtlı bir CI düşüşü yoktu: önleyici iş. Kaynak: bekçi #1559 ve #1560 notları.",
+      "baslik": "Test güvenilirliği: dokunma hedefini erken ölçen dokuz yer `boxAtRest`'e taşındı: kayan sayfada ölçen hata-46-crop-sheet-plantings:40 ve hata-47-tappable-rows:34; az önce basılmış düğmeyi (`.btn`, `.seg button`, `.ds-row` `:active` scale(.98), 120 ms) ölçen error-report, spray-v2, onboarding, live-invite-layout, start-chips, harvest-steps, ev-40-spray-calc (son ikisi payı yüzünden kızaramazdı; tutarlılık için). Bekçi #1569: error-report'ta ölçülen `error-copy` son basılan değil (son basılan `error-clear`) ve harvest-steps:20'deki `harvest-more` ölçek kuralına girmiyor; bu iki taşıma neredeyse gereksiz ama zararsız (eşik aynı). rest-box.spec.ts'e basılıp bırakılan düğme testi eklendi. Eşikler aynı (44/56/72), pay yok; durağan ölçümler (crop-page-2:27 dahil) değişmedi. Bu dokuz yerde kayıtlı bir CI düşüşü yoktu: önleyici iş. Kaynak: bekçi #1559 ve #1560 notları.",
       "pr": 1569
     }
   ],
