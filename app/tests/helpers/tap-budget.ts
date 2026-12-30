@@ -1,5 +1,7 @@
 // Task-budget ratchet (pe-3): what a farmer task costs (taps, typed characters, choices, scrolled pixels, screens) against a committed budget.
-// A value may only go DOWN. A budget above its baseline needs a dated line in docs/DECISIONS.md that names the key as «tap-budgets: <key>» (key = «O2.taps», «W1.scrollPx» ...).
+// A value may only go DOWN. A budget above its baseline needs a dated line in docs/DECISIONS.md that says «tap-budgets: <key> <old> → <new budget>» (key = «O2.taps», «W1.scrollPx» ...).
+import { raiseRecorded } from './screen-budget';
+
 export type Measured = Record<string, number>;
 export type BrowserBudget = { baseline: Measured; budget: Measured };
 export type BudgetFile = { viewport: string; scrollTolerance: number; browsers: Record<string, BrowserBudget> };
@@ -19,14 +21,14 @@ export function overBudget(measured: Measured, budget: Measured, scrollTolerance
   return bad;
 }
 
-/** Keys whose budget was raised above the baseline without a «tap-budgets: <key>» line in DECISIONS.md. */
+/** Keys whose budget was raised above the baseline without a «tap-budgets: <key> <old> → <budget>» record in DECISIONS.md. */
 export function raisedWithoutDecision(file: BudgetFile, decisions: string): string[] {
   const bad: string[] = [];
   for (const [browser, b] of Object.entries(file.browsers)) {
     for (const [key, limit] of Object.entries(b.budget)) {
       const base = b.baseline[key];
       if (base === undefined) bad.push(`${browser} ${key}: no baseline`);
-      else if (limit > base && !decisions.includes(`tap-budgets: ${key}`)) bad.push(`${browser} ${key}: budget ${limit} is above the baseline ${base} and DECISIONS.md has no «tap-budgets: ${key}» line`);
+      else if (limit > base && !raiseRecorded(decisions, `tap-budgets: ${key}`, limit)) bad.push(`${browser} ${key}: budget ${limit} is above the baseline ${base} and DECISIONS.md has no «tap-budgets: ${key} <old> → ${limit}» record`);
     }
   }
   return bad;

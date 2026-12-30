@@ -1,5 +1,5 @@
 // Screen-height ratchet (dv-1): the page height and the top of every named section, per screen, per browser, against a committed budget.
-// A value may only go DOWN. A budget above its baseline needs a dated line in docs/DECISIONS.md that names the key as «screen-heights: <key>».
+// A value may only go DOWN. A budget above its baseline needs a dated line in docs/DECISIONS.md that says «screen-heights: <key> <old> → <new budget>».
 export type Measured = Record<string, number>;
 export type BrowserBudget = { baseline: Measured; budget: Measured };
 export type BudgetFile = { viewport: string; tolerance: number; browsers: Record<string, BrowserBudget> };
@@ -16,14 +16,24 @@ export function overBudget(measured: Measured, budget: Measured, tolerance: numb
   return bad;
 }
 
-/** Keys whose budget was raised above the baseline without a «screen-heights: <key>» line in DECISIONS.md. */
+/**
+ * True when DECISIONS.md records this very raise: «<label> <old> → <limit>» (or «<label> raised <old> → <limit>»), old below limit.
+ * The label alone is not enough (bakim-sb): an old line for the same key would cover every later raise.
+ */
+export function raiseRecorded(decisions: string, label: string, limit: number): boolean {
+  const name = label.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  const lines = decisions.matchAll(new RegExp(`${name} (?:raised )?(\\d+) → ${limit}(?!\\d|[.,]\\d)`, 'g'));
+  return [...lines].some(([, old]) => Number(old) < limit);
+}
+
+/** Keys whose budget was raised above the baseline without a «screen-heights: <key> <old> → <budget>» record in DECISIONS.md. */
 export function raisedWithoutDecision(file: BudgetFile, decisions: string): string[] {
   const bad: string[] = [];
   for (const [browser, b] of Object.entries(file.browsers)) {
     for (const [key, limit] of Object.entries(b.budget)) {
       const base = b.baseline[key];
       if (base === undefined) bad.push(`${browser} ${key}: no baseline`);
-      else if (limit > base && !decisions.includes(`screen-heights: ${key}`)) bad.push(`${browser} ${key}: budget ${limit} is above the baseline ${base} and DECISIONS.md has no «screen-heights: ${key}» line`);
+      else if (limit > base && !raiseRecorded(decisions, `screen-heights: ${key}`, limit)) bad.push(`${browser} ${key}: budget ${limit} is above the baseline ${base} and DECISIONS.md has no «screen-heights: ${key} <old> → ${limit}» record`);
     }
   }
   return bad;
