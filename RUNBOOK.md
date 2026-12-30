@@ -333,7 +333,7 @@ select m.farm_id, m.user_id, w.name, w.deleted_at from public.farm_members m joi
 **Sonuç ne demek:** listede çıkanlar, 0043 yüklenince **erişimi kapanacak** (arşivlediğin) işçilerdir; açık davetleri biter, planlı işleri üzerlerinden alınır (geçmiş kayıt durur). **Hepsi ayrılmış işçilerse** bana «hepsi ayrılmış» yaz. **Hâlâ çalışan biri varsa yüklemeyi başlatma**, bana «biri hâlâ çalışıyor» yaz.
 
 ## 19. İşçinin gözlemleri (Παρατήρηση) sunucuya ulaşıyor mu? (salt okunur; sen çalıştırırsın)
-**Neden:** 2026-12-03'te ekip, işçi telefonundan gönderilen **gözlem** kayıtlarının sunucu tarafından reddedildiğini yerel bir veritabanında kanıtladı (hata-90). 0045 yüklenmeden önce işçinin telefonu «kaydedildi» der ama kayıt sana hiç gelmez. Düzeltme yeni bir SQL dosyası ister (#1561, 0045) ve #922 (0043) ile #973 (0044) yüklendikten **sonra** sıraya girer. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`). İsim göstermez, yalnızca sayı verir.
+**Neden:** 2026-12-03'te ekip, işçi telefonundan gönderilen **gözlem** kayıtlarının sunucu tarafından reddedildiğini yerel bir veritabanında kanıtladı (hata-90). 0045 yüklenmeden önce işçinin telefonu «kaydedildi» der ama kayıt sana hiç gelmez. Düzeltme yeni bir SQL dosyasıdır (#1561, 0045). 0045 henüz yüklenmediyse: sırası #922 (0043) ile #973 (0044) yüklendikten **sonradır**. Yüklendiyse aşağıdaki «0045 yüklendikten sonra kontrol» sorgusuna bak. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`). İsim göstermez, yalnızca sayı verir.
 
 ```sql
 select (select count(*) from public.farm_members where role = 'worker') as worker_accounts,
@@ -345,7 +345,7 @@ select (select count(*) from public.farm_members where role = 'worker') as worke
 **Sonuç ne demek:**
 - **`worker_accounts = 0`** → hiçbir işçi (bugün çalışan ya da arşivlenmiş) kendi hesabıyla bağlanmamış; kaybolan gözlem yok.
 - **`worker_accounts` 0'dan büyük, `worker_observations = 0`** → bu işçilerin girdiği gözlemler (girdilerse) sana ulaşmamış; arşivlediğin işçiler de buna dahil. İşçilere «Παρατήρηση» girip girmediklerini sor. Girdilerse kayıtlar **hâlâ onların telefonunda** duruyor: işçi telefonlarında uygulamayı **silme**, tarayıcı verisini **temizleme**. Düzeltme yüklendikten sonra o kayıtların yeniden gönderilmesi ayrı bir iş olarak hazırlanacak.
-- **`worker_observations` 0'dan büyük** → 0045 yüklenmeden önce beklenmedik: kanıta göre işçinin gözlemi sunucuya yazılamamalı. Başka bir şey yapma, sayıları bana gönder; nedenini birlikte bakarız. 0045 yüklendikten sonra 0'dan büyük olması normaldir.
+- **`worker_observations` 0'dan büyük** → 0045 yüklenmeden önce beklenmedik: kanıta göre işçinin gözlemi sunucuya yazılamamalı. Başka bir şey yapma, sayıları bana gönder; nedenini birlikte bakarız. 0045 yüklendikten sonra 0'dan büyük olması normaldir; ama daha önce reddedilmiş eski gözlemlerin geldiğini **göstermez**. Onların gönderilmesi ayrı bir iştir: işçi telefonlarında uygulamayı **silme**, tarayıcı verisini **temizleme**.
 - Dört sayıyı bana gönder; başka bir şey yapma.
 
 ### 0045 yüklendikten sonra kontrol
