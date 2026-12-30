@@ -10,7 +10,7 @@ import { clientIdsOf, customerWeek, ordersOfCustomer, weekCratesByClient } from 
 import { nextDay } from '../orders/tomorrow';
 import { athensToday } from '../plantings/planting';
 import { CATALOG } from '../crops/catalog';
-import { put, putLocal } from '../repo';
+import { put, putFromStored, putLocal } from '../repo';
 import { serverRecordsOn } from '../owner-records/mode';
 import { unmovedCustomers } from '../owner-records/migrate';
 import { buildCustomer, buildCustomerOrder, cancelCustomerOrder, correctCustomerOrder } from '../owner-records/records';
@@ -132,14 +132,18 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
   const refreshed = async (o?: KlouvesOrders, m?: Record<string, string>): Promise<void> => { setListFailed(!(await onSaved(o, m))); };
   const changed = async (o: KlouvesOrders, m: Record<string, string>): Promise<void> => { setSaved(false); await refreshed(o, m); };
   // hata-76: a correction or a cancel is an UPDATE of the same server row (SQL 0037's owner policy, audited), or of the sum in this phone's order file before the server is on; nothing is deleted.
-  // hata-198 (as hata-197): `put` can reject AFTER the change landed. «written» only if the stored row is this change (`updated_at`: the same count typed again is not); if not, the list is read again and the refusal stands.
-  const update = async (row: import('../db/schema').Row): Promise<void> => {
-    await put(db, 'customer_orders', row, 'update').catch(async (e) => {
-      const at = await db.customer_orders.get(String(row.id)).catch(() => undefined);
-      if (!at || ['customer_id', 'crop_id', 'crates_str', 'for_day', 'status', 'deleted_at', 'updated_at'].some((f) => at[f] !== row[f])) { await changed(orders, map); throw e; }
+  // hata-201: the row on screen may be older than storage (a pull since the list was read). The change is built from the STORED row, inside the write's transaction.
+  // hata-198 (as hata-197): the write can reject AFTER the change landed. «written» only if the stored row is this change (`updated_at`: the same count typed again is not); if not, the list is read again and the refusal stands.
+  const update = async (id: string, make: (stored: import('../db/schema').Row) => ReturnType<typeof cancelCustomerOrder>): Promise<{ stored?: import('../db/schema').Row; built?: ReturnType<typeof cancelCustomerOrder> }> => {
+    let stored: import('../db/schema').Row | undefined; let built: ReturnType<typeof cancelCustomerOrder> | undefined;
+    await putFromStored(db, 'customer_orders', id, (at) => { stored = at; built = at && make(at); return built?.ok ? built.row : undefined; }).catch(async (e) => {
+      const row = built?.ok ? built.row : undefined;
+      const at = await db.customer_orders.get(id).catch(() => undefined);
+      if (!row || !at || ['customer_id', 'crop_id', 'crates_str', 'for_day', 'status', 'deleted_at', 'updated_at'].some((f) => at[f] !== row[f])) { await changed(orders, map); throw e; }
       logRefused(e);
     });
-    await changed(orders, map);
+    await changed(orders, map);   // also when nothing was written: the line then shows what is stored
+    return { stored, built };
   };
   const correct = async (l: OrderLine, n: string): Promise<boolean> => {
     if (l.local) {
@@ -148,12 +152,10 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       if (r.reason === 'crates') return false;
       await refreshed(); throw new Error('order not corrected: the line is not in the order file');   // hata-200: not a wrong number; nothing was written
     }
-    const row = orderRows.find((r) => r.id === l.key); const b = row && correctCustomerOrder(row, n, stamp());
-    if (!b?.ok) {
-      if (b?.reason === 'crates') return false;
-      throw new Error(`order not corrected: ${String(row?.status)}`);   // hata-200: the order is no longer open: not a wrong number
-    }
-    await update(b.row); return true;
+    const { stored, built } = await update(l.key, (at) => correctCustomerOrder(at, n, stamp()));
+    if (built?.ok) return true;
+    if (built?.reason === 'crates') return false;
+    throw new Error(`order not corrected: ${String(stored?.status)}`);   // hata-200: the order is no longer open: not a wrong number
   };
   const cancel = async (l: OrderLine): Promise<void> => {
     if (l.local) {
@@ -166,9 +168,8 @@ function CustomerPage({ customer, orders, map, onBack, onSaved, server, cropRows
       if (times(now) <= times(orders)) throw new Error('order not cancelled: the line is not in the order file');
       return;
     }
-    const row = orderRows.find((r) => r.id === l.key); const b = row && cancelCustomerOrder(row, stamp());
-    if (b?.ok) await update(b.row);
-    else if (row?.status !== 'cancelled') throw new Error(`order not cancelled: ${String(row?.status)}`);   // hata-199: nothing was written, so it is not said done; a row already cancelled is
+    const { stored, built } = await update(l.key, (at) => cancelCustomerOrder(at, stamp()));
+    if (!built?.ok && stored?.status !== 'cancelled') throw new Error(`order not cancelled: ${String(stored?.status)}`);   // hata-199: nothing was written, so it is not said done; a row already cancelled is
   };
   const { busy, failed, submit: guard } = useSubmit(true);
   const orderId = useRef(crypto.randomUUID());   // ONE id per order: if the write went through but the screen then failed, the next tap writes the SAME row, not a second order
