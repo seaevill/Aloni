@@ -549,3 +549,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1541, 2. tur) RED sonrası kayıt düzeltmesini onaylamadan önce yeni başlığın her cümlesini bir test satırına bağla ve sayaç ile son_denetim metnini PR açıklamasıyla karşılaştır.
 - 2026-12-30 (#1542) "Sayfa açık kaldığı sürece görünür" diyen düzeltmeyi tek kayıtla sınama; aynı sayfada ikinci bir kayıt ve geri alma yap, tek yuvalık "son kaydedilen" durumu öncekini sessizce düşürür.
 - 2026-12-30 (#1542, 2. tur) «Sayfa açık kaldığı sürece» diyen bir düzeltmeyi tek kayıtla değil art arda iki kayıt, geri alma ve aynı alanın alt sayfasına girip dönme ile sına; bileşenin ne zaman yeniden kurulduğu, sözün gerçek sınırını belirler.
+- 2026-12-30 (#1543) Kayıt cümlesindeki sayının birimini (kayıt mı, gün mü) koddaki sınırla karşılaştır; DECISIONS'tan kopyalanan ifade de yanlış olabilir.

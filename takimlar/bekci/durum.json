@@ -5,10 +5,10 @@
     "pr": "1542",
     "sha": "0e0ae10b865ccff1f566d7dcaa06353baca38674",
     "takim": "aloni-gelistirme (hata-187d)",
-    "karar": "1. tur RED (8c2ac961): DECISIONS «sayfa açık kaldığı sürece» diyordu, kod biriktirmiyordu. 2. tur ONAY; birleşti (9a2e1a61). Sayaca ayrıca eklenen: #1541 2. tur ONAY (194e2ca0)."
+    "karar": "1. tur RED (8c2ac961): DECISIONS «sayfa açık kaldığı sürece» diyordu, kod biriktirmiyordu. 2. tur ONAY; birleşti (9a2e1a61). Sayaca ayrıca eklenen: #1541 2. tur ONAY (194e2ca0). #1543'ün 1. turu RED (9c5213ce): «5 gün» yerine «5 kayıt» olmalıydı, q-3h notunda kaynaksız `crop` ayrıntısı vardı; sayaca eklendi."
   },
   "denetim_sayaci": {
     "onay": 627,
-    "red": 119
+    "red": 120
   }
 }
