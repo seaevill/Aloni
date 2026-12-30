@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { boxAtRest } from './helpers/settle';
 
 test('spray groups and explicit selection fit at 320 px without picking a dose', async ({ page }) => {
   await page.setViewportSize({ width: 320, height: 667 });
@@ -11,7 +12,7 @@ test('spray groups and explicit selection fit at 320 px without picking a dose',
   await expect(first).toHaveAttribute('aria-pressed', 'false');
   await first.click();
   await expect(first).toHaveAttribute('aria-pressed', 'true');
-  expect((await first.boundingBox())?.height).toBeGreaterThanOrEqual(56);
+  expect((await boxAtRest(first)).height).toBeGreaterThanOrEqual(56);
   await expect(page.getByTestId('spray-dose')).toHaveValue('');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
 });

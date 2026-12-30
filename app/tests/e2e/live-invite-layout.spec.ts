@@ -1,5 +1,6 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { Server, mockFor, ownerInvitesWorker } from './helpers/mock-server';
+import { boxAtRest } from './helpers/settle';
 
 // ev-64 (6/6), #1201's note: «the invite block's layout inside the Card is not measured (it is invisible in the `app` project)». It only shows with a real farm, a live sign-in and the
 // controller's details, so the `live` project measures it: the roster card of one worker with an open invitation (the withdraw button), the e-mail field, «send» and the QR button.
@@ -20,7 +21,7 @@ async function measure(page: Page, width: number) {
   for (const [k, l] of Object.entries(parts)) {
     await l.scrollIntoViewIfNeeded();
     await expect(l).toBeVisible();
-    const b = await box(l);
+    const b = await boxAtRest(l);   // q-3m: «send» was pressed a moment ago and is scaled back by a transition
     out[k] = { box: b, inside: b.x >= c.x - EDGE && b.x + b.width <= c.x + c.width + EDGE && b.y >= c.y - EDGE && b.y + b.height <= c.y + c.height + EDGE };
   }
   const primaries = await page.getByTestId('workers').locator('button.btn:visible').evaluateAll((bs) => bs.filter((b) => !/secondary|quiet|danger/.test(b.className) && !b.hasAttribute('disabled')).map((b) => b.getAttribute('data-testid')));

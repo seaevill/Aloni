@@ -3,6 +3,7 @@ import { installClock } from './helpers/clock';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { openWorkerView } from './helpers/tabs';
+import { boxAtRest } from './helpers/settle';
 
 /** «YYYY-MM-DDTHH:mm» minus some minutes, on the same wall clock (the tests run away from the clock changes). */
 const minus = (local: string, minutes: number) => new Date(Date.parse(`${local}:00Z`) - minutes * 60000).toISOString().slice(0, 16);
@@ -44,5 +45,5 @@ test('worker «Έγινε»: start chips on 72 px buttons, empty until tapped', 
   const start = await page.getByTestId('worker-start').inputValue();
   expect(start).not.toBe('');
   await expect(chips.locator('button[aria-pressed="true"]')).toHaveText('πριν από 1 ώρα');
-  for (const b of await chips.locator('button').all()) expect((await b.boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(72);
+  for (const b of await chips.locator('button').all()) expect((await boxAtRest(b)).height).toBeGreaterThanOrEqual(72);
 });

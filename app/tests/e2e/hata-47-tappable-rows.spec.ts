@@ -5,6 +5,7 @@ import { closeSheetAndSettle, settleBacks, trackBacks } from './helpers/sheet';
 import { openSettings } from './helpers/tabs';
 import { setup } from './helpers/farm';
 import { loadDemoAndSettle } from './helpers/demo';
+import { boxAtRest } from './helpers/settle';
 
 // hata-47: two more lists that looked tappable and opened nothing (hata-46 found the same in the crop sheet).
 // (1) The fields listed in «Χωράφια N» (the parcels sheet) are real buttons that open the field's own sheet; Back returns to the list.
@@ -31,7 +32,7 @@ async function tapRows(rows: Locator): Promise<number> {
   await expect(rows.first()).toBeVisible();
   const count = await rows.count();
   for (let i = 0; i < count; i += 1) {
-    expect((await rows.nth(i).boundingBox())?.height ?? 0, 'a tappable row is at least 44 px').toBeGreaterThanOrEqual(44);
+    expect((await boxAtRest(rows.nth(i))).height, 'a tappable row is at least 44 px').toBeGreaterThanOrEqual(44);
     await expect(rows.nth(i).locator('.ds-row-chevron'), 'chevron like other tappable rows').toHaveCount(1);
   }
   return count;
