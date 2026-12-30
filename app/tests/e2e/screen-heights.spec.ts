@@ -22,14 +22,21 @@ const SECTIONS: Record<string, string[]> = {
   worker: ['worker-data', 'worker-job', 'worker-board', 'worker-exit'],
 };
 
-/** Waits until the page stops growing (images, lazy screens), then returns its height and the top of the FIRST element of each named section, from the top of the page. */
-async function measure(page: Page, screen: string): Promise<Measured> {
+/** Waits until the screen is loaded: every section the committed budget lists for it is in the page (a screen's parts arrive with their own reads, after its root is shown), then the page stops growing.
+ *  A height that merely stands still is not enough: a half-read screen stands still too, at the viewport's 812 px, where 100 px of padding disappear inside the minimum height (q-3h, crop). */
+async function settle(page: Page, screen: string, browser: string): Promise<void> {
+  const ids = Object.keys(FILE.browsers[browser]?.budget ?? {}).filter((k) => k.startsWith(`${screen}.`) && k !== `${screen}.height`).map((k) => k.slice(screen.length + 1));
+  for (const id of ids) await expect(page.getByTestId(id).first(), `${screen}: the budgeted section ${id} never appeared`).toBeAttached();
   let last = -1; let still = 0;
   for (let i = 0; i < 40 && still < 3; i++) {
     const h = await page.evaluate(() => document.documentElement.scrollHeight);
     still = h === last ? still + 1 : 0; last = h;
     await page.waitForTimeout(150);
   }
+}
+
+/** The height of a settled screen and the top of the FIRST element of each named section, from the top of the page. */
+async function measure(page: Page, screen: string): Promise<Measured> {
   return page.evaluate(({ screen, ids }) => {
     window.scrollTo(0, 0);
     const out: Record<string, number> = { [`${screen}.height`]: document.documentElement.scrollHeight };
@@ -47,7 +54,7 @@ async function seasonDemo(page: Page): Promise<void> {
   await expect(page.getByTestId('demo-banner')).toBeVisible();
 }
 
-/** Escape attempt only: appends `px` of empty height where the page really grows (the worker view lives in its own root, every other screen in <main>), right after the screen is shown and before it is measured.
+/** Escape attempt only: appends `px` of empty height where the page really grows (the worker view lives in its own root, every other screen in <main>), after the screen has settled and before it is measured.
  *  Returns false when the page did not grow by `px` (the injection missed), so the test can name the screen instead of passing for the wrong reason. */
 async function inject(page: Page, screen: string, px: number): Promise<boolean> {
   const leaked = await page.evaluate(() => document.querySelectorAll('[data-escape-pad]').length);
@@ -64,8 +71,11 @@ async function inject(page: Page, screen: string, px: number): Promise<boolean> 
 async function allScreens(page: Page, extra = 0, missed: string[] = []): Promise<Measured> {
   const got: Measured = {};
   // <main> outlives a tab switch and the pad is not Preact's, so it is taken out again after each measurement: every screen carries only its own 100 px.
+  const browser = page.context().browser()!.browserType().name();
   const shot = async (screen: string) => {
+    await settle(page, screen, browser);
     if (extra && !(await inject(page, screen, extra))) missed.push(screen);
+    await settle(page, screen, browser);
     Object.assign(got, await measure(page, screen));
     await page.evaluate(() => document.querySelectorAll('[data-escape-pad]').forEach((n) => n.remove()));
   };
