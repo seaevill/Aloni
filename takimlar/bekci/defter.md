@@ -585,3 +585,6 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1572) Kayda "spec:NN" biçiminde kaynak yazmadan önce NN'in satır numarası mı test adındaki numara mı olduğunu spec dosyasından doğrula; CI özetindeki "68:" öneki satır değildir.
 - 2026-12-30 (#1573) Parça sayısı gerekçesini tek koşunun süresiyle onaylama; birkaç koşunun günlüğündeki test sürelerini her N için `--list --shard` dağılımına oturt, çünkü aynı parça koşudan koşuya dakikalarca oynayabiliyor.
 - 2026-12-30 (#1574) Bir kararsız testin kaç kez düştüğünü ya da parça süresi aralığını yazmadan önce o günün bütün CI koşularını günlükten tara; yalnız bildiğin iki PR'a ve tek koşunun süresine bakma.
+- 2026-12-30 (#1574, 2. tur) «Bugün N kez düştü» sayımını doğrularken gün sınırının hemen öncesindeki koşuları da tara ve hangi saat dilimine göre sayıldığını belirt (UTC 23:27'deki düşüş Atina'da ertesi gündür).
+- 2026-12-30 (#1575) Geç çizime bağlı bir e2e düzeltmesini onaylarken okumayı tablo tablo geciktirip CI'daki sayıyı birebir üret (dt-5'te `job_plantings`+`job_spray` 54, `label_uses` 99 verdi); aynı sayı çıkmadan "kök neden bu" deme.
+- 2026-12-30 (#1576) Kayda "test adı belirlenmedi" yazmadan önce o koşunun iptal edilen işlerinin günlüğünü de `✘` satırı için tara; iptal edilen işte "flaky" özeti olmasa da test adı yazılıdır.
