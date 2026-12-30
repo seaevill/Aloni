@@ -5,10 +5,10 @@
     "pr": "1573",
     "sha": "e712fe2542db42cc13bb748ab7dc6223933db1b2",
     "takim": "aloni-gelistirme (bakim-1230b)",
-    "karar": "ONAY (1. tur); birleşti (c4ddf70d). Sayaca ayrıca eklenen: #1572 ONAY (a88c31be)."
+    "karar": "ONAY (1. tur); birleşti (c4ddf70d). Sayaca ayrıca eklenen: #1572 ONAY (a88c31be). #1574'ün 1. turu RED (ff6243be): q-3n düşüş sayısı ve bakim-1230b parça süreleri günlüklerle uyuşmuyordu; sayaca eklendi."
   },
   "denetim_sayaci": {
     "onay": 657,
-    "red": 124
+    "red": 125
   }
 }

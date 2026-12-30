@@ -584,3 +584,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1570) `--list --shard` ile parça başı test sayısını CI ile karşılaştırırken `--workers=2` ver; kararsız bir testin süreyi açıklayıp açıklamadığına da hangi parçada düştüğünü logdan okuyarak karar ver.
 - 2026-12-30 (#1572) Kayda "spec:NN" biçiminde kaynak yazmadan önce NN'in satır numarası mı test adındaki numara mı olduğunu spec dosyasından doğrula; CI özetindeki "68:" öneki satır değildir.
 - 2026-12-30 (#1573) Parça sayısı gerekçesini tek koşunun süresiyle onaylama; birkaç koşunun günlüğündeki test sürelerini her N için `--list --shard` dağılımına oturt, çünkü aynı parça koşudan koşuya dakikalarca oynayabiliyor.
+- 2026-12-30 (#1574) Bir kararsız testin kaç kez düştüğünü ya da parça süresi aralığını yazmadan önce o günün bütün CI koşularını günlükten tara; yalnız bildiğin iki PR'a ve tek koşunun süresine bakma.
