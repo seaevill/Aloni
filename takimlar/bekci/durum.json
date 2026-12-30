@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1575",
-    "sha": "ab9de19f5161102b06004428f7cfb9c169976686",
-    "takim": "aloni-gelistirme (q-3n)",
-    "karar": "ONAY (1. tur); birleşti (30533738). Sayaca ayrıca eklenen: #1574 2. tur ONAY (ef051009); birleşti (98acd7a5). #1576'nın 1. turu RED (424e6dad): q-3o altıncı koşuda test adını yok sayıyordu, q-3n 99'u CI sayısı gibi yazıyordu; sayaca eklendi."
+    "pr": "1578",
+    "sha": "409f10159084ce7d7f33f3c07e3be8c3a4426eae",
+    "takim": "aloni-gelistirme (q-3o)",
+    "karar": "ONAY (1. tur); birleşti (3b11bee4). Sayaca ayrıca eklenen: #1576 2. tur ONAY (675fefd2), #1577 ONAY (da1eb4da, önizleme, birleşmedi), #1581 ONAY (eb85eaae, birleşti 25492a8d); #1579 1. tur RED (8490c525) ve #1580 1. tur RED (1e3dd97b): hata-185 kırmızı testi CI WebKit'te 375×667 %125'te geçiyor, test yorumu ve kayıt üç durumu da kırmızı sayıyordu. #1582'nin 1. turu RED (a1274172): defter satırına ölçülmemiş bir neden yazılmıştı; sayaca eklendi."
   },
   "denetim_sayaci": {
-    "onay": 659,
-    "red": 126
+    "onay": 663,
+    "red": 129
   }
 }
