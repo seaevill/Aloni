@@ -1,6 +1,7 @@
 import { expect, type Page, type Route } from '@playwright/test';
 import { TEST_NOW } from '../../helpers/clock';
 import { setup } from './farm';
+import { passThrough as passThroughWith } from './pass-through';
 import { openSettings } from './tabs';
 
 // Shared by the live two-phone specs: a MOCK server shared by an owner phone and a worker phone (nothing leaves the machine).
@@ -25,11 +26,8 @@ export class Server {
 }
 
 /** A call no mock route answers (the weather read, say) goes on to the test server, but with the mock's own time in its `Date` header: a REAL date would put the fixed phone clock weeks off the «server» (tp-18).
- *  hata-187f: a test may end with such a call in flight; closing the phone then rejects it outside any test. Only that case (page closed AND that error) is ignored: nobody is left to answer. Everything else is thrown. */
-export async function passThrough(page: Pick<Page, 'isClosed'>, r: Route) {
-  try { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), date: mockDate.value } }); }
-  catch (e) { if (!(page.isClosed() && e instanceof Error && e.message.includes('Request context disposed'))) throw e; }
-}
+ *  A call still in flight when its test ends: see helpers/pass-through.ts. */
+export const passThrough = (page: Pick<Page, 'isClosed'>, r: Route) => passThroughWith(page, r, () => ({ date: mockDate.value }));
 
 export async function mockFor(page: Page, srv: Server, role: 'owner' | 'worker', email: string) {
   const grant = { access_token: `a-${role}`, refresh_token: `r-${role}`, expires_in: 3600, user: { id: `u-${role}`, email } };

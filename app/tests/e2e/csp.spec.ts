@@ -1,15 +1,13 @@
 import { readFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
+import { routeWithHeaders } from './helpers/pass-through';
 import { goTab, openSettings } from './helpers/tabs';
 
 // The built app must work under the real CSP from public/_headers (vite preview does not send it, so we add it).
 const csp = /Content-Security-Policy:\s*(.+)/.exec(readFileSync(new URL('../../public/_headers', import.meta.url), 'utf8'))![1].trim();
 
 test('the app runs under the production CSP: no violations, demo import and service worker work', async ({ page, context }) => {
-  await context.route('**/*', async (route) => {
-    const res = await route.fetch();
-    await route.fulfill({ response: res, headers: { ...res.headers(), 'content-security-policy': csp.replace('; upgrade-insecure-requests', '') } });
-  });
+  await routeWithHeaders(context, { 'content-security-policy': csp.replace('; upgrade-insecure-requests', '') });
   const problems: string[] = [];
   page.on('console', (m) => { if (/content security policy|refused to/i.test(m.text())) problems.push(m.text()); });
   await page.addInitScript(() => document.addEventListener('securitypolicyviolation', (e) => console.error(`Refused to: ${e.violatedDirective} ${e.blockedURI}`)));
