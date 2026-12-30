@@ -12,6 +12,23 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-30 17:09 Atina — yönetici koşusu 20261230-1506
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı: bugün gün boyu sağ kol çalıştığı için 09:00'dan sonraki inceleme yapılmamıştı.
+2. **Senin için faydası:** Dün akşamdan bu yana birleşen ekran düzeltmelerinin (çoğu Πελάτες ve Χωράφια'daki hata yazıları) normal görünümü bozmadığı ayrıca kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (21 kontrolün hepsi başarılı ya da atlandı). Açık bir iş yok; senin görsel onayını almış bekleyen bir önizleme yok. Resimler bilgisayarda Chrome motoruyla çekildi, iPhone'da elle denenmedi. Başarısız bir şey yok.
+4. **Pencerenin kapanışı:** 24 saatlik yoğun çalışma 16:12 Atina'da bitti. Bundan sonra günde en çok 4 kod işi, zamanlayıcı 3 saatte bir. Bugünün sayımı 16:12'de başladı: 0 / 4. Önerim: sonraki koşu sıradaki onaylı işi alsın (ekran denemesi gerektirmeyenlerden; açık ekran denemesi zaten 3).
+5. **Senden gereken karar:** Yeni karar yok. 14:55 kaydındaki sorular duruyor: #1577 (dv-28) birleşsin mi; hata-185 (yeniden giriş kartı «Κοπή σήμερα»nın üstüne çıksın mı); #1428 ve #1435 ekran denemeleri; #922 → #973 → #1561 sırası.
+
+**Tasarım tutanağı (30 Aralık):**
+- Son 24 saatte ekranı değişen işler: Πελάτες ([#1521](https://github.com/seaevill/Aloni/pull/1521)–[#1540](https://github.com/seaevill/Aloni/pull/1540) arası hata-193 … hata-201), Χωράφια listesi (hata-189, [#1514](https://github.com/seaevill/Aloni/pull/1514); hata-191, [#1518](https://github.com/seaevill/Aloni/pull/1518), bekleme satırı Χωράφια'da ve bitki sayfasında), χωράφι sayfasındaki εργασίες kartı (hata-187d, [#1542](https://github.com/seaevill/Aloni/pull/1542)), bitki sayfası (al-01a [#1506](https://github.com/seaevill/Aloni/pull/1506), hata-188 [#1512](https://github.com/seaevill/Aloni/pull/1512)), Αποθήκη (al-08a, [#1509](https://github.com/seaevill/Aloni/pull/1509)), okunamayan kayıtta «άγνωστο» (hata-190, [#1516](https://github.com/seaevill/Aloni/pull/1516)). Çoğu yalnız hata durumunda görünen yazılar; normal Demo sezonunda 375 px resim alındı (kayda konmadı).
+- Uyuyor: Χωράφια satırları sıralı (isim, στρ., bitkiler, durum rozeti, son ilaçlama ve κοπή satırı); «Άγνωστη αναμονή» rozeti ve «Η συγκομιδή είναι μπλοκαρισμένη» yazısı yerinde.
+- Uyuyor: Πελάτες listesi altı satır ve tek birincil düğme «Νέος πελάτης»; χωράφι sayfasında sıra plan gibi (çizim, anahtar bilgiler, Φυτεύσεις, Χρονολόγιο, «Όλο το ιστορικό»).
+- Gözlem (iş açılmadı, soru): Άνηθος sayfasında üstte «Για κοπή: 1 από 1 φυτεύσεις» yazıyor, tek ekimin rozeti ise «Σε ανάπτυξη». al-01a kuralına göre «κοπή» = bekleme yok demek; iki sözün yan yana kafa karıştırıp karıştırmadığına sen karar ver.
+- Açık önizlemeler: #1577 (dv-28) bugün 13:23'ten beri değişmedi, [önce](https://github.com/seaevill/Aloni/blob/1230-dv-28-status-tokens/docs/design/v2/shots/dv-28-tokens-before.png)/[sonra](https://github.com/seaevill/Aloni/blob/1230-dv-28-status-tokens/docs/design/v2/shots/dv-28-tokens-after.png) resimleri PR'da; #1428 ve #1435'te 25 Aralık'tan beri değişiklik yok.
+- Sıra değişikliği yok; yeni iş eklenmedi.
+
+PR'lar: bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı, 16:12'den beri): 0 / 4. Birleşti ≠ canlıda.
+
 ## 2026-12-30 14:55 Atina — sağ kol, yoğun pencerenin son kaydı (sagkol4-20261229-1412)
 1. **Uygulamada ne değişti:** Ekranda değişiklik yok. Bugün 12:00 Atina'dan bu yana birleşen kod işleri yalnız testler ve GitHub kontrolleriyle ilgili: [#1573](https://github.com/seaevill/Aloni/pull/1573) (12:26; ekran testleri 12 yerine 15 parçada koşuyor, kontroller daha kısa sürüyor), [#1575](https://github.com/seaevill/Aloni/pull/1575) (q-3n), [#1581](https://github.com/seaevill/Aloni/pull/1581) (q-3p) ve [#1578](https://github.com/seaevill/Aloni/pull/1578) (q-3o). Son üçü yalnız test dosyalarını değiştirdi, hiçbir beklenti gevşetilmedi.
 2. **Senin için faydası:** q-3n ve q-3o, GitHub kontrollerinde ara sıra boş yere kırmızı çıkan iki testti; q-3p ise hata olsa bile yeşil kalabilen iki testi düzeltti. Ara sıra düşen başka testler hâlâ var (q-3h maddesi sırada; ayrıca bugün bir kez nedeni bilinmeyen bir sipariş testi düştü).
