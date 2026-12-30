@@ -35,9 +35,27 @@ describe('budget ratchets against the base revision (bakim-sb2)', () => {
     const tap = (scrollTolerance: number): Ratchet => ({ scrollTolerance, browsers: {} });
     expect(loosenedWithoutRecord('tap-budgets', tap(0.05), tap(0.5), '', '')).toHaveLength(1);
   });
+  // bakim-sb3 (bekçi #1555): a tolerance that is deleted or is not a number made every comparison false, so nothing was ever over budget.
+  const tap = (scrollTolerance: unknown): Ratchet => ({ scrollTolerance: scrollTolerance as number, browsers: {} });
+  const BROKEN: [string, unknown][] = [['text', '0.01'], ['null', null], ['NaN', NaN], ['Infinity', Infinity], ['1e999 in the file', JSON.parse('1e999')], ['negative', -0.01]];
+  it('escape: deleting a tolerance is red, with or without a record', () => {
+    const gone: Ratchet = { browsers: file(100, 100).browsers };
+    expect(check(file(100, 100), gone)).toHaveLength(1);
+    expect(check(file(100, 100), gone, line(0.02, 0, 'tolerance'))).toHaveLength(1);
+    expect(loosenedWithoutRecord('tap-budgets', tap(0.05), { browsers: {} }, '', '')).toHaveLength(1);
+  });
+  it.each(BROKEN)('escape: a tolerance, baseline or budget that becomes %s is red', (_, v) => {
+    const n = v as number;
+    expect(check(file(100, 100), file(100, 100, n))).toHaveLength(1);
+    expect(loosenedWithoutRecord('tap-budgets', tap(0.05), tap(v), '', '')).toHaveLength(1);
+    expect(check(file(100, 100), file(n, 100))).toHaveLength(1);
+    expect(check(file(100, 100), file(100, n))).toHaveLength(1);
+    expect(check({ browsers: {} }, file(n, n))).toHaveLength(2); // a new key is not a way in either
+  });
   it('unchanged, lowered and new keys ask for nothing; several recorded steps count as one raise (a stale local base)', () => {
     expect(check(file(100, 100), file(100, 100))).toEqual([]);
     expect(check(file(100, 100), file(90, 80, 0.01))).toEqual([]);
+    expect(check(file(100, 100), { tolerance: 0.02, browsers: { x: { baseline: {}, budget: {} } } })).toEqual([]); // a section that is gone leaves the file
     expect(check({ browsers: {} }, file(999, 999))).toEqual([]);
     expect(check(file(100, 100), file(120, 120), `${line(100, 110)}\n${line(110, 120)}`)).toEqual([]);
     expect(check(file(100, 100), file(120, 120), line(110, 120))).not.toEqual([]);

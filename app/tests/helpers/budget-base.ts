@@ -1,7 +1,9 @@
 // The base-revision guard of the two budget ratchets (bakim-sb2). The head-only checks compare a budget with the baseline in the SAME file, so a PR that raises
 // both was never asked for a record. Here the committed values are compared with the ones on the base revision (the branch the PR goes into): a baseline,
 // a budget or a tolerance that is higher than there needs «<prefix>: <key> <old> → <new>» in a DECISIONS.md line that the base does not have.
+// Whatever is here must be a finite number of 0 or more, and a tolerance that the base has cannot be deleted; no record allows either (bakim-sb3).
 import { execFileSync } from 'node:child_process';
+import { isAmount, notAmount } from './amount';
 
 export type Browsers = Record<string, { baseline: Record<string, number>; budget: Record<string, number> }>;
 export type Ratchet = { browsers: Browsers; tolerance?: number; scrollTolerance?: number };
@@ -20,10 +22,14 @@ export function loosenedWithoutRecord(prefix: string, base: Ratchet, head: Ratch
   const added = headDecisions.split('\n').filter((line) => !known.has(line)).join('\n');
   const bad: string[] = [];
   const need = (where: string, key: string, old: number | undefined, next: number | undefined) => {
+    if (next !== undefined && !isAmount(next)) { bad.push(notAmount(where, next)); return; }
     if (old === undefined || next === undefined || next <= old || recorded(added, `${prefix}: ${key}`, old, next)) return;
     bad.push(`${where} went up ${old} → ${next}: add a new DECISIONS.md line with «${prefix}: ${key} ${old} → ${next}»`);
   };
-  for (const name of ['tolerance', 'scrollTolerance'] as const) need(name, name, base[name], head[name]);
+  for (const name of ['tolerance', 'scrollTolerance'] as const) {
+    if (base[name] !== undefined && head[name] === undefined) bad.push(`${name} was deleted (it is ${base[name]} on the base): put it back`);
+    else need(name, name, base[name], head[name]);
+  }
   for (const [browser, b] of Object.entries(head.browsers)) {
     for (const field of ['baseline', 'budget'] as const) {
       for (const [key, next] of Object.entries(b[field])) need(`${browser} ${field} ${key}`, key, base.browsers[browser]?.[field][key], next);

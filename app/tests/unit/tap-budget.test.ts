@@ -18,6 +18,29 @@ describe('task-budget ratchet (pe-3)', () => {
     expect(overBudget({ 'O2.scrollPx': 1891 }, { 'O2.scrollPx': 1800 }, 0.05)).toHaveLength(1);
     expect(overBudget({ 'O2.screens': 3 }, { 'O2.screens': 2 }, 0.05)).toHaveLength(1);
   });
+  const BROKEN: [string, unknown][] = [['missing', undefined], ['text', '0.01'], ['null', null], ['NaN', NaN], ['Infinity', Infinity], ['negative', -0.01]];
+  it.each(BROKEN)('escape (bakim-sb3): a scroll tolerance that is %s is reported, never a silent pass', (_, v) => {
+    expect(overBudget({ 'O2.scrollPx': 99999 }, { 'O2.scrollPx': 1800 }, v as number)).not.toEqual([]);
+    expect(overBudget({ 'O2.taps': 2 }, { 'O2.taps': 2 }, v as number)).not.toEqual([]);
+    expect(raisedWithoutDecision({ ...file, scrollTolerance: v as number }, decisions)).toHaveLength(1);
+  });
+  it('escape (bakim-sb3): scrollTolerance deleted from the committed file does not lift the scroll limit', () => {
+    const { scrollTolerance: _gone, ...without } = file;
+    const read = JSON.parse(JSON.stringify(without)) as BudgetFile;
+    const budget = read.browsers.chromium!.budget;
+    const grown = Object.fromEntries(Object.entries(budget).map(([k, v]) => [k, k.endsWith('.scrollPx') ? v * 10 : v]));
+    expect(overBudget(grown, budget, read.scrollTolerance)).not.toEqual([]);
+    expect(raisedWithoutDecision(read, decisions)).not.toEqual([]);
+  });
+  it.each(BROKEN)('escape (bakim-sb3): a budget or a measured value that is %s is reported', (_, v) => {
+    const n = v as number;
+    expect(overBudget({ 'O2.taps': 99999 }, { 'O2.taps': n }, 0.05)).not.toEqual([]);
+    expect(overBudget({ 'O2.taps': n }, { 'O2.taps': 2 }, 0.05)).toHaveLength(1);
+    if (v !== undefined) {
+      expect(raisedWithoutDecision(one(n, 2), '| tap-budgets: O2.taps |')).not.toEqual([]);
+      expect(raisedWithoutDecision(one(2, n), '| tap-budgets: O2.taps |')).not.toEqual([]);
+    }
+  });
   it('a vanished task or an unlisted one is reported, not ignored', () => {
     expect(overBudget({}, { 'O2.taps': 2 }, 0.05)).toHaveLength(1);
     expect(overBudget({ 'O2.taps': 2, 'O9.taps': 1 }, { 'O2.taps': 2 }, 0.05)).toHaveLength(1);
