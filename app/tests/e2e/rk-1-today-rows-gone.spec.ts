@@ -3,6 +3,7 @@ import { openSettings } from './helpers/tabs';
 import { loadDemoAndSettle } from './helpers/demo';
 import { setup, spray } from './helpers/farm';
 import { closeCutList, openCutList } from './helpers/cut-list';
+import { boxAtRest } from './helpers/settle';
 
 // rk-1 (4c-2, Bora 2026-12-22): the planting rows are no longer drawn on Σήμερα; they live behind «Λίστα κοπής». What stays on Σήμερα: the card with the free count, the waiting/unknown count, the fields without a planting.
 const block = (page: Page) => page.getByTestId('cut-today');
@@ -47,7 +48,7 @@ test('escape attempt: a sprayed planting never vanishes silently from Σήμερ
 for (const width of [320, 375]) {
   test(`at ${width} px the held row is a full tap target and nothing scrolls sideways`, async ({ page }) => {
     await demo(page, width);
-    expect((await page.getByTestId('today-held').boundingBox())!.height).toBeGreaterThanOrEqual(56 - 0.1);
+    expect((await boxAtRest(page.getByTestId('today-held'))).height).toBeGreaterThanOrEqual(56);
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);
   });
 }

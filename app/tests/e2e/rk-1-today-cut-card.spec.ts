@@ -74,7 +74,7 @@ function check(m: M, what: string, free: number): void {
   expect(lum(m.buttonBg), `${what}: dark button`).toBeLessThan(0.1);
   expect(ratio(m.buttonFg, m.buttonBg), `${what}: button contrast`).toBeGreaterThanOrEqual(4.5);
   expect(m.listFont, `${what}: «Λίστα κοπής» is 16 px (bekçi on #1359: a later rule made it 14 px)`).toBe(16);
-  expect(m.button.h, `${what}: button target`).toBeGreaterThanOrEqual(56 - 0.1);
+  expect(m.button.h, `${what}: button target`).toBeGreaterThanOrEqual(56);
   expect(m.button.right, `${what}: the button is inside the card`).toBeLessThanOrEqual(m.card.right);
   expect(m.buttonText, `${what}: the number always has its unit, then the approved label`).toBe(`${free} ${free === 1 ? 'φύτευση' : 'φυτεύσεις'} Λίστα κοπής`);
   expect(m.sw, `${what}: no sideways scroll`).toBeLessThanOrEqual(m.cw);
@@ -212,7 +212,7 @@ for (const width of [320, 375, 430]) {
     });
     expect(m.apart, 'to the right of the dark button, not over it').toBeGreaterThanOrEqual(4);
     expect(m.level, 'the same row').toBeLessThanOrEqual(2);
-    expect(m.h, 'target size').toBeGreaterThanOrEqual(56 - 0.1);
+    expect(m.h, 'target size').toBeGreaterThanOrEqual(56);
     expect(m.inside).toBeGreaterThanOrEqual(8);
     expect(m.under).toBeGreaterThanOrEqual(8);
     expect(lum(m.bg), 'outlined, not a second dark button').toBeGreaterThan(0.6);

@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { boxAtRest } from './helpers/settle';
 
 // E7 «Διαγραφή λογαριασμού»: what happens when a worker or the owner leaves, in plain words; and the one thing that can be done today — deleting the data on THIS phone —
 // which stays shut until a fresh backup exists AND the farm name is typed. The photo note is in the privacy text. The Demo farm has nothing to delete.
@@ -21,7 +22,7 @@ test('the sheet explains both flows and the 3-year records; the wipe button stay
   await expect(sheet.getByTestId('account-server')).toContainText('τίποτα δεν έχει σταλεί');          // honest: sync is off, nothing is on the server
   const wipe = sheet.getByTestId('account-wipe');
   await expect(wipe).toBeDisabled();
-  expect((await wipe.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  expect((await boxAtRest(wipe)).height).toBeGreaterThanOrEqual(56);
   await expect(sheet.getByTestId('account-why')).toContainText('Γράψτε ακριβώς το όνομα');
   await sheet.getByTestId('account-typed').fill('Το κτήμα μου');
   await expect(sheet.getByTestId('account-why')).toContainText('αντίγραφο δεδομένων');              // the words are right, the backup is missing
