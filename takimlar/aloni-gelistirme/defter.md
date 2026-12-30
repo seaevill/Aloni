@@ -477,3 +477,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 · dok-1230c (#1564) · RUNBOOK'a «beklenmedik» ya da «sana gelmez» gibi bugünkü duruma dayanan cümle yazarken hangi SQL dosyasından önce geçerli olduğunu da yaz; düzeltme yüklenince cümle yanlışa döner.
 - 2026-12-30 · dok-1230d (#1566) · RUNBOOK'a «yüklendikten sonra normaldir» yazarken o sayının neyi kanıtlamadığını da aynı maddede söyle ve aynı bölümdeki «henüz yüklenmedi» cümlelerini koşula bağla.
 - 2026-12-30 · q-3m (#1569) · Erken ölçüm yalnız kayan pencerede olmaz: az önce basılmış düğme de bırakma geçişiyle küçük okunur; boyutu eşiğe eşit olan düğmeyi tıkladıktan sonra `boxAtRest` ile ölç.
+- 2026-12-30 · bakim-1230 (#1570) · Parça sayısını seçmeden önce CI günlüklerindeki dosya sürelerini «--list --shard=i/N» ile eşleştirip dene: bölme test sayısına göre olduğundan daha çok parça her zaman daha hızlı değil (tahminde 10 parça 8'den yavaş çıktı).

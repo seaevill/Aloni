@@ -580,3 +580,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1568) Toplu PR kapatma kaydında her PR'ın kapalı/birleşmemiş durumunu ve dal ucunu tek tek sorgula; "bağlı işlerin durumu zaten uygundu" cümlesini de `durum.json` içindeki tüm bağlı maddelerden kontrol et.
 - 2026-12-30 (#1569) "Az önce basılmış düğme" diye taşınan ölçümleri onaylarken öğenin gerçekten ölçek kuralına (`.btn`, `.seg button`, `.ds-row`) girdiğini ve son basılanın o öğe olduğunu koddan oku; beklemeyi kapatıp yeni testin düştüğünü de gör.
 - 2026-12-30 (#1571) Kayda "şu spec'ler şu parçaya düşüyor" yazılmadan önce `--list --shard=i/N` ile her dosyayı tek tek doğrula; biten başlığını da PR açıklamasından değil, bekçinin o PR'a yazdığı notlarla birlikte oku.
+- 2026-12-30 (#1571, 2. tur) Kayda bir düzeltme notu eklerken aynı cümledeki genel sayıyı ("yedisi basılmış düğme") da notla uyumlu yaz; genelleme kalıp istisna sonradan gelmesin.
+- 2026-12-30 (#1570) `--list --shard` ile parça başı test sayısını CI ile karşılaştırırken `--workers=2` ver; kararsız bir testin süreyi açıklayıp açıklamadığına da hangi parçada düştüğünü logdan okuyarak karar ver.
