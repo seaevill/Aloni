@@ -57,3 +57,38 @@ test('server records: a record brought back by «Αναίρεση» is listed fi
   const rows = await rowsOf<{ n_form: string; deleted_at: string | null }>(page, 'field_work');
   expect(rows.filter((r) => r.n_form === 'τύπος-1').map((r) => Boolean(r.deleted_at)).sort()).toEqual([false, true]);
 });
+
+// bekçi #1542: the places are COLLECTED. A second back-dated record, a record of today or an «Αναίρεση» must not push out what was saved before it while the page is open.
+for (const server of [false, true]) {
+  const mode = server ? 'server records' : 'phone records';
+  test(`${mode}: everything saved or brought back while the page is open stays listed (5 at most, the latest)`, async ({ page }) => {
+    await fieldPage(page, server);
+    for (let n = 1; n <= 5; n++) await add(page, `τύπος-${n}`);
+    // a reopened page has saved nothing yet
+    await goTab(page, 'today'); await goTab(page, 'parcels'); await page.getByTestId('parcel-open').first().click();
+    await add(page, 'τύπος-oldA', '2025-01-06');
+    await add(page, 'τύπος-oldB', '2025-01-05');
+    await expect.poll(() => names(page)).toEqual(['τύπος-5', 'τύπος-4', 'τύπος-3', 'τύπος-oldA', 'τύπος-oldB']);
+    await add(page, 'τύπος-6');
+    await expect.poll(() => names(page)).toEqual(['τύπος-6', 'τύπος-5', 'τύπος-4', 'τύπος-oldA', 'τύπος-oldB']);
+    await removeAt(page, 1);                                                          // τύπος-5 goes and comes back
+    await expect.poll(() => names(page)).toEqual(['τύπος-6', 'τύπος-4', 'τύπος-3', 'τύπος-oldA', 'τύπος-oldB']);
+    await undo(page);
+    await expect.poll(() => names(page)).toEqual(['τύπος-5', 'τύπος-6', 'τύπος-4', 'τύπος-oldA', 'τύπος-oldB']);   // brought back: first of its day (hata-187b)
+    for (const [name, day] of [['τύπος-oldC', '2025-01-04'], ['τύπος-oldD', '2025-01-03'], ['τύπος-oldE', '2025-01-02']]) await add(page, name!, day);
+    // six saved or brought back (oldA, oldB, 6, 5 again, then three): the 5 latest of them, in day order
+    await expect.poll(() => names(page)).toEqual(['τύπος-5', 'τύπος-6', 'τύπος-oldC', 'τύπος-oldD', 'τύπος-oldE']);
+  });
+
+  test(`${mode}: «Αναίρεση» tapped on a field page that was left and opened again lists the back-dated record`, async ({ page }) => {
+    await fieldPage(page, server);
+    for (let n = 1; n <= 5; n++) await add(page, `τύπος-${n}`);
+    await add(page, 'τύπος-old', '2025-01-05');
+    await expect.poll(() => names(page)).toEqual([...newest, 'τύπος-old']);
+    await removeAt(page, 4);
+    await goTab(page, 'today'); await goTab(page, 'parcels'); await page.getByTestId('parcel-open').first().click();
+    await expect.poll(() => names(page)).toEqual([...newest, 'τύπος-1']);
+    await undo(page);
+    await expect.poll(() => names(page)).toEqual([...newest, 'τύπος-old']);
+  });
+}
