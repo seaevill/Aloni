@@ -6848,19 +6848,6 @@
       }
     },
     {
-      "id": "bakim-1230",
-      "baslik": "[CI bakımı] e2e (shard 4/8) 20 dakikalık iş sınırına yaklaştı: kayıt PR'ı #1568'de iş sınırda iptal oldu (run 52710996757, job 163133029660; 08:22:30→08:42:35Z, 204 test bitmişti, düşen yok); main'de son koşularda 14m01s–19m37s (8073d585: 19m37s). Bugün eklenen spec'lerden hata-193…197 (test başına ~9 sn) 4. parçaya, hata-198…201 5. parçaya düşüyor (bekçi #1571, `--list --shard`). main 357a62ff'de de shard 4/8 20m03s'de iptal oldu. Düzeltme: parçaları dengele (bakim-1228b emsali: parça sayısını artır, ci-e2e-shards.test.ts eşiği), belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği yok. Süre sınırı (20 dk) değişmez; hiçbir test atlanmaz, gevşetilmez; uygulama kodu değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır.",
-      "kaynak": "#1568 CI (run 52710996757); main shard 4/8 süreleri (2026-12-30)",
-      "onay": "YONETICI.md §4 adım 1 düzeni ve bakim-1228b (#1486) emsali; Bora 2026-12-29 emri",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null,
-      "not_2026_12_30": "Takımın PR'ı #1570 açık (bekçi #1571 notu); iş ikinci kez alınmaz."
-    },
-    {
       "id": "q-3h",
       "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok. Ayrı gözlem (2026-12-26, #1458, kodsuz kayıt PR'ı): app/tests/e2e/ev-64-3-job-form.spec.ts:40 (satır 52) axe `color-contrast` hatası ilk denemede ve retry'da düştü; o anda «Ο εργάτης αποθηκεύτηκε» bildirimi açıktı (neden doğrulanmadı); aynı SHA'da yeniden koşuda geçti, main dbd8a722'de yeşildi. Aynı işte nedenini bul ya da ayrı madde aç.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
@@ -6870,7 +6857,7 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "not": "2026-12-29 (yönetici 20261229-0905): ev-64-3 axe color-contrast #1499 cac1f143'te (bildirim CSS'ini değiştiren PR) yine ilk denemede ve retry'da düştü; WebKit'te 40 tekrar + kaydırma taramasında ihlal yok; sonraki dört commit'te geçti. Test artık ihlal eden öğeyi, renkleri ve oranı yazıyor: tekrar düşerse log kanıt verir. Bekçi notu: aynı PR'ın koşularında üç flaky daha (retry'da geçti): dv-31-spray-form.spec.ts:52 ve dl-1-today-sheets-voice.spec.ts:121 (655ff15), hata-181f-field-cards-200.spec.ts:70 (3028722). 2026-12-30 (sağ kol, #1540 CI): app/tests/e2e/hata-194-customer-leave.spec.ts:67 WebKit'te (e2e 4/8, retries: 0) yalnız sayfa hatası listesindeki «ResizeObserver loop completed with undelivered notifications.» yüzünden düştü; veri adımları geçmişti; aynı SHA'da yeniden koşuda geçti. Nedeni bulunmadı; beklenti gevşetilmez. 2026-12-30 (bekçi #1542): screen-heights.spec.ts «escape attempt» main ea896d6b'de 3 koşuda 1 kez düştü; nedeni bulunmadı. 2026-12-30 (#1545, birleşti 4f8d0942): screen-heights «escape attempt» kararsızlığının kök nedeni bulundu ve düzeltildi (dolgu, ekranın bütçedeki bölümleri okunmadan ekleniyordu; sayfa 812 px asgari yükseklikte durduğu için dolgu kayboluyordu). Önce main'de 32 koşuda 7 düşüş, sonra 60/60 (yerel Chromium). Diğer kararsız testler (worker-sheet-guard:65, ev-64-3:40, dv-31:52, dl-1-today-sheets-voice:121, hata-181f-field-cards-200:70, hata-194-customer-leave:67) Chromium'da 240/240 geçti, WebKit'te açık kalıyor; q-3h kapanmadı. Bekçi #1545 notu: tomorrow-sheet.spec.ts:6 CI'da (e2e 7/8) bir kez düştü, tekrarda geçti."
+      "not": "2026-12-29 (yönetici 20261229-0905): ev-64-3 axe color-contrast #1499 cac1f143'te (bildirim CSS'ini değiştiren PR) yine ilk denemede ve retry'da düştü; WebKit'te 40 tekrar + kaydırma taramasında ihlal yok; sonraki dört commit'te geçti. Test artık ihlal eden öğeyi, renkleri ve oranı yazıyor: tekrar düşerse log kanıt verir. Bekçi notu: aynı PR'ın koşularında üç flaky daha (retry'da geçti): dv-31-spray-form.spec.ts:52 ve dl-1-today-sheets-voice.spec.ts:121 (655ff15), hata-181f-field-cards-200.spec.ts:70 (3028722). 2026-12-30 (sağ kol, #1540 CI): app/tests/e2e/hata-194-customer-leave.spec.ts:67 WebKit'te (e2e 4/8, retries: 0) yalnız sayfa hatası listesindeki «ResizeObserver loop completed with undelivered notifications.» yüzünden düştü; veri adımları geçmişti; aynı SHA'da yeniden koşuda geçti. Nedeni bulunmadı; beklenti gevşetilmez. 2026-12-30 (bekçi #1542): screen-heights.spec.ts «escape attempt» main ea896d6b'de 3 koşuda 1 kez düştü; nedeni bulunmadı. 2026-12-30 (#1545, birleşti 4f8d0942): screen-heights «escape attempt» kararsızlığının kök nedeni bulundu ve düzeltildi (dolgu, ekranın bütçedeki bölümleri okunmadan ekleniyordu; sayfa 812 px asgari yükseklikte durduğu için dolgu kayboluyordu). Önce main'de 32 koşuda 7 düşüş, sonra 60/60 (yerel Chromium). Diğer kararsız testler (worker-sheet-guard:65, ev-64-3:40, dv-31:52, dl-1-today-sheets-voice:121, hata-181f-field-cards-200:70, hata-194-customer-leave:67) Chromium'da 240/240 geçti, WebKit'te açık kalıyor; q-3h kapanmadı. Bekçi #1545 notu: tomorrow-sheet.spec.ts:6 CI'da (e2e 7/8) bir kez düştü, tekrarda geçti. 2026-12-30 (#1570 CI, bekçi notu): hata-181f-field-cards-200 (el, Daylight) bir kez 180 sn'de zaman aşımına uğradı (`work-minutes` alanını bekliyordu), tekrarda 11,4 sn'de geçti; dt-5-forms:68 de bir kez düşüp tekrarda geçti (parça 2/12)."
     },
     {
       "id": "hata-187e",
@@ -7240,6 +7227,11 @@
       "id": "q-3m",
       "baslik": "Test güvenilirliği: dokunma hedefini erken ölçen dokuz yer `boxAtRest`'e taşındı: kayan sayfada ölçen hata-46-crop-sheet-plantings:40 ve hata-47-tappable-rows:34; az önce basılmış düğmeyi (`.btn`, `.seg button`, `.ds-row` `:active` scale(.98), 120 ms) ölçen error-report, spray-v2, onboarding, live-invite-layout, start-chips, harvest-steps, ev-40-spray-calc (son ikisi payı yüzünden kızaramazdı; tutarlılık için). Bekçi #1569: error-report'ta ölçülen `error-copy` son basılan değil (son basılan `error-clear`) ve harvest-steps:20'deki `harvest-more` ölçek kuralına girmiyor; bu iki taşıma neredeyse gereksiz ama zararsız (eşik aynı). rest-box.spec.ts'e basılıp bırakılan düğme testi eklendi. Eşikler aynı (44/56/72), pay yok; durağan ölçümler (crop-page-2:27 dahil) değişmedi. Bu dokuz yerde kayıtlı bir CI düşüşü yoktu: önleyici iş. Kaynak: bekçi #1559 ve #1560 notları.",
       "pr": 1569
+    },
+    {
+      "id": "bakim-1230",
+      "baslik": "CI bakımı: e2e 8 yerine 12 parçada koşar (.github/workflows/ci.yml matris 1..12; ci-e2e-shards.test.ts eşiği ≥12); 20 dakikalık sınır, retries ve fullyParallel aynı; hiçbir test atlanmadı (1815 testin 8 ve 12 parçalı birleşimi parçasız listeye eşit). Parça başına ~143–158 test. İlk koşuda en yavaş parça 6/12 16:40 sürdü; bunun ~3 dakikası hata-181f-field-cards-200'ün (el, Daylight) tek seferlik 180 sn zaman aşımıydı (tekrarda geçti). DECISIONS'a bir satır eklendi.",
+      "pr": 1570
     }
   ],
   "bekleyen_kararlar": [
