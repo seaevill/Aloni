@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { openCustomers } from './helpers/tabs';
+import { boxAtRest } from './helpers/settle';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -26,7 +27,7 @@ test('a «Αύριο φεύγουν» row opens who orders it (per customer), wh
   await expect(mine).toContainText('12');
   await expect(sheet.getByTestId('tomorrow-store')).toContainText('αποθήκη');
   await expect(sheet.getByTestId('tomorrow-copy')).toBeVisible();
-  expect((await sheet.getByTestId('tomorrow-copy').boundingBox())?.height ?? 0).toBeGreaterThanOrEqual(56);
+  expect((await boxAtRest(sheet.getByTestId('tomorrow-copy'))).height).toBeGreaterThanOrEqual(56);
   // «Φορτώθηκε»: confirming a customer's load takes it off the store; it survives closing and reopening; a second tap undoes it
   const loaded = mine.locator('xpath=..').getByTestId('tomorrow-loaded');
   await expect(loaded).toHaveText('Φορτώθηκε');

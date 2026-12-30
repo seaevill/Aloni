@@ -4,6 +4,7 @@ import { iphone } from './helpers/iphone';
 import { loadDemoAndSettle } from './helpers/demo';
 import { goTab, openSettings } from './helpers/tabs';
 import { rowsOf } from './helpers/refuse-write';
+import { boxAtRest } from './helpers/settle';
 
 // rk-1 (4a): the cut list sheet («Λίστα κοπής» of the target drawing) records a cut like the rows on Σήμερα do, BEFORE those rows move off Σήμερα in a later slice.
 // A free planting's row has a «Κοπή» button that opens the harvest form with that planting. Escape attempts: a planting that is waiting, unknown or on a re-entry field has NO button; an unread table gives no button at all.
@@ -32,8 +33,8 @@ for (const width of [320, 375]) {
     await expect(buttons).toHaveCount(free);
     for (const b of await buttons.all()) {
       await expect(b).toHaveText('Κοπή');
-      const box = (await b.boundingBox())!;
-      expect(box.height).toBeGreaterThanOrEqual(56 - 0.1);   // the box is a float difference inside the sheet (55.99997); same tolerance as rk-1-today-cut-card
+      const box = await boxAtRest(b);
+      expect(box.height).toBeGreaterThanOrEqual(56);
       expect(box.x + box.width).toBeLessThanOrEqual(width);
     }
     expect(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth)).toBeLessThanOrEqual(0);

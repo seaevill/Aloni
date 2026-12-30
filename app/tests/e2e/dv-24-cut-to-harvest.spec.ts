@@ -6,6 +6,7 @@ import { loadDemoAndSettle } from './helpers/demo';
 import { rowsOf } from './helpers/refuse-write';
 import { Count } from './helpers/tap-count';
 import { closeCutList, openCutList } from './helpers/cut-list';
+import { boxAtRest } from './helpers/settle';
 
 // dv-24 (PLAN §6 S15): every FREE row of the Κοπή block on Σήμερα has a «Κοπή» button that opens the harvest form with that planting already chosen. Waiting (PHI), re-entry (REI), unknown («άγνωστο») and planned
 // plantings have no such button, and the form never preselects a planting that is not free at the moment it opens (a stale button, an unreadable table). The worker and the destination are still picked by hand.
@@ -59,7 +60,7 @@ test('only a free row has «Κοπή»; held, re-entry and unknown rows have non
   expect(free, 'the Demo has free rows').toBeGreaterThan(0);
   await expect(goBtn(page)).toHaveCount(free);
   await expect(goBtn(page).first()).toHaveText('Κοπή');
-  expect((await goBtn(page).first().boundingBox())!.height).toBeGreaterThanOrEqual(56 - 0.1);   // WebKit/Chromium report 55.99997 for the sheet's button (same tolerance as rk-1-cut-sheet-harvest)
+  expect((await boxAtRest(goBtn(page).first())).height).toBeGreaterThanOrEqual(56);
   const held = inList(page).locator('[data-testid="cut"]:not([data-state="free"])');   // waiting, unknown or under re-entry
   expect(await held.count(), 'the Demo has held rows').toBeGreaterThan(0);
   await expect(inList(page).locator('.cut-row > [data-testid="cut"]:not([data-state="free"])')).toHaveCount(0);

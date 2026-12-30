@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Locator, type Page } from '@playwright/test';
 
 /**
  * Waits until no CSS transition or animation is running, so that axe (or any pixel-based check) sees the screen the person sees once it has settled.
@@ -57,4 +57,19 @@ export async function settleDrawn(page: Page, quiet = 300): Promise<void> {
     seen.observe(document.body, { subtree: true, childList: true, characterData: true });
     timer = window.setTimeout(end, ms);
   }), quiet);
+}
+
+/**
+ * q-3l: the box of a tap target, measured AT REST. A detail sheet slides up for 280 ms (`.m-sheet`, translateY), and while anything above an element is moving its box is reported from float32 coordinates:
+ * a 56 px button at y ≈ 969.5 reads 55.99993896484375 (56 − 2⁻¹⁴) although its layout height is 56, and at rest it reads 56. Waits for every animation or transition on the element or one of its ancestors
+ * to finish, then measures. The threshold of the caller stays exact: nothing is rounded and no margin is added. An animation that never ends makes the test time out.
+ */
+export async function boxAtRest(target: Locator): Promise<{ x: number; y: number; width: number; height: number }> {
+  await target.evaluate(async (el) => {
+    const moving = () => document.getAnimations().filter((a) => a.playState !== 'finished' && (a.effect as KeyframeEffect | null)?.target?.contains(el));
+    for (let now = moving(); now.length > 0; now = moving()) await Promise.all(now.map((a) => a.finished.catch(() => undefined)));   // a cancelled one rejects: look again
+  });
+  const box = await target.boundingBox();
+  expect(box, 'the measured element is drawn').not.toBeNull();
+  return box!;
 }

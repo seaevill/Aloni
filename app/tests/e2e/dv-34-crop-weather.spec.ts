@@ -2,7 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { goTab } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
-import { tapSettled } from './helpers/settle';
+import { boxAtRest, tapSettled } from './helpers/settle';
 
 // dv-34 (design rule R5: every fact has ONE home): the 14-day weather grid is not on the crop side. The planting sheet of a crop has at most ONE «›» row; the days live on the field's weather sheet.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -29,7 +29,7 @@ test('the crop page and its planting sheet carry no weather grid: one «›» ro
   await expect(page.getByTestId('crop-weather'), 'no folded grid either').toHaveCount(0);
   const rows = sheet.getByTestId('crop-weather-open');
   await expect(rows).toHaveCount(1);
-  expect((await rows.boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  expect((await boxAtRest(rows)).height).toBeGreaterThanOrEqual(56);
   await expect(rows.locator('.chev')).toHaveCount(1);
   expect(await page.evaluate(() => document.documentElement.scrollHeight)).toBeLessThanOrEqual(3300);
 });
