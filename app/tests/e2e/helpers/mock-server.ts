@@ -1,4 +1,4 @@
-import { expect, type Page } from '@playwright/test';
+import { expect, type Page, type Route } from '@playwright/test';
 import { TEST_NOW } from '../../helpers/clock';
 import { setup } from './farm';
 import { openSettings } from './tabs';
@@ -24,10 +24,16 @@ export class Server {
   }
 }
 
+/** A call no mock route answers (the weather read, say) goes on to the test server, but with the mock's own time in its `Date` header: a REAL date would put the fixed phone clock weeks off the «server» (tp-18).
+ *  hata-187f: a test may end with such a call in flight; closing the phone then rejects it outside any test. Only that case (page closed AND that error) is ignored: nobody is left to answer. Everything else is thrown. */
+export async function passThrough(page: Pick<Page, 'isClosed'>, r: Route) {
+  try { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), date: mockDate.value } }); }
+  catch (e) { if (!(page.isClosed() && e instanceof Error && e.message.includes('Request context disposed'))) throw e; }
+}
+
 export async function mockFor(page: Page, srv: Server, role: 'owner' | 'worker', email: string) {
   const grant = { access_token: `a-${role}`, refresh_token: `r-${role}`, expires_in: 3600, user: { id: `u-${role}`, email } };
-  // A call no route below answers (the weather read, say) goes on to the test server, but with the mock's own time in its `Date` header: a REAL date would put the fixed phone clock weeks off the «server» (tp-18).
-  await page.route('**/mock/**', async (r) => { const res = await r.fetch(); await r.fulfill({ response: res, headers: { ...res.headers(), date: mockDate.value } }); });
+  await page.route('**/mock/**', (r) => passThrough(page, r));
   await page.route('**/mock/auth/v1/otp', (r) => r.fulfill(json({})));
   await page.route('**/mock/auth/v1/verify', (r) => r.fulfill(json(grant)));
   await page.route('**/mock/rest/v1/farm_members*', (r) => r.fulfill(json(role === 'owner' ? [] : [{ farm_id: 'x' }])));
