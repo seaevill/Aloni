@@ -6817,7 +6817,7 @@
       "deneme": 1,
       "son_deneme": {
         "tarih": "2026-12-30",
-        "sonuc": "Kırmızı test hazır (#1579, taslak, BİRLEŞTİRİLMEZ): 320×568 %100, 375×667 ve 320×667 %125; main ebf3e73a’de 3 düşüyor, 91c4363d’de 3 geçiyor (yerel Chromium). Düzeltme Bora’nın 25 Aralık sıra sorusunun cevabını bekliyor; cevap gelince aynı dalda, önizleme olarak.",
+        "sonuc": "Kırmızı test hazır (#1579, taslak, BİRLEŞTİRİLMEZ): 320×568 %100, 375×667 ve 320×667 %125; main ebf3e73a’de 3 düşüyor, 91c4363d’de 3 geçiyor (yerel Chromium). CI WebKit’te (8490c525): 320×568 ve 320×667 %125 düşüyor, 375×667 %125 geçiyor; yalnız yorum değiştiren yeni head bcc679c4’te de aynı. Düzeltme Bora’nın 25 Aralık sıra sorusunun cevabını bekliyor; cevap gelince aynı dalda, önizleme olarak.",
         "pr": 1579
       }
     },
