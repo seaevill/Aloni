@@ -7183,7 +7183,7 @@
     },
     {
       "id": "hata-201",
-      "baslik": "Πελάτες müşteri sayfası, sunucu modunda düzeltme/iptal: yazılacak satır ekran listesinden değil, yazmayla aynı Dexie işleminde depodan okunur (`putFromStored`); depoda `cancelled` ya da `sent` olmuş sipariş bayat satırla geri yazılmaz, mevcut genel hata metni gösterilir; iptal, depodaki güncel kasa sayısını korur. Telefon modunda satırı kaybolan açık soru temizlenir. Depodaki satırda `deleted_at` kontrol edilmiyor (önceden de; bilinen boşluk). İki telefondaki durum ev-38'de. Yeni metin yok.",
+      "baslik": "Πελάτες müşteri sayfası, sunucu modunda düzeltme/iptal: yazılacak satır ekran listesinden değil, yazmayla aynı Dexie işleminde depodan okunur (`putFromStored`); depoda değişmiş sipariş bayat satırla geri yazılmaz: düzeltmede depo `cancelled` ya da `sent` ise ve iptalde depo `sent` ise hiçbir şey yazılmaz ve mevcut genel hata metni gösterilir; iptalde depo zaten `cancelled` ise yeniden yazılmaz ve hata yerine «iptal edildi» denir (hata-199 davranışı); iptal, depodaki güncel kasa sayısını korur. Telefon modunda satırı kaybolan açık soru temizlenir. Depodaki satırda `deleted_at` kontrol edilmiyor (önceden de; bilinen boşluk). İki telefondaki durum ev-38'de. Yeni metin yok.",
       "pr": 1540
     }
   ],

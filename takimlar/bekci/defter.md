@@ -545,3 +545,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 (#1538) "Yazılmadıysa hata göster" düzeltmesinde satır listeden kaybolabiliyorsa, açık soru durumunun (`act`) da kapandığını sına; aynı anahtarlı yeni satır eski soruyla açılabilir.
 - 2026-12-29 (#1539) "Bayat ekran satırı geri yazılıyor" maddesini kuyruğa alırken her yazan eylemi (düzeltme, iptal) için depoda hangi değişikliğin ezileceğini ayrı yaz; tek senaryolu kırmızı test öbür yolu sınamadan bırakır.
 - 2026-12-30 (#1540) Yerel testler yeşil olsa da karardan önce CI parçalarının bitmesini bekle ve kırmızı parçanın günlüğünü oku; yerel Chromium sonucu WebKit CI'nın yerini tutmaz.
+- 2026-12-30 (#1541) Kayıt başlığında "A ya da B durumunda hata gösterilir" gibi birleştirilmiş cümleyi her eylem ve durum çifti için testlerle tek tek karşılaştır; "zaten yapılmış" dalı çoğu zaman hata değil başarı der.
