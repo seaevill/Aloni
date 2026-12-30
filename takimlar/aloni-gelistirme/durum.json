@@ -7208,7 +7208,7 @@
     },
     {
       "id": "bakim-sb3",
-      "baslik": "Test güvencesi: bütçe korumalarında tolerans, taban, bütçe ve ölçülen değer sonlu ve 0 ya da üstü bir sayı olmalı (eksik, metin, null, NaN, Infinity, negatif bildirilir; app/tests/helpers/amount.ts); tabanda bulunan tolerans silinemez; tap-budgets.json'dan `scrollTolerance` silinmesini yakalayan test eklendi. Hiçbir bütçe, taban ya da tolerans değeri değişmedi; DECISIONS'a tarihli bir satır eklendi. Bilinen sınırlar: bütçe ya da taban anahtarı bölümüyle birlikte silinebilir (e2e «no entry» / «no budget for» ile kırmızı); CI bütçeleri yalnız WebKit'te ölçtüğü için Chromium bölümünün silinmesi CI'da yeşil kalır; silinip sonra daha yüksek eklenen anahtar için kayıt istenmez.",
+      "baslik": "Test güvencesi: bütçe korumalarında tolerans, taban, bütçe ve ölçülen değer sonlu ve 0 ya da üstü bir sayı olmalı (eksik, metin, null, NaN, Infinity, negatif bildirilir; app/tests/helpers/amount.ts); tabanda bulunan tolerans silinemez; tap-budgets.json'dan `scrollTolerance` silinmesini yakalayan test eklendi. Hiçbir bütçe, taban ya da tolerans değeri değişmedi; DECISIONS'a tarihli bir satır eklendi. Bilinen sınırlar: bütçe ya da taban anahtarı bölümüyle birlikte silinebilir; hâlâ ölçülen bir anahtar ya da tarayıcı bölümü silinirse e2e «no entry» / «no budget for» ile kırmızı olur; Chromium bölümünün tamamen silinmesi birim testinde kırmızı, ama CI Chromium bütçelerini ölçmediği için tek bir Chromium anahtarı tabanı ve bütçesiyle birlikte silinince CI yeşil kalabilir (bekçi #1558 denemesi: screen-heights `today.height`); silinip sonra daha yüksek eklenen anahtar için kayıt istenmez.",
       "pr": 1557
     }
   ],

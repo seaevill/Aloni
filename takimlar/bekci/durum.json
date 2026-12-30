@@ -5,10 +5,10 @@
     "pr": "1557",
     "sha": "36c5b80b364cf32040ab0b7fa80fb7b71a241410",
     "takim": "aloni-gelistirme (bakim-sb3)",
-    "karar": "ONAY (1. tur); birleşti (4ea264c6). Sayaca ayrıca eklenen: #1556 2. tur ONAY (2cdeedef)."
+    "karar": "ONAY (1. tur); birleşti (4ea264c6). Sayaca ayrıca eklenen: #1556 2. tur ONAY (2cdeedef). #1558'in 1. turu RED (b8ddeba9): bakim-sb3 başlığı «Chromium bölümünün silinmesi CI'da yeşil kalır» diyordu, birim testi bunu yakalıyor; sayaca eklendi."
   },
   "denetim_sayaci": {
     "onay": 641,
-    "red": 122
+    "red": 123
   }
 }
