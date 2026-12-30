@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1580",
-    "sha": "1cf027a819ed64ed3ff0fc81293a485e8837179b",
-    "takim": "aloni-gelistirme (hata-185 kaydı)",
-    "karar": "ONAY (2. tur). #1582 ile çakıştığı için kapatıldı; içeriği bu kayıt PR'ına aynen alındı. Sayaca ayrıca eklenen: #1582 2. tur ONAY (f827f677, birleşti 27445384), #1579 2. tur ONAY (bcc679c4; yalnız içerik, taslak, birleşmez). #1583'ün 1. turu RED (e493f5ff): rapor «bilinen kırmızılar giderildi» diyordu (q-3h açık) ve öğleden sonra birleşenlerde #1573 eksikti; sayaca eklendi."
+    "pr": "1583",
+    "sha": "c819ef4a21b4001d35d4e9df2476477df57c5ad6",
+    "takim": "aloni-gelistirme (kayıt + rapor)",
+    "karar": "ONAY (2. tur); birleşti (e8aff389)."
   },
   "denetim_sayaci": {
-    "onay": 666,
+    "onay": 667,
     "red": 130
   }
 }
