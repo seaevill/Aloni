@@ -333,7 +333,7 @@ select m.farm_id, m.user_id, w.name, w.deleted_at from public.farm_members m joi
 **Sonuç ne demek:** listede çıkanlar, 0043 yüklenince **erişimi kapanacak** (arşivlediğin) işçilerdir; açık davetleri biter, planlı işleri üzerlerinden alınır (geçmiş kayıt durur). **Hepsi ayrılmış işçilerse** bana «hepsi ayrılmış» yaz. **Hâlâ çalışan biri varsa yüklemeyi başlatma**, bana «biri hâlâ çalışıyor» yaz.
 
 ## 19. İşçinin gözlemleri (Παρατήρηση) sunucuya ulaşıyor mu? (salt okunur; sen çalıştırırsın)
-**Neden:** 2026-12-03'te ekip, işçi telefonundan gönderilen **gözlem** kayıtlarının sunucu tarafından reddedildiğini yerel bir veritabanında kanıtladı (hata-90). İşçinin telefonu «kaydedildi» der ama kayıt sana hiç gelmez. Düzeltme yeni bir SQL dosyası ister (#1561, 0045) ve #922 (0043) ile #973 (0044) yüklendikten **sonra** sıraya girer. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`). İsim göstermez, yalnızca sayı verir.
+**Neden:** 2026-12-03'te ekip, işçi telefonundan gönderilen **gözlem** kayıtlarının sunucu tarafından reddedildiğini yerel bir veritabanında kanıtladı (hata-90). 0045 yüklenmeden önce işçinin telefonu «kaydedildi» der ama kayıt sana hiç gelmez. Düzeltme yeni bir SQL dosyası ister (#1561, 0045) ve #922 (0043) ile #973 (0044) yüklendikten **sonra** sıraya girer. **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`). İsim göstermez, yalnızca sayı verir.
 
 ```sql
 select (select count(*) from public.farm_members where role = 'worker') as worker_accounts,
@@ -345,7 +345,7 @@ select (select count(*) from public.farm_members where role = 'worker') as worke
 **Sonuç ne demek:**
 - **`worker_accounts = 0`** → hiçbir işçi (bugün çalışan ya da arşivlenmiş) kendi hesabıyla bağlanmamış; kaybolan gözlem yok.
 - **`worker_accounts` 0'dan büyük, `worker_observations = 0`** → bu işçilerin girdiği gözlemler (girdilerse) sana ulaşmamış; arşivlediğin işçiler de buna dahil. İşçilere «Παρατήρηση» girip girmediklerini sor. Girdilerse kayıtlar **hâlâ onların telefonunda** duruyor: işçi telefonlarında uygulamayı **silme**, tarayıcı verisini **temizleme**. Düzeltme yüklendikten sonra o kayıtların yeniden gönderilmesi ayrı bir iş olarak hazırlanacak.
-- **`worker_observations` 0'dan büyük** → beklenmedik: kanıta göre işçinin gözlemi sunucuya yazılamamalı. Başka bir şey yapma, sayıları bana gönder; nedenini birlikte bakarız.
+- **`worker_observations` 0'dan büyük** → 0045 yüklenmeden önce beklenmedik: kanıta göre işçinin gözlemi sunucuya yazılamamalı. Başka bir şey yapma, sayıları bana gönder; nedenini birlikte bakarız. 0045 yüklendikten sonra 0'dan büyük olması normaldir.
 - Dört sayıyı bana gönder; başka bir şey yapma.
 
 ### 0045 yüklendikten sonra kontrol
@@ -354,7 +354,7 @@ select (select count(*) from public.farm_members where role = 'worker') as worke
 ```sql
 select prosrc like '%observations_pkey%' from pg_proc where oid = 'public.apply_one(jsonb)'::regprocedure;
 ```
-**Sonuç ne demek:** `t` (ya da `true`) gelmeli: düzeltme veritabanında. `f` (`false`) ya da hata gelirse başka bir şey yapma, sonucu bana gönder.
+**Sonuç ne demek:** `t` (ya da `true`) gelmeli: düzeltme veritabanında, başka bir şey yapma. `f` (`false`) ya da hata gelirse başka bir şey yapma, sonucu bana gönder.
 
 ## 20. Siparişler sunucuya iki kez yazılmış olabilir mi? (salt okunur; sen çalıştırırsın)
 **Neden:** 2026-12-07'de ekip bir hata buldu ve kanıtladı (hata-151). Telefon, senin «0037» onayından sonraki ilk açılışta, telefonda yazılmış müşteri ve siparişleri sunucuya **bir kez** taşır. Bu taşıma birkaç ekrandan aynı anda başlarsa bir sipariş iki kez (iki ayrı kimlikle) yazılabiliyordu; kasa sayısı ekranlarda iki katı görünür. Düzeltme hazırlanıyor (#1178). Senin telefonun bu taşımayı zaten yaptıysa sunucuda çift sipariş olabilir; olasılık düşük ama bakması ucuz. (İşçi kartları için bakmaya gerek yok: sunucu bir işçiye ikinci bir canlı kart yazdırmıyor. Müşteriler de kimliklerini koruduğu için iki kez yazılamaz.) **Nerede:** Supabase → **SQL Editor** → yapıştır → Run. Bu sorgu **hiçbir şeyi değiştirmez** (yalnızca `select`); isim göstermez, yalnızca sayı verir.
