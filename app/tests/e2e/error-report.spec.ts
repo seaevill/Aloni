@@ -1,5 +1,6 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
+import { boxAtRest } from './helpers/settle';
 
 // A local error log: an error is kept on the phone only; Info → «Αναφορά σφάλματος» copies a plain report with ids scrubbed; nothing is sent over the network.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -22,6 +23,6 @@ test('an app error is kept locally, shown in the report with ids scrubbed, never
   await box.getByTestId('error-clear').click();
   await expect(box.getByTestId('error-count')).toContainText('Δεν έχει καταγραφεί');
   expect(posts).toEqual([]);                                                            // nothing left the phone
-  expect((await box.getByTestId('error-copy').boundingBox())!.height).toBeGreaterThanOrEqual(56);
+  expect((await boxAtRest(box.getByTestId('error-copy'))).height).toBeGreaterThanOrEqual(56);
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
 });

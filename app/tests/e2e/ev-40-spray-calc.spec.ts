@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { fillStart, pickLot, setup } from './helpers/farm';
+import { boxAtRest } from './helpers/settle';
 
 // ev-40 (2/2): the «hint total» (area × the dose the person typed) can be copied into «Ποσότητα από την παρτίδα» with ONE tap. It never fires by itself, never touches the dose, never rounds,
 // shows only when dose, area and lot are known and the dose unit is the lot's own unit. The real farm: 0,25 στρ. of spinach, a product in kg.
@@ -33,7 +34,7 @@ test('dose, area and lot known: one tap copies the shown total into the quantity
   await expect(page.getByTestId('spray-qty')).toHaveValue('1,16');
   await expect(page.getByTestId('spray-dose')).toHaveValue('4,64');                                  // the dose box is untouched
   await expect(page.locator('.seg button[aria-pressed="true"]', { hasText: 'kg/στρ.' })).toHaveCount(1);
-  const box = (await calc(page).boundingBox())!;
+  const box = await boxAtRest(calc(page));
   expect(box.height, 'a real tap target').toBeGreaterThanOrEqual(44);
 });
 

@@ -4,6 +4,7 @@ import { openSettings } from './helpers/tabs';
 import { fixClock } from './helpers/clock';
 import { loadDemoAndSettle } from './helpers/demo';
 import { openCutList } from './helpers/cut-list';
+import { boxAtRest } from './helpers/settle';
 
 // hata-46: the plantings listed in a crop's sheet on Σήμερα used to look like rows and do nothing. A row is a real button (44 px) that opens the SAME planting sheet the crop page opens
 // (field, area, status); Back or close returns to the crop sheet, and one more close to Σήμερα. The plain Demo's plantings have a typed area (no «unknown»).
@@ -37,8 +38,8 @@ for (const season of [false, true]) {
       const count = await rows.count();
       expect(count).toBeGreaterThan(0);
       for (let i = 0; i < count; i += 1) {
-        const box = await rows.nth(i).boundingBox();
-        expect(box?.height ?? 0, 'a tappable row is at least 44 px').toBeGreaterThanOrEqual(44);
+        const box = await boxAtRest(rows.nth(i));
+        expect(box.height, 'a tappable row is at least 44 px').toBeGreaterThanOrEqual(44);
         await expect(rows.nth(i).locator('.ds-row-chevron'), 'chevron like other tappable rows').toHaveCount(1);
         await expect(rows.nth(i), 'the Demo plantings have an area').not.toContainText(UNKNOWN[lang]);
       }

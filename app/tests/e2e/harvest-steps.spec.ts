@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup, closeHistory } from './helpers/farm';
 import { openWorkerView } from './helpers/tabs';
+import { boxAtRest } from './helpers/settle';
 
 // Harvest: «+5» and «+10» next to «+1» so 40 crates are not 40 taps; the typed value, the cutter, the unit and every block stay as they were.
 test('owner harvest form: +1, +5, +10 add exactly; the record keeps the total', async ({ page }) => {
@@ -16,7 +17,7 @@ test('owner harvest form: +1, +5, +10 add exactly; the record keeps the total', 
   await page.getByTestId('harvest-more').click();
   await expect(page.getByTestId('harvest-crates')).toHaveValue('26');
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(375);
-  for (const id of ['harvest-more', 'harvest-more5', 'harvest-more10']) expect((await page.getByTestId(id).boundingBox())!.height, id).toBeGreaterThanOrEqual(56);
+  for (const id of ['harvest-more', 'harvest-more5', 'harvest-more10']) expect((await boxAtRest(page.getByTestId(id))).height, id).toBeGreaterThanOrEqual(56);
   await page.getByTestId('harvest-cutby-option').first().click();
   await page.getByTestId('harvest-save').click();
   await expect(page.getByTestId('harvest-saved')).toBeVisible();
