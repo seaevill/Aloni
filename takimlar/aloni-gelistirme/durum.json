@@ -6848,9 +6848,21 @@
       }
     },
     {
-      "id": "q-3n",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/dt-5-forms.spec.ts satır 15, «68: a form opens at the top and Back puts the page where it was»: 2026-12-30'da CI'da üç kez ilk denemede düştü, tekrarda geçti (#1550 parça 1/8 run 52677285337; #1570 parça 2/12; #1573 parça 2/15); üçünde de satır 19'daki hazırlık kaydırması `Expected: > 150, Received: 54` (bekçi #1574). Nedenini bul (kaydırma konumu ölçümü erken mi, sayfa geçişi beklenmiyor mu); hiçbir beklenti gevşetilmez, atlama/karantina/retry yok. Önce yerelde tekrarlanabilir hale getir.",
-      "kaynak": "#1550, #1570, #1573 CI günlükleri; bekçi #1572 ve #1574 notları",
+      "id": "q-3o",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-181f-field-cards-200.spec.ts: 180 sn zaman aşımı 29–30 Aralık (UTC) koşularından beşinin günlüğünde görüldü (52635319981, 52648611598, 52680062793, 52715602817, 52719241860; bekçi #1574); 52687122379'da da bir 180 sn zaman aşımı var, test adı belirlenmedi. Hangi test ve hangi adımın beklediğini günlükten bul, nedenini yerelde tekrarla; hiçbir beklenti ya da süre gevşetilmez, atlama/karantina/retry yok.",
+      "kaynak": "bekçi #1574 2. tur notu",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "q-3p",
+      "baslik": "[Test güvenilirliği] q-3n'deki örüntü (geç çizilen sayfada kaydırma ya da konum ölçümü) başka spec'lerde de var (bekçi #1575): app/tests/e2e/offline-note-no-cover.spec.ts kaydırmanın gerçekleştiğini doğrulamadan ilerliyor; app/tests/e2e/ds-appbar.spec.ts kaydırma döngüsünde yerleşme beklemiyor. Bu iki dosyada da ölçümden önce ilgili bölümün çizildiğini bekle; beklenti gevşetilmez. Önce geç okumayı geciktirerek düşüşü yerelde üret; üretilemezse kanıtla kapat.",
+      "kaynak": "bekçi #1575 notu",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
@@ -7243,12 +7255,18 @@
     {
       "id": "bakim-1230",
       "baslik": "CI bakımı: e2e 8 yerine 12 parçada koşar (.github/workflows/ci.yml matris 1..12; ci-e2e-shards.test.ts eşiği ≥12); 20 dakikalık sınır, retries ve fullyParallel aynı; hiçbir test atlanmadı (1815 testin 8 ve 12 parçalı birleşimi parçasız listeye eşit). Parça başına ~143–158 test. İlk koşuda en yavaş parça 6/12 16:40 sürdü; bunun ~3 dakikası hata-181f-field-cards-200'ün (el, Daylight) tek seferlik 180 sn zaman aşımıydı (tekrarda geçti). DECISIONS'a bir satır eklendi.",
-      "pr": 1570
+      "pr": 1570,
+      "not": "2026-12-30 (bekçi #1574): «tek seferlik 180 sn» yanlış; aynı zaman aşımı başka koşularda da görüldü, bkz. q-3o."
     },
     {
       "id": "bakim-1230b",
       "baslik": "CI bakımı: e2e 12 yerine 15 parçada koşar (ci.yml matris 1..15; ci-e2e-shards.test.ts eşiği ≥15). Neden: 12 parçada 6/12 parçası yavaş %200 yazı testleri yan yana düştüğü için beş koşuda 12:19–16:53 sürdü; aynı koşularda diğer parçalar 4:24–13:24 (bekçi #1574). 15 parçada ilk koşuda en uzun parça 7/15 13:11, diğerleri 4:20–10:29; 1816 testin tamamı koştu, hiçbir test atlanmadı; 20 dakikalık sınır, retries ve fullyParallel aynı. Pay kalıcı değil; yeniden daralırsa süreye göre bölme düşünülür. Kaynak: #1570/#1572 CI süreleri.",
       "pr": 1573
+    },
+    {
+      "id": "q-3n",
+      "baslik": "[Test güvenilirliği] dt-5-forms.spec.ts «68: a form opens at the top and Back puts the page where it was»: test artık kaydırmadan önce `cut-today` bölümünü bekliyor, sonra `settleLayout`. Neden: Σήμερα'nın bazı tabloları geç okununca sayfa sonradan uzuyordu; bekçi okumayı geciktirerek CI'daki sayıyı birebir üretti (`job_plantings`+`job_spray` → 54, `label_uses` → 99); eski test 0/10, yeni test 10/10. Üç satır eklendi, beklenti gevşetilmedi.",
+      "pr": 1575
     }
   ],
   "bekleyen_kararlar": [

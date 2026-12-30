@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1573",
-    "sha": "e712fe2542db42cc13bb748ab7dc6223933db1b2",
-    "takim": "aloni-gelistirme (bakim-1230b)",
-    "karar": "ONAY (1. tur); birleşti (c4ddf70d). Sayaca ayrıca eklenen: #1572 ONAY (a88c31be). #1574'ün 1. turu RED (ff6243be): q-3n düşüş sayısı ve bakim-1230b parça süreleri günlüklerle uyuşmuyordu; sayaca eklendi."
+    "pr": "1575",
+    "sha": "ab9de19f5161102b06004428f7cfb9c169976686",
+    "takim": "aloni-gelistirme (q-3n)",
+    "karar": "ONAY (1. tur); birleşti (30533738). Sayaca ayrıca eklenen: #1574 2. tur ONAY (ef051009); birleşti (98acd7a5)."
   },
   "denetim_sayaci": {
-    "onay": 657,
+    "onay": 659,
     "red": 125
   }
 }
