@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-30 15:00 Atina — sağ kol, yoğun pencerenin son kaydı (sagkol4-20261229-1412)
+1. **Uygulamada ne değişti (bugün öğleden sonra birleşenler):** Ekranda değişiklik yok. Ara sıra düşen ya da boş yere yeşil kalan testler dört dosyada düzeltildi: [#1575](https://github.com/seaevill/Aloni/pull/1575) (q-3n), [#1578](https://github.com/seaevill/Aloni/pull/1578) (q-3o), [#1581](https://github.com/seaevill/Aloni/pull/1581) (q-3p, iki dosya). Yalnız test dosyaları değişti; hiçbir beklenti gevşetilmedi.
+2. **Senin için faydası:** GitHub kontrollerinin boş yere kırmızı olduğu bilinen durumlar giderildi; bu testler artık ekran geç çizilse de doğru şeyi ölçüyor.
+3. **Bekleyenler:** [#1577](https://github.com/seaevill/Aloni/pull/1577) (dv-28, renk adlarının sadeleştirilmesi; bekçi ONAY, CI yeşil) bir önizleme: ekranda fark yok, ama senin görsel onayın olmadan birleşmez. Açık önizleme sayısı 3 (#1428, #1435, #1577), sınır dolu. [#1579](https://github.com/seaevill/Aloni/pull/1579) hata-185 için bilerek kırmızı bırakılan test; birleşmez.
+4. **Pencere:** Yoğun pencere 16:12 Atina'da kapanır; sonra günlük sınır yine 4, zamanlayıcı 3 saatte bir. Sağ kol kilidi (`lock/aloni`) 16:12'de bırakır.
+5. **Senden gereken karar:** (a) #1577 ekranda bir şey değiştirmiyor: birleşsin mi? (b) hata-185 (25 Aralık'tan beri açık): büyük yazı açıkken ya da ekran kısayken yeniden giriş kartı «Κοπή σήμερα»nın üstüne çıksın mı? 29 Aralık 08:05 raporunda bu cevabın #1488 ile işleneceği yazıyordu; #1488 birleşmeden kapandı, yani soru hâlâ açık. (c) Önceki sorular duruyor: #922 → #973 → #1561 sırası, 2000 karakterlik not sınırı, iş kartında «tüm kayıtlar» bağlantısı, gönderilmiş siparişin iptali için ayrı yazı.
+
+PR'lar: #1575, #1578, #1581 birleşti; kayıtlar #1576, #1582 ve bu PR. Birleşti ≠ canlıda.
+
 ## 2026-12-29 14:08 Atina — yönetici koşusu 20261229-1206
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bugünkü kod işi sınırı dolu (4 / 4), bu yüzden yeni iş başlatılmadı. Bu koşu yalnız günün tasarım incelemesini yaptı (sabahki koşularda açık iş önce geldiği için kalmıştı).
 2. **Senin için faydası:** Dün ve bu sabah birleşen iki ekran değişikliğinin plana uyduğu ayrıca kontrol edildi.

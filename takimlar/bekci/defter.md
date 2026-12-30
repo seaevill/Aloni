@@ -594,3 +594,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1581) Kaydırmadan sonra ölçen bir testi onaylarken okumayı geciktirip `window.scrollY` değerini yazdır; sayfa kısaysa kaydırma sessizce kırpılır ve «hiçbir şey örtmüyor» türü kontrol sayfanın tepesine bakıp yeşil kalır.
 - 2026-12-30 (#1578) "Basıldı ama form açılmadı" türü bir e2e düzeltmesini onaylarken CI sayfa görüntüsünde düğmenin `[active]` olduğunu gör, okumayı basışa kadar tutup basışı uzatarak eski testi düşür; sayıyı "önce" okuyan her `count()` için de o kartın okumasını ayrıca geciktir.
 - 2026-12-30 (#1582) Kayıttaki defter satırlarını da kaynakla karşılaştır; CI'da görülen bir farkın yanına ölçülmemiş bir neden yazıldıysa RED.
+- 2026-12-30 (#1582, 2. tur) Kayıt PR'ının yeni head'inde eski `check` kırmızısını neden saymadan önce günlüğe bak; yeni push'un iptal ettiği işler `check`'i düşürür ("a part ended with: cancelled").
+- 2026-12-30 (#1579, #1580, 2. tur) Düzeltme cümlesi önerirken her ekran boyutunun yanına yazı yüzdesini ayrı ayrı yaz; "A ve B %125" kalıbı, takım aynen kopyaladığında ölçülmemiş bir durumu ölçülmüş gibi okutabilir.
