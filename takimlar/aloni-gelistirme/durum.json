@@ -15,7 +15,7 @@
     "deneme": 1,
     "son_deneme": {
       "tarih": "2026-12-30",
-      "sonuc": "PR #1590 açık (kod cfd71548), bekçi ve CI bekliyor. «Κωδικός κτήματος» e-posta adresinin altındaki satırda; yeni metin ve veritabanı değişikliği yok. Yerel testler Chromium'da (WebKit indirilemedi). Ölçüm: diğer elemanların boyu ve yatay yeri main ile aynı; 32 durumun 9'unda satır eklendiği için adresin altı bir satır (22–25 px) aşağı iniyor. Birleşince bu kayıt «simdi»den «sirada»ya tamam olarak dönmeli. iPhone'da denenmedi.",
+      "sonuc": "PR #1590 açık (kod ae6d52d4), bekçi ve CI bekliyor. Bekçi 1. tur RED: satır sonu altındaki her şeyi aşağı itiyordu; yerine boşluk kondu. E-posta adresi ile «Κωδικός κτήματος» artık bitişik değil (aynı satırda boşlukla ya da alt satırda); yeni metin ve veritabanı değişikliği yok. Ölçüm (üç sabit kurum kodu, 96 durum): kurum kodu satırı dışındaki hiçbir eleman main'e göre oynamadı. Yerel testler Chromium'da (WebKit indirilemedi). Birleşince bu kayıt «simdi»den «sirada»ya tamam olarak dönmeli. iPhone'da denenmedi.",
       "pr": 1590
     }
   },
