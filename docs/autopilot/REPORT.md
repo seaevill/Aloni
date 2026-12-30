@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-30 23:58 Atina — yönetici koşusu 20261230-2106
+1. **Uygulamada ne değişti:** «Ρυθμίσεις και σύνδεση» ekranında, oturum açıkken e-posta adresin ile «Κωδικός κτήματος» yazısı artık bitişik görünmüyor (önceden «bora@example.orgΚωδικός» gibi yapışıktı). Arada boşluk var; dar ekranda kod alt satırdan başlıyor. Yeni yazı yok, başka hiçbir şey yerinden oynamadı.
+2. **Senin için faydası:** Hesap ekranında adresin ve kurum kodu karışmadan okunuyor; büyük yazı ayarında da.
+3. **Ne denendi, ne başarısız oldu:** Önce hatayı yakalayan yeni bir ekran testi yazıldı (4 dil, 375/390/430 px, normal ve büyük yazı): eski kodda 8 durumun hepsinde düştü, düzeltmeyle geçti. Bekçi ilk denemeyi geri çevirdi: satır sonu, altındaki her şeyi bir satır aşağı itiyordu; yerine boşluk kondu, ikinci bakışta onayladı. GitHub'daki 21 kontrolün hepsi yeşil; birleşti. Testler bilgisayarda Chrome motoruyla koştu, iPhone'da elle denenmedi. Görseller: [önce](https://github.com/seaevill/Aloni/blob/031dfbecb1d90b48b74924b34b132262821c550e/docs/design/compare/hata-187e/before-el-430.png) / [sonra](https://github.com/seaevill/Aloni/blob/031dfbecb1d90b48b74924b34b132262821c550e/docs/design/compare/hata-187e/after-el-430.png).
+4. **Önerim:** Seni bekleyen ekran denemelerine (#1579 hata-185, #1435 hata-166) bakarsan sıradaki tasarım işleri (dv-27, dt-2, dv-28) başlayabilir; o zamana kadar ekran denemesi gerektirmeyen onaylı iş kalmadı (SQL işleri #922'yi bekliyor, iki iş yüklenmemiş SQL'e bağlı, dl-1 sağ kolun). Bugünkü kod işi: 3 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular önceki bölümlerde: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 sırası.
+
+PR'lar: [#1590](https://github.com/seaevill/Aloni/pull/1590) (birleşti), bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2026-12-30 20:16 Atina — yönetici koşusu 20261230-1805
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu ana dalın kırmızı olmasıyla uğraştı (kural: ana dal kırmızıysa önce o).
 2. **Senin için faydası:** Ana dal yeniden yeşil; kırmızılığın uygulamada bir hata olmadığı kanıtlandı, yani sonraki işler güvenle başlayabilir.
