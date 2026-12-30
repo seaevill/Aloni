@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { goTab, openCustomers } from './helpers/tabs';
 import { iphone, goTo } from './helpers/iphone';
+import { settleLayout } from './helpers/settle';
 
 // dt-5: forms that feel native on a phone (design council 2026-11-28, findings 68, 69, 70, 71, 73, 74, 76, 78, 79). One test per finding, 375 px.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -15,6 +16,8 @@ const openSpray = async (page: Page): Promise<void> => { await page.getByTestId(
 test('68: a form opens at the top and Back puts the page where it was', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 560 });   // short screen: Today is long enough to scroll
   await demo(page);
+  await expect(page.getByTestId('cut-today')).toBeVisible();   // q-3n: «today-counts» is drawn as soon as the first five tables are read; the cut block and the safety cards follow later reads, and until then the page is too short to scroll (CI: scrollY 54 instead of 300)
+  await settleLayout(page, 'today-counts');   // q-3n: and the stages after it (loads line, lazy rows) have stopped moving the page
   await page.evaluate(() => window.scrollTo(0, 300));      // hata-115: scrolled by hand. scrollIntoViewIfNeeded only scrolled while the page was still settling after the Demo load (the button sits at y 408, in view at 560 px); the Demo load now builds Σήμερα again
   expect(await page.evaluate(() => Math.round(window.scrollY))).toBeGreaterThan(150);      // the page really is scrolled
   await page.evaluate(() => { window.addEventListener('pointerdown', () => { (window as unknown as { __tapY: number }).__tapY = Math.round(window.scrollY); }, { capture: true, once: true }); });   // the click may still scroll the button clear of the bar: the place that counts is the one at the tap
