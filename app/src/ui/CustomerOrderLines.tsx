@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useLayoutEffect, useState } from 'preact/hooks';
 import { formatDate, t } from '../i18n';
 import { formatCrates } from '../i18n/format';
 import type { LocalLine } from '../orders/customers';
@@ -8,7 +8,7 @@ import { SaveFailed } from './SaveFailed';
 // hata-76: the order lines on a client's page. An own line that is still open can be corrected (the number REPLACES the old one) or cancelled (it stays in the list, marked «ακυρώθηκε»; nothing is deleted).
 // Imported (Κλούβες) lines and lines already sent or cancelled have no buttons. Owner-only: this screen is behind the owner's «Παραγγελίες → Πελάτες».
 export interface OrderLine { key: string; d: string; crop: string; n: number; status: 'open' | 'sent' | 'cancelled'; /** an own line the owner may change */ own: boolean; /** the phone-only path: which sum of the order file this line is */ local?: LocalLine }
-type Act = { key: string; kind: 'edit' | 'cancel' };
+type Act = { key: string; kind: 'edit' | 'cancel'; /** the phone-only path */ local: boolean };
 /** hata-88: which line was changed, so its confirmation is printed on that line (the history can be ~50 rows long; a message under all of them is off screen). A cancel on the phone-only path re-keys the line, so it is also found by day and crop. */
 type Done = { kind: 'corrected' | 'cancelled'; key: string; d: string; crop: string };
 const doneOn = (d: Done | undefined, o: OrderLine): boolean => d !== undefined && (o.key === d.key || (d.kind === 'cancelled' && o.status === 'cancelled' && o.d === d.d && o.crop === d.crop));
@@ -17,6 +17,8 @@ export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly Ord
   const [act, setAct] = useState<Act | undefined>(undefined); const [val, setVal] = useState(''); const [bad, setBad] = useState(false); const [done, setDone] = useState<Done | undefined>(undefined);
   const { busy, failed, submit: guard } = useSubmit(true);   // hata-143d: a refused correction / cancel keeps the form open and says so
   const open = (a: Act, v = ''): void => { setAct(a); setVal(v); setBad(false); setDone(undefined); if (failed) void guard(() => undefined); };   // hata-200: another question does not start with the last one's «something went wrong»
+  // hata-201: the line of an open question is gone (refused: the message stays): the question is over, so a later line with the same key does not open with it. Phone-only: a server line is missing only while the list is unread, and its form (with what was typed) comes back.
+  useLayoutEffect(() => { if (act?.local && act.key !== '' && !lines.some((o) => o.key === act.key)) setAct({ ...act, key: '' }); });
   const doneText = (): string => (done?.kind === 'corrected' ? t('ui.cust.corrected') : t('ui.cust.cancelled.done'));
   const doneIdx = lines.findIndex((o) => doneOn(done, o));   // -1: the line is gone from the list, the message stays under it
   return (
@@ -29,8 +31,8 @@ export function OrderLines({ lines, onCorrect, onCancel }: { lines: readonly Ord
             {o.status === 'open' ? text : <span class="muted">{live ? t('ui.cust.line.status', { line: text, status: t('ui.cust.is.sent') }) : <s>{t('ui.cust.line.status', { line: text, status: t('ui.cust.is.cancelled') })}</s>}</span>}
             {o.own && o.status === 'open' && !mine && (
               <div class="actions2">
-                <button class="btn secondary" data-testid="order-edit" onClick={() => open({ key: o.key, kind: 'edit' }, String(o.n))}>{t('ui.cust.edit')}</button>
-                <button class="btn secondary" data-testid="order-cancel" onClick={() => open({ key: o.key, kind: 'cancel' })}>{t('ui.cust.cancel')}</button>
+                <button class="btn secondary" data-testid="order-edit" onClick={() => open({ key: o.key, kind: 'edit', local: o.local !== undefined }, String(o.n))}>{t('ui.cust.edit')}</button>
+                <button class="btn secondary" data-testid="order-cancel" onClick={() => open({ key: o.key, kind: 'cancel', local: o.local !== undefined })}>{t('ui.cust.cancel')}</button>
               </div>
             )}
             {mine?.kind === 'edit' && (

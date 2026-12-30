@@ -81,6 +81,21 @@ export interface Write { table: string; row: Row; op?: Op; origin?: Origin }
 
 /** Several records written in ONE transaction: all of them, with their outbox entries, or none (e.g. a stock lot and its first movement). */
 export async function putMany(db: AppDB, writes: readonly Write[]): Promise<void> {
+  await commit(db, writes);
+  await refreshPending(db);
+}
+
+/** An update of ONE row, built from what is STORED: read, `build` and write (with its outbox entry) are one transaction. `build` must not be async; `undefined` writes nothing. */
+export async function putFromStored(db: AppDB, table: string, id: string, build: (stored: Row | undefined) => Row | undefined): Promise<void> {
+  await db.transaction('rw', [db.table(table), db.outbox, db.settings], async () => {
+    const row = build(await db.table(table).get(id) as Row | undefined);
+    if (row) await commit(db, [{ table, row, op: 'update' }]);
+  });
+  await refreshPending(db);
+}
+
+/** The write itself; inside an outer transaction it joins it. */
+async function commit(db: AppDB, writes: readonly Write[]): Promise<void> {
   for (const w of writes) if (isAppendOnly(w.table) && (w.op ?? 'update') !== 'insert') throw new Error(`${w.table} is append-only: insert an amending row instead`);
   await db.transaction('rw', [...new Set(writes.map((w) => db.table(w.table))), db.outbox, db.settings], async () => {
     const mine: Ids = { device_id: await deviceId(db), actor_id: await actorId(db) };
@@ -96,7 +111,6 @@ export async function putMany(db: AppDB, writes: readonly Write[]): Promise<void
       if (row.farm_id !== DEMO_FARM_ID) await enqueue(db, row.farm_id, table, row.id, op, table === 'media' ? { ...stamped, data: undefined } : stamped, origin ? ids : mine, seq, group); // photo bytes stay in `media`; the upload reads them there
     }
   });
-  await refreshPending(db);
 }
 
 /** A setting key that carries the Demo farm id (cuts:<demo>, money:<demo>, ...): fictional, so it never travels in a real backup or to the server. */

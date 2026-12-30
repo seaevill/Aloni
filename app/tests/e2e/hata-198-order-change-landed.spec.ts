@@ -10,10 +10,10 @@ import { REFUSE_READ, isInjectedRefusal, refuseRead } from './helpers/refuse-rea
 test.describe.configure({ retries: 0 });
 test.use({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' });
 
-// `__noList`: every read of the order list is refused. `__noRow`: the look-up of ONE stored order is refused. `__twist` ([field, value]): the next order write stores that field differently from what the app sent, so the row read back is not this change.
+// `__noList`: every read of the order list is refused. `__noRow`: the READ-BACK of one stored order is refused (hata-201: the read inside the write's own read-write transaction stays open). `__twist` ([field, value]): the next order write stores that field differently from what the app sent, so the row read back is not this change.
 const ORDERS_HOOKS = `(() => {
   const get = IDBObjectStore.prototype.get;
-  IDBObjectStore.prototype.get = function () { if (this.name === 'customer_orders' && sessionStorage.getItem('__noRow')) throw new DOMException('read refused by the test', 'UnknownError'); return get.apply(this, arguments); };
+  IDBObjectStore.prototype.get = function () { if (this.name === 'customer_orders' && this.transaction.mode === 'readonly' && sessionStorage.getItem('__noRow')) throw new DOMException('read refused by the test', 'UnknownError'); return get.apply(this, arguments); };
   for (const [proto, m] of [[IDBObjectStore.prototype, 'getAll'], [IDBObjectStore.prototype, 'openCursor'], [IDBIndex.prototype, 'getAll'], [IDBIndex.prototype, 'openCursor']]) {
     const orig = proto[m]; proto[m] = function () { if ((this.objectStore ?? this).name === 'customer_orders' && sessionStorage.getItem('__noList')) throw new DOMException('read refused by the test', 'UnknownError'); return orig.apply(this, arguments); };
   }
