@@ -598,3 +598,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1579, #1580, 2. tur) Düzeltme cümlesi önerirken her ekran boyutunun yanına yazı yüzdesini ayrı ayrı yaz; "A ve B %125" kalıbı, takım aynen kopyaladığında ölçülmemiş bir durumu ölçülmüş gibi okutabilir.
 - 2026-12-30 (#1583) Rapordaki "bilinen kararsız testler giderildi" türü toplu cümleyi `sirada`daki test kararlılığı maddelerinin notlarıyla karşılaştır; "bugün birleşenler" listesini de `git log --since` (Atina saati) ile say.
 - 2026-12-30 (#1583, 2. tur) Rapordaki «bir test düştü» gibi adsız bir cümlenin kaynağını CI günlüğünde ve PR yorumunda bul; test adı hiçbir `durum.json` maddesinde yoksa not olarak kuyruğa yazdır.
+- 2026-12-30 (#1585) Rapordaki her saati GitHub damgasıyla karşılaştır: `gh api` UTC döndürür, rapor Atina saati kullanır (kışın +2); «11:23'ten beri» aslında 13:23'tü.

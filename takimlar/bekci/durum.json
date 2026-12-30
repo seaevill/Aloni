@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1583",
-    "sha": "c819ef4a21b4001d35d4e9df2476477df57c5ad6",
+    "pr": "1585",
+    "sha": "cf8d79ec266e9763feb3925322adeec397b1ca3f",
     "takim": "aloni-gelistirme (kayıt + rapor)",
-    "karar": "ONAY (2. tur); birleşti (e8aff389)."
+    "karar": "RED (1. tur): REPORT.md'de #1577 saati UTC yazılmış (11:23; Atina 13:23)."
   },
   "denetim_sayaci": {
     "onay": 667,
-    "red": 130
+    "red": 131
   }
 }
