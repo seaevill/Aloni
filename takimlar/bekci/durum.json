@@ -3,12 +3,12 @@
   "guncelleme": "2026-12-30",
   "son_denetim": {
     "pr": "1585",
-    "sha": "cf8d79ec266e9763feb3925322adeec397b1ca3f",
+    "sha": "7808f0468f053caf73aa03400d66b99812dccd43",
     "takim": "aloni-gelistirme (kayıt + rapor)",
-    "karar": "RED (1. tur): REPORT.md'de #1577 saati UTC yazılmış (11:23; Atina 13:23)."
+    "karar": "ONAY (2. tur)."
   },
   "denetim_sayaci": {
-    "onay": 667,
+    "onay": 668,
     "red": 131
   }
 }
