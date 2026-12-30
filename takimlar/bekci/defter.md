@@ -582,3 +582,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1571) Kayda "şu spec'ler şu parçaya düşüyor" yazılmadan önce `--list --shard=i/N` ile her dosyayı tek tek doğrula; biten başlığını da PR açıklamasından değil, bekçinin o PR'a yazdığı notlarla birlikte oku.
 - 2026-12-30 (#1571, 2. tur) Kayda bir düzeltme notu eklerken aynı cümledeki genel sayıyı ("yedisi basılmış düğme") da notla uyumlu yaz; genelleme kalıp istisna sonradan gelmesin.
 - 2026-12-30 (#1570) `--list --shard` ile parça başı test sayısını CI ile karşılaştırırken `--workers=2` ver; kararsız bir testin süreyi açıklayıp açıklamadığına da hangi parçada düştüğünü logdan okuyarak karar ver.
+- 2026-12-30 (#1572) Kayda "spec:NN" biçiminde kaynak yazmadan önce NN'in satır numarası mı test adındaki numara mı olduğunu spec dosyasından doğrula; CI özetindeki "68:" öneki satır değildir.
+- 2026-12-30 (#1573) Parça sayısı gerekçesini tek koşunun süresiyle onaylama; birkaç koşunun günlüğündeki test sürelerini her N için `--list --shard` dağılımına oturt, çünkü aynı parça koşudan koşuya dakikalarca oynayabiliyor.
