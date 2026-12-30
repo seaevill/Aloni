@@ -487,7 +487,8 @@
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1336, #1339.",
-      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır."
+      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır.",
+      "not_2026_12_30": "Önizleme PR'ı Bora'nın 2026-12-30 kararıyla kapatıldı (dal duruyor). Kapanış yorumu «sahibin kararını bekler» diyor; madde durumu ertelendi kaldı (bekçi #1568 notu)."
     },
     {
       "id": "rk-3",
@@ -502,7 +503,8 @@
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1337.",
-      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır."
+      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır.",
+      "not_2026_12_30": "Önizleme PR'ı Bora'nın 2026-12-30 kararıyla kapatıldı (dal duruyor). Kapanış yorumu «sahibin kararını bekler» diyor; madde durumu ertelendi kaldı (bekçi #1568 notu)."
     },
     {
       "id": "rk-4",
@@ -517,7 +519,8 @@
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1335 (rk-4a #1333 birleşti: ölçüm ve bütçe, ekran değişmedi).",
-      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır."
+      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır.",
+      "not_2026_12_30": "Önizleme PR'ı Bora'nın 2026-12-30 kararıyla kapatıldı (dal duruyor). Kapanış yorumu «sahibin kararını bekler» diyor; madde durumu ertelendi kaldı (bekçi #1568 notu)."
     },
     {
       "id": "rk-5",
@@ -532,7 +535,8 @@
       "gosterim": true,
       "onceki_durum_2026_12_14": "sirada",
       "not_2026_12_14": "2026-12-14: Bora (sohbet, aynen): «o kadar size taslak attım proje başlamadan önce arayüz için senin bana gönderdiğin son 3 resim mi sein bitmesini planladığın aplikasyon ?» rk-1…rk-5 tarifinde Bora'nın taslakları (reference/images/1-4, reference/prototype/) hiç yoktu; ekip mevcut koddan başladı. Bitmiş uygulama Bora'nın taslaklarından yeniden çizildi (docs/design/hedef-2026-12-14/). Bora'ya soruldu: bu çizimler her ekranın tek hedefi olsun mu, önce «Σήμερα»? Cevaba kadar bu iş alınmaz; açık önizlemeler birleşmez, cevaptan sonra çizimle yan yana karşılaştırılır. Açık PR'lar: #1334.",
-      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır."
+      "not_2026_12_15": "2026-12-15: Bora 2026-12-15 (sohbet, aynen): «Arayüz için tam yetkiye sahipsin zaten». Bir seferde tek ekran: rk-1 (Σήμερα) birleşince sağ kol bu işi yeni tarifle (hedef çizim + açık önizlemelerin çizimle karşılaştırması) sıraya alır.",
+      "not_2026_12_30": "Önizleme PR'ı Bora'nın 2026-12-30 kararıyla kapatıldı (dal duruyor). Kapanış yorumu «sahibin kararını bekler» diyor; madde durumu ertelendi kaldı (bekçi #1568 notu)."
     },
     {
       "id": "lp-9",
@@ -6844,6 +6848,18 @@
       }
     },
     {
+      "id": "bakim-1230",
+      "baslik": "[CI bakımı] e2e (shard 4/8) 20 dakikalık iş sınırına yaklaştı: kayıt PR'ı #1568'de iş sınırda iptal oldu (run 52710996757, job 163133029660; 08:22:30→08:42:35Z, 204 test bitmişti, düşen yok); main'de son koşularda 14m01s–19m37s (8073d585: 19m37s). Bugün eklenen hata-193…201 spec'leri test başına ~9 sn ve 4. parçaya düşüyor. Düzeltme: parçaları dengele (bakim-1228b emsali: parça sayısını artır, ci-e2e-shards.test.ts eşiği), belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği yok. Süre sınırı (20 dk) değişmez; hiçbir test atlanmaz, gevşetilmez; uygulama kodu değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır.",
+      "kaynak": "#1568 CI (run 52710996757); main shard 4/8 süreleri (2026-12-30)",
+      "onay": "YONETICI.md §4 adım 1 düzeni ve bakim-1228b (#1486) emsali; Bora 2026-12-29 emri",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "q-3h",
       "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok. Ayrı gözlem (2026-12-26, #1458, kodsuz kayıt PR'ı): app/tests/e2e/ev-64-3-job-form.spec.ts:40 (satır 52) axe `color-contrast` hatası ilk denemede ve retry'da düştü; o anda «Ο εργάτης αποθηκεύτηκε» bildirimi açıktı (neden doğrulanmadı); aynı SHA'da yeniden koşuda geçti, main dbd8a722'de yeşildi. Aynı işte nedenini bul ya da ayrı madde aç.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
@@ -7218,6 +7234,11 @@
       "id": "dok-1230d",
       "baslik": "RUNBOOK.md §19: «Neden» paragrafındaki SQL sırası cümlesi «0045 henüz yüklenmediyse» koşuluna bağlandı, yüklendiyse «0045 yüklendikten sonra kontrol» alt başlığına yönlendiriyor; «0'dan büyük» maddesine 0045 sonrasında bu sayının eski reddedilmiş gözlemlerin geldiğini göstermediği, onların gönderilmesinin ayrı bir iş olduğu ve işçi telefonlarında uygulamanın silinmemesi eklendi (bekçi koddan doğruladı: `push` yalnız `pending` kayıtları gönderir). Sorgular değişmedi.",
       "pr": 1566
+    },
+    {
+      "id": "q-3m",
+      "baslik": "Test güvenilirliği: dokunma hedefini erken ölçen dokuz yer `boxAtRest`'e taşındı: kayan sayfada ölçen hata-46-crop-sheet-plantings:40 ve hata-47-tappable-rows:34; az önce basılmış düğmeyi (`.btn`, `.seg button`, `.ds-row` `:active` scale(.98), 120 ms) ölçen error-report, spray-v2, onboarding, live-invite-layout, start-chips, harvest-steps, ev-40-spray-calc (son ikisi payı yüzünden kızaramazdı; tutarlılık için). rest-box.spec.ts'e basılıp bırakılan düğme testi eklendi. Eşikler aynı (44/56/72), pay yok; durağan ölçümler (crop-page-2:27 dahil) değişmedi. Bu dokuz yerde kayıtlı bir CI düşüşü yoktu: önleyici iş. Kaynak: bekçi #1559 ve #1560 notları.",
+      "pr": 1569
     }
   ],
   "bekleyen_kararlar": [
