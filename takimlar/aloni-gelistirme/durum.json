@@ -6844,18 +6844,6 @@
       }
     },
     {
-      "id": "q-3l",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/tomorrow-sheet.spec.ts:6 «tomorrow-copy» düğmesinin yüksekliğini `toBeGreaterThanOrEqual(56)` ile ölçer; CI'da (WebKit) iki kez ölçüm 55.99993896484375 çıktı ve test düştü (#1554 e2e 7/8, ilk deneme ve tekrar; #1545'te de bir kez). Önce nedeni bul (alt piksel yuvarlama mı, gerçek 56 px altı mı); düzeltme ürünün 56 px dokunma hedefini gerçekten sağladığını kanıtlamalı. Ölçüme pay eklemek gevşetme sayılabilir: gerekçesi yazılır, kararı bekçi verir. Test atlanmaz, karantinaya alınmaz. İpucu (bekçi #1556): dv-24-cut-to-harvest.spec.ts:62 ve rk-1-cut-sheet-harvest.spec.ts:36 aynı kayan nokta farkı için `56 - 0.1` kullanıyor.",
-      "kaynak": "#1554 CI (run 52683358037, job 163042745547); bekçi #1545 notu",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "q-3h",
       "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok. Ayrı gözlem (2026-12-26, #1458, kodsuz kayıt PR'ı): app/tests/e2e/ev-64-3-job-form.spec.ts:40 (satır 52) axe `color-contrast` hatası ilk denemede ve retry'da düştü; o anda «Ο εργάτης αποθηκεύτηκε» bildirimi açıktı (neden doğrulanmadı); aynı SHA'da yeniden koşuda geçti, main dbd8a722'de yeşildi. Aynı işte nedenini bul ya da ayrı madde aç.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
@@ -7210,6 +7198,11 @@
       "id": "bakim-sb3",
       "baslik": "Test güvencesi: bütçe korumalarında tolerans, taban, bütçe ve ölçülen değer sonlu ve 0 ya da üstü bir sayı olmalı (eksik, metin, null, NaN, Infinity, negatif bildirilir; app/tests/helpers/amount.ts); tabanda bulunan tolerans silinemez; tap-budgets.json'dan `scrollTolerance` silinmesini yakalayan test eklendi. Hiçbir bütçe, taban ya da tolerans değeri değişmedi; DECISIONS'a tarihli bir satır eklendi. Bilinen sınırlar: bütçe ya da taban anahtarı bölümüyle birlikte silinebilir; hâlâ ölçülen bir anahtar ya da tarayıcı bölümü silinirse e2e «no entry» / «no budget for» ile kırmızı olur; Chromium bölümünün tamamen silinmesi birim testinde kırmızı, ama CI Chromium bütçelerini ölçmediği için tek bir Chromium anahtarı tabanı ve bütçesiyle birlikte silinince CI yeşil kalabilir (bekçi #1558 denemesi: screen-heights `today.height`); silinip sonra daha yüksek eklenen anahtar için kayıt istenmez.",
       "pr": 1557
+    },
+    {
+      "id": "q-3l",
+      "baslik": "Test güvenilirliği: tomorrow-sheet.spec.ts:6'daki 55.99993896484375 < 56 düşüşünün kök nedeni, ayrıntı penceresi (.m-sheet) 280 ms kayarken yapılan ölçümdü (`.btn` min-height 56px, border-box; düğme gerçekte kısa değil). Yalnız test değişti: helpers/settle.ts `boxAtRest` (eleman ya da üstlerindeki animasyon bitince ölçer, test süresiyle sınırlı); eşik tam 56, önceki `56 - 0.1` payları kaldırıldı (dv-24, rk-1); penceredeki diğer 56 px ölçümleri (dv-34, account-delete, quick-add, live-invite) aynı yardımcıya alındı; rest-box.spec.ts kayan 56 px düğmeyi 56, 55.9375 px düğmeyi kısa okur. Ürün kodu ve CSS değişmedi. Kök neden Chromium'da ölçüldü; WebKit kanıtı yeşil CI. Başka dosyalarda çıplak `boundingBox` 56 ölçümleri duruyor (ör. crop-page-2.spec.ts).",
+      "pr": 1559
     }
   ],
   "bekleyen_kararlar": [
