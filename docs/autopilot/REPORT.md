@@ -12,6 +12,27 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-30 20:16 Atina — yönetici koşusu 20261230-1805
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu ana dalın kırmızı olmasıyla uğraştı (kural: ana dal kırmızıysa önce o).
+2. **Senin için faydası:** Ana dal yeniden yeşil; kırmızılığın uygulamada bir hata olmadığı kanıtlandı, yani sonraki işler güvenle başlayabilir.
+3. **Ne denendi, ne başarısız oldu:** 17:26'daki son kayıt birleşince GitHub'daki ekran testlerinin 6. parçası 20 dakikalık süre sınırına takılıp kesildi; hiçbir test düşmedi. Aynı 120 test iki saat önce aynı kodla 6,4 dakikada geçmişti; bu sefer her test 4–5 kat yavaş koştu (GitHub'ın yavaş bir makinesi). Kanıt olarak yalnız o parça yeniden koşturuldu: 6,1 dakikada 120 testin hepsi geçti, ana dal yeşil. Kodda değişiklik gerekmedi. Tekrar ederse süre sınırı ya da parçaların dengesi için bir bakım işi önereceğim.
+4. **Önerim:** Sonraki koşu sıradaki onaylı işi alsın (ekran denemesi gerektirmeyenlerden; 3 ekran denemesi zaten açık). Bugünkü kod işi: 1 / 4 (bu bakım sayıldı).
+5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular aşağıdaki listede ve 14:55 kaydında duruyor.
+
+**Günün arayüz değişiklikleri (30 Aralık):**
+- Önce senin bakmanı bekleyen ekran denemeleri:
+  - [#1577](https://github.com/seaevill/Aloni/pull/1577) dv-28, renk adlarının sadeleştirilmesi (ekranda görünür bir fark beklenmiyor): [önce](https://github.com/seaevill/Aloni/blob/da1eb4da6d1256a3ba5807d3455d52f763063c66/docs/design/v2/shots/dv-28-tokens-before.png) / [sonra](https://github.com/seaevill/Aloni/blob/da1eb4da6d1256a3ba5807d3455d52f763063c66/docs/design/v2/shots/dv-28-tokens-after.png). Soru: birleşsin mi? (Bugün bir kayıt yazısındaki «fix #1577» sözü yüzünden yanlışlıkla kapanmıştı; sağ kol 19:28'de yeniden açtı, içerik değişmedi.)
+  - [#1435](https://github.com/seaevill/Aloni/pull/1435) hata-166, hasat formunda «Καταγραφή συγκομιδής» seçili satırda ürün ve tarla ayrı: [önce](https://github.com/seaevill/Aloni/blob/847bdb8b575c161adae400ebeaf7e98bd1fd1b2e/docs/design/v2/shots/hata-166-harvest-before.png) / [sonra](https://github.com/seaevill/Aloni/blob/847bdb8b575c161adae400ebeaf7e98bd1fd1b2e/docs/design/v2/shots/hata-166-harvest-after.png). Soru: bu ayrım böyle kalsın mı?
+  - [#1428](https://github.com/seaevill/Aloni/pull/1428) rk-1, «Σήμερα» altındaki hava kuralları dipnotu: [üst önce](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-320-top-before.png) / [üst sonra](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-320-top-after.png), [alt önce](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-320-end-before.png) / [alt sonra](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-320-end-after.png). Soru: dipnot böyle mi dursun?
+- Bugün birleşen ekran işleri (Atina tarihi):
+  - [#1536](https://github.com/seaevill/Aloni/pull/1536) hata-199: hiçbir şey yazmayan bir iptal artık «iptal edildi» demiyor. Resim yok.
+  - [#1538](https://github.com/seaevill/Aloni/pull/1538) hata-200: müşteri siparişinde hiçbir şey yazmayan bir değişiklik artık «tamam» ya da «yanlış sayı» demiyor. Resim yok.
+  - [#1540](https://github.com/seaevill/Aloni/pull/1540) hata-201: sunucudaki bir siparişin değişikliği ekrandaki değil kayıtlı satırdan kuruluyor. Resim yok.
+  - [#1542](https://github.com/seaevill/Aloni/pull/1542) hata-187d: χωράφι sayfasında geriye tarihli yeni kaydedilen bir tarla işi listede görünüyor, ilk 5 satırın altında kaybolmuyor. Resim yok.
+  - Diğer bugünkü birleşmeler yalnız testler, GitHub kontrolleri ve belgelerle ilgili; ekranı değiştirmedi.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2026-12-30 17:09 Atina — yönetici koşusu 20261230-1506
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı: bugün gün boyu sağ kol çalıştığı için 09:00'dan sonraki inceleme yapılmamıştı.
 2. **Senin için faydası:** Dün akşamdan bu yana birleşen ekran düzeltmelerinin (çoğu Πελάτες ve Χωράφια'daki hata yazıları) normal görünümü bozmadığı ayrıca kontrol edildi.
