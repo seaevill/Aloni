@@ -553,3 +553,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1543, 2. tur) «Kayıt X'te durur» cümlesini onaylamadan önce X ekranının kendi satır sınırını koddan oku; sınırlı bir listede «durur» demek yalnız o sınır kadar doğrudur.
 - 2026-12-30 (#1544) Kayıtta «X ekranında görünür» yazarken toplam sınırın yanında ekranın ilk açılışta kaç satır gösterdiğini de koddan oku (`SHOWN` ile `TIMELINE_MAX` ayrı sınırlardır).
 - 2026-12-30 (#1545) «Yükseklik durdu» ekranın yüklendiğini göstermez (yarım ekran da 812 px'te durur); bekleme koşulu değişen test kararlılığı PR'ında okumayı geçici klonda geciktirip eski spec'in kırmızı, yenisinin yeşil olduğunu, ayrıca beklenen bölümü silince testin düştüğünü gör.
+- 2026-12-30 (#1546) Kayıtta «önce X/N, sonra Y/M» yazarken iki ölçümün aynı test kümesini saydığını PR'daki komutlardan kontrol et; `-g` ile süzülen koşu ile dosyanın tamamı aynı payda değildir.
+- 2026-12-30 (#1547) Testte bir hatayı yutan koşulu onaylarken geçici klonda koşulun her yarısını tek tek kaldır ve `&&` yerine `||` koy; her bozuk sürümde en az bir test düşmüyorsa istisna sınanmamıştır.
