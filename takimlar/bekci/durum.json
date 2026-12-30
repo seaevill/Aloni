@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1547",
-    "sha": "40282de9861ab0837c4137861816d1362e0c34ee",
-    "takim": "aloni-gelistirme (hata-187f madde 2)",
-    "karar": "ONAY (1. tur); birleşti (066a4055). Sayaca ayrıca eklenen: #1546 ONAY (cb2afc0b)."
+    "pr": "1549",
+    "sha": "f66a0f3b0943650b3563442a78867db099d5366e",
+    "takim": "aloni-gelistirme (dok-1230)",
+    "karar": "ONAY (1. tur); birleşti (272f5379; yalnız belge, static ve e2e yol süzgeciyle atlandı, check yeşil). Sayaca ayrıca eklenen: #1548 ONAY (2f79e6cd)."
   },
   "denetim_sayaci": {
-    "onay": 631,
+    "onay": 633,
     "red": 121
   }
 }
