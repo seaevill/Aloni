@@ -56,11 +56,11 @@ for (const width of [320, 375]) {
     expect(await line.getAttribute('class')).not.toMatch(/blocked|warn|error|danger/);
     const [bg, neutral, danger] = await line.evaluate((e) => {
       const probe = (v: string) => { const p = document.createElement('i'); p.style.background = `var(${v})`; document.body.append(p); const c = getComputedStyle(p).backgroundColor; p.remove(); return c; };
-      return [getComputedStyle(e).backgroundColor, probe('--c-neutral-bg'), probe('--danger')];
+      return [getComputedStyle(e).backgroundColor, probe('--c-neutral-bg'), probe('--c-hold-fg')];
     });
     expect(bg, 'the neutral surface').toBe(neutral);
     expect(bg).not.toBe(danger);
-    expect(await line.evaluate((e) => getComputedStyle(e).color), 'text is not the danger red').not.toBe(await line.evaluate(() => { const p = document.createElement('i'); p.style.color = 'var(--danger)'; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; }));
+    expect(await line.evaluate((e) => getComputedStyle(e).color), 'text is not the danger red').not.toBe(await line.evaluate(() => { const p = document.createElement('i'); p.style.color = 'var(--c-hold-fg)'; document.body.append(p); const c = getComputedStyle(p).color; p.remove(); return c; }));
     expect(await axeSerious(page)).toEqual([]);
     await context.setOffline(false);
   });

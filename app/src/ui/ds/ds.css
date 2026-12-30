@@ -4,16 +4,16 @@
 .ds-chip { display:inline-flex; align-items:center; gap:var(--sp-6); min-height:var(--chip-h); padding:0 var(--sp-10); border-radius:var(--r-pill); font-size:var(--fs-meta); font-weight:700; line-height:1.15; max-width:100%; box-sizing:border-box; border:var(--bw-1) solid transparent; }
 .ds-chip > svg { flex:none; }
 .ds-chip > span { min-width:0; overflow-wrap:anywhere; }
-.ds-chip[data-tone="hold"] { background:var(--hold-bg); color:var(--hold-fg); border:var(--bw-2) solid var(--hold-fg); }
-.ds-chip[data-tone="blocked"] { background:var(--blocked-bg); color:var(--blocked-fg); }
-.ds-chip[data-tone="warn"], .ds-chip[data-tone="unsigned"] { background:var(--amber-bg); color:var(--amber-fg); border:var(--bw-2) solid var(--amber-fg); }
-.ds-chip[data-tone="frost"] { background:var(--frost-bg); color:var(--frost-fg); border:var(--bw-2) solid var(--frost-fg); }
+.ds-chip[data-tone="hold"] { background:var(--c-hold-bg); color:var(--c-hold-fg); border:var(--bw-2) solid var(--c-hold-fg); }
+.ds-chip[data-tone="blocked"] { background:var(--c-blocked-bg); color:var(--c-blocked-fg); }
+.ds-chip[data-tone="warn"], .ds-chip[data-tone="unsigned"] { background:var(--c-warn-bg); color:var(--c-warn-fg); border:var(--bw-2) solid var(--c-warn-fg); }
+.ds-chip[data-tone="frost"] { background:var(--c-frost-bg); color:var(--c-frost-fg); border:var(--bw-2) solid var(--c-frost-fg); }
 .ds-chip[data-tone="ready"] { background:var(--lime-soft); color:var(--lime-soft-fg); }
-.ds-chip[data-tone="unknown"] { background:var(--card); color:var(--unknown-fg); border:var(--bw-2) dashed var(--unknown-border); }
-.ds-chip[data-tone="info"] { background:var(--card); color:var(--unknown-fg); border-color:var(--line); }
+.ds-chip[data-tone="unknown"] { background:var(--card); color:var(--c-unknown-fg); border:var(--bw-2) dashed var(--c-unknown-border); }
+.ds-chip[data-tone="info"] { background:var(--card); color:var(--c-unknown-fg); border-color:var(--line); }
 
 /* Tag (D2): neutral metadata, 28 px, 14/600, border only. */
-.ds-tag { display:inline-flex; align-items:center; min-height:var(--tag-h); padding:0 var(--sp-8); border:var(--bw-1) solid var(--line); border-radius:var(--r-pill); font-size:var(--fs-meta); font-weight:600; color:var(--unknown-fg); background:transparent; box-sizing:border-box; }
+.ds-tag { display:inline-flex; align-items:center; min-height:var(--tag-h); padding:0 var(--sp-8); border:var(--bw-1) solid var(--line); border-radius:var(--r-pill); font-size:var(--fs-meta); font-weight:600; color:var(--c-unknown-fg); background:transparent; box-sizing:border-box; }
 
 /* Surfaces (D3) */
 .ds-card { background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-3); padding:var(--sp-16); margin:0 0 var(--sp-12); }
@@ -134,7 +134,7 @@ button.ds-lrow:active { background:var(--c-surface-2); }
 .share-preview { display:block; width:100%; height:auto; border-radius:var(--r-card); box-shadow:var(--shadow-card); margin:0 0 var(--sp-12); }
 
 /* The one demo ribbon (D14) */
-.demo-ribbon { position:sticky; top:0; z-index:4; display:flex; align-items:center; justify-content:center; gap:var(--sp-6); margin:0 calc(-1 * var(--sp-16)) var(--sp-12); padding:var(--sp-6) var(--sp-16); background:var(--amber-bg); color:var(--amber-fg); font-size:var(--fs-meta); font-weight:700; text-align:center; }
+.demo-ribbon { position:sticky; top:0; z-index:4; display:flex; align-items:center; justify-content:center; gap:var(--sp-6); margin:0 calc(-1 * var(--sp-16)) var(--sp-12); padding:var(--sp-6) var(--sp-16); background:var(--c-warn-bg); color:var(--c-warn-fg); font-size:var(--fs-meta); font-weight:700; text-align:center; }
 /* App bar (dv-13): a sticky 52 px bar, the Demo strip under it (it leaves with the page; the bar then shows a chip), the big title below. The icon buttons are 56 px to hit inside the 52 px bar. */
 .ds-appbar { --hold-no:0; --hold-yes:0; position:sticky; top:0; z-index:5; display:flex; align-items:center; gap:var(--s-2); min-height:var(--appbar-h); margin:0 calc(-1 * var(--s-4)); padding:0 var(--s-4); background:var(--c-bg); box-sizing:border-box; }
 .ds-appbar::after { content:""; position:absolute; inset-inline:0; bottom:0; border-bottom:var(--bw-1) solid transparent; }
@@ -144,7 +144,7 @@ main:has(> section > .ds-appbar:first-child) { padding-top:0; }   /* the bar tou
 .ds-appbar-back { display:inline-flex; align-items:center; gap:var(--s-1); min-height:var(--tap); margin-block:calc((var(--appbar-h) - var(--tap)) / 2); padding:0 var(--s-2) 0 0; border:0; background:none; color:var(--c-brand); font:inherit; font-size:var(--t-row); }
 .ds-appbar-small { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:var(--t-row); font-weight:700; opacity:0; visibility:hidden; transition:opacity var(--dur-2) var(--ease); }
 .ds-appbar-small[data-shown="yes"] { opacity:1; visibility:visible; }
-.ds-appbar-chip { display:none; flex:none; align-items:center; min-height:var(--tag-h); padding:0 var(--s-2); border-radius:var(--r-pill); background:var(--amber-bg); color:var(--amber-fg); font-size:var(--t-meta); font-weight:700; }
+.ds-appbar-chip { display:none; flex:none; align-items:center; min-height:var(--tag-h); padding:0 var(--s-2); border-radius:var(--r-pill); background:var(--c-warn-bg); color:var(--c-warn-fg); font-size:var(--t-meta); font-weight:700; }
 .ds-appbar-chip[data-shown="yes"] { display:inline-flex; }
 .ds-appbar-actions { display:inline-flex; align-items:center; margin-inline-start:auto; }
 .ds-appbar-actions :is(.bell-btn, .share-btn) { position:relative; top:auto; right:auto; margin-block:calc((var(--appbar-h) - var(--tap)) / 2); background:transparent; color:var(--fg); }
@@ -160,7 +160,7 @@ main:has(> section > .ds-appbar:first-child) { padding-top:0; }   /* the bar tou
 .ds-appbar-sync { display:flex; align-items:center; gap:var(--s-1); inline-size:fit-content; max-inline-size:100%; box-sizing:border-box; }
 .ds-appbar-sync[data-tone="neutral"], .ds-appbar-sync[data-tone="warn"] { padding:var(--s-1) var(--s-2); border-radius:var(--r-pill); font-weight:600; }
 .ds-appbar-sync[data-tone="neutral"] { background:var(--c-neutral-bg); color:var(--c-neutral-fg); border:var(--bw-1) solid var(--line); }
-.ds-appbar-sync[data-tone="warn"] { background:var(--amber-bg); color:var(--amber-fg); border:var(--bw-1) solid var(--amber-fg); }
+.ds-appbar-sync[data-tone="warn"] { background:var(--c-warn-bg); color:var(--c-warn-fg); border:var(--bw-1) solid var(--c-warn-fg); }
 /* hata-179: a tab's bar changes its height when the page leaves the top. With scroll anchoring on, the browser scrolled back to hold the content still, the bar grew again, and the title flickered. Off only while such a bar is on screen. */
 body:has(.ds-appbar[data-mode="title"]:not([data-measured])) { overflow-anchor:none; }   /* on body, not html: Chromium ignores it on the root for the page scroller */
 .ds-appbar, .ds-appbar-strip { overflow-anchor:none; }   /* anchoring holds the content, never the header */
@@ -262,7 +262,7 @@ button.row.tasks-counts { display:flex; width:100%; padding:0 var(--sp-14); back
 .loads-text { display:flex; align-items:center; gap:var(--sp-8); min-width:0; }
 .loads-unmapped { display:block; font-weight:400; }   /* hata-147b: the sentence sits inside the bold row button; it is secondary text, so it takes the normal weight (the muted colour and the 14 px come from .muted / small) */
 .loads-line:has(.loads-unmapped) { padding-block:var(--sp-4); }   /* two lines of text had no room above and below (62 px of text in a 62 px row); 4 px each side, as the held-cut pill keeps: 62 -> 70 px, inside 56-72 */
-.loads-ico { display:inline-flex; flex:none; color:var(--warn); }
+.loads-ico { display:inline-flex; flex:none; color:var(--c-hold-fg); }
 
 /* Quick add: the round «＋» in the thumb zone */
 .quick-fab { position:fixed; right:max(var(--sp-16), env(safe-area-inset-right)); bottom:calc(var(--nav-h) + var(--sp-16) + env(safe-area-inset-bottom)); z-index:6; width:var(--tap); height:var(--tap); display:inline-flex; align-items:center; justify-content:center; border:0; border-radius:var(--r-pill); background:var(--green); color:var(--white); box-shadow:var(--shadow-card); --fab-dy:0; transform:translateY(var(--fab-dy)); }   /* hata-2: QuickAdd sets --fab-dy to hop above/below the page's own buttons */
@@ -273,7 +273,7 @@ button.row.tasks-counts { display:flex; width:100%; padding:0 var(--sp-14); back
 .worker-head .bell-btn { position:relative; top:auto; right:auto; flex:none; background:var(--green); }
 .synced { display:inline-flex; align-items:center; gap:var(--sp-4); color:var(--green); font-size:var(--fs-14); font-weight:700; }
 .synced svg { width:var(--sp-14); height:var(--sp-14); }
-button.refused-mark { min-height:var(--tap); padding:0 var(--sp-12); border:0; border-radius:var(--r-pill); background:var(--blocked-bg); color:var(--blocked-fg); font:inherit; font-size:var(--fs-14); font-weight:700; cursor:pointer; }
+button.refused-mark { min-height:var(--tap); padding:0 var(--sp-12); border:0; border-radius:var(--r-pill); background:var(--c-blocked-bg); color:var(--c-blocked-fg); font:inherit; font-size:var(--fs-14); font-weight:700; cursor:pointer; }
 .invite-qr { display:block; width:100%; max-width:var(--invite-qr); height:auto; margin:var(--sp-12) auto; border-radius:var(--r-md); }
 .invite-qr-bg { fill:var(--white); }
 .invite-qr-ink { fill:var(--qr-ink); }
