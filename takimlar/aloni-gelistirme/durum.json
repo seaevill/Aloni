@@ -6844,18 +6844,6 @@
       }
     },
     {
-      "id": "q-3k",
-      "baslik": "[Test güvenilirliği, bekçi #1547 notu] app/tests/e2e/csp.spec.ts:10 `context.route` içinde `route.fetch()` çağırır; hata-187f (#1547) korumasına sahip değil: test bağlamı kapatırken uçuşta kalan istek «Request context disposed» ile teste ait olmayan bir hata üretebilir (düştüğü görülmedi). Aynı dar istisna uygulanır (yalnız kapanmış sayfa/bağlam ve bu ileti birlikteyken), kaçma testiyle. Hiçbir beklenti gevşetilmez.",
-      "kaynak": "Bekçi #1547 notu; hata-187f (#1547) takım raporu",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "bakim-sb2",
       "baslik": "[Test güvencesi, bekçi #1551 notu] Ekran yüksekliği ve dokunuş bütçesi denetimi bütçeyi yalnız aynı dosyadaki tabanla karşılaştırır; bir PR tabanı da bütçeyle birlikte yükseltirse DECISIONS kaydı istenmez (bekçi denemesi: taban = bütçe = 999, boş DECISIONS → hata yok). Önce kırmızı kaçma testi. Çözüm önerisi: tabanın da korunması (ör. ilk tabanın sabitlenmesi ya da CI'da birleşme tabanıyla karşılaştırma); taban yükselirse aynı «<anahtar> <eski> → <yeni>» kaydı istenir. Aynı işte düşük öncelikle: önceden kayda geçmiş bir değere yeniden yükseltmenin eski satırla örtülmesi. Hiçbir bütçe gevşetilmez. ≤450 satır.",
       "kaynak": "Bekçi #1551 notu; bakim-sb (#1551) PR «Known limits»",
@@ -7207,6 +7195,11 @@
       "id": "bakim-sb",
       "baslik": "Test güvencesi: app/tests/helpers/screen-budget.ts ve tap-budget.ts `raisedWithoutDecision`, tabanın üstündeki bütçe için DECISIONS.md'de artık «screen-heights: <anahtar> <eski> → <yeni>» (ya da «tap-budgets: …»; arada `raised` olabilir) ister; aynı anahtarın eski satırı yeni yükseltmeyi örtmez. Mevcut altı yükseltme (today.rei-today, beş crop.*) yeni kurala uyuyor; DECISIONS'a tarihli bir satır eklendi, eski satırlar değişmedi. Bilinen sınırlar: taban da aynı PR'da yükseltilirse kayıt istenmez (bakim-sb2); önceden kayda geçmiş bir değere yeniden yükseltme eski satırla örtülür.",
       "pr": 1551
+    },
+    {
+      "id": "q-3k",
+      "baslik": "Test güvenilirliği: csp.spec.ts'deki `context.route` + `route.fetch()` ve helpers/mock-server.ts artık ortak bir yardımcıyı (app/tests/e2e/helpers/pass-through.ts) kullanır; uçuşta kalan geçiş isteğinin reddi yalnız sahibi (context.route için bağlam, page.route için sayfa) kapalıyken ve ileti «route.fetch: Request context disposed.» ya da «route.fetch: Test ended.» ile başlıyorken yutulur. İş metninden sapma: koşucu test sonunda bağlamı «Test ended.» gerekçesiyle kapattığı için ikinci ileti gerekli (bekçi doğruladı: o seçenek silinince gerçek tarayıcı testi düşüyor); test zaman aşımı ve diğer hatalar atılır. Kaçma testleri eklendi.",
+      "pr": 1552
     }
   ],
   "bekleyen_kararlar": [
