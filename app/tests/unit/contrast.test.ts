@@ -23,15 +23,15 @@ const ratio = (a: string, b: string) => { const [x, y] = [lum(a), lum(b)].sort((
 // the dark values of the v2 palette live in html[data-theme="dark"] (off until dt-11); they are held to the same bar
 const darkCss = /html\[data-theme="dark"\]\s*\{([^{}]*)\}/.exec(css)?.[1] ?? '';
 const dark = (name: string): string => new RegExp(`--${name}:\\s*(#[0-9a-fA-F]{3,6})`).exec(darkCss)?.[1] ?? '';
-const BG = token('bg'), CARD = token('card'), FG = token('fg'), GREEN = token('green'), WARN = token('warn'), LINE = token('line'), FIELD = token('field');
-const MUTED = token('muted'), TAB = token('tab'), AMBER_BG = token('amber-bg'), AMBER_FG = token('amber-fg'), DANGER = token('danger'), CALM_BG = token('calm-bg'), CALM_FG = token('calm-fg'), FOREST2 = token('forest-2'), LIME = token('lime'), ON_LIME = token('on-lime');
+const BG = token('bg'), CARD = token('card'), FG = token('fg'), GREEN = token('green'), WARN = token('c-hold-fg'), LINE = token('line'), FIELD = token('field');
+const MUTED = token('muted'), TAB = token('tab'), AMBER_BG = token('c-warn-bg'), AMBER_FG = token('c-warn-fg'), DANGER = token('c-hold-fg'), CALM_BG = token('calm-bg'), CALM_FG = token('calm-fg'), FOREST2 = token('forest-2'), LIME = token('lime'), ON_LIME = token('on-lime');
 const TEXT: Array<[string, string, string]> = [
   ['text on page', FG, BG], ['text on card', FG, CARD],
   ['muted text on page', MUTED, BG], ['muted text on card', MUTED, CARD],
   ['tab label', TAB, BG], ['active tab label', FOREST2, BG], ['active tab icon pill (lime is only a fill)', ON_LIME, LIME], ['active tab / secondary button / message', GREEN, CARD], ['message on page', GREEN, BG],
   ['primary button', '#fff', GREEN], ['danger button', WARN, CARD], ['badge', '#fff', WARN], ['draft banner and sync chip', AMBER_FG, AMBER_BG], ['toast', '#fff', FG], ['blocked badge', '#fff', DANGER], ['calm chip', CALM_FG, CALM_BG],
-  ['chip hold', token('hold-fg'), token('hold-bg')], ['chip blocked', token('blocked-fg'), token('blocked-bg')], ['chip frost', token('frost-fg'), token('frost-bg')], ['chip ready / lime-soft surface', token('lime-soft-fg'), token('lime-soft')],
-  ['chip unknown (text on card)', token('unknown-fg'), CARD], ['chip warn / unsigned (amber)', AMBER_FG, AMBER_BG],
+  ['chip hold', token('c-hold-fg'), token('c-hold-bg')], ['chip blocked', token('c-blocked-fg'), token('c-blocked-bg')], ['chip frost', token('c-frost-fg'), token('c-frost-bg')], ['chip ready / lime-soft surface', token('lime-soft-fg'), token('lime-soft')],
+  ['chip unknown (text on card)', token('c-unknown-fg'), CARD], ['chip warn / unsigned (amber)', AMBER_FG, AMBER_BG],
   ['share card: number and date (ink) on the sage page', token('brand-ink'), token('brand-sage')], ['share card: name and handle (forest) on the sage page', token('brand-forest'), token('brand-sage')],
   ['share card / splash: forest seams and disc against the lime stones', token('brand-forest'), token('brand-lime')],
   ['QR code ink on its white square (a scanner needs more than text does)', token('qr-ink'), '#fff'],
@@ -50,9 +50,9 @@ describe('colour contrast', () => {
     expect(ratio(GREEN, CARD)).toBeGreaterThanOrEqual(3);
     expect(ratio(token('leaf'), CARD)).toBeGreaterThanOrEqual(3);          // the leaf marker above the current tab (Field Atelier P0)
   });
-  it('hata-70: the dashed border of an «unknown» chip is a real signal, not a hairline (the old #dedcd2 was 1.37:1 on white)', () => expect(token('unknown-border')).not.toBe(LINE));
+  it('hata-70: the dashed border of an «unknown» chip is a real signal, not a hairline (the old #dedcd2 was 1.37:1 on white)', () => expect(token('c-unknown-border')).not.toBe(LINE));
   it('every colour in styles.css is covered by a pair above', () => {
-    const listed = new Set([...TEXT.flat(), LINE, FIELD, token('leaf'), token('unknown-border')].map((c) => c.toLowerCase().replace(/^#(\w)(\w)(\w)$/, '#$1$1$2$2$3$3')));
+    const listed = new Set([...TEXT.flat(), LINE, FIELD, token('leaf'), token('c-unknown-border')].map((c) => c.toLowerCase().replace(/^#(\w)(\w)(\w)$/, '#$1$1$2$2$3$3')));
     const used = [...css.matchAll(/#[0-9a-fA-F]{3,6}\b/g)].map((m) => m[0].toLowerCase().replace(/^#(\w)(\w)(\w)$/, '#$1$1$2$2$3$3'));
     expect(used.filter((c) => !listed.has(c))).toEqual([]);
   });
@@ -82,16 +82,16 @@ describe('non-text status signals >= 3:1 (normal and Sun mode)', () => {
   const sets: Array<[string, (n: string) => string]> = [['normal', token], ['Sun mode', sunToken]];
   for (const [mode, t] of sets) {
     const PAIRS: Array<[string, string, string]> = [
-      ['unknown border on a card (white)', t('unknown-border'), t('card')],
-      ['unknown border on the page', t('unknown-border'), t('bg')],
-      ['unknown border on the amber fill', t('unknown-border'), t('amber-bg')],
-      ['held (red) border on a card', t('danger'), t('card')],
-      ['held icon on its pale fill', t('hold-fg'), t('hold-bg')],
-      ['REI / blocked fill on a card', t('blocked-bg'), t('card')],
+      ['unknown border on a card (white)', t('c-unknown-border'), t('card')],
+      ['unknown border on the page', t('c-unknown-border'), t('bg')],
+      ['unknown border on the amber fill', t('c-unknown-border'), t('c-warn-bg')],
+      ['held (red) border on a card', t('c-hold-fg'), t('card')],
+      ['held icon on its pale fill', t('c-hold-fg'), t('c-hold-bg')],
+      ['REI / blocked fill on a card', t('c-blocked-bg'), t('card')],
       ['free icon on its pale fill', t('c-free-fg'), t('c-free-bg')],
       ['free leaf marker on a card', t('leaf'), t('card')],
     ];
     for (const [name, fg, bg] of PAIRS) it(`${mode}: ${name} >= 3:1`, () => expect(ratio(fg, bg), `${fg} on ${bg}`).toBeGreaterThanOrEqual(3));
   }
-  it('Sun mode does not paint the unknown border lighter than normal mode', () => expect(ratio(sunToken('unknown-border'), sunToken('card'))).toBeGreaterThanOrEqual(ratio(token('unknown-border'), token('card'))));
+  it('Sun mode does not paint the unknown border lighter than normal mode', () => expect(ratio(sunToken('c-unknown-border'), sunToken('card'))).toBeGreaterThanOrEqual(ratio(token('c-unknown-border'), token('card'))));
 });

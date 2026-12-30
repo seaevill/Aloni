@@ -17,18 +17,18 @@
 }
 .parcel-card-text small { font-size: var(--fs-14); font-weight: 400; }
 .parcel-card-open[data-wait="running"] .parcel-sketch polygon {
-  fill: var(--amber-bg);
-  stroke: var(--amber-fg);
+  fill: var(--c-warn-bg);
+  stroke: var(--c-warn-fg);
 }
 .parcel-card-open[data-wait="unknown"] .parcel-sketch polygon {
   fill: var(--card);
-  stroke: var(--danger);
+  stroke: var(--c-hold-fg);
   stroke-dasharray: 7 3;
 }
 
 .sketch .sketch-mark { fill:var(--green); fill-opacity:.35; stroke:var(--forest-2); stroke-width:var(--bw-2); }
 .sketch .sketch-mark.on { fill:var(--forest-2); fill-opacity:.7; }
-.sketch-note { color:var(--unknown-fg); display:block; margin:0 0 var(--sp-12); }
+.sketch-note { color:var(--c-unknown-fg); display:block; margin:0 0 var(--sp-12); }
 
 .parcel-sketch-state { display:flex; justify-content:flex-start; }
 .sketch-pill { fill:var(--card); stroke:var(--forest-2); stroke-width:var(--bw-1); }
