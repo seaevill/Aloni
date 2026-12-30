@@ -6849,8 +6849,8 @@
     },
     {
       "id": "q-3o",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-181f-field-cards-200.spec.ts: 180 sn zaman aşımı 29–30 Aralık (UTC) koşularından beşinin günlüğünde görüldü (52635319981, 52648611598, 52680062793, 52715602817, 52719241860; bekçi #1574); 52687122379'da da bir 180 sn zaman aşımı var, test adı belirlenmedi. Hangi test ve hangi adımın beklediğini günlükten bul, nedenini yerelde tekrarla; hiçbir beklenti ya da süre gevşetilmez, atlama/karantina/retry yok.",
-      "kaynak": "bekçi #1574 2. tur notu",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-181f-field-cards-200.spec.ts: satır 70'teki test 29–30 Aralık (UTC) koşularından altısının günlüğünde 180 sn zaman aşımına uğradı (52635319981, 52648611598, 52680062793, 52715602817, 52719241860; ayrıca 52687122379, parça 4/8, demo-load, tr, Daylight, iş iptal edildi); altısında da bekleyen adım satır 51'deki `getByTestId('work-minutes')` üzerindeki `fill` (bekçi #1574, #1576). Neden beklediğini bul, nedenini yerelde tekrarla; hiçbir beklenti ya da süre gevşetilmez, atlama/karantina/retry yok.",
+      "kaynak": "bekçi #1574 2. tur ve #1576 1. tur notları",
       "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
@@ -7265,7 +7265,7 @@
     },
     {
       "id": "q-3n",
-      "baslik": "[Test güvenilirliği] dt-5-forms.spec.ts «68: a form opens at the top and Back puts the page where it was»: test artık kaydırmadan önce `cut-today` bölümünü bekliyor, sonra `settleLayout`. Neden: Σήμερα'nın bazı tabloları geç okununca sayfa sonradan uzuyordu; bekçi okumayı geciktirerek CI'daki sayıyı birebir üretti (`job_plantings`+`job_spray` → 54, `label_uses` → 99); eski test 0/10, yeni test 10/10. Üç satır eklendi, beklenti gevşetilmedi.",
+      "baslik": "[Test güvenilirliği] dt-5-forms.spec.ts «68: a form opens at the top and Back puts the page where it was»: test artık kaydırmadan önce `cut-today` bölümünü bekliyor, sonra `settleLayout`. Neden: Σήμερα'nın bazı tabloları geç okununca sayfa sonradan uzuyordu; bekçi okumayı geciktirerek CI'daki sayıyı (54) birebir üretti: `job_plantings`+`job_spray` gecikmesi 54 verdi; yerelde `label_uses` gecikmesi ayrıca 99 verdi; eski test 0/10, yeni test 10/10. Üç satır eklendi, beklenti gevşetilmedi.",
       "pr": 1575
     }
   ],
