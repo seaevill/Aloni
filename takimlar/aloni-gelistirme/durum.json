@@ -4,7 +4,21 @@
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
-  "simdi": null,
+  "simdi": {
+    "id": "hata-187e",
+    "baslik": "[Küçük görünüm hatası, bekçi #1479 1. tur notu 3; main'de de var] «Ρυθμίσεις και σύνδεση» ekranında oturum açıkken 430 px'te e-posta adresi ile «Κωδικός» etiketi bitişik görünüyor («bora@example.orgΚωδικός»): arada boşluk ya da satır sonu yok. Önce kırmızı test (430 px, dört dil, %100 ve %112,5); %100 ve %112,5'te diğer elemanlar main ile aynı px; yeni metin yok.",
+    "kaynak": "bekçi #1479 1. tur notu 3 (2026-12-27); birleşmemiş kayıt PR'ları #1480/#1488'den 2026-12-29'da taşındı",
+    "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
+    "sahip": "aloni-gelistirme",
+    "tur": "hata",
+    "durum": "pr-acik",
+    "deneme": 1,
+    "son_deneme": {
+      "tarih": "2026-12-30",
+      "sonuc": "PR #1590 açık (kod ae6d52d4), bekçi ve CI bekliyor. Bekçi 1. tur RED: satır sonu altındaki her şeyi aşağı itiyordu; yerine boşluk kondu. E-posta adresi ile «Κωδικός κτήματος» artık bitişik değil (aynı satırda boşlukla ya da alt satırda); yeni metin ve veritabanı değişikliği yok. Ölçüm (üç sabit kurum kodu, 96 durum): kurum kodu satırı dışındaki hiçbir eleman main'e göre oynamadı. Yerel testler Chromium'da (WebKit indirilemedi). Birleşince bu kayıt «simdi»den «sirada»ya tamam olarak dönmeli. iPhone'da denenmedi.",
+      "pr": 1590
+    }
+  },
   "sirada": [
     {
       "id": "bakim-1228b",
@@ -6865,17 +6879,6 @@
       "deneme": 0,
       "son_deneme": null,
       "not": "2026-12-29 (yönetici 20261229-0905): ev-64-3 axe color-contrast #1499 cac1f143'te (bildirim CSS'ini değiştiren PR) yine ilk denemede ve retry'da düştü; WebKit'te 40 tekrar + kaydırma taramasında ihlal yok; sonraki dört commit'te geçti. Test artık ihlal eden öğeyi, renkleri ve oranı yazıyor: tekrar düşerse log kanıt verir. Bekçi notu: aynı PR'ın koşularında üç flaky daha (retry'da geçti): dv-31-spray-form.spec.ts:52 ve dl-1-today-sheets-voice.spec.ts:121 (655ff15), hata-181f-field-cards-200.spec.ts:70 (3028722). 2026-12-30 (sağ kol, #1540 CI): app/tests/e2e/hata-194-customer-leave.spec.ts:67 WebKit'te (e2e 4/8, retries: 0) yalnız sayfa hatası listesindeki «ResizeObserver loop completed with undelivered notifications.» yüzünden düştü; veri adımları geçmişti; aynı SHA'da yeniden koşuda geçti. Nedeni bulunmadı; beklenti gevşetilmez. 2026-12-30 (bekçi #1542): screen-heights.spec.ts «escape attempt» main ea896d6b'de 3 koşuda 1 kez düştü; nedeni bulunmadı. 2026-12-30 (#1545, birleşti 4f8d0942): screen-heights «escape attempt» kararsızlığının kök nedeni bulundu ve düzeltildi (dolgu, ekranın bütçedeki bölümleri okunmadan ekleniyordu; sayfa 812 px asgari yükseklikte durduğu için dolgu kayboluyordu). Önce main'de 32 koşuda 7 düşüş, sonra 60/60 (yerel Chromium). Diğer kararsız testler (worker-sheet-guard:65, ev-64-3:40, dv-31:52, dl-1-today-sheets-voice:121, hata-181f-field-cards-200:70, hata-194-customer-leave:67) Chromium'da 240/240 geçti, WebKit'te açık kalıyor; q-3h kapanmadı. Bekçi #1545 notu: tomorrow-sheet.spec.ts:6 CI'da (e2e 7/8) bir kez düştü, tekrarda geçti. 2026-12-30 (#1570 CI, bekçi notu): hata-181f-field-cards-200 (el, Daylight) bir kez 180 sn'de zaman aşımına uğradı (`work-minutes` alanını bekliyordu), tekrarda 11,4 sn'de geçti; dt-5-forms.spec.ts satır 15'teki «68: a form opens at the top and Back puts the page where it was» testi de bir kez düşüp tekrarda geçti (parça 2/12; «68» test adındaki önek, satır değil — bekçi #1572). 2026-12-30 (bekçi #1579 2. tur, #1583 2. tur): app/tests/e2e/hata-198-order-change-landed.spec.ts:120, #1579'un bcc679c4 koşusunda e2e parça 8/15'te (iş 163259104943) düştü (düşen durum: «cancel: a stored row that differs in deleted_at is not taken for this change»; bekçi #1584); #1579 bu dosyaya dokunmuyor, nedeni incelenmedi."
-    },
-    {
-      "id": "hata-187e",
-      "baslik": "[Küçük görünüm hatası, bekçi #1479 1. tur notu 3; main'de de var] «Ρυθμίσεις και σύνδεση» ekranında oturum açıkken 430 px'te e-posta adresi ile «Κωδικός» etiketi bitişik görünüyor («bora@example.orgΚωδικός»): arada boşluk ya da satır sonu yok. Önce kırmızı test (430 px, dört dil, %100 ve %112,5); %100 ve %112,5'te diğer elemanlar main ile aynı px; yeni metin yok.",
-      "kaynak": "bekçi #1479 1. tur notu 3 (2026-12-27); birleşmemiş kayıt PR'ları #1480/#1488'den 2026-12-29'da taşındı",
-      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
     },
     {
       "id": "q-3i",

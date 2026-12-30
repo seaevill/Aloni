@@ -48,6 +48,7 @@ export function SignIn() {
   const unsent = syncEnabled.value ? unsentOps.value : 0;       // same count as «delete the data on this phone»: waiting, refused, refused-then-seen
   if (session.value) return (
     <Card testid="signed-in">{withAddress(t('signin.as', { email: session.value.email }))}
+      {' '}{/* hata-187e: without it the farm code ran into the address («example.orgΚωδικός») */}
       <small data-testid="farm-id">{breakable(t('signin.farmId', { id: realFarmId.value }))}</small>
       <CreateFarm />
       {asking && unsent > 0 ? (
