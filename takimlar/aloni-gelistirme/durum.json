@@ -6844,6 +6844,18 @@
       }
     },
     {
+      "id": "dok-1230",
+      "baslik": "[Belge düzeltmesi, bekçi #1543 notu] docs/DECISIONS.md'deki hata-187d (#1542) satırı tarla sayfası saha işi kartı için «5 newest days» diyor; kod en yeni 5 KAYDI gösteriyor (FieldWorkCard.tsx `MAX_SHOWN = 5`), «Χρονολόγιο» da parsel başına en yeni 20 olayla sınırlı (`TIMELINE_MAX`). CLAUDE.md gereği eski satır yeniden yazılmaz: altına tarihli bir düzeltme satırı eklenir. Yalnız belge; kod ve metin değişmez.",
+      "kaynak": "Bekçi #1543 1. ve 2. tur notları; #1544 kaydı",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (kayıt doğruluğu); CLAUDE.md «add a dated line to docs/DECISIONS.md instead of rewriting history»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "q-3h",
       "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok. Ayrı gözlem (2026-12-26, #1458, kodsuz kayıt PR'ı): app/tests/e2e/ev-64-3-job-form.spec.ts:40 (satır 52) axe `color-contrast` hatası ilk denemede ve retry'da düştü; o anda «Ο εργάτης αποθηκεύτηκε» bildirimi açıktı (neden doğrulanmadı); aynı SHA'da yeniden koşuda geçti, main dbd8a722'de yeşildi. Aynı işte nedenini bul ya da ayrı madde aç.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
@@ -6862,17 +6874,6 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "hata-187f",
-      "baslik": "[Test güvenilirliği / CI bakımı, bekçi #1479 3. çağrı] (1) [KAPANDI, #1484/#1486: e2e önce 6, sonra 8 parçaya bölündü, süre sınırı 20 dk aynı] CI e2e 3/5 parçası 20 dakika sınırının dibinde: #1479'da altı koşunun üçü (fd0ed43c'de üç denemenin ikisi) yaklaşık 1203 sn'de iptal oldu, geçen koşuda testler 15,2 dk; main'de aynı parça 14,6–18,7 dk. (2) e2e 5/5 bir kez teste ait olmayan «route.fetch: Request context disposed» hatasıyla düştü (315 geçti, live-job-cycle koşmadı); olası kaynak app/tests/e2e/helpers/mock-server.ts:30'da kapanan sayfada kalan istek (kanıtlanmadı). Nedeni bul ve düzelt; hiçbir test atlanmaz, karantinaya alınmaz, beklenti gevşetilmez.",
-      "kaynak": "bekçi #1479 3. çağrı notu 3 ve CI yeniden koşuları (2026-12-27); birleşmemiş kayıt PR'ları #1480/#1488'den 2026-12-29'da taşındı",
-      "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null
@@ -7179,6 +7180,11 @@
       "id": "hata-187d",
       "baslik": "Tarla sayfası saha işi kartı (son 5): kart açıkken kaydedilen ya da «Αναίρεση» ile geri gelen geçmiş tarihli kayıtlar birikerek listede kalır (en son 5'i, gün sırasında; telefon ve sunucu modu); sayfa yeniden açılınca (alt sayfaya girip dönmek dahil) liste yine en yeni 5 kayda (gün sırasında) döner, kayıt «Χρονολόγιο»da yalnız o parselin en yeni 20 olayı (ekim, ilaçlama, hasat, kesim, gözlem dahil) içindeyse görünür; başka sayfada basılan «Αναίρεση» hatırlanmaz. Geri alınan kaydın en üste çıktığını sınayan e2e eklendi; yorum düzeltildi. (3) aynı saniye sırası ve (4) reddedilen telefon kaydı kanıtla değiştirilmedi. Yeni metin yok.",
       "pr": 1542
+    },
+    {
+      "id": "hata-187f",
+      "baslik": "CI bakımı: (1) e2e süre sınırı #1484/#1486 ile kapanmıştı. (2) e2e'de teste ait olmayan «route.fetch: Request context disposed» hatası: kök neden, test telefonu kapatırken uçuşta kalan geçiş isteği (yerelde yeniden üretildi); app/tests/e2e/helpers/mock-server.ts bu hatayı yalnız `page.isClosed()` ve bu ileti birlikteyken yutar, diğer her hata atılır; kaçma testi eklendi. csp.spec.ts'deki `route.fetch()` aynı korumaya sahip değil (düştüğü görülmedi).",
+      "pr": 1547
     }
   ],
   "bekleyen_kararlar": [
