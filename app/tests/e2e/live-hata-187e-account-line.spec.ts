@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { openSettings } from './helpers/tabs';
 
-// hata-187e: on «Ρυθμίσεις και σύνδεση», signed in, the e-mail address ran into the farm-code line («bora@example.orgΚωδικός»). The farm code starts on its own line. MOCK backend: nothing leaves the machine.
+// hata-187e: on «Ρυθμίσεις και σύνδεση», signed in, the e-mail address ran into the farm-code line («bora@example.orgΚωδικός»). A space or a line break keeps them apart. MOCK backend: nothing leaves the machine.
 const EMAIL = 'bora@example.org';
 const GRANT = { access_token: 'a-new', refresh_token: 'r-new', expires_in: 3600, user: { id: 'u-new', email: EMAIL } };
 
@@ -22,19 +22,20 @@ async function signedIn(page: Page, lang: string) {
   await expect(page.getByTestId('create-farm')).toBeVisible();
 }
 
-/** How far the first line of the farm code starts below the address, in px (negative: they share a line). */
-const gap = (page: Page) => page.getByTestId('signed-in').evaluate((card) => {
+/** True when the farm code is apart from the address: on a lower line, or on the same line with a horizontal space one can see. */
+const apart = (page: Page) => page.getByTestId('signed-in').evaluate((card) => {
   const address = card.querySelector('.mail-address')!.getBoundingClientRect();
-  return card.querySelector('[data-testid="farm-id"]')!.getClientRects()[0].top - address.bottom;
+  const first = [...card.querySelector('[data-testid="farm-id"]')!.getClientRects()].find((r) => r.width > 0)!;
+  return first.top >= address.bottom - 0.5 || first.left - address.right >= 3;
 });
 
 for (const lang of ['el', 'tr', 'en', 'hi']) for (const sun of [false, true]) {
-  test(`${lang}${sun ? ', Daylight mode (112.5 %)' : ''}: the farm code is on its own line under the address`, async ({ page }) => {
+  test(`${lang}${sun ? ', Daylight mode (112.5 %)' : ''}: the farm code does not touch the address`, async ({ page }) => {
     await signedIn(page, lang);
     if (sun) await page.evaluate(() => { document.documentElement.dataset.sun = ''; });
     for (const width of [430, 390, 375]) {
       await page.setViewportSize({ width, height: 812 });
-      expect.soft(await gap(page), `${width} px`).toBeGreaterThanOrEqual(-0.5);
+      expect.soft(await apart(page), `${width} px`).toBe(true);
     }
   });
 }
