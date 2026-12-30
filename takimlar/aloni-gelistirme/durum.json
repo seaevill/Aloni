@@ -6843,18 +6843,6 @@
       }
     },
     {
-      "id": "dok-1230d",
-      "baslik": "[Belge, bekçi #1564 notları; Bora 0045'i yüklemeden önce] RUNBOOK.md §19: (1) 0045 yüklendikten sonra `worker_observations` 0'dan büyük olması, daha önce reddedilmiş eski gözlemlerin geldiğini göstermez (bunlar hata-126 ile ayrıca gönderilir); «normaldir» maddesine de «işçi telefonlarında uygulamayı silme» uyarısı eklenir. (2) «Neden» paragrafındaki «Düzeltme yeni bir SQL dosyası ister … sıraya girer» cümlesi 0045 yüklendikten sonra eskimiş okunur; koşula bağlanır. Yalnız RUNBOOK §19 metni; sorgular değişmez.",
-      "kaynak": "Bekçi #1564 notları",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri; CLAUDE.md «Claude writes the read-only SQL into RUNBOOK.md»",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "q-3h",
       "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok. Ayrı gözlem (2026-12-26, #1458, kodsuz kayıt PR'ı): app/tests/e2e/ev-64-3-job-form.spec.ts:40 (satır 52) axe `color-contrast` hatası ilk denemede ve retry'da düştü; o anda «Ο εργάτης αποθηκεύτηκε» bildirimi açıktı (neden doğrulanmadı); aynı SHA'da yeniden koşuda geçti, main dbd8a722'de yeşildi. Aynı işte nedenini bul ya da ayrı madde aç.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
@@ -7224,6 +7212,11 @@
       "id": "dok-1230c",
       "baslik": "RUNBOOK.md §19 metni 0045 yüklendikten sonra da doğru kalsın: «Neden» cümlesi ve «`worker_observations` 0'dan büyük → beklenmedik» maddesi «0045 yüklenmeden önce» koşuluna bağlandı (sonrasında 0'dan büyük olması beklenir); kontrol sorgusu `t` verirse «başka bir şey yapma» eklendi. Sorgular değişmedi. Kaynak: bekçi #1563 notu.",
       "pr": 1564
+    },
+    {
+      "id": "dok-1230d",
+      "baslik": "RUNBOOK.md §19: «Neden» paragrafındaki SQL sırası cümlesi «0045 henüz yüklenmediyse» koşuluna bağlandı, yüklendiyse «0045 yüklendikten sonra kontrol» alt başlığına yönlendiriyor; «0'dan büyük» maddesine 0045 sonrasında bu sayının eski reddedilmiş gözlemlerin geldiğini göstermediği, onların gönderilmesinin ayrı bir iş olduğu ve işçi telefonlarında uygulamanın silinmemesi eklendi (bekçi koddan doğruladı: `push` yalnız `pending` kayıtları gönderir). Sorgular değişmedi.",
+      "pr": 1566
     }
   ],
   "bekleyen_kararlar": [
