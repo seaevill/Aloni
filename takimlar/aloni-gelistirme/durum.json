@@ -3495,12 +3495,12 @@
       "onay": "Bora, 29 Kasım 2026: tasarım dönemi; her ekran önce ona gösterilir",
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
-      "durum": "sirada",
-      "deneme": 0,
+      "durum": "bora-gorsel-bekliyor",
+      "deneme": 1,
       "son_deneme": {
-        "tarih": "2026-12-09",
-        "sonuc": "4. parça birleşti: #1218 (d870882). Ρυθμίσεις Card + Status çipleri + görünüm başına tek birincil düğme (giriş varsa Demo ikincil); 5 ölü CSS değişkeni silindi, `--leaf` contrast.test için kaldı. Sayfa 3.886 → 4.200 px (kartların iç boşluğu; bütçeli ekran değil). Kalan: hiçbir *-v2.css boşalmadı (12'si de canlı ekranlarda), eski değişken adlarının süpürülmesi (yüzlerce okuma) ayrı dilim(ler).",
-        "pr": 1218
+        "tarih": "2026-12-30",
+        "sonuc": "[Önizleme] #1577 (da1eb4da): 12 eski durum rengi adı kaldırıldı, okuyanlar v2 adını okuyor. Bekçi ONAY: adlar mekanik olarak değiştirilince sonuç head ile aynı; Daylight bu adları ezmediği için açık, koyu ve Daylight renkleri değişmiyor. CI yeşil. Bora'nın görsel onayı olmadan birleşmez. Kalan: diğer eski adlar ayrı dilim(ler); sonraki dilimde «geri gelmesin» testi `probe('--ad')` gibi tırnaklı okumaları da yakalamalı (bekçi notu: şu an yakalamıyor).",
+        "pr": 1577
       },
       "gosterim": true
     },
@@ -6848,30 +6848,6 @@
       }
     },
     {
-      "id": "q-3o",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-181f-field-cards-200.spec.ts: satır 70'teki test 29–30 Aralık (UTC) koşularından altısının günlüğünde 180 sn zaman aşımına uğradı (52635319981, 52648611598, 52680062793, 52715602817, 52719241860; ayrıca 52687122379, parça 4/8, demo-load, tr, Daylight, iş iptal edildi); altısında da bekleyen adım satır 51'deki `getByTestId('work-minutes')` üzerindeki `fill` (bekçi #1574, #1576). Neden beklediğini bul, nedenini yerelde tekrarla; hiçbir beklenti ya da süre gevşetilmez, atlama/karantina/retry yok.",
-      "kaynak": "bekçi #1574 2. tur ve #1576 1. tur notları",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "q-3p",
-      "baslik": "[Test güvenilirliği] q-3n'deki örüntü (geç çizilen sayfada kaydırma ya da konum ölçümü) başka spec'lerde de var (bekçi #1575): app/tests/e2e/offline-note-no-cover.spec.ts kaydırmanın gerçekleştiğini doğrulamadan ilerliyor; app/tests/e2e/ds-appbar.spec.ts kaydırma döngüsünde yerleşme beklemiyor. Bu iki dosyada da ölçümden önce ilgili bölümün çizildiğini bekle; beklenti gevşetilmez. Önce geç okumayı geciktirerek düşüşü yerelde üret; üretilemezse kanıtla kapat.",
-      "kaynak": "bekçi #1575 notu",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "q-3h",
       "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok. Ayrı gözlem (2026-12-26, #1458, kodsuz kayıt PR'ı): app/tests/e2e/ev-64-3-job-form.spec.ts:40 (satır 52) axe `color-contrast` hatası ilk denemede ve retry'da düştü; o anda «Ο εργάτης αποθηκεύτηκε» bildirimi açıktı (neden doğrulanmadı); aynı SHA'da yeniden koşuda geçti, main dbd8a722'de yeşildi. Aynı işte nedenini bul ya da ayrı madde aç.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
@@ -7267,6 +7243,16 @@
       "id": "q-3n",
       "baslik": "[Test güvenilirliği] dt-5-forms.spec.ts «68: a form opens at the top and Back puts the page where it was»: test artık kaydırmadan önce `cut-today` bölümünü bekliyor, sonra `settleLayout`. Neden: Σήμερα'nın bazı tabloları geç okununca sayfa sonradan uzuyordu; bekçi okumayı geciktirerek CI'daki sayıyı (54) birebir üretti: `job_plantings`+`job_spray` gecikmesi 54 verdi; yerelde `label_uses` gecikmesi ayrıca 99 verdi; eski test 0/10, yeni test 10/10. Üç satır eklendi, beklenti gevşetilmedi.",
       "pr": 1575
+    },
+    {
+      "id": "q-3o",
+      "baslik": "[Test güvenilirliği] hata-181f-field-cards-200.spec.ts satır 70'teki testin 180 sn zaman aşımı: test, tarla sayfasındaki ekim ve zaman çizgisi çizilmeden «Sulama» düğmesine basıyordu; düğme basış sırasında kayınca tıklama olmuyor, form açılmıyordu (CI sayfa görüntülerinde düğme `[active]`, form yok). Test artık içeriği bekliyor ve `tapSettled` ile basıyor; yalnız test dosyası değişti, beklenti ya da süre gevşetilmedi. Bekçi `plantings` okumasını basışa kadar tutarak eski testi 6/6 düşürdü, yenisi 13/13 geçti. Kalan küçük yarış: `before` sayımı kartın kendi okumasını beklemiyor; CI'da görülmedi (bekçi #1578).",
+      "pr": 1578
+    },
+    {
+      "id": "q-3p",
+      "baslik": "[Test güvenilirliği] offline-note-no-cover.spec.ts ve ds-appbar.spec.ts ölçümden önce ilgili bölümün çizilmesini bekliyor; offline-note-no-cover ayrıca kaydırmanın gerçekleştiğini iddia ediyor. Üç geç okuma 2 sn geciktirilince eski testlerden ds-appbar düştü, offline-note-no-cover ise iki genişlikte 300 yerine 27 ve 0 px kaydırıp yine geçiyordu; yeni testler gecikmeli 11/11, normal 55/55 (bekçi #1581, yerel Chromium). Yalnız test dosyaları değişti; ds-appbar'daki eski `waitForTimeout(400)` duruyor.",
+      "pr": 1581
     }
   ],
   "bekleyen_kararlar": [
