@@ -7,7 +7,7 @@ import { overBudget, type BudgetFile, type Measured } from '../helpers/screen-bu
 import { loadDemoAndSettle } from './helpers/demo';
 
 // dv-1, the screen-height ratchet: with the full-season Demo at 375×812 the page height and the top of the named sections of seven screens are measured and compared with the committed
-// budget (tests/fixtures/screen-heights.json). More than 2 % growth is red. A budget only goes down; raising one needs a «screen-heights: <key>» line in docs/DECISIONS.md (unit test).
+// budget (tests/fixtures/screen-heights.json). More than 2 % growth is red. A budget only goes down; raising one needs «screen-heights: <key> <old> → <new>» in docs/DECISIONS.md (unit test).
 // The clock is fixed: the Demo season and the job counts follow the date, so a moving clock would move the numbers. Chromium (local) and WebKit (CI) lay text out differently: each has its own budget.
 const FILE = JSON.parse(readFileSync(new URL('../fixtures/screen-heights.json', import.meta.url), 'utf8')) as BudgetFile;
 const PRINT = process.env.SCREEN_HEIGHTS_PRINT === '1';   // prints the measured JSON to paste into the budget file (first run of a new browser, or after a slice lowered a number)

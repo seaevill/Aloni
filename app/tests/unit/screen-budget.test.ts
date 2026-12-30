@@ -17,7 +17,25 @@ describe('screen-height ratchet (dv-1)', () => {
   });
   it('a budget above its baseline needs a DECISIONS line', () => {
     expect(raisedWithoutDecision({ viewport: '', tolerance: 0.02, browsers: { x: { baseline: { 'a.height': 100 }, budget: { 'a.height': 101 } } } }, '')).toHaveLength(1);
-    expect(raisedWithoutDecision({ viewport: '', tolerance: 0.02, browsers: { x: { baseline: { 'a.height': 100 }, budget: { 'a.height': 101 } } } }, '| screen-heights: a.height |')).toEqual([]);
+    expect(raisedWithoutDecision({ viewport: '', tolerance: 0.02, browsers: { x: { baseline: { 'a.height': 100 }, budget: { 'a.height': 101 } } } }, '| screen-heights: a.height 100 → 101 |')).toEqual([]);
+  });
+  // bakim-sb: an old line for the same key must not cover a later, unrecorded raise.
+  const raised = (budget: number): BudgetFile => ({ viewport: '', tolerance: 0.02, browsers: { x: { baseline: { 'a.height': 100 }, budget: { 'a.height': budget } } } });
+  it('an old line does not document a new value', () => {
+    expect(raisedWithoutDecision(raised(120), '| screen-heights: a.height 100 → 110 |')).toHaveLength(1);
+    expect(raisedWithoutDecision(raised(120), '| screen-heights: a.height 100 → 110 |\n| screen-heights: a.height raised 110 → 120 px |')).toEqual([]);
+  });
+  it.each([
+    ['the value elsewhere on the line', '| screen-heights: a.height moved; PR #120 |'],
+    ['the value after another key', '| screen-heights: a.height 100 → 110, screen-heights: b.height 100 → 120 |'],
+    ['the value as the old side', '| screen-heights: a.height 120 → 110 |'],
+    ['a line that lowered it to this value', '| screen-heights: a.height 130 → 120 |'],
+    ['a longer number', '| screen-heights: a.height 100 → 1200 |'],
+    ['a decimal', '| screen-heights: a.height 100 → 120.5 |'],
+    ['a longer key', '| screen-heights: a.height-open 100 → 120 |'],
+    ['the other ratchet', '| tap-budgets: a.height 100 → 120 |'],
+  ])('escape attempt: %s', (_name, line) => {
+    expect(raisedWithoutDecision(raised(120), line)).toHaveLength(1);
   });
   it('the committed file: every budget is at or below its baseline, or has its DECISIONS line', () => {
     expect(raisedWithoutDecision(file, decisions)).toEqual([]);

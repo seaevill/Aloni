@@ -25,7 +25,10 @@ describe('task-budget ratchet (pe-3)', () => {
   it('a budget above its baseline needs a «tap-budgets: <key>» DECISIONS line', () => {
     expect(raisedWithoutDecision(one(2, 3), '')).toHaveLength(1);
     expect(raisedWithoutDecision(one(2, 3), '| screen-heights: O2.taps |')).toHaveLength(1);
-    expect(raisedWithoutDecision(one(2, 3), '| tap-budgets: O2.taps |')).toEqual([]);
+    expect(raisedWithoutDecision(one(2, 3), '| tap-budgets: O2.taps 2 → 3 |')).toEqual([]);
+    // bakim-sb: an old line for the same key must not cover a later, unrecorded raise.
+    expect(raisedWithoutDecision(one(2, 4), '| tap-budgets: O2.taps 2 → 3 |')).toHaveLength(1);
+    expect(raisedWithoutDecision(one(2, 3), '| tap-budgets: O2.taps |')).toHaveLength(1);
     expect(raisedWithoutDecision(one(2, 2), '')).toEqual([]);
     expect(raisedWithoutDecision(one(3, 2), '')).toEqual([]);
   });

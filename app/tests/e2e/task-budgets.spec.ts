@@ -9,7 +9,7 @@ import { Count } from './helpers/tap-count';
 import { overBudget, type BudgetFile, type Measured } from '../helpers/tap-budget';
 
 // pe-3, the task-budget ratchet: seven farmer tasks are driven in the full-season Demo (375×812, fixed clock) and what they cost (taps, typed characters, choices, scrolled pixels, screens) is compared with the
-// committed budget (tests/fixtures/tap-budgets.json). Counts are exact, scrolled pixels get 5 %. A budget only goes down; raising one needs a «tap-budgets: <key>» line in docs/DECISIONS.md (unit test).
+// committed budget (tests/fixtures/tap-budgets.json). Counts are exact, scrolled pixels get 5 %. A budget only goes down; raising one needs «tap-budgets: <key> <old> → <new>» in docs/DECISIONS.md (unit test).
 const FILE = JSON.parse(readFileSync(new URL('../fixtures/tap-budgets.json', import.meta.url), 'utf8')) as BudgetFile;
 const PRINT = process.env.TASK_BUDGETS_PRINT === '1';   // prints the measured JSON to paste into the budget file (first run of a new browser, or after a slice lowered a number)
 const NOON = '2026-11-20T10:30:00Z';     // 12:30 in Athens
