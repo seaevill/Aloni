@@ -551,3 +551,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1542, 2. tur) «Sayfa açık kaldığı sürece» diyen bir düzeltmeyi tek kayıtla değil art arda iki kayıt, geri alma ve aynı alanın alt sayfasına girip dönme ile sına; bileşenin ne zaman yeniden kurulduğu, sözün gerçek sınırını belirler.
 - 2026-12-30 (#1543) Kayıt cümlesindeki sayının birimini (kayıt mı, gün mü) koddaki sınırla karşılaştır; DECISIONS'tan kopyalanan ifade de yanlış olabilir.
 - 2026-12-30 (#1543, 2. tur) «Kayıt X'te durur» cümlesini onaylamadan önce X ekranının kendi satır sınırını koddan oku; sınırlı bir listede «durur» demek yalnız o sınır kadar doğrudur.
+- 2026-12-30 (#1544) Kayıtta «X ekranında görünür» yazarken toplam sınırın yanında ekranın ilk açılışta kaç satır gösterdiğini de koddan oku (`SHOWN` ile `TIMELINE_MAX` ayrı sınırlardır).
+- 2026-12-30 (#1545) «Yükseklik durdu» ekranın yüklendiğini göstermez (yarım ekran da 812 px'te durur); bekleme koşulu değişen test kararlılığı PR'ında okumayı geçici klonda geciktirip eski spec'in kırmızı, yenisinin yeşil olduğunu, ayrıca beklenen bölümü silince testin düştüğünü gör.
