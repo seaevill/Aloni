@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { loadDemoAndSettle } from './helpers/demo';
 import { iphone } from './helpers/iphone';
+import { settleLayout, tapSettled } from './helpers/settle';
 import { goTab, openSettings } from './helpers/tabs';
 
 // hata-181f (1): at 200 % text the field page broke words and numbers in the middle: the field-work card (day and month names, quantities), the «recorded yield» card and the ΚΑΕΚ number.
@@ -43,15 +44,24 @@ const broken = (page: Page) => page.getByTestId('parcel-detail').evaluate((box) 
   return out;
 });
 
+/** Every Demo field has plantings and timeline lines, read from the phone after the page opens: they sit above the field-work card and push its buttons down by hundreds of px.
+ * q-3o: a press that straddles that move makes no click, so the form never opens. Each tap waits until the page is drawn and its button has stopped moving. */
+async function drawn(page: Page) {
+  await expect(page.getByTestId('detail-planting').first()).toBeVisible();
+  await expect(page.getByTestId('timeline-event').first()).toBeVisible();
+  await settleLayout(page, 'work-add-irrigate');
+}
+
 /** A Demo field may have no field work and no ΚΑΕΚ number, and the yield folds are closed: type two work records, put a ΚΑΕΚ number in, open every fold. */
 async function fill(page: Page) {
-  if (await page.getByTestId('work-item').count() === 0) {
-    for (const [kind, fields] of [['irrigate', { 'work-minutes': '1200', 'work-m3': '1234,5' }], ['fertilise', { 'work-nform': '20-20-20', 'work-nkg': '12,5' }]] as const) {
-      await page.getByTestId(`work-add-${kind}`).click();
-      for (const [id, v] of Object.entries(fields)) await page.getByTestId(id).fill(v);
-      await page.getByTestId('work-save').click();
-      await expect(page.getByTestId('work-form')).toHaveCount(0);
-    }
+  await drawn(page);
+  const before = await page.getByTestId('work-item').count();
+  for (const [i, [kind, fields]] of ([['irrigate', { 'work-minutes': '1200', 'work-m3': '1234,5' }], ['fertilise', { 'work-nform': '20-20-20', 'work-nkg': '12,5' }]] as const).entries()) {
+    await tapSettled(page, `work-add-${kind}`);
+    for (const [id, v] of Object.entries(fields)) await page.getByTestId(id).fill(v);
+    await page.getByTestId('work-save').click();
+    await expect(page.getByTestId('work-form')).toHaveCount(0);
+    await expect(page.getByTestId('work-item')).toHaveCount(before + i + 1);   // the saved record is drawn (it moves the buttons) before the next tap
   }
   await expect(page.getByTestId('work-item').first()).toBeVisible();
   // the Demo farm is read-only, so a field without a number gets the same element the card draws for a typed one

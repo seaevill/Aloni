@@ -1,9 +1,9 @@
 /* Σήμερα «B — Günlük operasyon merkezi» (preview, ?today=b): the first screen is the safety lines, then ONE container of three number rows, two filled buttons and the weather row. Tokens only. */
-.b-rei { display:flex; align-items:flex-start; gap:var(--s-3); margin:0 0 var(--s-2); padding:var(--s-3) var(--s-4); border-radius:var(--r-2); background:var(--danger); color:var(--white); font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:700; overflow-wrap:anywhere; }
+.b-rei { display:flex; align-items:flex-start; gap:var(--s-3); margin:0 0 var(--s-2); padding:var(--s-3) var(--s-4); border-radius:var(--r-2); background:var(--c-hold-fg); color:var(--white); font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:700; overflow-wrap:anywhere; }
 .b-rei svg { width:var(--b-icon-bar); height:var(--b-icon-bar); flex:none; margin-top:var(--sp-2); }
-.b-unk { margin:0 0 var(--s-2); background:var(--c-warn-bg); border:var(--bw-2) dashed var(--unknown-border); border-radius:var(--r-3); overflow:hidden; }
+.b-unk { margin:0 0 var(--s-2); background:var(--c-warn-bg); border:var(--bw-2) dashed var(--c-unknown-border); border-radius:var(--r-3); overflow:hidden; }
 .b-unk-row { display:flex; align-items:center; gap:var(--s-3); width:100%; min-height:var(--tap); padding:var(--s-2) var(--s-3); border:0; background:none; color:var(--c-warn-fg); font:inherit; font-size:var(--t-row); line-height:var(--t-row-lh); font-weight:600; text-align:start; box-sizing:border-box; }
-.b-unk-row + .b-unk-row { border-top:var(--bw-1) dashed var(--unknown-border); }
+.b-unk-row + .b-unk-row { border-top:var(--bw-1) dashed var(--c-unknown-border); }
 .b-unk-row > span:first-of-type { flex:1; min-width:0; overflow-wrap:anywhere; }
 .b-unk-row svg { flex:none; }
 .b-group { margin:0 0 var(--s-2); background:var(--card); border:var(--bw-1) solid var(--line); border-radius:var(--r-3); overflow:hidden; }

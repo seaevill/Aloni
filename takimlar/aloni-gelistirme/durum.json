@@ -3496,13 +3496,14 @@
       "sahip": "aloni-gelistirme",
       "tur": "ozellik",
       "durum": "sirada",
-      "deneme": 0,
+      "deneme": 1,
       "son_deneme": {
-        "tarih": "2026-12-09",
-        "sonuc": "4. parça birleşti: #1218 (d870882). Ρυθμίσεις Card + Status çipleri + görünüm başına tek birincil düğme (giriş varsa Demo ikincil); 5 ölü CSS değişkeni silindi, `--leaf` contrast.test için kaldı. Sayfa 3.886 → 4.200 px (kartların iç boşluğu; bütçeli ekran değil). Kalan: hiçbir *-v2.css boşalmadı (12'si de canlı ekranlarda), eski değişken adlarının süpürülmesi (yüzlerce okuma) ayrı dilim(ler).",
-        "pr": 1218
+        "tarih": "2026-12-30",
+        "sonuc": "#1577 birleşti (7925582e; head da1eb4da, bekçi ONAY, CI yeşil, Codex temiz, Bora gorsel_onay). 12 eski durum rengi adı kaldırıldı, okuyanlar v2 adını okuyor; görünümde fark yok. #1577, 15:26 UTC'de #1585'in commit mesajındaki «fix #1577» yüzünden GitHub tarafından kendiliğinden kapanmıştı; sağ kol 17:30 UTC'de yeniden açtı. Kalan: diğer eski adlar ayrı dilim(ler); sonraki dilimde «geri gelmesin» testi `probe('--ad')` gibi tırnaklı okumaları da yakalamalı (bekçi #1577 notu).",
+        "pr": 1577
       },
-      "gosterim": true
+      "gosterim": true,
+      "gorsel_onay": "Bora 2026-12-30 (sohbet, ~18:10 UTC, aynen): «1577 birleşsin». Yalnız #1577 için (da1eb4da); dv-28'in sonraki dilimleri yine önce Bora'ya gösterilir."
     },
     {
       "id": "dv-29",
@@ -6814,8 +6815,14 @@
       "sahip": "aloni-gelistirme",
       "tur": "hata",
       "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-30",
+        "sonuc": "Kırmızı test hazır (#1579, taslak, BİRLEŞTİRİLMEZ): 320×568 %100, 375×667 ve 320×667 %125; main ebf3e73a’de 3 düşüyor, 91c4363d’de 3 geçiyor (yerel Chromium). CI WebKit’te (8490c525): 320×568 ve 320×667 %125 düşüyor, 375×667 %125 geçiyor; yalnız yorum değiştiren yeni head bcc679c4’te de aynı. Düzeltme Bora’nın 25 Aralık sıra sorusunun cevabını bekliyor; cevap gelince aynı dalda, önizleme olarak.",
+        "pr": 1579
+      },
+      "karar": "Bora 2026-12-30 (sohbet, ~18:55 UTC, hata-185 sorusuna cevap olarak, aynen): «bana sormadan insiyatif alma yeteneğine sahipsin». Sağ kolun seçimi (Bora'nın sözleri yukarıda biter): büyük yazı açıkken ya da ekran kısayken yeniden giriş kartı «Κοπή σήμερα»nın üstünde gösterilir; normal boyda çizimdeki sıra kalır. Gerekçe: güvenlik kuralı 2 (yeniden giriş uyarısı görünür kalmalı). Değişmeyen: ekran değişikliği önizleme olarak açılır ve Bora'nın gorsel_onay'ı olmadan birleşmez (emir §0.6); bu cümle önizlemeler için birleştirme izni sayılmaz. Kırmızı test #1579'da hazır.",
+      "gosterim": true
     },
     {
       "id": "hata-187c",
@@ -6848,30 +6855,6 @@
       }
     },
     {
-      "id": "q-3o",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-181f-field-cards-200.spec.ts: satır 70'teki test 29–30 Aralık (UTC) koşularından altısının günlüğünde 180 sn zaman aşımına uğradı (52635319981, 52648611598, 52680062793, 52715602817, 52719241860; ayrıca 52687122379, parça 4/8, demo-load, tr, Daylight, iş iptal edildi); altısında da bekleyen adım satır 51'deki `getByTestId('work-minutes')` üzerindeki `fill` (bekçi #1574, #1576). Neden beklediğini bul, nedenini yerelde tekrarla; hiçbir beklenti ya da süre gevşetilmez, atlama/karantina/retry yok.",
-      "kaynak": "bekçi #1574 2. tur ve #1576 1. tur notları",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
-      "id": "q-3p",
-      "baslik": "[Test güvenilirliği] q-3n'deki örüntü (geç çizilen sayfada kaydırma ya da konum ölçümü) başka spec'lerde de var (bekçi #1575): app/tests/e2e/offline-note-no-cover.spec.ts kaydırmanın gerçekleştiğini doğrulamadan ilerliyor; app/tests/e2e/ds-appbar.spec.ts kaydırma döngüsünde yerleşme beklemiyor. Bu iki dosyada da ölçümden önce ilgili bölümün çizildiğini bekle; beklenti gevşetilmez. Önce geç okumayı geciktirerek düşüşü yerelde üret; üretilemezse kanıtla kapat.",
-      "kaynak": "bekçi #1575 notu",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "q-3h",
       "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok. Ayrı gözlem (2026-12-26, #1458, kodsuz kayıt PR'ı): app/tests/e2e/ev-64-3-job-form.spec.ts:40 (satır 52) axe `color-contrast` hatası ilk denemede ve retry'da düştü; o anda «Ο εργάτης αποθηκεύτηκε» bildirimi açıktı (neden doğrulanmadı); aynı SHA'da yeniden koşuda geçti, main dbd8a722'de yeşildi. Aynı işte nedenini bul ya da ayrı madde aç.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
@@ -6881,7 +6864,7 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "not": "2026-12-29 (yönetici 20261229-0905): ev-64-3 axe color-contrast #1499 cac1f143'te (bildirim CSS'ini değiştiren PR) yine ilk denemede ve retry'da düştü; WebKit'te 40 tekrar + kaydırma taramasında ihlal yok; sonraki dört commit'te geçti. Test artık ihlal eden öğeyi, renkleri ve oranı yazıyor: tekrar düşerse log kanıt verir. Bekçi notu: aynı PR'ın koşularında üç flaky daha (retry'da geçti): dv-31-spray-form.spec.ts:52 ve dl-1-today-sheets-voice.spec.ts:121 (655ff15), hata-181f-field-cards-200.spec.ts:70 (3028722). 2026-12-30 (sağ kol, #1540 CI): app/tests/e2e/hata-194-customer-leave.spec.ts:67 WebKit'te (e2e 4/8, retries: 0) yalnız sayfa hatası listesindeki «ResizeObserver loop completed with undelivered notifications.» yüzünden düştü; veri adımları geçmişti; aynı SHA'da yeniden koşuda geçti. Nedeni bulunmadı; beklenti gevşetilmez. 2026-12-30 (bekçi #1542): screen-heights.spec.ts «escape attempt» main ea896d6b'de 3 koşuda 1 kez düştü; nedeni bulunmadı. 2026-12-30 (#1545, birleşti 4f8d0942): screen-heights «escape attempt» kararsızlığının kök nedeni bulundu ve düzeltildi (dolgu, ekranın bütçedeki bölümleri okunmadan ekleniyordu; sayfa 812 px asgari yükseklikte durduğu için dolgu kayboluyordu). Önce main'de 32 koşuda 7 düşüş, sonra 60/60 (yerel Chromium). Diğer kararsız testler (worker-sheet-guard:65, ev-64-3:40, dv-31:52, dl-1-today-sheets-voice:121, hata-181f-field-cards-200:70, hata-194-customer-leave:67) Chromium'da 240/240 geçti, WebKit'te açık kalıyor; q-3h kapanmadı. Bekçi #1545 notu: tomorrow-sheet.spec.ts:6 CI'da (e2e 7/8) bir kez düştü, tekrarda geçti. 2026-12-30 (#1570 CI, bekçi notu): hata-181f-field-cards-200 (el, Daylight) bir kez 180 sn'de zaman aşımına uğradı (`work-minutes` alanını bekliyordu), tekrarda 11,4 sn'de geçti; dt-5-forms.spec.ts satır 15'teki «68: a form opens at the top and Back puts the page where it was» testi de bir kez düşüp tekrarda geçti (parça 2/12; «68» test adındaki önek, satır değil — bekçi #1572)."
+      "not": "2026-12-29 (yönetici 20261229-0905): ev-64-3 axe color-contrast #1499 cac1f143'te (bildirim CSS'ini değiştiren PR) yine ilk denemede ve retry'da düştü; WebKit'te 40 tekrar + kaydırma taramasında ihlal yok; sonraki dört commit'te geçti. Test artık ihlal eden öğeyi, renkleri ve oranı yazıyor: tekrar düşerse log kanıt verir. Bekçi notu: aynı PR'ın koşularında üç flaky daha (retry'da geçti): dv-31-spray-form.spec.ts:52 ve dl-1-today-sheets-voice.spec.ts:121 (655ff15), hata-181f-field-cards-200.spec.ts:70 (3028722). 2026-12-30 (sağ kol, #1540 CI): app/tests/e2e/hata-194-customer-leave.spec.ts:67 WebKit'te (e2e 4/8, retries: 0) yalnız sayfa hatası listesindeki «ResizeObserver loop completed with undelivered notifications.» yüzünden düştü; veri adımları geçmişti; aynı SHA'da yeniden koşuda geçti. Nedeni bulunmadı; beklenti gevşetilmez. 2026-12-30 (bekçi #1542): screen-heights.spec.ts «escape attempt» main ea896d6b'de 3 koşuda 1 kez düştü; nedeni bulunmadı. 2026-12-30 (#1545, birleşti 4f8d0942): screen-heights «escape attempt» kararsızlığının kök nedeni bulundu ve düzeltildi (dolgu, ekranın bütçedeki bölümleri okunmadan ekleniyordu; sayfa 812 px asgari yükseklikte durduğu için dolgu kayboluyordu). Önce main'de 32 koşuda 7 düşüş, sonra 60/60 (yerel Chromium). Diğer kararsız testler (worker-sheet-guard:65, ev-64-3:40, dv-31:52, dl-1-today-sheets-voice:121, hata-181f-field-cards-200:70, hata-194-customer-leave:67) Chromium'da 240/240 geçti, WebKit'te açık kalıyor; q-3h kapanmadı. Bekçi #1545 notu: tomorrow-sheet.spec.ts:6 CI'da (e2e 7/8) bir kez düştü, tekrarda geçti. 2026-12-30 (#1570 CI, bekçi notu): hata-181f-field-cards-200 (el, Daylight) bir kez 180 sn'de zaman aşımına uğradı (`work-minutes` alanını bekliyordu), tekrarda 11,4 sn'de geçti; dt-5-forms.spec.ts satır 15'teki «68: a form opens at the top and Back puts the page where it was» testi de bir kez düşüp tekrarda geçti (parça 2/12; «68» test adındaki önek, satır değil — bekçi #1572). 2026-12-30 (bekçi #1579 2. tur, #1583 2. tur): app/tests/e2e/hata-198-order-change-landed.spec.ts:120, #1579'un bcc679c4 koşusunda e2e parça 8/15'te (iş 163259104943) düştü (düşen durum: «cancel: a stored row that differs in deleted_at is not taken for this change»; bekçi #1584); #1579 bu dosyaya dokunmuyor, nedeni incelenmedi."
     },
     {
       "id": "hata-187e",
@@ -7267,6 +7250,16 @@
       "id": "q-3n",
       "baslik": "[Test güvenilirliği] dt-5-forms.spec.ts «68: a form opens at the top and Back puts the page where it was»: test artık kaydırmadan önce `cut-today` bölümünü bekliyor, sonra `settleLayout`. Neden: Σήμερα'nın bazı tabloları geç okununca sayfa sonradan uzuyordu; bekçi okumayı geciktirerek CI'daki sayıyı (54) birebir üretti: `job_plantings`+`job_spray` gecikmesi 54 verdi; yerelde `label_uses` gecikmesi ayrıca 99 verdi; eski test 0/10, yeni test 10/10. Üç satır eklendi, beklenti gevşetilmedi.",
       "pr": 1575
+    },
+    {
+      "id": "q-3o",
+      "baslik": "[Test güvenilirliği] hata-181f-field-cards-200.spec.ts satır 70'teki testin 180 sn zaman aşımı: test, tarla sayfasındaki ekim ve zaman çizgisi çizilmeden «Sulama» düğmesine basıyordu; düğme basış sırasında kayınca tıklama olmuyor, form açılmıyordu (CI sayfa görüntülerinde düğme `[active]`, form yok). Test artık içeriği bekliyor ve `tapSettled` ile basıyor; yalnız test dosyası değişti, beklenti ya da süre gevşetilmedi. Bekçi `plantings` okumasını basışa kadar tutup basışı 300 ms sürdürerek (ikisi de yapay) eski testi 6/6 düşürdü, yenisi 13/13 geçti. Kalan küçük yarış: `before` sayımı kartın kendi okumasını beklemiyor; CI'da görülmedi (bekçi #1578).",
+      "pr": 1578
+    },
+    {
+      "id": "q-3p",
+      "baslik": "[Test güvenilirliği] offline-note-no-cover.spec.ts ve ds-appbar.spec.ts ölçümden önce ilgili bölümün çizilmesini bekliyor; offline-note-no-cover ayrıca kaydırmanın gerçekleştiğini iddia ediyor. Üç geç okuma 2 sn geciktirilince eski testlerden ds-appbar düştü, offline-note-no-cover ise iki genişlikte 300 yerine 27 ve 0 px kaydırıp yine geçiyordu; yeni testler gecikmeli 11/11, normal 55/55 (bekçi #1581, yerel Chromium). Yalnız test dosyaları değişti; ds-appbar'daki eski `waitForTimeout(400)` duruyor.",
+      "pr": 1581
     }
   ],
   "bekleyen_kararlar": [
@@ -7434,7 +7427,7 @@
     "2026-12-23 · ilk yük (Bora): #1390 sonrası pay ~8 B ve derleme kimliği gürültüsünün (~10 B) içinde. Sağ kol sınırı yükseltmeden yer açan bakim-ilkyuk işini sıraya koydu (davranış değişmez). Sınırın gerekçesiyle yükseltilmesi ayrıca Bora'nın kararıdır; Bora'ya sohbette soruldu, öneri önce yer açmak. Güncelleme 2026-12-24: #1393 ile ~1594 B yer açıldı; sınırı yükseltme sorusu açık ama acil değil.",
     "2026-12-24 · hata-173 (Bora): yarım kalan tank karışımında «Ο ψεκασμός καταγράφηκε.» altında yalnız kaydedilen ürünlerin adları görünüyor (yeni cümle yok). «Yalnız bu ürünler kaydedildi» gibi bir cümle istenirse metin Bora'nın kararı. Bora'ya sohbette soruldu.",
     "2026-12-24 · lp-17 (Bora): giriş e-postası için (1) sağlayıcı — öneri Brevo, fiyatı sitesinde doğrula; Mailjet AB veri konumu doğrulanmadan seçilmesin; (2) gönderen alan adı — ad hâlâ geçici; (3) yeni kayıt açık kalsın mı — öneri açık. Supabase'de CAPTCHA açılmasın. Bora'ya sohbette soruldu.",
-    "2026-12-25 · rk-1 / hata-185 (Bora): #1426 ile kart sırası çizime göre değişti; büyük yazıda (%125) ve 320×568'de yeniden giriş kartı ilk ekrandan çıkıyor. Soru: büyük yazı açıkken yeniden giriş kartı «Κοπή σήμερα»nın üstüne çıksın mı, yoksa çizimdeki sıra mı kalsın? Ayrıca bilgi: «today.rei-today» yükseklik bütçesi 260 → 449 yükseltildi, Bora'ya sohbette söylendi (geri alınabilir). Bora'ya sohbette soruldu.",
+    "2026-12-25 · rk-1 / hata-185 (Bora): #1426 ile kart sırası çizime göre değişti; büyük yazıda (%125) ve 320×568'de yeniden giriş kartı ilk ekrandan çıkıyor. Soru: büyük yazı açıkken yeniden giriş kartı «Κοπή σήμερα»nın üstüne çıksın mı, yoksa çizimdeki sıra mı kalsın? Ayrıca bilgi: «today.rei-today» yükseklik bütçesi 260 → 449 yükseltildi, Bora'ya sohbette söylendi (geri alınabilir). Bora'ya sohbette soruldu. → 2026-12-30: cevaplandı, bkz. hata-185 `karar` alanı (kart büyük yazıda/kısa ekranda üstte; önizleme, gorsel_onay şartı duruyor).",
     "2026-12-25 · rk-1 4d-1 #1428 (Bora): bekçi iki kez RED verdi (1. tur 823b6c82: «Καλημέρα» çubuğu iki satıra sardı; 2. tur 9398df34: yalnız DECISIONS'taki «79 of 144», doğrusu «79 of 288»; kod temiz). bekçi kurallar.md:27 üçüncü çağrıda karar vermeyi yasaklıyor, bu yüzden birleşemez. Soru: (a) sayı düzeltilip bekçi bu bir kez daha baksın mı (öneri), (b) PR kapansın mı? Bora'ya sohbette soruldu.",
     "2026-12-25 · rk-1 «Καλημέρα» yeri (Bora): bar iki satıra sarınca selam çıkarıldı. Seçenek: koyu başlıkta hava kutularının üstünde ayrı bir satır, bar «Σήμερα» kalır; sayfa biraz uzar. Bora'ya sohbette soruldu.",
     "2026-12-25 · rk-1 «Σημερινές δουλειές» başlığı (Bora): çizimdeki başlık ~34 px ekliyor ve iki ekran yüksekliği bütçesini aşıyor. Eklensin mi (bütçeler büyür) yoksa çizimden ayrılınsın mı? Bora'ya sohbette soruldu.",
@@ -7456,14 +7449,14 @@
     "2026-12-30 · Önizlemeler (Bora karar verdi, sohbet: «Eski önizlemeler» → «13'ünü de kapat»): 4–13 Aralık'tan kalan 13 önizleme PR'ı kapatıldı: #1129 (hata-146), #1193 (ar-1a), #1195 (ar-6a), #1289 (dv-26), #1291 (op-3e), #1293 (hata-149c-b), #1295 (op-2b), #1325 (lp-11), #1334 (rk-5), #1335 (rk-4b), #1336 ve #1339 (rk-2), #1337 (rk-3). Dallar silinmedi; ilgili işler Bora'nın kararını bekler ve istenirse PR yeniden açılır. #1428 ve #1435 (25 Aralık) açık kaldı; açık önizleme sayısı 2."
   ],
   "gunluk": {
-    "tarih": "2026-12-29",
-    "kod_isi": 4,
-    "not": "Yönetici 20261229-0006: hata-183 #1494 takım düzeltme turu (§4 adım 2). Yönetici 20261229-0305: #1494 ikinci (son) düzeltme turu ve birleştirme. Sınır 4. kod_isi yalnız yöneticinin sayımıdır. Yönetici 20261229-0605: hata-187c (§4 adım 3). Yönetici 20261229-0905: #1499 takım CI turu (§4 adım 2) ve birleştirme. Yönetici 20261229-1206: günün tasarım incelemesi (iş değil, sayılmaz); kod işi yok (sınır 4/4)."
+    "tarih": "2026-12-30",
+    "kod_isi": 1,
+    "not": "30 Aralık sayımı 16:12 Atina’da başladı (yoğun pencere bitti, sınır 4). Yönetici 20261230-1506: günün tasarım incelemesi (iş değil, sayılmaz). Yönetici 20261230-1805: main kırmızı bakımı (§4 adım 1, kod işi sayılır): 1 / 4."
   },
   "son_kosu": {
-    "tarih": "2026-12-29",
-    "is": "tasarım incelemesi (yönetici 20261229-1206)",
-    "sonuc": "§4 adım 1: main yeşil (f468929, 14 kontrol). Adım 2: simdi boş; gorsel_onay ile bekleyen açık önizleme yok (rk-1'in #1426'sı açık değil). Günün tasarım incelemesi yapıldı: son 24 saatte birleşen #1494 (hata-183) ve #1499 (hata-187c) ekranları 375 px Demo sezonunda yerelde Chromium ile çekildi, PR resimleriyle uyuşuyor. Sıra değişmedi. Günlük sınır 4/4: kod işi yok. Zincir yok (izin 2026-12-01'de bitti)."
+    "tarih": "2026-12-30",
+    "is": "main kırmızı bakımı (yönetici 20261230-1805)",
+    "sonuc": "§4 adım 1: main e021cea kırmızıydı: «check» başarısız çünkü «e2e (shard 6/15)» 20 dakikalık iş sınırında iptal edildi (15:27–15:47 UTC). Kök neden (günlükten): yavaş çalıştırıcı. Aynı 120 test, aynı kod (e021cea yalnız belge değiştirdi; b41f474’te parça 6 6,4 dk’da 120/120 geçti), bu koşuda test başına 15–30 sn (normalde 3–7 sn), 15 dakikada yalnız 72/120 bitti; hiçbir test düşmedi. Kanıt için yalnız düşen işler yeniden koşturuldu (yeşil yeniden koşu düzeltme sayılmaz): parça 6 6,1 dk’da 120/120 geçti, «check» başarılı, main yeşil. Kod değişikliği gerekmedi; tekrar ederse 20 dk sınırı ya da parça dengesi bakım maddesi olarak açılmalı. Ekip ajanı çalışmadı. 17:28 UTC’de #1577 sağ kol tarafından yeniden açıldı (kuyruk dalı, 45 dk kuralını tetiklemez). Akşam listesi REPORT.md’de. Zincir yok (zincirleme izni 1 Aralık’ta bitti, yoğun pencere kapandı)."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night». Ek (Bora 29 Aralık 2026, yazılı emir «ALONI 24 saat yoğun ürün geliştirme emri» §0.2, aynen: «bu talimatı, başlangıçtan itibaren 24 saatlik geçici yoğun modda, günlük sabit iş sayısı sınırının kaldırılması için Bora'nın açık, süreli kararı olarak kayda geçir. Anayasa ve takım kurallarını değiştirme.» … «24 saatin sonunda normal sınıra dön.»): 2026-12-29 16:12 → 2026-12-30 16:12 Atina arası günlük sabit kod işi sınırı (4) yok; onaylı iş kaldıkça her koşu zincirle biter. Pencerede başlayan işler 30 Aralık sınırına sayılmaz, 30 Aralık sayımı 16:12'de başlar (bu sıfırlama sağ kolun seçimi). Gece kotasından farkı: önizlemeler gevşemez (gorsel_onay olmadan birleşme yok, en çok 3 açık önizleme; emir §0.6). Aynı kalanlar: anayasa, takım kuralları, güvenlik kuralları, tek runner ve lock/aloni (her koşu sonunda bırakılır), bekçi en fazla iki düzeltme turu, sonra engelli (emir §0.5). 2026-12-30 16:12'den sonra sınır 4, zamanlayıcı 3 saatte bir. Kurallar: YONETICI.md «Intensive day».",
   "erteleme_pe1": {

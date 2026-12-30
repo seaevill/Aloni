@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { goTab } from './helpers/tabs';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { settleLayout } from './helpers/settle';
 
 // dv-13: ONE app bar on the five tab screens (docs/design/v2/PLAN.md §3). A sticky 52 px bar with at most two icon buttons and the page title in it (big, shrinking once the page scrolls), the Demo strip under the bar that leaves with the page
 // and then shows as a chip IN the bar (the Demo mark is always on screen). No forest band. At 768 px the bar and the cards share one edge.
@@ -43,6 +44,8 @@ test('every tab screen has the same bar: sticky 52 px, the big title in it, at m
 test('scrolling: the bar stays, its title shrinks, the Demo strip leaves and the chip takes over; back at the top the chip is gone', async ({ page }) => {
   await demo(page);
   await goTab(page, 'today');
+  await expect(page.getByTestId('cut-today')).toBeVisible();   // q-3p: the cut block follows later reads than the Demo strip; until then the page is too short and every scroll below is clamped
+  await settleLayout(page, 'today-counts');
   await page.evaluate(() => window.scrollTo(0, 0));
   await expect(page.locator('.ds-appbar-title')).toHaveCSS('font-size', '28px');
   await expect(page.getByTestId('demo-chip')).toBeHidden();

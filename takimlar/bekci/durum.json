@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1575",
-    "sha": "ab9de19f5161102b06004428f7cfb9c169976686",
-    "takim": "aloni-gelistirme (q-3n)",
-    "karar": "ONAY (1. tur); birleşti (30533738). Sayaca ayrıca eklenen: #1574 2. tur ONAY (ef051009); birleşti (98acd7a5). #1576'nın 1. turu RED (424e6dad): q-3o altıncı koşuda test adını yok sayıyordu, q-3n 99'u CI sayısı gibi yazıyordu; sayaca eklendi."
+    "pr": "1586",
+    "sha": "739f9250e071bf87bf3d2657ac0d3b894fc4e165",
+    "takim": "aloni-gelistirme (kayıt + rapor)",
+    "karar": "ONAY"
   },
   "denetim_sayaci": {
-    "onay": 659,
-    "red": 126
+    "onay": 668,
+    "red": 131
   }
 }

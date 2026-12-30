@@ -12,6 +12,53 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-30 20:16 Atina — yönetici koşusu 20261230-1805
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu ana dalın kırmızı olmasıyla uğraştı (kural: ana dal kırmızıysa önce o).
+2. **Senin için faydası:** Ana dal yeniden yeşil; kırmızılığın uygulamada bir hata olmadığı kanıtlandı, yani sonraki işler güvenle başlayabilir.
+3. **Ne denendi, ne başarısız oldu:** 17:26'daki son kayıt birleşince GitHub'daki ekran testlerinin 6. parçası 20 dakikalık süre sınırına takılıp kesildi; hiçbir test düşmedi. Aynı 120 test iki saat önce aynı kodla 6,4 dakikada geçmişti; bu sefer her test 4–5 kat yavaş koştu (GitHub'ın yavaş bir makinesi). Kanıt olarak yalnız o parça yeniden koşturuldu: 6,1 dakikada 120 testin hepsi geçti, ana dal yeşil. Kodda değişiklik gerekmedi. Tekrar ederse süre sınırı ya da parçaların dengesi için bir bakım işi önereceğim.
+4. **Önerim:** Sonraki koşu sıradaki onaylı işi alsın (ekran denemesi gerektirmeyenlerden; 3 ekran denemesi zaten açık). Bugünkü kod işi: 1 / 4 (bu bakım sayıldı).
+5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular aşağıdaki listede ve 14:55 kaydında duruyor.
+
+**Günün arayüz değişiklikleri (30 Aralık):**
+- Önce senin bakmanı bekleyen ekran denemeleri:
+  - [#1577](https://github.com/seaevill/Aloni/pull/1577) dv-28, renk adlarının sadeleştirilmesi (ekranda görünür bir fark beklenmiyor): [önce](https://github.com/seaevill/Aloni/blob/da1eb4da6d1256a3ba5807d3455d52f763063c66/docs/design/v2/shots/dv-28-tokens-before.png) / [sonra](https://github.com/seaevill/Aloni/blob/da1eb4da6d1256a3ba5807d3455d52f763063c66/docs/design/v2/shots/dv-28-tokens-after.png). Soru: birleşsin mi? (Bugün bir kayıt yazısındaki «fix #1577» sözü yüzünden yanlışlıkla kapanmıştı; sağ kol 19:28'de yeniden açtı, içerik değişmedi.)
+  - [#1435](https://github.com/seaevill/Aloni/pull/1435) hata-166, hasat formunda «Καταγραφή συγκομιδής» seçili satırda ürün ve tarla ayrı: [önce](https://github.com/seaevill/Aloni/blob/847bdb8b575c161adae400ebeaf7e98bd1fd1b2e/docs/design/v2/shots/hata-166-harvest-before.png) / [sonra](https://github.com/seaevill/Aloni/blob/847bdb8b575c161adae400ebeaf7e98bd1fd1b2e/docs/design/v2/shots/hata-166-harvest-after.png). Soru: bu ayrım böyle kalsın mı?
+  - [#1428](https://github.com/seaevill/Aloni/pull/1428) rk-1, «Σήμερα» altındaki hava kuralları dipnotu: [üst önce](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-320-top-before.png) / [üst sonra](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-320-top-after.png), [alt önce](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-320-end-before.png) / [alt sonra](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-320-end-after.png). Soru: dipnot böyle mi dursun?
+- Bugün birleşen ekran işleri (Atina tarihi):
+  - [#1536](https://github.com/seaevill/Aloni/pull/1536) hata-199: hiçbir şey yazmayan bir iptal artık «iptal edildi» demiyor. Resim yok.
+  - [#1538](https://github.com/seaevill/Aloni/pull/1538) hata-200: müşteri siparişinde hiçbir şey yazmayan bir değişiklik artık «tamam» ya da «yanlış sayı» demiyor. Resim yok.
+  - [#1540](https://github.com/seaevill/Aloni/pull/1540) hata-201: sunucudaki bir siparişin değişikliği ekrandaki değil kayıtlı satırdan kuruluyor. Resim yok.
+  - [#1542](https://github.com/seaevill/Aloni/pull/1542) hata-187d: χωράφι sayfasında geriye tarihli yeni kaydedilen bir tarla işi listede görünüyor, ilk 5 satırın altında kaybolmuyor. Resim yok.
+  - Diğer bugünkü birleşmeler yalnız testler, GitHub kontrolleri ve belgelerle ilgili; ekranı değiştirmedi.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
+## 2026-12-30 17:09 Atina — yönetici koşusu 20261230-1506
+1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı: bugün gün boyu sağ kol çalıştığı için 09:00'dan sonraki inceleme yapılmamıştı.
+2. **Senin için faydası:** Dün akşamdan bu yana birleşen ekran düzeltmelerinin (çoğu Πελάτες ve Χωράφια'daki hata yazıları) normal görünümü bozmadığı ayrıca kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Ana dal yeşil (21 kontrolün hepsi başarılı ya da atlandı). Açık bir iş yok; senin görsel onayını almış bekleyen bir önizleme yok. Resimler bilgisayarda Chrome motoruyla çekildi, iPhone'da elle denenmedi. Başarısız bir şey yok.
+4. **Pencerenin kapanışı:** 24 saatlik yoğun çalışma 16:12 Atina'da bitti. Bundan sonra günde en çok 4 kod işi, zamanlayıcı 3 saatte bir. Bugünün sayımı 16:12'de başladı: 0 / 4. Önerim: sonraki koşu sıradaki onaylı işi alsın (ekran denemesi gerektirmeyenlerden; açık ekran denemesi zaten 3).
+5. **Senden gereken karar:** Yeni karar yok. 14:55 kaydındaki sorular duruyor: #1577 (dv-28) birleşsin mi; hata-185 (yeniden giriş kartı «Κοπή σήμερα»nın üstüne çıksın mı); #1428 ve #1435 ekran denemeleri; #922 → #973 → #1561 sırası.
+
+**Tasarım tutanağı (30 Aralık):**
+- Son 24 saatte ekranı değişen işler: Πελάτες ([#1521](https://github.com/seaevill/Aloni/pull/1521)–[#1540](https://github.com/seaevill/Aloni/pull/1540) arası hata-193 … hata-201), Χωράφια listesi (hata-189, [#1514](https://github.com/seaevill/Aloni/pull/1514); hata-191, [#1518](https://github.com/seaevill/Aloni/pull/1518), bekleme satırı Χωράφια'da ve bitki sayfasında), χωράφι sayfasındaki εργασίες kartı (hata-187d, [#1542](https://github.com/seaevill/Aloni/pull/1542)), bitki sayfası (al-01a [#1506](https://github.com/seaevill/Aloni/pull/1506), hata-188 [#1512](https://github.com/seaevill/Aloni/pull/1512)), Αποθήκη (al-08a, [#1509](https://github.com/seaevill/Aloni/pull/1509)), okunamayan kayıtta «άγνωστο» (hata-190, [#1516](https://github.com/seaevill/Aloni/pull/1516)). Çoğu yalnız hata durumunda görünen yazılar; normal Demo sezonunda 375 px resim alındı (kayda konmadı).
+- Uyuyor: Χωράφια satırları sıralı (isim, στρ., bitkiler, durum rozeti, son ilaçlama ve κοπή satırı); «Άγνωστη αναμονή» rozeti ve «Η συγκομιδή είναι μπλοκαρισμένη» yazısı yerinde.
+- Uyuyor: Πελάτες listesi altı satır ve tek birincil düğme «Νέος πελάτης»; χωράφι sayfasında sıra plan gibi (çizim, anahtar bilgiler, Φυτεύσεις, Χρονολόγιο, «Όλο το ιστορικό»).
+- Gözlem (iş açılmadı, soru): Άνηθος sayfasında üstte «Για κοπή: 1 από 1 φυτεύσεις» yazıyor, tek ekimin rozeti ise «Σε ανάπτυξη». al-01a kuralına göre «κοπή» = bekleme yok demek; iki sözün yan yana kafa karıştırıp karıştırmadığına sen karar ver.
+- Açık önizlemeler: #1577 (dv-28) bugün 13:23'ten beri değişmedi, [önce](https://github.com/seaevill/Aloni/blob/1230-dv-28-status-tokens/docs/design/v2/shots/dv-28-tokens-before.png)/[sonra](https://github.com/seaevill/Aloni/blob/1230-dv-28-status-tokens/docs/design/v2/shots/dv-28-tokens-after.png) resimleri PR'da; #1428 ve #1435'te 25 Aralık'tan beri değişiklik yok.
+- Sıra değişikliği yok; yeni iş eklenmedi.
+
+PR'lar: bu koşunun kayıt PR'ı. Bugünkü kod işi (yönetici sayımı, 16:12'den beri): 0 / 4. Birleşti ≠ canlıda.
+
+## 2026-12-30 14:55 Atina — sağ kol, yoğun pencerenin son kaydı (sagkol4-20261229-1412)
+1. **Uygulamada ne değişti:** Ekranda değişiklik yok. Bugün 12:00 Atina'dan bu yana birleşen kod işleri yalnız testler ve GitHub kontrolleriyle ilgili: [#1573](https://github.com/seaevill/Aloni/pull/1573) (12:26; ekran testleri 12 yerine 15 parçada koşuyor, kontroller daha kısa sürüyor), [#1575](https://github.com/seaevill/Aloni/pull/1575) (q-3n), [#1581](https://github.com/seaevill/Aloni/pull/1581) (q-3p) ve [#1578](https://github.com/seaevill/Aloni/pull/1578) (q-3o). Son üçü yalnız test dosyalarını değiştirdi, hiçbir beklenti gevşetilmedi.
+2. **Senin için faydası:** q-3n ve q-3o, GitHub kontrollerinde ara sıra boş yere kırmızı çıkan iki testti; q-3p ise hata olsa bile yeşil kalabilen iki testi düzeltti. Ara sıra düşen başka testler hâlâ var (q-3h maddesi sırada; ayrıca bugün bir kez nedeni bilinmeyen bir sipariş testi düştü).
+3. **Bekleyenler:** [#1577](https://github.com/seaevill/Aloni/pull/1577) (dv-28, renk adlarının sadeleştirilmesi) ekranda bir şey değiştirmiyor; bekçi onayladı, kontroller yeşil, ama ekran işi olduğu için senin onayın olmadan birleşmez. Şu an senin bakmanı bekleyen üç ekran denemesi var (#1428, #1435, #1577); üç sınır olduğu için yeni ekran işi başlamıyor. [#1579](https://github.com/seaevill/Aloni/pull/1579) hata-185'i gösteren, bilerek kırmızı bırakılmış bir test; birleşmez.
+4. **Pencere:** 24 saatlik yoğun çalışma 16:12 Atina'da biter; sonra günde en çok 4 kod işi, zamanlayıcı 3 saatte bir. Sağ kol bu koşuyu bitirince sıradaki koşunun önündeki kilidi kaldırır.
+5. **Senden gereken karar:** (a) #1577 ekranda bir şey değiştirmiyor: birleşsin mi? (b) hata-185 (25 Aralık'tan beri açık): büyük yazı açıkken ya da ekran kısayken yeniden giriş kartı «Κοπή σήμερα»nın üstüne çıksın mı? 29 Aralık 08:05 raporu bu soruya cevabının #1488 ile işleneceğini yazıyordu; o cevap aslında sağ kolun senin «tam yetki» mesajından çıkardığı bir okumaydı, #1488 de birleşmeden kapandı. Yani senden gerçek bir cevap hâlâ yok. (c) Önceki sorular duruyor: #922 → #973 → #1561 sırası, 2000 karakterlik not sınırı, iş kartında «tüm kayıtlar» bağlantısı, gönderilmiş siparişin iptali için ayrı yazı.
+
+PR'lar: 12:00'dan bu yana #1573, #1575, #1581, #1578 birleşti; kayıtlar #1574, #1576, #1582 ve bu PR. Birleşti ≠ canlıda.
+
 ## 2026-12-29 14:08 Atina — yönetici koşusu 20261229-1206
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bugünkü kod işi sınırı dolu (4 / 4), bu yüzden yeni iş başlatılmadı. Bu koşu yalnız günün tasarım incelemesini yaptı (sabahki koşularda açık iş önce geldiği için kalmıştı).
 2. **Senin için faydası:** Dün ve bu sabah birleşen iki ekran değişikliğinin plana uyduğu ayrıca kontrol edildi.
