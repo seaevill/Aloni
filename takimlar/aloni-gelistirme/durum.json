@@ -6813,9 +6813,13 @@
       "onay": "Güvenlik kuralı 2 (bekleme/yeniden giriş uyarısının görünürlüğü); Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam» (hata-170 ile aynı dayanak). Sıra seçimi Bora'ya soruldu (2026-12-25).",
       "sahip": "aloni-gelistirme",
       "tur": "hata",
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
+      "durum": "bora-bekliyor",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2026-12-30",
+        "sonuc": "Kırmızı test hazır (#1579, taslak, BİRLEŞTİRİLMEZ): 320×568 %100, 375×667 ve 320×667 %125; main ebf3e73a’de 3 düşüyor, 91c4363d’de 3 geçiyor (yerel Chromium). Düzeltme Bora’nın 25 Aralık sıra sorusunun cevabını bekliyor; cevap gelince aynı dalda, önizleme olarak.",
+        "pr": 1579
+      }
     },
     {
       "id": "hata-187c",
