@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1540",
-    "sha": "2105bc6ed313a31e3371e8a1ee6ea23dc2d82188",
-    "takim": "aloni-gelistirme (hata-201)",
-    "karar": "ONAY (1. tur, koşullu: e2e 4/8 aynı SHA'da yeniden koşulup yeşil olsun); yeniden koşu yeşil, birleşti (ea896d6b). Sayaca ayrıca eklenen: #1539 ONAY (e738180c). #1541'in 1. turu RED (753c2fef): hata-201 biten başlığı iptalde zaten iptal edilmiş durumu yanlış anlatıyordu; sayaca eklendi."
+    "pr": "1542",
+    "sha": "0e0ae10b865ccff1f566d7dcaa06353baca38674",
+    "takim": "aloni-gelistirme (hata-187d)",
+    "karar": "1. tur RED (8c2ac961): DECISIONS «sayfa açık kaldığı sürece» diyordu, kod biriktirmiyordu. 2. tur ONAY; birleşti (9a2e1a61). Sayaca ayrıca eklenen: #1541 2. tur ONAY (194e2ca0)."
   },
   "denetim_sayaci": {
-    "onay": 625,
-    "red": 118
+    "onay": 627,
+    "red": 119
   }
 }
