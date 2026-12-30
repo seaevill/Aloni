@@ -557,3 +557,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1547) Testte bir hatayı yutan koşulu onaylarken geçici klonda koşulun her yarısını tek tek kaldır ve `&&` yerine `||` koy; her bozuk sürümde en az bir test düşmüyorsa istisna sınanmamıştır.
 - 2026-12-30 (#1548) Bir maddeyi «biten»e taşıyan kayıtta eski başlığın her numaralı parçasının yeni başlıkta nasıl kapandığını tek tek eşle; «önce kapanmıştı» denen parçayı `git log` ve iş akışı dosyasından doğrula.
 - 2026-12-30 (#1549) «Sayfa yeniden açılır» diyen bir kayıtta her yolu sekme değişimi için `App.tsx`'ten de izle: sekme dönüşü tarla sayfasına değil listeye götürebilir, yalnız ekim sayfasından «geri» sayfayı kendisi açar.
+- 2026-12-30 (#1550) Kayıt PR'ında "CI atlandı, check yeşil" cümlesini hangi PR'ın SHA'sına aitse onun check-runs listesinden doğrula; kayıt PR'ının kendi koşusu ayrıdır ve ONAY anında hâlâ sürüyor olabilir.
+- 2026-12-30 (#1551) Cırcır ya da "kayıt ister" kapısını onaylarken yalnız kayıt eşleşmesini değil, karşılaştırmanın dayandığı referansı da değiştirip sına; taban aynı PR'da serbestçe yazılabiliyorsa kapı atlanır.
