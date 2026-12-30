@@ -7,18 +7,6 @@
   "simdi": null,
   "sirada": [
     {
-      "id": "hata-201",
-      "baslik": "[Bayat satırın geri yazılması, tek telefon; bekçi #1538 notu] Πελάτες → müşteri sayfası, sunucu modunda düzeltme/iptal: app/src/ui/Customers.tsx `correct` ve `cancel` yazılacak satırı ekrandaki `orderRows` listesinden alır; liste henüz yeniden okunmadıysa (ör. sipariş bu telefonda çekilen bir senkronla `cancelled` olduysa) satırın tamamı eski `open` durumuyla geri yazılabilir. Düzeltme SQL'siz: satır yazmayla aynı Dexie işleminde depodan okunur ve kontrol onunla yapılır. Önce kırmızı test (satır depoda `cancelled` yapılır, liste yeniden okutulmadan kaydedilir; sonuç satır `cancelled` kalır, ekran mevcut genel hata metnini gösterir). Aynı işte bekçi #1538'in ikinci notu sınanır: ret sonrası açık soru durumu (`act`) temizlenmiyor, aynı anahtarlı yeni kart eski soruyla açılabilir (kod okuması). İki telefondaki durum ev-38'de. Yeni metin yok. ≤450 satır.",
-      "kaynak": "Bekçi #1538 notları; hata-200 (#1538) takım raporu",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri, §9 (tekrar dokunma / offline-tekrar testleri, veri bütünlüğü)",
-      "sahip": "aloni-gelistirme",
-      "tur": "hata",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "bakim-1228b",
       "baslik": "Bakım: main yine kırmızı (47da72b, yalnız kayıt dosyaları değişmişti) — 6 parçaya bölündükten sonra da e2e (shard 3/6) 20 dakikalık iş sınırında iptal oldu (01:10:38Z; 291 testin 266'sı bitmişti, düşen test yok). Aynı kodla af6fd2c'de aynı parça 16 dk 52 sn sürdü; diğer 5 parça 8–14 dk. Kök neden: Playwright parçaları test sayısına göre böler (fullyParallel kapalı → dosya grupları), süreye göre değil; 3. parça, alfabetik sırada art arda gelen ağır büyük-yazı testlerini (hata-181h-*-200, hata-18x; test başına 10–27 sn) topluyor, koşucu hızındaki ±3 dk oynama da sınırı aşırıyor. Düzeltme: e2e parça sayısını 6'dan 8'e çıkar (.github/workflows/ci.yml matrix; bölen strategy.job-total; tests/unit/ci-e2e-shards.test.ts en az 8), böylece parça başına ~210 test. Süre sınırı (20 dk) değişmez — 25 dk sorusu (b) Bora'da. Belgelenmemiş PWTEST_SHARD_WEIGHTS ve fullyParallel değişikliği kullanılmaz. Hiçbir test atlanmaz, gevşetilmez, karantinaya alınmaz; uygulama kodu ve metin değişmez. PR'a önce/sonra parça test sayıları ve süreleri yazılır. hata-182 #1481 bunu bekliyor.",
       "kaynak": "Yönetici 20261228-0305: CI run 52197791187, iş 161412368259 (e2e 3/6, «The operation was canceled» 01:10:38Z). Önceki: bakim-1228 #1484 (3. parça 16:29 ve 16:52, pay 3 dk).",
@@ -6865,7 +6853,7 @@
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "not": "2026-12-29 (yönetici 20261229-0905): ev-64-3 axe color-contrast #1499 cac1f143'te (bildirim CSS'ini değiştiren PR) yine ilk denemede ve retry'da düştü; WebKit'te 40 tekrar + kaydırma taramasında ihlal yok; sonraki dört commit'te geçti. Test artık ihlal eden öğeyi, renkleri ve oranı yazıyor: tekrar düşerse log kanıt verir. Bekçi notu: aynı PR'ın koşularında üç flaky daha (retry'da geçti): dv-31-spray-form.spec.ts:52 ve dl-1-today-sheets-voice.spec.ts:121 (655ff15), hata-181f-field-cards-200.spec.ts:70 (3028722)."
+      "not": "2026-12-29 (yönetici 20261229-0905): ev-64-3 axe color-contrast #1499 cac1f143'te (bildirim CSS'ini değiştiren PR) yine ilk denemede ve retry'da düştü; WebKit'te 40 tekrar + kaydırma taramasında ihlal yok; sonraki dört commit'te geçti. Test artık ihlal eden öğeyi, renkleri ve oranı yazıyor: tekrar düşerse log kanıt verir. Bekçi notu: aynı PR'ın koşularında üç flaky daha (retry'da geçti): dv-31-spray-form.spec.ts:52 ve dl-1-today-sheets-voice.spec.ts:121 (655ff15), hata-181f-field-cards-200.spec.ts:70 (3028722). 2026-12-30 (sağ kol, #1540 CI): app/tests/e2e/hata-194-customer-leave.spec.ts:67 WebKit'te (e2e 4/8, retries: 0) yalnız sayfa hatası listesindeki «ResizeObserver loop completed with undelivered notifications.» yüzünden düştü; veri adımları geçmişti; aynı SHA'da yeniden koşuda geçti. Nedeni bulunmadı; beklenti gevşetilmez."
     },
     {
       "id": "hata-187d",
@@ -7192,6 +7180,11 @@
       "id": "hata-200",
       "baslik": "Πελάτες müşteri sayfası: hiçbir şey yazmayan iptal ya da düzeltme artık «iptal edildi» ya da kasa sayısı metni göstermez, mevcut genel hata metnini gösterir: telefon modunda iptal (satır dosyada yoksa), sunucu modunda `open` olmayan siparişte düzeltme, telefon modunda düzeltme (`reason: 'missing'`). Başka yerde iptal edilmiş sipariş yine «iptal edildi» sayılır. Satır listeden kaybolursa hata metni listenin altında çıkar. Yeni metin yok.",
       "pr": 1538
+    },
+    {
+      "id": "hata-201",
+      "baslik": "Πελάτες müşteri sayfası, sunucu modunda düzeltme/iptal: yazılacak satır ekran listesinden değil, yazmayla aynı Dexie işleminde depodan okunur (`putFromStored`); depoda `cancelled` ya da `sent` olmuş sipariş bayat satırla geri yazılmaz, mevcut genel hata metni gösterilir; iptal, depodaki güncel kasa sayısını korur. Telefon modunda satırı kaybolan açık soru temizlenir. Depodaki satırda `deleted_at` kontrol edilmiyor (önceden de; bilinen boşluk). İki telefondaki durum ev-38'de. Yeni metin yok.",
+      "pr": 1540
     }
   ],
   "bekleyen_kararlar": [
