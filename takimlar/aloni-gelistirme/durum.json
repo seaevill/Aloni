@@ -3928,7 +3928,7 @@
         "sonuc": "PR #1561 (head 202cf171) hazır, BİRLEŞTİRİLMEDİ, hiçbir yere uygulanmadı. supabase/migrations/0045_worker_observation.sql en yeni `apply_one` gövdesini yerinde yamalar (md5 koruması: yalnız 0012 ya da 0044 gövdesini kabul eder); yalnız `observations` için düz insert, yalnız `observations_pkey` tekrarı yutulur; işçiye okuma hakkı verilmedi. Kırmızı→yeşil yerel PostgreSQL 16'da gerçek authenticated rollerle; #922 + #973 ile geçici birleştirmede de geçiyor. Bekçi ONAY (202cf171), CI yeşil, Codex «no major issues». Birleştirme sırası: #922 (0043) → #973 (0044) → #1561 (0045); boşluk varken migrate iş akışının guard'ı durur. Birleştiren ve yükleyen Bora. Yüklemeden önce: PR açıklamasındaki yükleme sonrası doğrulama sorgusu RUNBOOK'a taşınmalı (bekçi #1561 notu 2). Eski reddedilmiş gözlemler hata-126.",
         "pr": 1561
       },
-      "not": "SQL sırası (Bora «birer birer»): #922 (0043) ve ev-38 (0044) Bora'nın birleştirmesini bekliyor; bu iş onlardan sonra gelir, numarası o zaman verilir. Kırmızı test SQL dosyasından önce yazılır ve PR'a girer. · 2026-12-03 (kanıt sonrası): migration EN YENİ apply_one tanımından türetilir (0043/#922 ve 0044/#973 dalı; ev-38 `conflict:` 40001 dahil), search_path «public, private» korunur, apply_one için kendi md5/prosecdef/proconfig tanım koruması eklenir (0037'nin koruması apply_one'ı kapsamıyor). Dalın kırmızı testi PR'a girer. Reddedilmiş eski gözlemlerin yeniden gönderilmesi hata-126.",
+      "not": "SQL sırası (Bora «birer birer»): #922 (0043) ve ev-38 (0044) Bora'nın birleştirmesini bekliyor; bu iş onlardan sonra gelir; numarası 0045 olarak verildi (#1561, 2026-12-30). Kırmızı test SQL dosyasından önce yazılır ve PR'a girer. · 2026-12-03 (kanıt sonrası): migration EN YENİ apply_one tanımından türetilir (0043/#922 ve 0044/#973 dalı; ev-38 `conflict:` 40001 dahil), search_path «public, private» korunur, apply_one için kendi md5/prosecdef/proconfig tanım koruması eklenir (0037'nin koruması apply_one'ı kapsamıyor). Dalın kırmızı testi PR'a girer. Reddedilmiş eski gözlemlerin yeniden gönderilmesi hata-126.",
       "gosterim": false
     },
     {
@@ -6843,6 +6843,18 @@
       }
     },
     {
+      "id": "dok-1230d",
+      "baslik": "[Belge, bekçi #1564 notları; Bora 0045'i yüklemeden önce] RUNBOOK.md §19: (1) 0045 yüklendikten sonra `worker_observations` 0'dan büyük olması, daha önce reddedilmiş eski gözlemlerin geldiğini göstermez (bunlar hata-126 ile ayrıca gönderilir); «normaldir» maddesine de «işçi telefonlarında uygulamayı silme» uyarısı eklenir. (2) «Neden» paragrafındaki «Düzeltme yeni bir SQL dosyası ister … sıraya girer» cümlesi 0045 yüklendikten sonra eskimiş okunur; koşula bağlanır. Yalnız RUNBOOK §19 metni; sorgular değişmez.",
+      "kaynak": "Bekçi #1564 notları",
+      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri; CLAUDE.md «Claude writes the read-only SQL into RUNBOOK.md»",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
       "id": "q-3h",
       "baslik": "[Test güvenilirliği] app/tests/e2e/worker-sheet-guard.spec.ts:65 (satır 82, `sheet-notices` bulunamadı): #1452'de (ürün kodu içermeyen kayıt PR'ı) ilk denemede ve retry'da düştü; aynı parça main f9e9f439 ve 485ca4a3'te yeşildi. Nedenini bul; hiçbir beklentiyi gevşetme, atlama/karantina yok. Ayrı gözlem (2026-12-26, #1458, kodsuz kayıt PR'ı): app/tests/e2e/ev-64-3-job-form.spec.ts:40 (satır 52) axe `color-contrast` hatası ilk denemede ve retry'da düştü; o anda «Ο εργάτης αποθηκεύτηκε» bildirimi açıktı (neden doğrulanmadı); aynı SHA'da yeniden koşuda geçti, main dbd8a722'de yeşildi. Aynı işte nedenini bul ya da ayrı madde aç.",
       "kaynak": "q-3f'den ayrıldı (2026-12-26)",
@@ -7202,6 +7214,16 @@
       "id": "q-3l",
       "baslik": "Test güvenilirliği: tomorrow-sheet.spec.ts:6'daki 55.99993896484375 < 56 düşüşünün kök nedeni, ayrıntı penceresi (.m-sheet) 280 ms kayarken yapılan ölçümdü (`.btn` min-height 56px, border-box; düğme gerçekte kısa değil). Yalnız test değişti: helpers/settle.ts `boxAtRest` (eleman ya da üstlerindeki animasyon bitince ölçer, test süresiyle sınırlı); eşik tam 56, önceki `56 - 0.1` payları kaldırıldı (dv-24, rk-1); penceredeki diğer 56 px ölçümleri (dv-34, account-delete, quick-add, live-invite) aynı yardımcıya alındı; rest-box.spec.ts kayan 56 px düğmeyi 56, 55.9375 px düğmeyi kısa okur. Ürün kodu ve CSS değişmedi. Kök neden Chromium'da ölçüldü; WebKit kanıtı yeşil CI. Başka dosyalarda çıplak `boundingBox` 56 ölçümleri duruyor (ör. crop-page-2.spec.ts).",
       "pr": 1559
+    },
+    {
+      "id": "dok-1230b",
+      "baslik": "RUNBOOK.md §19'a «0045 yüklendikten sonra kontrol» alt başlığı: salt okunur `select prosrc like '%observations_pkey%' from pg_proc where oid = 'public.apply_one(jsonb)'::regprocedure;` → `t` gelmeli; `f` ya da hata gelirse Bora başka bir şey yapmadan sonucu gönderir. Bekçi yerel PostgreSQL'de 0042, 0043 ve 0044 sonrası `f`, 0045 sonrası `t` doğruladı. §19'daki bir cümleye (#1561, 0045) eklendi. Kaynak: bekçi #1561 notu 2.",
+      "pr": 1563
+    },
+    {
+      "id": "dok-1230c",
+      "baslik": "RUNBOOK.md §19 metni 0045 yüklendikten sonra da doğru kalsın: «Neden» cümlesi ve «`worker_observations` 0'dan büyük → beklenmedik» maddesi «0045 yüklenmeden önce» koşuluna bağlandı (sonrasında 0'dan büyük olması beklenir); kontrol sorgusu `t` verirse «başka bir şey yapma» eklendi. Sorgular değişmedi. Kaynak: bekçi #1563 notu.",
+      "pr": 1564
     }
   ],
   "bekleyen_kararlar": [

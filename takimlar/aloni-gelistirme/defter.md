@@ -473,3 +473,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 · bakim-sb3 (#1557) · JSON'dan okunan sınırı karşılaştırmadan önce sonlu sayı mı diye sına: silinen anahtar ya da metin karşılaştırmayı sessizce yanlış yapar; korumanın testine "anahtarı sil" denemesini de koy.
 - 2026-12-30 · q-3l (#1559) · «55.9999 px» alt piksel payı isteği değil, erken ölçümdür: pencere (.m-sheet) kayarken kutu float32 koordinatlarından okunur; dokunma hedefini «boxAtRest» ile durunca ölç, eşiği gevşetme.
 - 2026-12-30 · hata-90 (#1561) · Açık PR'ların da yeniden tanımladığı bir fonksiyonu düzeltirken gövdeyi kopyalama: bilinen md5'leri şart koşup tek satırı yamala ve açık PR'larla geçici birleştirmede run.sh koştur.
+- 2026-12-30 · dok-1230b (#1563) · RUNBOOK'a fonksiyon kontrol sorgusu yazarken `proname` yerine `'public.ad(tipler)'::regprocedure` ile daralt ve sorguyu atılabilir veritabanında geçişten önce (`f`) ve sonra (`t`) çalıştır.
+- 2026-12-30 · dok-1230c (#1564) · RUNBOOK'a «beklenmedik» ya da «sana gelmez» gibi bugünkü duruma dayanan cümle yazarken hangi SQL dosyasından önce geçerli olduğunu da yaz; düzeltme yüklenince cümle yanlışa döner.
