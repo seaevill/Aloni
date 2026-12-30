@@ -7246,7 +7246,7 @@
     },
     {
       "id": "q-3o",
-      "baslik": "[Test güvenilirliği] hata-181f-field-cards-200.spec.ts satır 70'teki testin 180 sn zaman aşımı: test, tarla sayfasındaki ekim ve zaman çizgisi çizilmeden «Sulama» düğmesine basıyordu; düğme basış sırasında kayınca tıklama olmuyor, form açılmıyordu (CI sayfa görüntülerinde düğme `[active]`, form yok). Test artık içeriği bekliyor ve `tapSettled` ile basıyor; yalnız test dosyası değişti, beklenti ya da süre gevşetilmedi. Bekçi `plantings` okumasını basışa kadar tutarak eski testi 6/6 düşürdü, yenisi 13/13 geçti. Kalan küçük yarış: `before` sayımı kartın kendi okumasını beklemiyor; CI'da görülmedi (bekçi #1578).",
+      "baslik": "[Test güvenilirliği] hata-181f-field-cards-200.spec.ts satır 70'teki testin 180 sn zaman aşımı: test, tarla sayfasındaki ekim ve zaman çizgisi çizilmeden «Sulama» düğmesine basıyordu; düğme basış sırasında kayınca tıklama olmuyor, form açılmıyordu (CI sayfa görüntülerinde düğme `[active]`, form yok). Test artık içeriği bekliyor ve `tapSettled` ile basıyor; yalnız test dosyası değişti, beklenti ya da süre gevşetilmedi. Bekçi `plantings` okumasını basışa kadar tutup basışı 300 ms sürdürerek (ikisi de yapay) eski testi 6/6 düşürdü, yenisi 13/13 geçti. Kalan küçük yarış: `before` sayımı kartın kendi okumasını beklemiyor; CI'da görülmedi (bekçi #1578).",
       "pr": 1578
     },
     {
