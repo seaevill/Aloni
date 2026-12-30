@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-30",
   "son_denetim": {
-    "pr": "1542",
-    "sha": "0e0ae10b865ccff1f566d7dcaa06353baca38674",
-    "takim": "aloni-gelistirme (hata-187d)",
-    "karar": "1. tur RED (8c2ac961): DECISIONS «sayfa açık kaldığı sürece» diyordu, kod biriktirmiyordu. 2. tur ONAY; birleşti (9a2e1a61). Sayaca ayrıca eklenen: #1541 2. tur ONAY (194e2ca0). #1543 iki turda RED aldı ve kapandı (9c5213ce: «5 gün» yerine «5 kayıt», kaynaksız `crop` ayrıntısı; 38bc73df: «Χρονολόγιο»nun 20 olay sınırı yazılmamıştı); ikisi de sayaca eklendi."
+    "pr": "1545",
+    "sha": "d3d87425899eaa8bdb1d9e7e08a395e11ae6ccd6",
+    "takim": "aloni-gelistirme (q-3h, kısmi)",
+    "karar": "ONAY (1. tur); birleşti (4f8d0942). Sayaca ayrıca eklenen: #1544 ONAY (c24700d1)."
   },
   "denetim_sayaci": {
-    "onay": 627,
+    "onay": 629,
     "red": 121
   }
 }
