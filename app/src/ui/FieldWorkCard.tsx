@@ -27,25 +27,29 @@ export function FieldWorkCard({ parcelId, days, onChange }: { parcelId: string; 
   const farm = activeFarm.value; const today = athensToday(new Date()) ?? '1970-01-01';
   const [all, setAll] = useState<Work[]>([]); const [kind, setKind] = useState<'fertilise' | 'irrigate'>(); const [bad, setBad] = useState(false);
   const [day, setDay] = useState(today); const [nForm, setNForm] = useState(''); const [nKg, setNKg] = useState(''); const [minutes, setMinutes] = useState(''); const [m3, setM3] = useState('');
+  const [kept, setKept] = useState<readonly string[]>([]);   // hata-187d: the id(s) of the record just saved or brought back
   const load = async () => { const stored = await loadWork(db, farm); setAll(stored); onChange?.(stored); };
   useEffect(() => { void load(); }, [farm, dataVersion.value]);
   // hata-143l: once the write has landed a refused RE-READ is not «failed» (a retry would add a second record with a new id): show what was stored, the records we had plus / minus this one
   const reloadAfter = async (shown: (cur: Work[]) => Work[]) => { try { await load(); } catch { const next = shown(all); setAll(next); onChange?.(next); } };
-  // hata-187b: `all` is in entry order; within one day the last entry is shown first (just saved, or brought back by «Αναίρεση», is never behind the 5)
-  const mine = all.filter((w) => w.parcel_id === parcelId).reverse().sort((a, b) => b.day.localeCompare(a.day)).slice(0, MAX_SHOWN);
+  // hata-187b: `all` is in entry order; newest day first, and within one day the last entry first
+  const sorted = all.filter((w) => w.parcel_id === parcelId).reverse().sort((a, b) => b.day.localeCompare(a.day));
+  // hata-187d: the record just saved, or brought back by «Αναίρεση», takes the last of the 5 places when its day is older than those (it looked lost); only while this page stays open
+  const late = sorted.slice(MAX_SHOWN).find((w) => kept.includes(w.id));
+  const mine = late ? [...sorted.slice(0, MAX_SHOWN - 1), late] : sorted.slice(0, MAX_SHOWN);
   const open = (k: 'fertilise' | 'irrigate') => { setKind(k); setBad(false); setDay(today); setNForm(''); setNKg(''); setMinutes(''); setM3(''); };
   const save = async () => {
     if (kind === undefined) return;
     let rec: Work;
     try { rec = await addWork(db, farm, { parcel_id: parcelId, kind, day, n_form: nForm, n_kg_per_str: nKg, minutes, m3 }, crypto.randomUUID(), today, snapshotOf(days, day)); } catch (e) { if (e instanceof InvalidInput) { setBad(true); return; } throw e; }   // only a typed value that is not acceptable is the field hint
-    setBad(false); setKind(undefined);
+    setBad(false); setKind(undefined); setKept([rec.id]);
     await reloadAfter((cur) => [...cur, rec]);
   };
   // hata-186: undo instead of a confirm dialog; dataVersion also reaches a card opened again within the 5 s
   const remove = async (w: Work) => {
     await removeWork(db, farm, w.id);
     const restoreId = crypto.randomUUID();
-    showUndo(t('ui.removed'), async () => { await restoreWork(db, farm, w, restoreId); dataVersion.value++; });
+    showUndo(t('ui.removed'), async () => { await restoreWork(db, farm, w, restoreId); setKept([w.id, restoreId]); dataVersion.value++; });   // phone record: same id; server: the new row
     await reloadAfter((cur) => cur.filter((x) => x.id !== w.id));
   };
   const errorText = t(kind === 'fertilise' ? 'ui.work.err.fertilise' : 'ui.work.err.irrigate');
