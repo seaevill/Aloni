@@ -561,3 +561,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1551) Cırcır ya da "kayıt ister" kapısını onaylarken yalnız kayıt eşleşmesini değil, karşılaştırmanın dayandığı referansı da değiştirip sına; taban aynı PR'da serbestçe yazılabiliyorsa kapı atlanır.
 - 2026-12-30 (#1553) Kayıttaki «altı yükseltme kurala uyuyor» gibi bir sayıyı fixture dosyasından anahtar anahtar say ve her anahtarı DECISIONS'taki «eski → yeni» satırıyla eşle; PR metnindeki tabloya güvenme.
 - 2026-12-30 (#1552) İş metnindeki hata iletisi listesi genişletildiyse, yeni iletiyi koşucunun kaynağından (kapatma gerekçesi) doğrula ve o seçeneği silince gerçek tarayıcı testinin düştüğünü gör; gerekliliği kanıtlanmayan istisna genişletmedir.
+- 2026-12-30 (#1554) Kayıttaki «seçenek silinince test düşüyor» cümlesini geçici klonda o seçeneği silip bir kez koştur; WebKit yoksa kurulu Chromium'un yolunu geçici bir Playwright ayarıyla ver.
+- 2026-12-30 (#1555) «Değer yükseltilirse kayıt ister» korumasını yalnız büyük değerle sınama; anahtarı sil ve sayıyı metne çevir, `undefined` ya da metinle yapılan aritmetik sınırı sessizce kaldırabilir.
