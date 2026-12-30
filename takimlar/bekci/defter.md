@@ -546,3 +546,8 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-29 (#1539) "Bayat ekran satırı geri yazılıyor" maddesini kuyruğa alırken her yazan eylemi (düzeltme, iptal) için depoda hangi değişikliğin ezileceğini ayrı yaz; tek senaryolu kırmızı test öbür yolu sınamadan bırakır.
 - 2026-12-30 (#1540) Yerel testler yeşil olsa da karardan önce CI parçalarının bitmesini bekle ve kırmızı parçanın günlüğünü oku; yerel Chromium sonucu WebKit CI'nın yerini tutmaz.
 - 2026-12-30 (#1541) Kayıt başlığında "A ya da B durumunda hata gösterilir" gibi birleştirilmiş cümleyi her eylem ve durum çifti için testlerle tek tek karşılaştır; "zaten yapılmış" dalı çoğu zaman hata değil başarı der.
+- 2026-12-30 (#1541, 2. tur) RED sonrası kayıt düzeltmesini onaylamadan önce yeni başlığın her cümlesini bir test satırına bağla ve sayaç ile son_denetim metnini PR açıklamasıyla karşılaştır.
+- 2026-12-30 (#1542) "Sayfa açık kaldığı sürece görünür" diyen düzeltmeyi tek kayıtla sınama; aynı sayfada ikinci bir kayıt ve geri alma yap, tek yuvalık "son kaydedilen" durumu öncekini sessizce düşürür.
+- 2026-12-30 (#1542, 2. tur) «Sayfa açık kaldığı sürece» diyen bir düzeltmeyi tek kayıtla değil art arda iki kayıt, geri alma ve aynı alanın alt sayfasına girip dönme ile sına; bileşenin ne zaman yeniden kurulduğu, sözün gerçek sınırını belirler.
+- 2026-12-30 (#1543) Kayıt cümlesindeki sayının birimini (kayıt mı, gün mü) koddaki sınırla karşılaştır; DECISIONS'tan kopyalanan ifade de yanlış olabilir.
+- 2026-12-30 (#1543, 2. tur) «Kayıt X'te durur» cümlesini onaylamadan önce X ekranının kendi satır sınırını koddan oku; sınırlı bir listede «durur» demek yalnız o sınır kadar doğrudur.
