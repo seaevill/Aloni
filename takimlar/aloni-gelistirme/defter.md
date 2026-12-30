@@ -476,3 +476,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 · dok-1230b (#1563) · RUNBOOK'a fonksiyon kontrol sorgusu yazarken `proname` yerine `'public.ad(tipler)'::regprocedure` ile daralt ve sorguyu atılabilir veritabanında geçişten önce (`f`) ve sonra (`t`) çalıştır.
 - 2026-12-30 · dok-1230c (#1564) · RUNBOOK'a «beklenmedik» ya da «sana gelmez» gibi bugünkü duruma dayanan cümle yazarken hangi SQL dosyasından önce geçerli olduğunu da yaz; düzeltme yüklenince cümle yanlışa döner.
 - 2026-12-30 · dok-1230d (#1566) · RUNBOOK'a «yüklendikten sonra normaldir» yazarken o sayının neyi kanıtlamadığını da aynı maddede söyle ve aynı bölümdeki «henüz yüklenmedi» cümlelerini koşula bağla.
+- 2026-12-30 · q-3m (#1569) · Erken ölçüm yalnız kayan pencerede olmaz: az önce basılmış düğme de bırakma geçişiyle küçük okunur; boyutu eşiğe eşit olan düğmeyi tıkladıktan sonra `boxAtRest` ile ölç.
