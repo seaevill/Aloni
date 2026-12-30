@@ -6844,18 +6844,6 @@
       }
     },
     {
-      "id": "bakim-sb3",
-      "baslik": "[Test güvencesi, bekçi #1555 notu] app/tests/helpers/budget-base.ts `need`, head değeri `undefined` ise döner: bütçe dosyasından tolerans anahtarını (`tolerance`, `scrollTolerance`) silmek korumaya takılmıyor; bu durumda ekran yüksekliği denetimi (screen-budget.ts) hiçbir boyut aşımını, dokunuş bütçesi denetimi (tap-budget.ts) ise yalnız `scrollPx` aşımlarını bildirmiyor; sayım anahtarları yine kesin karşılaştırılıyor (bekçi #1556 denemesi; iki tolerans anahtarı da silinmiş halde app testleri yeşil kaldı). Değeri metin yapmak (ör. \"0.01\") da aritmetikte sınırı bozabilir (kod okuması). Önce kırmızı test. Düzeltme: tabanda sayı olan tolerans (ve bütçe/taban değerleri) head'de de sonlu bir sayı olmak zorunda; geçersiz toleransta denetim sessiz geçmez. Hiçbir bütçe gevşetilmez. ≤450 satır.",
-      "kaynak": "Bekçi #1555 notu",
-      "onay": "Bora 2026-12-29 (emir): ALONI 24 saat yoğun ürün geliştirme emri (test güvenilirliği)",
-      "sahip": "aloni-gelistirme",
-      "tur": "bakim",
-      "gosterim": false,
-      "durum": "sirada",
-      "deneme": 0,
-      "son_deneme": null
-    },
-    {
       "id": "q-3l",
       "baslik": "[Test güvenilirliği] app/tests/e2e/tomorrow-sheet.spec.ts:6 «tomorrow-copy» düğmesinin yüksekliğini `toBeGreaterThanOrEqual(56)` ile ölçer; CI'da (WebKit) iki kez ölçüm 55.99993896484375 çıktı ve test düştü (#1554 e2e 7/8, ilk deneme ve tekrar; #1545'te de bir kez). Önce nedeni bul (alt piksel yuvarlama mı, gerçek 56 px altı mı); düzeltme ürünün 56 px dokunma hedefini gerçekten sağladığını kanıtlamalı. Ölçüme pay eklemek gevşetme sayılabilir: gerekçesi yazılır, kararı bekçi verir. Test atlanmaz, karantinaya alınmaz. İpucu (bekçi #1556): dv-24-cut-to-harvest.spec.ts:62 ve rk-1-cut-sheet-harvest.spec.ts:36 aynı kayan nokta farkı için `56 - 0.1` kullanıyor.",
       "kaynak": "#1554 CI (run 52683358037, job 163042745547); bekçi #1545 notu",
@@ -7217,6 +7205,11 @@
       "id": "bakim-sb2",
       "baslik": "Test güvencesi: ekran yüksekliği ve dokunuş bütçelerinde taban, bütçe ya da tolerans birleşme tabanındakinden yüksekse DECISIONS.md'de tabanda bulunmayan yeni bir «<anahtar> <eski> → <yeni>» satırı zorunlu (app/tests/helpers/budget-base.ts); daha önce kayda geçmiş bir değere yeniden yükseltme de yakalanır. CI'da taban `HEAD^1` (okunamazsa kırmızı; `static` işine `fetch-depth: 2` eklendi), yerel tam klonda merge-base, yerel sığ klonda görünür atlama. Mevcut tabanlar yeni kuraldan geçiyor; DECISIONS'a tarihli bir satır eklendi. Bilinen sınırlar: silinip sonra daha yüksek eklenen anahtar; first-load-budget.json kapsam dışı; korumayı ya da ci.yml'i değiştiren bir PR yalnız incelemeyle yakalanır; tolerans anahtarının silinmesi (bakim-sb3).",
       "pr": 1555
+    },
+    {
+      "id": "bakim-sb3",
+      "baslik": "Test güvencesi: bütçe korumalarında tolerans, taban, bütçe ve ölçülen değer sonlu ve 0 ya da üstü bir sayı olmalı (eksik, metin, null, NaN, Infinity, negatif bildirilir; app/tests/helpers/amount.ts); tabanda bulunan tolerans silinemez; tap-budgets.json'dan `scrollTolerance` silinmesini yakalayan test eklendi. Hiçbir bütçe, taban ya da tolerans değeri değişmedi; DECISIONS'a tarihli bir satır eklendi. Bilinen sınırlar: bütçe ya da taban anahtarı bölümüyle birlikte silinebilir (e2e «no entry» / «no budget for» ile kırmızı); CI bütçeleri yalnız WebKit'te ölçtüğü için Chromium bölümünün silinmesi CI'da yeşil kalır; silinip sonra daha yüksek eklenen anahtar için kayıt istenmez.",
+      "pr": 1557
     }
   ],
   "bekleyen_kararlar": [

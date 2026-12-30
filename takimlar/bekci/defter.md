@@ -564,3 +564,5 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-30 (#1554) Kayıttaki «seçenek silinince test düşüyor» cümlesini geçici klonda o seçeneği silip bir kez koştur; WebKit yoksa kurulu Chromium'un yolunu geçici bir Playwright ayarıyla ver.
 - 2026-12-30 (#1555) «Değer yükseltilirse kayıt ister» korumasını yalnız büyük değerle sınama; anahtarı sil ve sayıyı metne çevir, `undefined` ya da metinle yapılan aritmetik sınırı sessizce kaldırabilir.
 - 2026-12-30 (#1556) Kuyruk maddesine bekçi yorumundan davranış cümlesi aktarırken onu her yardımcıda ayrı ayrı çalıştır; «hiçbir aşım bildirilmiyor» gibi genellemeler toleransın yalnız bazı anahtarlarda kullanıldığı yerde yanlıştır.
+- 2026-12-30 (#1556, 2. tur) «Koruma bunu yakalamıyor» diyen kuyruk maddesini onaylarken yalnız vitest'e bakma; aynı silmeyi e2e'deki kaçma testiyle de dene ve «testler yeşil» cümlesinde hangi koşucunun koştuğunu yaz.
+- 2026-12-30 (#1557) Bütçe korumasında 'anahtar bölümüyle silinebilir' istisnasını onaylarken silmeyi yalnız birim testiyle değil e2e ile de dene, ve CI'da koşmayan tarayıcının bölümünü hangi kapının koruduğunu ayrıca yaz.
