@@ -15,6 +15,20 @@ describe('screen-height ratchet (dv-1)', () => {
     expect(overBudget({}, { 'a.top': 10 }, 0.02)).toHaveLength(1);
     expect(overBudget({ 'a.top': 10, 'b.top': 5 }, { 'a.top': 10 }, 0.02)).toHaveLength(1);
   });
+  const BROKEN: [string, unknown][] = [['missing', undefined], ['text', '0.01'], ['null', null], ['NaN', NaN], ['Infinity', Infinity], ['negative', -0.01]];
+  it.each(BROKEN)('escape (bakim-sb3): a tolerance that is %s is reported, never a silent pass', (_, v) => {
+    expect(overBudget({ 'a.height': 99999 }, { 'a.height': 1000 }, v as number)).not.toEqual([]);
+    expect(overBudget({ 'a.height': 1000 }, { 'a.height': 1000 }, v as number)).not.toEqual([]);
+    expect(raisedWithoutDecision({ ...file, tolerance: v as number }, decisions)).toHaveLength(1);
+  });
+  it.each(BROKEN)('escape (bakim-sb3): a budget or a measured value that is %s is reported', (_, v) => {
+    const n = v as number;
+    expect(overBudget({ 'a.height': 99999 }, { 'a.height': n }, 0.02)).not.toEqual([]);
+    expect(overBudget({ 'a.height': n }, { 'a.height': 1000 }, 0.02)).toHaveLength(1);
+    if (v !== undefined) for (const [baseline, budget] of [[n, 100], [100, n]] as const) {
+      expect(raisedWithoutDecision({ viewport: '', tolerance: 0.02, browsers: { x: { baseline: { 'a.height': baseline }, budget: { 'a.height': budget } } } }, '| screen-heights: a.height |')).not.toEqual([]);
+    }
+  });
   it('a budget above its baseline needs a DECISIONS line', () => {
     expect(raisedWithoutDecision({ viewport: '', tolerance: 0.02, browsers: { x: { baseline: { 'a.height': 100 }, budget: { 'a.height': 101 } } } }, '')).toHaveLength(1);
     expect(raisedWithoutDecision({ viewport: '', tolerance: 0.02, browsers: { x: { baseline: { 'a.height': 100 }, budget: { 'a.height': 101 } } } }, '| screen-heights: a.height 100 → 101 |')).toEqual([]);
