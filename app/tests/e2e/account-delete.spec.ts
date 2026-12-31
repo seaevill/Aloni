@@ -2,6 +2,7 @@ import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { boxAtRest } from './helpers/settle';
+import { openInfo } from './helpers/info';
 
 // E7 «Διαγραφή λογαριασμού»: what happens when a worker or the owner leaves, in plain words; and the one thing that can be done today — deleting the data on THIS phone —
 // which stays shut until a fresh backup exists AND the farm name is typed. The photo note is in the privacy text. The Demo farm has nothing to delete.
@@ -52,7 +53,7 @@ test('the Demo farm has nothing to delete and says so', async ({ page }) => {
   await page.getByTestId('empty-state').locator('button').nth(1).click();
   await expect(page.getByTestId('demo-banner')).toBeVisible();      // hata-115: the Demo load has finished (a farm switch closes an open sheet and rebuilds the screen)
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-info').click();
+  await openInfo(page);
   await page.getByTestId('account-open').click();
   await expect(page.getByTestId('account-demo')).toContainText('φανταστικά');
   await expect(page.getByTestId('account-wipe')).toHaveCount(0);
