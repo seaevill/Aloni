@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { REFUSE_WRITE, refuseWrite, rowsOf } from './helpers/refuse-write';
+import { openInfo } from './helpers/info';
 
 // hata-143l (part 1): three small owner flows whose write could be refused without a word. A refusal now says «Κάτι πήγε στραβά. Δοκιμάστε ξανά.» where the person is looking; nothing changes; the next tap works.
 //   «Το αποθήκευσα» (BackupConfirm): the backup time is not written → the dialog stays, now with the message.
@@ -20,7 +21,7 @@ const setting = async (page: Page, key: string) => (await rowsOf<{ key: string; 
 
 async function openAccount(page: Page) {
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-info').click();
+  await openInfo(page);
   await page.getByTestId('account-open').click();
   return page.getByTestId('sheet-account');
 }

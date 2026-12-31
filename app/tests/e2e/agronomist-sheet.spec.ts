@@ -1,6 +1,7 @@
 import { expect, test } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
+import { openInfo } from './helpers/info';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -9,7 +10,7 @@ test('the agronomist sheet lists empty boxes and an empty label row for an unsig
   await iphone(page);
   await setup(page, false);                                   // a real farm: Kocide 2000 on Σπανάκι with a complete label that nobody has signed
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-info').click();
+  await openInfo(page);
   await page.getByTestId('agsheet-open').click();
   const sheet = page.getByTestId('agsheet-page');
   await expect(sheet).toBeVisible();
