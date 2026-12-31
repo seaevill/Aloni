@@ -10,17 +10,19 @@ import { REFUSE_READ, isInjectedRefusal, refuseRead } from './helpers/refuse-rea
 test.describe.configure({ retries: 0 });
 test.use({ viewport: { width: 375, height: 812 }, serviceWorkers: 'block' });
 
-// `__noList`: every read of the order list is refused. `__noRow`: the READ-BACK of one stored order is refused (hata-201: the read inside the write's own read-write transaction stays open). `__twist` ([field, value]): the next order write stores that field differently from what the app sent, so the row read back is not this change.
+// `__noList`: every read of the order list is refused (each refusal is counted in `window.__listRefused`). `__noRow`: the READ-BACK of one stored order is refused (hata-201: the read inside the write's own read-write transaction stays open). `__twist` ([field, value]): the next order write stores that field differently from what the app sent, so the row read back is not this change.
 const ORDERS_HOOKS = `(() => {
   const get = IDBObjectStore.prototype.get;
   IDBObjectStore.prototype.get = function () { if (this.name === 'customer_orders' && this.transaction.mode === 'readonly' && sessionStorage.getItem('__noRow')) throw new DOMException('read refused by the test', 'UnknownError'); return get.apply(this, arguments); };
   for (const [proto, m] of [[IDBObjectStore.prototype, 'getAll'], [IDBObjectStore.prototype, 'openCursor'], [IDBIndex.prototype, 'getAll'], [IDBIndex.prototype, 'openCursor']]) {
-    const orig = proto[m]; proto[m] = function () { if ((this.objectStore ?? this).name === 'customer_orders' && sessionStorage.getItem('__noList')) throw new DOMException('read refused by the test', 'UnknownError'); return orig.apply(this, arguments); };
+    const orig = proto[m]; proto[m] = function () { if ((this.objectStore ?? this).name === 'customer_orders' && sessionStorage.getItem('__noList')) { window.__listRefused = (window.__listRefused || 0) + 1; throw new DOMException('read refused by the test', 'UnknownError'); } return orig.apply(this, arguments); };
   }
   const put = IDBObjectStore.prototype.put;
   IDBObjectStore.prototype.put = function (value, ...rest) { const t = JSON.parse(sessionStorage.getItem('__twist') || 'null'); return put.call(this, t && this.name === 'customer_orders' ? { ...value, [t[0]]: t[1] } : value, ...rest); };
 })();`;
 const flag = (page: Page, name: string, value: string | undefined): Promise<void> => page.evaluate(([n, v]) => (v === undefined ? sessionStorage.removeItem(n as string) : sessionStorage.setItem(n as string, v)), [name, value] as const);
+
+const refusedReads = (page: Page): Promise<number> => page.evaluate(() => (window as unknown as { __listRefused?: number }).__listRefused ?? 0);
 
 type Order = Record<string, unknown> & { id: string; crates_str: string; status: string };
 const orders = (page: Page): Promise<Order[]> => rowsOf<Order>(page, 'customer_orders');
@@ -148,8 +150,11 @@ test('order list unreadable, leave the page, the same order typed again -> no se
   await flag(page, '__noList', '1');
   await reenter();
   await expect(page.getByTestId('orders-list-failed')).toBeVisible();
+  const refusedBefore = await refusedReads(page);
   await type(); await tap();
   await expect(page.getByTestId('save-failed')).toBeVisible();
+  // q-3q: that tap makes TWO reads of the list, the tap's own read-back and the screen's re-read, which starts a frame or more later. Lifting the refusal before the second one let it succeed: the list showed by itself and the next tap wrote a second order.
+  await expect.poll(async () => (await refusedReads(page)) - refusedBefore).toBeGreaterThanOrEqual(2);
   await expect(page.getByTestId('order-saved')).toHaveCount(0);
   await expect(page.getByTestId('order-crates')).toHaveValue('12');
   await flag(page, '__noList', undefined);
