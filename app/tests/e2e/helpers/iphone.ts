@@ -17,11 +17,15 @@ const RO_PROBE = `(() => {
   const tick = () => { frame++; requestAnimationFrame(tick); }; requestAnimationFrame(tick);
   const desc = (e) => { if (!e || !e.tagName) return String(e); let d = 0; for (let p = e; p; p = p.parentElement) d++; const id = e.getAttribute('data-testid'); return e.tagName.toLowerCase() + (id ? '[' + id + ']' : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ').join('.') : '') + ' d=' + d + (e.isConnected ? '' : ' DETACHED'); };
   const size = (e) => e.offsetWidth + 'x' + e.offsetHeight + '/' + e.clientWidth + 'x' + e.clientHeight;
-  const note = (s) => { log.push(frame + ' ' + Math.round(performance.now()) + ' ' + (delivering ? '(in ' + delivering + ') ' : '') + s); if (log.length > 60) log.shift(); };
+  const note = (s) => { log.push(frame + ' ' + Math.round(performance.now()) + ' ' + (delivering ? '(in ' + delivering + ') ' : '') + s); if (log.length > 90) log.shift(); };
+  const snap = () => { const m = new Map(); for (const e of document.body ? document.body.querySelectorAll('*') : []) m.set(e, e.offsetHeight + '@' + e.offsetTop); return m; };
+  let shot = new Map();
+  const changed = () => { const out = []; const now = snap(); for (const [e, v] of now) { const was = shot.get(e); if (was === undefined) { if (!shot.has(e.parentElement)) continue; out.push('NEW ' + desc(e) + ' ' + v); } else if (was !== v) out.push(desc(e) + ' ' + was + '>' + v); } for (const e of shot.keys()) if (!now.has(e)) out.push('GONE ' + desc(e)); return out.slice(0, 40); };
+  new MutationObserver((l) => { for (const r of l.slice(0, 6)) note('mut ' + r.type + ' ' + desc(r.target.nodeType === 1 ? r.target : r.target.parentElement) + ' ' + (r.attributeName || '') + ' +' + [...r.addedNodes].map((n) => (n.nodeType === 1 ? desc(n) : n.nodeName)).join(',') + ' -' + r.removedNodes.length); }).observe(document, { subtree: true, childList: true, attributes: true, characterData: true });
   window.ResizeObserver = class extends Real {
     constructor(cb) {
       const rec = { id: 'ro' + seen.length, at: (new Error().stack || '').split('\\n').slice(1, 4).join(' | '), t: new Map() };
-      super((entries, o) => { delivering = rec.id; for (const x of entries) { rec.t.set(x.target, size(x.target)); note(rec.id + ' got ' + desc(x.target) + ' ' + size(x.target) + ' cr ' + x.contentRect.width + 'x' + x.contentRect.height); } try { cb(entries, o); } finally { delivering = ''; } });
+      super((entries, o) => { delivering = rec.id; for (const x of entries) { rec.t.set(x.target, size(x.target)); note(rec.id + ' got ' + desc(x.target) + ' ' + size(x.target) + ' cr ' + x.contentRect.width + 'x' + x.contentRect.height); } const body = entries.some((x) => x.target === document.body); if (body) { shot = snap(); queueMicrotask(() => note('micro after ' + rec.id + ' ' + size(document.body))); } try { cb(entries, o); } finally { delivering = ''; if (body) note('end cb ' + size(document.body)); } });
       this.rec = rec; seen.push(rec);
     }
     observe(e, o) { if (!this.rec.t.has(e)) this.rec.t.set(e, 'never'); note(this.rec.id + ' observe ' + desc(e) + ' ' + size(e)); super.observe(e, o); }
@@ -32,7 +36,7 @@ const RO_PROBE = `(() => {
     if (!String(ev.message).includes('ResizeObserver')) return;
     const pending = [];
     for (const r of seen) for (const [e, was] of r.t) if (was !== size(e)) pending.push({ ro: r.id, el: desc(e), was, now: size(e), at: r.at });
-    console.log('ROPROBE ' + JSON.stringify({ frame, url: location.pathname + location.search, vw: innerWidth + 'x' + innerHeight, sh: document.documentElement.scrollHeight, pending, observers: seen.filter((r) => r.t.size).map((r) => r.id + ' ' + [...r.t.keys()].map(desc).join(', ') + ' @' + r.at), log }));
+    console.log('ROPROBE ' + JSON.stringify({ changed: changed(), fonts: document.fonts.status, anim: document.getAnimations().map((a) => (a.animationName || a.transitionProperty) + ' ' + desc(a.effect.target)), frame, url: location.pathname + location.search, vw: innerWidth + 'x' + innerHeight, sh: document.documentElement.scrollHeight, pending, observers: seen.filter((r) => r.t.size).map((r) => r.id + ' ' + [...r.t.keys()].map(desc).join(', ') + ' @' + r.at), log }));
   }, true);
 })();`;
 
