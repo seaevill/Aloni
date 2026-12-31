@@ -6911,10 +6911,10 @@
       "son_deneme": null
     },
     {
-      "id": "q-3q",
-      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-198-order-change-landed.spec.ts'te iki test ara sıra düşüyor: (a) satır 120'deki döngü testleri: 30 Aralık'ta ana dalda bir kez (koşu 52662717517, 4f8d0942, iş 162975040780; «correct: … differs in customer_id») ve #1579'un bcc679c4 koşusunda bir kez (iş 163259104943; «cancel: a stored row that differs in deleted_at is not taken for this change»); (b) satır 143'teki «order list unreadable, leave the page, the same order typed again …» testi: 30 Aralık'ta ana dalda bir kez (koşu 52648153386, ea896d6b, iş 162926647919). Nedenlerini bul, yerelde tekrarla; hiçbir beklenti gevşetilmez, atlama/karantina/retry yok. Uygulamada gerçek bir hata çıkarsa ayrı madde aç.",
-      "kaynak": "q-3h notu (bekçi #1579, #1584); yönetici 20261231-0005 kaydı (#1592) madde 3; bekçi #1596",
-      "onay": "Bora 2026-12-30 (sohbet, aynen): «bana sormadan insiyatif alma yeteneğine sahipsin». Sağ kolun seçimi (Bora'nın sözleri burada biter): yönetici 20261231-0005 raporunun 3. maddesinde «nedeni henüz incelenmedi» diye geçen sipariş testi düşüşlerinin araştırılması sıraya alındı; yalnız test kodu.",
+      "id": "q-3r",
+      "baslik": "[Test güvenilirliği / olası uygulama hatası] WebKit'te müşteri ekranı akışlarında ara sıra `ResizeObserver loop completed with undelivered notifications.` sayfa hatası testi düşürüyor: hata-198-order-change-landed.spec.ts satır 120'de iki kez (iş 162975040780, main 4f8d0942; iş 163259104943, #1579 bcc679c4; ikisinde de yalnız `leave()` adımı düştü, bekçi #1597 doğruladı) ve q-3h notuna göre hata-194-customer-leave.spec.ts:67'de bir kez (#1540 CI). Hangi gözlemcinin ürettiğini bul (yerelde WebKit yoksa CI'da geçici sondayla); kaynağında düzelt. Testte bu hata süzülmez, beklenti gevşetilmez. Uygulamanın hata günlüğü window `error` olaylarını dinlediği için ileti telefondaki tanı günlüğüne de düşebilir (kanıtlanmadı).",
+      "kaynak": "q-3q (#1597) takım raporu ve bekçi #1597 notu",
+      "onay": "Bora 2026-12-30 (sohbet, aynen): «bana sormadan insiyatif alma yeteneğine sahipsin». Sağ kolun seçimi (Bora'nın sözleri burada biter): q-3q'nun çözülmeyen satır 120 kısmı ayrı madde olarak sıraya alındı (takım #1597 raporu önerisi).",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
       "gosterim": false,
@@ -7292,6 +7292,11 @@
       "id": "q-3p",
       "baslik": "[Test güvenilirliği] offline-note-no-cover.spec.ts ve ds-appbar.spec.ts ölçümden önce ilgili bölümün çizilmesini bekliyor; offline-note-no-cover ayrıca kaydırmanın gerçekleştiğini iddia ediyor. Üç geç okuma 2 sn geciktirilince eski testlerden ds-appbar düştü, offline-note-no-cover ise iki genişlikte 300 yerine 27 ve 0 px kaydırıp yine geçiyordu; yeni testler gecikmeli 11/11, normal 55/55 (bekçi #1581, yerel Chromium). Yalnız test dosyaları değişti; ds-appbar'daki eski `waitForTimeout(400)` duruyor.",
       "pr": 1581
+    },
+    {
+      "id": "q-3q",
+      "baslik": "[Test güvenilirliği] hata-198-order-change-landed.spec.ts satır 143 testi: okunamayan listede ilk basış `customer_orders` listesini iki kez okuyor (basışın geri okuması ve ekranın gecikmeli yeniden okuması); test engeli erken kaldırıyordu, yavaş çalıştırıcıda ikinci okuma başarılı olup sonraki basış ikinci siparişi yazıyordu (koşu 52648153386: `toHaveCount(1)`, alınan 2). Test artık iki okumanın da reddedilmesini bekliyor; okuma azalırsa test zaman aşımıyla düşer (bekçi `refreshed()` kaldırılınca `Expected >= 2, Received 0` gördü). Bekçi `customer_orders` okumasını 800 ms geciktirerek eski testi 3/3 düşürdü, yenisi 3/3 geçti. Uygulamada hata yok: okunamayan listede dokunuş bir şey yazmıyor. Yalnız test dosyası. Satır 120 kısmı q-3r'ye taşındı.",
+      "pr": 1597
     }
   ],
   "bekleyen_kararlar": [
@@ -7482,8 +7487,8 @@
   ],
   "gunluk": {
     "tarih": "2026-12-31",
-    "kod_isi": 1,
-    "not": "31 Aralık sayımı (sınır 4). Yönetici 20261231-0005: q-3i (#1593, birleşti): 1 / 4. Yönetici 20261231-0305: iş yok, sayı değişmedi (1 / 4). Yönetici 20261231-0606: iş yok, sayı değişmedi (1 / 4)."
+    "kod_isi": 2,
+    "not": "31 Aralık sayımı (sınır 4). Yönetici 20261231-0005: q-3i (#1593, birleşti): 1 / 4. Yönetici 20261231-0305: iş yok, sayı değişmedi (1 / 4). Yönetici 20261231-0606: iş yok, sayı değişmedi (1 / 4). Sağ kol sagkol7-20261231-0730: q-3q (#1597, birleşti): 2 / 4."
   },
   "son_kosu": {
     "tarih": "2026-12-31",

@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-31",
   "son_denetim": {
-    "pr": "1595",
-    "sha": "a9fcc252ccc1147b7911b1d15ba95427e5322cf1",
-    "takim": "yönetici kaydı (20261231-0606)",
-    "karar": "RED (1. tur). «Son 24 saatte main'de düşüş yok» yanlış: 52693239393 (6945376, 30 Aralık 06:16Z) pencerede. Sağ kol (2026-12-31) ayrıca ekledi, daha önce sayılmamış: #1589 ONAY (80031509) ve #1585 2. tur ONAY (7808f046; bekçi #1589 notu). #1596'nın 1. turu RED (8847337d): q-3q iki ana dal düşüşünü satır 120'de topluyordu (biri 143) ve onay metni yanlış rapor maddesini gösteriyordu; sayaca eklendi."
+    "pr": "1597",
+    "sha": "05ec5716274e4d62e0b2eee504b12a9a900b7cab",
+    "takim": "aloni-gelistirme (q-3q)",
+    "karar": "ONAY (1. tur); birleşti (876a74aa). Sayaca ayrıca eklenen: #1596 2. tur ONAY (82926326) ve #1595 2. tur ONAY (438fb720; bekçi #1596 notu, daha önce sayılmamış)."
   },
   "denetim_sayaci": {
-    "onay": 678,
+    "onay": 681,
     "red": 135
   }
 }
