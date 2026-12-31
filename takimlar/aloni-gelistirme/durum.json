@@ -6897,6 +6897,30 @@
         "pr": 1593
       },
       "not": "2026-12-13 (sağ kol, Bora'nın yetkisiyle): izleme listesine eklendi: (1) hata-157-fab-touch.spec.ts:49 (11 Aralık iki denemede düştü; 12 Aralık main kırmızı → bakim-1213 #1311 düzeltti, izleme sürer); (2) account-wipe-two-tabs-143m.spec.ts:20 (13 Aralık #1314'ün ilk koşusunda WebKit'te 60 sn zaman aşımı, diğer 431 test yeşil). Biri yeniden düşerse q-3d alınır. 2026-12-29: q-3d #1532 ile bitti; bu izleme artık q-3i altında sürer (biri yeniden düşerse q-3i alınır). 2026-12-31 (yönetici 20261231-0005): account-wipe-two-tabs-143m.spec.ts:10 (eski :20) main 694537645 (koşu 52693239393) shard 1/8’de locator.fill 60 sn zaman aşımıyla düştü. Kök neden: Πληροφορίες’te veri sorumlusu kartı ve gizlilik paragrafı IndexedDB okumasından sonra çiziliyor, «Διαγραφή λογαριασμού» ~1200 px kayarken dokunuş kayboluyor. #1593 (birleşti 5120c04) openInfo yardımcısını bu ve 7 spec’e koydu, yeni test q-3i-info-open.spec.ts. Bekçi #1593 notu: error-report.spec.ts:15-18 aynı yarışı taşıyor (CI’da düşüş görülmedi); gerçek kullanıcı da ekranın ilk anında aynı kaymaya denk gelebilir (yeni madde değil, karar Bora’nın). İzleme sürer: hata-157-fab-touch.spec.ts:49 ve error-report.spec.ts:15."
+    },
+    {
+      "id": "hata-202",
+      "baslik": "[Küçük hata] «Πληροφορίες» ekranı açılınca bir kart geç çiziliyor ve altındaki düğmeleri (ör. «Διαγραφή λογαριασμού») aşağı itiyor; ekran açılır açılmaz dokunan kullanıcının dokunuşu boşa gidebilir (koddan çıkarım, telefonda denenmedi; yönetici 20261231-0005, #1593 testlerinde görüldü). Düzeltme: geç gelen kart için yer önceden ayrılsın ya da düğmeler kart çizilene kadar yerinden oynamasın; yeni metin yok. Önce düşen bir ekran testi (geç okumayı geciktirerek). Ekran işi: önizleme, Bora'nın gorsel_onay'ı olmadan birleşmez.",
+      "kaynak": "REPORT 2026-12-31 02:10 (yönetici 20261231-0005) madde 4; #1593",
+      "onay": "Bora 2026-12-30 (sohbet, aynen): «bana sormadan insiyatif alma yeteneğine sahipsin». Sağ kolun seçimi (Bora'nın sözleri burada biter): yönetici 20261231-0005 raporunun 4. maddesindeki öneri sıraya alındı. Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "hata",
+      "gosterim": true,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
+    },
+    {
+      "id": "q-3q",
+      "baslik": "[Test güvenilirliği] app/tests/e2e/hata-198-order-change-landed.spec.ts satır 120'deki döngü testleri: 30 Aralık'ta ana dalda iki kez (yönetici 20261231-0005 kaydı, #1592) ve #1579'un bcc679c4 koşusunda bir kez (iş 163259104943; «cancel: a stored row that differs in deleted_at is not taken for this change») düştü. Nedenini bul, yerelde tekrarla; hiçbir beklenti gevşetilmez, atlama/karantina/retry yok. Uygulamada gerçek bir hata çıkarsa ayrı madde aç.",
+      "kaynak": "q-3h notu (bekçi #1579, #1584); #1592",
+      "onay": "Bora 2026-12-30 (sohbet, aynen): «bana sormadan insiyatif alma yeteneğine sahipsin». Sağ kolun seçimi (Bora'nın sözleri burada biter): yönetici 20261231-0005 raporunun 4. maddesindeki öneri sıraya alındı. Yeni metin yok.",
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
+      "gosterim": false,
+      "durum": "sirada",
+      "deneme": 0,
+      "son_deneme": null
     }
   ],
   "biten": [
