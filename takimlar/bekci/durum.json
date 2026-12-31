@@ -3,12 +3,12 @@
   "guncelleme": "2026-12-31",
   "son_denetim": {
     "pr": "1604",
-    "sha": "b7130a3479f71da2184f0821a3b3f50e7dc21358",
+    "sha": "8a75b518033988aa879f08c11fc4c0873b5c3782",
     "takim": "aloni-gelistirme (yönetici kaydı 20261231-1805)",
-    "karar": "RED (1. tur): #1603 «kapatıldı» yazıyor ama açık; «hiçbirinin işinde gorsel_onay yok» yanlış (rk-1 alanı dolu); «öğleden beri ana dala yeni bir şey girmedi» yanlış. Önceki: #1603 2. tur RED (a0f5006) de sayaca işlendi."
+    "karar": "ONAY (2. tur): üç gerekçe giderildi; #1603 kapalı."
   },
   "denetim_sayaci": {
-    "onay": 683,
+    "onay": 684,
     "red": 139
   }
 }
