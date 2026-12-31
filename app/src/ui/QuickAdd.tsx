@@ -101,7 +101,15 @@ export function QuickAdd({ onSpray, onHarvest, onObserve, onJob }: { onSpray: ()
     soon();
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', soon);
-    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(soon) : null;
+    // q-3r: a new size of <body> is heard once, then not watched until the next frame: the page may grow again inside the same frame step (a late section of Σήμερα), and an element still watched
+    // then makes the engine report «ResizeObserver loop completed with undelivered notifications». Watching again tells the size once more; only a different one places the «＋» again.
+    let seen = '';
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(([body]) => {
+      const size = `${body.contentRect.width}x${body.contentRect.height}`;
+      if (size === seen) return;
+      seen = size; ro!.unobserve(document.body); soon();
+      requestAnimationFrame(() => { if (!gone) ro!.observe(document.body); });
+    }) : null;
     ro?.observe(document.body);
     return () => { gone = true; window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', soon); ro?.disconnect(); };
   }, []);
