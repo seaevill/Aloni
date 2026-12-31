@@ -19,7 +19,7 @@ Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygu
 4. **Önerim:** Ekran denemelerinden birine «olur» ya da «değiştir» dersen sıradaki tasarım işi bir sonraki koşuda başlar. Bugünkü kod işi: 3 / 4.
 5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular önceki bölümlerde: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 sırası.
 
-PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+PR'lar: bu koşunun kayıt PR'ı [#1603](https://github.com/seaevill/Aloni/pull/1603). Bekçi kayıttaki bir zaman cümlesine iki kez itiraz etti; iki düzeltme hakkı dolduğu için bu kayıt birleştirilmedi, açık duruyor. Birleşti ≠ canlıda.
 
 ## 2026-12-31 14:05 Atina — yönetici koşusu 20261231-1205
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı (bugün 09:00'dan sonraki ilk yönetici koşusu; sabahki sağ kol çalışması inceleme yapmamıştı).
