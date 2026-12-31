@@ -35,6 +35,7 @@ import { LoadsLine, useLoadsData, type LoadRows } from './LoadsBoard';
 import { AppBar, BigNum, Chip, CropIcon, type Tone } from './ds';
 import { Icon } from './icons/Icon';
 import { reiByParcel, reiToday } from '../summary/rei';
+import { useReiFirst } from './reiFirst';
 import { reiText as reiTextOf, reiWhen } from './ReiLines';
 import { cutToday, type CutLine, type CutToday } from '../summary/cutlist';
 import { nextDay } from '../orders/tomorrow';
@@ -162,6 +163,7 @@ export function Today() {
   const [planning, setPlanning] = useState(false); const [plannedDay, setPlannedDay] = useState<string | undefined>(undefined); const [observing, setObserving] = useState(false); const [observed, setObserved] = useState(false);
   const [planned, setPlanned] = useState(false);
   const [history, setHistory] = useState(false);
+  const reiFirst = useReiFirst();   // hata-185: called before the early returns below
   useBack(spraying || harvesting || planning || observing || history || sharing, () => { setSpraying(false); setHarvesting(false); setPlanning(false); setHistory(false); setSharing(false); setObserving(false); }, spraying || harvesting || planning);
   useEffect(() => { if (spraying) setRecorded(false); if (harvesting) setHarvested(false); }, [spraying, harvesting]);   // hata-168d: a «saved» line is cleared when its form is OPENED, never when closed unsaved (the late «saved» of an abandoned save stays)
   const asked = cutRequest.value;
@@ -232,14 +234,17 @@ export function Today() {
       )}
     </>
   );
+  const cutShown = loaded && holdsRead && has;
+  const raiseRei = reiFirst && cutShown;   // hata-185: without a cut block the cards are already right under the weather
+  const reiCard = rei.length > 0 && (
+    <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
+      {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state} data-tag={t('ui.today.tag.rei')}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
+    </div>
+  );
   // rk-1 (4c): as in the drawing, the re-entry, wait and register cards follow the cut card (before the record button); without a cut block they stay right under the weather
   const safetyCards = condShown && (
     <section class="cond cond-cards" data-testid="today-cards">
-      {rei.length > 0 && (
-        <div class="rei-today" data-testid="rei-today" aria-label={t('rei.today.aria')}>
-          {rei.map((l) => <div class="cond-line" key={l.parcelId} data-testid="rei-line" data-fab-keep data-state={l.state} data-tag={t('ui.today.tag.rei')}><span class="badge blocked">{reiTextOf(l, t)}</span></div>)}
-        </div>
-      )}
+      {!raiseRei && reiCard}
       {urgent && (
         <div class="cond-line urgent-line" data-testid="urgent" data-fab-keep data-tag={t('ui.today.tag.wait')} aria-label={t('today.urgent')}>
           <span aria-hidden="true"><Icon name={BADGE[urgent.state].mark} /></span>
@@ -281,7 +286,8 @@ export function Today() {
         </section>
       )}
       {!sprayRead && <p class="muted" role="status" data-testid="today-loading">{t('ui.loading')}</p>}
-      {loaded && holdsRead && has
+      {raiseRei && condShown && reiCard && <section class="cond cond-cards" data-testid="today-rei-first">{reiCard}</section>}
+      {cutShown
         ? <CutTodaySection ct={ct} cards={safetyCards} actions={actions(true)} onRecord={recordHarvest} loadRows={{ crops: crops.rows ?? [], plantings: plantings.rows ?? [], links: links.rows ?? [], sprays: sprays.rows ?? [], harvests: harvestRows.rows ?? [], labels: labelRows.rows ?? [], unreadable }} />
         : <>{safetyCards}{actions(false)}</>}
       {/* dv-9: the Εργασίες block. «+ Ανάθεση» sits in its header; late and today's jobs are cards; tomorrow and later are ONE row to the jobs sheet; what was done today is ONE list */}
