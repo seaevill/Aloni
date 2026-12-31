@@ -3,6 +3,7 @@ import { openSettings } from './helpers/tabs';
 import { settleHistory } from './helpers/sheet';
 import { REFUSE_WRITE, refuseWrite, rowsOf } from './helpers/refuse-write';
 import { fillNewParcel } from './helpers/parcel-add';
+import { openInfo } from './helpers/info';
 
 // hata-143l (part 3), live build against the e2e MOCK: «Το είδα» on a record the server refused. The line may only leave the owner's view when the dismissal was STORED (outbox status 'dismissed').
 // A refused write used to end as an uncaught rejection: the line stayed, but nothing was said and the owner could not tell «seen» from «nothing happened». Now it says «Κάτι πήγε στραβά. Δοκιμάστε ξανά.», the
@@ -125,7 +126,7 @@ test('«Το είδα»: the dismissal landed but the read after it was refused:
   await page.locator('nav.tabs [data-tab="parcels"]').click();
   await expect(page.getByTestId('mark-phoneonly')).toHaveCount(1);                            // the record is still marked «phone only»
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-info').click();
+  await openInfo(page);
   await page.getByTestId('account-open').click();
   const sheet = page.getByTestId('sheet-account');
   await sheet.getByTestId('account-typed').fill('Bora farm');

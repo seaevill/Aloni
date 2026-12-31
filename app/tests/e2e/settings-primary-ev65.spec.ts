@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { openSettings } from './helpers/tabs';
+import { openInfo } from './helpers/info';
 
 test.use({ viewport: { width: 375, height: 812 } });
 
@@ -38,7 +39,7 @@ test('Ρυθμίσεις: with the backup question open there are exactly two pr
 test('the delete-this-phone button is never a primary: shut, and open (backup confirmed, name typed)', async ({ page }) => {
   await iphone(page);
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-info').click();
+  await openInfo(page);
   await page.getByTestId('account-open').click();
   const sheet = page.getByTestId('sheet-account');
   const wipe = sheet.getByTestId('account-wipe');

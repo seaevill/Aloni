@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { rowsOf } from './helpers/refuse-write';
+import { openInfo } from './helpers/info';
 
 // hata-143l (part 3): «Αντίγραφο» (account sheet → backup). Building the backup READS the farm; when that read is refused, `exportBackupNow` rejected and the tap ended as an uncaught rejection: no file, no
 // question, no word. Nothing false was ever shown (the «backup done» line needs the file AND «Το αποθήκευσα»), so the hole was silence only. Now it says «Κάτι πήγε στραβά. Δοκιμάστε ξανά.»; no file is handed
@@ -23,7 +24,7 @@ test('backup: a refused read says so, hands over no file, asks no «saved?» que
   const errors = await iphone(page);
   await setup(page, false);
   await page.locator('nav.tabs [data-tab="more"]').click();
-  await page.getByTestId('open-info').click();
+  await openInfo(page);
   await page.getByTestId('account-open').click();
   const sheet = page.getByTestId('sheet-account');
   let downloads = 0;

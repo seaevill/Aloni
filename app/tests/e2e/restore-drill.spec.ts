@@ -3,6 +3,7 @@ import { expect, test, type Page } from '@playwright/test';
 import { iphone } from './helpers/iphone';
 import { setup } from './helpers/farm';
 import { openSettings } from './helpers/tabs';
+import { openInfo } from './helpers/info';
 
 // The disaster drill: a real farm with records and photos → a backup file → the phone is wiped (the in-app deletion) → the app starts like a new phone → restore from the file → EVERY record and photo is back, byte for byte.
 test.use({ viewport: { width: 375, height: 812 } });
@@ -47,7 +48,7 @@ test('backup → wipe the phone → restore: every record and photo is back', as
 
   // 2. the phone is wiped with the app's own deletion (backup is fresh, the name is typed)
   await page.getByRole('button', { name: 'Επιστροφή' }).click();
-  await page.getByTestId('open-info').click();
+  await openInfo(page);
   await page.getByTestId('account-open').click();
   // The typed name can be lost after a successful fill: on CI WebKit (2026-11-29, run 46215760991) the sheet's heading had the focus and the box was empty again, i.e. the sheet had been rebuilt after the fill, and the
   // button then stayed disabled for the whole 180 s. So fill, PROVE the box holds the name and the button opened, and fill again if the sheet was rebuilt; every redo is recorded as an annotation (never silent).
