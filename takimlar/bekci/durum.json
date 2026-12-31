@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2026-12-30",
+  "guncelleme": "2026-12-31",
   "son_denetim": {
-    "pr": "1590",
-    "sha": "0bfca287f00ede4011a8b0a66a52f669f7ded36d",
-    "takim": "aloni-gelistirme (hata-187e)",
-    "karar": "ONAY (2. tur; 1. tur dd6e49d3 RED). Boşluk ile diğer elemanlar main ile aynı px (0/96). Birleşme için CI'ın tamamı yeşil olmalı; karar anında 4 iş sürüyordu."
+    "pr": "1593",
+    "sha": "9a4921e33d1951cfc1d03663c2a3df316813aedd",
+    "takim": "aloni-gelistirme (q-3i)",
+    "karar": "ONAY (1. tur). 21 kontrol başarılı. Not: error-report.spec.ts aynı yarışı hâlâ taşıyor (elle sürülen basışla error-copy tıklaması kayboldu); takım kaydı ayrı kayıt PR'ında yazılmalı."
   },
   "denetim_sayaci": {
-    "onay": 674,
-    "red": 132
+    "onay": 675,
+    "red": 133
   }
 }

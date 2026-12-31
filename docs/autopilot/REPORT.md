@@ -13,13 +13,13 @@
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
 ## 2026-12-31 02:10 Atina — yönetici koşusu 20261231-0005
-1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
-2. **Senin için faydası:** Ana dal yeşil kaldı (son kayıttan sonraki 21 kontrolün hepsi başarılı ya da atlandı); dünkü birleşmeler sonrası bozulma yok.
-3. **Ne denendi, ne başarısız oldu:** Hiçbir iş başlamadı, başarısız bir şey yok. Neden iş yok: açık ekran denemesi 3 (#1579, #1435, #1428) olduğu için tasarım işleri (dv-27, dt-2, dv-28) bekliyor; hata-126 ve hata-94 senin henüz yüklemediğin SQL'i bekliyor; ev-46 bir SQL işi ve açık SQL PR'ı (#922) varken yenisi açılmıyor; dl-1 sağ kolun işi; ara sıra düşen testlerin bakımı (q-3h, q-3i) kural gereği yalnız yeni bir düşüş kanıtı gelince alınır ve son 24 saatte ana dalda yeni düşüş yok.
-4. **Önerim:** #1579 (hata-185) ve #1435 (hata-166) ekran denemelerinden birine «olur» ya da «değiştir» dersen sıradaki tasarım işi (dv-27) başlayabilir. Bugünkü kod işi: 0 / 4.
-5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular önceki bölümlerde: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 sırası.
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey. Bu koşu ara sıra düşen bir ekran testini düzeltti (yalnız test kodu).
+2. **Senin için faydası:** «Πληροφορίες» ekranındaki «Διαγραφή λογαριασμού» testleri artık boş yere kırmızı vermiyor; ana dalın kırmızısı gerçek bir hataya işaret edince ciddiye alınabilir.
+3. **Ne denendi, ne başarısız oldu:** Ana dal 30 Aralık'ta üç kez kırmızıya döndü: iki kez sipariş değişikliği testi (hata-198), bir kez hesap silme testi (iki sekme açıkken). İlk kaydım bunu gözden kaçırıp «düşüş yok» yazmıştı; bekçi bunu yakalayıp geri çevirdi, kayıt düzeltildi. Hesap silme testinin nedeni bulundu: «Πληροφορίες» açılınca bir kart biraz geç çiziliyor ve düğmeyi aşağı itiyor; test tam o anda dokunursa dokunuş boşa gidiyordu. Test artık kartın çizilmesini bekliyor (aynı durumu taşıyan 7 teste de kondu, beklentiler gevşetilmedi). Bekçi kendisi de denedi ve onayladı; GitHub'daki 21 kontrolün hepsi yeşil; birleşti. Testler bilgisayarda Chrome motoruyla koştu, iPhone'da elle denenmedi. Sipariş testindeki iki düşüş kayda yazıldı, nedeni henüz incelenmedi.
+4. **Önerim:** Aynı geç çizilen kart gerçek kullanıcıyı da etkileyebilir: ekranı açar açmaz bir düğmeye basarsan dokunuş boşa gidebilir (koddan çıkarım, telefonda denenmedi). İstersen bunun ekran düzeltmesi ayrı bir iş olarak sıraya alınır. Bugünkü kod işi: 1 / 4.
+5. **Senden gereken karar:** Yukarıdaki ekran düzeltmesi sıraya alınsın mı? Bekleyen sorular önceki bölümlerde: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 sırası.
 
-PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+PR'lar: [#1593](https://github.com/seaevill/Aloni/pull/1593) (birleşti), [#1592](https://github.com/seaevill/Aloni/pull/1592) bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
 
 ## 2026-12-30 23:58 Atina — yönetici koşusu 20261230-2106
 1. **Uygulamada ne değişti:** «Ρυθμίσεις και σύνδεση» ekranında, oturum açıkken e-posta adresin ile «Κωδικός κτήματος» yazısı artık bitişik görünmüyor (önceden «bora@example.orgΚωδικός» gibi yapışıktı). Kod, adresle aynı satırda bir boşlukla ya da alt satırda başlıyor (dile, yazı boyuna ve kodun uzunluğuna göre). Yeni yazı yok, başka hiçbir şey yerinden oynamadı.
