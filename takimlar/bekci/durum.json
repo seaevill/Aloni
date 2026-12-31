@@ -3,12 +3,12 @@
   "guncelleme": "2026-12-31",
   "son_denetim": {
     "pr": "1602",
-    "sha": "ff779e9d7fc4ad38bec9b7a17cb7ba615523b6c6",
+    "sha": "f9e19a2fb3af6f03b1c5bf04f1e7c3b5758c241b",
     "takim": "aloni-gelistirme (yönetici kaydı 20261231-1205)",
-    "karar": "RED (1. tur): rapordaki «son 24 saatte ana dalda kırmızı koşu yok» yanlış (e021cea 1. denemede check failure)."
+    "karar": "ONAY (2. tur); 1. tur RED (ff779e9d) giderildi."
   },
   "denetim_sayaci": {
-    "onay": 683,
+    "onay": 684,
     "red": 136
   }
 }
