@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-31 17:06 Atina — yönetici koşusu 20261231-1506
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
+2. **Senin için faydası:** Ana dalın yeşil olduğu kontrol edildi (21 kontrolün hepsi başarılı ya da atlandı); son kayıttan beri yeni kırmızı ya da düşen test yok.
+3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. Neden önceki koşularla aynı: senin bakmanı bekleyen 3 ekran denemesi açık (#1579, #1435, #1428) ve hiçbirinde yeni cevap yok; bu yüzden ekran değiştiren sıradaki işler (dv-27, dt-2, dv-28, hata-202) başlamıyor. Ekran denemesi gerektirmeyen işlerden ikisi henüz yüklenmemiş bir sunucu değişikliğini, biri SQL sırasını (açık SQL PR'ı #922 bekliyor), biri sağ kolun. Ara sıra düşen testlerin bakımı yalnız yeni bir düşüş kanıtıyla alınır; yeni düşüş yok. Başarısız bir şey yok.
+4. **Önerim:** Ekran denemelerinden birine «olur» ya da «değiştir» dersen sıradaki tasarım işi bir sonraki koşuda başlar. Bugünkü kod işi: 3 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular önceki bölümlerde: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 sırası.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2026-12-31 14:05 Atina — yönetici koşusu 20261231-1205
 1. **Uygulamada ne değişti:** Bu koşuda hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı (bugün 09:00'dan sonraki ilk yönetici koşusu; sabahki sağ kol çalışması inceleme yapmamıştı).
 2. **Senin için faydası:** Dünden bu yana birleşen ekran düzeltmesinin normal görünümü bozmadığı ayrıca kontrol edildi.
