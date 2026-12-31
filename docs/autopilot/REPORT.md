@@ -14,8 +14,8 @@ Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygu
 
 ## 2026-12-31 08:06 Atina — yönetici koşusu 20261231-0606
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
-2. **Senin için faydası:** Ana dalın yeşil olduğu kontrol edildi (son kayıttan sonraki 21 kontrolün hepsi başarılı ya da atlandı); son 24 saatte ana dalda kırmızı yok.
-3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. Neden aynı: senin bakmanı bekleyen 3 ekran denemesi açık (#1579, #1435, #1428), bu yüzden sıradaki tasarım işleri (dv-27, dt-2, dv-28) başlamıyor. Ekran denemesi gerektirmeyen işlerden ikisi henüz yüklenmemiş bir sunucu değişikliğini, biri SQL sırasını (#922) bekliyor, biri sağ kolun. Ara sıra düşen testlerin bakımı (q-3h, q-3i) yalnız yeni bir düşüş kanıtıyla alınır; son 24 saatte yok. Başarısız bir şey yok.
+2. **Senin için faydası:** Ana dalın yeşil olduğu kontrol edildi (son kayıttan sonraki 21 kontrolün hepsi başarılı ya da atlandı); son 24 saatte ana dalda tek kırmızı 30 Aralık sabahki hesap silme testi düşüşüydü; o önceki koşuda düzeltildi (#1593), ondan sonra yeni kırmızı yok.
+3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. Neden aynı: senin bakmanı bekleyen 3 ekran denemesi açık (#1579, #1435, #1428), bu yüzden sıradaki tasarım işleri (dv-27, dt-2, dv-28) başlamıyor. Ekran denemesi gerektirmeyen işlerden ikisi henüz yüklenmemiş bir sunucu değişikliğini, biri SQL sırasını (#922) bekliyor, biri sağ kolun. Ara sıra düşen testlerin bakımı (q-3h, q-3i) yalnız yeni bir düşüş kanıtıyla alınır; düzeltilmiş olan dışında yeni düşüş yok. İlk kaydım o düşüşü gözden kaçırıp «kırmızı yok» yazmıştı; bekçi yakaladı, kayıt düzeltildi. Başarısız bir şey yok.
 4. **Önerim:** Ekran denemelerinden birine «olur» ya da «değiştir» dersen sıradaki tasarım işi bir sonraki koşuda başlar. Bugünkü kod işi: 1 / 4.
 5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular önceki bölümlerde: #1579, #1435, #1428 ekran denemeleri; «Πληροφορίες» ekranı düzeltmesi ve sipariş testi (hata-198) incelemesi sıraya alınsın mı; #922 → #973 → #1561 sırası.
 
