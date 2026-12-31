@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-31",
   "son_denetim": {
-    "pr": "1603",
-    "sha": "2a4a039afe7321ba51b9b55221163f08dc05b953",
-    "takim": "aloni-gelistirme (yönetici kaydı 20261231-1506)",
-    "karar": "RED (1. tur): son_kosu.sonuc «2026-12-30T15:06Z’den beri main CI koşuları success» yanlış (52780553266 1. denemede check failure)."
+    "pr": "1604",
+    "sha": "b7130a3479f71da2184f0821a3b3f50e7dc21358",
+    "takim": "aloni-gelistirme (yönetici kaydı 20261231-1805)",
+    "karar": "RED (1. tur): #1603 «kapatıldı» yazıyor ama açık; «hiçbirinin işinde gorsel_onay yok» yanlış (rk-1 alanı dolu); «öğleden beri ana dala yeni bir şey girmedi» yanlış. Önceki: #1603 2. tur RED (a0f5006) de sayaca işlendi."
   },
   "denetim_sayaci": {
     "onay": 683,
-    "red": 137
+    "red": 139
   }
 }
