@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-31",
   "son_denetim": {
-    "pr": "1593",
-    "sha": "9a4921e33d1951cfc1d03663c2a3df316813aedd",
-    "takim": "aloni-gelistirme (q-3i)",
-    "karar": "ONAY (1. tur). 21 kontrol başarılı. Not: error-report.spec.ts aynı yarışı hâlâ taşıyor (elle sürülen basışla error-copy tıklaması kayboldu); takım kaydı ayrı kayıt PR'ında yazılmalı."
+    "pr": "1592",
+    "sha": "91d7cb720f49d5cb0b69768596f86189a1799ea9",
+    "takim": "aloni-gelistirme (yönetici kaydı 20261231-0005)",
+    "karar": "ONAY (2. tur; 1. tur e0569ec2 RED). Üç main düşüşü ve q-3i/#1593 kaydı GitHub ile uyuşuyor. Birleşme için CI'ın tamamı yeşil olmalı; karar anında işler sürüyordu."
   },
   "denetim_sayaci": {
-    "onay": 675,
+    "onay": 676,
     "red": 133
   }
 }
