@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2026-12-31 02:10 Atina — yönetici koşusu 20261231-0005
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
+2. **Senin için faydası:** Ana dal yeşil kaldı (son kayıttan sonraki 21 kontrolün hepsi başarılı ya da atlandı); dünkü birleşmeler sonrası bozulma yok.
+3. **Ne denendi, ne başarısız oldu:** Hiçbir iş başlamadı, başarısız bir şey yok. Neden iş yok: açık ekran denemesi 3 (#1579, #1435, #1428) olduğu için tasarım işleri (dv-27, dt-2, dv-28) bekliyor; hata-126 ve hata-94 senin henüz yüklemediğin SQL'i bekliyor; ev-46 bir SQL işi ve açık SQL PR'ı (#922) varken yenisi açılmıyor; dl-1 sağ kolun işi; ara sıra düşen testlerin bakımı (q-3h, q-3i) kural gereği yalnız yeni bir düşüş kanıtı gelince alınır ve son 24 saatte ana dalda yeni düşüş yok.
+4. **Önerim:** #1579 (hata-185) ve #1435 (hata-166) ekran denemelerinden birine «olur» ya da «değiştir» dersen sıradaki tasarım işi (dv-27) başlayabilir. Bugünkü kod işi: 0 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular önceki bölümlerde: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 sırası.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2026-12-30 23:58 Atina — yönetici koşusu 20261230-2106
 1. **Uygulamada ne değişti:** «Ρυθμίσεις και σύνδεση» ekranında, oturum açıkken e-posta adresin ile «Κωδικός κτήματος» yazısı artık bitişik görünmüyor (önceden «bora@example.orgΚωδικός» gibi yapışıktı). Kod, adresle aynı satırda bir boşlukla ya da alt satırda başlıyor (dile, yazı boyuna ve kodun uzunluğuna göre). Yeni yazı yok, başka hiçbir şey yerinden oynamadı.
 2. **Senin için faydası:** Hesap ekranında adresin ve kurum kodu karışmadan okunuyor; büyük yazı ayarında da.

@@ -1,6 +1,6 @@
 {
   "takim": "aloni-gelistirme",
-  "guncelleme": "2026-12-30",
+  "guncelleme": "2026-12-31",
   "dogrulandi": true,
   "not": "2026-11-27 (Bora onayı): TEK iş listesi budur. docs/autopilot/QUEUE.md arşivdir; açık maddeleri buraya taşındı. Zamanlayıcı docs/autopilot/YONETICI.md'yi uygular. onay alanı boş iş alınmaz.",
   "alanlar": "id · baslik · kaynak · onay (Bora, tarih) · sahip · tur (ozellik|bakim) · durum (sirada|calisiyor|pr-acik|tamam|engelli|ertelendi|bora-bekliyor) · deneme (en fazla 2) · son_deneme {tarih, sonuc, pr}",
@@ -7453,14 +7453,14 @@
     "2026-12-30 · Önizlemeler (Bora karar verdi, sohbet: «Eski önizlemeler» → «13'ünü de kapat»): 4–13 Aralık'tan kalan 13 önizleme PR'ı kapatıldı: #1129 (hata-146), #1193 (ar-1a), #1195 (ar-6a), #1289 (dv-26), #1291 (op-3e), #1293 (hata-149c-b), #1295 (op-2b), #1325 (lp-11), #1334 (rk-5), #1335 (rk-4b), #1336 ve #1339 (rk-2), #1337 (rk-3). Dallar silinmedi; ilgili işler Bora'nın kararını bekler ve istenirse PR yeniden açılır. #1428 ve #1435 (25 Aralık) açık kaldı; açık önizleme sayısı 2."
   ],
   "gunluk": {
-    "tarih": "2026-12-30",
-    "kod_isi": 3,
-    "not": "30 Aralık sayımı 16:12 Atina’da başladı (yoğun pencere bitti, sınır 4). Yönetici 20261230-1506: günün tasarım incelemesi (iş değil, sayılmaz). Yönetici 20261230-1805: main kırmızı bakımı (§4 adım 1, kod işi sayılır): 1 / 4. Sağ kol sagkol6-20261230-1900: hata-185 düzeltmesi (#1579, önizleme): 2 / 4. Yönetici 20261230-2106: hata-187e (#1590, birleşti): 3 / 4."
+    "tarih": "2026-12-31",
+    "kod_isi": 0,
+    "not": "31 Aralık sayımı (sınır 4). Yönetici 20261231-0005: iş yok, sayılmadı: 0 / 4."
   },
   "son_kosu": {
-    "tarih": "2026-12-30",
-    "is": "hata-187e (yönetici 20261230-2106)",
-    "sonuc": "§4 adım 3: açık önizleme 3 olduğu için gösterimsiz ilk onaylı iş hata-187e alındı. Takım #1590'ı açtı; bekçi 1. tur RED (satır sonu kartı uzatıyordu), düzeltme (boşluk), 2. tur ONAY 0bfca287; 21 CI işinin hepsi yeşil; squash ile birleşti (031dfbe). Zincir yok: 2026-12-01 sonrası zincir izni geçerli değil."
+    "tarih": "2026-12-31",
+    "is": "iş yok (yönetici 20261231-0005)",
+    "sonuc": "§4 adım 5: main yeşil (4f43a2c, 21 kontrol başarılı/atlandı), simdi boş, görsel onayı gelmiş önizleme yok. Açık önizleme 3 (#1579, #1435, #1428) olduğu için gösterimli işler (dv-27, dt-2, dv-28) alınmadı; hata-126 ve hata-94 yüklenmemiş SQL’i bekliyor; ev-46 SQL, açık SQL PR’ı (#922) var; dl-1 sağ kolun; q-3h ve q-3i bakım, son 24 saatte main’de yeni düşüş kanıtı yok. Ajan yalnız kayıt PR’ı için bekçi. Zincir yok: 2026-12-01 sonrası zincir izni geçerli değil."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night». Ek (Bora 29 Aralık 2026, yazılı emir «ALONI 24 saat yoğun ürün geliştirme emri» §0.2, aynen: «bu talimatı, başlangıçtan itibaren 24 saatlik geçici yoğun modda, günlük sabit iş sayısı sınırının kaldırılması için Bora'nın açık, süreli kararı olarak kayda geçir. Anayasa ve takım kurallarını değiştirme.» … «24 saatin sonunda normal sınıra dön.»): 2026-12-29 16:12 → 2026-12-30 16:12 Atina arası günlük sabit kod işi sınırı (4) yok; onaylı iş kaldıkça her koşu zincirle biter. Pencerede başlayan işler 30 Aralık sınırına sayılmaz, 30 Aralık sayımı 16:12'de başlar (bu sıfırlama sağ kolun seçimi). Gece kotasından farkı: önizlemeler gevşemez (gorsel_onay olmadan birleşme yok, en çok 3 açık önizleme; emir §0.6). Aynı kalanlar: anayasa, takım kuralları, güvenlik kuralları, tek runner ve lock/aloni (her koşu sonunda bırakılır), bekçi en fazla iki düzeltme turu, sonra engelli (emir §0.5). 2026-12-30 16:12'den sonra sınır 4, zamanlayıcı 3 saatte bir. Kurallar: YONETICI.md «Intensive day».",
   "erteleme_pe1": {
