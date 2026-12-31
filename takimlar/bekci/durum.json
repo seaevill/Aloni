@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-31",
   "son_denetim": {
-    "pr": "1602",
-    "sha": "ff779e9d7fc4ad38bec9b7a17cb7ba615523b6c6",
-    "takim": "aloni-gelistirme (yönetici kaydı 20261231-1205)",
-    "karar": "RED (1. tur): rapordaki «son 24 saatte ana dalda kırmızı koşu yok» yanlış (e021cea 1. denemede check failure)."
+    "pr": "1603",
+    "sha": "2a4a039afe7321ba51b9b55221163f08dc05b953",
+    "takim": "aloni-gelistirme (yönetici kaydı 20261231-1506)",
+    "karar": "RED (1. tur): son_kosu.sonuc «2026-12-30T15:06Z’den beri main CI koşuları success» yanlış (52780553266 1. denemede check failure)."
   },
   "denetim_sayaci": {
     "onay": 683,
-    "red": 136
+    "red": 137
   }
 }
