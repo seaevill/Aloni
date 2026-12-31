@@ -611,3 +611,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-31 (#1594) «Hiçbirinde gorsel_onay yok» iddiasını PR numarasından değil maddenin `gorsel_onay` alanından doğrula; alan varsa koşulunu (kapsam, bekçi ONAY) ayrıca oku.
 - 2026-12-31 (#1595) «Son 24 saat» penceresini koşunun saatinden geriye kendin hesapla ve `created=>=` süzgeciyle tüm koşuları çek; önceki kayıtta pencere dışı ya da içi sayılan bir koşunun yerini yeniden ölç, cümleyi devralma.
 - 2026-12-30 (#1589) Sayaç kaydını denetlerken yalnız listelenen ONAY'ları değil, son sayaç commit'inden sonraki tüm kayıt PR'larının ikinci tur yorumlarını da tara; birleşmeden hemen önce gelen ONAY (#1585, 7808f046) sayılmadan kalabiliyor.
+- 2026-12-31 (#1596) Birden fazla düşüşü tek satır numarasında toplayan cümleyi her koşunun iş günlüğünden ayrı ayrı doğrula; kopyalanan `onay` metninde gösterilen rapor maddesinin o işi gerçekten önerdiğini de oku.
