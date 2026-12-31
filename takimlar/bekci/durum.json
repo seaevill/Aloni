@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-31",
   "son_denetim": {
-    "pr": "1593",
-    "sha": "9a4921e33d1951cfc1d03663c2a3df316813aedd",
-    "takim": "aloni-gelistirme (q-3i)",
-    "karar": "ONAY (1. tur). 21 kontrol başarılı. Not: error-report.spec.ts aynı yarışı hâlâ taşıyor (elle sürülen basışla error-copy tıklaması kayboldu); takım kaydı ayrı kayıt PR'ında yazılmalı."
+    "pr": "1594",
+    "sha": "359b99ed8c1d35a3ccfebf2c6f046c0a1e165f2a",
+    "takim": "yönetici kaydı (20261231-0305)",
+    "karar": "ONAY (1. tur, yalnız 2 kayıt dosyası). Birleşme için head CI yeşili beklenir. Not: rk-1'in koşullu gorsel_onay alanı var (15 Aralık); #1428'in bekçi ONAY'ı olmadığı için sonuç değişmiyor."
   },
   "denetim_sayaci": {
-    "onay": 675,
+    "onay": 676,
     "red": 133
   }
 }
