@@ -9,8 +9,37 @@ export type Lang = (typeof LANGS)[number];
 export type Route = (typeof ROUTES)[number];
 export type State = 'empty' | 'demo';
 
+
+// TEMPORARY PROBE (q-3r), never merged: which ResizeObserver is left undelivered when WebKit reports the loop error.
+const RO_PROBE = `(() => {
+  const Real = window.ResizeObserver; if (!Real) return;
+  const log = []; const seen = []; let frame = 0; let delivering = '';
+  const tick = () => { frame++; requestAnimationFrame(tick); }; requestAnimationFrame(tick);
+  const desc = (e) => { if (!e || !e.tagName) return String(e); let d = 0; for (let p = e; p; p = p.parentElement) d++; const id = e.getAttribute('data-testid'); return e.tagName.toLowerCase() + (id ? '[' + id + ']' : '') + (typeof e.className === 'string' && e.className ? '.' + e.className.split(' ').join('.') : '') + ' d=' + d + (e.isConnected ? '' : ' DETACHED'); };
+  const size = (e) => e.offsetWidth + 'x' + e.offsetHeight + '/' + e.clientWidth + 'x' + e.clientHeight;
+  const note = (s) => { log.push(frame + ' ' + Math.round(performance.now()) + ' ' + (delivering ? '(in ' + delivering + ') ' : '') + s); if (log.length > 60) log.shift(); };
+  window.ResizeObserver = class extends Real {
+    constructor(cb) {
+      const rec = { id: 'ro' + seen.length, at: (new Error().stack || '').split('\\n').slice(1, 4).join(' | '), t: new Map() };
+      super((entries, o) => { delivering = rec.id; for (const x of entries) { rec.t.set(x.target, size(x.target)); note(rec.id + ' got ' + desc(x.target) + ' ' + size(x.target) + ' cr ' + x.contentRect.width + 'x' + x.contentRect.height); } try { cb(entries, o); } finally { delivering = ''; } });
+      this.rec = rec; seen.push(rec);
+    }
+    observe(e, o) { if (!this.rec.t.has(e)) this.rec.t.set(e, 'never'); note(this.rec.id + ' observe ' + desc(e) + ' ' + size(e)); super.observe(e, o); }
+    unobserve(e) { this.rec.t.delete(e); super.unobserve(e); }
+    disconnect() { note(this.rec.id + ' disconnect'); this.rec.t.clear(); super.disconnect(); }
+  };
+  window.addEventListener('error', (ev) => {
+    if (!String(ev.message).includes('ResizeObserver')) return;
+    const pending = [];
+    for (const r of seen) for (const [e, was] of r.t) if (was !== size(e)) pending.push({ ro: r.id, el: desc(e), was, now: size(e), at: r.at });
+    console.log('ROPROBE ' + JSON.stringify({ frame, url: location.pathname + location.search, vw: innerWidth + 'x' + innerHeight, sh: document.documentElement.scrollHeight, pending, observers: seen.filter((r) => r.t.size).map((r) => r.id + ' ' + [...r.t.keys()].map(desc).join(', ') + ' @' + r.at), log }));
+  }, true);
+})();`;
+
 export async function iphone(page: Page): Promise<string[]> {
   const errors: string[] = [];
+  await page.addInitScript(RO_PROBE);
+  page.on('console', (m) => { if (m.text().startsWith('ROPROBE')) process.stdout.write(m.text() + '\n'); });
   page.on('console', (m) => { if (m.type() === 'error') errors.push(`${m.text()} ${m.location().url}`); });
   page.on('pageerror', (e) => errors.push(String(e)));
   await page.goto('/');
