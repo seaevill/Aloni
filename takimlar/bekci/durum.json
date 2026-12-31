@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2026-12-31",
   "son_denetim": {
-    "pr": "1604",
-    "sha": "b7130a3479f71da2184f0821a3b3f50e7dc21358",
-    "takim": "aloni-gelistirme (yönetici kaydı 20261231-1805)",
-    "karar": "RED (1. tur): #1603 «kapatıldı» yazıyor ama açık; «hiçbirinin işinde gorsel_onay yok» yanlış (rk-1 alanı dolu); «öğleden beri ana dala yeni bir şey girmedi» yanlış. Önceki: #1603 2. tur RED (a0f5006) de sayaca işlendi."
+    "pr": "1605",
+    "sha": "2cdd00c51081ba2cd98a42ddb03f8287f2a25559",
+    "takim": "aloni-gelistirme (yönetici kaydı 20261231-2105)",
+    "karar": "ONAY: yalnız REPORT.md ve durum.json; kayıtlar GitHub ile uyuşuyor. Karar anında e2e ve Workers Builds sürüyordu."
   },
   "denetim_sayaci": {
-    "onay": 683,
+    "onay": 684,
     "red": 139
   }
 }
