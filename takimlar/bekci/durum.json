@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-01",
   "son_denetim": {
-    "pr": "1609",
-    "sha": "6a13a7be70cd29e8b063039ff8090d246816c675",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270101-0905)",
-    "karar": "ONAY: yalnız REPORT.md ve durum.json; kayıtlar GitHub ile uyuşuyor. Karar anında CI sürüyordu."
+    "pr": "1610",
+    "sha": "57842378530f14bbcf3ba9f38914a432026f1707",
+    "takim": "aloni-gelistirme (q-3h)",
+    "karar": "ONAY (2. tur): «Red first» satırı düzeltildi, --repeat-each=5 ile 15 düştü / 10 geçti bekçide de aynı. CI 57842378 üzerinde 21/21 yeşil. Not: açıklamadaki satır numaraları 1 eksik."
   },
   "denetim_sayaci": {
-    "onay": 688,
-    "red": 140
+    "onay": 689,
+    "red": 141
   }
 }
