@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import el from '../../src/i18n/el.json' with { type: 'json' };
 import { iphone } from './helpers/iphone';
 
 // dv-31: the spraying form on the new layout. Presentation only: the dose text, the unit, the label gates and the waiting periods are untouched (spray.spec, labeluse.spec, hata-53, no-choosing keep proving that).
@@ -9,6 +10,16 @@ async function openSpray(page: Page, width: number): Promise<void> {
   await expect(page.getByTestId('today-counts')).toBeVisible();
   await page.getByTestId('spray-open').click();
   await expect(page.getByTestId('spray-save')).toBeVisible();
+  await choicesDrawn(page);
+}
+
+/** q-3s: «Save» is drawn at once, the choices come after it, each list from its own read of the phone's database, and `count()` does not wait (CI counted 0 plantings, and 6 buttons of the sticky test).
+ *  So: a button of each of the three lists is there, and no field or crop name in the plantings still reads «unknown» (its own read has not answered yet). */
+async function choicesDrawn(page: Page): Promise<void> {
+  await expect(page.getByTestId('spray-planting').first()).toBeVisible();
+  await expect(page.locator('.spray-v2 .spray-products button').first()).toBeVisible();
+  await expect(page.locator('.spray-v2 .seg.spray-choices:not([data-testid]) button').first(), 'a worker').toBeVisible();
+  await expect(page.getByTestId('spray-plantings')).not.toContainText(el['value.unknown']);
 }
 
 test.describe('375 px', () => {
