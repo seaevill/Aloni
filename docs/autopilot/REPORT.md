@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2027-01-01 17:05 Atina — yönetici koşusu 20270101-1505
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey. Yalnız testler düzeltildi: ilaçlama formu («Νέος ψεκασμός») testi, «Σήμερα» alt sayfalarındaki rozet hizası testi ve işçi görünümünde patron sayfalarının açılmadığını sınayan test.
+2. **Senin için faydası:** Bu testler ara sıra sebepsiz düşüp ana dalı kırmızıya çeviriyordu. Nedenler bulundu: ilaçlama testi listeler ekrana gelmeden sayıyordu; rozet testi iki ölçüm arasında sayfa kayınca yanlış fark buluyordu. İşçi koruması testi artık uygulamayı yazılan adresle baştan açıyor, böylece koruma gerçekten sınanıyor.
+3. **Ne denendi, ne başarısız oldu:** Eski testler yapay gecikme ve kaymayla bilerek düşürüldü (CI'daki sayıların aynısı çıktı), yeni testler aynı koşulda geçti; işçi korumasını bozunca yeni test düştü (doğru). Bütün kontroller (21) yeşil; bekçi ilk bakışta «evet» dedi. Listedeki diğer testler son düzeltmelerden sonra yeniden düşmemiş; biri (iş formu renk kontrastı) 30 Aralık'tan beri görülmedi ama nedeni hâlâ bilinmiyor.
+4. **Önerim:** CI günlüklerinde bu listede olmayan 6 ara sıra düşen test daha görüldü (en sık: stok ekranındaki «süresi yakında dolacak» testi). Yeni madde q-3t olarak yazıldı, onaysız bekliyor. Bugünkü kod işi: 2 / 4.
+5. **Senden gereken karar:** q-3t (ara sıra düşen 6 test daha) için «olur» der misin? Bekleyenler aynı: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 SQL sırası.
+
+PR'lar: [#1612](https://github.com/seaevill/Aloni/pull/1612) (birleşti) ve bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2027-01-01 14:05 Atina — yönetici koşusu 20270101-1205
 1. **Uygulamada ne değişti:** Ekranda hiçbir şey. Yalnız bir test düzeltildi: işçi görünümünde («Προβολή εργάτη») zil sayfasının adresten açılıp açılmadığını sınayan test.
 2. **Senin için faydası:** Ana dal 11:23'te kırmızıya dönmüştü (kodsuz bir kayıt birleşmesinde bu test iki kez üst üste düştü). Neden bulundu: test, açık uygulamaya adres yazıp sayfayı yeniliyordu; bu bazen «Geri» gibi çalışıyor ya da yazılan adres siliniyordu. Artık test uygulamayı o adresle baştan açıyor. Böylece «patron zilini işçi açamaz» koruması gerçekten sınanıyor (eskiden bir durumda hiçbir şey sınamıyordu).

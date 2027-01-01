@@ -6877,10 +6877,26 @@
       "onay": "Bora 2026-12-11 (sohbet): «Tam yetkiye sahipsin devam». Yeni metin yok.",
       "sahip": "aloni-gelistirme",
       "tur": "bakim",
+      "durum": "tamam",
+      "deneme": 1,
+      "son_deneme": {
+        "tarih": "2027-01-01",
+        "sonuc": "#1612 birleşti (0e52c93, yalnız 5 test dosyası, +37/−20). dv-31 seçim listeleri çizilmeden sayıyordu; dl-1 satır ile rozeti iki ayrı adımda ölçüyordu; live-worker hata-40 artık uygulamayı yazılan adresle baştan açıyor (helpers/type-address.ts). Listedeki diğerleri (hata-198:120/143, tomorrow-sheet:6, dt-5-forms:15, hata-181f:70) düzeltmelerinden sonra tekrar düşmedi; hata-194:67 q-3r (#1600) ile kapanmış görünüyor. Bekçi ONAY 6098f486 (1. tur), CI 21/21 yeşil.",
+        "pr": 1612
+      },
+      "not": "2027-01-01 (yönetici 20270101-1205, bekçi #1610 notu): q-3h notundaki hata-194-customer-leave.spec.ts:67 (ResizeObserver sayfa hatası, 30 Aralık) bu listede yok; q-3r (#1600) ResizeObserver döngüsünü düzeltti, bu testin kapanıp kapanmadığı doğrulanmadı — bu maddede ilk iş olarak kontrol edilir. 2027-01-01 (yönetici 20270101-1505, bekçi #1612 notu): ev-64-3-job-form:40 (axe color-contrast) 30 Aralık 07:57Z'den beri görülmedi; nedeni HÂLÂ BİLİNMİYOR (izleme q-3t'de)."
+    },
+    {
+      "id": "q-3t",
+      "baslik": "[Test güvenilirliği] q-3s'te CI günlüklerinden görülen, o işin listesinde olmayan kararsız testler (retry'da geçiyorlar): screens-fixes.spec.ts:55 «expires soon» (en sık; `stock-open` 60 sn'de bulunamadı), live-clock-gate.spec.ts:9 («route.fulfill: Fetch response has been disposed», helpers/pass-through.ts:8), hata-157-fab-touch:49 320 px (`steps` 3, beklenen > 5), fab-away 320 px, shell.spec.ts «demo farm», dv-11-orders-tab «five tabs». Ayrıca ev-64-3-job-form:40 (axe) 30 Aralık 07:57Z'den beri görülmedi ve nedeni bilinmiyor: tekrar düşerse logdaki öğe/renk/oranla incele. Beklenti gevşetme, atlama/karantina yok.",
+      "kaynak": "q-3s'ten ayrıldı (2027-01-01, PR #1612)",
+      "onay": null,
+      "sahip": "aloni-gelistirme",
+      "tur": "bakim",
       "durum": "sirada",
       "deneme": 0,
       "son_deneme": null,
-      "not": "2027-01-01 (yönetici 20270101-1205, bekçi #1610 notu): q-3h notundaki hata-194-customer-leave.spec.ts:67 (ResizeObserver sayfa hatası, 30 Aralık) bu listede yok; q-3r (#1600) ResizeObserver döngüsünü düzeltti, bu testin kapanıp kapanmadığı doğrulanmadı — bu maddede ilk iş olarak kontrol edilir."
+      "not": "2027-01-01 (yönetici 20270101-1505): takım q-3s'in onayını bu maddeye kopyalamıştı; q-3s metni ayrı madde açmaya izin vermediği için onay boşaltıldı. Bora ya da sağ kol onaylayınca alınır."
     },
     {
       "id": "hata-187e",
@@ -7496,13 +7512,13 @@
   ],
   "gunluk": {
     "tarih": "2027-01-01",
-    "kod_isi": 1,
-    "not": "1 Ocak sayımı (sınır 4). Yönetici 20270101-0006: iş yok, sayı değişmedi (0 / 4). Yönetici 20270101-0305: iş yok, sayı değişmedi (0 / 4). Yönetici 20270101-0605: iş yok, sayı değişmedi (0 / 4). Yönetici 20270101-0905: tasarım incelemesi, iş yok, sayı değişmedi (0 / 4). Yönetici 20270101-1205: main kırmızı (worker-sheet-guard:65), q-3h bakım işi olarak alındı ve birleşti (#1610), 1 / 4."
+    "kod_isi": 2,
+    "not": "1 Ocak sayımı (sınır 4). Yönetici 20270101-0006: iş yok, sayı değişmedi (0 / 4). Yönetici 20270101-0305: iş yok, sayı değişmedi (0 / 4). Yönetici 20270101-0605: iş yok, sayı değişmedi (0 / 4). Yönetici 20270101-0905: tasarım incelemesi, iş yok, sayı değişmedi (0 / 4). Yönetici 20270101-1205: main kırmızı (worker-sheet-guard:65), q-3h bakım işi olarak alındı ve birleşti (#1610), 1 / 4. Yönetici 20270101-1505: q-3s bakım işi alındı, 2 / 4."
   },
   "son_kosu": {
     "tarih": "2027-01-01",
-    "is": "q-3h bakım (main kırmızı) — yönetici 20270101-1205",
-    "sonuc": "§4 adım 1: main 4da0867 kırmızıydı (e2e 14/15, worker-sheet-guard.spec.ts:65, ilk deneme + retry; check kırmızı). Kök neden takımca bulundu ve #1610 birleşti (706dac2, yalnız test dosyası, +8/−3). Bekçi: 1 RED (PR açıklamasında kırmızı sayı 4/1 yazıyordu, gerçek 3/2) → açıklama düzeltildi → ONAY 5784237. 21/21 kontrol başarılı. Yeni madde q-3s (q-3h'nin kendi metnindeki «ayrı madde aç» izniyle, aynı onay). 45 dk kuralı: son başka etkinlik 09:23Z (#1609, yönetici kaydı). Zincir yok: 2026-12-01 sonrası zincir izni geçerli değil."
+    "is": "q-3s bakım — yönetici 20270101-1505",
+    "sonuc": "§4 adım 3: q-3s alındı (2 / 4). #1612 birleşti (0e52c93, yalnız test). Bekçi ONAY 6098f486 (1. tur), CI 21/21. Yeni madde q-3t onaysız sırada. 45 dk kuralı: son başka etkinlik 12:59Z (#1611, yönetici kaydı). Zincir yok: 2026-12-01 sonrası zincir izni yok."
   },
   "yogun_mod": "Bora 27 Kasım 2026: 1 Aralık 2026 (Salı, Atina) dahil günde en fazla 12 kod işi, zamanlayıcı saatte bir; sonra 4'e ve 3 saate döner. Ek (Bora 28 Kasım 2026): 2026-11-29 08:00 Atina'ya kadar kesintisiz çalışma. 08:00'den önce başlayan işler için sınır 24 (sayıyı sağ kol seçti); 29 Kasım 08:00'den sonra yeniden 12. Ek (Bora 30 Kasım 2026, ~23:05 Atina): «Kanka şöyle bir ricam olacak sabah 05.00 da kota 0 lanıyor son 4 saatimiz var yapabileceğimiz kadar iş yapalım hatta sen bana sormadan arayüz değişikliğide yap %26 lık kotamız var boşuna gitmesin» → 1 Aralık 05:00 Atina'ya kadar sınır yok, tasarım işleri (gosterim) sana sorulmadan birleşir; 05:00'ten önce başlayan işler 1 Aralık'ın 12'sine sayılmaz (bu sıfırlama sağ kolun seçimi). Kurallar: YONETICI.md «Quota night». Ek (Bora 29 Aralık 2026, yazılı emir «ALONI 24 saat yoğun ürün geliştirme emri» §0.2, aynen: «bu talimatı, başlangıçtan itibaren 24 saatlik geçici yoğun modda, günlük sabit iş sayısı sınırının kaldırılması için Bora'nın açık, süreli kararı olarak kayda geçir. Anayasa ve takım kurallarını değiştirme.» … «24 saatin sonunda normal sınıra dön.»): 2026-12-29 16:12 → 2026-12-30 16:12 Atina arası günlük sabit kod işi sınırı (4) yok; onaylı iş kaldıkça her koşu zincirle biter. Pencerede başlayan işler 30 Aralık sınırına sayılmaz, 30 Aralık sayımı 16:12'de başlar (bu sıfırlama sağ kolun seçimi). Gece kotasından farkı: önizlemeler gevşemez (gorsel_onay olmadan birleşme yok, en çok 3 açık önizleme; emir §0.6). Aynı kalanlar: anayasa, takım kuralları, güvenlik kuralları, tek runner ve lock/aloni (her koşu sonunda bırakılır), bekçi en fazla iki düzeltme turu, sonra engelli (emir §0.5). 2026-12-30 16:12'den sonra sınır 4, zamanlayıcı 3 saatte bir. Kurallar: YONETICI.md «Intensive day».",
   "erteleme_pe1": {
