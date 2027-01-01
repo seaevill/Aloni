@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-01",
   "son_denetim": {
-    "pr": "1610",
-    "sha": "57842378530f14bbcf3ba9f38914a432026f1707",
-    "takim": "aloni-gelistirme (q-3h)",
-    "karar": "ONAY (2. tur): «Red first» satırı düzeltildi, --repeat-each=5 ile 15 düştü / 10 geçti bekçide de aynı. CI 57842378 üzerinde 21/21 yeşil. Not: açıklamadaki satır numaraları 1 eksik."
+    "pr": "1612",
+    "sha": "6098f48647413cded77252d32b94724963eaf0e5",
+    "takim": "aloni-gelistirme (q-3s)",
+    "karar": "ONAY (1. tur): yalnız test dosyaları; önce kırmızı sayıları bekçide de aynı (dv-31 eski 6 düştü/3 geçti, yeni 9/9; dl-1 2,90625 ve 2,40625; hata-40 koruma açıkken düşüyor). Yeşil 90/90, birim testleri 2056 + 231. CI 21/21 yeşil."
   },
   "denetim_sayaci": {
-    "onay": 689,
+    "onay": 690,
     "red": 141
   }
 }
