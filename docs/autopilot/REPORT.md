@@ -12,6 +12,17 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2027-01-01 11:05 Atina — yönetici koşusu 20270101-0905
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı (bugün 09:00'dan sonraki ilk koşu).
+2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. 08:06 koşusundan beri ana dala yeni bir şey girmedi; son ana dal kontrolü yeşil (21 kontrolün 20'si başarılı, 1'i atlandı). Başarısız bir şey yok.
+4. **Önerim:** 31 Aralık 20:05 bölümündeki 3 ekran denemesinden birine «olur» ya da «değiştir» de; cevap gelince sıradaki tasarım işi bir sonraki koşuda başlar. Bugünkü kod işi: 0 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 SQL sırası.
+
+**Tasarım tutanağı (1 Ocak):** Dünkü incelemeden beri birleşen ekran işi yok; açık önizlemeler [#1579](https://github.com/seaevill/Aloni/pull/1579), [#1435](https://github.com/seaevill/Aloni/pull/1435), [#1428](https://github.com/seaevill/Aloni/pull/1428) değişmedi (karşılaştırma PR'lardaki önce/sonra resimleriyle, yeni resim çekilmedi); sıra değişikliği yok.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2027-01-01 08:06 Atina — yönetici koşusu 20270101-0605
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda da alınabilecek onaylı iş yoktu.
 2. **Senin için faydası:** Ana dalın yeşil kaldığı kontrol edildi; 05:05 koşusundan beri yeni bir sorun yok.
