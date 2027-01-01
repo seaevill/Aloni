@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-01",
   "son_denetim": {
-    "pr": "1612",
-    "sha": "6098f48647413cded77252d32b94724963eaf0e5",
-    "takim": "aloni-gelistirme (q-3s)",
-    "karar": "ONAY (1. tur): yalnız test dosyaları; önce kırmızı sayıları bekçide de aynı (dv-31 eski 6 düştü/3 geçti, yeni 9/9; dl-1 2,90625 ve 2,40625; hata-40 koruma açıkken düşüyor). Yeşil 90/90, birim testleri 2056 + 231. CI 21/21 yeşil."
+    "pr": "1614",
+    "sha": "8c884bac6503766c75e55b00bcaf1cbb1d9f9fc8",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270101-1805)",
+    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; main d4c4362 20 success + 1 skipped, açık önizlemeler ve #1610/#1612 GitHub ile uyuşuyor. Not: q-3i kayıtta anılmıyor; hata-185 cümlesi kısa ekranı atlıyor. Denetim anında CI sürüyordu."
   },
   "denetim_sayaci": {
-    "onay": 690,
+    "onay": 692,
     "red": 141
   }
 }
