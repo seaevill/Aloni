@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-01",
   "son_denetim": {
-    "pr": "1606",
-    "sha": "23dd9fc22c854c540fe9deeb5779e8b9a1fc0211",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270101-0006)",
-    "karar": "ONAY: yalnız REPORT.md ve durum.json; kayıtlar GitHub ile uyuşuyor. Karar anında e2e ve static sürüyordu."
+    "pr": "1607",
+    "sha": "79cecc308f511d5815a60f4c41a0fe5d7fa03ea4",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270101-0305)",
+    "karar": "RED: son_kosu.sonuc «açık PR’lar #1428, #1435, #1579 ve #922 dışında yok» diyor; GitHub’da bunların dışında da açık PR var."
   },
   "denetim_sayaci": {
     "onay": 685,
-    "red": 139
+    "red": 140
   }
 }

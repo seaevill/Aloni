@@ -620,3 +620,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2026-12-31 (#1604) Kayıtta «kapatıldı/kapatılıyor» diye yazılan PR işlemini GitHub’da `state` okuyarak doğrula ve «hiçbirinde X alanı yok» cümlesini her işin alanını tek tek yazdırarak sına; kayıttan sonra yapılacak işlem geçmiş zamanla yazılmışsa o an yanlıştır.
 - 2026-12-31 (#1605) «İş yok» kaydında «son N saatte düşüş yok» cümlesini sınarken run_attempt > 1 koşuların zamanını pencereyle karşılaştır; pencere dışındaki yeniden koşu RED sebebi değildir, içindeki ise ilk denemesi okunmadan onaylanmaz.
 - 2027-01-01 (#1606) «Son N CI koşusu yeşil» sayısını tarih süzgeçli listeden değil, iş akışı adıyla süzülmüş ilk N koşudan say; tarih süzgeci N'den az koşu döndürüp doğru bir iddiayı yanlış gösterebilir.
+- 2027-01-01 (#1607) Kayıtta «şunlar dışında açık PR yok» gibi dışlayıcı bir cümle varsa yalnız adı geçen PR’lara bakma; açık PR listesini süzmeden çek ve geriye kalanları say.
