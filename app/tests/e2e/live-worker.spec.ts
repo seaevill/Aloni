@@ -1,6 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { athensInput, fixClock } from './helpers/clock';
 import { openSettings } from './helpers/tabs';
+import { typeAddress } from './helpers/type-address';
 
 // A worker's own phone against a MOCK backend (the e2e build): the invitation is claimed at the first sign-in, the farm's id is taken, the server's rows arrive by pull and the worker
 // sees only her own job. «Έγινε» is a call to the server (complete_spray_job): queued while there is no signal, sent when there is, and the job is then done on the server's side.
@@ -90,14 +91,14 @@ test('hata-40: a signed-in worker who types an owner sheet address (job, product
   await page.getByTestId('signin-verify').click();
   await expect(page.getByTestId('worker-job')).toHaveCount(1);
   for (const kind of ['job', 'product', 'spray', 'account']) {
-    await page.evaluate((h) => { location.hash = h; }, `#/own/today/sheet/${kind}/job1`);
-    await page.reload();
+    await typeAddress(page, `#/own/today/sheet/${kind}/job1`);
     await expect(page.getByTestId('worker-job'), kind).toHaveCount(1);
+    await expect.poll(() => page.evaluate(() => location.hash), kind).not.toContain('/sheet/');   // the app has dealt with the typed address, not merely not drawn it yet
     await expect(page.locator('.ds-sheet-layer'), kind).toHaveCount(0);
   }
-  await page.evaluate((h) => { location.hash = h; }, '#/own/today/sheet/notices/owner');   // the owner's bell is not hers
-  await page.reload();
+  await typeAddress(page, '#/own/today/sheet/notices/owner');   // the owner's bell is not hers
   await expect(page.getByTestId('worker-job')).toHaveCount(1);
+  await expect.poll(() => page.evaluate(() => location.hash)).not.toContain('/sheet/');
   await expect(page.locator('.ds-sheet-layer')).toHaveCount(0);
   await page.getByTestId('bell').click();
   await expect(page.getByTestId('sheet-notices')).toBeVisible();

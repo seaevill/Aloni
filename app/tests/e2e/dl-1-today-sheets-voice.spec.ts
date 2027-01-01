@@ -120,9 +120,12 @@ for (const lang of ['el', 'tr', 'en'] as const) {
 
 test('the held-count pill keeps a small inset from the card edge, above and below (375 px)', async ({ page }) => {
   await seasonDemo(page, 'el');
-  const row = (await page.getByTestId('today-held').boundingBox())!;
-  const pill = (await page.getByTestId('today-held').locator('.badge').boundingBox())!;
-  expect(pill.y - row.y, 'inset above the pill').toBeGreaterThanOrEqual(4);
-  expect(row.y + row.height - (pill.y + pill.height), 'inset below the pill').toBeGreaterThanOrEqual(4);
-  expect(pill.x - row.x, 'inset beside the pill').toBeGreaterThanOrEqual(8);
+  // q-3s: the row and the pill are read in ONE step. Σήμερα is still drawn in stages, and with two `boundingBox()` calls a row that moved between them read as a smaller inset below (CI: 2.9 px; at rest 4.4 above and below).
+  const inset = await page.getByTestId('today-held').evaluate((row) => {
+    const r = row.getBoundingClientRect(); const p = row.querySelector('.badge')!.getBoundingClientRect();
+    return { above: p.top - r.top, below: r.bottom - p.bottom, beside: p.left - r.left };
+  });
+  expect(inset.above, 'inset above the pill').toBeGreaterThanOrEqual(4);
+  expect(inset.below, 'inset below the pill').toBeGreaterThanOrEqual(4);
+  expect(inset.beside, 'inset beside the pill').toBeGreaterThanOrEqual(8);
 });
