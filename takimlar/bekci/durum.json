@@ -3,12 +3,12 @@
   "guncelleme": "2027-01-01",
   "son_denetim": {
     "pr": "1607",
-    "sha": "79cecc308f511d5815a60f4c41a0fe5d7fa03ea4",
+    "sha": "e7907dc28354f6e8d0b192223228d12f565b5cdd",
     "takim": "aloni-gelistirme (yönetici kaydı 20270101-0305)",
-    "karar": "RED: son_kosu.sonuc «açık PR’lar #1428, #1435, #1579 ve #922 dışında yok» diyor; GitHub’da bunların dışında da açık PR var."
+    "karar": "ONAY: yalnız kayıt dosyaları; düzeltilen açık PR cümlesi GitHub ile uyuşuyor. Karar anında CI sürüyordu."
   },
   "denetim_sayaci": {
-    "onay": 685,
+    "onay": 686,
     "red": 140
   }
 }
