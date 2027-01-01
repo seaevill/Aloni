@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2027-01-01 08:06 Atina — yönetici koşusu 20270101-0605
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda da alınabilecek onaylı iş yoktu.
+2. **Senin için faydası:** Ana dalın yeşil kaldığı kontrol edildi; 05:05 koşusundan beri yeni bir sorun yok.
+3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. 05:23'teki son kayıttan beri ana dala yeni bir şey girmedi; son ana dal kontrolü yeşil (21 kontrolün 20'si başarılı, 1'i atlandı). Neden iş yok (önceki koşularla aynı): senin bakmanı bekleyen 3 ekran denemesi açık (#1579, #1435, #1428), bu yüzden ekran değiştiren işler (dv-27, dt-2, dv-28, hata-202) başlamıyor; ekran denemesi gerektirmeyen onaylı işlerin hepsi bir ön koşul bekliyor (yüklenmemiş sunucu değişikliği, açık SQL PR'ı #922, sağ kolun işi); ara sıra düşen testler için son 24 saatte yeni düşüş yok. Başarısız bir şey yok.
+4. **Önerim:** 31 Aralık 20:05 bölümündeki 3 ekran denemesinden birine «olur» ya da «değiştir» de; cevap gelince sıradaki tasarım işi bir sonraki koşuda başlar. Bugünkü kod işi: 0 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyen sorular 31 Aralık 20:05 bölümünde: #1579, #1435, #1428; ayrıca #922 → #973 → #1561 SQL sırası.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2027-01-01 05:05 Atina — yönetici koşusu 20270101-0305
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda da alınabilecek onaylı iş yoktu.
 2. **Senin için faydası:** Ana dalın yeşil kaldığı kontrol edildi; 02:06 koşusundan beri yeni bir sorun yok.
