@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-01",
   "son_denetim": {
-    "pr": "1614",
-    "sha": "8c884bac6503766c75e55b00bcaf1cbb1d9f9fc8",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270101-1805)",
-    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; main d4c4362 20 success + 1 skipped, açık önizlemeler ve #1610/#1612 GitHub ile uyuşuyor. Not: q-3i kayıtta anılmıyor; hata-185 cümlesi kısa ekranı atlıyor. Denetim anında CI sürüyordu."
+    "pr": "1615",
+    "sha": "1e76622e05309805d05bb901038c5a8fa1453358",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270101-2105)",
+    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main c5fabd6 20 success + 1 skipped, sonrasında commit yok; #1428/#1435/#1579 head ve güncelleme zamanları uyuşuyor. Not: «1805'ten beri main'de yeni CI koşusu yok» kaydın kendi birleşme koşusunu (c5fabd6, 18:21Z, success) saymıyor. Denetim anında PR CI sürüyordu. Sayaca #1614’ün dosyaya yazılmamış son ONAY’ı (469560da) da eklendi."
   },
   "denetim_sayaci": {
-    "onay": 692,
+    "onay": 694,
     "red": 141
   }
 }
