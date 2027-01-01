@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-01",
   "son_denetim": {
-    "pr": "1608",
-    "sha": "27a7cdb4346baaf961a111cbd847e606f6fe8353",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270101-0605)",
+    "pr": "1609",
+    "sha": "6a13a7be70cd29e8b063039ff8090d246816c675",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270101-0905)",
     "karar": "ONAY: yalnız REPORT.md ve durum.json; kayıtlar GitHub ile uyuşuyor. Karar anında CI sürüyordu."
   },
   "denetim_sayaci": {
-    "onay": 687,
+    "onay": 688,
     "red": 140
   }
 }

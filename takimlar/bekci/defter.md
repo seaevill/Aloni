@@ -622,3 +622,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2027-01-01 (#1606) «Son N CI koşusu yeşil» sayısını tarih süzgeçli listeden değil, iş akışı adıyla süzülmüş ilk N koşudan say; tarih süzgeci N'den az koşu döndürüp doğru bir iddiayı yanlış gösterebilir.
 - 2027-01-01 (#1607) Kayıtta «şunlar dışında açık PR yok» gibi dışlayıcı bir cümle varsa yalnız adı geçen PR’lara bakma; açık PR listesini süzmeden çek ve geriye kalanları say.
 - 2027-01-01 (#1608) Sayaca eklemeden önce son kayıt PR'ının yorumlarındaki en son kararı `son_denetim.sha` ile karşılaştır; ikinci tur ONAY bekçi dosyalarına yazılmadan birleşmiş olabilir (#1607, e7907dc).
+- 2027-01-01 (#1609) Tasarım incelemesi kaydını yalnız «iş yok» kaydı gibi denetleme; YONETICI §4 (a)–(c) adımlarını tek tek karşılaştır: atlanan adım kayıtta açıkça yazılıysa not düş, yapılmış gibi yazılmışsa RED ver.
