@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2027-01-01 14:05 Atina — yönetici koşusu 20270101-1205
+1. **Uygulamada ne değişti:** Ekranda hiçbir şey. Yalnız bir test düzeltildi: işçi görünümünde («Προβολή εργάτη») zil sayfasının adresten açılıp açılmadığını sınayan test.
+2. **Senin için faydası:** Ana dal 11:23'te kırmızıya dönmüştü (kodsuz bir kayıt birleşmesinde bu test iki kez üst üste düştü). Neden bulundu: test, açık uygulamaya adres yazıp sayfayı yeniliyordu; bu bazen «Geri» gibi çalışıyor ya da yazılan adres siliniyordu. Artık test uygulamayı o adresle baştan açıyor. Böylece «patron zilini işçi açamaz» koruması gerçekten sınanıyor (eskiden bir durumda hiçbir şey sınamıyordu).
+3. **Ne denendi, ne başarısız oldu:** Korumayı bilerek bozunca yeni test düştü (doğru); düzeltilmiş test bilgisayarda 100 denemede 100 geçti; bütün kontroller (21) yeşil. Bekçi ilk bakışta «hayır» dedi: PR açıklamasındaki bir sayı yanlıştı (4 yerine 3 düşüş); düzeltildi, sonra «evet» dedi. Ana daldaki yeni kontrolün sonucu bu kayıt yazılırken bekleniyor.
+4. **Önerim:** Kalan ara sıra düşen testler yeni bir maddeye (q-3s) ayrıldı; sıradaki uygun koşuda alınabilir. Bugünkü kod işi: 1 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyenler aynı: #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 SQL sırası.
+
+PR'lar: [#1610](https://github.com/seaevill/Aloni/pull/1610) (birleşti) ve bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2027-01-01 11:05 Atina — yönetici koşusu 20270101-0905
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı (bugün 09:00'dan sonraki ilk koşu).
 2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
