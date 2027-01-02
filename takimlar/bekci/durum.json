@@ -1,14 +1,14 @@
 {
   "takim": "bekci",
-  "guncelleme": "2027-01-01",
+  "guncelleme": "2027-01-02",
   "son_denetim": {
-    "pr": "1615",
-    "sha": "1e76622e05309805d05bb901038c5a8fa1453358",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270101-2105)",
-    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main c5fabd6 20 success + 1 skipped, sonrasında commit yok; #1428/#1435/#1579 head ve güncelleme zamanları uyuşuyor. Not: «1805'ten beri main'de yeni CI koşusu yok» kaydın kendi birleşme koşusunu (c5fabd6, 18:21Z, success) saymıyor. Denetim anında PR CI sürüyordu. Sayaca #1614’ün dosyaya yazılmamış son ONAY’ı (469560da) da eklendi."
+    "pr": "1616",
+    "sha": "4ce86becbbb5ba9ee6be1840336514cb229db35f",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270102-0006)",
+    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main 6d962ed 20 success + 1 skipped, sonrasında commit yok; #1428/#1435/#1579 head'leri uyuşuyor. Denetim anında PR CI sürüyordu. Sayaca #1615'in dosyaya yazılmamış ikinci tur ONAY'ı (752d981) da eklendi."
   },
   "denetim_sayaci": {
-    "onay": 694,
+    "onay": 696,
     "red": 141
   }
 }
