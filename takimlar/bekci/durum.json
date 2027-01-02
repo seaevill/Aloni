@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-02",
   "son_denetim": {
-    "pr": "1622",
-    "sha": "6d6453c9ff66e18d54b07a2f5c1ae2504f2b98ea",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270102-1805)",
-    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main c7b7c52 20 success + 1 skipped; açık PR'larda 15:08Z'den beri yeni etkinlik yok; akşam listesindeki 10 resim bağlantısı açılıyor; #1616–#1621 yalnız kayıt dosyaları. Head CI denetlenmedi."
+    "pr": "1623",
+    "sha": "bb49b6db619884b78a3202e7e99e94ad95b9dc15",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270102-2106)",
+    "karar": "RED (1. tur): durum.json son_kosu.sonuc ve PR açıklaması 3 açık önizlemede gorsel_onay olmadığını yazıyor; rk-1 (#1428) maddesinde gorsel_onay alanı dolu (2026-12-15, koşullu). Diğer kontroller tuttu: yalnız REPORT.md ve durum.json, sır yok, JSON geçerli, koşu adı kilitle aynı, main a3cd420 20 success + 1 skipped, son 24 saatte 8 main CI success."
   },
   "denetim_sayaci": {
     "onay": 705,
-    "red": 142
+    "red": 143
   }
 }
