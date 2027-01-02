@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2027-01-02 23:06 Atina — yönetici koşusu 20270102-2106
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
+2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. 20:05 koşusunun kendi kaydından (20:21) beri ana dala yeni bir şey girmedi; son ana dal kontrolü yeşil (21 kontrolün 20'si başarılı, 1'i atlandı), son 24 saatteki 8 ana dal denetiminin hepsi başarılı. Açık PR'larda yeni yorum ya da değişiklik yok. Neden iş yok: öncekilerle aynı — 3 ekran denemesi (#1579, #1435, #1428) açık ve senin cevabını bekliyor (#1428'de ayrıca bekçinin itirazı var), bu yüzden ekran değiştiren işler başlamıyor; kalan onaylı işler bir ön koşul bekliyor (yüklenmemiş sunucu değişikliği, açık SQL PR'ı #922, sağ kolun işi); q-3t onaysız. Başarısız bir şey yok.
+4. **Önerim:** q-3t'ye «olur» de (14:05 bölümündeki «Ψεκασμός» testi de kapsama girsin) ya da ekran denemelerinden birine cevap ver (sorular ve resimler 20:05 bölümünde); bir sonraki koşuda iş başlar. Bugünkü (2 Ocak) kod işi: 0 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyenler: q-3t onayı (ve «Ψεκασμός» testinin eklenmesi); #1579, #1435, #1428 ekran denemeleri; #922 → #973 → #1561 SQL sırası.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2027-01-02 20:05 Atina — yönetici koşusu 20270102-1805
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
 2. **Senin için faydası:** Ana dalın yeşil kaldığı kontrol edildi; aşağıda bugünün ekran değişiklikleri ve senin cevabını bekleyen 3 ekran denemesi tek listede.
