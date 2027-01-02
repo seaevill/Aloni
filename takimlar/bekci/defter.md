@@ -632,3 +632,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2027-01-02 (#1617) Kayıttaki koşu adını (RUN) `lock/aloni` uç commit mesajındakiyle karşılaştır; tetik saati ile kilit saati bir dakika kayınca rapor ve durum.json kilitten farklı ad taşıyabiliyor.
 - 2027-01-02 (#1618) «Açık önizleme/iş listesi değişmedi» kaydını sınarken `sirada`yı `onay` + `durum: sirada` ile süzüp `gosterim` olan ve olmayanı ayrı ayrı say; iki listeyi de kayıttaki adlarla bire bir eşleştirmeden ONAY verme.
 - 2027-01-02 (#1619) Tasarım incelemesi koşusunun kaydını sınarken YONETICI.md «Design review» (a) maddesine de bak: açık önizlemelerin 375 px resmi istenir; kayıt «yeni resim çekilmedi» diyorsa bunu not düş.
+- 2027-01-02 (#1620) Kayıttaki «iş alınmadı» gerekçelerini sınarken YONETICI.md'deki süreli bir yasağı (dondurma gibi) uygulamadan önce hemen altındaki iptal paragrafını da oku; iptal edilmiş kural eksik gerekçe sanılıp yanlış RED doğurur.

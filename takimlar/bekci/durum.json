@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-02",
   "son_denetim": {
-    "pr": "1619",
-    "sha": "bf8a2e7ab5075c1ae935da044cd2188f1ed08cef",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270102-0905)",
-    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main 177e6da 20 success + 1 skipped, sonrasında commit yok; #1428/#1435/#1579 head'leri uyuşuyor; koşu adı kilitle aynı. Head CI denetim anında sürüyordu."
+    "pr": "1620",
+    "sha": "9129a97038d22d0d4dd4a2c6a41bacff4756cc5e",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270102-1205)",
+    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main e6c52c8 20 success + 1 skipped, sonrasında commit yok; #1428/#1435/#1579 head'leri uyuşuyor; koşu adı kilitle aynı. Head CI denetim anında sürüyordu."
   },
   "denetim_sayaci": {
-    "onay": 700,
+    "onay": 701,
     "red": 141
   }
 }
