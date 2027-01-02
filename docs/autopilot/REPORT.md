@@ -12,6 +12,17 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2027-01-02 11:05 Atina — yönetici koşusu 20270102-0905
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı (bugün 09:00'dan sonraki ilk koşu).
+2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. 08:06 koşusunun kendi kaydından (08:19) beri ana dala yeni bir şey girmedi; son ana dal kontrolü yeşil (21 kontrolün 20'si başarılı, 1'i atlandı). Neden iş yok: önceki koşularla aynı — 3 ekran denemesi (#1579, #1435, #1428) açık ve senin cevabını bekliyor (#1428'de ayrıca bekçinin itirazı var), bu yüzden ekran değiştiren işler başlamıyor; kalan onaylı işler bir ön koşul bekliyor; q-3t onaysız. Başarısız bir şey yok.
+4. **Önerim:** q-3t'ye «olur» de ya da ekran denemelerinden birine cevap ver; bir sonraki koşuda iş başlar. Bugünkü (2 Ocak) kod işi: 0 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyenler: q-3t onayı; #1579, #1435, #1428 ekran denemeleri (sorular 1 Ocak 20:05 bölümünde); #922 → #973 → #1561 SQL sırası.
+
+**Tasarım tutanağı (2 Ocak):** Dünkü incelemeden beri birleşen ekran işi yok; açık önizlemeler [#1579](https://github.com/seaevill/Aloni/pull/1579), [#1435](https://github.com/seaevill/Aloni/pull/1435), [#1428](https://github.com/seaevill/Aloni/pull/1428) değişmedi (karşılaştırma PR'lardaki önce/sonra resimleriyle, yeni resim çekilmedi); sıra değişikliği yok.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2027-01-02 08:06 Atina — yönetici koşusu 20270102-0606
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
 2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
