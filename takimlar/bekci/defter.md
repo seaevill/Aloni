@@ -630,3 +630,4 @@ Haftalık denetimde kalıplaşan dersler kurala çevrilir ve bu liste temizlenir
 - 2027-01-01 (#1615) «X koşusundan beri main'de yeni CI koşusu yok» cümlesini sınarken o koşunun kendi kayıt birleşmesinin açtığı main koşusunu da say; pencerenin koşu başlangıcı mı kayıt birleşmesi mi olduğu yazılmamışsa not düş.
 - 2027-01-02 (#1616) «X koşusundan beri ana dala bir şey girmedi» cümlesinde X koşusunun kendi kayıt birleşmesi sayılmıyorsa bunu not düş; durum.json aynı sınırı birleşme commit'iyle (SHA, saat) yazmışsa ölçü odur.
 - 2027-01-02 (#1617) Kayıttaki koşu adını (RUN) `lock/aloni` uç commit mesajındakiyle karşılaştır; tetik saati ile kilit saati bir dakika kayınca rapor ve durum.json kilitten farklı ad taşıyabiliyor.
+- 2027-01-02 (#1618) «Açık önizleme/iş listesi değişmedi» kaydını sınarken `sirada`yı `onay` + `durum: sirada` ile süzüp `gosterim` olan ve olmayanı ayrı ayrı say; iki listeyi de kayıttaki adlarla bire bir eşleştirmeden ONAY verme.
