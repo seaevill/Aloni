@@ -12,6 +12,15 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2027-01-02 14:05 Atina — yönetici koşusu 20270102-1205
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
+2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
+3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. 11:05 koşusunun kendi kaydından (11:22) beri ana dala yeni bir şey girmedi; son ana dal kontrolü yeşil (21 kontrolün 20'si başarılı, 1'i atlandı). Neden iş yok: öncekilerle aynı — 3 ekran denemesi (#1579, #1435, #1428) açık ve senin cevabını bekliyor (#1428'de ayrıca bekçinin itirazı var), bu yüzden ekran değiştiren işler başlamıyor; kalan onaylı işler bir ön koşul bekliyor; q-3t onaysız. Bu kayıt PR'ının (yalnız rapor dosyaları değişti, uygulama kodu yok) ilk otomatik koşusunda bir test düştü (bu güvenlik testi hiç yeniden denenmez; tek denemede düştü): «Ψεκασμός, ürün tablosu okunamıyor» testi (unknown-texts-read-failed, 123. satır) — ekim düğmesinin adı «— άγνωστο · » diye tarla adı boş okundu (13. grup; gruptaki diğer 91 test geçti). Aynı kod bu sabah ana dalda bu testi geçmişti ve bu test daha önce de bir kayıt PR'ında aynı biçimde düşmüştü; büyük olasılıkla test düğmeleri ekran bitmeden okuyor. Yeniden koşturmadım (kural: düşen test tekrar denenerek geçirilmez); kayıt PR'ı bu satırla yeniden koşuyor.
+4. **Önerim:** q-3t'ye «olur» de ve bu «Ψεκασμός» testini de ayrıca kapsamına ekleyelim (ikinci düşüş; q-3t şimdilik yalnız yeniden denemede geçen testleri sayıyor). Ya da ekran denemelerinden birine cevap ver. Bugünkü (2 Ocak) kod işi: 0 / 4.
+5. **Senden gereken karar:** Yeni: q-3t onaylanırsa bu testin (unknown-texts-read-failed, 123. satır) de düzeltilmesi. Bekleyenler: q-3t onayı; #1579, #1435, #1428 ekran denemeleri (sorular 1 Ocak 20:05 bölümünde); #922 → #973 → #1561 SQL sırası.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2027-01-02 11:05 Atina — yönetici koşusu 20270102-0905
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşu yalnız günün tasarım incelemesini yaptı (bugün 09:00'dan sonraki ilk koşu).
 2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
