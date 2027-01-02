@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-02",
   "son_denetim": {
-    "pr": "1621",
-    "sha": "ffb8c8d9f32840961978e66220dcbacda214fac1",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270102-1505)",
-    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main 2098c80 20 success + 1 skipped, sonrasında commit yok; 12:30Z'den beri yalnız #1621'in Cloudflare bot yorumu; koşu adı kilitle aynı. Head CI denetim anında sürüyordu. Sayaca #1620'nin sayılmamış 2 ONAY (f897802, b46f3fd) ve 1 RED (bbdf95e) kararı da eklendi."
+    "pr": "1622",
+    "sha": "6d6453c9ff66e18d54b07a2f5c1ae2504f2b98ea",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270102-1805)",
+    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main c7b7c52 20 success + 1 skipped; açık PR'larda 15:08Z'den beri yeni etkinlik yok; akşam listesindeki 10 resim bağlantısı açılıyor; #1616–#1621 yalnız kayıt dosyaları. Head CI denetlenmedi."
   },
   "denetim_sayaci": {
-    "onay": 704,
+    "onay": 705,
     "red": 142
   }
 }
