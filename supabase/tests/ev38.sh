@@ -7,8 +7,8 @@
 #   * a scenario NOT in KNOWN_RED that fails, an error without a scenario tag, or a missing scenario -> the run FAILS.
 # Never leave a scenario in KNOWN_RED once its fix has merged. The fix PR empties this list.
 set -uo pipefail
-KNOWN_RED="D-01 D-02 D-03 D-03w"
-ALL="D-01 D-02 D-03 D-03w D-04 D-05 D-06"
+KNOWN_RED=""
+ALL="D-01 D-02 D-03 D-03w D-04 D-05 D-06 D-08 D-09 D-10 D-11 D-11w"
 out=$(psql -X -q -v ON_ERROR_STOP=0 -f supabase/tests/ev38_two_devices.sql 2>&1); status=$?
 echo "$out" | sed 's/^/   /'
 bad=0
