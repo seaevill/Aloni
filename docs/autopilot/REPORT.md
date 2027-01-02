@@ -12,6 +12,22 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
+## 2027-01-02 20:05 Atina — yönetici koşusu 20270102-1805
+1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
+2. **Senin için faydası:** Ana dalın yeşil kaldığı kontrol edildi; aşağıda bugünün ekran değişiklikleri ve senin cevabını bekleyen 3 ekran denemesi tek listede.
+3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. 17:05 koşusunun kendi kaydından (17:22) beri ana dala yeni bir şey girmedi; son ana dal kontrolü yeşil (21 kontrolün 20'si başarılı, 1'i atlandı). Açık PR'larda yeni yorum ya da değişiklik yok. Neden iş yok: öncekilerle aynı — 3 ekran denemesi (#1579, #1435, #1428) açık ve senin cevabını bekliyor (#1428'de ayrıca bekçinin itirazı var), bu yüzden ekran değiştiren işler başlamıyor; kalan onaylı işler bir ön koşul bekliyor (yüklenmemiş sunucu değişikliği, açık SQL PR'ı #922, sağ kolun işi); q-3t onaysız. Başarısız bir şey yok.
+4. **Önerim:** q-3t'ye «olur» de (14:05 bölümündeki «Ψεκασμός» testi de kapsama girsin) ya da aşağıdaki ekran denemelerinden birine cevap ver; bir sonraki koşuda iş başlar. Bugünkü (2 Ocak) kod işi: 0 / 4.
+5. **Senden gereken karar:** Yeni karar yok. Bekleyenler: q-3t onayı (ve «Ψεκασμός» testinin eklenmesi); aşağıdaki 3 soru; #922 → #973 → #1561 SQL sırası.
+
+**Günün arayüz değişiklikleri (2 Ocak):**
+- Önce senin bakmanı bekleyen ekran denemeleri (dünden beri değişmedi):
+  - [#1579](https://github.com/seaevill/Aloni/pull/1579) hata-185: büyük yazıda ve kısa ekranda επανείσοδος kartı «Κοπή σήμερα» kartının üstüne çıkıyor, normal yazıda ve normal boy ekranda sıra değişmiyor. Resimler: [375 normal](https://github.com/seaevill/Aloni/blob/483699f67145e61e065a05774c69a1e83b9aeb47/docs/design/hata-185/375-100.png), [375 büyük yazı](https://github.com/seaevill/Aloni/blob/483699f67145e61e065a05774c69a1e83b9aeb47/docs/design/hata-185/375-125.png), [320 büyük yazı](https://github.com/seaevill/Aloni/blob/483699f67145e61e065a05774c69a1e83b9aeb47/docs/design/hata-185/320-125.png), [320×568 kısa ekran](https://github.com/seaevill/Aloni/blob/483699f67145e61e065a05774c69a1e83b9aeb47/docs/design/hata-185/320x568-100.png). Soru: büyük yazıda kart böyle üstte dursun mu?
+  - [#1435](https://github.com/seaevill/Aloni/pull/1435) hata-166, hasat formunda «Καταγραφή συγκομιδής» seçili satırda ürün ve tarla ayrı: [önce](https://github.com/seaevill/Aloni/blob/847bdb8b575c161adae400ebeaf7e98bd1fd1b2e/docs/design/v2/shots/hata-166-harvest-before.png) / [sonra](https://github.com/seaevill/Aloni/blob/847bdb8b575c161adae400ebeaf7e98bd1fd1b2e/docs/design/v2/shots/hata-166-harvest-after.png). Soru: bu ayrım böyle kalsın mı?
+  - [#1428](https://github.com/seaevill/Aloni/pull/1428) rk-1, «Σήμερα» altındaki hava kuralları dipnotu: [üst önce](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-375-top-before.png) / [üst sonra](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-375-top-after.png), [alt önce](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-375-end-before.png) / [alt sonra](https://github.com/seaevill/Aloni/blob/1225-rk-1-4d-greeting-footnote/docs/design/v2/shots/rk-1-4d-375-end-after.png). Soru: dipnot böyle mi dursun? (Not: bu PR'da bekçinin 25 Aralık'taki son kararı itiraz; «olur» desen de önce o düzeltilmeli.)
+- Bugün birleşen ekran işleri (Atina tarihi): yok. Bugünkü birleşmelerin hepsi ([#1616](https://github.com/seaevill/Aloni/pull/1616) … [#1621](https://github.com/seaevill/Aloni/pull/1621)) yalnız kayıt belgeleri; ekranı değiştirmedi, resim yok.
+
+PR'lar: bu koşunun kayıt PR'ı. Birleşti ≠ canlıda.
+
 ## 2027-01-02 17:05 Atina — yönetici koşusu 20270102-1505
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
 2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
