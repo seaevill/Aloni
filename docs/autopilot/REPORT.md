@@ -12,7 +12,7 @@
 
 Her koşu bu başlığın altına yeni bir bölüm ekler. Durum sözleri: **uygulandı · test edildi · birleşti · derlendi (Cloudflare) · canlıda doğrulandı** — «birleşti» «canlıda» demek değildir. Uydurma ilerleme yazılmaz.
 
-## 2027-01-02 05:05 Atina — yönetici koşusu 20270102-0305
+## 2027-01-02 05:05 Atina — yönetici koşusu 20270102-0306
 1. **Uygulamada ne değişti:** Hiçbir şey. Bu koşuda alınabilecek onaylı iş yoktu.
 2. **Senin için faydası:** Ana dalın yeşil kaldığı ve açık ekran denemelerinin olduğu gibi durduğu kontrol edildi.
 3. **Ne denendi, ne başarısız oldu:** Ajan çalışmadı. 02:05 koşusunun kendi kaydından (02:19) beri ana dala yeni bir şey girmedi; son ana dal kontrolü yeşil (21 kontrolün 20'si başarılı, 1'i atlandı). Neden iş yok: 02:05 bölümündekiyle aynı — 3 ekran denemesi (#1579, #1435, #1428) açık ve senin cevabını bekliyor (#1428'de ayrıca bekçinin itirazı var), bu yüzden ekran değiştiren işler başlamıyor; kalan onaylı işler bir ön koşul bekliyor; q-3t onaysız. Başarısız bir şey yok.
