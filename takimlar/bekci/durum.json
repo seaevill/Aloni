@@ -2,13 +2,13 @@
   "takim": "bekci",
   "guncelleme": "2027-01-02",
   "son_denetim": {
-    "pr": "1616",
-    "sha": "4ce86becbbb5ba9ee6be1840336514cb229db35f",
-    "takim": "aloni-gelistirme (yönetici kaydı 20270102-0006)",
-    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main 6d962ed 20 success + 1 skipped, sonrasında commit yok; #1428/#1435/#1579 head'leri uyuşuyor. Denetim anında PR CI sürüyordu. Sayaca #1615'in dosyaya yazılmamış ikinci tur ONAY'ı (752d981) da eklendi."
+    "pr": "1617",
+    "sha": "60a25395a056954fac0df109fec72251b480da2e",
+    "takim": "aloni-gelistirme (yönetici kaydı 20270102-0305)",
+    "karar": "ONAY (1. tur): yalnız REPORT.md ve durum.json; sır yok; JSON geçerli; main 11f365c 20 success + 1 skipped, sonrasında commit yok; #1428/#1435/#1579 head'leri uyuşuyor. Not: kayıttaki koşu adı 0305, kilit mesajı 0306."
   },
   "denetim_sayaci": {
-    "onay": 696,
+    "onay": 697,
     "red": 141
   }
 }
